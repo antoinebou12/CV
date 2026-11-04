@@ -2138,3 +2138,4 @@ html:not(.dark) .diagram-interactive .post-diagram:not(.uml-diagram) svg text {
 .repo-note .repo-manifest-tasks > h3 { padding-inline: 1rem; }
 /* Dependency list labels inside each manifest panel (labels, not headings, so they do not repeat in the outline). */
 .repo-note .repo-dossier-sublabel { margin: .75rem 0 .3rem; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.repo-note .repo-dossier-also { display: block; margin-top: .2rem; color: var(--muted); font-size: .8rem; font-weight: 400; }

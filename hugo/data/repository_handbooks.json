@@ -28,59 +28,7 @@
       "license": "MIT",
       "stars": 2,
       "recorded": "2026-10-24",
-      "chapters": [
-        {
-          "id": "setup",
-          "title": [
-            "Prerequisites and first run",
-            "Prérequis et premier essai"
-          ],
-          "entries": [
-            {
-              "title": "Installation",
-              "text": "To run the installation script, use the following command:",
-              "url": "https://github.com/antoinebou12/.dotfiles/blob/52ff3c19bdebfbebf1d9e320fff199044bdf5e13/README.md#L4",
-              "file": "README.md"
-            },
-            {
-              "title": "Uninstallation",
-              "text": "To run the uninstallation script, use the following command:",
-              "url": "https://github.com/antoinebou12/.dotfiles/blob/52ff3c19bdebfbebf1d9e320fff199044bdf5e13/README.md#L18",
-              "file": "README.md"
-            }
-          ]
-        },
-        {
-          "id": "configuration",
-          "title": [
-            "Configuration and usage",
-            "Configuration et utilisation"
-          ],
-          "entries": [
-            {
-              "title": "cli_tools",
-              "text": "This repository contains my personal dotfiles for vim, tmux, and oh-my-zsh. These configuration files are used to customize the behavior of these tools to my liking.",
-              "url": "https://github.com/antoinebou12/.dotfiles/blob/52ff3c19bdebfbebf1d9e320fff199044bdf5e13/README.md#L1",
-              "file": "README.md"
-            }
-          ]
-        },
-        {
-          "id": "operations",
-          "title": [
-            "Operations and troubleshooting",
-            "Exploitation et dépannage"
-          ],
-          "entries": [
-            {
-              "title": "Updating",
-              "text": "To run the update script, use the following command:",
-              "url": "https://github.com/antoinebou12/.dotfiles/blob/52ff3c19bdebfbebf1d9e320fff199044bdf5e13/README.md#L12",
-              "file": "README.md"
-            }
-          ]
-        }
-      ],
+      "chapters": [],
       "documents": [
         {
           "path": "README.md",
@@ -148,12 +96,6 @@
             "Prérequis et premier essai"
           ],
           "entries": [
-            {
-              "title": "How to install",
-              "text": "Currently, the script has been tested only on Ubuntu 18.04. You can install it by:",
-              "url": "https://github.com/antoinebou12/another-install-script/blob/6e1e193260504106593f6b92bb799aacafdf0e2b/README.md#L26",
-              "file": "README.md"
-            },
             {
               "title": "List of other installed program that you can chose to install",
               "text": "This script also offers optional installation of several other programs including git, python3, docker, docker-compose, snapd, curl, vim, and more.\n- build-essential\n- git\n- python3\n- python3-pip\n- wireless-tools\n- wpasupplicant\n- default-jre\n- jq\n- net-tools\n- firefox\n- lxde\n- vim\n- snapd\n- nmap\n- wget\n- curl\n- mlocate\n- cmake\n- docker\n- docker-compose\n- dry\n- ctop\n- emojify\n- dokku\n- lynk",
@@ -404,30 +346,9 @@
           ],
           "entries": [
             {
-              "title": "Usage",
-              "text": "To run the CLI application, navigate to the project directory and run the following command:",
-              "url": "https://github.com/antoinebou12/AudioTranscript/blob/91b458e4385f0be729d8af54d8b500dc9d00a274/README.md#L47",
-              "file": "README.md"
-            },
-            {
               "title": "Parameters:",
               "text": "- --path: Path of the audio file to transcribe.\n- --min-silence-len: Minimum length of silence required to detect the end of a speech segment in milliseconds.\n- --silence-thresh: Threshold value in dBFS below which the audio is considered silent.\n- --keep-silence: Duration of silence to be kept at the beginning and end of each chunk in milliseconds.\n- --language: Language code of the audio file to be transcribed.",
               "url": "https://github.com/antoinebou12/AudioTranscript/blob/91b458e4385f0be729d8af54d8b500dc9d00a274/README.md#L55",
-              "file": "README.md"
-            }
-          ]
-        },
-        {
-          "id": "contributing",
-          "title": [
-            "Development and contributions",
-            "Développement et contributions"
-          ],
-          "entries": [
-            {
-              "title": "Contributing",
-              "text": "Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.",
-              "url": "https://github.com/antoinebou12/AudioTranscript/blob/91b458e4385f0be729d8af54d8b500dc9d00a274/README.md#L63",
               "file": "README.md"
             }
           ]
@@ -582,12 +503,6 @@
           ],
           "entries": [
             {
-              "title": "Usage",
-              "text": "After creating the virtual environment and installing the requirements, you can run ChitUI like this:",
-              "url": "https://github.com/antoinebou12/ChitUI/blob/a4236172836c65116a88dcd39a934441691be34c/README.md#L12",
-              "file": "README.md"
-            },
-            {
               "title": "Configuration",
               "text": "Configuration is done via environment variables:\n* PORT to set the HTTP port of the web interface (default: 54780)\n* DEBUG to enable debug logging, log colorization and code reloading (default: False)",
               "url": "https://github.com/antoinebou12/ChitUI/blob/a4236172836c65116a88dcd39a934441691be34c/README.md#L26",
@@ -700,12 +615,6 @@
           ],
           "entries": [
             {
-              "title": "Updating",
-              "text": "After updating (Manager, git pull, or manual), restart ComfyUI so nodes and web assets load. Other nodes failing to update are independent; retry that node and restart.",
-              "url": "https://github.com/antoinebou12/ComfyUI-UML/blob/1f1411580e0db67efd7a4ad669e42ba8677f546a/README.md#L66",
-              "file": "README.md"
-            },
-            {
               "title": "Dependency updates",
               "text": "- Dependabot opens PRs for Python (pyproject.toml / lockfile where applicable), npm under web/js, and GitHub Actions.\n- Renovate is enabled with a dependency dashboard and focuses on updates that do not overlap Dependabot (for example, grouped Action bumps). If two bots open the same update, close one and keep the preferred PR.",
               "url": "https://github.com/antoinebou12/ComfyUI-UML/blob/1f1411580e0db67efd7a4ad669e42ba8677f546a/CONTRIBUTORS.md#L24",
@@ -721,28 +630,10 @@
           ],
           "entries": [
             {
-              "title": "Testing",
-              "text": "CI runs pytest, Ruff, and npm ci in web/js (.github/workflows/pytest.yml), plus comfy-test on push/PR to main / master. Locally: uv sync --extra dev, then uv run pytest, uv run ruff check ., and optionally cd web/js && npm ci. See docs/Testing.md for details, comfy-test.toml, and AGENTS.md for agent/contributor workflow (including headless pytest notes).",
-              "url": "https://github.com/antoinebou12/ComfyUI-UML/blob/1f1411580e0db67efd7a4ad669e42ba8677f546a/README.md#L76",
-              "file": "README.md"
-            },
-            {
               "title": "Development",
               "text": "To run linting and formatting on commit (JSON and Python):\n1. Install dev dependencies: pip install -e \".[dev]\" or uv sync --extra dev.\n2. Install pre-commit hooks: pre-commit install.\nPre-commit will format JSON (key order preserved) and run Ruff (lint + format) on Python. To run on all files: pre-commit run --all-files.",
               "url": "https://github.com/antoinebou12/ComfyUI-UML/blob/1f1411580e0db67efd7a4ad669e42ba8677f546a/README.md#L80",
               "file": "README.md"
-            },
-            {
-              "title": "Contributing",
-              "text": "See CONTRIBUTORS.md for dev setup, tests, and dependency automation (Dependabot / Renovate). For AI assistants and deeper change workflow (ordered checklist, Context7 for libraries), see AGENTS.md.",
-              "url": "https://github.com/antoinebou12/ComfyUI-UML/blob/1f1411580e0db67efd7a4ad669e42ba8677f546a/README.md#L109",
-              "file": "README.md"
-            },
-            {
-              "title": "Contributing to ComfyUI-UML",
-              "text": "Thanks for helping improve ComfyUI-UML.",
-              "url": "https://github.com/antoinebou12/ComfyUI-UML/blob/1f1411580e0db67efd7a4ad669e42ba8677f546a/CONTRIBUTORS.md#L1",
-              "file": "CONTRIBUTORS.md"
             }
           ]
         }
@@ -855,22 +746,10 @@
           ],
           "entries": [
             {
-              "title": "Contributing to Dimension",
-              "text": "Thanks for your interest in contributing. This project hosts mathlib, a Rust linear algebra library.",
-              "url": "https://github.com/antoinebou12/Dimension/blob/5281d0932aa99ea0d2c43e64c388b9256c75b126/CONTRIBUTING.md#L1",
-              "file": "CONTRIBUTING.md"
-            },
-            {
               "title": "Development workflow",
               "text": "1. Fork and clone the repository.\n2. Create a branch for your change (e.g. fix/svd-edge-case, feat/sparse-format).\n3. Make your changes in mathlib/. Keep formatting and style consistent with the existing codebase.\n4. Run tests and lints:\n5. Submit a pull request with a clear description of the change and why it’s needed.",
               "url": "https://github.com/antoinebou12/Dimension/blob/5281d0932aa99ea0d2c43e64c388b9256c75b126/CONTRIBUTING.md#L16",
               "file": "CONTRIBUTING.md"
-            },
-            {
-              "title": "E2E tests (Playwright)",
-              "text": "Browser end-to-end tests for WASM demos. Requires Node.js and Playwright browsers.",
-              "url": "https://github.com/antoinebou12/Dimension/blob/5281d0932aa99ea0d2c43e64c388b9256c75b126/e2e/README.md#L1",
-              "file": "e2e/README.md"
             },
             {
               "title": "What the tests do",
@@ -879,10 +758,16 @@
               "file": "e2e/README.md"
             },
             {
-              "title": "E2E tests (Playwright) (README.md)",
+              "title": "E2E tests (Playwright)",
               "text": "From repo root:",
               "url": "https://github.com/antoinebou12/Dimension/blob/5281d0932aa99ea0d2c43e64c388b9256c75b126/render/demo/README.md#L53",
               "file": "render/demo/README.md"
+            },
+            {
+              "title": "E2E tests (Playwright) (README.md)",
+              "text": "From repo root, run the kinematics-demo e2e tests:\nOr run all WASM e2e tests (render, mathlib, kinematics): just e2e. See e2e/README.md.",
+              "url": "https://github.com/antoinebou12/Dimension/blob/5281d0932aa99ea0d2c43e64c388b9256c75b126/kinematics/demo/README.md#L35",
+              "file": "kinematics/demo/README.md"
             }
           ]
         }
@@ -1168,21 +1053,6 @@
               "file": "README.md"
             }
           ]
-        },
-        {
-          "id": "contributing",
-          "title": [
-            "Development and contributions",
-            "Développement et contributions"
-          ],
-          "entries": [
-            {
-              "title": "Contributing",
-              "text": "To contribute, fork the repository and create a pull request with your changes.",
-              "url": "https://github.com/antoinebou12/bloc/blob/6c83c217d541b632fdb0b8acc998c37e6f910075/README.md#L76",
-              "file": "README.md"
-            }
-          ]
         }
       ],
       "documents": [
@@ -1298,12 +1168,6 @@
               "file": "docs/README.md"
             },
             {
-              "title": "Setup Guide",
-              "text": "This section covers the initial setup and installation of the CV/resume website project.",
-              "url": "https://github.com/antoinebou12/CV/blob/2fdf469a3056498868554d59661713206d435b7b/docs/setup/README.md#L1",
-              "file": "docs/setup/README.md"
-            },
-            {
               "title": "Configuration",
               "text": "The following table lists the configurable parameters and their default values:\n| Parameter | Description | Default |\n|-----------|-------------|---------|\n| namespace.name | Namespace name | cv-stack |\n| namespace.create | Create namespace | true |\n| cvSite.enabled | Enable CV site | true |\n| cvSite.replicas | Number of CV site replicas | 2 |\n| cvSite.image.repository | CV site image repository | nginx |\n| cvSite.image.tag | CV site image tag | alpine |\n| linktreeSite.enabled | Enable linktree site | true |\n| linktreeSite.replicas | Number of linktree site replicas | 2 |\n| linktreeSite.image.repository | Linktree site image repository | nginx |\n| linktreeSite.image.tag | Linktree site image tag | alpine |\n| traefik.enabled | Enable Traefik | true |\n| traefik.replicas | Number of Traefik replicas | 1 |\n| traefik.image.repository | Traefik image repository | traefik |\n| traefik.image.tag…",
               "url": "https://github.com/antoinebou12/CV/blob/2fdf469a3056498868554d59661713206d435b7b/helm/cv-stack/README.md#L24",
@@ -1349,9 +1213,9 @@
               "file": "docs/README.md"
             },
             {
-              "title": "Deployment Guide",
-              "text": "This section covers deploying the CV/resume website to various platforms and environments.",
-              "url": "https://github.com/antoinebou12/CV/blob/2fdf469a3056498868554d59661713206d435b7b/docs/deployment/README.md#L1",
+              "title": "Deployment Workflow",
+              "text": "1. Make changes to website files\n2. Test locally (see Local Development)\n3. Commit and push to repository\n4. Monitor deployment (GitHub Actions or deployment logs)\n5. Verify the deployed site",
+              "url": "https://github.com/antoinebou12/CV/blob/2fdf469a3056498868554d59661713206d435b7b/docs/deployment/README.md#L38",
               "file": "docs/deployment/README.md"
             }
           ]
@@ -1363,12 +1227,6 @@
             "Développement et contributions"
           ],
           "entries": [
-            {
-              "title": "🤝 Contributing",
-              "text": "This is a personal CV/resume project. For suggestions or improvements, please open an issue or submit a pull request.",
-              "url": "https://github.com/antoinebou12/CV/blob/2fdf469a3056498868554d59661713206d435b7b/README.md#L297",
-              "file": "README.md"
-            },
             {
               "title": "[Development](./development/README.md)",
               "text": "Development workflows, processes, and best practices.\n- CV Compilation - LaTeX CV compilation process\n- GitHub Actions - GitHub Actions workflows\n- Hugo blog (Paper theme) - Header, menus, i18n, baseURL, mobile menu, dark mode",
@@ -1388,9 +1246,15 @@
               "file": "docs/setup/README.md"
             },
             {
-              "title": "Development Guide",
-              "text": "Development workflows, processes, and best practices for the CV/resume website project.",
-              "url": "https://github.com/antoinebou12/CV/blob/2fdf469a3056498868554d59661713206d435b7b/docs/development/README.md#L1",
+              "title": "HTML Website Development",
+              "text": "1. Edit files: Modify index-en.html (English), index-fr.html (French), or linktree/index.html\n2. Test locally: Use local HTTP server (see Local Development)\n3. Commit changes: git add . && git commit -m \"Update resume\"\n4. Push: git push (triggers GitHub Actions)",
+              "url": "https://github.com/antoinebou12/CV/blob/2fdf469a3056498868554d59661713206d435b7b/docs/development/README.md#L14",
+              "file": "docs/development/README.md"
+            },
+            {
+              "title": "LaTeX CV Development",
+              "text": "1. Edit LaTeX files: Modify files in cv-en/ (English) or cv-fr/ (French) directory\n2. Compile locally: Use XeLaTeX or Docker\n3. Review PDF: Check cv.pdf output\n4. Commit changes: Push to trigger auto-compilation\nSee CV Compilation for detailed instructions.",
+              "url": "https://github.com/antoinebou12/CV/blob/2fdf469a3056498868554d59661713206d435b7b/docs/development/README.md#L21",
               "file": "docs/development/README.md"
             }
           ]
@@ -1627,12 +1491,6 @@
           ],
           "entries": [
             {
-              "title": "Contributing to UML-MCP",
-              "text": "Thank you for considering contributing. This document explains how to set up your environment, run tests, and submit changes.",
-              "url": "https://github.com/antoinebou12/uml-mcp/blob/ebaeac6eb6737639cd1fd5e92967408309a9a64d/CONTRIBUTING.md#L1",
-              "file": "CONTRIBUTING.md"
-            },
-            {
               "title": "Running tests",
               "text": "With coverage:\nBlack-box tests of the stdio server (real transport, YAML suites, no network) run with\nMCP Rig:\nSee tests/mcp-rig/README.md for the suites, tags and how to\nupdate snapshots.",
               "url": "https://github.com/antoinebou12/uml-mcp/blob/ebaeac6eb6737639cd1fd5e92967408309a9a64d/CONTRIBUTING.md#L62",
@@ -1825,9 +1683,9 @@
               "file": "src/PACKAGE_README.md"
             },
             {
-              "title": "Installation (PACKAGE_README_NET6.md)",
-              "text": "This stack references Sentry (6.3.2). See the Sentry .NET Quick Start. This sink calls SentrySdk.Init when you configure WriteTo.Sentry with a DSN; avoid duplicate in-process initialization.",
-              "url": "https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/blob/d0b5c252b942f61f097feccef10ac2d2b43aad7b/src/PACKAGE_README_NET6.md#L20",
+              "title": "Getting started (PACKAGE_README_NET6.md)",
+              "text": "Minimal JSON configuration (replace YOUR_SENTRY_DSN):\nMore examples: README — Getting Started.",
+              "url": "https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/blob/d0b5c252b942f61f097feccef10ac2d2b43aad7b/src/PACKAGE_README_NET6.md#L34",
               "file": "src/PACKAGE_README_NET6.md"
             }
           ]
@@ -1844,24 +1702,6 @@
               "text": "A Serilog sink for Sentry that simplifies error and log management in your applications.\nBased on serilog-contrib/serilog-sinks-sentry",
               "url": "https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/blob/d0b5c252b942f61f097feccef10ac2d2b43aad7b/README.md#L1",
               "file": "README.md"
-            },
-            {
-              "title": "Sentry SDK",
-              "text": "Reference for the Sentry .NET SDK SentryOptions (this package references Sentry 6.3.2). The This sink column describes how each member relates to WriteTo.Sentry in this library.",
-              "url": "https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/blob/d0b5c252b942f61f097feccef10ac2d2b43aad7b/README.md#L235",
-              "file": "README.md"
-            },
-            {
-              "title": "Contributing to Serilog.Sinks.SentrySDK",
-              "text": "Thank you for helping improve this project. This document describes how we work on GitHub and what we expect in contributions.",
-              "url": "https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/blob/d0b5c252b942f61f097feccef10ac2d2b43aad7b/CONTRIBUTING.md#L1",
-              "file": "CONTRIBUTING.md"
-            },
-            {
-              "title": "Serilog.Sinks.SentrySDK (PACKAGE_README.md)",
-              "text": "A Serilog sink for Sentry that simplifies error and log management in your applications. It builds on the Sentry .NET SDK and official Serilog integration.\nBased on serilog-contrib/serilog-sinks-sentry",
-              "url": "https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/blob/d0b5c252b942f61f097feccef10ac2d2b43aad7b/src/PACKAGE_README.md#L1",
-              "file": "src/PACKAGE_README.md"
             },
             {
               "title": "Sentry SDK options vs this sink",
@@ -1986,12 +1826,6 @@
           ],
           "entries": [
             {
-              "title": "Requirements",
-              "text": "- Node.js ≥ 22 (see .nvmrc and engines in package.json). Match your Vercel project Node version to your environment.",
-              "url": "https://github.com/antoinebou12/kroki-playground/blob/8def712a64de0f9badb65f2e1a3bb855aeb25523/README.md#L15",
-              "file": "README.md"
-            },
-            {
               "title": "Prerequisites",
               "text": "- Node.js 22.x (see .nvmrc and package.json engines).\n- Optional: Dev Containers or GitHub Codespaces using .devcontainer/devcontainer.json for a consistent environment (Node 22, npm install on container create).",
               "url": "https://github.com/antoinebou12/kroki-playground/blob/8def712a64de0f9badb65f2e1a3bb855aeb25523/CONTRIBUTING.md#L5",
@@ -2016,42 +1850,6 @@
               "title": "Environment variables (CONTRIBUTING.md)",
               "text": "| Variable | Where | Description |\n| -------- | ----- | ----------- |\nCreate a .env file locally when you need non-default Kroki URLs or other local-only settings. Never commit secrets; .env is gitignored.",
               "url": "https://github.com/antoinebou12/kroki-playground/blob/8def712a64de0f9badb65f2e1a3bb855aeb25523/CONTRIBUTING.md#L21",
-              "file": "CONTRIBUTING.md"
-            }
-          ]
-        },
-        {
-          "id": "operations",
-          "title": [
-            "Operations and troubleshooting",
-            "Exploitation et dépannage"
-          ],
-          "entries": [
-            {
-              "title": "Deployment (Vercel)",
-              "text": "The repo includes vercel.json with the Next.js framework preset and npm install / npm run build so Vercel uses the same install and build as local. Import the project in Vercel, set Node.js to match .nvmrc (22.x), and add KROKI_BASE_URL / NEXT_PUBLIC_KROKI_BASE_URL in Project → Settings → Environment Variables if you use a private Kroki instance.",
-              "url": "https://github.com/antoinebou12/kroki-playground/blob/8def712a64de0f9badb65f2e1a3bb855aeb25523/README.md#L47",
-              "file": "README.md"
-            }
-          ]
-        },
-        {
-          "id": "contributing",
-          "title": [
-            "Development and contributions",
-            "Développement et contributions"
-          ],
-          "entries": [
-            {
-              "title": "Contributing",
-              "text": "See CONTRIBUTING.md. Report security vulnerabilities per SECURITY.md.",
-              "url": "https://github.com/antoinebou12/kroki-playground/blob/8def712a64de0f9badb65f2e1a3bb855aeb25523/README.md#L51",
-              "file": "README.md"
-            },
-            {
-              "title": "Contributing (CONTRIBUTING.md)",
-              "text": "Thank you for helping improve Kroki Playground. This document describes how to set up the project, what to run before opening a pull request, and how we use issues and linking.",
-              "url": "https://github.com/antoinebou12/kroki-playground/blob/8def712a64de0f9badb65f2e1a3bb855aeb25523/CONTRIBUTING.md#L1",
               "file": "CONTRIBUTING.md"
             }
           ]
@@ -2147,12 +1945,6 @@
               "text": "Activate the venv (Windows PowerShell):\nActivate the venv (macOS / Linux):\nInstall dependencies and run the API:\nEquivalent one-liner after activation:\n---",
               "url": "https://github.com/antoinebou12/D2COpenAIPlugin/blob/7d15ee155d5f392b1d90192dc2e21ec479a6291a/README.md#L48",
               "file": "README.md"
-            },
-            {
-              "title": "Installation",
-              "text": "To install, run the following command:",
-              "url": "https://github.com/antoinebou12/D2COpenAIPlugin/blob/7d15ee155d5f392b1d90192dc2e21ec479a6291a/plantuml/README.md#L9",
-              "file": "plantuml/README.md"
             }
           ]
         },
@@ -2266,18 +2058,6 @@
               "file": "docs/NRO_INSTALL.md"
             },
             {
-              "title": "Install",
-              "text": "Use a file from a GitHub Release or from dist/nro after a local Switch build.",
-              "url": "https://github.com/antoinebou12/Artemis-Switch/blob/33e6854781a47e86ae349e0a7646ff00bd924ddd/docs/source/install.md#L1",
-              "file": "docs/source/install.md"
-            },
-            {
-              "title": "Easy install",
-              "text": "Extract Artemis-Switch-SD.zip to the root of the Switch SD card. That ZIP is only the ready-to-copy layout:",
-              "url": "https://github.com/antoinebou12/Artemis-Switch/blob/33e6854781a47e86ae349e0a7646ff00bd924ddd/docs/source/install.md#L5",
-              "file": "docs/source/install.md"
-            },
-            {
               "title": "Manual install",
               "text": "Copy Artemis-Switch.nro to:",
               "url": "https://github.com/antoinebou12/Artemis-Switch/blob/33e6854781a47e86ae349e0a7646ff00bd924ddd/docs/source/install.md#L13",
@@ -2292,12 +2072,6 @@
             "Configuration et utilisation"
           ],
           "entries": [
-            {
-              "title": "Recommended host and clients",
-              "text": "Hosts and clients are separate. Pick a server on the PC, then a client on each device. Artemis uses Moonlight/GameStream for pairing and streaming; host administration stays in the selected host's own web UI.",
-              "url": "https://github.com/antoinebou12/Artemis-Switch/blob/33e6854781a47e86ae349e0a7646ff00bd924ddd/README.md#L65",
-              "file": "README.md"
-            },
             {
               "title": "Client (device)",
               "text": "| Client | Device | Notes |\n|---|---|---|\n| Artemis Switch (this app) | Nintendo Switch | Moonlight-Switch fork with FSR/RCAS, stream profiles, and Switch presentation. |\n| Artemide | Android | Highly recommended on Android: ultra-low latency (ULL), direct presentation, built-in FSR upscaling. FSR Performance / Balanced / Quality presets inspired this fork. |\n| Artemis (Moonlight Noir) | Android | Apollo’s companion client (virtual display / host UX inspiration). |\n| Moonlight | PC, Android, iOS, … | Official clients. |\n| Moonlight V+ | Android | Alternative Android fork (frame-gen and extra host tools). |\nWhy this stack: Vibeshine, Vibepollo, Apollo, or GameStream-enabled Punktfunk on the PC plus Artemide on Android (and Artemis Switch on the docked/handheld Switch) is the closest to a console-like session: the host manages display behavior, while the client stays low-latency and can…",
@@ -2573,12 +2347,6 @@
           ],
           "entries": [
             {
-              "title": "Updating",
-              "text": "Replace sm64coopdx.nro, icon.jpg, and lang/ with the files from the new distribution. Keep your private baserom.us.z64, mods, saves, configuration, and logs.",
-              "url": "https://github.com/antoinebou12/sm64coopdx-switch-N3DS/blob/567fd71a962d44e006461f3085a3a7ca3a063eb4/docs/SWITCH_INSTALL.md#L38",
-              "file": "docs/SWITCH_INSTALL.md"
-            },
-            {
               "title": "Troubleshooting and logs",
               "text": "- If startup reports a missing or invalid ROM, verify its filename, region, and SHA-1.\n- If the game freezes or runs out of memory, confirm it was launched in full application mode rather than Album/applet mode.\n- Private-lobby passwords use the in-game Switch keypad; that flow should not open the native software keyboard.\n- Switch public discovery uses the Android lobby list. It will not show lobbies published only in the desktop namespace.\n- If a particular server rejects the Switch build, share switch-coopnet-identity.txt with that server's operator; do not replace the genuine hash with another executable's identity.\n- Runtime diagnostics are written under switch/sm64coopdx/logs/, including startup.log, coopnet.log, checkpoints, and exception.log.\nWhen sharing diagnostics, remove lobby passwords, TURN credentials, and other private information first.",
               "url": "https://github.com/antoinebou12/sm64coopdx-switch-N3DS/blob/567fd71a962d44e006461f3085a3a7ca3a063eb4/docs/SWITCH_INSTALL.md#L42",
@@ -2803,21 +2571,6 @@
       "stars": 0,
       "recorded": "2026-10-24",
       "chapters": [
-        {
-          "id": "setup",
-          "title": [
-            "Prerequisites and first run",
-            "Prérequis et premier essai"
-          ],
-          "entries": [
-            {
-              "title": "Native devkitPro installation",
-              "text": "The same CMake commands work from a configured devkitA64/devkitPro environment:",
-              "url": "https://github.com/antoinebou12/switch-wifi/blob/8ff883f6925c37b14b9683f8b933a9403654d08d/README.md#L145",
-              "file": "README.md"
-            }
-          ]
-        },
         {
           "id": "configuration",
           "title": [
@@ -3060,27 +2813,6 @@
               "file": "readme.md"
             }
           ]
-        },
-        {
-          "id": "contributing",
-          "title": [
-            "Development and contributions",
-            "Développement et contributions"
-          ],
-          "entries": [
-            {
-              "title": "Contributing",
-              "text": "We welcome contributions! If you have suggestions for improvements or find a bug, please feel free to fork the repository, make your changes, and submit a pull request.",
-              "url": "https://github.com/antoinebou12/ESP32-7SEG/blob/6cac20eed8dc6293d011a0c8a8341654e0870b80/README.md#L39",
-              "file": "README.md"
-            },
-            {
-              "title": "Contributing (readme.md)",
-              "text": "Contributions to improve the project are welcome. Please feel free to fork the repository and submit pull requests.",
-              "url": "https://github.com/antoinebou12/ESP32-7SEG/blob/6cac20eed8dc6293d011a0c8a8341654e0870b80/readme.md#L46",
-              "file": "readme.md"
-            }
-          ]
         }
       ],
       "documents": [
@@ -3160,27 +2892,6 @@
               "text": "To run the test, you will need the following software installed on your system:\n- X server\n- Python 3\n- GTK 3\n- ImageJ (for displaying images with a 10-bit color depth)\n- ImageIO (for reading image files)\nYou can install these packages on Ubuntu or Debian-based systems by running the following command:",
               "url": "https://github.com/antoinebou12/HDR-10bpp-Display-Test/blob/9c72e072cdcae0c7d922f502049b6a155fa2daed/README.md#L7",
               "file": "README.md"
-            },
-            {
-              "title": "Installing",
-              "text": "To install ImageIO, you can use pip:",
-              "url": "https://github.com/antoinebou12/HDR-10bpp-Display-Test/blob/9c72e072cdcae0c7d922f502049b6a155fa2daed/README.md#L23",
-              "file": "README.md"
-            }
-          ]
-        },
-        {
-          "id": "operations",
-          "title": [
-            "Operations and troubleshooting",
-            "Exploitation et dépannage"
-          ],
-          "entries": [
-            {
-              "title": "Troubleshooting",
-              "text": "If the X server does not start with a color depth of 30, try starting it with a color depth of 24:",
-              "url": "https://github.com/antoinebou12/HDR-10bpp-Display-Test/blob/9c72e072cdcae0c7d922f502049b6a155fa2daed/README.md#L81",
-              "file": "README.md"
             }
           ]
         },
@@ -3191,12 +2902,6 @@
             "Développement et contributions"
           ],
           "entries": [
-            {
-              "title": "HDR-10bpp-Display-Test",
-              "text": "This is a simple test to verify the HDR 4K display on Linux using a color depth of 10 bits per channel. The test requires an HDR 4K display and a Linux environment with the X server installed.",
-              "url": "https://github.com/antoinebou12/HDR-10bpp-Display-Test/blob/9c72e072cdcae0c7d922f502049b6a155fa2daed/README.md#L1",
-              "file": "README.md"
-            },
             {
               "title": "Running the test",
               "text": "To run the test, follow these steps:\n1. Clone the repository:\n2. Navigate to the project directory:\n3. Stop the display manager and X server:\n4. Start the X server with a color depth of 30:\n5. If the X server was started successfully, the output of the following command should indicate a depth of 30:\n6. Launch the viewer application:\n7. The viewer window will open. To display an image, run the following command:\n8. The image should be displayed in the viewer window. Verify that the image is displayed correctly and that the colors are accurate.",
@@ -3513,12 +3218,6 @@
           ],
           "entries": [
             {
-              "title": "Quick start (uv)",
-              "text": "Install dev tools: uv sync --extra dev",
-              "url": "https://github.com/antoinebou12/GreenScreenVideotoAlphaPNGs/blob/b487e51f3c702aee2b21f0149727c3cb2708f09a/README.md#L14",
-              "file": "README.md"
-            },
-            {
               "title": "Prerequisites",
               "text": "- Python 3.12+ (repo pins .python-version to 3.12 for uv).\n- ffmpeg on PATH for fast frame extract and for gif --fast-ffmpeg / video. A fallback binary can come from imageio-ffmpeg if PATH has no ffmpeg.",
               "url": "https://github.com/antoinebou12/GreenScreenVideotoAlphaPNGs/blob/b487e51f3c702aee2b21f0149727c3cb2708f09a/README.md#L58",
@@ -3677,23 +3376,7 @@
       "license": "MIT",
       "stars": 59,
       "recorded": "2026-10-24",
-      "chapters": [
-        {
-          "id": "setup",
-          "title": [
-            "Prerequisites and first run",
-            "Prérequis et premier essai"
-          ],
-          "entries": [
-            {
-              "title": "Retroarch Web with Installed Games",
-              "text": "This repository provides a self-hosted RetroArch web player with a collection of games for NES, SNES, Genesis, and Gameboy. Run the Docker image to quickly set up and host your own RetroArch web player and enjoy classic games on your browser.",
-              "url": "https://github.com/antoinebou12/retroarch-web-games/blob/71b41f91e252873023336b14d4582aa1ac5e2b44/README.md#L1",
-              "file": "README.md"
-            }
-          ]
-        }
-      ],
+      "chapters": [],
       "documents": [
         {
           "path": "README.md",
@@ -3762,7 +3445,7 @@
           ],
           "entries": [
             {
-              "title": "Testing",
+              "title": "Testing (README.md)",
               "text": "$ bash --login -c rvm use 2.2>/dev/null 2>&1; rails server -p 8080 -b 0.0.0.0\n$ redis-server\nmade with cloud9 IDE",
               "url": "https://github.com/antoinebou12/linkshare/blob/2e223f99a50c07f3e60377f6c3252051b815c468/README.md#L16",
               "file": "README.md"
@@ -3846,30 +3529,9 @@
           "entries": [
             {
               "title": "Usage",
-              "text": "Here are some examples of how you can use the MarketWatch class:",
-              "url": "https://github.com/antoinebou12/marketwatch/blob/9a8bd76c464501f249aff141f1e105e7345155c6/README.md#L47",
-              "file": "README.md"
-            },
-            {
-              "title": "Usage (getting-started.md)",
               "text": "First, you need to create an account on MarketWatch and then create a virtual game.\nOnce you have created a game, you will be able to get the game's id from its URL, which will be used throughout the library.",
               "url": "https://github.com/antoinebou12/marketwatch/blob/9a8bd76c464501f249aff141f1e105e7345155c6/docs/getting-started.md#L11",
               "file": "docs/getting-started.md"
-            }
-          ]
-        },
-        {
-          "id": "contributing",
-          "title": [
-            "Development and contributions",
-            "Développement et contributions"
-          ],
-          "entries": [
-            {
-              "title": "Contributing",
-              "text": "Contributions are welcome. Please open an issue or submit a pull request.",
-              "url": "https://github.com/antoinebou12/marketwatch/blob/9a8bd76c464501f249aff141f1e105e7345155c6/README.md#L169",
-              "file": "README.md"
             }
           ]
         }
@@ -3943,23 +3605,7 @@
       "license": "MIT",
       "stars": 0,
       "recorded": "2026-10-24",
-      "chapters": [
-        {
-          "id": "contributing",
-          "title": [
-            "Development and contributions",
-            "Développement et contributions"
-          ],
-          "entries": [
-            {
-              "title": "Nova Backtest",
-              "text": "NovaLabs backtest is a Python library for backtesting algorithmic trading strategies. It aims to facilitate the development of algorithmic trading on the crypto market by downloading historical data prices on the biggest centralized exchanges (Binance, Bybit, OKX, KuCoin & more) and simulates the trades of a given strategy throughout past years. It returns a bunch of statistics, giving a strong evaluation of your strategies performances.",
-              "url": "https://github.com/antoinebou12/nova-backtest/blob/dda19e6e09bdd59dd483a964f2e47085d2a1bdef/README.md#L1",
-              "file": "README.md"
-            }
-          ]
-        }
-      ],
+      "chapters": [],
       "documents": [
         {
           "path": "README.md",
@@ -4247,19 +3893,13 @@
               "file": "README.md"
             },
             {
-              "title": "Installation",
-              "text": "Copy this folder to /custom_components/renpho/.",
-              "url": "https://github.com/antoinebou12/hass_renpho/blob/b38c9dfa5416e5c1d09619d963b7bfaac238494b/README.md#L48",
-              "file": "README.md"
-            },
-            {
               "title": "Prerequisites (README.md)",
-              "text": "1. You must have a Renpho account. If you don't have one, you can create one here.\n2. You must have a Renpho scale. If you don't have one, you can purchase one here.\n3. You must have the Renpho app installed on your mobile device. You can download it here for Android and here for iOS.\n4. You must have Home Assistant installed and running.\n5. You must have the Home Assistant Community Store (HACS) installed and running.\n6. Visual Studio Code is recommended for editing the files.",
+              "text": "1. You must have a Renpho account. If you don't have one, you can create one here.\n4. You must have Home Assistant installed and running.\n6. Visual Studio Code is recommended for editing the files.",
               "url": "https://github.com/antoinebou12/hass_renpho/blob/b38c9dfa5416e5c1d09619d963b7bfaac238494b/docs/README.md#L23",
               "file": "docs/README.md"
             },
             {
-              "title": "Installation (README.md)",
+              "title": "Installation",
               "text": "1. Copy this folder to /custom_components/hass_renpho/.\n2. Add the necessary configuration to your configuration.yaml file.",
               "url": "https://github.com/antoinebou12/hass_renpho/blob/b38c9dfa5416e5c1d09619d963b7bfaac238494b/docs/README.md#L212",
               "file": "docs/README.md"
@@ -4281,26 +3921,26 @@
             },
             {
               "title": "Configuration (README.md)",
-              "text": "Add the following entry in your configuration.yaml:\nThen add the sensor platform:",
+              "text": "Then add the sensor platform:",
               "url": "https://github.com/antoinebou12/hass_renpho/blob/b38c9dfa5416e5c1d09619d963b7bfaac238494b/docs/README.md#L217",
               "file": "docs/README.md"
             },
             {
               "title": "Parameters",
-              "text": "None",
-              "url": "https://github.com/antoinebou12/hass_renpho/blob/b38c9dfa5416e5c1d09619d963b7bfaac238494b/docs/README.md#L246",
+              "text": "- metric (str): The metric to fetch (e.g., 'bodyfat', 'water').\n- user_id (str, optional): The user ID for whom the metric should be fetched. Defaults to the object's user_id if not provided.",
+              "url": "https://github.com/antoinebou12/hass_renpho/blob/b38c9dfa5416e5c1d09619d963b7bfaac238494b/docs/README.md#L303",
               "file": "docs/README.md"
             },
             {
               "title": "Parameters (README.md)",
-              "text": "- metric (str): The specific metric to retrieve (e.g., 'weight', 'bmi').",
-              "url": "https://github.com/antoinebou12/hass_renpho/blob/b38c9dfa5416e5c1d09619d963b7bfaac238494b/docs/README.md#L288",
+              "text": "- app_id: Application identifier (fixed as \"Renpho\").\n- email: User's email address for Renpho account.\n- password: Encrypted password for the Renpho account.",
+              "url": "https://github.com/antoinebou12/hass_renpho/blob/b38c9dfa5416e5c1d09619d963b7bfaac238494b/docs/README.md#L359",
               "file": "docs/README.md"
             },
             {
               "title": "Parameters (docs/README.md)",
-              "text": "- metric (str): The metric to fetch (e.g., 'bodyfat', 'water').\n- user_id (str, optional): The user ID for whom the metric should be fetched. Defaults to the object's user_id if not provided.",
-              "url": "https://github.com/antoinebou12/hass_renpho/blob/b38c9dfa5416e5c1d09619d963b7bfaac238494b/docs/README.md#L303",
+              "text": "- locale: Language/locale setting, usually \"en\".\n- terminal_user_session_key: Session key obtained from authentication.",
+              "url": "https://github.com/antoinebou12/hass_renpho/blob/b38c9dfa5416e5c1d09619d963b7bfaac238494b/docs/README.md#L389",
               "file": "docs/README.md"
             }
           ]
@@ -4314,18 +3954,6 @@
           "entries": [
             {
               "title": "API Documentation",
-              "text": "The RenphoWeight class is the core of this integration, providing methods to interact with the Renpho API. Below are detailed explanations of the methods available in this class.",
-              "url": "https://github.com/antoinebou12/hass_renpho/blob/b38c9dfa5416e5c1d09619d963b7bfaac238494b/docs/README.md#L236",
-              "file": "docs/README.md"
-            },
-            {
-              "title": "API endpoints",
-              "text": "This document describes the API endpoints and methods utilized by the RenphoWeight class in the Home Assistant custom component for Renpho weight scales. It outlines the endpoints, expected parameters, and returned data.\n---",
-              "url": "https://github.com/antoinebou12/hass_renpho/blob/b38c9dfa5416e5c1d09619d963b7bfaac238494b/docs/README.md#L341",
-              "file": "docs/README.md"
-            },
-            {
-              "title": "API Documentation (README.md)",
               "text": "Endpoint: /api/v3/users/sign_in.json\nMethod: POST\nParameters:\n- app_id: Application identifier.\n- secure_flag: Indicates secure login.\n- email: User's email address.\n- password: User's password.",
               "url": "https://github.com/antoinebou12/hass_renpho/blob/b38c9dfa5416e5c1d09619d963b7bfaac238494b/docs/README.md#L651",
               "file": "docs/README.md"
@@ -4460,12 +4088,6 @@
           ],
           "entries": [
             {
-              "title": "Build from source and contributing",
-              "text": "Please, refer to our Documentation pages: docs.hydralauncher.gg",
-              "url": "https://github.com/antoinebou12/hydra/blob/e769e3b398c039a9e3d9977dbb1e5aa70776732e/README.md#L28",
-              "file": "README.md"
-            },
-            {
               "title": "Local development requirements",
               "text": "- Node.js + Yarn\n- Python 3.9+ with pip install -r requirements.txt\n- Rust toolchain (for hydra-native)\nAfter installing dependencies, postinstall now builds the Rust native addon automatically (hydra-native/hydra-native.node).\nPackaging scripts (yarn build:win, yarn build:mac, yarn build:linux, yarn build:unpack) now run yarn build:python-rpc automatically.",
               "url": "https://github.com/antoinebou12/hydra/blob/e769e3b398c039a9e3d9977dbb1e5aa70776732e/README.md#L32",
@@ -4574,6 +4196,12 @@
               "text": "This project is open to contributors! Contributions can come in the form of feature requests, bug fixes, documentation, tutorials, and the like. We highly recommend filing an Issue first before submitting a Pull Request.\nSimply fork this repository and make a Pull Request! We would appreciate:\n* Implementation of new features\n* Bug Reports\n* Documentation\n* Testing",
               "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/README.md#L132",
               "file": "README.md"
+            },
+            {
+              "title": "Contributing (PYPI_README.md)",
+              "text": "* Implementation of new features\n* Bug Reports\n* Documentation\n* Testing",
+              "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/docs/PYPI_README.md#L44",
+              "file": "docs/PYPI_README.md"
             },
             {
               "title": "Contributing (CONTRIBUTING.md)",
@@ -4765,23 +4393,7 @@
       "license": null,
       "stars": 0,
       "recorded": "2026-10-24",
-      "chapters": [
-        {
-          "id": "setup",
-          "title": [
-            "Prerequisites and first run",
-            "Prérequis et premier essai"
-          ],
-          "entries": [
-            {
-              "title": "Submission Requirements",
-              "text": "Participants must submit a Model class with a predict() function that takes a text description as input and returns SVG code.",
-              "url": "https://github.com/antoinebou12/LLM2SVG/blob/a8337761b49bbdcbac24f58c6adc5f17d1ac2a07/README.md#L19",
-              "file": "README.md"
-            }
-          ]
-        }
-      ],
+      "chapters": [],
       "documents": [
         {
           "path": "README.md",
@@ -4870,21 +4482,6 @@
           ]
         },
         {
-          "id": "api",
-          "title": [
-            "API and integration",
-            "API et intégration"
-          ],
-          "entries": [
-            {
-              "title": "Endpoint Overview",
-              "text": "There is currently one main route in the API:",
-              "url": "https://github.com/antoinebou12/Maestro/blob/6dca488e6e0e6bc444d3e57d6d3d62bad4ca4783/backend/README.md#L11",
-              "file": "backend/README.md"
-            }
-          ]
-        },
-        {
           "id": "operations",
           "title": [
             "Operations and troubleshooting",
@@ -4892,7 +4489,7 @@
           ],
           "entries": [
             {
-              "title": "Deployment",
+              "title": "Deployment (README.md)",
               "text": "To run locally a docker-compose\nTo build docker's image move to the root (where the Dockerfile is) and use :\nWhen you have a docker's image, you can run it with the command :\nNote : To deploy the application, you must install Docker before hand.\nyou can also used an image already build on the offical Docker repo with the command  :\nif you want to update this image, you can use the commands :\nNote : You need to be a member of the organization to push a new images.",
               "url": "https://github.com/antoinebou12/Maestro/blob/6dca488e6e0e6bc444d3e57d6d3d62bad4ca4783/README.md#L68",
               "file": "README.md"
@@ -4911,12 +4508,6 @@
               "text": "To run the tests suites go into the backend repository and run the command\nIt is important to note that the python's tests will be executed with the gradle command",
               "url": "https://github.com/antoinebou12/Maestro/blob/6dca488e6e0e6bc444d3e57d6d3d62bad4ca4783/README.md#L61",
               "file": "README.md"
-            },
-            {
-              "title": "npm test",
-              "text": "Launches the test runner in the interactive watch mode.",
-              "url": "https://github.com/antoinebou12/Maestro/blob/6dca488e6e0e6bc444d3e57d6d3d62bad4ca4783/maestro-app/README.md#L15",
-              "file": "maestro-app/README.md"
             }
           ]
         }
@@ -5017,21 +4608,6 @@
               "title": "Usage",
               "text": "1. Navigate to the cloned/downloaded directory.\n2. Customize the configuration files in the config directory to your needs.\n3. Run the following command to start the containers:\n4. Access the web interfaces for the services by navigating to the URLs mentioned below.",
               "url": "https://github.com/antoinebou12/MediaBoxDockerCompose/blob/57d930a836819f7fd3a3421ee5ece5efe3e41778/README.md#L58",
-              "file": "README.md"
-            }
-          ]
-        },
-        {
-          "id": "contributing",
-          "title": [
-            "Development and contributions",
-            "Développement et contributions"
-          ],
-          "entries": [
-            {
-              "title": "Contributing",
-              "text": "Pull requests and suggestions are welcome. For major changes, please open an issue first to discuss what you would like to change.",
-              "url": "https://github.com/antoinebou12/MediaBoxDockerCompose/blob/57d930a836819f7fd3a3421ee5ece5efe3e41778/README.md#L128",
               "file": "README.md"
             }
           ]
@@ -5239,24 +4815,6 @@
           ],
           "entries": [
             {
-              "title": "Docker Installation Guide",
-              "text": "This guide provides instructions for installing Docker, Docker Desktop, and Docker Compose on various operating systems.",
-              "url": "https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/scripts/README.md#L1",
-              "file": "scripts/README.md"
-            },
-            {
-              "title": "Prerequisites",
-              "text": "Before installing Docker, ensure your system meets the following requirements:",
-              "url": "https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/scripts/README.md#L18",
-              "file": "scripts/README.md"
-            },
-            {
-              "title": "Installing Docker Compose",
-              "text": "Docker Compose is included with Docker Desktop. For Linux without Docker Desktop:",
-              "url": "https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/scripts/README.md#L85",
-              "file": "scripts/README.md"
-            },
-            {
               "title": "Installing Docker Desktop",
               "text": "1. Create and verify your Docker account first at Docker Hub\n2. Download Docker Desktop for your platform:\n- Windows\n- macOS\n- Linux\n3. Install and launch the application\n4. Sign in with your Docker account when prompted",
               "url": "https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/scripts/README.md#L94",
@@ -5267,6 +4825,12 @@
               "text": "Use our automated installation script for Ubuntu/Debian systems:\nThe script will:\n- Install Docker Engine and Docker Compose\n- Optionally install Docker Desktop\n- Add your user to the docker group\n- Remind you about creating and verifying your Docker account\nRemember: Docker requires a Docker account for using Docker Desktop and Docker Hub features. Make sure to create an account at Docker Hub and verify your email before using Docker Desktop.",
               "url": "https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/scripts/README.md#L129",
               "file": "scripts/README.md"
+            },
+            {
+              "title": "Prerequisites",
+              "text": "For Azure deployment, ensure you have:\n- An Azure account with an App Service created.\n- The following secrets added to the GitHub repository:\n- AZUREAPPSERVICE_CLIENTID\n- AZUREAPPSERVICE_TENANTID\n- AZUREAPPSERVICE_SUBSCRIPTIONID",
+              "url": "https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/.github/workflows/README.md#L10",
+              "file": ".github/workflows/README.md"
             }
           ]
         },
@@ -5294,18 +4858,6 @@
               "text": "| id | username | email       | password | role   | created_at          | updated_at          |\n|----|----------|-------------|----------|--------|---------------------|---------------------|\n| 1  | alice    | alice@a.com | pass123  | client | 2023-01-01 00:00:00 | 2023-01-01 00:00:00 |\n| 2  | bob      | bob@b.com   | pass456  | client | 2023-02-01 00:00:00 | 2023-02-01 00:00:00 |\n| 3  | carol    | carol@c.com | pass789  | admin  | 2023-03-01 00:00:00 | 2023-03-01 00:00:00 |",
               "url": "https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/db/README.md#L69",
               "file": "db/README.md"
-            },
-            {
-              "title": "Utilisation de Variables d'Environnement",
-              "text": "Les variables d'environnement sont utiles pour stocker des informations sensibles comme les identifiants de base de données.",
-              "url": "https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/api/README.md#L161",
-              "file": "api/README.md"
-            },
-            {
-              "title": "Exemple d'Utilisation",
-              "text": "Cela permet de séparer les configurations sensibles du code source.",
-              "url": "https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/api/README.md#L167",
-              "file": "api/README.md"
             }
           ]
         },
@@ -5332,28 +4884,10 @@
           ],
           "entries": [
             {
-              "title": "4. UPDATE",
-              "text": "Met à jour des données existantes dans une table.",
-              "url": "https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/db/README.md#L47",
-              "file": "db/README.md"
-            },
-            {
               "title": "Troubleshooting",
               "text": "1. Permission denied error:\n2. Docker daemon not running:\n3. WSL 2 issues on Windows:\n- Enable WSL 2 in Windows features\n- Update WSL 2 kernel with: wsl --update",
               "url": "https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/scripts/README.md#L112",
               "file": "scripts/README.md"
-            },
-            {
-              "title": "Workflow 1: Deploy PHP App to Azure Web App",
-              "text": "This workflow builds and deploys a PHP application to an Azure Web App.",
-              "url": "https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/.github/workflows/README.md#L19",
-              "file": ".github/workflows/README.md"
-            },
-            {
-              "title": "Workflow 2: Deploy Static Content to GitHub Pages",
-              "text": "This workflow deploys static content to GitHub Pages.",
-              "url": "https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/.github/workflows/README.md#L53",
-              "file": ".github/workflows/README.md"
             }
           ]
         }

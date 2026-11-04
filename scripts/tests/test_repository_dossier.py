@@ -274,6 +274,17 @@ def test_generated_code_and_workflow_expressions_are_left_out():
     assert dossier.workflow_jobs("jobs:\n  build:\n    name: ${{ matrix.name }}\n")[0]["title"] == "build"
 
 
+def test_rows_with_the_same_list_are_merged():
+    rows = [
+        {"name": "UserCreate", "fields": ["email", "name", "role"]},
+        {"name": "UserUpdate", "fields": ["email", "name", "role"]},
+        {"name": "Token", "fields": ["value"]},
+        {"name": "Session", "fields": ["value"]},
+    ]
+    merged = dossier.merge_same(rows, lambda e: tuple(e["fields"]) if len(e["fields"]) > 2 else None)
+    assert [(r["name"], r.get("also")) for r in merged] == [("UserCreate", ["UserUpdate"]), ("Token", None), ("Session", None)]
+
+
 def test_deploy_workflows_share_one_hosting_chip():
     texts = {f".github/workflows/{n}.yml": "jobs:\n  go:\n    steps:\n      - run: gh release create\n" for n in ("ci", "release")}
     hosting = dossier.build_services(ANALYSIS, texts, [], list(texts))["hosting"]

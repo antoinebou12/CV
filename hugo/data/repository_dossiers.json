@@ -5194,9 +5194,9 @@
             "url": "https://github.com/antoinebou12/Artemis-Switch/blob/33e6854781a47e86ae349e0a7646ff00bd924ddd/lib/switch/include/libavutil/dovi_meta.h#L296"
           }
         ],
-        "total": 436,
+        "total": 420,
         "by_kind": {
-          "struct": 436
+          "struct": 420
         },
         "diagram": "classDiagram\n  direction LR\n  class E0[\"AVCodec\"] {\n    +char name\n    +char long_name\n    +enum type\n    +enum id\n    +int capabilities\n    +uint8_t max_lowres\n  }\n  class E1[\"AVCodecContext\"] {\n    +AVClass av_class\n    +int log_level_offset\n    +enum codec_type\n    +struct codec\n    +enum codec_id\n    +unsigned codec_tag\n  }\n  class E2[\"AVCodecDescriptor\"] {\n    +enum id\n    +enum type\n    +char name\n    +char long_name\n    +int props\n    +NULL\n  }\n  class E3[\"AVCodecParserContext\"] {\n    +void priv_data\n    +struct parser\n    +int64_t frame_offset\n    +int64_t cur_offset\n    +int64_t next_frame_offset\n    +int pict_type\n  }\n  class E4[\"AVDOVIColorMetadata\"] {\n    +uint8_t dm_metadata_id\n    +uint8_t scene_refresh_flag\n    +AVRational ycc_to_rgb_matrix\n    +AVRational ycc_to_rgb_offset\n    +AVRational rgb_to_lms_matrix\n    +uint16_t signal_eotf\n  }\n  class E5[\"AVDOVIDataMapping\"] {\n    +uint8_t vdr_rpu_id\n    +uint8_t mapping_color_space\n    +uint8_t mapping_chroma_format_idc\n    +AVDOVIReshapingCurve curves\n    +enum nlq_method_idc\n    +uint32_t num_x_partitions\n  }\n  class E6[\"AVDOVIDecoderConfigurationRecord\"] {\n    +uint8_t dv_version_major\n    +uint8_t dv_version_minor\n    +uint8_t dv_profile\n    +uint8_t dv_level\n    +uint8_t rpu_present_flag\n    +uint8_t el_present_flag\n  }\n  class E7[\"AVDOVIDmData\"] {\n    +uint8_t level\n    +AVDOVIDmLevel1 l1\n    +AVDOVIDmLevel2 l2\n    +AVDOVIDmLevel3 l3\n    +AVDOVIDmLevel4 l4\n    +AVDOVIDmLevel5 l5\n  }\n  class E8[\"AVDOVIDmLevel1\"] {\n    +uint16_t min_pq\n    +uint16_t max_pq\n    +uint16_t avg_pq\n    +uint16_t target_max_pq\n    +uint16_t trim_slope\n    +uint16_t trim_offset\n  }\n  class E9[\"AVDOVIDmLevel10\"] {\n    +uint8_t target_display_index\n    +uint16_t target_max_pq\n    +uint16_t target_min_pq\n    +uint8_t target_primary_index\n    +AVColorPrimariesDesc target_display_primaries\n    +uint8_t content_type\n  }\n  E1 --> E0 : codec\n  E7 --> E8 : l1\n"
       },
@@ -14449,22 +14449,10 @@
             ],
             "file": "src/tenants/model.rs",
             "line": 136,
-            "url": "https://github.com/antoinebou12/DasherControl/blob/d5e4b5af44ce8a19025fd41569978f9a3b1b910d/src/tenants/model.rs#L136"
-          },
-          {
-            "name": "RegisterTenantNoRole",
-            "kind": "record",
-            "fields": [
-              "email",
-              "name",
-              "username",
-              "role",
-              "password",
-              "password_confirmation"
-            ],
-            "file": "src/tenants/model.rs",
-            "line": 126,
-            "url": "https://github.com/antoinebou12/DasherControl/blob/d5e4b5af44ce8a19025fd41569978f9a3b1b910d/src/tenants/model.rs#L126"
+            "url": "https://github.com/antoinebou12/DasherControl/blob/d5e4b5af44ce8a19025fd41569978f9a3b1b910d/src/tenants/model.rs#L136",
+            "also": [
+              "RegisterTenantNoRole"
+            ]
           },
           {
             "name": "Workspace",
@@ -14477,20 +14465,10 @@
             ],
             "file": "src/workspaces/model.rs",
             "line": 102,
-            "url": "https://github.com/antoinebou12/DasherControl/blob/d5e4b5af44ce8a19025fd41569978f9a3b1b910d/src/workspaces/model.rs#L102"
-          },
-          {
-            "name": "WorkspaceWithApplets",
-            "kind": "record",
-            "fields": [
-              "id",
-              "display_order",
-              "name",
-              "tenant_id"
-            ],
-            "file": "src/workspaces/model.rs",
-            "line": 118,
-            "url": "https://github.com/antoinebou12/DasherControl/blob/d5e4b5af44ce8a19025fd41569978f9a3b1b910d/src/workspaces/model.rs#L118"
+            "url": "https://github.com/antoinebou12/DasherControl/blob/d5e4b5af44ce8a19025fd41569978f9a3b1b910d/src/workspaces/model.rs#L102",
+            "also": [
+              "WorkspaceWithApplets"
+            ]
           },
           {
             "name": "AuthTenant",
@@ -14526,15 +14504,42 @@
             ],
             "file": "src/workspaces/model.rs",
             "line": 111,
-            "url": "https://github.com/antoinebou12/DasherControl/blob/d5e4b5af44ce8a19025fd41569978f9a3b1b910d/src/workspaces/model.rs#L111"
+            "url": "https://github.com/antoinebou12/DasherControl/blob/d5e4b5af44ce8a19025fd41569978f9a3b1b910d/src/workspaces/model.rs#L111",
+            "also": [
+              "NewWorkspaceWithApplets"
+            ]
+          },
+          {
+            "name": "WorkspaceNoTenantWithApplets",
+            "kind": "record",
+            "fields": [
+              "id",
+              "display_order",
+              "name"
+            ],
+            "file": "src/workspaces/model.rs",
+            "line": 142,
+            "url": "https://github.com/antoinebou12/DasherControl/blob/d5e4b5af44ce8a19025fd41569978f9a3b1b910d/src/workspaces/model.rs#L142"
+          },
+          {
+            "name": "CustomResponse",
+            "kind": "record",
+            "fields": [
+              "status_code",
+              "message",
+              "data"
+            ],
+            "file": "src/tenants/token.rs",
+            "line": 117,
+            "url": "https://github.com/antoinebou12/DasherControl/blob/d5e4b5af44ce8a19025fd41569978f9a3b1b910d/src/tenants/token.rs#L117"
           }
         ],
-        "total": 27,
+        "total": 24,
         "by_kind": {
-          "record": 26,
+          "record": 23,
           "enum": 1
         },
-        "diagram": "classDiagram\n  direction LR\n  class E0[\"Applet\"] {\n    +i32 id\n    +String name\n    +i32 position_x\n    +i32 position_y\n    +i32 width\n    +i32 height\n  }\n  class E1[\"Tenant\"] {\n    +i32 id\n    +String email\n    +String name\n    +String username\n    +String password\n    +String role\n  }\n  class E2[\"NewApplet\"] {\n    +String name\n    +i32 position_x\n    +i32 position_y\n    +i32 width\n    +i32 height\n    +bool editable\n  }\n  class E3[\"Claims\"] {\n    +i64 iat\n    +i32 sub\n    +i64 exp\n    +String xsrf_token\n    +String email\n    +String username\n  }\n  class E4[\"NewTenant\"] {\n    +String email\n    +String name\n    +String username\n    +String password\n    +String role\n    +NaiveDateTime created_at\n  }\n  class E5[\"NewAppletNoWorkspace\"] {\n    +String name\n    +i32 position_x\n    +i32 position_y\n    +i32 width\n    +i32 height\n    +bool editable\n  }\n  class E6[\"RegisterTenant\"] {\n    +String email\n    +String name\n    +String username\n    +String role\n    +String password\n    +String password_confirmation\n  }\n  class E7[\"RegisterTenantNoRole\"] {\n    +String email\n    +String name\n    +String username\n    +String role\n    +String password\n    +String password_confirmation\n  }\n  class E8[\"Workspace\"] {\n    +i32 id\n    +i32 display_order\n    +String name\n    +i32 tenant_id\n  }\n  class E9[\"WorkspaceWithApplets\"] {\n    +i32 id\n    +i32 display_order\n    +String name\n    +i32 tenant_id\n  }\n"
+        "diagram": "classDiagram\n  direction LR\n  class E0[\"Applet\"] {\n    +i32 id\n    +String name\n    +i32 position_x\n    +i32 position_y\n    +i32 width\n    +i32 height\n  }\n  class E1[\"Tenant\"] {\n    +i32 id\n    +String email\n    +String name\n    +String username\n    +String password\n    +String role\n  }\n  class E2[\"NewApplet\"] {\n    +String name\n    +i32 position_x\n    +i32 position_y\n    +i32 width\n    +i32 height\n    +bool editable\n  }\n  class E3[\"Claims\"] {\n    +i64 iat\n    +i32 sub\n    +i64 exp\n    +String xsrf_token\n    +String email\n    +String username\n  }\n  class E4[\"NewTenant\"] {\n    +String email\n    +String name\n    +String username\n    +String password\n    +String role\n    +NaiveDateTime created_at\n  }\n  class E5[\"NewAppletNoWorkspace\"] {\n    +String name\n    +i32 position_x\n    +i32 position_y\n    +i32 width\n    +i32 height\n    +bool editable\n  }\n  class E6[\"RegisterTenant\"] {\n    +String email\n    +String name\n    +String username\n    +String role\n    +String password\n    +String password_confirmation\n  }\n  class E7[\"Workspace\"] {\n    +i32 id\n    +i32 display_order\n    +String name\n    +i32 tenant_id\n  }\n  class E8[\"AuthTenant\"] {\n    +String email\n    +String username\n    +String password\n  }\n  class E9[\"Container\"] {\n    +i32 id\n    +String name\n    +i32 tenant_id\n  }\n"
       },
       "database": {
         "engines": [
@@ -16599,7 +16604,10 @@
             ],
             "file": "physics/src/state.rs",
             "line": 21,
-            "url": "https://github.com/antoinebou12/Dimension/blob/5281d0932aa99ea0d2c43e64c388b9256c75b126/physics/src/state.rs#L21"
+            "url": "https://github.com/antoinebou12/Dimension/blob/5281d0932aa99ea0d2c43e64c388b9256c75b126/physics/src/state.rs#L21",
+            "also": [
+              "RigidBilateralSolver"
+            ]
           },
           {
             "name": "RigidBody",
@@ -16650,7 +16658,10 @@
             ],
             "file": "render/src/backend/camera.rs",
             "line": 42,
-            "url": "https://github.com/antoinebou12/Dimension/blob/5281d0932aa99ea0d2c43e64c388b9256c75b126/render/src/backend/camera.rs#L42"
+            "url": "https://github.com/antoinebou12/Dimension/blob/5281d0932aa99ea0d2c43e64c388b9256c75b126/render/src/backend/camera.rs#L42",
+            "also": [
+              "Projection"
+            ]
           },
           {
             "name": "GizmoDragState",
@@ -16800,10 +16811,10 @@
             "url": "https://github.com/antoinebou12/Dimension/blob/5281d0932aa99ea0d2c43e64c388b9256c75b126/physics/src/body_constraint.rs#L18"
           }
         ],
-        "total": 247,
+        "total": 225,
         "by_kind": {
-          "record": 188,
-          "enum": 59
+          "record": 179,
+          "enum": 46
         },
         "diagram": "classDiagram\n  direction LR\n  class E0[\"DualQuat4f\"] {\n    +f32 real_w\n    +f32 real_x\n    +f32 real_y\n    +f32 real_z\n    +f32 dual_w\n    +f32 dual_x\n  }\n  class E1[\"PhysicsConfig\"] {\n    +f32 dt\n    +u32 substeps\n    +u32 solver_iterations\n    +u32 stabilization_iterations\n    +f32 sor_omega\n    +f32 sleep_threshold\n  }\n  class E2[\"RigidBody\"] {\n    +x\n    +v\n    +f32 inv_mass\n    +q\n    +omega\n    +inv_inertia\n  }\n  class E3[\"RigidContactConstraint\"] {\n    +usize body_a\n    +usize body_b\n    +r_a\n    +r_b\n    +normal\n    +tangent1\n  }\n  class E4[\"Camera\"] {\n    +f32 width\n    +f32 height\n    +Projection projection\n    +f32 near\n    +f32 far\n    +f32 orbit_yaw\n  }\n  class E5[\"GizmoDragState\"] {\n    +EntityId entity_id\n    +GizmoAxis axis\n    +GizmoMode mode\n    +start_screen\n    +start_world_pos\n    +start_plane_hit\n  }\n  class E6[\"Material\"] {\n    +String name\n    +ka\n    +kd\n    +ks\n    +ke\n    +f32 ns\n  }\n  class E7[\"SlicePlaneUniforms\"] {\n    +view_matrix\n    +proj_matrix\n    +object_matrix\n    +f32 length_scale\n    +f32 transparency\n    +_pad\n  }\n  class E8[\"Theme\"] {\n    +Color panel_bg\n    +Color panel_border\n    +Color title_bar\n    +Color button_bg\n    +Color button_hover\n    +Color button_pressed\n  }\n  class E9[\"Framebuffer\"] {\n    +Texture texture\n    +TextureView view\n    +Texture depth_texture\n    +TextureView depth_view\n    +u32 width\n    +u32 height\n  }\n"
       },
@@ -20645,7 +20656,10 @@
             "function_count": 4,
             "file": "src/inject/inject_github.js",
             "line": null,
-            "url": "https://github.com/antoinebou12/GithubSimpleFileDownloader/blob/dfdd7966db41841e272eddfeefe80332feab161d/src/inject/inject_github.js"
+            "url": "https://github.com/antoinebou12/GithubSimpleFileDownloader/blob/dfdd7966db41841e272eddfeefe80332feab161d/src/inject/inject_github.js",
+            "also": [
+              "src/inject/inject_gitlab.js"
+            ]
           },
           {
             "functions": [
@@ -20657,18 +20671,6 @@
             "file": "src/inject/inject_bitbucket.js",
             "line": null,
             "url": "https://github.com/antoinebou12/GithubSimpleFileDownloader/blob/dfdd7966db41841e272eddfeefe80332feab161d/src/inject/inject_bitbucket.js"
-          },
-          {
-            "functions": [
-              "getRawLink",
-              "fetchDownloadLink",
-              "getFileURLDocument",
-              "changeFileSize"
-            ],
-            "function_count": 4,
-            "file": "src/inject/inject_gitlab.js",
-            "line": null,
-            "url": "https://github.com/antoinebou12/GithubSimpleFileDownloader/blob/dfdd7966db41841e272eddfeefe80332feab161d/src/inject/inject_gitlab.js"
           }
         ]
       },
@@ -24388,7 +24390,10 @@
             ],
             "file": "native/hydra-native/src/cloud_save/local_snapshot/types.rs",
             "line": 76,
-            "url": "https://github.com/antoinebou12/hydra/blob/e769e3b398c039a9e3d9977dbb1e5aa70776732e/native/hydra-native/src/cloud_save/local_snapshot/types.rs#L76"
+            "url": "https://github.com/antoinebou12/hydra/blob/e769e3b398c039a9e3d9977dbb1e5aa70776732e/native/hydra-native/src/cloud_save/local_snapshot/types.rs#L76",
+            "also": [
+              "LocalGameSnapshotSourceFile"
+            ]
           },
           {
             "name": "CatalogueSearchPayload",
@@ -24544,10 +24549,10 @@
             "url": "https://github.com/antoinebou12/hydra/blob/e769e3b398c039a9e3d9977dbb1e5aa70776732e/src/types/index.ts#L495"
           }
         ],
-        "total": 1101,
+        "total": 1057,
         "by_kind": {
-          "record": 1098,
-          "enum": 3
+          "record": 1055,
+          "enum": 2
         },
         "diagram": "classDiagram\n  direction LR\n  class E0[\"ArtworkItem\"] {\n    +number id\n    +number score\n    +string url\n    +string thumb\n    +number width\n    +number height\n  }\n  class E1[\"BigPictureCloudSaveContextValue\"] {\n    +CloudSaveOverview overview\n    +boolean isRefreshing\n    +boolean isSyncing\n    +boolean hasError\n    +CloudSaveSyncProgressPayload progress\n    +boolean canUseCloudSaves\n  }\n  class E2[\"BigPictureCloudSaveCustomPathModalProps\"] {\n    +CloudSaveCustomPathApproval approval\n    +boolean isSelecting\n    +boolean isConfirming\n    +boolean isFileExplorerVisible\n    +string errorMessage\n    +onOpenFileExplorer\n  }\n  class E3[\"BigPictureCloudSavePanelProps\"] {\n    +boolean showLaunchConflictWarning\n    +boolean stealFocusOnActionAppear\n    +CloudSaveOverview overview\n    +boolean isLoading\n    +boolean isSyncing\n    +boolean isGameRunning\n  }\n  class E4[\"BuiltLocalSaveFile\"] {\n    +String variant_id\n    +String rule_id\n    +String raw_path\n    +String relative_path\n    +String absolute_path\n    +String hash\n  }\n  class E5[\"CatalogueSearchPayload\"] {\n    +string title\n    +sortOrder\n    +string downloadSourceFingerprints\n    +number tags\n    +string publishers\n    +string genres\n  }\n  class E6[\"CloudSaveCustomPathApproval\"] {\n    +string id\n    +CloudSaveGameId gameId\n    +purpose\n    +string rawPath\n    +string suggestedPath\n    +string selectedPath\n  }\n  class E7[\"CloudSaveMergeResult\"] {\n    +SnapshotVariant variants\n    +SnapshotFile files\n    +CloudSaveMergeConflict conflicts\n    +string restoreEntryIds\n    +string deleteRemoteEntryIds\n    +string deleteLocalEntryIds\n  }\n  class E8[\"CloudSaveOverview\"] {\n    +localSnapshotSummary\n    +string updatedAt\n    +number totalSizeBytes\n    +boolean isAutomaticSyncEnabled\n    +CloudSaveSyncAction suggestedAction\n    +number discoveredVariantCount\n  }\n  class E9[\"CloudSavePathContext\"] {\n    +platform\n    +string homeDir\n    +string documentsDir\n    +string appDataDir\n    +string executablePath\n    +string winePrefixPath\n  }\n  E1 --> E8 : overview\n  E2 --> E6 : approval\n  E3 --> E8 : overview\n"
       },
@@ -26333,7 +26338,10 @@
             "method_count": 18,
             "file": "src/ipc/broad_phase/lbvh.hpp",
             "line": 11,
-            "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/src/ipc/broad_phase/lbvh.hpp#L11"
+            "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/src/ipc/broad_phase/lbvh.hpp#L11",
+            "also": [
+              "HashGrid"
+            ]
           },
           {
             "name": "BroadPhase",
@@ -26370,23 +26378,6 @@
             "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/src/ipc/candidates/candidates.hpp#L17"
           },
           {
-            "name": "HashGrid",
-            "kind": "class",
-            "layer": "core",
-            "methods": [
-              "name",
-              "clear",
-              "detect_vertex_vertex_candidates",
-              "detect_edge_vertex_candidates",
-              "detect_edge_edge_candidates",
-              "detect_face_vertex_candidates"
-            ],
-            "method_count": 14,
-            "file": "src/ipc/broad_phase/hash_grid.hpp",
-            "line": 28,
-            "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/src/ipc/broad_phase/hash_grid.hpp#L28"
-          },
-          {
             "name": "SweepAndPrune",
             "kind": "class",
             "layer": "core",
@@ -26401,7 +26392,11 @@
             "method_count": 14,
             "file": "src/ipc/broad_phase/sweep_and_prune.hpp",
             "line": 8,
-            "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/src/ipc/broad_phase/sweep_and_prune.hpp#L8"
+            "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/src/ipc/broad_phase/sweep_and_prune.hpp#L8",
+            "also": [
+              "SpatialHash",
+              "PyBroadPhase"
+            ]
           },
           {
             "name": "Edge3",
@@ -26419,6 +26414,23 @@
             "file": "src/ipc/smooth_contact/primitives/edge3.hpp",
             "line": 8,
             "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/src/ipc/smooth_contact/primitives/edge3.hpp#L8"
+          },
+          {
+            "name": "Impl",
+            "kind": "struct",
+            "layer": "core",
+            "methods": [
+              "fill_voxel_to_primitives",
+              "clear",
+              "is_vertex_index",
+              "is_edge_index",
+              "is_triangle_index",
+              "to_edge_index"
+            ],
+            "method_count": 13,
+            "file": "src/ipc/broad_phase/details/spatial_hash_impl.hpp",
+            "line": 6,
+            "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/src/ipc/broad_phase/details/spatial_hash_impl.hpp#L6"
           }
         ],
         "files": []
@@ -31812,7 +31824,10 @@
             "method_count": 20,
             "file": "novalabs-backtest/clients/oanda.py",
             "line": 12,
-            "url": "https://github.com/antoinebou12/nova-backtest/blob/dda19e6e09bdd59dd483a964f2e47085d2a1bdef/novalabs-backtest/clients/oanda.py#L12"
+            "url": "https://github.com/antoinebou12/nova-backtest/blob/dda19e6e09bdd59dd483a964f2e47085d2a1bdef/novalabs-backtest/clients/oanda.py#L12",
+            "also": [
+              "Kucoin"
+            ]
           },
           {
             "name": "Binance",
@@ -31934,21 +31949,20 @@
             "url": "https://github.com/antoinebou12/nova-backtest/blob/dda19e6e09bdd59dd483a964f2e47085d2a1bdef/novalabs-backtest/clients/client_interface.py#L5"
           },
           {
-            "name": "Kucoin",
+            "name": "MEXC",
             "kind": "class",
             "layer": "infrastructure",
             "methods": [
               "_send_request",
               "get_server_time",
               "get_pairs_info",
-              "_get_candles",
-              "_get_earliest_timestamp",
-              "_format_data"
+              "get_account_info",
+              "_get_candles"
             ],
-            "method_count": 8,
-            "file": "novalabs-backtest/clients/kucoin.py",
-            "line": 15,
-            "url": "https://github.com/antoinebou12/nova-backtest/blob/dda19e6e09bdd59dd483a964f2e47085d2a1bdef/novalabs-backtest/clients/kucoin.py#L15"
+            "method_count": 5,
+            "file": "novalabs-backtest/clients/mexc.py",
+            "line": 12,
+            "url": "https://github.com/antoinebou12/nova-backtest/blob/dda19e6e09bdd59dd483a964f2e47085d2a1bdef/novalabs-backtest/clients/mexc.py#L12"
           }
         ],
         "files": []
@@ -33017,24 +33031,10 @@
             ],
             "file": "api/config.py",
             "line": 139,
-            "url": "https://github.com/antoinebou12/novatorem/blob/5496fe08e19da0da1042236b2600e77b6df39f5d/api/config.py#L139"
-          },
-          {
-            "name": "SVGConfig",
-            "kind": "dataclass",
-            "fields": [
-              "width",
-              "height",
-              "album_art_size",
-              "border_radius",
-              "widget_padding_top",
-              "widget_padding_right",
-              "widget_padding_bottom",
-              "widget_padding_left"
-            ],
-            "file": "api/config.py",
-            "line": 67,
-            "url": "https://github.com/antoinebou12/novatorem/blob/5496fe08e19da0da1042236b2600e77b6df39f5d/api/config.py#L67"
+            "url": "https://github.com/antoinebou12/novatorem/blob/5496fe08e19da0da1042236b2600e77b6df39f5d/api/config.py#L139",
+            "also": [
+              "SVGConfig"
+            ]
           },
           {
             "name": "TrackInfo",
@@ -33125,11 +33125,11 @@
             "url": "https://github.com/antoinebou12/novatorem/blob/5496fe08e19da0da1042236b2600e77b6df39f5d/api/config.py#L239"
           }
         ],
-        "total": 8,
+        "total": 7,
         "by_kind": {
-          "dataclass": 8
+          "dataclass": 7
         },
-        "diagram": "classDiagram\n  direction LR\n  class E0[\"CompactSVGConfig\"] {\n    +int width\n    +int height\n    +int album_art_size\n    +int border_radius\n    +int widget_padding_top\n    +int widget_padding_right\n  }\n  class E1[\"SVGConfig\"] {\n    +int width\n    +int height\n    +int album_art_size\n    +int border_radius\n    +int widget_padding_top\n    +int widget_padding_right\n  }\n  class E2[\"TrackInfo\"] {\n    +bool is_playing\n    +str track_name\n    +str artist_name\n    +str album_name\n    +str album_art_url\n    +str track_url\n  }\n  class E3[\"SpotifyConfig\"] {\n    +str client_id\n    +str client_secret\n    +str refresh_token\n    +str token_url\n    +str now_playing_url\n    +str recently_played_url\n  }\n  class E4[\"AudioFeatures\"] {\n    +float tempo\n    +float energy\n    +float danceability\n    +float valence\n    +float loudness\n  }\n  class E5[\"LastFmConfig\"] {\n    +str api_key\n    +str username\n    +str api_url\n    +str deezer_search_url\n    +str placeholder_hash\n  }\n  class E6[\"TemplateConfig\"] {\n    +str config_path\n    +str fallback_theme\n    +str default_theme\n  }\n"
+        "diagram": "classDiagram\n  direction LR\n  class E0[\"CompactSVGConfig\"] {\n    +int width\n    +int height\n    +int album_art_size\n    +int border_radius\n    +int widget_padding_top\n    +int widget_padding_right\n  }\n  class E1[\"TrackInfo\"] {\n    +bool is_playing\n    +str track_name\n    +str artist_name\n    +str album_name\n    +str album_art_url\n    +str track_url\n  }\n  class E2[\"SpotifyConfig\"] {\n    +str client_id\n    +str client_secret\n    +str refresh_token\n    +str token_url\n    +str now_playing_url\n    +str recently_played_url\n  }\n  class E3[\"AudioFeatures\"] {\n    +float tempo\n    +float energy\n    +float danceability\n    +float valence\n    +float loudness\n  }\n  class E4[\"LastFmConfig\"] {\n    +str api_key\n    +str username\n    +str api_url\n    +str deezer_search_url\n    +str placeholder_hash\n  }\n  class E5[\"TemplateConfig\"] {\n    +str config_path\n    +str fallback_theme\n    +str default_theme\n  }\n"
       },
       "database": {
         "engines": [],
@@ -40179,7 +40179,10 @@
             "method_count": 13,
             "file": "src/pc/utils/json.hpp",
             "line": 9169,
-            "url": "https://github.com/antoinebou12/sm64coopdx-switch-N3DS/blob/567fd71a962d44e006461f3085a3a7ca3a063eb4/src/pc/utils/json.hpp#L9169"
+            "url": "https://github.com/antoinebou12/sm64coopdx-switch-N3DS/blob/567fd71a962d44e006461f3085a3a7ca3a063eb4/src/pc/utils/json.hpp#L9169",
+            "also": [
+              "json_sax_acceptor"
+            ]
           },
           {
             "name": "Section",
@@ -40490,10 +40493,10 @@
             "url": "https://github.com/antoinebou12/sm64coopdx-switch-N3DS/blob/567fd71a962d44e006461f3085a3a7ca3a063eb4/src/game/game_init.h#L17"
           }
         ],
-        "total": 762,
+        "total": 725,
         "by_kind": {
           "record": 1,
-          "struct": 761
+          "struct": 724
         },
         "diagram": "classDiagram\n  direction LR\n  class E0[\"NroAssetInfo\"] {\n    +int nro_size\n    +int aset_offset\n    +int icon_offset\n    +int icon_size\n    +str icon_sha256\n  }\n  class E1[\"AnimInfo\"] {\n    +struct curAnim\n    +struct prevAnimPtr\n    +s16 animID\n    +s16 prevAnimID\n    +s16 animFrame\n    +s16 prevAnimFrame\n  }\n  class E2[\"Animation\"] {\n    +s16 flags\n    +s16 animYTransDivisor\n    +s16 startFrame\n    +s16 loopStart\n    +s16 loopEnd\n    +s16 unusedBoneCount\n  }\n  class E3[\"AnimationTable\"] {\n    +u32 count\n    +struct anims\n    +uintptr_t _guard1\n    +struct prev\n    +struct next\n    +struct parent\n  }\n  class E4[\"BehaviorDialogs\"] {\n    +enum BobombBuddyBob1Dialog\n    +enum BobombBuddyBob2Dialog\n    +enum BobombBuddyOther1Dialog\n    +enum BobombBuddyOther2Dialog\n    +enum Bowser1DefeatedDialog\n    +enum Bowser1Dialog\n  }\n  class E5[\"BehaviorTrajectories\"] {\n    +Trajectory KoopaBobTrajectory\n    +Trajectory KoopaThiTrajectory\n    +Trajectory UnagiTrajectory\n    +Trajectory Unagi2Trajectory\n    +Trajectory SnowmanHeadTrajectory\n    +Trajectory RacingPenguinTrajectory\n  }\n  class E6[\"BehaviorValues\"] {\n    +f32 KoopaBobAgility\n    +f32 KoopaCatchupAgility\n    +f32 KoopaThiAgility\n    +f32 RacingPenguinBigHeight\n    +f32 RacingPenguinBigRadius\n    +f32 RacingPenguinHeight\n  }\n  class E7[\"CachedChar\"] {\n    +static sDialogOffsetPos\n    +static sDialogRotationPos\n    +static sDialogZoomPos\n    +static sDialogOffset\n    +static sDialogOffsetPrev\n    +static sDialogScale\n  }\n  class E8[\"CameraTrigger\"] {\n    +s8 area\n    +CameraEvent event\n    +s16 centerX\n    +s16 centerY\n    +s16 centerZ\n    +s16 boundsX\n  }\n  class E9[\"ChainSegment\"] {\n    +f32 posX\n    +f32 posY\n    +f32 posZ\n    +s16 pitch\n    +s16 yaw\n    +s16 roll\n  }\n  E1 --> E2 : curAnim\n  E1 --> E2 : prevAnimPtr\n  E3 --> E2 : anims\n"
       },
@@ -46257,14 +46260,17 @@
             ],
             "file": "mcp_core/core/config.py",
             "line": 100,
-            "url": "https://github.com/antoinebou12/uml-mcp/blob/ebaeac6eb6737639cd1fd5e92967408309a9a64d/mcp_core/core/config.py#L100"
+            "url": "https://github.com/antoinebou12/uml-mcp/blob/ebaeac6eb6737639cd1fd5e92967408309a9a64d/mcp_core/core/config.py#L100",
+            "also": [
+              "DiagramTypeInfo"
+            ]
           }
         ],
-        "total": 90,
+        "total": 87,
         "by_kind": {
-          "schema": 20,
-          "dataclass": 36,
-          "record": 30,
+          "schema": 19,
+          "dataclass": 35,
+          "record": 29,
           "enum": 4
         },
         "diagram": "classDiagram\n  direction LR\n  class E0[\"MCPSettings\"] {\n    +str server_name\n    +str display_name\n    +str version\n    +bool read_only\n    +bool memory_only\n    +bool url_only\n  }\n  class E1[\"AguiProtocolRunInput\"] {\n    +str thread_id\n    +str run_id\n    +str parent_run_id\n    +Any state\n    +list messages\n    +list tools\n  }\n  class E2[\"AuthSettings\"] {\n    +Literal mode\n    +str resource_url\n    +bool protect_rest\n    +bool filter_tools_list\n    +Literal preflight\n    +list~str~ algorithms\n  }\n  class E3[\"DiagramResult\"] {\n    +str code\n    +bool success\n    +str diagram_type\n    +str output_format\n    +str url\n    +str playground\n  }\n  class E4[\"ProxySettings\"] {\n    +SecretStr client_secret\n    +str client_certificate_pem\n    +SecretStr client_private_key_pem\n    +str federated_token_file\n    +SecretStr encryption_keys\n    +list~str~ allowed_redirect_uris\n  }\n  class E5[\"ValidationResult\"] {\n    +bool valid\n    +str diagram_type\n    +str backend\n    +list~str~ errors\n    +list~str~ warnings\n    +list~str~ suggestions\n  }\n  class E6[\"AguiRunRequest\"] {\n    +str diagram_type\n    +str code\n    +str output_format\n    +str theme\n    +float scale\n    +str run_id\n  }\n  class E7[\"EntraSettings\"] {\n    +str tenant_id\n    +str client_id\n    +str app_id_uri\n    +Literal cloud\n    +list~str~ token_versions\n    +bool jwks_appid\n  }\n  class E8[\"DiagramRequest\"] {\n    +str lang\n    +str type\n    +str code\n    +str theme\n    +str output_format\n  }\n  class E9[\"GenerateUMLInput\"] {\n    +str diagram_type\n    +str code\n    +str output_dir\n    +str output_format\n    +str theme\n  }\n"

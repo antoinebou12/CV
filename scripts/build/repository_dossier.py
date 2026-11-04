@@ -866,6 +866,21 @@ def unique(items, key):
     return kept
 
 
+def merge_same(items, key, name=lambda x: x["name"]):
+    """Rows with the same visible list (a create/update DTO pair, adapters sharing one interface)
+    become one row; the other names go to "also" so the page shows the list once."""
+    kept, by_key = [], {}
+    for item in items:
+        k = key(item)
+        first = by_key.get(k) if k else None
+        if first is None:
+            by_key[k] = item
+            kept.append(item)
+        elif name(item) != name(first) and name(item) not in first.setdefault("also", []):
+            first["also"].append(name(item))
+    return kept
+
+
 def build_entities(analysis, texts, types):
     order = {"orm": 0, "schema": 1, "dataclass": 2, "record": 3, "enum": 4, "struct": 5}
     found = []
@@ -880,6 +895,7 @@ def build_entities(analysis, texts, types):
         found.append({"name": t["name"], "kind": kind, "fields": [n for n, _ in pairs], "field_types": pairs, **evidence(analysis, t["file"], t["line"])})
     found.sort(key=lambda e: (order[e["kind"]], -len(e["fields"]), layer_of(e["file"]) != "domain", e["name"]))
     found = unique(found, lambda e: (e["name"], tuple(e["fields"])))
+    found = merge_same(found, lambda e: tuple(e["fields"]) if len(e["fields"]) > 2 else None)
     counts = Counter(e["kind"] for e in found)
     items = found[:LIMIT]
     diagram = entity_mermaid(items)
@@ -967,8 +983,10 @@ def build_logic(analysis, texts, types, entity_names):
     ranked = unique(unique(ranked, lambda x: tuple(x[2])), lambda x: x[1]["name"])
     items = [
         {"name": t["name"], "kind": t["kind"], "layer": layer_of(t["file"]), "methods": methods[:6], "method_count": len(methods), **evidence(analysis, t["file"], t["line"])}
-        for _, t, methods in ranked[:10]
+        for _, t, methods in ranked
     ]
+    # Only six methods are shown, so lists that differ further down still read as repeats.
+    items = merge_same(items, lambda x: tuple(x["methods"]))[:10]
     files = []
     if not items:
         sizes = {e["path"]: e.get("size", 0) for e in analysis.get("_tree", [])}
@@ -980,6 +998,7 @@ def build_logic(analysis, texts, types, entity_names):
             functions = re.findall(r"^\s*(?:async\s+)?(?:def|function|fn|func|sub)\s+(\w+)|^(\w+)\s*\(\)\s*\{", texts[path], re.MULTILINE)
             names = [a or b for a, b in functions]
             files.append({"functions": names[:6], "function_count": len(names), **evidence(analysis, path)})
+        files = merge_same(files, lambda f: frozenset(f["functions"]) if len(f["functions"]) > 2 else None, name=lambda f: f["file"])
     return {"types": items, "files": files}
 
 

@@ -76,6 +76,16 @@ def test_document_candidates_exclude_symlinks_and_dependency_trees():
     assert not docs.doc_candidate({**entry, "path": "../README.md"})
 
 
+def test_repeated_paragraphs_and_dossier_headings_are_not_shown_twice():
+    seen = set()
+    first = docs.new_paragraphs("You must have the Renpho app installed on your phone.\npip install renpho", seen)
+    again = docs.new_paragraphs("You must have the Renpho app installed on your phone.\npip install renpho", seen)
+    assert first.startswith("You must") and again == "pip install renpho"
+    assert docs.new_paragraphs("2. You must have the Renpho app installed on your phone.", seen) == ""
+    assert docs.unique_title("Testing", "README.md", set(docs.DOSSIER_HEADINGS)) == "Testing (README.md)"
+    assert docs.unique_title("Usage", "README.md", set(docs.DOSSIER_HEADINGS)) == "Usage"
+
+
 def test_every_repository_has_bilingual_guidance_and_matching_diagram_evidence():
     notes = json.loads(
         (ROOT / "hugo/data/repository_notes.json").read_text(encoding="utf-8")

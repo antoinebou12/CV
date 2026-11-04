@@ -173,6 +173,27 @@ def excerpt(lines):
     return text[:900].rsplit(" ", 1)[0] + "…" if len(text) > 900 else text
 
 
+DOSSIER_HEADINGS = {
+    "layers and modules", "c4 model", "data flow", "public interface", "private interface", "services",
+    "business logic", "database and persistence", "external integrations", "stack and dependencies",
+    "deployment", "monitoring", "security", "testing",
+}
+
+
+def new_paragraphs(text, seen):
+    """Drop lines already shown in an earlier excerpt; short lines such as commands may repeat."""
+    kept = []
+    for line in text.split("\n"):
+        # Two READMEs may number the same item differently ("1." and "2.").
+        normalized = re.sub(r"\W+", " ", re.sub(r"^\s*(?:[-*+]|\d+[.)])\s+", "", line)).strip().lower()
+        if len(normalized.split()) >= 6:
+            if normalized in seen:
+                continue
+            seen.add(normalized)
+        kept.append(line)
+    return "\n".join(kept).strip()
+
+
 def unique_title(title, path, seen):
     """Return the heading, or "heading (FILE.md)" when an earlier document already used it."""
     for candidate in (title, f"{title} ({PurePosixPath(path).name})", f"{title} ({path})"):
@@ -272,7 +293,8 @@ def build(note, offline):
     # The same paragraph often sits in README and CONTRIBUTING or docs/; keep its first copy only.
     seen_text = set()
     # Different documents reuse headings ("Contributing", "Installation"); later ones name their file.
-    seen_titles = set()
+    # The technical dossier on the same page already uses its own section headings.
+    seen_titles = set(DOSSIER_HEADINGS)
     for entry in candidates[:24]:
         try:
             text = fetch_blob(note["repo"], commit, entry, offline)
@@ -292,9 +314,9 @@ def build(note, offline):
                     re.search(pattern, section["heading"], re.IGNORECASE)
                     and len(chapters[key]) < 5
                 ):
-                    preview = excerpt(section["lines"])
+                    preview = new_paragraphs(excerpt(section["lines"]), seen_text)
                     normalized = re.sub(r"\W+", " ", preview).strip().lower()
-                    if preview and re.search(r"\w", preview) and normalized not in seen_text:
+                    if len(normalized.split()) >= 3 and normalized not in seen_text:
                         seen_text.add(normalized)
                         chapters[key].append(
                             {

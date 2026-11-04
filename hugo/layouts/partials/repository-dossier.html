@@ -212,13 +212,13 @@
     <div class="tablewrap">
       <table class="repo-permission-table">
         <thead><tr><th scope="col">{{ if $fr }}Entité{{ else }}Entity{{ end }}</th><th scope="col">{{ if $fr }}Nature{{ else }}Kind{{ end }}</th><th scope="col">{{ if $fr }}Premiers champs{{ else }}First fields{{ end }}</th></tr></thead>
-        <tbody>{{ range first 8 . }}{{ template "dossier-entity-row" (dict "e" . "kind" (index (index $entityKinds .kind) $i)) }}{{ end }}</tbody>
+        <tbody>{{ range first 8 . }}{{ template "dossier-entity-row" (dict "e" . "fr" $fr "kind" (index (index $entityKinds .kind) $i)) }}{{ end }}</tbody>
       </table>
     </div>
     {{ with after 8 . }}
     <details class="repo-structure-details">
       <summary>{{ if $fr }}Afficher {{ len . }} entités de plus{{ else }}Show {{ len . }} more entities{{ end }}</summary>
-      <div class="tablewrap"><table class="repo-permission-table"><tbody>{{ range . }}{{ template "dossier-entity-row" (dict "e" . "kind" (index (index $entityKinds .kind) $i)) }}{{ end }}</tbody></table></div>
+      <div class="tablewrap"><table class="repo-permission-table"><tbody>{{ range . }}{{ template "dossier-entity-row" (dict "e" . "fr" $fr "kind" (index (index $entityKinds .kind) $i)) }}{{ end }}</tbody></table></div>
     </details>
     {{ end }}
   </section>
@@ -230,13 +230,13 @@
     {{ with .logic.types }}
     <p class="repo-evidence-label">{{ if $fr }}Une fois écartés le code d’interface et les services et entités ci-dessus, ces classes ont le plus de méthodes.{{ else }}Once UI code and the services and entities above are set aside, these classes have the most methods.{{ end }}</p>
     <dl class="repo-deflist compact">
-      {{ range . }}<div><dt><a href="{{ .url }}"><code>{{ .name }}</code></a> <span class="repo-evidence-label">{{ index (index $layerNames .layer) $i }}, {{ .method_count }} {{ if $fr }}méthodes{{ else }}methods{{ end }}</span></dt><dd><code>{{ delimit .methods ", " }}</code></dd></div>{{ end }}
+      {{ range . }}<div><dt><a href="{{ .url }}"><code>{{ .name }}</code></a> <span class="repo-evidence-label">{{ index (index $layerNames .layer) $i }}, {{ .method_count }} {{ if $fr }}méthodes{{ else }}methods{{ end }}</span>{{ with .also }}<span class="repo-dossier-also">{{ if $fr }}Mêmes méthodes :{{ else }}Same methods:{{ end }} {{ range $k, $n := . }}{{ if $k }}, {{ end }}<code>{{ $n }}</code>{{ end }}</span>{{ end }}</dt><dd><code>{{ delimit .methods ", " }}</code></dd></div>{{ end }}
     </dl>
     {{ end }}
     {{ with .logic.files }}
     <p class="repo-evidence-label">{{ if $fr }}Aucune classe n’a été extraite. Voici les plus gros fichiers source et leurs fonctions.{{ else }}No classes were extracted, so these are the largest source files and their functions.{{ end }}</p>
     <dl class="repo-deflist compact">
-      {{ range . }}<div><dt>{{ partial "repository-evidence.html" . }}</dt><dd>{{ with .functions }}<code>{{ delimit . ", " }}</code>{{ else }}{{ if $fr }}Aucune fonction nommée.{{ else }}No named functions.{{ end }}{{ end }}</dd></div>{{ end }}
+      {{ range . }}<div><dt>{{ partial "repository-evidence.html" . }}{{ with .also }}<span class="repo-dossier-also">{{ if $fr }}Mêmes fonctions dans{{ else }}Same functions in{{ end }} {{ range $k, $n := . }}{{ if $k }}, {{ end }}<code>{{ $n }}</code>{{ end }}</span>{{ end }}</dt><dd>{{ with .functions }}<code>{{ delimit . ", " }}</code>{{ else }}{{ if $fr }}Aucune fonction nommée.{{ else }}No named functions.{{ end }}{{ end }}</dd></div>{{ end }}
     </dl>
     {{ end }}
   </section>
@@ -417,5 +417,5 @@
 {{- end -}}
 
 {{- define "dossier-entity-row" -}}
-<tr><th scope="row"><a href="{{ .e.url }}"><code>{{ .e.name }}</code></a></th><td>{{ .kind }}</td><td>{{ with .e.fields }}<code>{{ delimit . ", " }}</code>{{ end }}</td></tr>
+<tr><th scope="row"><a href="{{ .e.url }}"><code>{{ .e.name }}</code></a>{{ with .e.also }}<span class="repo-dossier-also">{{ if $.fr }}Mêmes champs :{{ else }}Same fields:{{ end }} {{ range $k, $n := . }}{{ if $k }}, {{ end }}<code>{{ $n }}</code>{{ end }}</span>{{ end }}</th><td>{{ .kind }}</td><td>{{ with .e.fields }}<code>{{ delimit . ", " }}</code>{{ end }}</td></tr>
 {{- end -}}
