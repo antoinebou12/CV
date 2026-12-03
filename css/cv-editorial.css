@@ -1113,7 +1113,7 @@ html.dark .certification-cluster .list-group { border-color: var(--editorial-rul
   }
   html.dark .cv-live-widgets-panel {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 12px;
     background: oklch(0.17 0.03 248);
   }
@@ -1126,7 +1126,8 @@ html.dark .certification-cluster .list-group { border-color: var(--editorial-rul
     grid-column: 1 / -1;
     background: linear-gradient(135deg, oklch(0.22 0.05 164), oklch(0.19 0.035 248));
   }
-  html.dark .cv-live-widget--github { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: 10px; }
+  html.dark .cv-live-widget--github { display: grid; grid-template-columns: minmax(0, 495fr) minmax(0, 300fr); gap: 12px; align-items: start; }
+  html.dark .cv-live-widget[data-widget="wakatime"] img { width: 100%; max-width: 640px; height: auto; }
   html.dark .cv-live-widget--github .cv-live-widget-label { grid-column: 1 / -1; margin-bottom: 0; }
   html.dark .cv-live-widget--github img { width: 100%; height: auto; min-width: 0; }
   html.dark .cv-live-widget-label,
@@ -1153,7 +1154,7 @@ html.dark .certification-cluster .list-group { border-color: var(--editorial-rul
   @media (max-width: 620px) {
     html.dark .cv-live-widgets-panel { grid-template-columns: 1fr; }
     html.dark .cv-live-widget[data-widget="spotify"], html.dark .cv-live-widget--github { grid-column: auto; }
-    html.dark .cv-live-widget--github { display: flex; }
+    html.dark .cv-live-widget--github { grid-template-columns: minmax(0, 1fr); }
   }
   .cv-about-page #photo-header { align-items: start; }
   .cv-about-page .aeo-about-intro { max-width: 66ch; margin: 22px 0 0; color: var(--editorial-muted); font-size: 15px; line-height: 1.8; }
