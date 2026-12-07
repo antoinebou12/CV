@@ -24,6 +24,7 @@ Ingénieur plateforme et infographie : livraison en TypeScript, .NET, Java/Kotli
 - Automatiser des processus d’affaires avec SharePoint, TypeScript, C# et .NET
 - Contribuer aux intégrations par API avec Microsoft Graph et aux travaux de migration depuis SnapLogic
 - Préciser les besoins de développement et d’intégration avec une équipe transversale, à partir des besoins d’affaires
+- Extraire les lignes directrices de la documentation existante pour les regrouper dans un référentiel commun, et travailler avec plusieurs équipes sur des refactorisations et des chantiers transversaux, en français comme en anglais
 
 ### Plateformes cloud sécurisées @ IMC2 — Institut multidisciplinaire en cybersécurité et cyberrésilience
 
