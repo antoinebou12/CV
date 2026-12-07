@@ -31,20 +31,6 @@ body.blog-site:has(.repo-directory) :is(.site-header,.site-main,.site-footer) { 
 .repo-directory .repo-feature { min-height:12rem!important; padding:20px!important; border-radius:12px!important; background:var(--panel2)!important; box-shadow:none!important; display:flex!important; flex-direction:column; }
 .repo-directory .repo-feature h3 { font-family:Fraunces,Georgia,serif!important; font-size:clamp(1.35rem,2vw,1.75rem)!important; line-height:1.1!important; }
 .repo-directory .repo-feature-action { margin-top:auto!important; }
-.repo-directory .repo-explorer { margin:0 0 24px!important; padding:0 0 24px!important; gap:12px!important; background:transparent!important; border:0!important; border-bottom:1px solid var(--line); border-radius:0!important; }
-.repo-directory .repo-explorer h2 { margin:0!important; font-size:1rem!important; }
-.repo-directory .repo-explorer-hint { margin:0!important; }
-.repo-directory .repo-explorer-search { min-height:44px!important; padding:8px 12px!important; border-radius:8px!important; background:var(--panel2)!important; font-size:.875rem!important; caret-color:var(--accent); }
-.repo-directory .repo-explorer-search:focus-visible { outline:3px solid var(--accent)!important; outline-offset:3px!important; }
-.repo-directory .repo-explorer-tools { display:flex!important; align-items:end!important; gap:8px!important; margin:0!important; }
-.repo-directory .repo-explorer-tools label { display:grid!important; gap:6px!important; color:var(--muted)!important; font-size:.8rem!important; font-weight:700!important; letter-spacing:.06em!important; text-transform:uppercase!important; }
-.repo-directory .repo-explorer-tools select { min-height:44px; border:1px solid var(--line); border-radius:8px; padding:8px 32px 8px 12px; background:var(--panel); color:var(--text); }
-.repo-directory .repo-explorer-reset { min-height:44px!important; padding:9px 16px!important; border:1px solid var(--accent)!important; border-radius:8px!important; background:var(--accent)!important; color:var(--bg)!important; font-weight:700!important; box-shadow:none!important; }
-.repo-directory .repo-explorer-reset:hover { filter:brightness(1.12); }
-.repo-directory :is(.repo-style-filters,.repo-domain-filters,.repo-origin-filters) { display:flex!important; flex-wrap:wrap!important; gap:6px!important; }
-.repo-directory :is(.repo-style-filters,.repo-domain-filters,.repo-origin-filters) button { border:1px solid var(--line)!important; background:var(--panel2)!important; color:var(--text)!important; font:600 .8rem/1.4 system-ui,sans-serif!important; cursor:pointer; border-radius:8px!important; padding:8px 12px!important; min-height:44px!important; }
-.repo-directory :is(.repo-style-filters,.repo-domain-filters,.repo-origin-filters) button[aria-pressed="true"] { background:var(--accent)!important; color:var(--bg)!important; border-color:var(--accent)!important; }
-.repo-directory [aria-pressed="true"] { background:var(--accent)!important; color:var(--bg)!important; border-color:var(--accent)!important; }
 .repo-directory .repo-card-tags { display:flex!important; flex-wrap:wrap!important; gap:6px!important; margin:14px 0!important; }
 .repo-directory .repo-card-tags > span { display:inline-flex!important; align-items:center; padding:4px 9px!important; border-radius:999px!important; font-size:11px!important; line-height:1.5!important; background:var(--panel2)!important; color:var(--muted)!important; border:1px solid var(--line); }
 .repo-directory .repo-directory-group { margin:0 0 28px!important; }
@@ -65,20 +51,6 @@ body.blog-site:has(.repo-directory) :is(.site-header,.site-main,.site-footer) { 
 .repo-directory .repo-card-posts { gap:12px!important; margin:0 0 24px!important; padding:20px 0 0!important; }
 .repo-directory .repo-card-post-list { gap:0!important; }
 .repo-directory .repo-card-post-list a { min-height:44px!important; border:0!important; border-radius:0!important; background:transparent!important; padding:10px 0!important; line-height:1.45!important; }
-@media(min-width:760px) {
-  .repo-directory .repo-explorer { grid-template-columns:minmax(0,1fr) auto!important; grid-template-areas:"heading hint" "search search" "origin tools" "style style" "domain domain" "empty empty"; column-gap:24px!important; }
-  .repo-directory .repo-explorer > h2 { grid-area:heading; }
-  .repo-directory .repo-explorer-hint { grid-area:hint; align-self:end; text-align:right; }
-  .repo-directory .repo-explorer-toolbar { grid-area:search; grid-template-columns:minmax(0,1fr) auto!important; gap:12px!important; }
-  .repo-directory .repo-explorer-live { white-space:nowrap; }
-  .repo-directory .repo-filter-block--origin { grid-area:origin; }
-  .repo-directory .repo-filter-block--style { grid-area:style; }
-  .repo-directory .repo-filter-block--domain { grid-area:domain; }
-  .repo-directory .repo-explorer-tools { grid-area:tools; justify-content:flex-end; }
-  .repo-directory .repo-explorer-empty { grid-area:empty; }
-  .repo-directory .repo-filter-block { gap:6px!important; }
-  .repo-directory :is(.repo-style-filters,.repo-domain-filters,.repo-origin-filters) button { min-height:36px!important; padding:6px 10px!important; }
-}
 .repo-doc .repo-hero-panel:not(#\#):not(#\#) { background:transparent!important; border:0!important; border-bottom:1px solid var(--line)!important; border-radius:0!important; box-shadow:none!important; padding:12px 0 28px!important; }
 .repo-doc .repo-hero-panel::before { display:none!important; }
 .repo-doc .repo-hero-lede { color:var(--muted)!important; max-width:65ch; }
@@ -114,7 +86,6 @@ body.blog-site:has(.repo-directory) :is(.site-header,.site-main,.site-footer) { 
   .repo-directory { padding:0!important; }
   .repo-directory .repo-directory-header { gap:16px; }
   .repo-directory .repo-directory-header .journal-eyebrow { margin-bottom:0!important; }
-  .repo-directory .repo-explorer { padding:0 0 28px!important; }
   .repo-directory .repo-directory-grid { grid-template-columns:minmax(0,1fr)!important; }
   .repo-directory .repo-directory-grid > li.repo-directory-card { padding:20px!important; }
   .repo-directory .repo-featured { grid-template-columns:1fr!important; }

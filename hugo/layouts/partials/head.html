@@ -45,7 +45,8 @@
   {{- $chrome := resources.Get "site-chrome.css" -}}
   {{- $ui := resources.Get "ui.css" -}}
   {{- $motionCSS := resources.Get "motion.css" -}}
-  {{- $css := slice $fonts $tokens $main $custom $editorial $chrome $ui $motionCSS | resources.Concat (cond (eq .Params.repository_note nil) "main.css" "main-notes-bundle.css") | minify | fingerprint -}}
+  {{- $index := resources.Get "editorial-index.css" -}}
+  {{- $css := slice $fonts $tokens $main $custom $editorial $chrome $ui $motionCSS $index | resources.Concat (cond (eq .Params.repository_note nil) "main.css" "main-notes-bundle.css") | minify | fingerprint -}}
   <link rel="preload" as="style" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
   {{- if eq .Section "projects" -}}
@@ -61,6 +62,8 @@
   {{ if eq .Section "projects" }}
   {{ $projectTheme := resources.Get "projects-editorial.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $projectTheme.RelPermalink }}" />
+  {{ $finder := resources.Get "repo-finder.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $finder.RelPermalink }}" />
   {{ end }}
   {{ $wide := resources.Get "desktop-layout.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $wide.RelPermalink }}" />

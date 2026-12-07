@@ -126,7 +126,7 @@
         id="post-kind-articles"
         class="home-section-heading my-0 flex-1 border-0 pb-0 text-left text-sm font-semibold tracking-widest text-black/55 uppercase dark:text-white/55"
       >
-        {{- i18n "postKindArticle" -}}
+        {{- i18n "postKindArticle" -}}{{ " " }}<span class="post-kind-count">{{ len $articles }}</span>
       </h2>
       <span class="post-kind-disclosure__chevron shrink-0 text-lg leading-none text-black/50 transition-transform duration-300 ease-out dark:text-white/50" aria-hidden="true">▾</span>
       <span class="sr-only">{{ i18n "postKindSectionExpand" }}</span>
@@ -152,7 +152,7 @@
         id="post-kind-tutorials"
         class="home-section-heading my-0 flex-1 border-0 pb-0 text-left text-sm font-semibold tracking-widest text-black/55 uppercase dark:text-white/55"
       >
-        {{- i18n "postKindTutorial" -}}
+        {{- i18n "postKindTutorial" -}}{{ " " }}<span class="post-kind-count">{{ len $tutorials }}</span>
       </h2>
       <span class="post-kind-disclosure__chevron shrink-0 text-lg leading-none text-black/50 transition-transform duration-300 ease-out dark:text-white/50" aria-hidden="true">▾</span>
       <span class="sr-only">{{ i18n "postKindSectionExpand" }}</span>
@@ -178,7 +178,7 @@
         id="post-kind-conferences"
         class="home-section-heading my-0 flex-1 border-0 pb-0 text-left text-sm font-semibold tracking-widest text-black/55 uppercase dark:text-white/55"
       >
-        {{- i18n "postKindConference" -}}
+        {{- i18n "postKindConference" -}}{{ " " }}<span class="post-kind-count">{{ len $conferences }}</span>
       </h2>
       <span class="post-kind-disclosure__chevron shrink-0 text-lg leading-none text-black/50 transition-transform duration-300 ease-out dark:text-white/50" aria-hidden="true">▾</span>
       <span class="sr-only">{{ i18n "postKindSectionExpand" }}</span>

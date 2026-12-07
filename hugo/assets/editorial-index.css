@@ -1,0 +1,93 @@
+/* Blog index polish, same language as the project finder: words over widgets, hairlines over
+   boxes, small figures for counts, and hover states that change ink rather than lift cards. */
+
+/* Year / sort controls read as underlined text, not form boxes. */
+.blog-site .post-list-filters { gap: 12px 36px !important; align-items: flex-end !important; }
+.blog-site .post-list-filters label {
+  color: var(--text-muted) !important;
+  font-size: .7rem !important;
+  font-weight: 700 !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+}
+.blog-site .post-list-filter-select {
+  min-height: 44px !important;
+  padding: 0 1.35rem 0 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--surface-border) !important;
+  border-radius: 0 !important;
+  background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3' fill='none' stroke='%238a939c' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right center / 12px !important;
+  color: var(--text-strong) !important;
+  font-size: .95rem !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  appearance: none !important;
+  cursor: pointer;
+}
+.blog-site .post-list-filter-select:hover { border-bottom-color: var(--text-strong) !important; }
+.blog-site .post-list-filter-select option { color: #111; background: #fff; }
+
+/* Section headings carry a quiet count. */
+.post-kind-count {
+  margin-left: .35rem;
+  color: var(--text-muted);
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  opacity: .8;
+}
+
+/* Post cards: no shadow, no lift. The border darkens and the image drifts in slowly. */
+.blog-site .post-list-card-inner { box-shadow: none !important; }
+.blog-site .post-list-card-inner:hover { transform: none !important; box-shadow: none !important; border-color: var(--text-strong) !important; }
+.blog-site .post-list-card-media img { transition: transform 700ms cubic-bezier(.2, .8, .2, 1) !important; }
+.blog-site .post-list-card:hover .post-list-card-media img { transform: scale(1.03); }
+.blog-site .post-list-card-title { transition: color 160ms ease; }
+.blog-site .post-list-card:hover .post-list-card-title { color: var(--brand-accent) !important; }
+
+/* Home "Selected projects": the same calm actions and tags as the project catalogue. */
+.blog-site .home-featured-card { box-shadow: none !important; transition: border-color 200ms ease !important; }
+.blog-site .home-featured-card:hover { transform: none !important; box-shadow: none !important; border-color: var(--text-strong) !important; }
+.blog-site .home-featured-tags { gap: .15rem .55rem !important; }
+.blog-site .home-featured-tags > span {
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--text-muted) !important;
+  font-size: .72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: .04em;
+}
+.blog-site .home-featured-tags > span:first-child { color: var(--brand-accent) !important; }
+.blog-site .home-featured-tags > span + span::before { content: "·"; margin-right: .55rem; color: var(--surface-border); }
+.blog-site .home-featured-links {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 !important;
+  border-top: 1px solid var(--surface-border) !important;
+  border-bottom: 1px solid var(--surface-border) !important;
+}
+.blog-site .home-featured-links a,
+.blog-site .home-featured-links a:first-child {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  min-height: 44px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  color: var(--brand-accent) !important;
+  font-size: .85rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+.blog-site .home-featured-links a + a { justify-content: flex-end !important; border-left: 1px solid var(--surface-border) !important; color: var(--text-strong) !important; }
+.blog-site .home-featured-links a:hover { text-decoration: underline !important; text-underline-offset: .3em; }
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-site .post-list-card-media img { transition: none !important; }
+  .blog-site .post-list-card:hover .post-list-card-media img { transform: none; }
+}

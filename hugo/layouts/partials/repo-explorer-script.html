@@ -1,4 +1,4 @@
-{{- /* Client-side search, filters and sorting for repository card directories (projects, stars). */ -}}
+{{- /* Client-side search, cascading filters and sorting for repository card directories (projects, stars). */ -}}
 <script>
   const explorer = document.querySelector('[data-repo-explorer]');
   if (explorer) {
@@ -8,27 +8,58 @@
     const sort = explorer.querySelector('[data-repo-sort]');
     const empty = explorer.querySelector('[data-repo-empty]');
     const count = explorer.querySelector('[data-repo-count]');
-    let style = '';
-    let domain = '';
-    let origin = '';
+    const clear = explorer.querySelector('[data-repo-reset]');
     const groupHost = document.querySelector('[data-repo-groups]');
     const originalOrder = groups.slice();
-    const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    let focusedStyle = '';
+    let savedOpen = null;
+    const normalize = (value) => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const words = (value) => (value || '').split(/\s+/).filter(Boolean);
+
+    // Facets in reading order. Each one is narrowed by the search and by the facets above it,
+    // never by the ones below, so choosing a repository type reshapes the project types,
+    // which in turn reshape the domains.
+    const facets = [
+      { key: 'origin', attr: 'data-repo-origin', data: 'repoOrigin', test: (card, v) => card.dataset.origin === v },
+      { key: 'style', attr: 'data-repo-style', data: 'repoStyle', test: (card, v) => words(card.dataset.styles).includes(v) },
+      { key: 'domain', attr: 'data-repo-domain', data: 'repoDomain', test: (card, v) => words(card.dataset.domains).includes(v) },
+    ].filter(f => explorer.querySelector(`[${f.attr}]`));
+    for (const f of facets) {
+      f.buttons = [...explorer.querySelectorAll(`[${f.attr}]`)];
+      f.value = '';
+    }
+    const hay = new Map(cards.map(card => [card, normalize(card.dataset.search || '')]));
+
+    function setPressed(f) {
+      for (const button of f.buttons) button.setAttribute('aria-pressed', button.dataset[f.data] === f.value ? 'true' : 'false');
+    }
+
     function apply() {
       // Every typed word has to match (accent-insensitive), so "rust render" narrows instead of widening.
       const terms = normalize(search.value.trim()).split(/\s+/).filter(Boolean);
-      let visible = 0;
-      for (const card of cards) {
-        const hay = normalize(card.dataset.search || '');
-        const styles = (card.dataset.styles || '').split(/\s+/).filter(Boolean);
-        const domains = (card.dataset.domains || '').split(/\s+/).filter(Boolean);
-        const styleOk = !style || styles.includes(style);
-        const domainOk = !domain || domains.includes(domain);
-        const originOk = !origin || card.dataset.origin === origin;
-        const show = styleOk && domainOk && originOk && terms.every(term => hay.includes(term));
-        card.hidden = !show;
-        if (show) visible += 1;
+      let pool = cards.filter(card => terms.every(term => hay.get(card).includes(term)));
+      for (const f of facets) {
+        let shownOptions = 0;
+        for (const button of f.buttons) {
+          const value = button.dataset[f.data];
+          const n = value ? pool.filter(card => f.test(card, value)).length : pool.length;
+          const badge = button.querySelector('[data-facet-count]');
+          if (badge) badge.textContent = String(n);
+          // "All" always stays; any other option without a match leaves the row.
+          button.hidden = Boolean(value) && n === 0;
+          button.classList.toggle('is-empty', n === 0);
+          if (!button.hidden && value) shownOptions += 1;
+        }
+        // A choice the rows above no longer allow falls back to "All" instead of emptying the page.
+        if (f.value && !pool.some(card => f.test(card, f.value))) f.value = '';
+        setPressed(f);
+        f.row = f.row || f.buttons[0].closest('[data-facet]');
+        if (f.row) f.row.classList.toggle('is-single', shownOptions <= 1);
+        if (f.value) pool = pool.filter(card => f.test(card, f.value));
       }
+      const visibleSet = new Set(pool);
+      for (const card of cards) card.hidden = !visibleSet.has(card);
+      const style = facets.find(f => f.key === 'style')?.value || '';
       for (const group of groups) {
         const shown = [...group.querySelectorAll('.repo-directory-card')].filter(card => !card.hidden).length;
         group.hidden = shown === 0;
@@ -43,15 +74,20 @@
           ? [...groups.filter(g => g.dataset.projectType === style), ...groups.filter(g => g.dataset.projectType !== style)]
           : originalOrder;
         ordered.forEach(group => groupHost.append(group));
-        for (const group of groups) {
-          if (style) group.open = group.dataset.projectType === style;
-          else if (group.dataset.wasOpen !== undefined) { group.open = group.dataset.wasOpen === 'true'; delete group.dataset.wasOpen; }
-        }
+        // Remember the reader's own open/closed groups when a type takes focus, and give them back
+        // when the type is cleared (by "All", by "Clear filters" or by a row above resetting it).
+        if (style && !focusedStyle) savedOpen = new Map(groups.map(g => [g, g.open]));
+        if (style) for (const group of groups) group.open = group.dataset.projectType === style;
+        else if (focusedStyle && savedOpen) { for (const group of groups) group.open = savedOpen.get(group) ?? true; savedOpen = null; }
+        focusedStyle = style;
       }
-      empty.hidden = visible !== 0;
-      count.textContent = String(visible);
+      empty.hidden = pool.length !== 0;
+      count.textContent = String(pool.length);
+      const active = Boolean(search.value.trim()) || facets.some(f => f.value) || sort.value !== 'stars';
+      if (clear) clear.hidden = !active;
+      explorer.classList.toggle('is-filtered', active);
     }
-    for (const group of groups) group.addEventListener('toggle', () => { if (!style) group.dataset.wasOpen = String(group.open); });
+
     function sortCards() {
       for (const list of document.querySelectorAll('.repo-directory-grid')) {
         const items = [...list.children];
@@ -63,17 +99,12 @@
         for (const item of items) list.append(item);
       }
     }
-    function pressGroup(selector, active) {
-      for (const button of explorer.querySelectorAll(selector)) {
-        button.setAttribute('aria-pressed', button === active ? 'true' : 'false');
-      }
-    }
+
     // Shareable state: filters, sort and query live in the URL hash and are restored on load.
+    const hashKey = { origin: 'origin', style: 'type', domain: 'domain' };
     function writeHash() {
       const params = new URLSearchParams();
-      if (style) params.set('type', style);
-      if (domain) params.set('domain', domain);
-      if (origin) params.set('origin', origin);
+      for (const f of facets) if (f.value) params.set(hashKey[f.key], f.value);
       if (sort.value !== 'stars') params.set('sort', sort.value);
       if (search.value.trim()) params.set('q', search.value.trim());
       const next = params.toString() ? '#' + params.toString() : location.pathname + location.search;
@@ -82,68 +113,44 @@
     const applyAndRemember = () => { apply(); writeHash(); };
     search.addEventListener('input', applyAndRemember);
     sort.addEventListener('change', () => { sortCards(); applyAndRemember(); });
-    explorer.querySelector('[data-repo-reset]').addEventListener('click', () => {
+    clear?.addEventListener('click', () => {
       search.value = '';
-      style = '';
-      domain = '';
-      origin = '';
+      for (const f of facets) f.value = '';
       sort.value = 'stars';
-      pressGroup('[data-repo-style]', explorer.querySelector('[data-repo-style=""]'));
-      pressGroup('[data-repo-domain]', explorer.querySelector('[data-repo-domain=""]'));
-      pressGroup('[data-repo-origin]', explorer.querySelector('[data-repo-origin=""]'));
       sortCards();
       apply();
       history.replaceState(null, '', location.pathname + location.search);
       search.focus();
     });
-    function bindFilterGroup(selector, onPick) {
-      const buttons = [...explorer.querySelectorAll(selector)];
-      for (const button of buttons) {
-        button.addEventListener('click', () => onPick(button));
+
+    for (const f of facets) {
+      for (const button of f.buttons) {
+        button.addEventListener('click', () => {
+          f.value = button.dataset[f.data];
+          applyAndRemember();
+        });
+        // Arrow keys move between the options still on show in this row.
         button.addEventListener('keydown', (event) => {
-          const idx = buttons.indexOf(button);
-          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-            event.preventDefault();
-            buttons[Math.min(buttons.length - 1, idx + 1)].focus();
-          } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-            event.preventDefault();
-            buttons[Math.max(0, idx - 1)].focus();
-          } else if (event.key === 'Home') {
-            event.preventDefault();
-            buttons[0].focus();
-          } else if (event.key === 'End') {
-            event.preventDefault();
-            buttons[buttons.length - 1].focus();
-          }
+          const live = f.buttons.filter(b => !b.hidden);
+          const idx = live.indexOf(button);
+          let next = null;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = live[Math.min(live.length - 1, idx + 1)];
+          else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = live[Math.max(0, idx - 1)];
+          else if (event.key === 'Home') next = live[0];
+          else if (event.key === 'End') next = live[live.length - 1];
+          if (next) { event.preventDefault(); next.focus(); }
         });
       }
     }
-    bindFilterGroup('[data-repo-origin]', (button) => {
-      origin = button.dataset.repoOrigin;
-      pressGroup('[data-repo-origin]', button);
-      applyAndRemember();
-    });
-    bindFilterGroup('[data-repo-style]', (button) => {
-      style = button.dataset.repoStyle;
-      pressGroup('[data-repo-style]', button);
-      applyAndRemember();
-    });
-    bindFilterGroup('[data-repo-domain]', (button) => {
-      domain = button.dataset.repoDomain;
-      pressGroup('[data-repo-domain]', button);
-      applyAndRemember();
-    });
-    // Restore a shared state from the hash (#type=…&domain=…&origin=…&sort=…&q=…).
-    (function restore() {
-      const params = new URLSearchParams(location.hash.replace(/^#/, ''));
-      if (![...params.keys()].length) return;
-      const pick = (selector, value) => { const button = explorer.querySelector(`${selector}="${CSS.escape(value)}"]`); if (button) { pressGroup(selector + ']', button); return true; } return false; };
-      if (params.get('type') && pick('[data-repo-style', params.get('type'))) style = params.get('type');
-      if (params.get('domain') && pick('[data-repo-domain', params.get('domain'))) domain = params.get('domain');
-      if (params.get('origin') && pick('[data-repo-origin', params.get('origin'))) origin = params.get('origin');
-      if (params.get('sort') && [...sort.options].some(o => o.value === params.get('sort'))) { sort.value = params.get('sort'); sortCards(); }
-      if (params.get('q')) search.value = params.get('q');
-      apply();
-    })();
+
+    // Restore a shared state from the hash (#origin=…&type=…&domain=…&sort=…&q=…).
+    const params = new URLSearchParams(location.hash.replace(/^#/, ''));
+    for (const f of facets) {
+      const wanted = params.get(hashKey[f.key]);
+      if (wanted && f.buttons.some(b => b.dataset[f.data] === wanted)) f.value = wanted;
+    }
+    if (params.get('sort') && [...sort.options].some(o => o.value === params.get('sort'))) { sort.value = params.get('sort'); sortCards(); }
+    if (params.get('q')) search.value = params.get('q');
+    apply();
   }
 </script>

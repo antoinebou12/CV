@@ -6,7 +6,8 @@ const { mkdirSync } = require('node:fs');
 const { chromium } = process.env.CODEX_NODE_MODULES
   ? createRequire(resolve(process.env.CODEX_NODE_MODULES, 'package.json'))('playwright')
   : require('playwright');
-const inventory = require('../../hugo/data/github_inventory.json').repositories;
+// The catalogue lists the account inventory plus organisation repositories with hand-written notes.
+const inventory = [...require('../../hugo/data/github_inventory.json').repositories, ...(require('../../hugo/data/project_org_repositories.json').repositories || [])];
 const types = require('../../hugo/data/repository_styles.json');
 const base = process.env.HUGO_PREVIEW || 'http://localhost:1313/blog';
 const out = resolve('tmp/project-catalog-check');
@@ -33,14 +34,16 @@ const out = resolve('tmp/project-catalog-check');
       const visible = () => page.locator('.repo-directory-card:visible').count();
       assert.equal(await visible(), inventory.length);
       assert.equal(await page.locator('.repo-directory-card').count(), inventory.length, 'Repositories must not be duplicated across types');
-      assert.deepEqual(await page.locator('[data-project-type] > summary h2').allTextContents(), types.styles.map(t => t.label[lang === 'fr' ? 1 : 0]));
+      assert.deepEqual((await page.locator('[data-project-type] > summary h2').allTextContents()).map(t => t.replace(/\s*\d+\s*$/, '').trim()), types.styles.map(t => t.label[lang === 'fr' ? 1 : 0]));
       assert.equal(await page.evaluate(mapping => [...document.querySelectorAll('.repo-directory-card')].every(card => card.closest('[data-project-type]').dataset.projectType === mapping[card.dataset.name][0]), types.repositories), true);
       assert.equal(await page.locator('[data-name="FlashGames"] .repo-technology-badge').textContent(), 'Flash');
       assert.equal(await page.locator('[data-project-type="teaching"] [data-name="TCH099"]').count(), 1);
       assert.equal(await page.locator('.repo-source svg').count(), inventory.length);
       await page.locator('[data-repo-style="teaching"]').click();
-      assert.equal(await visible(), 1);
-      assert.equal(await page.locator('.repo-directory-card:visible').getAttribute('data-name'), 'TCH099');
+      // Filters include secondary types, so every repository tagged "teaching" shows; the teaching group leads.
+      assert.equal(await visible(), inventory.filter(r => (types.repositories[r.name] || []).includes('teaching')).length);
+      assert.equal(await page.locator('[data-repo-groups] > .repo-directory-group:not([hidden])').first().getAttribute('data-project-type'), 'teaching');
+      assert.equal(await page.locator('[data-project-type="teaching"] [data-name="TCH099"]').isVisible(), true);
       await page.locator('[data-repo-reset]').click();
       const actionSizes = await page.locator('[data-name="Artemis-Switch"] .repo-card-actions a').evaluateAll(links => links.map(a => ({height:a.getBoundingClientRect().height,top:a.getBoundingClientRect().top})));
       assert.equal(actionSizes.length, 2);
@@ -52,13 +55,13 @@ const out = resolve('tmp/project-catalog-check');
         const style = getComputedStyle(el);
         return parseFloat(style.paddingTop) >= 20 && parseFloat(style.marginBottom) >= 24;
       }));
-      assert.ok(await page.locator('.repo-explorer-search').evaluate(el => el.getBoundingClientRect().height >= 44));
-      assert.ok(await page.locator('.repo-origin-filters button').first().evaluate((el, compact) => el.getBoundingClientRect().height >= (compact ? 36 : 44), width >= 760));
+      assert.ok(await page.locator('[data-repo-search]').evaluate(el => el.getBoundingClientRect().height >= 44));
+      assert.ok(await page.locator('[data-repo-origin]').first().evaluate((el, compact) => el.getBoundingClientRect().height >= (compact ? 36 : 44), width >= 760));
       assert.equal(await page.locator('.repo-directory-card').first().evaluate((el, mobile) => {
         const style = getComputedStyle(el);
         return style.borderRadius === '5px' && parseFloat(style.paddingLeft) === (mobile ? 20 : 28);
       }, width <= 600), true);
-      if (width === 1440) assert.ok(await page.locator('.repo-explorer').evaluate(el => el.getBoundingClientRect().height <= 360), 'Desktop explorer should stay compact');
+      if (width === 1440) assert.ok(await page.locator('.repo-finder').evaluate(el => el.getBoundingClientRect().height <= 360), 'Desktop finder should stay compact');
       if (width === 1440 && lang === 'en') {
         await page.locator('[data-name="Artemis-Switch"]').screenshot({path:resolve(out, `github-card-${theme}.png`)});
       }
@@ -70,21 +73,29 @@ const out = resolve('tmp/project-catalog-check');
       await page.locator('[data-repo-origin="fork"]').click();
       await page.locator('[data-repo-search]').fill('nova-backtest');
       assert.equal(await visible(), 1);
-      await page.locator('[data-repo-origin="original"]').click();
+      // Cascade: an option with no match under the current search leaves the row.
+      assert.equal(await page.locator('[data-repo-origin="original"]').isHidden(), true, 'Options without matches are hidden');
+      await page.locator('[data-repo-search]').fill('zz-no-such-project');
       assert.equal(await visible(), 0);
       assert.equal(await page.locator('[data-repo-empty]').isVisible(), true);
       await page.locator('[data-repo-reset]').click();
       assert.equal(await visible(), inventory.length);
       assert.equal(await page.locator('[data-repo-origin=""]').getAttribute('aria-pressed'), 'true');
-      await page.locator('[data-repo-style]:not([data-repo-style=""])').first().click();
-      await page.locator('[data-repo-domain]:not([data-repo-domain=""])').nth(1).click();
+      // Teaching has no forks: choosing Forks afterwards resets the type instead of emptying the page.
+      await page.locator('[data-repo-style="teaching"]').click();
       await page.locator('[data-repo-origin="fork"]').click();
+      assert.equal(await page.locator('[data-repo-style=""]').getAttribute('aria-pressed'), 'true', 'A type the origin no longer allows falls back to All');
+      assert.equal(await visible(), inventory.filter(r => r.fork).length);
+      await page.locator('[data-repo-style]:not([data-repo-style=""]):visible').first().click();
+      await page.locator('[data-repo-domain]:not([data-repo-domain=""]):visible').first().click();
       assert.equal(await page.evaluate(() => {
-        const style = document.querySelector('[data-repo-style][aria-pressed="true"]').dataset.repoStyle;
-        const domain = document.querySelector('[data-repo-domain][aria-pressed="true"]').dataset.repoDomain;
-        return [...document.querySelectorAll('.repo-directory-card')].every(c => c.hidden === !(c.dataset.origin === 'fork' && c.dataset.styles.split(' ').includes(style) && c.dataset.domains.split(' ').includes(domain)));
-      }), true);
-      assert.equal(await page.locator('.repo-group-count').count(), 0, 'Group headings stay uncluttered');
+        const pick = k => document.querySelector(`[data-repo-${k}][aria-pressed="true"]`).dataset[`repo${k[0].toUpperCase()}${k.slice(1)}`];
+        const [origin, style, domain] = ['origin', 'style', 'domain'].map(pick);
+        const has = (list, v) => !v || list.split(' ').includes(v);
+        return [...document.querySelectorAll('.repo-directory-card')].every(c => c.hidden === !((!origin || c.dataset.origin === origin) && has(c.dataset.styles, style) && has(c.dataset.domains, domain)));
+      }), true, 'Cards match every active facet');
+      assert.equal(await page.evaluate(() => [...document.querySelectorAll('[data-facet] button:not([hidden])')].every(b => b.dataset.repoOrigin === '' || b.dataset.repoStyle === '' || b.dataset.repoDomain === '' || Number(b.querySelector('[data-facet-count]').textContent) > 0)), true, 'Every option on show has at least one match');
+      assert.equal(await page.evaluate(() => [...document.querySelectorAll('.repo-directory-group:not([hidden])')].every(g => Number(g.querySelector('.repo-group-count').textContent) === g.querySelectorAll('.repo-directory-card:not([hidden])').length)), true, 'Group counts follow the filters');
       assert.equal(Number(await page.locator('[data-repo-count]').textContent()), await visible(), 'The global result count reports matching cards');
       await page.locator('[data-repo-reset]').click();
       await page.locator('[data-repo-sort]').selectOption('name');
@@ -97,6 +108,6 @@ const out = resolve('tmp/project-catalog-check');
       await context.close();
       states++;
     }
-    console.log(`Passed ${states} catalog states: EN/FR, light/dark, 390/768/1440px; origin filters, combined filters, search, reset, sorting, group counts and overflow.`);
+    console.log(`Passed ${states} catalog states: EN/FR, light/dark, 390/768/1440px; cascading filters, search, reset, sorting, group counts and overflow.`);
   } finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

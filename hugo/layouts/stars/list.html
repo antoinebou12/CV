@@ -10,31 +10,38 @@
     {{ with $stars }}<p class="repo-directory-count">{{ .total }} {{ if $fr }}dépôts étoilés · relevé du{{ else }}starred repositories · recorded{{ end }} <time datetime="{{ .recorded }}">{{ .recorded }}</time> · <a href="https://github.com/{{ .account }}?tab=stars">GitHub</a></p>{{ end }}
   </header>
   {{ with $stars }}
-  <section class="repo-explorer" data-repo-explorer aria-labelledby="stars-explorer-heading">
-    <h2 id="stars-explorer-heading">{{ if $fr }}Explorer par thème{{ else }}Explore by theme{{ end }}</h2>
-    <div class="repo-explorer-toolbar" role="search">
-      <label class="repo-sr" for="repo-search">{{ if $fr }}Rechercher{{ else }}Search{{ end }}</label>
-      <input id="repo-search" class="repo-explorer-search" type="search" data-repo-search placeholder="{{ if $fr }}Nom, langage, sujet, description…{{ else }}Name, language, topic, description…{{ end }}" autocomplete="off" enterkeyhint="search">
-      <p class="repo-explorer-live" data-repo-live aria-live="polite"><span data-repo-count>{{ .total }}</span> {{ if $fr }}dépôts affichés{{ else }}repositories shown{{ end }}</p>
-    </div>
-    <div class="repo-filter-block repo-filter-block--style">
-      <p class="repo-filter-label" id="stars-theme-label">{{ if $fr }}Thème{{ else }}Theme{{ end }}</p>
-      <div class="repo-style-filters" role="group" aria-labelledby="stars-theme-label">
-        <button type="button" data-repo-style="" aria-pressed="true">{{ if $fr }}Tous{{ else }}All{{ end }}</button>
-        {{ range .themes }}<button type="button" data-repo-style="{{ .id }}" aria-pressed="false">{{ index .label $i }} <span class="stars-theme-count">{{ .count }}</span></button>{{ end }}
+  <section class="repo-finder" data-repo-explorer aria-labelledby="stars-explorer-heading">
+    <div class="repo-finder-head">
+      <div class="repo-finder-title">
+        <h2 id="stars-explorer-heading">{{ if $fr }}Explorer par thème{{ else }}Explore by theme{{ end }}</h2>
+      </div>
+      <div class="repo-finder-status">
+        <button type="button" class="repo-finder-clear" data-repo-reset hidden>{{ if $fr }}Effacer les filtres{{ else }}Clear filters{{ end }}</button>
+        <p class="repo-finder-count" data-repo-live aria-live="polite"><span class="repo-finder-num" data-repo-count>{{ .total }}</span><span class="repo-finder-of">/{{ .total }}</span> {{ if $fr }}dépôts{{ else }}repositories{{ end }}</p>
       </div>
     </div>
-    <div class="repo-explorer-tools">
-      <label>{{ if $fr }}Trier{{ else }}Sort{{ end }}
-        <select data-repo-sort>
-          <option value="stars">{{ if $fr }}Étoiles{{ else }}Stars{{ end }}</option>
-          <option value="activity">{{ if $fr }}Activité{{ else }}Activity{{ end }}</option>
-          <option value="name">{{ if $fr }}Nom{{ else }}Name{{ end }}</option>
-        </select>
-      </label>
-      <button type="button" class="repo-explorer-reset" data-repo-reset>{{ if $fr }}Réinitialiser{{ else }}Reset{{ end }}</button>
+    <div class="repo-finder-bar">
+      <div class="repo-finder-search" role="search">
+        <label class="repo-sr" for="repo-search">{{ if $fr }}Rechercher{{ else }}Search{{ end }}</label>
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
+        <input id="repo-search" type="search" data-repo-search placeholder="{{ if $fr }}Chercher un nom, un langage, un sujet…{{ else }}Search a name, a language, a topic…{{ end }}" autocomplete="off" enterkeyhint="search">
+      </div>
+      <label class="repo-finder-sort">{{ if $fr }}Trier par{{ else }}Sort by{{ end }}
+          <select data-repo-sort>
+            <option value="stars">{{ if $fr }}étoiles{{ else }}stars{{ end }}</option>
+            <option value="activity">{{ if $fr }}activité récente{{ else }}recent activity{{ end }}</option>
+            <option value="name">{{ if $fr }}nom{{ else }}name{{ end }}</option>
+          </select>
+        </label>
     </div>
-    <p class="repo-explorer-empty" data-repo-empty hidden>{{ if $fr }}Aucun dépôt ne correspond. Essayez un autre terme ou réinitialisez les filtres.{{ else }}No repository matches. Try another term or reset the filters.{{ end }}</p>
+    <div class="repo-facet" data-facet="style">
+      <p class="repo-facet-label" id="stars-theme-label">{{ if $fr }}Thème{{ else }}Theme{{ end }}</p>
+      <div class="repo-facet-options" role="group" aria-labelledby="stars-theme-label">
+        <button type="button" data-repo-style="" aria-pressed="true">{{ if $fr }}Tous{{ else }}All{{ end }}<span class="repo-facet-n" data-facet-count>{{ .total }}</span></button>
+        {{ range .themes }}<button type="button" data-repo-style="{{ .id }}" aria-pressed="false">{{ index .label $i }}<span class="repo-facet-n" data-facet-count>{{ .count }}</span></button>{{ end }}
+      </div>
+    </div>
+    <p class="repo-finder-empty" data-repo-empty hidden>{{ if $fr }}Aucun dépôt ne correspond. Essayez un autre mot ou effacez les filtres.{{ else }}No repository matches. Try another word or clear the filters.{{ end }}</p>
   </section>
   <div data-repo-groups>
     {{ $all := .repositories }}

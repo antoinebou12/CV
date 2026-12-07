@@ -24,6 +24,7 @@ Platform and graphics engineer: delivery across TypeScript, .NET, Java/Kotlin, P
 - Develop business-process automation with SharePoint, TypeScript, C# and .NET
 - Contribute to API integrations with Microsoft Graph and migration work from SnapLogic
 - Work with a cross-functional team to turn business needs into application and integration requirements
+- Extract guidelines from existing documentation into one shared reference, and work with several teams on refactoring projects and cross-team initiatives in French and English
 
 ### Secure cloud platforms @ IMC2 — Institut multidisciplinaire en cybersécurité et cyberrésilience
 
