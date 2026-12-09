@@ -117,9 +117,8 @@
     };
     window.setTimeout(step, delayMs);
   };
-  document.querySelectorAll('[data-typewriter][data-typewriter-on="load"]').forEach(el => {
-    typewrite(el, 320);
-  });
+  /* The About text is shown in full on load: readers should not wait for it.
+     Typing stays only where it answers a click (opening a role). */
   const typewriteOpenJob = job => {
     if (!job || !job.open) return;
     const lead = job.querySelector('.job-lead [data-typewriter]');

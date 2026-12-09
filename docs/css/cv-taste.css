@@ -1,0 +1,292 @@
+/*
+ * cv-taste.css — calmer, editorial pass over the CV index (screen only).
+ * Loaded last so it can retire the "template" signals without touching
+ * the older layers: icon on every heading, a box around every item,
+ * pill-shaped dates, gradient widget panels and uppercase labels.
+ * The blog already uses this language (Fraunces headings, hairline rows,
+ * plain tags), so the CV and blog now read as one site.
+ */
+@media screen {
+  :root {
+    /* Bootstrap 3 sets html to 10px, so sizes here are in px. */
+    --taste-hair: color-mix(in oklch, currentColor 16%, transparent);
+    --taste-muted: color-mix(in oklch, currentColor 62%, transparent);
+  }
+
+  /* Nav: keep the paper behind it for legibility, drop the floating-card chrome. */
+  .cv-site-nav .cv-nav-links,
+  .cv-site-nav .cv-nav-lang,
+  .cv-site-nav .cv-settings-toggle {
+    border-color: transparent !important;
+    box-shadow: none !important;
+    border-radius: 6px !important;
+  }
+
+  /* Hero: the name is the one large gesture on the page. */
+  #text-header h1 {
+    font-size: clamp(44px, 5.6vw, 76px) !important;
+    line-height: 1.02 !important;
+    letter-spacing: -0.022em !important;
+  }
+  #photo {
+    box-shadow: none !important;
+    border-radius: 6px !important;
+    overflow: hidden;
+  }
+  #photo img {
+    border-radius: 6px !important;
+  }
+  .hero-actions {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 22px;
+  }
+  .hero-actions .hero-call {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--editorial-ink) !important;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+    text-decoration-color: color-mix(in oklch, currentColor 40%, transparent);
+  }
+  .hero-actions .hero-call:hover,
+  .hero-actions .hero-call:focus-visible {
+    color: var(--editorial-accent) !important;
+    text-decoration-color: currentColor;
+  }
+
+  /* Name: no neon glow; the serif carries it. */
+  h1 .butter-word {
+    text-shadow: none !important;
+    filter: none !important;
+  }
+
+  /* Headings: serif like the blog, no decorative icons. */
+  .cv-section-summary,
+  .clustrmaps-section-title {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+  }
+  .cv-section-heading,
+  .clustrmaps-section-title {
+    font-family: Fraunces, Georgia, serif !important;
+    font-weight: 500 !important;
+    font-size: 26px !important;
+    letter-spacing: -0.012em !important;
+  }
+  .cv-section-heading .ico,
+  .clustrmaps-section-title .ico {
+    display: none !important;
+  }
+
+  /* Work experience: rows divided by hairlines instead of stacked boxes. */
+  #work .cv-job > summary,
+  #leadership .cv-job > summary,
+  .cv-section .cv-job > summary {
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--taste-hair) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+  }
+  .cv-section .cv-job > summary::before {
+    display: none !important;
+  }
+  .cv-section .cv-job {
+    border-radius: 0 !important;
+    margin-bottom: 0 !important;
+  }
+  .cv-section .cv-job[open] > summary {
+    border-bottom-color: transparent !important;
+  }
+  .cv-section .cv-job[open] {
+    border-bottom: 1px solid var(--taste-hair) !important;
+    padding-bottom: 14px !important;
+  }
+  .cv-section .cv-job .year {
+    background: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    color: var(--taste-muted) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+
+  /* Timeline (after the 21st.dev "Experience Timeline" pattern): one rule joins
+     the roles because they are a chronology; a filled dot marks the current one. */
+  .cv-section .cv-section-body > .cv-job {
+    position: relative !important;
+    padding-left: 24px !important;
+  }
+  .cv-section .cv-section-body > .cv-job::before {
+    content: "" !important;
+    display: block !important; /* Bootstrap .clearfix sets display: table */
+    position: absolute;
+    left: 4px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--taste-hair);
+  }
+  .cv-section .cv-section-body > .cv-job:first-of-type::before { top: 22px; }
+  .cv-section .cv-section-body > .cv-job:last-of-type::before { bottom: auto; height: 22px; }
+  .cv-section .cv-section-body > .cv-job::after {
+    content: "" !important;
+    display: block !important;
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--editorial-paper);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklch, var(--editorial-ink) 45%, transparent);
+  }
+  #work .cv-section-body > .cv-job:first-of-type::after {
+    background: var(--editorial-accent);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--editorial-accent) 22%, transparent);
+  }
+
+  /* Contact: one list with hairlines; the booking block stays the single accent. */
+  #contact .contact-item {
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--taste-hair) !important;
+    border-radius: 0 !important;
+    padding: 12px 0 !important;
+    margin: 0 !important;
+  }
+  #contact .contact-cta {
+    border-radius: 6px !important;
+    margin-bottom: 6px !important;
+  }
+
+  /* Now playing / Stats / Visitor map: quiet disclosure rows, no gradient panels. */
+  .cv-live-widgets-section {
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 1px solid var(--taste-hair) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .cv-live-widgets-section + .cv-live-widgets-section {
+    margin-top: 0 !important;
+  }
+  .cv-live-widgets-section .clustrmaps-section-title {
+    font-size: 19px !important;
+  }
+  .cv-live-widget {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 12px 0 !important;
+  }
+  .cv-live-widget-label {
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    color: var(--taste-muted) !important;
+  }
+
+  /* Visitor map shares the same quiet row as Now playing and Stats. */
+  .clustrmaps-section {
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 1px solid var(--taste-hair) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    margin-top: 0 !important;
+  }
+  .clustrmaps-section .clustrmaps-section-title {
+    font-size: 19px !important;
+  }
+  .clustrmaps-toggle {
+    background: transparent !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Selected projects: group headers as hairline rows, not cards. */
+  #projects details.project-group,
+  #projects details.project-subgroup {
+    background: transparent !important;
+    border: 0 !important;
+    border-top: 1px solid var(--taste-hair) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  #projects summary.project-group-title,
+  #projects details.project-subgroup > summary {
+    background: transparent !important;
+    border-radius: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  /* Education: dates as plain text, thesis without a nested box. */
+  #education .year {
+    background: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    color: var(--taste-muted) !important;
+    font-variant-numeric: tabular-nums;
+  }
+  #education .description {
+    background: transparent !important;
+    border: 0 !important;
+    border-left: 1px solid var(--taste-hair) !important;
+    border-radius: 0 !important;
+  }
+
+  /* Certifications: one card per provider, items as rows inside it. */
+  .certification-cluster li.certification-badge > a,
+  .certification-cluster .skill.badge {
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--taste-hair) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .certification-cluster li.certification-badge:last-child > a,
+  .certification-cluster .skill.badge:last-child {
+    border-bottom: 0 !important;
+  }
+
+  .certification-cluster .skill.badge {
+    min-height: 0 !important;
+    padding: 9px 0 !important;
+  }
+  /* The tier label sat on the old box border; put it back in the flow as a small caption. */
+  .certification-cluster .skill-tier-line .skill-level {
+    position: static !important;
+    display: block !important;
+    background: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 2px 0 4px !important;
+    color: var(--taste-muted) !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.02em !important;
+  }
+
+  /* Smaller, squarer chips so the page is not a field of capsules. */
+  .job-skill-chips li,
+  .job-skill-chips span {
+    border-radius: 4px !important;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .cv-section .cv-job > summary {
+    transition: color 160ms ease;
+  }
+}
