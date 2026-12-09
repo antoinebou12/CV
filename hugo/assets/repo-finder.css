@@ -227,7 +227,8 @@
 }
 .repo-directory .repo-card-tags > .repo-language-badge { color: var(--accent) !important; }
 .repo-directory .repo-card-tags { gap: .15rem .55rem !important; }
-.repo-directory .repo-card-tags > span + span::before { content: "·"; margin-right: .55rem !important; color: var(--line); }
+/* Tags are separated by space alone; middle-dot strings read as template chrome. */
+.repo-directory .repo-card-tags > span + span { margin-left: .85rem !important; }
 .repo-directory .repo-card-actions {
   gap: 0 !important;
   border-top: 1px solid var(--line) !important;
@@ -252,4 +253,14 @@
   .repo-directory .repo-card-media img,
   .repo-finder-search { transition: none; }
   .repo-directory .repo-directory-card:hover .repo-card-media img { transform: none; }
+}
+
+/* Group headings name a kind of project: set them as headings, not tracked uppercase labels. */
+.repo-directory .repo-directory-group summary h2 {
+  font-family: var(--font-display, "Fraunces", Georgia, serif) !important;
+  font-size: 1.35rem !important;
+  font-weight: 500 !important;
+  letter-spacing: -.01em !important;
+  text-transform: none !important;
+  color: var(--text-strong, inherit) !important;
 }

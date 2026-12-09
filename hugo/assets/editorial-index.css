@@ -5,10 +5,10 @@
 .blog-site .post-list-filters { gap: 12px 36px !important; align-items: flex-end !important; }
 .blog-site .post-list-filters label {
   color: var(--text-muted) !important;
-  font-size: .7rem !important;
-  font-weight: 700 !important;
-  letter-spacing: .12em !important;
-  text-transform: uppercase !important;
+  font-size: .8rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
 }
 .blog-site .post-list-filter-select {
   min-height: 44px !important;
@@ -61,7 +61,7 @@
   letter-spacing: .04em;
 }
 .blog-site .home-featured-tags > span:first-child { color: var(--brand-accent) !important; }
-.blog-site .home-featured-tags > span + span::before { content: "·"; margin-right: .55rem; color: var(--surface-border); }
+.blog-site .home-featured-tags > span + span { margin-left: .3rem !important; }
 .blog-site .home-featured-links {
   display: grid !important;
   grid-template-columns: 1fr 1fr;
@@ -87,6 +87,32 @@
 .blog-site .home-featured-links a + a { justify-content: flex-end !important; border-left: 1px solid var(--surface-border) !important; color: var(--text-strong) !important; }
 .blog-site .home-featured-links a:hover { text-decoration: underline !important; text-underline-offset: .3em; }
 
+/* Fewer template tells (frontend-design and taste-skill review):
+   - the small label above each page heading repeated what the heading says;
+   - tracked uppercase labels become sentence case;
+   - arrows appended to link text are dropped, the underline or colour already says "link". */
+.blog-site .journal-eyebrow { display: none !important; }
+.blog-site :is(.home-section-heading, .post-list-filters label, .post-list-card-time, .site-footer-label,
+  .site-settings-label, .article-back, .repo-finder-sort, .repo-card-posts-label, .repo-facet-label,
+  [data-repo-groups] summary h2, .post-list-card-tags span, .article-toc summary) {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+.blog-site :is(.post-list-card-time, .site-footer-label, .site-settings-label, .repo-card-posts-label, .repo-facet-label, .repo-finder-sort) {
+  font-size: .8rem !important;
+}
+.blog-site [data-repo-groups] summary h2 {
+  font-family: var(--font-display, "Fraunces", Georgia, serif) !important;
+  font-size: 1.35rem !important;
+  font-weight: 500 !important;
+}
+.blog-site .home-section-heading {
+  font-family: var(--font-display, "Fraunces", Georgia, serif) !important;
+  font-size: 1.5rem !important;
+  font-weight: 500 !important;
+}
+.blog-site :is(.home-hero__latest-go, .repo-read-note, .repo-card-posts a) > span[aria-hidden="true"],
+.blog-site .repo-post-arrow { display: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .blog-site .post-list-card-media img { transition: none !important; }
   .blog-site .post-list-card:hover .post-list-card-media img { transform: none; }

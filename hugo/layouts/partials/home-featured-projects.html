@@ -11,7 +11,7 @@
       <p class="journal-eyebrow">{{ if $fr }}Projets phares{{ else }}Selected projects{{ end }}</p>
       <h2 id="home-featured-title">{{ if $fr }}Code ouvert, documenté depuis la source.{{ else }}Open source, documented from the source.{{ end }}</h2>
     </div>
-    {{ with site.GetPage "/projects" }}<a class="home-featured-all" href="{{ .RelPermalink }}">{{ if $fr }}Tous les projets{{ else }}All projects{{ end }} <span aria-hidden="true">→</span></a>{{ end }}
+    {{ with site.GetPage "/projects" }}<a class="home-featured-all" href="{{ .RelPermalink }}">{{ if $fr }}Tous les projets{{ else }}All projects{{ end }}</a>{{ end }}
   </div>
   <ul class="home-featured-grid" role="list" data-reveal-group>
     {{- range . }}
