@@ -689,7 +689,8 @@
   \begin{center}
     \setlength\tabcolsep{1ex}
     \setlength{\extrarowheight}{0pt}
-    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\raggedleft\arraybackslash}p{\acvSkillLabelWidth} L{\dimexpr\textwidth-\acvSkillLabelWidth-2\tabcolsep-8pt\relax}}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} >{\raggedleft\arraybackslash}p{\acvSkillLabelWidth} >{\raggedright\arraybackslash}p{\dimexpr\textwidth-\acvSkillLabelWidth-2\tabcolsep-8pt\relax}}
+    % Both columns are top-aligned (p) so each label sits on the first line of its skills.
 }{%
     \end{tabular*}
   \end{center}
