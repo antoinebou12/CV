@@ -48,7 +48,7 @@ services:
 
   # Traefik - Reverse Proxy and Ingress Controller
   traefik:
-    image: traefik:v2.10
+    image: traefik:v2.11@sha256:fab3875e6dd36f6efec8d02623c9b0d24055c3c4ecdbbab27cd95cd65091eb0e
     command:
       - "--api.insecure=true"
       - "--api.dashboard=true"
