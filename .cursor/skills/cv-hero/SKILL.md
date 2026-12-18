@@ -2,7 +2,7 @@
 name: cv-hero
 description: >-
   Edits the static CV hero and editorial date badges: name, role, place,
-  portrait, actions, particles, and Experience/Education .year capsules.
+  portrait, actions, and Experience/Education .year capsules.
   Use when changing #photo-header, butter-name motion, hero CSS,
   cv-interactions.js, .year / .year-range / .year-duration, or the top of
   index-en.html / index-fr.html.
@@ -61,10 +61,9 @@ Portrait: `antoine-portrait.png`, 160×160, `fetchpriority="high"`. Desktop fram
 
 ## Motion
 
-- Butter glow and portrait settle live in `cv-editorial.css` and only run for `prefers-reduced-motion: no-preference` and `html:not([data-motion='paused'])`.
-- `#particles-js` is `pointer-events: none`, behind `main`. `cv-editorial.css` hides it under `prefers-reduced-motion: reduce`. `cv-print.css` hides it in print.
-- Pages load self-hosted `js/vendor/particles.min.js` (SRI) with `defer`; `cv-interactions.js` skips init when motion is reduced and exposes the Pause control. Do not start particles from a second copy of the config in the HTML.
-- `forced-colors` and `[data-motion='paused']` kill the butter animation. Do not remove those blocks.
+- Do not add ambient particles, glow-on-load, or portrait blur. The hero is static. `cv-interactions.js` still exposes a Pause control for the remaining short disclosures, and it respects `prefers-reduced-motion` and `html[data-motion='paused']`.
+- Do not restore `#particles-js` or `js/vendor/particles.min.js` on the CV pages.
+- `forced-colors` and `[data-motion='paused']` still kill leftover animation. Do not remove those blocks.
 
 ## Layout contract
 

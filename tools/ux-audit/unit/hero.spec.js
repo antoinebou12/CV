@@ -32,7 +32,7 @@ test('saved motion choice survives initialization and can be resumed', async ({ 
   await fixture(page, nav);
   await page.evaluate(() => localStorage.setItem('cv-motion-paused', 'true'));
   await load(page);
-  await expect(page.locator('.cv-motion-toggle')).toHaveText('Animate background');
+  await expect(page.locator('.cv-motion-toggle')).toHaveText('Play motion');
   await page.locator('.cv-motion-toggle').click();
   await expect(page.locator('html')).toHaveAttribute('data-motion', 'playing');
   expect(await page.evaluate(() => localStorage.getItem('cv-motion-paused'))).toBe('false');
