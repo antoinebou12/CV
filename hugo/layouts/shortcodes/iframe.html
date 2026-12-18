@@ -12,13 +12,16 @@
 {{- $referrerpolicy := .Get "referrerpolicy" -}}
 {{- $allowfullscreen := .Get "allowfullscreen" | default "true" -}}
 {{- $class := .Get "class" -}}
-<div class="not-prose my-6 w-full overflow-hidden rounded-lg border border-black/10 dark:border-white/10{{- with $class }} {{ . }}{{- end }}">
-  <iframe
-    title="{{ $title | htmlEscape }}"
-    src="{{ $src | safeURL }}"
-    style="width:100%; height: {{ $height }}px;"
-    loading="{{ $loading | htmlEscape }}"
-    {{- if $referrerpolicy }} referrerpolicy="{{ $referrerpolicy | htmlEscape }}"{{ end -}}
-    {{- if eq $allowfullscreen "true" }} allowfullscreen="true"{{ end -}}
-  ></iframe>
-</div>
+<figure class="embed-frame not-prose my-6">
+  <div class="w-full overflow-hidden rounded-lg border border-black/10 dark:border-white/10{{- with $class }} {{ . }}{{- end }}">
+    <iframe
+      title="{{ $title | htmlEscape }}"
+      src="{{ $src | safeURL }}"
+      style="width:100%; height: {{ $height }}px;"
+      loading="{{ $loading | htmlEscape }}"
+      {{- if $referrerpolicy }} referrerpolicy="{{ $referrerpolicy | htmlEscape }}"{{ end -}}
+      {{- if eq $allowfullscreen "true" }} allowfullscreen="true"{{ end -}}
+    ></iframe>
+  </div>
+  <figcaption><a href="{{ $src | safeURL }}" rel="noopener noreferrer" target="_blank">{{ if eq .Page.Lang "fr" }}Ouvrir{{ else }}Open{{ end }}: {{ $title | htmlEscape }}</a></figcaption>
+</figure>

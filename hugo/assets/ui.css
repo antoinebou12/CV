@@ -45,7 +45,7 @@
 /* ---------- Home hero (partials/home-hero.html) ---------- */
 .blog-site .home-hero {
   display: grid !important; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) !important;
-  gap: clamp(28px, 5vw, 72px) !important; align-items: center !important;
+  gap: clamp(28px, 5vw, 72px) !important; align-items: start !important;
   margin: 0 0 36px !important; padding: 8px 0 40px !important;
   border: 0 !important; border-bottom: 1px solid var(--surface-border) !important; border-radius: 0 !important;
   background: transparent !important; box-shadow: none !important;

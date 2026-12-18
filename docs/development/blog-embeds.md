@@ -26,9 +26,12 @@ Geometry | https://antoinebou12.github.io/Dimension/geometry/ | Mesh demos from 
 - The frame is sandboxed (`allow-scripts allow-same-origin allow-popups
   allow-pointer-lock`). A demo hosted on the site's own origin loses
   `allow-same-origin`.
-- The demo host must allow framing, and must be listed in `frame-src` in the
-  three CSP copies: `hugo/static/_headers`, `vercel.json` and
-  `cloudflare/workers/agent-ready-home/worker.mjs`.
+- The demo host must allow framing, and must be listed in `frame-src` in
+  `hugo/static/_headers`, `vercel.json`,
+  `cloudflare/workers/agent-ready-home/worker.mjs`, and
+  `cloudflare/security-csp-header.txt`. The live site applies that policy
+  with `scripts/deploy/apply-security-csp.ps1`. Shadertoy embeds need
+  `https://www.shadertoy.com` and `https://shadertoy.com`.
 
 Files: `hugo/layouts/shortcodes/demos.html`, `hugo/assets/live-demos.js`,
 styles in `hugo/assets/editorial.css` (search for `live-demos`).

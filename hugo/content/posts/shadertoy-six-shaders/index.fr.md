@@ -6,6 +6,8 @@ lastmod: 2026-11-06T00:00:00-05:00
 description: "Lecture du code de six shaders GLSL publiés sur Shadertoy en 2024 : déformation de domaine, spirale, grille anticrénelée, mer, rayons de soleil et déformation à la souris."
 translationKey: shadertoy-six-shaders
 mermaid: true
+cover_label: "GLSL"
+cover_code: "mainImage"
 tags: ["GLSL", "Shadertoy", "Shaders", "Graphics", "Procedural"]
 ---
 

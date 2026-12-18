@@ -394,10 +394,10 @@
 .stars-directory .repo-style-filters button[aria-pressed="true"] .stars-theme-count { color: var(--accent) !important; }
 
 /* Card visuals: article photo or the generated overview diagram. */
-.repo-directory .repo-card-media { display: block !important; margin: -24px -24px 16px !important; border-bottom: 1px solid var(--line) !important; border-radius: 6px 6px 0 0 !important; overflow: hidden !important; background: var(--panel2) !important; }
-.repo-directory .repo-card-media img { display: block !important; width: 100% !important; height: 150px !important; object-fit: cover !important; object-position: center top !important; margin: 0 !important; }
+.repo-directory .repo-card-media { display: block !important; margin: -28px -28px 16px !important; border-bottom: 1px solid var(--line) !important; border-radius: 6px 6px 0 0 !important; overflow: hidden !important; background: var(--panel2) !important; aspect-ratio: 16 / 9; }
+.repo-directory .repo-card-media img { display: block !important; width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; margin: 0 !important; }
 .repo-directory .repo-card-media--diagram { background: #fff !important; }
-.repo-directory .repo-card-media--diagram img { object-fit: contain !important; padding: 10px 14px !important; box-sizing: border-box !important; }
+.repo-directory .repo-card-media--diagram img { object-fit: contain !important; object-position: center !important; padding: 16px 20px !important; box-sizing: border-box !important; }
 html.dark .repo-directory .repo-card-media--diagram { background: #f3f6f9 !important; }
 
 /* Filter focus: the chosen type leads, other groups show as secondary matches. */
@@ -409,27 +409,26 @@ html.dark .repo-directory .repo-card-media--diagram { background: #f3f6f9 !impor
    tracked uppercase labels, so they stay at 12px or more. */
 .repo-directory .repo-card-tags span:not(#\#) { font-size: .75rem !important; }
 
-/* Catalog cards as balanced columns: each card keeps its own height, so a short card no longer
-   stretches to the tallest card of its row and leaves an empty block under its actions.
-   Reading and tab order follow each column top to bottom. Desktop and phone breakpoints below
-   mirror desktop-layout.css (3 columns from 1600 px) and projects-editorial.css (1 column). */
+/* One grid row, equal card heights. A short card stretches so its date lines up with the card beside it. */
 .repo-directory .repo-directory-group .repo-directory-grid,
 .repo-directory .repo-directory-grid:not(#\#) {
-  display: block !important; columns: 2 !important; column-gap: 1.5rem !important;
+  display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: 1.5rem !important; row-gap: 1.5rem !important; align-items: stretch !important;
+  columns: auto !important;
 }
 .repo-directory .repo-directory-grid:not(#\#) > li.repo-directory-card {
-  display: flex !important; break-inside: avoid; page-break-inside: avoid;
-  width: 100% !important; min-height: 0 !important; margin: 0 0 1.5rem !important;
+  display: flex !important; flex-direction: column !important; height: 100% !important;
+  width: auto !important; min-height: 0 !important; margin: 0 !important;
 }
 .repo-directory .repo-directory-grid:not(#\#) > li.repo-directory-card[hidden] { display: none !important; }
-.repo-directory .repo-directory-grid:not(#\#) .repo-directory-meta { margin-top: .25rem !important; }
+.repo-directory .repo-directory-grid:not(#\#) .repo-directory-meta { margin-top: auto !important; }
 @media (min-width: 1600px) {
   .repo-directory .repo-directory-group .repo-directory-grid,
-  .repo-directory .repo-directory-grid:not(#\#) { columns: 3 !important; }
+  .repo-directory .repo-directory-grid:not(#\#) { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
 @media (max-width: 760px) {
   .repo-directory .repo-directory-group .repo-directory-grid,
-  .repo-directory .repo-directory-grid:not(#\#) { columns: 1 !important; }
+  .repo-directory .repo-directory-grid:not(#\#) { grid-template-columns: minmax(0, 1fr) !important; }
 }
 /* Phone cards have about 20 px of padding; keep the cover image 4 px inside the border, as on desktop. */
 @media (max-width: 639px) {

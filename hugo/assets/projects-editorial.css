@@ -19,7 +19,7 @@ html.dark .blog-site :is(.repo-directory,.repo-doc) {
 .repo-directory .repo-directory-header .journal-eyebrow { margin-bottom:22px!important; }
 .repo-directory .repo-directory-header h1 { max-width:16ch; grid-column:1; grid-row:2; margin:0!important; padding-bottom:.12em!important; }
 .repo-directory .repo-directory-header .journal-eyebrow { grid-column:1 / -1; }
-.repo-directory .repo-directory-header .repo-directory-lead { grid-column:2; grid-row:2; align-self:end; margin:0!important; padding-left:24px!important; border-left:2px solid var(--brand-accent,var(--accent)); font-size:.95rem!important; }
+.repo-directory .repo-directory-header .repo-directory-lead { grid-column:2; grid-row:2; align-self:start; margin:0!important; padding-left:24px!important; border-left:2px solid var(--brand-accent,var(--accent)); font-size:.95rem!important; }
 .repo-directory .repo-directory-header .repo-directory-count { grid-column:1 / -1; grid-row:3; margin:20px 0 0!important; padding:0!important; border:0!important; font-size:.8rem!important; }
 .repo-directory .repo-directory-header .repo-directory-lead { max-width:33rem; }
 .repo-directory .repo-directory-header h1 { max-width:12ch; font-family:var(--editorial-display, Fraunces, Georgia, serif)!important; font-size:clamp(2.5rem,5vw,4rem)!important; font-weight:500!important; line-height:1.04!important; letter-spacing:-.045em!important; }

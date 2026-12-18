@@ -6,6 +6,8 @@ lastmod: 2026-11-06T00:00:00-05:00
 description: "A code reading of six GLSL shaders I published on Shadertoy in 2024: domain warping, a spiral, an anti-aliased grid, a sea scene, sun rays and a mouse-driven warp."
 translationKey: shadertoy-six-shaders
 mermaid: true
+cover_label: "GLSL"
+cover_code: "mainImage"
 tags: ["GLSL", "Shadertoy", "Shaders", "Graphics", "Procedural"]
 ---
 

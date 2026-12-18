@@ -19,7 +19,7 @@
       <p class="podcast-player__meta">{{ with $data.title }}{{ . }} · {{ end }}{{ if gt $secs 0 }}{{ div $secs 60 }}:{{ printf "%02d" (mod $secs 60) }} · {{ end }}{{ if $fr }}voix synthétiques, script rédigé avec l’IA{{ else }}AI-written script, synthetic voices{{ end }}</p>
     </div>
   </div>
-  <audio class="podcast-player__audio" controls preload="none" src="{{ $mp3.RelPermalink }}">
+  <audio class="podcast-player__audio" controls preload="metadata" src="{{ $mp3.RelPermalink }}">
     <a href="{{ $mp3.RelPermalink }}">{{ if $fr }}Télécharger l’audio{{ else }}Download the audio{{ end }}</a>
   </audio>
   <div class="podcast-player__tools">
