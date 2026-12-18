@@ -11,9 +11,7 @@ html.dark .blog-site :is(.repo-directory,.repo-doc) {
   --accent: oklch(.78 .105 181); --accent2: var(--accent); --chip: var(--panel2);
 }
 .repo-mark { display:inline-flex; flex:none; align-items:center; justify-content:center; width:44px; height:44px; color:var(--accent); background:var(--panel2); border:1px solid var(--line); border-radius:10px; }
-#project-particles { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; }
-#project-particles canvas { display:block; width:100%; height:100%; }
-body.blog-site:has(.repo-directory) :is(.site-header,.site-main,.site-footer) { position:relative; z-index:1; }
+#project-particles { display:none; }
 .repo-directory .repo-card-heading { display:flex!important; gap:12px!important; align-items:center!important; }
 .repo-directory .repo-card-heading h3 { flex:1; min-width:0; overflow-wrap:anywhere; }
 .repo-directory { max-width:none!important; margin:0!important; padding:0!important; background:transparent!important; border:0!important; box-shadow:none!important; }
@@ -37,7 +35,7 @@ body.blog-site:has(.repo-directory) :is(.site-header,.site-main,.site-footer) { 
 .repo-directory .repo-explorer-search { min-height:44px!important; padding:8px 12px!important; border-radius:8px!important; background:var(--panel2)!important; font-size:.875rem!important; caret-color:var(--accent); }
 .repo-directory .repo-explorer-search:focus-visible { outline:3px solid var(--accent)!important; outline-offset:3px!important; }
 .repo-directory .repo-explorer-tools { display:flex!important; align-items:end!important; gap:8px!important; margin:0!important; }
-.repo-directory .repo-explorer-tools label { display:grid!important; gap:6px!important; color:var(--muted)!important; font-size:.8rem!important; font-weight:700!important; letter-spacing:.06em!important; text-transform:uppercase!important; }
+.repo-directory .repo-explorer-tools label { display:grid!important; gap:6px!important; color:var(--muted)!important; font-size:.85rem!important; font-weight:650!important; }
 .repo-directory .repo-explorer-tools select { min-height:44px; border:1px solid var(--line); border-radius:8px; padding:8px 32px 8px 12px; background:var(--panel); color:var(--text); }
 .repo-directory .repo-explorer-reset { min-height:44px!important; padding:9px 16px!important; border:1px solid var(--accent)!important; border-radius:8px!important; background:var(--accent)!important; color:var(--bg)!important; font-weight:700!important; box-shadow:none!important; }
 .repo-directory .repo-explorer-reset:hover { filter:brightness(1.12); }
@@ -49,7 +47,7 @@ body.blog-site:has(.repo-directory) :is(.site-header,.site-main,.site-footer) { 
 .repo-directory .repo-card-tags > span { display:inline-flex!important; align-items:center; padding:4px 9px!important; border-radius:999px!important; font-size:11px!important; line-height:1.5!important; background:var(--panel2)!important; color:var(--muted)!important; border:1px solid var(--line); }
 .repo-directory .repo-directory-group { margin:0 0 28px!important; }
 .repo-directory .repo-directory-group > summary { min-height:56px!important; padding:12px 0!important; }
-.repo-directory .repo-directory-group summary h2 { font-size:.85rem!important; font-weight:700!important; letter-spacing:.08em!important; text-transform:uppercase!important; }
+.repo-directory .repo-directory-group summary h2 { font-size:1rem!important; font-weight:700!important; }
 .repo-directory .repo-directory-grid { gap:28px!important; padding-top:20px!important; }
 .repo-directory .repo-directory-grid > li.repo-directory-card { border-radius:5px!important; box-shadow:none!important; background:var(--panel)!important; padding:28px!important; }
 .repo-directory .repo-card-tags > .repo-language-badge { background:var(--panel2)!important; color:var(--accent)!important; font-weight:700!important; }
@@ -217,7 +215,6 @@ html.dark .repo-directory .repo-kind--archived {
   margin:0!important;
   padding:12px 0 9px!important;
   color:var(--muted)!important;
-  letter-spacing:.12em!important;
 }
 .repo-doc .repo-sidenav a {
   display:flex!important;

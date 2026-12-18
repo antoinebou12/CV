@@ -56,10 +56,6 @@
   {{ $projectTheme := resources.Get "projects-editorial.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $projectTheme.RelPermalink }}" />
   {{ end }}
-  {{ if and (eq .Section "projects") (eq .Kind "section") }}
-  {{ $projectParticles := resources.Get "project-particles.js" | minify | fingerprint }}
-  <script defer src="{{ $projectParticles.RelPermalink }}" integrity="{{ $projectParticles.Data.Integrity }}"></script>
-  {{ end }}
   {{- $dark_icon := "theme.png" -}}
   <!---->
   {{- if site.Params.monoDarkIcon -}}{{- $dark_icon = "theme.svg" -}}{{- end -}}

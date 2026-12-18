@@ -4,8 +4,8 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const french = document.documentElement.lang.startsWith('fr');
   const labels = french
-    ? { pause: 'Mettre en pause', resume: 'Animer le fond', reduced: 'Animations réduites', control: 'Pause des animations de fond' }
-    : { pause: 'Pause motion', resume: 'Animate background', reduced: 'Reduced motion', control: 'Pause background motion' };
+    ? { pause: 'Mettre en pause', resume: 'Reprendre', reduced: 'Animations réduites', control: 'Pause des animations' }
+    : { pause: 'Pause motion', resume: 'Play motion', reduced: 'Reduced motion', control: 'Pause motion' };
   let paused = false;
   try { paused = localStorage.getItem('cv-motion-paused') === 'true'; } catch (_) { /* Storage is optional. */ }
   const themeLabels = french
@@ -41,39 +41,12 @@
   if (!themeButton.isConnected) langNav?.before(themeButton);
   if (!button.isConnected) langNav?.before(button);
 
-  function particleSystem() {
-    return window.pJSDom?.find(item => item.pJS.canvas.el.closest('#particles-js'))?.pJS;
-  }
-  function createParticles() {
-    if (!document.getElementById('particles-js') || typeof window.particlesJS !== 'function' || particleSystem()) return;
-    window.particlesJS('particles-js', {
-      particles: {
-        number: { value: 48, density: { enable: true, value_area: 1800 } },
-        color: { value: '#ffffff' },
-        shape: { type: 'circle' },
-        opacity: { value: 0.28 },
-        size: { value: 2, random: true },
-        line_linked: { enable: true, distance: 140, color: '#ffffff', opacity: 0.18, width: 1 },
-        move: { enable: true, speed: 0.55, out_mode: 'out' }
-      },
-      interactivity: { events: { onhover: { enable: false }, onclick: { enable: false }, resize: true } },
-      retina_detect: true
-    });
-  }
   function syncMotion() {
     const stopped = paused || reduced.matches;
     document.documentElement.dataset.motion = stopped ? 'paused' : 'playing';
     button.textContent = reduced.matches ? labels.reduced : (paused ? labels.resume : labels.pause);
     button.setAttribute('aria-pressed', String(stopped));
     button.disabled = reduced.matches;
-    const active = !stopped && !document.hidden;
-    if (active) createParticles();
-    const particles = particleSystem();
-    if (!particles) return;
-    cancelAnimationFrame(particles.fn.drawAnimFrame);
-    particles.particles.move.enable = active;
-    if (active) particles.fn.vendors.draw();
-    else particles.fn.particlesDraw();
   }
   button.addEventListener('click', () => {
     paused = !paused;
@@ -81,7 +54,6 @@
     syncMotion();
   });
   reduced.addEventListener('change', syncMotion);
-  document.addEventListener('visibilitychange', syncMotion);
   syncMotion();
 
   /* Typewriter: authored reveal; full text stays in aria-label for AT. */
@@ -686,53 +658,6 @@
   });
   search?.addEventListener('input', applySearch);
   setDomain(activeDomain);
-})();
-
-/* A small, factual skill ticker for the expertise header. */
-(() => {
-  'use strict';
-  const target = document.querySelector('[data-skill-typing]');
-  const root = document.querySelector('[data-expertise]');
-  if (!target || !root) return;
-  const skills = [...new Set([...root.querySelectorAll('.expertise-pill[data-skill]')]
-    .map(pill => pill.dataset.skill?.trim()).filter(Boolean))].slice(0, 8);
-  if (!skills.length) return;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let index = 0;
-  let timer = 0;
-  let deleting = false;
-  const paused = () => reduced.matches || document.documentElement.dataset.motion === 'paused';
-  const step = () => {
-    if (paused()) {
-      target.textContent = skills[index];
-      return;
-    }
-    const word = skills[index];
-    const current = target.textContent;
-    if (!deleting && current.length < word.length) {
-      target.textContent = word.slice(0, current.length + 1);
-    } else if (!deleting) {
-      deleting = true;
-      timer = window.setTimeout(step, 950);
-      return;
-    } else if (current.length > 0) {
-      target.textContent = current.slice(0, -1);
-    } else {
-      deleting = false;
-      index = (index + 1) % skills.length;
-    }
-    timer = window.setTimeout(step, deleting ? 38 : 70);
-  };
-  target.classList.add('is-typing');
-  step();
-  reduced.addEventListener?.('change', () => {
-    window.clearTimeout(timer);
-    target.textContent = skills[index];
-    if (!reduced.matches && document.documentElement.dataset.motion !== 'paused') {
-      deleting = true;
-      timer = window.setTimeout(step, 950);
-    }
-  });
 })();
 
 // Warm the live widgets before they are opened: on hover/focus of their toggle,
