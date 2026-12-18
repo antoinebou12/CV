@@ -1,7 +1,7 @@
 # Dockerfile for LaTeX CV Compilation
 # Usage: docker build --build-arg LANG=en -t cv-builder .
 #        docker build --build-arg LANG=fr -t cv-builder .
-FROM texlive/texlive:latest@sha256:07e8062637249c4f780ca59f42cc2ed592bc2dc1db4320769406aee3f98aa70e
+FROM texlive/texlive:latest@sha256:4817e449593b3a0ae547200910a337721633926d5dbcd3116ec718e3be1f988d
 
 # Set working directory
 WORKDIR /cv
