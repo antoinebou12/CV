@@ -18,13 +18,13 @@ Platform and graphics engineer: delivery across TypeScript, .NET, Java/Kotlin, P
 
 ### Software Developer Intern — Digital and Analytics Solutions @ La Caisse (Caisse de dépôt et placement du Québec)
 
-2026-08 — present | Montréal, QC
-- Modernize application deployment on AWS with AWS CDK, packaging services as container images in Amazon ECR and running them on Amazon ECS
-- Build an AI-assisted documentation system that maps the company's technologies and data, supporting security-risk audits and showing how teams connect
-- Develop business-process automation with SharePoint, TypeScript, C# and .NET
-- Contribute to API integrations with Microsoft Graph and migration work from SnapLogic
-- Work with a cross-functional team to turn business needs into application and integration requirements
-- Extract guidelines from existing documentation into one shared reference, and work with several teams on refactoring projects and cross-team initiatives in French and English
+2026-08 — 2027-01 | Montréal, QC
+- Modernized application deployment on AWS with AWS CDK, packaging services as container images in Amazon ECR and running them on Amazon ECS
+- Built an AI-assisted documentation system that maps the company's technologies and data, supporting security-risk audits and showing how teams connect
+- Developed business-process automation with SharePoint, TypeScript, C# and .NET
+- Contributed to API integrations with Microsoft Graph and migration work from SnapLogic
+- Worked with a cross-functional team to turn business needs into application and integration requirements
+- Extracted guidelines from existing documentation into one shared reference, and worked with several teams on refactoring projects and cross-team initiatives in French and English
 
 ### Secure cloud platforms @ IMC2 — Institut multidisciplinaire en cybersécurité et cyberrésilience
 

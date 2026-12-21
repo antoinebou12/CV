@@ -18,13 +18,13 @@ Ingénieur plateforme et infographie : livraison en TypeScript, .NET, Java/Kotli
 
 ### Stagiaire, Développeur Solutions numériques et analytiques @ La Caisse (Caisse de dépôt et placement du Québec)
 
-2026-08 — aujourd'hui | Montréal, QC
-- Moderniser le déploiement d’applications sur AWS avec AWS CDK, en publiant les images de conteneurs dans Amazon ECR et en les exécutant sur Amazon ECS
-- Développer un système de documentation automatique assisté par IA qui cartographie les technologies et les données de l’entreprise, pour l’audit des risques de sécurité et la vue des liens entre équipes
-- Automatiser des processus d’affaires avec SharePoint, TypeScript, C# et .NET
-- Contribuer aux intégrations par API avec Microsoft Graph et aux travaux de migration depuis SnapLogic
-- Préciser les besoins de développement et d’intégration avec une équipe transversale, à partir des besoins d’affaires
-- Extraire les lignes directrices de la documentation existante pour les regrouper dans un référentiel commun, et travailler avec plusieurs équipes sur des refactorisations et des chantiers transversaux, en français comme en anglais
+2026-08 — 2027-01 | Montréal, QC
+- Modernisé le déploiement d’applications sur AWS avec AWS CDK, en publiant les images de conteneurs dans Amazon ECR et en les exécutant sur Amazon ECS
+- Développé un système de documentation automatique assisté par IA qui cartographie les technologies et les données de l’entreprise, pour l’audit des risques de sécurité et la vue des liens entre équipes
+- Automatisé des processus d’affaires avec SharePoint, TypeScript, C# et .NET
+- Contribué aux intégrations par API avec Microsoft Graph et aux travaux de migration depuis SnapLogic
+- Précisé les besoins de développement et d’intégration avec une équipe transversale, à partir des besoins d’affaires
+- Extrait les lignes directrices de la documentation existante pour les regrouper dans un référentiel commun, et travaillé avec plusieurs équipes sur des refactorisations et des chantiers transversaux, en français comme en anglais
 
 ### Plateformes cloud sécurisées @ IMC2 — Institut multidisciplinaire en cybersécurité et cyberrésilience
 

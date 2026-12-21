@@ -128,8 +128,14 @@ def cv_nav_block(locale: str) -> str:
     lang_aria = "Language" if locale == "en" else "Langue"
     en_current = ' class="current"' if locale == "en" else ""
     fr_current = ' class="current"' if locale == "fr" else ""
+    theme_label = "Dark" if locale == "en" else "Sombre"
+    theme_aria = "Light or dark theme" if locale == "en" else "Thème clair ou sombre"
+    motion_label = "Pause motion" if locale == "en" else "Mettre en pause"
+    motion_aria = "Pause motion" if locale == "en" else "Pause des animations"
     return f"""  <nav class="cv-site-nav" aria-label="{nav_aria}">
     <a class="cv-nav-pill cv-nav-blog" href="{BLOG_NAV_HREF}">{cfg["blog_nav"]}</a>
+    <button aria-label="{theme_aria}" class="cv-nav-pill cv-theme-toggle" type="button">{theme_label}</button>
+    <button aria-label="{motion_aria}" class="cv-nav-pill cv-motion-toggle" type="button">{motion_label}</button>
     <div class="cv-nav-pill cv-nav-lang" aria-label="{lang_aria}">
       <a href="index-en.html"{en_current}>EN</a><span class="sep" aria-hidden="true"> | </span><a href="index-fr.html"{fr_current}>FR</a>
     </div>
