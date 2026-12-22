@@ -35,13 +35,13 @@
     {{ else if and $thumb (not .Params.cover_none) (not (strings.Contains $thumb "post-kind-")) }}<span class="home-hero__media"><img src="{{ $thumb }}" alt="" width="960" height="540" decoding="async" fetchpriority="high" /></span>{{ end }}
     <span class="home-hero__latest-body">
       <span class="home-hero__latest-meta">
-        <span class="ui-chip ui-chip--accent">{{ if $fr }}Dernier article{{ else }}Latest post{{ end }}</span>
+        <span class="home-hero__latest-note">{{ if $fr }}Dernier article{{ else }}Latest post{{ end }}</span>
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
       </span>
       <strong class="home-hero__latest-title">{{ .Title }}</strong>
       {{ with .Description }}<span class="home-hero__latest-desc">{{ . | truncate 150 }}</span>{{ end }}
       <span class="home-hero__latest-foot">
-        {{ if $hasAudio }}<span class="ui-chip">{{ if $fr }}Version audio{{ else }}Audio story{{ end }}{{ if gt $secs 0 }} · {{ div $secs 60 }}:{{ printf "%02d" (mod $secs 60) }}{{ end }}</span>{{ end }}
+        {{ if $hasAudio }}<span class="home-hero__latest-note">{{ if $fr }}Version audio{{ else }}Audio story{{ end }}{{ if gt $secs 0 }} · {{ div $secs 60 }}:{{ printf "%02d" (mod $secs 60) }}{{ end }}</span>{{ end }}
         <span class="home-hero__latest-go">{{ if $fr }}Lire{{ else }}Read{{ end }} <span aria-hidden="true">→</span></span>
       </span>
     </span>

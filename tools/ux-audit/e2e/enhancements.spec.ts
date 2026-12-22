@@ -97,18 +97,21 @@ test.describe('Dynamic tables', () => {
 });
 
 test.describe('Motion and reading tools', () => {
-  test('reduced motion shows everything immediately', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.goto(route('/blog/projects/'));
-    const hidden = await page.$$eval('[data-reveal]', nodes => nodes.filter(n => getComputedStyle(n).opacity !== '1').length);
-    expect(hidden).toBe(0);
-  });
-  test('reveals appear as the reader scrolls', async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: 'no-preference' });
-    await page.goto(route('/blog/projects/'));
-    const card = page.locator('[data-reveal]').last();
-    await card.scrollIntoViewIfNeeded();
-    await expect(card).toHaveClass(/is-visible/);
+  for (const reducedMotion of ['reduce', 'no-preference'] as const) test(`cards and headings are readable at first paint: ${reducedMotion}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    // Entrance animations start with the first styles, so record them from the beginning.
+    await page.addInitScript(() => {
+      (window as any).entrances = [];
+      addEventListener('animationstart', event => {
+        if ((event.target as Element).closest('main') && !/load|spin|shimmer/.test(event.animationName)) (window as any).entrances.push(event.animationName);
+      }, true);
+    });
+    for (const path of ['/blog/', '/blog/projects/', '/blog/projects/notes/chitui/']) {
+      await page.goto(route(path));
+      const faded = await page.$$eval('main h1, .post-list-card-inner, .repo-directory-card, .repo-note section.doc', nodes => nodes.filter(n => getComputedStyle(n).opacity !== '1').length);
+      expect(faded, path).toBe(0);
+      expect(await page.evaluate(() => (window as any).entrances), path).toEqual([]);
+    }
   });
   test('article table of contents becomes a sticky rail that tracks the section', async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 860 });
@@ -163,6 +166,19 @@ test.describe('Catalog, home strip and project extras', () => {
     expect(await page.evaluate(() => location.hash)).toMatch(/type=games/);
     await page.locator('[data-repo-reset]').click();
     expect(await page.evaluate(() => location.hash)).toBe('');
+  });
+  test('recipe steps are numbered and labels keep sentence case', async ({ page }) => {
+    for (const lang of ['', 'fr/']) {
+      await page.goto(route(`/blog/${lang}recipes/champignon/`));
+      await expect(page.locator('.single-post-content ol').first()).toHaveCSS('list-style-type', 'decimal');
+      for (const path of ['recipes/champignon/', 'search/', 'projects/', 'tags/conference/']) {
+        await page.goto(route(`/blog/${lang}${path}`));
+        const shouting = await page.locator('main *').evaluateAll(items => items
+          .filter(e => e.getClientRects().length && getComputedStyle(e).textTransform === 'uppercase' && e.textContent!.trim())
+          .map(e => e.textContent!.trim().slice(0, 40)));
+        expect(shouting, lang + path).toEqual([]);
+      }
+    }
   });
   test('home shows three featured repositories with styled cards', async ({ page }) => {
     await page.goto(route('/blog/'));

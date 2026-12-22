@@ -18,7 +18,6 @@
     {{- else -}}
     {{ with site.GetPage "/posts" }}<a class="article-back" href="{{ .RelPermalink }}">← {{ if eq $.Lang "fr" }}Tous les articles{{ else }}All articles{{ end }}</a>{{ end }}
     {{- end -}}
-    <div class="article-kicker"><span class="article-kind-badge">{{ if eq .Section "recipes" }}{{ i18n "searchPillRecipe" }}{{ else if eq .Section "projects" }}{{ i18n "searchPillProject" }}{{ else if $isConference }}{{ i18n "searchPillConference" }}{{ else if eq .Params.story_kind "introduction" }}{{ if eq .Lang "fr" }}Présentation du projet{{ else }}Project introduction{{ end }}{{ else if eq .Params.story_kind "progress" }}{{ if eq .Lang "fr" }}Avancement du projet{{ else }}Project update{{ end }}{{ else if eq $pk "tutorial" }}{{ if eq .Lang "fr" }}Tutoriel{{ else }}Tutorial{{ end }}{{ else }}Article{{ end }}</span>{{ with .Params.series }}<span>{{ . }}</span>{{ end }}</div>
     <h1 id="single-post-title" class="my-0! pb-2.5">{{- .Title -}}</h1>
     {{- if ne .Type "page" -}}
     <div class="article-meta">
@@ -26,6 +25,15 @@
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{- .Date | time.Format ":date_medium" -}}</time>
       <span class="article-reading-time">{{ .ReadingTime }} min {{ if eq .Lang "fr" }}de lecture{{ else }}read{{ end }}</span>
       {{- end -}}<!---->
+      {{- $kind := "" -}}
+      {{- if eq .Section "projects" -}}{{- $kind = i18n "searchPillProject" -}}
+      {{- else if $isConference -}}{{- $kind = i18n "searchPillConference" -}}
+      {{- else if eq .Params.story_kind "introduction" -}}{{- $kind = cond (eq .Lang "fr") "Présentation du projet" "Project introduction" -}}
+      {{- else if eq .Params.story_kind "progress" -}}{{- $kind = cond (eq .Lang "fr") "Avancement du projet" "Project update" -}}
+      {{- else if eq $pk "tutorial" -}}{{- $kind = i18n "searchPillTutorial" -}}
+      {{- end -}}
+      {{- with $kind }}<span class="article-meta-item">{{ . }}</span>{{ end -}}
+      {{- with .Params.series }}<span class="article-meta-item">{{ . }}</span>{{ end -}}
       {{- $single_author := or .Params.author site.Params.author -}}
       <!---->
       {{- if $single_author -}}

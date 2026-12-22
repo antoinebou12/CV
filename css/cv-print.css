@@ -102,15 +102,3 @@
       pointer-events: none;
       
     }
-
-    #particles-js {
-      position: fixed;
-      height: 350vh;
-      background: #334960;
-      /* Fallback color */
-      background-size: cover;
-      top: 0;
-      left: 0;
-      z-index: -1;
-    }
-  

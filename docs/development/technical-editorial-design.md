@@ -18,9 +18,8 @@ environment were not claimed as executed.
 - `hugo/assets/editorial.css`: matching OKLCH role tokens, editorial blog opening,
   article titles, search headings and cards. Both light and dark modes are retained.
 - Motion uses short color/border transitions and never hides content pending
-  JavaScript. The original particle background is restored behind the CV and About
-  pages, sized to the viewport and non-interactive so it cannot intercept links.
-  Reduced-motion users receive the static background without particle initialization.
+  JavaScript. There is no particle background, hero parallax or scroll reveal:
+  motion only answers an action or tracks loading (see "UI Design Rules" in `AGENTS.md`).
 - The follow-up restraint pass removes the portrait grid frame and decorative
   arrows, uses straightforward location and blog labels, and replaces nested project
   card outlines with simple separators. Section headings use the body typeface;
@@ -58,8 +57,8 @@ The CV links use the current names Artemis-N3DS and sm64coopdx-switch-N3DS,
 confirmed through GitHub redirects. Individual star badges were refreshed from
 the public snapshot; profile-wide historical totals remain separate.
 
-`js/cv-interactions.js` owns particle setup and the persisted pause control.
-It honors the OS motion preference, suspends rendering in hidden tabs, and does
-not animate content into an initially hidden state. Both publishing paths copy
+`js/cv-interactions.js` owns the persisted pause control and the compact sticky nav.
+It honors the OS motion preference and does not animate content into an initially
+hidden state. Both publishing paths copy
 the new `js` directory. Blog navigation prevents tabbing into a closed drawer,
 contains keyboard focus while open, and returns focus on Escape.

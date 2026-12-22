@@ -13,7 +13,7 @@
 <p class="repo-evidence-label">{{ if $fr }}{{ $ci.workflow_total }} workflow{{ if gt $ci.workflow_total 1 }}s{{ end }} GitHub Actions, {{ $ci.job_total }} tâche{{ if gt $ci.job_total 1 }}s{{ end }}. Chaque boîte est une tâche ; les boîtes à double bord publient ou déploient, et les flèches suivent les dépendances <code>needs</code>.{{ else }}{{ $ci.workflow_total }} GitHub Actions workflow{{ if gt $ci.workflow_total 1 }}s{{ end }}, {{ $ci.job_total }} job{{ if gt $ci.job_total 1 }}s{{ end }}. Each box is a job; double-bordered boxes publish or deploy, and arrows follow <code>needs</code>.{{ end }}</p>
 {{ with $ci.mermaid }}
 <details class="repo-diagram-details" data-mermaid-lazy open>
-  <summary><span class="repo-badge tool">Mermaid</span> <span>{{ if $fr }}Déroulement du pipeline{{ else }}Pipeline flow{{ end }}</span></summary>
+  <summary><span>{{ if $fr }}Déroulement du pipeline{{ else }}Pipeline flow{{ end }}</span></summary>
   <div class="repo-progressive-diagram" data-mermaid-fallback>
     <pre class="repo-mermaid-source"><code class="language-mermaid">{{ index . $i }}</code></pre>
   </div>

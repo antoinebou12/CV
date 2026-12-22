@@ -11,24 +11,14 @@ for (const width of [390, 768, 1440, 2560]) for (const theme of ['light', 'dark'
       if (width >= 1440) expect(await page.locator('main').evaluate(e => e.getBoundingClientRect().width / innerWidth)).toBeGreaterThan(.84);
       const grid = page.locator('.post-card-grid').first();
       if (width >= 1440 && await grid.count()) expect((await grid.evaluate(e => getComputedStyle(e).gridTemplateColumns)).split(' ').length).toBeGreaterThanOrEqual(3);
-      await expect(page.locator('#project-particles canvas')).toHaveCount(0);
       await page.screenshot({ path: info.outputPath(route.replaceAll('/', '-') + '.png') });
     }
   });
 }
-test('background can be paused and remembers the preference', async ({ page }) => {
+test('blog pages have no ambient background', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto(`${process.env.E2E_PREFIX || ''}/blog/posts/`);
-  const control = page.locator('#background-motion');
-  await expect(page.locator('#project-particles canvas')).toHaveCount(1);
-  await control.click();
-  await expect(page.locator('#project-particles canvas')).toHaveCount(0);
-  await page.reload();
-  await expect(control).toHaveAttribute('aria-pressed', 'false');
-  await control.click();
-  await expect(page.locator('#project-particles canvas')).toHaveCount(1);
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(page.locator('#project-particles canvas')).toHaveCount(0);
+  await expect(page.locator('#project-particles, canvas.particles-js-canvas-el, #background-motion')).toHaveCount(0);
 });
 
 test('source tables and code walkthrough have readable spacing', async ({ page }, info) => {

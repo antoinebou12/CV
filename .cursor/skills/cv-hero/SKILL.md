@@ -10,7 +10,7 @@ description: >-
 
 # CV hero
 
-The hero is `#photo-header` at the top of `index-en.html` and `index-fr.html`. Screen styling is `css/cv-editorial.css` inside `@media screen` (load after `css/design-tokens.css` and `css/cv-main.css`). Motion and the particle field are `js/cv-interactions.js`.
+The hero is `#photo-header` at the top of `index-en.html` and `index-fr.html`. Screen styling is `css/cv-editorial.css` inside `@media screen` (load after `css/design-tokens.css` and `css/cv-main.css`). Theme and motion controls are in `js/cv-interactions.js`.
 
 `index-en.html` and `index-fr.html` are canonical. After an English hero change, run `python scripts/html/sync_index_html.py` so `index.html` matches English. Mirror French in the same edit.
 

@@ -124,7 +124,6 @@
         stop(details);
         details.style.height = 'auto';
         details.open = opening;
-        if (opening) details.querySelectorAll('[data-typewriter]').forEach(node => { node.textContent = node.getAttribute('aria-label') || node.textContent; node.dataset.typed = '1'; node.classList.remove('is-typing'); });
         const end = details.getBoundingClientRect().height;
         details.open = true;
         details.dataset.motionTarget = opening ? 'open' : 'closed';

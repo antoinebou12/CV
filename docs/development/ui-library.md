@@ -31,15 +31,6 @@ agent which component or library fits a task.
 `ui-btn` is the bordered default, `--primary` is filled with the accent (one
 per group), `--quiet` has no border. Minimum height is 44px.
 
-### Chip
-
-```html
-<span class="ui-chip ui-chip--accent">Latest post</span>
-<span class="ui-chip">Audio story · 2:42</span>
-```
-
-For short labels and counts. Not a link style.
-
 ### Stats
 
 ```html
@@ -76,7 +67,6 @@ written in the partial, in English and French.
 | Post or project card | `partials/post-list-item.html` |
 | Audio player | [podcasts.md](podcasts.md) |
 | Live demo, 3D model | [blog-embeds.md](blog-embeds.md) |
-| Scroll reveal | `data-reveal` (`motion.js`) |
 | Header and navigation | [hugo-navigation.md](hugo-navigation.md) |
 
 ## Adding a component

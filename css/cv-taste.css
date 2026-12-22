@@ -289,4 +289,27 @@
   .cv-section .cv-job > summary {
     transition: color 160ms ease;
   }
+
+  /* Interests are plain words, not status pills; only the two links look like links. */
+  .interest.badge,
+  a.interest.badge {
+    margin: 0 14px 0 0;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--editorial-ink);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 24px;
+  }
+  a.interest.badge {
+    color: var(--editorial-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  a.interest.badge:hover,
+  a.interest.badge:focus {
+    background: none;
+    color: var(--editorial-ink);
+  }
 }

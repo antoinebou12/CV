@@ -1,6 +1,4 @@
 /* Shared responsive canvas: diagrams and catalogs use the available desktop space. */
-#project-particles { position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.28; }
-#project-particles canvas { display:block; width:100%; height:100%; }
 .blog-site .site-header, .blog-site .site-main, .blog-site .site-footer { position:relative; z-index:1; }
 .repo-doc .repo-source-markdown th:not(#\#):not(#\#):not(#\#),
 .repo-doc .repo-source-markdown td:not(#\#):not(#\#):not(#\#) { padding:.85rem 1rem!important; line-height:1.6!important; vertical-align:top; overflow-wrap:anywhere; }
@@ -20,7 +18,6 @@
 }
 @media (min-width:1440px) { .blog-site .post-card-grid { grid-template-columns:repeat(3,minmax(0,1fr))!important; } }
 @media (min-width:1900px) { .blog-site .post-card-grid { grid-template-columns:repeat(4,minmax(0,1fr))!important; } }
-@media (prefers-reduced-motion:reduce) { #project-particles { display:none!important; } }
 /* One continuous reading column keeps the article, figures and citations together. */
 .blog-site .journal-article:not(#\#):not(#\#):not(#\#) { display:block!important; width:100%!important; max-width:960px!important; margin:0 auto!important; }
 .journal-article > :is(.article-heading,.single-post-surface,.article-single-hero,.conference-single-hero,.article-references,.single-post-nav):not(#\#):not(#\#):not(#\#) { width:100%!important; max-width:none!important; margin-inline:0!important; }

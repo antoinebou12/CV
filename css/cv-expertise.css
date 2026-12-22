@@ -28,24 +28,6 @@
   font: 400 14px/1.45 var(--editorial-body);
 }
 
-.expertise-skill-typing {
-  display: inline-block;
-  min-width: 5.5ch;
-  color: var(--editorial-accent);
-  font-weight: 600;
-}
-
-.expertise-skill-typing.is-typing::after {
-  content: "";
-  display: inline-block;
-  width: 1px;
-  height: 0.9em;
-  margin-left: 3px;
-  vertical-align: -0.12em;
-  background: currentColor;
-  animation: expertise-caret 900ms steps(1, end) infinite;
-}
-
 .expertise-search {
   display: block;
   width: 100%;
@@ -285,12 +267,6 @@ html.dark .expertise-sub:hover {
   display: inline-grid;
   place-items: center;
   font-size: 11.2px;
-}
-
-@keyframes expertise-caret { 50% { opacity: 0; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .expertise-skill-typing.is-typing::after { animation: none; opacity: 0; }
 }
 
 .expertise-cert {

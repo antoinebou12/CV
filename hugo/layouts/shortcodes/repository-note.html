@@ -196,7 +196,7 @@
         </div>
       </details>
 
-      <section class="doc repo-overview" data-reveal aria-labelledby="overview" id="overview">
+      <section class="doc repo-overview" aria-labelledby="overview" id="overview">
         <h2>{{ if $fr }}Aperçu{{ else }}Overview{{ end }}</h2>
         <div class="repo-overview-grid">
           <article class="repo-overview-card" aria-labelledby="overview-why">
@@ -247,7 +247,7 @@
       {{ partial "repository-demo.html" (dict "note" $note "page" .Page) }}
 
       <span id="first-steps" class="repo-section-anchor" aria-hidden="true"></span>
-      <section class="doc repo-auto-docs" data-reveal aria-labelledby="installation" id="installation">
+      <section class="doc repo-auto-docs" aria-labelledby="installation" id="installation">
         <h2>{{ if $fr }}Démarrage{{ else }}Getting started{{ end }}</h2>
         <p class="repo-lede-sm">{{ if $fr }}Ces commandes viennent de la documentation du dépôt. Elles n’ont pas été exécutées pendant cette revue.{{ else }}These commands come from the repository documentation. They were not run during this review.{{ end }}</p>
         {{ if $hasTabs }}
@@ -306,7 +306,7 @@
 
       {{ partial "repository-handbook.html" (dict "note" $note "page" .Page "mode" "chapters" "skip" (cond $useSetup "setup" "")) }}
 
-      <section class="doc" data-reveal aria-labelledby="features" id="features">
+      <section class="doc" aria-labelledby="features" id="features">
         <h2>{{ if $fr }}Fonctions et composants{{ else }}Features and components{{ end }} <span class="repo-count">{{ len $note.parts }}</span></h2>
         <dl class="repo-deflist">
         {{ range $note.parts }}
@@ -318,7 +318,7 @@
         </dl>
       </section>
 
-      <section class="doc" data-reveal aria-labelledby="architecture" id="architecture">
+      <section class="doc" aria-labelledby="architecture" id="architecture">
         <h2>{{ if $fr }}Architecture{{ else }}Architecture{{ end }}</h2>
         <p class="repo-lede-sm">{{ if $fr }}Ouvrez un composant pour suivre ses connexions, ou explorez le diagramme complet.{{ else }}Expand a component to follow its connections, or explore the full diagram.{{ end }}</p>
         <div class="fig" data-arch-shell>
@@ -346,7 +346,6 @@
         {{ if $showMermaid }}
         <details class="repo-diagram-details is-primary-diagram" data-mermaid-lazy open>
           <summary>
-            <span class="repo-badge tool">Mermaid</span>
             <span>{{ if $fr }}Diagramme interactif{{ else }}Interactive diagram{{ end }}</span>
           </summary>
           {{ partial "repository-diagram.html" (dict "note" $note "lang" .Page.Lang "profile" $profile "prefer_compose" false) }}
@@ -361,7 +360,7 @@
       {{ partial "repository-dossier.html" (dict "note" $note "page" .Page) }}
 
       {{ if $showWorkflow }}
-      <section class="doc" data-reveal aria-labelledby="workflow" id="workflow" data-workflow>
+      <section class="doc" aria-labelledby="workflow" id="workflow" data-workflow>
         <h2>{{ if $fr }}Parcours{{ else }}Workflow{{ end }}</h2>
         <p class="repo-lede-sm">{{ if $fr }}Vue pas à pas du chemin inspecté dans le dépôt. Ce n’est pas une exécution en direct.{{ else }}Step-by-step view of the path inspected in the repository. This is not a live run.{{ end }}</p>
         <div class="panel stepper">
@@ -388,11 +387,11 @@
       {{ partial "repository-runtime.html" (dict "note" $note "page" .Page "profile" $profile "analysis" $analysis "show_mermaid" $showMermaid) }}
       {{ partial "repository-documentation.html" (dict "note" $note "page" .Page "section" "reference" "show_mermaid" $showMermaid) }}
 
-      <aside class="doc repo-note-constraint" data-reveal aria-labelledby="constraints" id="constraints">
+      <aside class="doc repo-note-constraint" aria-labelledby="constraints" id="constraints">
         <h2>{{ if $fr }}Limites et points à vérifier{{ else }}Constraints and checks{{ end }}</h2>
         <aside class="repo-admonition warn">{{ index $note.limits $i }}</aside>
       </aside>
-      <section class="doc repo-note-sources" data-reveal aria-labelledby="source-files" id="source-files">
+      <section class="doc repo-note-sources" aria-labelledby="source-files" id="source-files">
         <h2>{{ if $fr }}Fichiers à lire{{ else }}Files to read{{ end }} <span class="repo-count">{{ len $note.sources }}</span></h2>
         <ul class="repo-file-list">
           {{ range $note.sources }}

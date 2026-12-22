@@ -13,12 +13,12 @@
     </div>
     {{ with site.GetPage "/projects" }}<a class="home-featured-all" href="{{ .RelPermalink }}">{{ if $fr }}Tous les projets{{ else }}All projects{{ end }}</a>{{ end }}
   </div>
-  <ul class="home-featured-grid" role="list" data-reveal-group>
+  <ul class="home-featured-grid" role="list">
     {{- range . }}
     {{- $note := index (where hugo.Data.repository_notes.notes "repo" .name) 0 -}}
     {{- $article := site.GetPage (printf "/projects/notes/%s" $note.slug) -}}
     {{- $badges := index (hugo.Data.repository_styles.technology_badges | default dict) .name | default slice -}}
-    <li class="home-featured-card" data-reveal>
+    <li class="home-featured-card">
       <div class="home-featured-top">
         {{ partial "repo-mark.html" (dict "name" .name "language" .language) }}
         <span class="home-featured-stars" aria-label="{{ .stars }} {{ if $fr }}étoiles GitHub{{ else }}GitHub stars{{ end }}">

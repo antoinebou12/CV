@@ -24,15 +24,6 @@
 .blog-site .ui-btn--primary:hover { background: color-mix(in oklch, var(--brand-accent) 88%, var(--text-strong)) !important; }
 .blog-site .ui-btn--quiet { border-color: transparent !important; color: var(--brand-accent) !important; padding-inline: 8px !important; }
 
-/* ---------- Chip: .ui-chip, .ui-chip--accent ---------- */
-.blog-site .ui-chip {
-  display: inline-flex !important; align-items: center !important; gap: 6px !important;
-  padding: 3px 10px !important; border: 1px solid var(--surface-border) !important; border-radius: 999px !important;
-  color: var(--text-muted) !important; font: 600 .72rem/1.5 var(--type-body, system-ui, sans-serif) !important;
-  letter-spacing: .04em !important; white-space: nowrap;
-}
-.blog-site .ui-chip--accent { border-color: var(--brand-accent) !important; color: var(--brand-accent) !important; }
-
 /* ---------- Stats: dl.ui-stats > div.ui-stat > dt + dd ---------- */
 .blog-site .ui-stats { display: flex !important; flex-wrap: wrap !important; gap: 12px 36px !important; margin: 0 !important; padding: 0 !important; }
 .blog-site .ui-stat { display: flex !important; flex-direction: column-reverse !important; gap: 2px !important; margin: 0 !important; }
@@ -72,6 +63,7 @@
 .blog-site .home-hero__latest:hover .home-hero__media img { transform: scale(1.025); }
 .blog-site .home-hero__latest-body { display: flex !important; flex-direction: column !important; gap: 10px !important; padding: 20px 22px 22px !important; }
 .blog-site .home-hero__latest-meta, .blog-site .home-hero__latest-foot { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important; }
+.blog-site .home-hero__latest-note { color: var(--text-muted) !important; font-size: .8rem !important; font-weight: 600 !important; }
 .blog-site .home-hero__latest-meta time { color: var(--text-muted) !important; font-size: .8rem !important; font-variant-numeric: tabular-nums; }
 .blog-site .home-hero__latest-title { color: var(--text-strong) !important; font: 500 1.4rem/1.25 var(--editorial-display) !important; letter-spacing: -.015em !important; text-wrap: balance; }
 .blog-site .home-hero__latest-desc { color: var(--text-muted) !important; font-size: .93rem !important; line-height: 1.55 !important; }

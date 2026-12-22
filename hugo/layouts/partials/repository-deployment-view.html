@@ -5,7 +5,7 @@
 {{- $fr := .fr -}}
 {{- with $dep.mermaid -}}
 <details class="repo-diagram-details" data-mermaid-lazy open>
-  <summary><span class="repo-badge tool">Mermaid</span> <span>{{ if $fr }}Schéma de déploiement{{ else }}Deployment diagram{{ end }}</span></summary>
+  <summary><span>{{ if $fr }}Schéma de déploiement{{ else }}Deployment diagram{{ end }}</span></summary>
   <div class="repo-progressive-diagram" data-mermaid-fallback>
     <pre class="repo-mermaid-source"><code class="language-mermaid">{{ index . (cond $fr 1 0) }}</code></pre>
   </div>

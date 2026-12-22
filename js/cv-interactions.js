@@ -56,51 +56,6 @@
   reduced.addEventListener('change', syncMotion);
   syncMotion();
 
-  /* Typewriter: authored reveal; full text stays in aria-label for AT. */
-  const motionPaused = () =>
-    document.documentElement.dataset.motion === 'paused' || reduced.matches;
-  const typewrite = (el, delayMs = 180) => {
-    if (!el || el.dataset.typed === '1') return;
-    const full = (el.getAttribute('aria-label') || el.textContent || '')
-      .replace(/\s+/g, ' ')
-      .trim();
-    if (!full) return;
-    el.setAttribute('aria-label', full);
-    el.dataset.typed = '1';
-    if (motionPaused()) {
-      el.textContent = full;
-      el.classList.remove('is-typing');
-      return;
-    }
-    el.textContent = '';
-    el.classList.add('is-typing');
-    let i = 0;
-    const step = () => {
-      if (motionPaused()) {
-        el.textContent = full;
-        el.classList.remove('is-typing');
-        return;
-      }
-      i = Math.min(full.length, i + 2);
-      el.textContent = full.slice(0, i);
-      if (i < full.length) window.setTimeout(step, 14);
-      else el.classList.remove('is-typing');
-    };
-    window.setTimeout(step, delayMs);
-  };
-  /* The About text is shown in full on load: readers should not wait for it.
-     Typing stays only where it answers a click (opening a role). */
-  const typewriteOpenJob = job => {
-    if (!job || !job.open) return;
-    const lead = job.querySelector('.job-lead [data-typewriter]');
-    typewrite(lead, 120);
-  };
-  document.querySelectorAll('details.cv-job').forEach(job => {
-    if (job.open) typewriteOpenJob(job);
-    job.addEventListener('toggle', () => {
-      if (job.open) typewriteOpenJob(job);
-    });
-  });
   document.querySelectorAll('details.cv-job > summary a').forEach(link => {
     link.addEventListener('click', event => event.stopPropagation());
   });
@@ -694,7 +649,7 @@
 })();
 
 
-/* Small scroll accents. Content stays visible, including before initialization. */
+/* Navigation: compact once the hero has scrolled away. The hero itself does not move. */
 (() => {
   const hero = document.getElementById('photo-header');
   const nav = document.querySelector('.cv-site-nav');
@@ -703,34 +658,17 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const forced = matchMedia('(forced-colors: active)');
   const printing = matchMedia('print');
-  const running = new Map();
   let frame = 0;
   const enabled = () => !reduced.matches && !forced.matches && !printing.matches && html.dataset.motion !== 'paused';
-  function particleVisibility(visible) {
-    const state = visible ? 'visible' : 'hidden';
-    if (html.dataset.heroParticles !== state) {
-      html.dataset.heroParticles = state;
-      document.dispatchEvent(new Event('cv-scroll-particles'));
-    }
-  }
   function update() {
     frame = 0;
     if (!enabled()) {
-      for (const property of ['--cv-scroll-photo', '--cv-scroll-title', '--cv-scroll-particles']) html.style.removeProperty(property);
       nav.classList.remove('is-scroll-compact');
-      particleVisibility(true);
-      running.forEach(animation => animation.cancel());
-      running.clear();
       return;
     }
     const box = hero.getBoundingClientRect();
     const heroBottom = box.bottom + scrollY;
-    const progress = Math.min(1, Math.max(0, scrollY / Math.max(1, heroBottom)));
-    html.style.setProperty('--cv-scroll-photo', `${(-12 * progress).toFixed(2)}px`);
-    html.style.setProperty('--cv-scroll-title', (1 - .12 * progress).toFixed(3));
-    html.style.setProperty('--cv-scroll-particles', (1 - progress).toFixed(3));
     nav.classList.toggle('is-scroll-compact', scrollY > Math.max(heroBottom, innerHeight * .7));
-    particleVisibility(progress < 1);
   }
   function schedule() { if (!frame && !document.hidden) frame = requestAnimationFrame(update); }
   if (window.Motion?.scroll) window.Motion.scroll(schedule);
@@ -744,24 +682,6 @@
     new ResizeObserver(() => {
       html.style.setProperty('--cv-scroll-nav-height', `${nav.getBoundingClientRect().height}px`);
     }).observe(nav);
-  }
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        const section = entry.target;
-        observer.unobserve(section);
-        section.dataset.scrollRevealed = 'true';
-        if (!enabled() || section.getBoundingClientRect().top < 100 || !section.animate) return;
-        const animation = window.Motion?.animate
-          ? window.Motion.animate(section, { opacity: [.94, 1], y: [8, 0] }, { duration: .32, ease: [.2, .7, .3, 1] })
-          : section.animate([{ opacity: .94, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 320, easing: 'cubic-bezier(.2,.7,.3,1)' });
-        animation.id = 'cv-section-reveal';
-        running.set(section, animation);
-        Promise.resolve(animation.finished || animation).then(() => running.delete(section), () => running.delete(section));
-      });
-    }, { threshold: 0, rootMargin: '0px 0px -24px 0px' });
-    document.querySelectorAll('details.cv-section').forEach(section => observer.observe(section));
   }
   update();
 })();

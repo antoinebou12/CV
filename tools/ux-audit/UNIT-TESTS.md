@@ -18,10 +18,10 @@ npm run test:unit
 These tests execute the production scripts against small DOM fixtures in Chromium.
 They need no Hugo build, local server, external services, or new dependencies.
 Each case gets a fresh page and storage. Network requests are intercepted, uncaught
-script errors fail the test, and the typewriter test advances a controlled clock.
+script errors fail the test.
 
-- `hero.spec.js`: bilingual themes, storage failures, reduced motion, typewriter
-  cancellation, job disclosures, language links, skip-link focus, and widget prefetch.
+- `hero.spec.js`: bilingual themes, storage failures, reduced motion,
+  language links, skip-link focus, and widget prefetch.
 - `blog.spec.js`: accent-insensitive glossary search, empty results, nested fragment
   disclosure, malformed fragments, and image-dialog behavior and keyboard focus.
 

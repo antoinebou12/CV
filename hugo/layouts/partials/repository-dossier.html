@@ -55,7 +55,7 @@
     <p class="repo-evidence-label">{{ if $fr }}Les dossiers sont classés par couche selon leur nom, de l’interface utilisateur jusqu’à l’accès aux données. Comme le classement repose sur les noms seulement, le diagramme ne dit rien des appels entre couches.{{ else }}Folders are sorted into layers by name, from the user interface down to data access. Because the sorting uses names only, the diagram says nothing about calls between layers.{{ end }}</p>
     {{ with .layers_mermaid }}
     <details class="repo-diagram-details" data-mermaid-lazy open>
-      <summary><span class="repo-badge tool">Mermaid</span> <span>{{ if $fr }}Vue en couches{{ else }}Layered view{{ end }}</span></summary>
+      <summary><span>{{ if $fr }}Vue en couches{{ else }}Layered view{{ end }}</span></summary>
       <div class="repo-progressive-diagram" data-mermaid-fallback>
         <pre class="repo-mermaid-source"><code class="language-mermaid">{{ index . $i }}</code></pre>
       </div>
@@ -95,7 +95,7 @@
     <h3 id="dossier-flow-h">{{ if $fr }}Flux de données{{ else }}Data flow{{ end }}</h3>
     <p class="repo-evidence-label">{{ if $fr }}Les appels du diagramme <a href="{{ $d.flow.url }}">GitDiagram</a>, dans l’ordre où on les rencontre depuis les points d’entrée. GitDiagram produit ce graphe par IA; les chemins de fichiers cités ont été comparés à l’arbre du dépôt{{ else }}The calls from the <a href="{{ $d.flow.url }}">GitDiagram</a> graph, in the order you meet them from the entry points. GitDiagram generates the graph with AI; the file paths it cites were checked against the repository tree{{ end }}{{ if eq $d.flow.status "needs_review" }}{{ if $fr }}, et quelques-uns n’y sont plus{{ else }}, and a few are no longer there{{ end }}{{ end }}.</p>
     <details class="repo-diagram-details" data-mermaid-lazy open>
-      <summary><span class="repo-badge tool">Mermaid</span> <span>{{ if $fr }}Diagramme de séquence{{ else }}Sequence diagram{{ end }}</span></summary>
+      <summary><span>{{ if $fr }}Diagramme de séquence{{ else }}Sequence diagram{{ end }}</span></summary>
       <div class="repo-progressive-diagram" data-mermaid-fallback>
         <pre class="repo-mermaid-source"><code class="language-mermaid">{{ . }}</code></pre>
       </div>
@@ -118,7 +118,7 @@
     <h4>{{ if $fr }}Routes HTTP{{ else }}HTTP routes{{ end }} <span class="repo-count">{{ $pub.route_total }}</span></h4>
     {{ with $pub.route_map }}
     <details class="repo-diagram-details" data-mermaid-lazy open>
-      <summary><span class="repo-badge tool">Mermaid</span> <span>{{ if $fr }}Carte des routes par préfixe{{ else }}Route map by prefix{{ end }}</span></summary>
+      <summary><span>{{ if $fr }}Carte des routes par préfixe{{ else }}Route map by prefix{{ end }}</span></summary>
       <div class="repo-progressive-diagram" data-mermaid-fallback>
         <pre class="repo-mermaid-source"><code class="language-mermaid">{{ . }}</code></pre>
       </div>
@@ -208,7 +208,7 @@
     <h3 id="dossier-entities-h">{{ if $fr }}Entités et modèle de données{{ else }}Entities and data model{{ end }} <span class="repo-count">{{ $d.entities.total }}</span></h3>
     {{ with $d.entities.diagram }}
     <details class="repo-diagram-details" data-mermaid-lazy open>
-      <summary><span class="repo-badge tool">Mermaid</span> <span>{{ if $fr }}Diagramme de classes des entités{{ else }}Entity class diagram{{ end }}</span></summary>
+      <summary><span>{{ if $fr }}Diagramme de classes des entités{{ else }}Entity class diagram{{ end }}</span></summary>
       <div class="repo-progressive-diagram" data-mermaid-fallback>
         <pre class="repo-mermaid-source"><code class="language-mermaid">{{ . }}</code></pre>
       </div>
@@ -271,7 +271,7 @@
     <h3 id="dossier-integrations-h">{{ if $fr }}Intégrations externes{{ else }}External integrations{{ end }}</h3>
     {{ if not $uml.c4context }}{{ with index ($d.context_mermaid | default (slice "" "")) $i }}
     <details class="repo-diagram-details" data-mermaid-lazy open>
-      <summary><span class="repo-badge tool">Mermaid</span> <span>{{ if $fr }}Contexte du système{{ else }}System context{{ end }}</span></summary>
+      <summary><span>{{ if $fr }}Contexte du système{{ else }}System context{{ end }}</span></summary>
       <div class="repo-progressive-diagram" data-mermaid-fallback>
         <pre class="repo-mermaid-source"><code class="language-mermaid">{{ . }}</code></pre>
       </div>

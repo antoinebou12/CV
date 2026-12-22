@@ -3,7 +3,7 @@
 {{- with .item -}}
 {{- $title := index .title $i -}}
 <details class="repo-diagram-details repo-uml-details"{{ if $.open }} open{{ end }}>
-  <summary><span class="repo-badge tool">UML</span> <span>{{ $title }}</span></summary>
+  <summary><span>{{ $title }}</span></summary>
   <div class="repo-uml" data-uml-svg="{{ relURL (index .svg $i) }}" data-uml-name="{{ .key }}.svg">
     <img src="{{ relURL (index .svg $i) }}" alt="{{ $title }}" loading="lazy" decoding="async">
   </div>

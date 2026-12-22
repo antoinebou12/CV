@@ -11,7 +11,6 @@ html.dark .blog-site :is(.repo-directory,.repo-doc) {
   --accent: oklch(.78 .105 181); --accent2: var(--accent); --chip: var(--panel2);
 }
 .repo-mark { display:inline-flex; flex:none; align-items:center; justify-content:center; width:44px; height:44px; color:var(--accent); background:var(--panel2); border:1px solid var(--line); border-radius:10px; }
-#project-particles { display:none; }
 .repo-directory .repo-card-heading { display:flex!important; gap:12px!important; align-items:center!important; }
 .repo-directory .repo-card-heading h3 { flex:1; min-width:0; overflow-wrap:anywhere; }
 .repo-directory { max-width:none!important; margin:0!important; padding:0!important; background:transparent!important; border:0!important; box-shadow:none!important; }
@@ -64,14 +63,10 @@ html.dark .blog-site :is(.repo-directory,.repo-doc) {
   .repo-doc .repo-sidenav-label { margin-left:12px!important; }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .repo-directory-header h1 { animation:project-title-reveal 700ms cubic-bezier(.2,.8,.2,1) both; }
-  .repo-directory-header .repo-directory-lead { animation:project-lead-reveal 750ms 120ms ease-out both; }
   .repo-directory .repo-directory-card, .repo-directory .repo-feature { transition:border-color 180ms ease,background-color 180ms ease,transform 180ms ease,box-shadow 180ms ease!important; }
   .repo-directory .repo-directory-card:hover, .repo-directory .repo-feature:hover { border-color:var(--accent)!important; transform:translateY(-3px)!important; box-shadow:0 14px 30px color-mix(in srgb,var(--text) 9%,transparent)!important; }
   .repo-directory .repo-card-heading h3 a { background-image:linear-gradient(var(--accent),var(--accent)); background-repeat:no-repeat; background-position:0 100%; background-size:0 1px; transition:background-size 220ms ease; }
   .repo-directory .repo-directory-card:hover .repo-card-heading h3 a, .repo-directory .repo-card-heading h3 a:focus-visible { background-size:100% 1px; }
-  @keyframes project-title-reveal { from { opacity:0; transform:translateY(.3rem); } to { opacity:1; transform:none; } }
-  @keyframes project-lead-reveal { from { opacity:0; transform:translateY(.4rem); } to { opacity:1; transform:none; } }
 }
 @media(max-width:760px) {
   .repo-directory .repo-directory-header { grid-template-columns:minmax(0,1fr); }
@@ -89,9 +84,6 @@ html.dark .blog-site :is(.repo-directory,.repo-doc) {
   .repo-directory .repo-featured { grid-template-columns:1fr!important; }
 }
 
-@media(prefers-reduced-motion:reduce) {
-  #project-particles { display:none!important; }
-}
 
 /* Catalog controls and metadata share the same compact icon language as the
    project documentation pages. */

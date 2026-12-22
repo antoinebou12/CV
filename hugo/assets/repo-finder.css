@@ -96,8 +96,6 @@
   color: var(--muted);
   font-size: .72rem;
   font-weight: 700;
-  letter-spacing: .1em;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 .repo-finder-sort select {
@@ -116,7 +114,7 @@
 }
 .repo-finder-sort select option { color: #111; background: #fff; }
 
-/* Facet rows: a hairline index, label column on the left. */
+/* Facet rows: label column on the left, separated by hairlines. */
 .repo-facet {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -133,15 +131,6 @@
   color: var(--muted);
   font-size: .7rem;
   font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-.repo-facet-step {
-  margin-right: .75rem !important;
-  color: var(--accent);
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: .72rem;
-  letter-spacing: .02em;
 }
 .repo-facet-options { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.35rem; }
 .repo-facet-options button {

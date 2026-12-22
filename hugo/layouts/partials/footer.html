@@ -26,7 +26,6 @@
       {{- with .OutputFormats.Get "Context" }}<a href="{{ .Permalink }}" type="text/markdown">{{ if $fr }}Cette page en Markdown{{ else }}This page as Markdown{{ end }}</a>{{ end }}
       <a href="{{ `llms.txt` | relURL }}">llms.txt</a>
       <a href="{{ `sitemap.xml` | relURL }}">Sitemap</a>
-      <a href="https://gohugo.io/" rel="noopener" target="_blank">{{ if $fr }}Propulsé par Hugo{{ else }}Powered by Hugo{{ end }}</a>
     </nav>
   </div>
 </footer>

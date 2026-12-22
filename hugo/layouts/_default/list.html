@@ -124,7 +124,7 @@
     >
       <h2
         id="post-kind-articles"
-        class="home-section-heading my-0 flex-1 border-0 pb-0 text-left text-sm font-semibold tracking-widest text-black/55 uppercase dark:text-white/55"
+        class="home-section-heading my-0 flex-1 border-0 pb-0 text-left text-sm font-semibold text-black/55 dark:text-white/55"
       >
         {{- i18n "postKindArticle" -}}{{ " " }}<span class="post-kind-count">{{ len $articles }}</span>
       </h2>
@@ -133,7 +133,7 @@
     </summary>
     <div class="post-kind-disclosure__panel">
       <div class="post-kind-disclosure__panel-inner pt-8">
-        <div class="post-card-grid" data-post-sort-cards data-reveal-group>
+        <div class="post-card-grid" data-post-sort-cards>
           {{- range $articles -}}
           {{- partial "post-list-item.html" . -}}
           {{- end -}}
@@ -150,7 +150,7 @@
     >
       <h2
         id="post-kind-tutorials"
-        class="home-section-heading my-0 flex-1 border-0 pb-0 text-left text-sm font-semibold tracking-widest text-black/55 uppercase dark:text-white/55"
+        class="home-section-heading my-0 flex-1 border-0 pb-0 text-left text-sm font-semibold text-black/55 dark:text-white/55"
       >
         {{- i18n "postKindTutorial" -}}{{ " " }}<span class="post-kind-count">{{ len $tutorials }}</span>
       </h2>
@@ -159,7 +159,7 @@
     </summary>
     <div class="post-kind-disclosure__panel">
       <div class="post-kind-disclosure__panel-inner pt-8">
-        <div class="post-card-grid" data-post-sort-cards data-reveal-group>
+        <div class="post-card-grid" data-post-sort-cards>
           {{- range $tutorials -}}
           {{- partial "post-list-item.html" . -}}
           {{- end -}}
@@ -176,7 +176,7 @@
     >
       <h2
         id="post-kind-conferences"
-        class="home-section-heading my-0 flex-1 border-0 pb-0 text-left text-sm font-semibold tracking-widest text-black/55 uppercase dark:text-white/55"
+        class="home-section-heading my-0 flex-1 border-0 pb-0 text-left text-sm font-semibold text-black/55 dark:text-white/55"
       >
         {{- i18n "postKindConference" -}}{{ " " }}<span class="post-kind-count">{{ len $conferences }}</span>
       </h2>
@@ -185,7 +185,7 @@
     </summary>
     <div class="post-kind-disclosure__panel">
       <div class="post-kind-disclosure__panel-inner pt-8">
-        <div class="post-card-grid post-card-grid--conference" data-post-sort-cards data-reveal-group>
+        <div class="post-card-grid post-card-grid--conference" data-post-sort-cards>
           {{- range $conferences -}}
           {{- partial "post-list-item.html" . -}}
           {{- end -}}

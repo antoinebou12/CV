@@ -17,9 +17,9 @@ for (const lang of ['en', 'fr']) {
       expect(await page.evaluate(() => localStorage.getItem('cv-theme'))).toBe(dark ? 'light' : 'dark');
     });
   }
-  test(`reduced motion keeps the hero text complete: ${lang}`, async ({ page }) => {
+  test(`reduced motion disables the control and keeps the hero text: ${lang}`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await fixture(page, `${nav}<h1 data-typewriter data-typewriter-on="load" aria-label="Antoine Boucher">Antoine Boucher</h1>`, lang);
+    await fixture(page, `${nav}<h1>Antoine Boucher</h1>`, lang);
     await load(page);
     await expect(page.locator('h1')).toHaveText('Antoine Boucher');
     await expect(page.locator('.cv-motion-toggle')).toBeDisabled();
@@ -82,27 +82,6 @@ test('skip link moves keyboard focus to main content', async ({ page }) => {
   await load(page);
   await page.locator('.skip-link').click();
   await expect(page.locator('main')).toBeFocused();
-});
-
-test('pausing during a typewriter reveal restores the complete accessible text', async ({ page }) => {
-  await page.clock.install();
-  await fixture(page, `${nav}<h1 data-typewriter data-typewriter-on="load" aria-label="Platform and graphics">Platform and graphics</h1>`);
-  await load(page);
-  await page.clock.runFor(350);
-  await page.locator('.cv-motion-toggle').click();
-  await page.clock.runFor(20);
-  await expect(page.locator('h1')).toHaveText('Platform and graphics');
-  await expect(page.locator('h1')).toHaveAttribute('aria-label', 'Platform and graphics');
-  await expect(page.locator('h1')).not.toHaveClass(/is-typing/);
-});
-
-test('opening a job reveals its lead without animation under reduced motion', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await fixture(page, `${nav}<details class="cv-job"><summary>Job</summary><p class="job-lead"><span data-typewriter>Built the service</span></p></details>`);
-  await load(page);
-  await page.locator('summary').click();
-  await expect(page.locator('[data-typewriter]')).toHaveAttribute('data-typed', '1');
-  await expect(page.locator('[data-typewriter]')).toHaveText('Built the service');
 });
 
 for (const trigger of ['pointerenter', 'focusin', 'idle']) {

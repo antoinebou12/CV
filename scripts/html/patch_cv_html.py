@@ -81,44 +81,6 @@ CLUSTRMAPS_JS = r"""
     })();
 """
 
-PARTICLES_INIT = r"""
-    (function () {
-      function initParticles() {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        if (typeof particlesJS !== 'function') return;
-        particlesJS('particles-js', {
-        particles: {
-          number: { value: 200, density: { enable: true, value_area: 2400 } },
-          color: { value: "#ffffff" },
-          shape: { type: "circle", stroke: { width: 1, color: "#000000" }, polygon: { nb_sides: 6 } },
-          opacity: { value: 0.5, random: false, anim: { enable: false, speed: 1, opacity_min: 0.1, sync: false } },
-          size: { value: 3, random: true, anim: { enable: false, speed: 40, size_min: 0.1, sync: false } },
-          line_linked: { enable: true, distance: 150, color: "#ffffff", opacity: 0.4, width: 1 },
-          move: { enable: true, speed: 6, direction: "none", random: false, straight: false, out_mode: "out", bounce: false, attract: { enable: false, rotateX: 600, rotateY: 1200 } }
-        },
-        interactivity: {
-          detect_on: "canvas",
-          events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: true, mode: "push" }, resize: true },
-          modes: {
-            grab: { distance: 140, line_linked: { opacity: 1 } },
-            bubble: { distance: 400, size: 40, duration: 2, opacity: 8, speed: 3 },
-            repulse: { distance: 200, duration: 0.4 },
-            push: { particles_nb: 4 },
-            remove: { particles_nb: 2 }
-          }
-        },
-        retina_detect: true
-      });
-      }
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initParticles);
-      } else {
-        initParticles();
-      }
-    })();
-"""
-
-
 def wrap_section_summaries(html: str) -> str:
     def repl(match: re.Match[str]) -> str:
         inner = match.group(1).strip()
@@ -192,10 +154,8 @@ def patch_file(path: Path) -> None:
         flags=re.DOTALL,
         count=1,
     )
-    if PARTICLES_INIT.strip() not in html:
+    if CLUSTRMAPS_JS.strip() not in html:
         inject = (
-            '  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>\n'
-            f"  <script>{PARTICLES_INIT}</script>\n"
             f"  <script>{CLUSTRMAPS_JS}</script>\n"
         )
         html = html.replace("</body>\n</html>", inject + "</body>\n</html>", 1)
