@@ -135,6 +135,8 @@ test.describe('Motion and reading tools', () => {
     const lazy = page.locator('details[data-mermaid-lazy]');
     expect(await lazy.count()).toBeGreaterThan(0);
     expect(await lazy.evaluateAll(items => items.every(e => e.hasAttribute('open')))).toBeTruthy();
+    // uml-mcp has its own hand-made page; generated diagrams carry the text version.
+    await page.goto(route('/blog/projects/notes/chitui/'));
     await expect(page.locator('.repo-diagram-text').first()).toBeAttached();
   });
 });
@@ -162,7 +164,8 @@ test.describe('Catalog, home strip and project extras', () => {
     const first = page.locator('[data-repo-groups] .repo-directory-group:not([hidden])').first();
     await expect(first).toHaveAttribute('data-project-type', 'games');
     await expect(first).toHaveAttribute('open', '');
-    await page.locator('[data-repo-domain]').nth(1).click();
+    // Domains without a match are hidden, so pick the first one on offer after "All".
+    await page.locator('[data-repo-domain]:not([hidden])').nth(1).click();
     expect(await page.evaluate(() => location.hash)).toMatch(/type=games/);
     await page.locator('[data-repo-reset]').click();
     expect(await page.evaluate(() => location.hash)).toBe('');
@@ -195,7 +198,7 @@ test.describe('Catalog, home strip and project extras', () => {
     await expect(panel).toHaveCount(1);
     await expect(panel.locator('[data-demo-frame]')).toBeHidden();
     await expect(panel.locator('a[target="_blank"]')).toHaveAttribute('href', /^https:\/\//);
-    await page.goto(route('/blog/projects/notes/uml-mcp/'));
+    await page.goto(route('/blog/projects/notes/artemis-switch/'));
     const tabs = page.locator('.repo-guide-tabs [role="tab"]');
     expect(await tabs.count()).toBeGreaterThan(2);
     await tabs.nth(1).click();

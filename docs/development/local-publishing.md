@@ -4,7 +4,7 @@ The website has one publication source: `docs/` on `main`. The CV hero is at
 `/CV/` and the Hugo blog is at `/CV/blog/`. Edit the source files outside `docs/`.
 There is no repository deployment Action or separate publishing branch.
 
-Install Python 3.15, Git, and Hugo extended 0.172.4. Initialize the
+Install Python 3.15, Git, and Hugo extended 0.160.1. Initialize the
 theme with `git submodule update --init --recursive`. The existing CV PDFs must
 be present in `cv-en/resume.pdf` and `cv-fr/resume.pdf`.
 

@@ -23,6 +23,11 @@
       "groupName": "github actions"
     },
     {
+      "description": "Hold Hugo: 0.172 puts whole project notes in the RSS feeds (0.3 MB to 4 MB) and merges the C# tag page into /tags/c/. Fix both before raising this.",
+      "matchPackageNames": ["gohugoio/hugo"],
+      "allowedVersions": "<=0.160.1"
+    },
+    {
       "matchManagers": ["kubernetes"],
       "matchPackageNames": ["*"],
       "groupName": "kubernetes manifests"
