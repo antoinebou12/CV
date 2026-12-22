@@ -52,7 +52,7 @@ The CV hero and the blog share one visual spine: tokens in `design/tokens.json` 
 
 ## Quick start
 
-Prerequisites: Python 3.13+, Node 22+, Hugo extended 0.160.1, Docker (LaTeX only), Git with submodules (`git submodule update --init --recursive` for the Paper theme).
+Prerequisites: Python 3.13+, Node 22+, Hugo extended 0.172.4, Docker (LaTeX only), Git with submodules (`git submodule update --init --recursive` for the Paper theme).
 
 ```bash
 pip install -r requirements-ci.txt

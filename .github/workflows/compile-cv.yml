@@ -28,7 +28,7 @@ jobs:
     
     steps:
       - name: Checkout repository
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           # Keep the token out of .git/config: pip packages and the TeX container run
@@ -36,9 +36,9 @@ jobs:
           persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          python-version: '3.14'
+          python-version: '3.15'
           cache: 'pip'
 
       - name: Install Python dependencies
@@ -144,9 +144,11 @@ jobs:
 
       - name: Build cover letters (XeLaTeX)
         run: |
-          docker run --rm -v "$GITHUB_WORKSPACE:/work" -w /work/letters/en texlive/texlive:latest@sha256:07e8062637249c4f780ca59f42cc2ed592bc2dc1db4320769406aee3f98aa70e \
+          # Same image as the CV build, so an update to Dockerfile.cv covers the letters too.
+          TEXLIVE=$(sed -n 's/^FROM //p' Dockerfile.cv)
+          docker run --rm -v "$GITHUB_WORKSPACE:/work" -w /work/letters/en "$TEXLIVE" \
             latexmk -xelatex -interaction=nonstopmode -halt-on-error cover-letter.tex
-          docker run --rm -v "$GITHUB_WORKSPACE:/work" -w /work/letters/fr texlive/texlive:latest@sha256:07e8062637249c4f780ca59f42cc2ed592bc2dc1db4320769406aee3f98aa70e \
+          docker run --rm -v "$GITHUB_WORKSPACE:/work" -w /work/letters/fr "$TEXLIVE" \
             latexmk -xelatex -interaction=nonstopmode -halt-on-error cover-letter.tex
 
       - name: Verify cover letter PDFs

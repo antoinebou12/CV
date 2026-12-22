@@ -1,6 +1,6 @@
 # Base URL is overridden in CI for GitHub Pages (…/repo/blog/).
 baseURL = "http://localhost:1313/blog/"
-languageCode = "en-us"
+locale = "en-us"
 timeZone = "America/Toronto"
 title = "Antoine Boucher"
 theme = "paper"
@@ -14,8 +14,8 @@ defaultContentLanguageInSubdir = false
 pagerSize = 12
 
 [languages.en]
-languageName = "EN"
-languageCode = "en"
+label = "EN"
+locale = "en"
 weight = 1
 
 [[languages.en.menus.main]]
@@ -44,8 +44,8 @@ pageRef = "/search"
 weight = 20
 
 [languages.fr]
-languageName = "FR"
-languageCode = "fr"
+label = "FR"
+locale = "fr"
 weight = 2
 
 [languages.fr.params]

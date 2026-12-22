@@ -2,7 +2,8 @@
   Site chrome shared by every blog page. The layout mirrors the CV hero navigation:
   grouped pills on the slate canvas, an EN | FR group, and one Options popover that
   holds theme and profile links. Keep the hooks `.btn-menu`, `#site-nav-panel`,
-  `.site-nav-main` and `.btn-dark`: the Playwright suites rely on them.
+  `.site-nav-main` and `.btn-dark`: the Playwright suites rely on them. On phones the menu
+  has its own theme switch (`.menu-theme`), kept in step with `.btn-dark`.
 */ -}}
 {{- $fr := eq .Lang "fr" -}}
 {{- $cvHome := cond $fr "https://antoineboucher.info/CV/index-fr.html" "https://antoineboucher.info/CV/index-en.html" -}}
@@ -50,7 +51,7 @@
       </nav>
       <nav class="site-lang-switch site-nav-group" aria-label="{{ i18n "langCvNav" }}">
         {{- range sort .AllTranslations "Lang" -}}
-          {{- $label := .Language.LanguageName | default (.Lang | upper) -}}
+          {{- $label := .Language.Label | default (.Lang | upper) -}}
           {{- if eq .Lang $.Lang -}}
           <span class="site-pill is-current" aria-current="true" lang="{{ .Lang }}">{{ $label }}</span>
           {{- else -}}
@@ -58,6 +59,18 @@
           {{- end -}}
         {{- end -}}
       </nav>
+      <button
+        type="button"
+        class="menu-theme site-opt"
+        aria-pressed="false"
+        data-theme-switch
+        data-label-dark="{{ i18n "navThemeDark" }}"
+        data-label-light="{{ i18n "navThemeLight" }}"
+      >
+        <svg class="theme-icon theme-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 0 1 10.8 3.5 8.5 8.5 0 1 0 20.5 13.2Z"/></svg>
+        <svg class="theme-icon theme-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        <span data-theme-label>{{ i18n "navThemeDark" }}</span>
+      </button>
     </div>
   </div>
 
@@ -67,6 +80,7 @@
       type="button"
       class="btn-dark site-opt"
       aria-pressed="false"
+      data-theme-switch
       data-label-dark="{{ i18n "navThemeDark" }}"
       data-label-light="{{ i18n "navThemeLight" }}"
     >
@@ -195,16 +209,15 @@
     // dark theme
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     const lightBg = '{{- $.Scratch.Get "bg_color" -}}'.replace(/"/g, '');
-    const btnDark = document.querySelector('.btn-dark');
-    const themeLabel = btnDark?.querySelector('[data-theme-label]');
+    const themeSwitches = document.querySelectorAll('[data-theme-switch]');
     const setDark = (isDark) => {
       metaTheme.setAttribute('content', isDark ? "rgb(0 0 0 / 85%)" : lightBg);
       htmlClass[isDark ? 'add' : 'remove']('dark');
       localStorage.setItem('dark', isDark);
-      if (btnDark) {
-        btnDark.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-        if (themeLabel) themeLabel.textContent = isDark ? btnDark.dataset.labelLight : btnDark.dataset.labelDark;
-      }
+      themeSwitches.forEach((button) => {
+        button.setAttribute('aria-pressed', String(isDark));
+        button.querySelector('[data-theme-label]').textContent = isDark ? button.dataset.labelLight : button.dataset.labelDark;
+      });
     };
 
     // init
@@ -222,10 +235,10 @@
     });
 
     // manual switch
-    if (btnDark) {
-      btnDark.addEventListener('click', () => {
+    themeSwitches.forEach((button) => {
+      button.addEventListener('click', () => {
         setDark(localStorage.getItem('dark') !== 'true');
       });
-    }
+    });
   </script>
 </header>

@@ -43,7 +43,7 @@ The project uses six GitHub Actions workflows (publication itself runs locally):
 ### Workflow Steps
 
 1. **Checkout repository**
-2. **Set up Python 3.14** — `requirements.txt` + `requirements-ci.txt`
+2. **Set up Python 3.15** — `requirements.txt` + `requirements-ci.txt`
 3. **`generate_cv.py --check`** — `cv-en/latex/skills.tex` and `cv-fr/latex/skills.tex` must match `data/cv.yaml`
 4. **Lychee** on CV and letter sources
 5. **Docker `build_cv.py --all --rebuild --verbose --ci`**

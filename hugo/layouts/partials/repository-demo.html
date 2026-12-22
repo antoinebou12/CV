@@ -5,9 +5,8 @@
 {{- $i := cond $fr 1 0 -}}
 {{- $demo := index (hugo.Data.project_demos.repositories | default dict) .note.repo -}}
 {{- with $demo }}
-<section class="doc repo-demo" aria-labelledby="live-demo" id="live-demo">
+<section class="doc repo-demo" aria-labelledby="live-demo-title" id="live-demo">
   <h2 id="live-demo-title">{{ if $fr }}Essayer{{ else }}Try it{{ end }}</h2>
-  <span id="live-demo" class="repo-section-anchor" aria-hidden="true"></span>
   <p class="repo-lede-sm">{{ if $fr }}Adresse publiée dans le README du dépôt. La page s’ouvre dans un cadre isolé, seulement quand vous le demandez.{{ else }}Address published in the repository README. The page opens in a sandboxed frame, only when you ask.{{ end }}</p>
   <div class="repo-demo-panel" data-demo data-demo-src="{{ .url }}" data-demo-title="{{ index .label $i }}">
     <div class="repo-demo-actions">

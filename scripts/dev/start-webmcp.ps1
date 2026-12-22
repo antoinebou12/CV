@@ -8,7 +8,7 @@ $siteRoot = (Resolve-Path (Join-Path $PSScriptRoot '../..')).Path
 if ($Build) {
     Push-Location $siteRoot
     try {
-        & uv run --no-project --python 3.14 --with tzdata python scripts/deploy/publish_site.py
+        & uv run --no-project --python 3.15 --with tzdata python scripts/deploy/publish_site.py
         if ($LASTEXITCODE -ne 0) { throw 'The local site build failed.' }
     } finally { Pop-Location }
 }
@@ -17,7 +17,7 @@ try { $null = Invoke-WebRequest -Uri "${siteUrl}index-en.html" -TimeoutSec 2 -Us
 catch {
     $uvPath = (Get-Command uv -ErrorAction Stop).Source
     $serverScript = Join-Path $PSScriptRoot 'serve_webmcp.py'
-    Start-Process -FilePath $uvPath -ArgumentList @('run', '--no-project', '--python', '3.14', 'python', ('"{0}"' -f $serverScript), '--port', $Port) -WorkingDirectory $siteRoot -WindowStyle Hidden
+    Start-Process -FilePath $uvPath -ArgumentList @('run', '--no-project', '--python', '3.15', 'python', ('"{0}"' -f $serverScript), '--port', $Port) -WorkingDirectory $siteRoot -WindowStyle Hidden
     $serverReady = $false
     for ($attempt = 0; $attempt -lt 40; $attempt++) {
         Start-Sleep -Milliseconds 250

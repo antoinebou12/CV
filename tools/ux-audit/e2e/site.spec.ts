@@ -93,8 +93,18 @@ for (const lang of ['', 'fr/']) {
     await page.locator('.site-nav-main a').first().click();
     await expect(page).toHaveURL(/\/posts\//);
     const before = await page.locator('html').getAttribute('class');
-    await page.locator('.btn-dark').click();
+    // The menu has its own theme switch, so phone visitors do not have to find the options icon.
+    await menu.click();
+    const theme = page.locator('.menu-theme');
+    await expect(theme).toBeVisible();
+    await theme.click();
     await expect(page.locator('html')).not.toHaveAttribute('class', before || '');
+    await expect(theme).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.btn-dark')).toHaveAttribute('aria-pressed', 'true');
+    await page.reload();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    await page.setViewportSize({ width: 1280, height: 844 });
+    await expect(page.locator('.menu-theme')).toBeHidden();
   });
   test(`recipes open and accessibility ${lang || 'en'}`, async ({ page }, info) => {
     await page.goto(route(`/blog/${lang}recipes/`));
