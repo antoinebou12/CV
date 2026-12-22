@@ -10,7 +10,7 @@
   :root {
     /* Bootstrap 3 sets html to 10px, so sizes here are in px. */
     --taste-hair: color-mix(in oklch, currentColor 16%, transparent);
-    --taste-muted: color-mix(in oklch, currentColor 62%, transparent);
+    --taste-muted: color-mix(in oklch, currentColor 74%, transparent);
   }
 
   /* Nav: keep the paper behind it for legibility, drop the floating-card chrome. */
@@ -153,6 +153,15 @@
   #work .cv-section-body > .cv-job:first-of-type::after {
     background: var(--editorial-accent);
     box-shadow: 0 0 0 3px color-mix(in oklch, var(--editorial-accent) 22%, transparent);
+  }
+
+  /* Links inside a sentence need more than colour to stand out. */
+  .section-intro a,
+  .research-photo figcaption a,
+  .cv-job .list-group-item > a,
+  :is(.project-lens-list-note, .project-embed-note, .project-nuget-note) a {
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
   }
 
   /* Contact: one list with hairlines; the booking block stays the single accent. */
