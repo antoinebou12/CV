@@ -1,0 +1,6 @@
+node "Boîtier principal\nprès du modem" as main
+node "Deuxième boîtier\nà mi-chemin environ" as second
+component "Votre téléphone\ndans la mauvaise pièce" as phone
+main --> second : lien solide,\nou un câble
+second --> phone : bon signal
+main ..> phone : trop loin

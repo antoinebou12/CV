@@ -1,0 +1,11 @@
+cloud "Votre fournisseur" as isp
+node "Modem\namène la ligne" as modem
+node "Routeur\npartage la connexion" as router
+node "Point d'accès\ncrée le Wi-Fi" as ap
+component "Téléphone, portable, télé" as wifi
+component "Ordinateur branché" as wired
+isp --> modem
+modem --> router
+router --> ap
+router --> wired : câble
+ap --> wifi : Wi-Fi
