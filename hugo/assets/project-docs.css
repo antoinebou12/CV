@@ -67,7 +67,7 @@
 .seq-actors span { justify-self: center; padding: .45rem .8rem; border: 1px solid var(--brand-accent); border-radius: 6px; background: color-mix(in srgb, var(--brand-accent) 13%, var(--surface-1)); font-size: .9375rem; font-weight: 700; line-height: 1.25; text-align: center; }
 .proj .seq-steps { --half: calc(50% / var(--n)); max-width: none; margin: 0 !important; padding: .75rem 0 1.25rem; list-style: none; background: repeating-linear-gradient(90deg, transparent 0 calc(var(--half) - 1px), var(--surface-border) calc(var(--half) - 1px) var(--half), transparent var(--half) calc(var(--half) * 2)); }
 .proj .seq-steps li { position: relative; width: calc((var(--span) - 1) * 100% / var(--n)); margin: 0 0 1rem calc((var(--at) - 1) * 100% / var(--n) + 50% / var(--n)); padding: 0 .75rem .7rem; border-bottom: 2px solid var(--text-strong); font-size: .9375rem; line-height: 1.35; text-align: center; }
-.seq-steps :is(.right, .left) { clip-path: inset(-1rem); transition: clip-path .5s ease-out; }
+.seq-steps :is(.right, .left, .self) { clip-path: inset(-1rem); transition: clip-path .5s ease-out; }
 .seq-steps .right.wait { clip-path: inset(-1rem 100% -1rem -1rem); }
 .seq-steps .left.wait { clip-path: inset(-1rem -1rem -1rem 100%); }
 .seq-steps :is(.right, .left)::after { content: ""; position: absolute; bottom: -7px; border: 6px solid transparent; }
@@ -77,9 +77,10 @@
 .seq-steps .reply.right::after { border-left-color: var(--brand-accent); }
 .seq-steps .reply.left::after { border-right-color: var(--brand-accent); }
 .seq-text { background: var(--page, var(--surface-1)); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
-.proj .seq-steps .self { width: calc(100% / var(--n) - .75rem); margin-left: calc((var(--at) - 1) * 100% / var(--n) + .375rem); padding: .45rem .6rem; border: 1px solid var(--text-muted); border-radius: 6px; background: var(--surface-1); transition: opacity .4s; }
+.proj .seq-steps .self { width: calc(100% / var(--n) - .75rem); margin-left: calc((var(--at) - 1) * 100% / var(--n) + .375rem); padding: .45rem .6rem; border: 1px solid var(--text-muted); border-radius: 6px; background: var(--surface-1); }
 .self .seq-text { background: none; }
-.seq-steps .self.wait { opacity: 0; }
+/* Uncovered, not faded: the text keeps its full colour the whole time. */
+.seq-steps .self.wait { clip-path: inset(-1rem -1rem 100% -1rem); }
 .proj .seq-steps .seq-part { width: auto; margin: 1.25rem 0 1rem; padding: .35rem 0; border: 0; background: var(--page, var(--surface-1)); color: var(--text-muted); font-weight: 700; text-align: left; }
 .seq-who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 @media (max-width: 640px) {
