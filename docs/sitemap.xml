@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://antoineboucher.info/CV/blog/posts/</loc>
-    <lastmod>2026-12-24T12:30:00-05:00</lastmod>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/posts/" />
@@ -37,17 +37,8 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/posts/" />
   </url>
   <url>
-    <loc>https://antoineboucher.info/CV/blog/tags/chromecast/</loc>
-    <lastmod>2026-12-24T12:30:00-05:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/chromecast/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/chromecast/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/chromecast/" />
-  </url>
-  <url>
     <loc>https://antoineboucher.info/CV/blog/tags/claude-code/</loc>
-    <lastmod>2026-12-24T12:30:00-05:00</lastmod>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/claude-code/" />
@@ -55,8 +46,17 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/claude-code/" />
   </url>
   <url>
+    <loc>https://antoineboucher.info/CV/blog/tags/gta-6/</loc>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/gta-6/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/gta-6/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/gta-6/" />
+  </url>
+  <url>
     <loc>https://antoineboucher.info/CV/blog/</loc>
-    <lastmod>2026-12-24T12:30:00-05:00</lastmod>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/" />
@@ -64,26 +64,35 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/" />
   </url>
   <url>
-    <loc>https://antoineboucher.info/CV/blog/tags/homebrew/</loc>
-    <lastmod>2026-12-24T12:30:00-05:00</lastmod>
+    <loc>https://antoineboucher.info/CV/blog/posts/xbox-gta-6-saves-to-pc/</loc>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/homebrew/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/homebrew/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/homebrew/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/posts/xbox-gta-6-saves-to-pc/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/posts/xbox-gta-6-saves-to-pc/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/posts/xbox-gta-6-saves-to-pc/" />
   </url>
   <url>
-    <loc>https://antoineboucher.info/CV/blog/tags/lg-webos/</loc>
-    <lastmod>2026-12-24T12:30:00-05:00</lastmod>
+    <loc>https://antoineboucher.info/CV/blog/tags/open-source/</loc>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/lg-webos/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/lg-webos/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/lg-webos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/open-source/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/open-source/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/open-source/" />
+  </url>
+  <url>
+    <loc>https://antoineboucher.info/CV/blog/tags/powershell/</loc>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/powershell/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/powershell/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/powershell/" />
   </url>
   <url>
     <loc>https://antoineboucher.info/CV/blog/tags/</loc>
-    <lastmod>2026-12-24T12:30:00-05:00</lastmod>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/" />
@@ -91,13 +100,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/" />
   </url>
   <url>
-    <loc>https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/</loc>
-    <lastmod>2026-12-24T12:30:00-05:00</lastmod>
+    <loc>https://antoineboucher.info/CV/blog/tags/xbox/</loc>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/posts/lg-tv-chromecast-setup/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/xbox/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/xbox/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/xbox/" />
   </url>
   <url>
     <loc>https://antoineboucher.info/CV/blog/projects/notes/film-suggestions/</loc>
@@ -530,15 +539,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/mitsuba/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/mitsuba/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/mitsuba/" />
-  </url>
-  <url>
-    <loc>https://antoineboucher.info/CV/blog/tags/open-source/</loc>
-    <lastmod>2026-12-24T12:00:00-05:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/open-source/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/open-source/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/open-source/" />
   </url>
   <url>
     <loc>https://antoineboucher.info/CV/blog/posts/ainewstracker-financial-news/</loc>
@@ -2260,7 +2260,7 @@
   </url>
   <url>
     <loc>https://antoineboucher.info/CV/blog/fr/</loc>
-    <lastmod>2026-12-24T12:30:00-05:00</lastmod>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/" />
@@ -2269,7 +2269,7 @@
   </url>
   <url>
     <loc>https://antoineboucher.info/CV/blog/fr/posts/</loc>
-    <lastmod>2026-12-24T12:30:00-05:00</lastmod>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/posts/" />
@@ -2277,17 +2277,8 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/posts/" />
   </url>
   <url>
-    <loc>https://antoineboucher.info/CV/blog/fr/tags/chromecast/</loc>
-    <lastmod>2026-12-24T12:30:00-05:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/chromecast/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/chromecast/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/chromecast/" />
-  </url>
-  <url>
     <loc>https://antoineboucher.info/CV/blog/fr/tags/claude-code/</loc>
-    <lastmod>2026-12-24T12:30:00-05:00</lastmod>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/claude-code/" />
@@ -2295,40 +2286,58 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/claude-code/" />
   </url>
   <url>
-    <loc>https://antoineboucher.info/CV/blog/fr/tags/homebrew/</loc>
-    <lastmod>2026-12-24T12:30:00-05:00</lastmod>
+    <loc>https://antoineboucher.info/CV/blog/fr/posts/xbox-gta-6-saves-to-pc/</loc>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/homebrew/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/homebrew/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/homebrew/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/posts/xbox-gta-6-saves-to-pc/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/posts/xbox-gta-6-saves-to-pc/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/posts/xbox-gta-6-saves-to-pc/" />
   </url>
   <url>
-    <loc>https://antoineboucher.info/CV/blog/fr/posts/lg-tv-chromecast-setup/</loc>
-    <lastmod>2026-12-24T12:30:00-05:00</lastmod>
+    <loc>https://antoineboucher.info/CV/blog/fr/tags/gta-6/</loc>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/posts/lg-tv-chromecast-setup/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/gta-6/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/gta-6/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/gta-6/" />
   </url>
   <url>
-    <loc>https://antoineboucher.info/CV/blog/fr/tags/lg-webos/</loc>
-    <lastmod>2026-12-24T12:30:00-05:00</lastmod>
+    <loc>https://antoineboucher.info/CV/blog/fr/tags/open-source/</loc>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/lg-webos/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/lg-webos/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/lg-webos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/open-source/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/open-source/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/open-source/" />
+  </url>
+  <url>
+    <loc>https://antoineboucher.info/CV/blog/fr/tags/powershell/</loc>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/powershell/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/powershell/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/powershell/" />
   </url>
   <url>
     <loc>https://antoineboucher.info/CV/blog/fr/tags/</loc>
-    <lastmod>2026-12-24T12:30:00-05:00</lastmod>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/" />
+  </url>
+  <url>
+    <loc>https://antoineboucher.info/CV/blog/fr/tags/xbox/</loc>
+    <lastmod>2026-12-24T12:50:00-05:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/xbox/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/xbox/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/xbox/" />
   </url>
   <url>
     <loc>https://antoineboucher.info/CV/blog/fr/projects/notes/trailer-highlights/</loc>
@@ -2773,15 +2782,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/mitsuba/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/mitsuba/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/mitsuba/" />
-  </url>
-  <url>
-    <loc>https://antoineboucher.info/CV/blog/fr/tags/open-source/</loc>
-    <lastmod>2026-12-24T12:00:00-05:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/tags/open-source/" />
-    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/tags/open-source/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/tags/open-source/" />
   </url>
   <url>
     <loc>https://antoineboucher.info/CV/blog/fr/tags/simulation/</loc>

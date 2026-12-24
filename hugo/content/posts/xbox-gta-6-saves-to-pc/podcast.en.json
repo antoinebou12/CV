@@ -1,0 +1,72 @@
+{
+  "title": "Copying GTA 6 saves out of the Xbox cloud",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Say you're seventy-four percent of the way through Grand Theft Auto 6, on an Xbox. You'd like a copy of that progress on your PC. And the one thing you can't risk is damaging the original."
+    },
+    {
+      "speaker": "B",
+      "text": "My first thought is a USB stick. My second is something shady involving the console."
+    },
+    {
+      "speaker": "A",
+      "text": "Neither one. The Xbox already uploads your saves to Microsoft's cloud, so you can keep playing on another console. Antoine just asked for that copy."
+    },
+    {
+      "speaker": "B",
+      "text": "Asked how? I don't remember a download button for that."
+    },
+    {
+      "speaker": "A",
+      "text": "He used Save Garage, a free, open-source tool by a developer called NotHGM, and had Claude Code do the work. Its helper script runs inside the Xbox app on the PC. He was already signed in there, so the app signs each request, and he never types a password."
+    },
+    {
+      "speaker": "B",
+      "text": "Like asking a hotel guest to open the door, instead of borrowing the key."
+    },
+    {
+      "speaker": "A",
+      "text": "Exactly that. The cloud then lists what it has: four story saves, the settings and the player profile. Twelve files, about two and a half megabytes."
+    },
+    {
+      "speaker": "B",
+      "text": "But that tool can also send saves back, can't it? That's the risky direction."
+    },
+    {
+      "speaker": "A",
+      "text": "It can, so they worked from a separate copy of the code and changed one line. The original line accepts reading, writing and deleting. The new one accepts reading, and stops with an error on anything else."
+    },
+    {
+      "speaker": "B",
+      "text": "So writing isn't something you promise not to do. It just can't happen."
+    },
+    {
+      "speaker": "A",
+      "text": "And a second check does the same job, in case the first one fails. Then they counted: twenty-eight requests, and all twenty-eight were reads."
+    },
+    {
+      "speaker": "B",
+      "text": "How do you prove the cloud side stayed the same?"
+    },
+    {
+      "speaker": "A",
+      "text": "You list it again. Microsoft puts a version stamp on every file, and it changes when somebody writes to it. Same stamps, same sizes, same dates. And the copies on the PC match the download, byte for byte."
+    },
+    {
+      "speaker": "B",
+      "text": "Can I do this without editing any code?"
+    },
+    {
+      "speaker": "A",
+      "text": "Yes. Save Garage has its own download button, on Windows. You download, you save a backup, and you stop there, before the button that sends things back."
+    },
+    {
+      "speaker": "B",
+      "text": "I like the habit behind it. Before you copy something you care about, take away the ability to change it. The full write-up has the steps, and the line of code."
+    }
+  ],
+  "audio_hash": "d2e6f514a1cff0be",
+  "duration_seconds": 130,
+  "source_hash": "cb462d6b9af432c2"
+}
