@@ -88,6 +88,7 @@
   .proj .seq-steps { padding: 0; background: none; }
   .proj .seq-steps :is(li, .self, .reply) { width: auto; margin: 0; padding: .7rem 0; border: 0; border-top: 1px solid var(--surface-border); border-radius: 0; background: none; font-size: 1rem; text-align: left; }
   .proj .seq-steps li::after { content: none; }
+  .seq-text { background: none; }
   .seq-who { position: static; display: block; width: auto; height: auto; clip-path: none; color: var(--text-muted); font-size: .9375rem; font-weight: 700; }
 }
 
