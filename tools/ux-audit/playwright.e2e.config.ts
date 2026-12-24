@@ -6,7 +6,9 @@ const gpu = process.platform === 'win32'
   : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 
 export default defineConfig({
-  testDir: './e2e', timeout: 60_000, fullyParallel: true, workers: process.env.CI ? 2 : 4,
+  testDir: './e2e', timeout: process.env.CI ? 120_000 : 60_000, fullyParallel: true, workers: process.env.CI ? 2 : 4,
+  // GitHub's machines draw without a graphics card, so scroll animations take several times longer to settle.
+  expect: { timeout: process.env.CI ? 20_000 : 5_000 },
   retries: process.env.CI ? 1 : 0, forbidOnly: !!process.env.CI,
   outputDir: process.env.E2E_OUTPUT || 'e2e-results',
   reporter: [['list'], ['html', { outputFolder: process.env.E2E_REPORT || 'e2e-report', open: 'never' }]],
