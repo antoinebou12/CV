@@ -1,4 +1,4 @@
-# FlashGames : mes jeux faits à 12 ans, de nouveau jouables
+# FlashGames : mes jeux faits à 12 ans, de nouveau jouables
 
 > Trois petits jeux Flash que j'ai faits vers 12 ans, ramenés à la vie dans les navigateurs d'aujourd'hui avec l'émulateur Ruffle. Aucun plugiciel requis.
 
@@ -24,9 +24,9 @@ Puis Flash Player a été abandonné à la fin de 2020, et les navigateurs ont c
 
 ## À vous de jouer
 
-![Trois écrans-titres côte à côte : La Tags avec des monstres ronds sur fond bleu, Ricochet Kill avec une grille de quinze niveaux, et Detruit Les Ballons avec des ballons rouges et un tableau des meilleurs scores](https://antoineboucher.info/CV/blog/projects/notes/flashgames/images/titles.webp "Les écrans-titres de Tag, de Ricochet Kill et de Ballon, ouverts avec Ruffle en décembre 2026. L'accent qui manque dans le troisième est d'origine.")
+![Trois écrans-titres côte à côte : La Tags avec des monstres ronds sur fond bleu, Ricochet Kill avec une grille de quinze niveaux, et Detruit Les Ballons avec des ballons rouges et un tableau des meilleurs scores](https://antoineboucher.info/CV/blog/projects/notes/flashgames/images/titles.webp "Les écrans-titres de Tag, de Ricochet Kill et de Ballon, ouverts avec Ruffle en décembre 2026. L'accent qui manque dans le troisième est d'origine.")
 
-La [collection](https://antoinebou12.github.io/FlashGames/) compte trois jeux :
+La [collection](https://antoinebou12.github.io/FlashGames/) compte trois jeux :
 
 | Jeu | Ce qu'on fait | Commandes |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ La [collection](https://antoinebou12.github.io/FlashGames/) compte trois jeux :
 | [Ricochet Kill](https://antoinebou12.github.io/FlashGames/#ricochet_kill) | Faire rebondir les tirs sur les murs jusqu'aux cibles | Souris |
 | [Ballon](https://antoinebou12.github.io/FlashGames/#ballon) | Réagir à temps avec les ballons | Flèches |
 
-Deux des fichiers portent encore leur acte de naissance : ils disent avoir été faits avec Adobe Flash Professional CS5 en novembre 2010. Une fois ouverts, les paquets en disent un peu plus :
+Deux des fichiers portent encore leur acte de naissance : ils disent avoir été faits avec Adobe Flash Professional CS5 en novembre 2010. Une fois ouverts, les paquets en disent un peu plus :
 
 | | Tag | Ricochet Kill | Ballon |
 | --- | --- | --- | --- |
@@ -45,11 +45,11 @@ Deux des fichiers portent encore leur acte de naissance : ils disent avoir été
 | Version de Flash demandée | 10 | 21 | 10 |
 | Scène | 550 sur 400 pixels, 24 images par seconde | Pareil | Pareil |
 
-Ces tailles racontent une petite histoire. Ricochet Kill pèse cent fois plus que Ballon, et les dessins n'y sont pour rien : une fois le paquet ouvert, environ 96 pour cent du contenu est du son. Flash garde les formes sous forme de lignes et de courbes, qui ne prennent presque pas de place. Le son enregistré, lui, en prend. Les numéros de version parlent aussi : Flash 21 date de 2016, donc cette copie de Ricochet Kill a été exportée des années après les deux autres.
+Ces tailles racontent une petite histoire. Ricochet Kill pèse cent fois plus que Ballon, et les dessins n'y sont pour rien : une fois le paquet ouvert, environ 96 pour cent du contenu est du son. Flash garde les formes sous forme de lignes et de courbes, qui ne prennent presque pas de place. Le son enregistré, lui, en prend. Les numéros de version parlent aussi : Flash 21 date de 2016, donc cette copie de Ricochet Kill a été exportée des années après les deux autres.
 
 ## Comment un vieux fichier fonctionne aujourd'hui
 
-Un fichier `.swf` est un paquet fermé : dessins, sons et code ActionScript. [Ruffle](https://ruffle.rs/) est un émulateur Flash Player écrit par d'autres en Rust et compilé pour le navigateur. Il ouvre le paquet et le joue : je n'ai donc eu aucun jeu à réécrire.
+Un fichier `.swf` est un paquet fermé : dessins, sons et code ActionScript. [Ruffle](https://ruffle.rs/) est un émulateur Flash Player écrit par d'autres en Rust et compilé pour le navigateur. Il ouvre le paquet et le joue : je n'ai donc eu aucun jeu à réécrire.
 
 **Ouvrir un jeu à partir d'un lien**
 
@@ -110,7 +110,7 @@ player.load({
 - Lignes 14-22 : Cacher le cercle de chargement quand c'est prêt, ou montrer l'erreur.
 - Lignes 24-30 : Donner l'adresse du fichier et le laisser jouer.
 
-Le `#tag` à la fin de l'adresse permet à la page de retenir le jeu voulu : on peut envoyer un ami directement dessus.
+Le `#tag` à la fin de l'adresse permet à la page de retenir le jeu voulu : on peut envoyer un ami directement dessus.
 
 ## Le lancer chez vous
 
@@ -119,8 +119,8 @@ git clone https://github.com/antoinebou12/FlashGames.git
 cd FlashGames
 ```
 
-Ouvrez `index.html`. Il faut quand même Internet : la page charge Ruffle depuis un serveur de paquets public et les jeux depuis le site publié.
+Ouvrez `index.html`. Il faut quand même Internet : la page charge Ruffle depuis un serveur de paquets public et les jeux depuis le site publié.
 
-Aucun compte ni aucune donnée ne sont demandés. Une chose à savoir si vous réutilisez le code : il laisse les fichiers de jeu parler à la page (`allowScriptAccess`) et prend la version de Ruffle la plus récente. C'est correct pour mes trois jeux, pas pour les fichiers d'inconnus.
+Aucun compte ni aucune donnée ne sont demandés. Une chose à savoir si vous réutilisez le code : il laisse les fichiers de jeu parler à la page (`allowScriptAccess`) et prend la version de Ruffle la plus récente. C'est correct pour mes trois jeux, pas pour les fichiers d'inconnus.
 
 

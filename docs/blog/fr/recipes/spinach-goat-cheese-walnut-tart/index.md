@@ -48,7 +48,7 @@
 
 ## Étapes
 
-1. Préchauffer le four à 190 °C (375 °F). Étaler la pâte pour foncer un moule à tarte cannelé de 23–25 cm ; border et réserver au frais 15 minutes si possible.
+1. Préchauffer le four à 190 °C (375 °F). Étaler la pâte pour foncer un moule à tarte cannelé de 23–25 cm ; border et réserver au frais 15 minutes si possible.
 2. Piquer le fond, garnir de papier et de billes de cuisson, et précuire 12–15 minutes jusqu’à ce que les bords tiennent. Retirer les billes, puis poursuivre environ 5 minutes jusqu’à coloration légère.
 3. Faire tomber les épinards à la poêle avec l’huile ou le beurre. Saler légèrement, égoutter et presser pour enlever l’excès d’eau. Hacher grossièrement si les feuilles sont grandes.
 4. Fouetter les œufs avec la crème, le sel, le poivre et la muscade. Incorporer les épinards, la majeure partie du chèvre et les noix hachées.
@@ -61,5 +61,5 @@ Le miel s’ajoute après cuisson pour garder son parfum et éviter qu’il ne b
 
 ## Avis
 
-⭐⭐⭐⭐ — Bon équilibre sucré-salé et noiseté ; idéal pour un brunch ou un dîner léger avec une salade verte.
+⭐⭐⭐⭐ — Bon équilibre sucré-salé et noiseté ; idéal pour un brunch ou un dîner léger avec une salade verte.
 

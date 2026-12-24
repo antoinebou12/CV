@@ -1,8 +1,8 @@
 ---
-title: "WordsEnigma : un jeu de mots à la Wordle en français"
+title: "WordsEnigma : un jeu de mots à la Wordle en français"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
-description: "Un jeu où l'on devine un mot français, bâti avec RedwoodJS et Prisma : six essais, lettres colorées, comptes et pages d'administration."
+description: "Un jeu où l'on devine un mot français, bâti avec RedwoodJS et Prisma : six essais, lettres colorées, comptes et pages d'administration."
 translationKey: repository-note-wordsenigma
 repository_note: "WordsEnigma"
 docs: true
@@ -11,9 +11,9 @@ mermaid: true
 
 ## Un mot de cinq lettres, six essais
 
-WordsEnigma est un jeu dans le navigateur : on cherche un mot français caché en six essais, sur le modèle du célèbre Wordle. Le but écrit dans le README tient en une ligne : le même jeu en plusieurs langues. On tape un mot de cinq lettres. Vert : bonne lettre, bonne place. Jaune : la lettre est dans la réponse, ailleurs. Gris : elle n'y est pas.
+WordsEnigma est un jeu dans le navigateur : on cherche un mot français caché en six essais, sur le modèle du célèbre Wordle. Le but écrit dans le README tient en une ligne : le même jeu en plusieurs langues. On tape un mot de cinq lettres. Vert : bonne lettre, bonne place. Jaune : la lettre est dans la réponse, ailleurs. Gris : elle n'y est pas.
 
-Ce dépôt est un fork de `UFOKEK/WordsEnigma`. Les commits de cette copie, et ceux que j'ai consultés dans l'original, portent mon nom. Le dépôt de l'organisation est allé plus loin ensuite (réécriture React terminée, espagnol, remise à zéro et minuterie) ; ces ajouts ne sont pas décrits ici.
+Ce dépôt est un fork de `UFOKEK/WordsEnigma`. Les commits de cette copie, et ceux que j'ai consultés dans l'original, portent mon nom. Le dépôt de l'organisation est allé plus loin ensuite (réécriture React terminée, espagnol, remise à zéro et minuterie) ; ces ajouts ne sont pas décrits ici.
 
 {{< usecases >}}
 
@@ -21,12 +21,12 @@ Ce dépôt est un fork de `UFOKEK/WordsEnigma`. Les commits de cette copie, et c
 
 | Partie | État |
 | --- | --- |
-| Grille et clavier jouables à `/phil` | Fonctionne dans le navigateur ; la réponse est toujours le même mot |
+| Grille et clavier jouables à `/phil` | Fonctionne dans le navigateur ; la réponse est toujours le même mot |
 | Deuxième écran de jeu à `/motdujour` | Une version antérieure avec ses propres composants |
 | Inscription, connexion, réinitialisation | Générées par l'authentification intégrée de Redwood |
 | Pages d'administration des mots, parties, comptes | Échafaudages générés |
 | Sauvegarde des parties et des séries | Les tables existent, le jeu n'y écrit jamais |
-| Autres langues | Le modèle de données les permet ; seul le français est chargé |
+| Autres langues | Le modèle de données les permet ; seul le français est chargé |
 
 ## Un essai
 
@@ -35,7 +35,7 @@ Tout le jeu s'exécute dans le navigateur. Aucun serveur n'intervient pendant la
 {{< sequence title="Jouer une ligne sur /phil" >}}
 actors: Joueur | Page du jeu | Liste de mots
 Joueur -> Page du jeu: Tape cinq lettres et valide
-Page du jeu -> Liste de mots: Est-ce un vrai mot ?
+Page du jeu -> Liste de mots: Est-ce un vrai mot ?
 Liste de mots --> Page du jeu: Oui ou non
 Page du jeu -> Page du jeu: Marque d'abord les lettres exactes
 Page du jeu -> Page du jeu: Puis les lettres présentes ailleurs
@@ -45,7 +45,7 @@ Page du jeu --> Joueur: Victoire, défaite ou ligne suivante
 
 ## Les deux moitiés de l'application
 
-RedwoodJS sépare un projet en deux : un côté `web` en React et un côté `api` qui répond aux requêtes GraphQL et lit PostgreSQL à travers Prisma. Un script de données remplit la table des mots et va chercher des définitions sur des sites de dictionnaires français.
+RedwoodJS sépare un projet en deux : un côté `web` en React et un côté `api` qui répond aux requêtes GraphQL et lit PostgreSQL à travers Prisma. Un script de données remplit la table des mots et va chercher des définitions sur des sites de dictionnaires français.
 
 {{< diagram "architecture" "L'écran de jeu n'a besoin de rien à droite ; les comptes et l'administration, oui." >}}
 
@@ -88,13 +88,13 @@ for (let i = 0; i < attempt.length; i++) {
     setColorGrid(tempoGrid)
 }
 ===
-4-7 | Première passe : les lettres bien placées deviennent vertes, et cette place de la réponse est prise.
-13-16 | Deuxième passe : comparer chacune des autres lettres de l'essai avec chaque place encore libre de la réponse.
-22-24 | Trouvée ailleurs : jaune.
-28-31 | Toujours sans couleur : gris.
+4-7 | Première passe : les lettres bien placées deviennent vertes, et cette place de la réponse est prise.
+13-16 | Deuxième passe : comparer chacune des autres lettres de l'essai avec chaque place encore libre de la réponse.
+22-24 | Trouvée ailleurs : jaune.
+28-31 | Toujours sans couleur : gris.
 {{< /walk >}}
 
-Un cas passe encore entre les mailles. Disons que la réponse est LIVRE et que vous tapez LEVER :
+Un cas passe encore entre les mailles. Disons que la réponse est LIVRE et que vous tapez LEVER :
 
 | Votre lettre | L | E | V | E | R |
 | --- | --- | --- | --- | --- | --- |
@@ -102,7 +102,7 @@ Un cas passe encore entre les mailles. Disons que la réponse est LIVRE et que v
 | Après la deuxième passe | vert | jaune | vert | **jaune** | jaune |
 | Ce qu'il faudrait | vert | jaune | vert | gris | jaune |
 
-La réponse n'a qu'un seul E, et pourtant les deux deviennent jaunes, car une lettre jaune ne marque jamais la lettre de la réponse comme prise. La correction demande deux marques dans la branche jaune : cette lettre de la réponse est prise, et cette lettre de l'essai a servi. Avec la première marque seule, une lettre de l'essai pourrait occuper deux places de la réponse et n'en laisser aucune à sa jumelle.
+La réponse n'a qu'un seul E, et pourtant les deux deviennent jaunes, car une lettre jaune ne marque jamais la lettre de la réponse comme prise. La correction demande deux marques dans la branche jaune : cette lettre de la réponse est prise, et cette lettre de l'essai a servi. Avec la première marque seule, une lettre de l'essai pourrait occuper deux places de la réponse et n'en laisser aucune à sa jumelle.
 
 Ci-dessous, un premier essai est déjà joué, coloré selon les mêmes règles. Cochez la case pour appliquer la correction, puis trouvez le mot.
 
@@ -110,7 +110,7 @@ Ci-dessous, un premier essai est déjà joué, coloré selon les mêmes règles.
 
 ## La liste de mots français
 
-La page apporte son propre dictionnaire, un fichier de 4 629 entrées de cinq lettres sans accents. Sans les accents, des mots comme « abîme » et « abîmé » se confondent : le fichier compte donc 3 668 graphies différentes. Pour le joueur, cela change deux choses : on ne tape jamais d'accent, et un mot absent du fichier est refusé sans coûter d'essai.
+La page apporte son propre dictionnaire, un fichier de 4 629 entrées de cinq lettres sans accents. Sans les accents, des mots comme « abîme » et « abîmé » se confondent : le fichier compte donc 3 668 graphies différentes. Pour le joueur, cela change deux choses : on ne tape jamais d'accent, et un mot absent du fichier est refusé sans coûter d'essai.
 
 ## Le lancer
 
@@ -125,7 +125,7 @@ yarn seed
 yarn rw dev
 ```
 
-Mettez d'abord votre propre `DATABASE_URL` et un long `SESSION_SECRET` aléatoire dans `.env`. Le jeu s'ouvre à `http://localhost:8910/phil`. Le fichier Compose est inachevé ; ne réutilisez pas les valeurs qui y sont écrites.
+Mettez d'abord votre propre `DATABASE_URL` et un long `SESSION_SECRET` aléatoire dans `.env`. Le jeu s'ouvre à `http://localhost:8910/phil`. Le fichier Compose est inachevé ; ne réutilisez pas les valeurs qui y sont écrites.
 
 ## Les accès nécessaires
 
@@ -133,8 +133,8 @@ Mettez d'abord votre propre `DATABASE_URL` et un long `SESSION_SECRET` aléatoir
 | --- | --- | --- |
 | Ports 8910 et 8911 | Web et API | Valeurs par défaut de Redwood |
 | PostgreSQL, port 5432 | Comptes et mots | Choisissez votre propre mot de passe, même pour un essai local |
-| Internet, pendant le chargement | Définitions du Wiktionnaire et de le-dictionnaire.com | Beaucoup de requêtes : ménagez ces sites |
+| Internet, pendant le chargement | Définitions du Wiktionnaire et de le-dictionnaire.com | Beaucoup de requêtes : ménagez ces sites |
 
 ## Avant de le mettre en ligne
 
-Les écrans d'administration sont réservés aux administrateurs, mais l'API GraphQL derrière eux aurait besoin de la même vérification avant une mise en ligne. La leçon est classique : cacher une page ne protège rien, le serveur doit vérifier le rôle lui aussi.
+Les écrans d'administration sont réservés aux administrateurs, mais l'API GraphQL derrière eux aurait besoin de la même vérification avant une mise en ligne. La leçon est classique : cacher une page ne protège rien, le serveur doit vérifier le rôle lui aussi.

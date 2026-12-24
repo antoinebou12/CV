@@ -1,4 +1,4 @@
-# uml-mcp : des diagrammes pour les assistants IA
+# uml-mcp : des diagrammes pour les assistants IA
 
 > Un serveur MCP qui permet à un assistant IA de transformer une source de diagramme en image dans la conversation, pour qui explique avec des dessins.
 
@@ -20,25 +20,25 @@
 
 Un assistant IA peut écrire du PlantUML ou du Mermaid toute la journée, mais une fenêtre de discussion l'affiche comme du texte. Il faut alors le copier dans un autre site pour voir le dessin, trouver l'erreur et revenir.
 
-uml-mcp ferme cette boucle. C'est un serveur pour le Model Context Protocol (MCP), la prise sur laquelle les assistants branchent des outils externes. L'assistant écrit la source du diagramme, appelle un outil, et l'image revient dans la conversation avec un lien vers le fichier et un lien vers un éditeur. La source reste du texte lisible : vous pouvez la garder dans votre dépôt, à côté du code qu'elle décrit.
+uml-mcp ferme cette boucle. C'est un serveur pour le Model Context Protocol (MCP), la prise sur laquelle les assistants branchent des outils externes. L'assistant écrit la source du diagramme, appelle un outil, et l'image revient dans la conversation avec un lien vers le fichier et un lien vers un éditeur. La source reste du texte lisible : vous pouvez la garder dans votre dépôt, à côté du code qu'elle décrit.
 
 ## Le voir à l'œuvre {#demo}
 
-L'enregistrement vient du dépôt. Un seul appel `generate_uml_batch` renvoie quatre diagrammes en onglets dans la visionneuse ; l'utilisateur change d'onglet, puis refait le rendu d'un diagramme dans un autre format.
+L'enregistrement vient du dépôt. Un seul appel `generate_uml_batch` renvoie quatre diagrammes en onglets dans la visionneuse ; l'utilisateur change d'onglet, puis refait le rendu d'un diagramme dans un autre format.
 
 <figure class="article-figure">
 <video controls muted playsinline preload="none" width="640" height="808" poster="../../../../projects/notes/uml-mcp/media/mcp-app-demo.png" style="width:100%;height:auto;border-radius:8px" aria-label="Enregistrement de la visionneuse uml-mcp dans une conversation : quatre onglets de diagrammes issus d'un appel par lot, changement d'onglet, puis nouveau rendu dans un autre format">
   <source src="../../../../projects/notes/uml-mcp/media/mcp-app-demo.mp4" type="video/mp4">
   <a href="https://github.com/antoinebou12/uml-mcp/blob/main/docs/assets/mcp-app-demo.mp4">Télécharger la vidéo de démonstration</a>
 </video>
-<figcaption>La visionneuse MCP App : quatre diagrammes issus d'un appel par lot, puis un nouveau rendu dans un autre format.</figcaption>
+<figcaption>La visionneuse MCP App : quatre diagrammes issus d'un appel par lot, puis un nouveau rendu dans un autre format.</figcaption>
 </figure>
 
-Les clients sans MCP Apps reçoivent le même résultat sous forme d'image et de liens :
+Les clients sans MCP Apps reçoivent le même résultat sous forme d'image et de liens :
 
-![Une réponse de uml-mcp dans une conversation : un diagramme de séquence Mermaid entre un client et un serveur, avec des liens vers le fichier rendu et vers l'éditeur Mermaid](https://antoineboucher.info/CV/blog/projects/notes/uml-mcp/images/client-server-chat.png "Dans n'importe quel client : l'image en ligne, puis des liens vers le fichier rendu et un éditeur modifiable.")
+![Une réponse de uml-mcp dans une conversation : un diagramme de séquence Mermaid entre un client et un serveur, avec des liens vers le fichier rendu et vers l'éditeur Mermaid](https://antoineboucher.info/CV/blog/projects/notes/uml-mcp/images/client-server-chat.png "Dans n'importe quel client : l'image en ligne, puis des liens vers le fichier rendu et un éditeur modifiable.")
 
-![Petit diagramme de flux : vous décrivez, Cursor, uml-mcp MCP, diagramme UML](https://antoineboucher.info/CV/blog/projects/notes/uml-mcp/images/uml-mcp-card-flow-fr.svg "La version courte : vous décrivez le diagramme, l'assistant de l'éditeur appelle uml-mcp, et le diagramme revient dans la conversation.")
+![Petit diagramme de flux : vous décrivez, Cursor, uml-mcp MCP, diagramme UML](https://antoineboucher.info/CV/blog/projects/notes/uml-mcp/images/uml-mcp-card-flow-fr.svg "La version courte : vous décrivez le diagramme, l'assistant de l'éditeur appelle uml-mcp, et le diagramme revient dans la conversation.")
 
 ## Ce qu'il sait dessiner
 
@@ -50,13 +50,13 @@ Les clients sans MCP Apps reçoivent le même résultat sous forme d'image et de
 | `list_diagram_types` | La liste à jour des types et des formats de sortie |
 | `generate_uml_batch` | Plusieurs diagrammes en un appel, 20 au maximum par défaut |
 
-Le README compte 106 types de diagrammes en décembre 2026, venus de trois sources :
+Le README compte 106 types de diagrammes en décembre 2026, venus de trois sources :
 
-- 37 passent par [Kroki](https://kroki.io/), un service web qui dessine plusieurs notations textuelles : PlantUML, Mermaid, D2, Graphviz, C4, BPMN et d'autres.
-- 15 sont des types interactifs fournis par des extensions incluses : schémas infonuagiques avec de vrais logos, schémas de bases de données, graphes de dépendances, machines à états, chronologies, cartes des couches d'un modèle de langage.
+- 37 passent par [Kroki](https://kroki.io/), un service web qui dessine plusieurs notations textuelles : PlantUML, Mermaid, D2, Graphviz, C4, BPMN et d'autres.
+- 15 sont des types interactifs fournis par des extensions incluses : schémas infonuagiques avec de vrais logos, schémas de bases de données, graphes de dépendances, machines à états, chronologies, cartes des couches d'un modèle de langage.
 - 54 sont des types `design_*` tirés de [diagram-design](https://github.com/cathrynlavery/diagram-design) de Cathryn Lavery (MIT). L'assistant dessine lui-même le SVG, et uml-mcp le vérifie (aucun script, aucun fichier distant) avant de l'afficher.
 
-![Neuf diagrammes sur trois rangées : un diagramme de séquence, un graphique à barres et un arbre de décision, puis un schéma de base de données, la chronologie des appels d'outils d'un assistant et les couches d'un modèle de langage en 3D, puis des couches empilées, un diagramme de Sankey et un processus en couloirs](https://antoineboucher.info/CV/blog/projects/notes/uml-mcp/images/nine-types.webp "Neuf résultats tirés du dépôt, une rangée par source : Kroki, les extensions incluses, puis les types design.")
+![Neuf diagrammes sur trois rangées : un diagramme de séquence, un graphique à barres et un arbre de décision, puis un schéma de base de données, la chronologie des appels d'outils d'un assistant et les couches d'un modèle de langage en 3D, puis des couches empilées, un diagramme de Sankey et un processus en couloirs](https://antoineboucher.info/CV/blog/projects/notes/uml-mcp/images/nine-types.webp "Neuf résultats tirés du dépôt, une rangée par source : Kroki, les extensions incluses, puis les types design.")
 
 Le serveur offre aussi des ressources, des invites et des fichiers de compétences qui enseignent chaque notation à l'assistant.
 
@@ -79,7 +79,7 @@ uml-mcp --> Assistant: Image, lien, lien d'édition
 uml-mcp --> Assistant: La réponse gardée
 ```
 
-Le 24 décembre 2026, j'ai envoyé au serveur hébergé un diagramme de deux boîtes : `graph TD`, puis `Phone --> Server`. Voici une partie de sa réponse :
+Le 24 décembre 2026, j'ai envoyé au serveur hébergé un diagramme de deux boîtes : `graph TD`, puis `Phone --> Server`. Voici une partie de sa réponse :
 
 ```json
 {
@@ -94,7 +94,7 @@ Le 24 décembre 2026, j'ai envoyé au serveur hébergé un diagramme de deux bo�
 
 L'assistant affiche le premier lien comme une image et propose le second pour modifier le dessin. Les autres champs lui disent qui a dessiné, en combien de temps (environ une seconde ici) et si la roue de secours a servi. La [page de uml-skill](https://antoineboucher.info/CV/blog/fr/projects/notes/uml-skill/#link) permet de voir un tel lien se fabriquer.
 
-Quelques détails comptent. Un type inconnu n'est pas un cul-de-sac : le serveur propose les noms les plus proches, et dans les clients capables d'afficher un formulaire, il vous demande d'en choisir un. Si vous demandez du PNG pour un type qui ne dessine que du SVG, le serveur convertit le SVG ensuite. La clé du cache est un SHA-256 du type, de la source, du format, du thème, de l'échelle et des réglages du moteur : changer l'un d'eux relance le dessin. Le cache vit en mémoire, 300 secondes et 128 entrées par défaut, et les appels qui écrivent un fichier le contournent.
+Quelques détails comptent. Un type inconnu n'est pas un cul-de-sac : le serveur propose les noms les plus proches, et dans les clients capables d'afficher un formulaire, il vous demande d'en choisir un. Si vous demandez du PNG pour un type qui ne dessine que du SVG, le serveur convertit le SVG ensuite. La clé du cache est un SHA-256 du type, de la source, du format, du thème, de l'échelle et des réglages du moteur : changer l'un d'eux relance le dessin. Le cache vit en mémoire, 300 secondes et 128 entrées par défaut, et les appels qui écrivent un fichier le contournent.
 
 Sur le serveur hébergé, une demande en SVG reçoit le lien sans télécharger l'image d'abord. Une demande en PNG la télécharge pour que la conversation puisse l'afficher.
 
@@ -102,7 +102,7 @@ Sur le serveur hébergé, une demande en SVG reçoit le lien sans télécharger 
 
 *Schéma : Suivez une ligne de gauche à droite. Seule la chaîne de rendu parle au monde extérieur.*
 
-Chaque boîte correspond à un dossier ou à un fichier du code. `server.py` et `app.py` sont les deux portes : l'entrée et la sortie standard pour un client local, HTTP pour un serveur hébergé. `mcp_core/tools` contient les outils, `mcp_core/core` les vérifications, le cache et le rendu, `mcp_core/plugins` le chargeur d'extensions. Une extension est un paquet Python qui ajoute des outils ou des types de diagrammes ; elle s'exécute dans le serveur avec ses permissions, donc seules les extensions incluses se chargent à moins d'en autoriser d'autres.
+Chaque boîte correspond à un dossier ou à un fichier du code. `server.py` et `app.py` sont les deux portes : l'entrée et la sortie standard pour un client local, HTTP pour un serveur hébergé. `mcp_core/tools` contient les outils, `mcp_core/core` les vérifications, le cache et le rendu, `mcp_core/plugins` le chargeur d'extensions. Une extension est un paquet Python qui ajoute des outils ou des types de diagrammes ; elle s'exécute dans le serveur avec ses permissions, donc seules les extensions incluses se chargent à moins d'en autoriser d'autres.
 
 ## Essayer Kroki, garder une roue de secours {#fallback}
 
@@ -136,12 +136,12 @@ else:
     result = run_fallback_if_needed(ctx, err)
 ```
 
-- Lignes 1 : Une tentative chez Kroki. Elle renvoie un résultat ou une erreur au lieu de lever une exception : la suite se lit de haut en bas.
+- Lignes 1 : Une tentative chez Kroki. Elle renvoie un résultat ou une erreur au lieu de lever une exception : la suite se lit de haut en bas.
 - Lignes 2-12 : Le cas normal. La réponse note quel moteur a réussi et en combien de temps.
 - Lignes 15-19 : L'échec est noté avant toute chose, pour que la réponse finale puisse dire ce qui s'est passé.
 - Lignes 20-23 : Si le repli est désactivé, on renvoie l'erreur de Kroki. S'il est activé, les sources PlantUML vont au serveur PlantUML et les sources Mermaid à mermaid.ink.
 
-La seconde astuce explique comment un diagramme entier tient dans un lien. Kroki lit la source dans l'URL elle-même :
+La seconde astuce explique comment un diagramme entier tient dans un lien. Kroki lit la source dans l'URL elle-même :
 
 [tools/kroki/kroki.py](https://github.com/antoinebou12/uml-mcp/blob/f466775cd948f2f119ca96c157600e897019cff3/tools/kroki/kroki.py#L362-L373)
 
@@ -167,7 +167,7 @@ return encoded.replace("+", "-").replace("/", "_")
 
 ## Quand un service se fige
 
-Le moteur Mermaid du kroki.io public cesse parfois de répondre. Sans protection, chaque demande Mermaid attendrait la fin du délai avant d'essayer la roue de secours. uml-mcp utilise un disjoncteur, comme celui d'un panneau électrique : après deux échecs de suite, il arrête d'appeler pendant un moment.
+Le moteur Mermaid du kroki.io public cesse parfois de répondre. Sans protection, chaque demande Mermaid attendrait la fin du délai avant d'essayer la roue de secours. uml-mcp utilise un disjoncteur, comme celui d'un panneau électrique : après deux échecs de suite, il arrête d'appeler pendant un moment.
 
 *Schéma : Une erreur de syntaxe compte ici comme un succès : elle prouve que le moteur a répondu.*
 
@@ -175,7 +175,7 @@ Le disjoncteur n'agit que s'il existe une autre route, et il ne retient que la s
 
 ## Démarrer {#installation}
 
-Le plus rapide est le serveur hébergé. Ajoutez-le à votre client MCP :
+Le plus rapide est le serveur hébergé. Ajoutez-le à votre client MCP :
 
 ```json
 "uml-mcp": {
@@ -184,23 +184,23 @@ Le plus rapide est le serveur hébergé. Ajoutez-le à votre client MCP :
 }
 ```
 
-Ou installez-le sur votre ordinateur et laissez la commande d'installation écrire la configuration du client :
+Ou installez-le sur votre ordinateur et laissez la commande d'installation écrire la configuration du client :
 
 ```bash
 uv tool install uml-mcp && uml-mcp setup
 ```
 
-Ces commandes viennent du README ; je ne les ai pas relancées pour cette page. Demandez ensuite, par exemple, « Dessine un diagramme de séquence d'un utilisateur qui se connecte par une passerelle d'API. » Le dépôt fournit des configurations prêtes pour Cursor, VS Code, Codex, Claude Desktop et Open WebUI. Une installation locale demande Python 3.12 à 3.15.
+Ces commandes viennent du README ; je ne les ai pas relancées pour cette page. Demandez ensuite, par exemple, « Dessine un diagramme de séquence d'un utilisateur qui se connecte par une passerelle d'API. » Le dépôt fournit des configurations prêtes pour Cursor, VS Code, Codex, Claude Desktop et Open WebUI. Une installation locale demande Python 3.12 à 3.15.
 
 ## Où il tourne {#operations}
 
 *Schéma : Trois façons de faire tourner le même serveur. Avec Docker Compose, les diagrammes restent sur votre propre Kroki.*
 
-Docker Compose démarre le serveur avec ses propres conteneurs Kroki ; le profil `kroki-extra` ajoute BPMN et Excalidraw. Un chart Helm vise Kubernetes. Pour une équipe, la connexion par Microsoft Entra ID ou OAuth 2.1 est offerte en option avec Docker et Helm ; le serveur refuse de démarrer avec elle sur Vercel.
+Docker Compose démarre le serveur avec ses propres conteneurs Kroki ; le profil `kroki-extra` ajoute BPMN et Excalidraw. Un chart Helm vise Kubernetes. Pour une équipe, la connexion par Microsoft Entra ID ou OAuth 2.1 est offerte en option avec Docker et Helm ; le serveur refuse de démarrer avec elle sur Vercel.
 
 `uml-mcp admin` ouvre une console sur `http://127.0.0.1:8765/admin` : installation, réglages, activité, journaux, métriques, limites de débit et extensions. En local, les modifications exigent un jeton d'installation à usage unique.
 
-![Vue d'ensemble de la console d'administration uml-mcp : appels, taux d'erreur, latence p95, appels refusés, temps de fonctionnement, graphique du trafic et liste de démarrage](https://antoineboucher.info/CV/blog/projects/notes/uml-mcp/images/desktop-overview.png "La console d'administration locale : santé, trafic et liste de démarrage.")
+![Vue d'ensemble de la console d'administration uml-mcp : appels, taux d'erreur, latence p95, appels refusés, temps de fonctionnement, graphique du trafic et liste de démarrage](https://antoineboucher.info/CV/blog/projects/notes/uml-mcp/images/desktop-overview.png "La console d'administration locale : santé, trafic et liste de démarrage.")
 
 ## Les accès nécessaires et les précautions
 
@@ -214,9 +214,9 @@ Docker Compose démarre le serveur avec ses propres conteneurs Kroki ; le profil
 
 ## Limites {#limits}
 
-- Les très gros diagrammes donnent des liens très longs, parce que la source voyage dans l'URL. Le serveur accepte 500 000 caractères par défaut, et un mandataire ou un navigateur peut refuser le lien bien avant.
+- Les très gros diagrammes donnent des liens très longs, parce que la source voyage dans l'URL. Le serveur accepte 500 000 caractères par défaut, et un mandataire ou un navigateur peut refuser le lien bien avant.
 - Le cache n'est pas partagé entre les instances du serveur.
-- La prise en charge des MCP Apps varie selon le client ; les autres reçoivent l'image et les liens.
+- La prise en charge des MCP Apps varie selon le client ; les autres reçoivent l'image et les liens.
 - La liste de travail du projet mentionne un état partagé avec Redis pour plusieurs copies, des suites pour OAuth et de nouvelles fonctions de MCP. La conformité complète à la suite de tests MCP 2026-07-28 y est notée comme bloquée.
 
 ## Pour aller plus loin {#sources}

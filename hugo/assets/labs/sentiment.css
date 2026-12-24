@@ -1,0 +1,8 @@
+.demo .senti-bars { margin: 1.5rem 0 0 !important; padding: 0 !important; list-style: none !important; }
+.demo .senti-bars li { display: grid; grid-template-columns: 5rem minmax(0, 1fr) 4rem; align-items: center; gap: .75rem; margin: 0 !important; padding: .4rem 0 !important; }
+.senti-bars .track { height: 1.5rem; border-radius: 3px; background: color-mix(in srgb, var(--lab-c) 20%, transparent); }
+.senti-bars i { display: block; height: 100%; border-radius: 3px; background: var(--lab-c); }
+.senti-bars .top i { background: var(--lab-a); }
+.senti-bars .top span { font-weight: 700; }
+.senti-bars b { font-variant-numeric: tabular-nums; text-align: right; }
+[data-lab="sentiment"] .demo-check input { flex: none; }

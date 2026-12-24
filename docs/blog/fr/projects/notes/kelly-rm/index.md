@@ -1,6 +1,6 @@
-# Kelly_RM : combien miser, avec le critère de Kelly
+# Kelly_RM : combien miser, avec le critère de Kelly
 
-> Des essais Python d’AlgoÉTS sur le critère de Kelly : un jeu de pile ou face qui compare des façons de miser, puis la formule sur des trades.
+> Des essais Python d’AlgoÉTS sur le critère de Kelly : un jeu de pile ou face qui compare des façons de miser, puis la formule sur des trades.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/kelly-rm/
 - Langue: fr
@@ -18,26 +18,26 @@
 
 ## Pourquoi ce projet
 
-Vous avez une pièce qui paie mieux qu’elle ne devrait. Quelle part de votre argent mettre sur chaque lancer ? Misez trop peu et vous avancez à peine. Misez trop et quelques pertes vous laissent presque rien. Le critère de Kelly est une formule pour la part située entre les deux.
+Vous avez une pièce qui paie mieux qu’elle ne devrait. Quelle part de votre argent mettre sur chaque lancer ? Misez trop peu et vous avancez à peine. Misez trop et quelques pertes vous laissent presque rien. Le critère de Kelly est une formule pour la part située entre les deux.
 
-Ce dépôt appartient à AlgoÉTS, le club étudiant de trading algorithmique de l’ÉTS que j’ai dirigé. Il contient un jeu de pièce pour voir la formule à l’œuvre et un carnet qui l’essaie sur des transactions. Les commits qui ajoutent le code viennent d’un contributeur, yokogally ; les miens retirent des fichiers inutilisés. Le carnet du jeu se présente comme le code d’accompagnement d’une vidéo sur le critère de Kelly.
+Ce dépôt appartient à AlgoÉTS, le club étudiant de trading algorithmique de l’ÉTS que j’ai dirigé. Il contient un jeu de pièce pour voir la formule à l’œuvre et un carnet qui l’essaie sur des transactions. Les commits qui ajoutent le code viennent d’un contributeur, yokogally ; les miens retirent des fichiers inutilisés. Le carnet du jeu se présente comme le code d’accompagnement d’une vidéo sur le critère de Kelly.
 
 C’est un support pour étudier les probabilités. Ce n’est pas un conseil de placement et cela ne dit à personne quoi miser.
 
 ## La formule sur une pièce
 
-Appelons p la chance de gagner et b le profit par dollar misé quand on gagne ; sinon on perd le dollar. La part de Kelly est f* = p − (1 − p) / b.
+Appelons p la chance de gagner et b le profit par dollar misé quand on gagne ; sinon on perd le dollar. La part de Kelly est f* = p − (1 − p) / b.
 
 Dans le jeu du carnet, p = 0,5 et b = 1,5, donc f* = 0,5 − 0,5 / 1,5 = 1/6. Avec 500 au départ, la première mise est d’environ 83. Voici le résultat typique (médian) après 10 lancers pour quatre habitudes, calculé avec les mêmes nombres.
 
 | Part misée à chaque lancer | Croissance par lancer | Argent multiplié par |
 | --- | --- | --- |
-| 5 % | +1,05 % | 1,11 |
-| 1/6, la part de Kelly | +2,04 % | 1,23 |
-| 1/3, deux fois Kelly | 0,00 % | 1,00 |
-| 40 % | −2,04 % | 0,82 |
+| 5 % | +1,05 % | 1,11 |
+| 1/6, la part de Kelly | +2,04 % | 1,23 |
+| 1/3, deux fois Kelly | 0,00 % | 1,00 |
+| 40 % | −2,04 % | 0,82 |
 
-Chaque lancer vous favorise en moyenne, et pourtant miser 40 % fait perdre. C’est que les pertes et les gains se multiplient. Après avoir perdu la moitié, il faut doubler pour revenir au départ.
+Chaque lancer vous favorise en moyenne, et pourtant miser 40 % fait perdre. C’est que les pertes et les gains se multiplient. Après avoir perdu la moitié, il faut doubler pour revenir au départ.
 
 Cherchez la plus grande part qui rapporte encore à long terme, puis relancez la pièce quelques fois et regardez combien de fois la grosse mise finit derrière.
 
@@ -70,10 +70,10 @@ for i, o in enumerate(flips_g):
 return np.array(wealth)
 ```
 
-- Lignes 1 : Tous les lancers sont tirés d’avance : chaque joueur affronte le même genre de chance.
+- Lignes 1 : Tous les lancers sont tirés d’avance : chaque joueur affronte le même genre de chance.
 - Lignes 4-5 : Le joueur voit seulement les lancers passés, jamais celui qui vient.
 - Lignes 6-9 : Une fois ruiné, on reste à zéro. C’est le risque que les rendements moyens cachent.
-- Lignes 10-12 : Pas d’emprunt : une mise plus grande que le capital est ramenée au capital.
+- Lignes 10-12 : Pas d’emprunt : une mise plus grande que le capital est ramenée au capital.
 - Lignes 13-20 : On gagne `b` fois la mise, ou on la perd.
 
 Dans la vraie vie, personne ne vous donne p. Un joueur attend dix lancers et utilise la part de faces observée.
@@ -103,9 +103,9 @@ class KellyWithAnEstimate(BaseGame):
 
 ### Le joueur qui ne joue jamais
 
-Les graphiques du carnet cachent une surprise. Ses parties durent 10 lancers, et ce joueur en observe 10 avant de miser. Il ne mise donc jamais : dans les résultats enregistrés, ses 15 parties sont des lignes plates à 500, et sa croissance est de 0. Montez `N_flips` au-dessus de 10 dans la deuxième cellule de code pour le faire entrer dans le jeu. Plus il y a de lancers, meilleure devient son estimation.
+Les graphiques du carnet cachent une surprise. Ses parties durent 10 lancers, et ce joueur en observe 10 avant de miser. Il ne mise donc jamais : dans les résultats enregistrés, ses 15 parties sont des lignes plates à 500, et sa croissance est de 0. Montez `N_flips` au-dessus de 10 dans la deuxième cellule de code pour le faire entrer dans le jeu. Plus il y a de lancers, meilleure devient son estimation.
 
-`BetLikeADummy` mise gros après trois piles de suite, comme si face était « dû ». Une pièce n’a pas de mémoire.
+`BetLikeADummy` mise gros après trois piles de suite, comme si face était « dû ». Une pièce n’a pas de mémoire.
 
 ## De la pièce aux transactions
 
@@ -132,9 +132,9 @@ La règle achète quand le RSI, une jauge de 0 à 100 des hausses récentes face
 
 Pour des transactions, b devrait être le gain moyen divisé par la perte moyenne. Le carnet met un zéro dans la colonne des gains pour chaque transaction perdante, un zéro dans celle des pertes pour chaque gagnante, puis fait les deux moyennes sur toutes les transactions.
 
-Disons que 60 % des transactions gagnent 5 % et les autres perdent 4 %. Le vrai b vaut 1,25 et f* 0,28. Les moyennes du carnet valent 0,6 × 5 et 0,4 × 4 : il obtient b = 1,875 et f* = 0,39. C’est environ 38 % de trop, dans le sens dangereux. Faire la moyenne des gains sur les seules gagnantes, et des pertes sur les seules perdantes, corrige cela.
+Disons que 60 % des transactions gagnent 5 % et les autres perdent 4 %. Le vrai b vaut 1,25 et f* 0,28. Les moyennes du carnet valent 0,6 × 5 et 0,4 × 4 : il obtient b = 1,875 et f* = 0,39. C’est environ 38 % de trop, dans le sens dangereux. Faire la moyenne des gains sur les seules gagnantes, et des pertes sur les seules perdantes, corrige cela.
 
-Il y a aussi une question d’unités. Dans le jeu de la pièce, une mise perdue l’est en entier. Une transaction qui perd 4 % rend le reste. Une part de Kelly de 0,28 est la part de votre argent que vous pouvez *perdre*, et avec des pertes de 4 % cela voudrait dire une position de sept fois ce que vous possédez. La lire comme « investir 28 % du compte » donne une mise bien plus petite. Le carnet ne tranche pas : juste avant de tracer ses courbes de croissance, il fixe la part à 0,6 pour tous les symboles.
+Il y a aussi une question d’unités. Dans le jeu de la pièce, une mise perdue l’est en entier. Une transaction qui perd 4 % rend le reste. Une part de Kelly de 0,28 est la part de votre argent que vous pouvez *perdre*, et avec des pertes de 4 % cela voudrait dire une position de sept fois ce que vous possédez. La lire comme « investir 28 % du compte » donne une mise bien plus petite. Le carnet ne tranche pas : juste avant de tracer ses courbes de croissance, il fixe la part à 0,6 pour tous les symboles.
 
 De plus, la vérification sur les années suivantes reprend le nombre de transactions du premier tableau, et les filtres censés écarter les symboles instables sont réglés à -1, ce qui garde tout.
 
@@ -147,10 +147,10 @@ pip install -r requirements.txt jupyter altair scipy pandas_ta seaborn sympy
 jupyter notebook
 ```
 
-Je ne les ai pas exécutés. La ligne d’installation ajoute des bibliothèques que le code importe mais que `requirements.txt` ne liste pas. Lancez le carnet de la pièce depuis le dossier `Kelly_game`. Le carnet de trading demande plus de soin : il insère le chemin d’un dossier personnel, utilise `DataFrame.append`, retiré dans pandas 2, et appelle la fonction de prix des cryptomonnaies pour des symboles boursiers.
+Je ne les ai pas exécutés. La ligne d’installation ajoute des bibliothèques que le code importe mais que `requirements.txt` ne liste pas. Lancez le carnet de la pièce depuis le dossier `Kelly_game`. Le carnet de trading demande plus de soin : il insère le chemin d’un dossier personnel, utilise `DataFrame.append`, retiré dans pandas 2, et appelle la fonction de prix des cryptomonnaies pour des symboles boursiers.
 
 Définissez `FMP_API_KEY` dans votre environnement ou un fichier `.env` local. Les carnets lisent des listes et des prix publics. Ils ne passent aucun ordre et ne gèrent aucun compte.
 
-`docs/README.md`, en français, décrit un gestionnaire de risque plus complet : limites de position, ajustement selon la volatilité et interface. C’est une intention : le code s’arrête aux essais ci-dessus.
+`docs/README.md`, en français, décrit un gestionnaire de risque plus complet : limites de position, ajustement selon la volatilité et interface. C’est une intention : le code s’arrête aux essais ci-dessus.
 
 

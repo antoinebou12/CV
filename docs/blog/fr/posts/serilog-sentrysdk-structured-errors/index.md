@@ -1,6 +1,6 @@
-# Un petit paquet .NET qui a dépassé 300 000 téléchargements
+# Un petit paquet .NET qui a dépassé 300 000 téléchargements
 
-> Serilog.Sinks.SentrySDK envoie les journaux .NET à Sentry avec leur contexte. Ce qu’il fait, ses choix, et ce que valent 302 931 téléchargements.
+> Serilog.Sinks.SentrySDK envoie les journaux .NET à Sentry avec leur contexte. Ce qu’il fait, ses choix, et ce que valent 302 931 téléchargements.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/posts/serilog-sentrysdk-structured-errors/
 - Langue: fr
@@ -12,13 +12,13 @@
 
 
 
-En décembre 2026, les cinq paquets NuGet de Serilog.Sinks.SentrySDK totalisent 302 931 téléchargements. Le dépôt GitHub, lui, a deux étoiles. J’aime bien cet écart : c’est de la plomberie, le genre de code qu’on installe pour régler un problème et auquel on ne pense plus. Voici le problème qu’il règle et les décisions qu’il contient.
+En décembre 2026, les cinq paquets NuGet de Serilog.Sinks.SentrySDK totalisent 302 931 téléchargements. Le dépôt GitHub, lui, a deux étoiles. J’aime bien cet écart : c’est de la plomberie, le genre de code qu’on installe pour régler un problème et auquel on ne pense plus. Voici le problème qu’il règle et les décisions qu’il contient.
 
 ## Deux outils qui ne se parlaient pas
 
-Serilog est une bibliothèque de journalisation pour .NET. Sa force, c’est qu’une entrée conserve ses données : « la commande 512 a échoué » est enregistrée avec le numéro de commande dans un champ qu’on peut chercher, plutôt que dans une phrase à déchiffrer plus tard. Sentry travaille à l’autre bout. Il recueille les erreurs, regroupe celles qui se ressemblent et montre de quelle version elles viennent.
+Serilog est une bibliothèque de journalisation pour .NET. Sa force, c’est qu’une entrée conserve ses données : « la commande 512 a échoué » est enregistrée avec le numéro de commande dans un champ qu’on peut chercher, plutôt que dans une phrase à déchiffrer plus tard. Sentry travaille à l’autre bout. Il recueille les erreurs, regroupe celles qui se ressemblent et montre de quelle version elles viennent.
 
-Voici le même échec, conservé des deux façons :
+Voici le même échec, conservé des deux façons :
 
 | | Une simple phrase | Une entrée Serilog |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ Voici le même échec, conservé des deux façons :
 | Numéro de commande | Noyé dans le texte | Un champ, `OrderId = 512` |
 | Trouver tous les échecs de la commande 512 | Chercher la phrase, qui a pu changer | Filtrer sur le champ |
 
-Vous pouvez l’essayer ici. Remplacez 512 par un autre numéro de commande : la phrase change, mais pas le message que reçoit Sentry, et le numéro reste dans son propre champ.
+Vous pouvez l’essayer ici. Remplacez 512 par un autre numéro de commande : la phrase change, mais pas le message que reçoit Sentry, et le numéro reste dans son propre champ.
 
 Utilisés séparément, ils détiennent chacun la moitié de l’histoire. Le journal sait ce que l’application était en train de faire, et Sentry sait ce qui a explosé. Dans Serilog, un composant qui envoie les journaux quelque part s’appelle un *sink*. La pièce manquante était donc un sink qui livre à Sentry.
 
@@ -34,7 +34,7 @@ Il en existait déjà un, [serilog-sinks-sentry](https://github.com/serilog-cont
 
 ## Quelqu’un doit démarrer Sentry, une seule fois
 
-Ajouter le sink prend une ligne, `WriteTo.Sentry` (exemple abrégé du README) :
+Ajouter le sink prend une ligne, `WriteTo.Sentry` (exemple abrégé du README) :
 
 ```csharp
 var log = new LoggerConfiguration()
@@ -43,17 +43,17 @@ var log = new LoggerConfiguration()
     .CreateLogger();
 ```
 
-Derrière cette ligne, le sink démarre lui-même le SDK de Sentry. La configuration reste courte, mais c’est aussi le seul piège à connaître. Beaucoup d’applications web démarrent déjà Sentry ailleurs, et deux démarrages indépendants dans le même processus vont se disputer les réglages. Le README le dit clairement : laissez le sink s’en charger, ou coordonnez le tout à un seul endroit.
+Derrière cette ligne, le sink démarre lui-même le SDK de Sentry. La configuration reste courte, mais c’est aussi le seul piège à connaître. Beaucoup d’applications web démarrent déjà Sentry ailleurs, et deux démarrages indépendants dans le même processus vont se disputer les réglages. Le README le dit clairement : laissez le sink s’en charger, ou coordonnez le tout à un seul endroit.
 
 Le sink refuse aussi d’être créé sans DSN, l’adresse que Sentry fournit pour chaque projet. Je préfère une application qui se plaint au premier lancement à une application qui ne signale rien pendant un mois sans le dire.
 
-Tout ce que le sink demande à Sentry passe par une petite interface à trois méthodes : capturer un message, capturer une exception, démarrer une transaction. Le sink devient ainsi testable, parce qu’un test peut mettre son propre objet derrière l’interface et regarder ce qui aurait été envoyé.
+Tout ce que le sink demande à Sentry passe par une petite interface à trois méthodes : capturer un message, capturer une exception, démarrer une transaction. Le sink devient ainsi testable, parce qu’un test peut mettre son propre objet derrière l’interface et regarder ce qui aurait été envoyé.
 
 Une *exception* est le nom que .NET donne à une erreur qui interrompt le travail en cours, et elle transporte la liste des appels qui y ont mené. Une *transaction*, dans Sentry, est un travail dont on mesure la durée.
 
 ## Choisir ce qui sort de l’application
 
-Une erreur se comprend mieux quand on voit la requête qui l’a causée. Un paquet complémentaire pour ASP.NET Core joint cette requête à l’entrée du journal. Il manque encore une étape : le connecteur ne la recopie pas dans les champs de Sentry prévus pour la requête et l’utilisateur. Les classes existent, mais rien ne les appelle.
+Une erreur se comprend mieux quand on voit la requête qui l’a causée. Un paquet complémentaire pour ASP.NET Core joint cette requête à l’entrée du journal. Il manque encore une étape : le connecteur ne la recopie pas dans les champs de Sentry prévus pour la requête et l’utilisateur. Les classes existent, mais rien ne les appelle.
 
 Ce sont aussi les champs les plus susceptibles de contenir quelque chose de privé. Il y a donc une fonction `beforeSend`, appelée sur chaque événement juste avant son départ, qui peut le modifier ou l’abandonner. Elle s’exécute après que le sink a fait son propre travail. Si elle passait avant, le sink pourrait écraser vos changements, ou vous pourriez effacer les identifiants qu’il vient d’ajouter. L’ordre est documenté à côté du code, parce que personne ne le devinerait.
 
@@ -65,7 +65,7 @@ Une équipe pourrait par exemple effacer toutes les adresses courriel et laisser
 
 Les applications qui journalisent des erreurs en production sont rarement les premières à être mises à niveau. Quand j’ai publié la version .NET 10 en avril 2026, j’ai donc gardé .NET 6 à côté. Le paquet principal contient les deux, et NuGet choisit celle qui correspond au projet. Des paquets séparés, terminés par `.6` et `.10`, n’en contiennent qu’une pour les équipes qui préfèrent ça.
 
-C’est pour cette raison que le total compte cinq entrées. Le paquet principal représente 240 514 téléchargements, et les deux paquets .NET 6 presque tout le reste.
+C’est pour cette raison que le total compte cinq entrées. Le paquet principal représente 240 514 téléchargements, et les deux paquets .NET 6 presque tout le reste.
 
 ## Ce que dit ce chiffre
 

@@ -1,4 +1,4 @@
-# sm64coopdx sur Switch : la coopération en ligne sur console
+# sm64coopdx sur Switch : la coopération en ligne sur console
 
 > Un portage non officiel du projet multijoueur sm64coopdx vers la Nintendo Switch, avec un début de version New 3DS, pour qui fournit sa propre ROM.
 
@@ -18,7 +18,7 @@
 
 ## Déménager une maison sur une autre rue
 
-[sm64coopdx](https://github.com/coop-deluxe/sm64coopdx), de la Coop Deluxe Team, permet à plusieurs personnes de jouer ensemble à la version PC de Super Mario 64, avec des mods en Lua. Il prolonge sm64ex-coop, créé par djoslin0. Un programme PC suppose un PC : une bibliothèque de fenêtres, un clavier, beaucoup de mémoire, un système de bureau. Une console n'offre rien de tout ça sous la même forme.
+[sm64coopdx](https://github.com/coop-deluxe/sm64coopdx), de la Coop Deluxe Team, permet à plusieurs personnes de jouer ensemble à la version PC de Super Mario 64, avec des mods en Lua. Il prolonge sm64ex-coop, créé par djoslin0. Un programme PC suppose un PC : une bibliothèque de fenêtres, un clavier, beaucoup de mémoire, un système de bureau. Une console n'offre rien de tout ça sous la même forme.
 
 Un portage ressemble à un déménagement de maison. Les pièces restent les mêmes, mais la plomberie et le filage doivent rejoindre de nouveaux tuyaux. Ce fork fait ces raccords pour la Switch, et a commencé à les faire pour la New Nintendo 3DS.
 
@@ -28,7 +28,7 @@ Il n'est pas officiel et ne contient aucune donnée du jeu. Vous devez fournir v
 
 Le jeu, la synchronisation multijoueur, l'API Lua et le système de mods sont le travail de l'équipe d'origine, bâti sur les communautés de la décompilation et du portage PC de Super Mario 64.
 
-Mes changements sont les couches de console : commandes, son, fenêtre et cycle de vie sur Switch ; journaux de démarrage et de plantage ; correctifs CoopNet ; un transport sans fil local ; un panneau de saisie qui remplace le clavier système instable ; scripts de construction et intégration continue ; et les premières couches New 3DS. Les notes de portage nomment leurs sources : une ancienne demande de fusion Switch du projet d'origine, sm64coopNX de KakarottoCake (pour le sans-fil local) et la branche à écran divisé d'Isaac0-dev.
+Mes changements sont les couches de console : commandes, son, fenêtre et cycle de vie sur Switch ; journaux de démarrage et de plantage ; correctifs CoopNet ; un transport sans fil local ; un panneau de saisie qui remplace le clavier système instable ; scripts de construction et intégration continue ; et les premières couches New 3DS. Les notes de portage nomment leurs sources : une ancienne demande de fusion Switch du projet d'origine, sm64coopNX de KakarottoCake (pour le sans-fil local) et la branche à écran divisé d'Isaac0-dev.
 
 ## Où en est chaque cible
 
@@ -37,7 +37,7 @@ Mes changements sont les couches de console : commandes, son, fenêtre et cycle 
 | Switch | Versions publiées, avec salons en ligne, connexion directe et sans-fil local |
 | New 3DS | Rendu, son et commandes natifs écrits. Les notes de portage disent de ne pas encore la qualifier de jouable |
 
-Les mêmes notes dressent la liste de ce que seul le vrai matériel peut montrer : mise en veille et reprise, mémoire sur une longue séance, parties répétées à plusieurs. L'intégration continue ne teste rien de tout ça.
+Les mêmes notes dressent la liste de ce que seul le vrai matériel peut montrer : mise en veille et reprise, mémoire sur une longue séance, parties répétées à plusieurs. L'intégration continue ne teste rien de tout ça.
 
 ## Rejoindre des amis depuis le divan
 
@@ -61,7 +61,7 @@ La liste de salons officielle des ordinateurs n'accepte que les programmes dont 
 
 *Schéma : Le jeu est commun à tous. Chaque console reçoit ses propres couches de plateforme.*
 
-Trois façons de jouer ensemble se cachent derrière une seule interface réseau : les salons CoopNet par Internet, la connexion directe par adresse et le sans-fil local. En sans-fil local, la console forme seulement le groupe ; les paquets du jeu circulent ensuite en UDP ordinaire à l'intérieur. La phrase de passe de la session est fixe dans le code source : considérez-la comme ouverte à toute personne à proximité.
+Trois façons de jouer ensemble se cachent derrière une seule interface réseau : les salons CoopNet par Internet, la connexion directe par adresse et le sans-fil local. En sans-fil local, la console forme seulement le groupe ; les paquets du jeu circulent ensuite en UDP ordinaire à l'intérieur. La phrase de passe de la session est fixe dans le code source : considérez-la comme ouverte à toute personne à proximité.
 
 ## Changer un fichier sans se l'approprier
 
@@ -96,13 +96,13 @@ def replace_exact_count(text: str, old: str, new: str, expected: int, label: str
     return text.replace(old, new)
 ```
 
-- Lignes 2-7 : La règle de l'outil, écrite en tête : échouer bruyamment quand l'original change.
-- Lignes 15-19 : Une modification. Le texte à remplacer doit apparaître exactement une fois ; zéro ou deux occurrences arrêtent la construction.
+- Lignes 2-7 : La règle de l'outil, écrite en tête : échouer bruyamment quand l'original change.
+- Lignes 15-19 : Une modification. Le texte à remplacer doit apparaître exactement une fois ; zéro ou deux occurrences arrêtent la construction.
 - Lignes 22-26 : La même vérification pour un texte attendu plusieurs fois.
 
 C'est comme une épingle de couturier qui refuse d'entrer si le tissu a bougé.
 
-Voici une des vraies modifications. Le code des manettes est écrit pour la version 3 de SDL, la bibliothèque qui lit claviers et manettes, alors que cette construction utilise la version 2. Entre les deux, une constante a changé de nom :
+Voici une des vraies modifications. Le code des manettes est écrit pour la version 3 de SDL, la bibliothèque qui lit claviers et manettes, alors que cette construction utilise la version 2. Entre les deux, une constante a changé de nom :
 
 | Dans le fichier d'origine | Dans la copie Switch | À trouver |
 | --- | --- | --- |
@@ -163,11 +163,15 @@ int switch_platform_run_main_on_game_thread(SwitchPlatformMainFn entry, int argc
 
 ## La leçon de la 3DS : la mémoire est un réglage
 
-Le paquet New 3DS n'arrivait pas à démarrer les graphismes sur une vraie console alors que les émulateurs l'exécutaient bien. La cause : un fichier de description qui demandait les 64 Mo de l'ancienne console. Le code et les données du jeu en prenaient presque tout. Demander le mode 124 Mo de la New 3DS a réglé le problème, et un test protège maintenant ce réglage. Les émulateurs l'ignorent, d'où une panne visible seulement sur le matériel.
+Le paquet New 3DS n'arrivait pas à démarrer les graphismes sur une vraie console alors que les émulateurs l'exécutaient bien. La cause : un fichier de description qui demandait les 64 Mo de l'ancienne console. Le code et les données du jeu en prenaient presque tout. Demander le mode 124 Mo de la New 3DS a réglé le problème, et un test protège maintenant ce réglage. Les émulateurs l'ignorent, d'où une panne visible seulement sur le matériel.
+
+Le paquet ci-dessous échoue comme à l'époque. Trouvez qui vous aurait dit que tout allait bien, puis faites-le démarrer sur la vraie console.
+
+Deux réglages devaient être justes, et aucun n'est dans le code du jeu : la mémoire que le paquet demande, et la part que la pile peut en utiliser.
 
 ## Installer et compiler
 
-Sur une Switch qui exécute déjà du homebrew, le guide d'installation dit : extraire le ZIP de la version à la racine de la carte SD, ajouter votre ROM sous `switch/sm64coopdx/baserom.us.z64` et lancer le Homebrew Menu en mode application complète.
+Sur une Switch qui exécute déjà du homebrew, le guide d'installation dit : extraire le ZIP de la version à la racine de la carte SD, ajouter votre ROM sous `switch/sm64coopdx/baserom.us.z64` et lancer le Homebrew Menu en mode application complète.
 
 Pour compiler, il faut Docker et votre propre ROM à la racine du dépôt. Je n'ai pas lancé cette commande pour cette page.
 
@@ -193,7 +197,7 @@ L'intégration continue compile aussi les couches de console sans aucune ROM, ce
 
 | Il utilise | Pour | Attention à |
 | --- | --- | --- |
-| Internet | Salons et jeu à distance | Jouez avec des gens de confiance ; les mods viennent de l'hôte |
+| Internet | Salons et jeu à distance | Jouez avec des gens de confiance ; les mods viennent de l'hôte |
 | Réseau local et sans-fil local | Jouer à proximité | Une partie hébergée est joignable par les gens autour |
 | La carte SD | Votre ROM, sauvegardes, mods et journaux | Retirez mots de passe et données privées avant de partager un journal |
 

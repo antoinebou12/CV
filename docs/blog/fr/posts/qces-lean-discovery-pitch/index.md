@@ -1,6 +1,6 @@
 # Apprendre à questionner avant de pitcher, à QcES
 
-> Au printemps 2024, j'ai suivi QcES, un programme québécois qui initie les chercheurs à l'entrepreneuriat. Ce qui m'est resté : les entrevues.
+> Au printemps 2024, j'ai suivi QcES, un programme québécois qui initie les chercheurs à l'entrepreneuriat. Ce qui m'est resté : les entrevues.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/posts/qces-lean-discovery-pitch/
 - Langue: fr
@@ -12,33 +12,33 @@
 
 
 
-Donnez une idée de produit à un ingénieur et il commence à la construire. Au printemps 2024, pendant ma maîtrise, j'ai suivi QcES, un programme québécois qui initie les chercheurs à l'entrepreneuriat, et on m'y a posé une autre question : qui a ce problème, et leur as-tu parlé ? J'ai terminé en juin 2024. Voici ce que j'en ai gardé.
+Donnez une idée de produit à un ingénieur et il commence à la construire. Au printemps 2024, pendant ma maîtrise, j'ai suivi QcES, un programme québécois qui initie les chercheurs à l'entrepreneuriat, et on m'y a posé une autre question : qui a ce problème, et leur as-tu parlé ? J'ai terminé en juin 2024. Voici ce que j'en ai gardé.
 
 ## Un canevas qui est censé être faux
 
 QcES veut dire Programme québécois d'entrepreneuriat scientifique. Il est mené par [V1 Studio](https://www.concordia.ca/fr/recherche/d3/v1-studio.html), à Concordia, pour des gens qui sortent d'un laboratoire plutôt que d'une école de gestion.
 
-Tout part du canevas de modèle d'affaires, une page divisée en neuf cases : les clients, ce qu'on leur promet, comment on les rejoint, ce que ça coûte, et ainsi de suite. Ça ressemble à un formulaire, alors on est tenté de le remplir une fois et de passer à autre chose. Le programme le traite comme une liste de suppositions. On écrit ce qu'on croit, en commençant par le client et la promesse, puis on va découvrir quelles cases sont fausses.
+Tout part du canevas de modèle d'affaires, une page divisée en neuf cases : les clients, ce qu'on leur promet, comment on les rejoint, ce que ça coûte, et ainsi de suite. Ça ressemble à un formulaire, alors on est tenté de le remplir une fois et de passer à autre chose. Le programme le traite comme une liste de suppositions. On écrit ce qu'on croit, en commençant par le client et la promesse, puis on va découvrir quelles cases sont fausses.
 
-Celle du client est la plus facile à rater. « Les médecins » ou « les parents », ça ressemble à une réponse jusqu'au moment d'en choisir un à qui écrire. Un groupe utile est un groupe qu'on peut trouver, contacter et rencontrer. Il faut aussi se rappeler que la personne qui paie n'est souvent pas celle qui utilise.
+Celle du client est la plus facile à rater. « Les médecins » ou « les parents », ça ressemble à une réponse jusqu'au moment d'en choisir un à qui écrire. Un groupe utile est un groupe qu'on peut trouver, contacter et rencontrer. Il faut aussi se rappeler que la personne qui paie n'est souvent pas celle qui utilise.
 
 ## Une entrevue n'est pas un appel de vente
 
 C'était le cœur du programme pour moi, et ça va contre l'instinct. Dans une entrevue de découverte, on ne présente pas sa solution. On demande à l'autre comment il vit avec le problème aujourd'hui, ce qu'il a déjà essayé, et on le laisse parler.
 
-La formule qui m'est restée : créer un lien, sans chercher à convaincre. Dès qu'on défend son idée, les gens deviennent polis, et les réponses polies ne servent à rien. Le meilleur signe, c'est quelqu'un qui s'est déjà bricolé une solution, parce que cette personne sait que le problème existe.
+La formule qui m'est restée : créer un lien, sans chercher à convaincre. Dès qu'on défend son idée, les gens deviennent polis, et les réponses polies ne servent à rien. Le meilleur signe, c'est quelqu'un qui s'est déjà bricolé une solution, parce que cette personne sait que le problème existe.
 
 Voici un exemple que j'ai inventé pour montrer la différence. L'idée serait une application qui dit quand une laveuse est libre dans votre immeuble.
 
 | Une question qui vend | Une question qui apprend |
 | --- | --- |
-| Utiliseriez-vous une application qui montre les laveuses libres ? | Comment s'est passé votre dernier lavage ? |
-| Détestez-vous attendre une laveuse ? | La dernière fois qu'elles étaient toutes prises, qu'avez-vous fait ? |
-| Paieriez-vous pour ça ? | Qu'avez-vous déjà essayé pour ne pas attendre ? |
+| Utiliseriez-vous une application qui montre les laveuses libres ? | Comment s'est passé votre dernier lavage ? |
+| Détestez-vous attendre une laveuse ? | La dernière fois qu'elles étaient toutes prises, qu'avez-vous fait ? |
+| Paieriez-vous pour ça ? | Qu'avez-vous déjà essayé pour ne pas attendre ? |
 
 La colonne de gauche parle de l'avenir, où dire oui ne coûte rien. Celle de droite parle de quelque chose qui est déjà arrivé. Quelqu'un qui hausse les épaules et répond qu'il fait son lavage le mardi matin vient de vous en apprendre beaucoup, peut-être qu'il n'a pas besoin de vous.
 
-Les gens à qui parler dépassent le client évident : ceux qui utilisent un substitut, les experts, les fournisseurs. Et ça ne s'arrête pas après la première série. Chaque changement de direction renvoie poser des questions.
+Les gens à qui parler dépassent le client évident : ceux qui utilisent un substitut, les experts, les fournisseurs. Et ça ne s'arrête pas après la première série. Chaque changement de direction renvoie poser des questions.
 
 *Schéma : Le canevas et les entrevues se nourrissent l'un l'autre. On construit quand les réponses cessent de changer la page.*
 
@@ -46,9 +46,9 @@ Les gens à qui parler dépassent le client évident : ceux qui utilisent un sub
 
 Ensuite, il faut le dire à voix haute, en environ quatre-vingt-dix secondes, sans rien à l'écran. Sans diapos, une phrase vague n'a nulle part où se cacher.
 
-La structure qui revenait sans cesse tient en trois mots : intéresser, croire, rejoindre. Commencer par le problème et par ceux qui le vivent, avant de parler d'un produit. Donner ensuite une raison d'y croire : ce qu'on offre, ce qui le distingue, ce qu'on a déjà fait. Finir par une demande précise, comme une mise en contact, l'accès à un laboratoire ou de l'argent pour un but nommé.
+La structure qui revenait sans cesse tient en trois mots : intéresser, croire, rejoindre. Commencer par le problème et par ceux qui le vivent, avant de parler d'un produit. Donner ensuite une raison d'y croire : ce qu'on offre, ce qui le distingue, ce qu'on a déjà fait. Finir par une demande précise, comme une mise en contact, l'accès à un laboratoire ou de l'argent pour un but nommé.
 
-Revoici l'idée des laveuses, dans cet ordre. Tous les détails sont inventés :
+Revoici l'idée des laveuses, dans cet ordre. Tous les détails sont inventés :
 
 > **Intéresser.** Dans mon immeuble, quarante logements se partagent quatre laveuses. Le dimanche, les gens descendent trois étages avec leur panier, trouvent tout occupé et remontent.
 >
@@ -62,7 +62,7 @@ Les commentaires suivaient aussi une règle. Nommer une chose qui a marché, pui
 
 ## Le plus petit test utile
 
-La dernière chose que j'ai gardée est un vocabulaire. Le programme sépare trois choses que les ingénieurs ont tendance à mélanger : la preuve de concept montre que l'approche peut fonctionner, le prototype montre comment les gens s'en serviraient, et le produit minimum viable se place devant de vrais utilisateurs pour savoir s'ils y tiennent.
+La dernière chose que j'ai gardée est un vocabulaire. Le programme sépare trois choses que les ingénieurs ont tendance à mélanger : la preuve de concept montre que l'approche peut fonctionner, le prototype montre comment les gens s'en serviraient, et le produit minimum viable se place devant de vrais utilisateurs pour savoir s'ils y tiennent.
 
 Avec les laveuses, la preuve de concept serait un capteur capable de dire si une machine tourne. Le prototype, quelques écrans sur un téléphone où on peut appuyer, sans rien derrière. Le produit minimum viable pourrait être une seule buanderie, avec une page qui se met vraiment à jour et le compte des gens qui y reviennent la semaine suivante.
 

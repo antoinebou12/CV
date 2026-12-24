@@ -30,6 +30,10 @@ Say the bucket holds three objects named `props/chairs/stool.obj`, `props/chairs
 
 *Diagram: Three long names on the server become this tree in the sidebar. The two folders exist only in the drawing.*
 
+You can check that here. Open `chairs/`, delete both files, and go back up. Then cut the names at the hyphen instead of the slash.
+
+The demo asks for one folder at a time, which S3 and MinIO both allow. My add-on does not do that. It asks for every name in the bucket and cuts them itself, and with S3 that has a cost I come back to at the end.
+
 Beside each model sits a button that loads it into the scene. The add-on downloads the file to a temporary place, looks at the extension, and calls the matching Blender importer for STL, OBJ, PLY or USD. A search box filters the list. For the other direction, one button sends the current `.blend` file to the bucket. It sends that file alone, so textures have to be packed into it first.
 
 ## Keeping the window alive

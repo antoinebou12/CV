@@ -1,6 +1,6 @@
 # Recettes
 
-> Index des recettes : ingrédients, temps et repères de coût—chaque article correspond à un plat.
+> Index des recettes : ingrédients, temps et repères de coût—chaque article correspond à un plat.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/recipes/
 - Langue: fr

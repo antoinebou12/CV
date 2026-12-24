@@ -1,0 +1,11 @@
+[data-lab="latency"] .latency-box { position: relative; margin-top: 1.25rem; height: 240px; }
+[data-lab="latency"] .demo-plot { margin: 0; min-height: 0; }
+[data-lab="latency"] .latency-bars { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); justify-items: center; }
+[data-lab="latency"] .latency-bars input { width: 100%; max-width: 44px; height: 240px; margin: 0; padding: 0; appearance: none; background: none; writing-mode: vertical-lr; direction: rtl; touch-action: none; cursor: ns-resize; }
+[data-lab="latency"] .latency-bars input::-webkit-slider-runnable-track { width: 34px; margin-inline: auto; background: none; }
+[data-lab="latency"] .latency-bars input::-webkit-slider-thumb { appearance: none; width: 34px; height: 16px; border: 2px solid var(--surface-1); border-radius: 5px; background: var(--text-strong); }
+[data-lab="latency"] .latency-bars input::-moz-range-track { background: none; }
+[data-lab="latency"] .latency-bars input::-moz-range-thumb { box-sizing: border-box; width: 34px; height: 16px; border: 2px solid var(--surface-1); border-radius: 5px; background: var(--text-strong); }
+[data-lab="latency"] .time { fill: var(--lab-c); fill-opacity: .35; }
+[data-lab="latency"] .demo-plot .line.c { stroke-dasharray: 7 5; }
+[data-lab="latency"] .latency-key .plain::before { display: none; }

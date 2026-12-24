@@ -26,7 +26,7 @@ The code grew past the name. The same application also lists and controls Docker
 | Auth (`/auth`) | `POST /signin`, `POST /signup`, `POST /signup/admin` | Public; the last one needs an admin |
 | Files (`/files`) | `POST /documents`, `GET /{id}` | Upload: moderator or admin. Download: any role |
 | User (`/user`) | `GET /{id}/page`, `/profile`, `/mod`, `/admin` | Varies per endpoint |
-| Docker (`/containers`) | ping, list, create, start, stop, restart, rename | Admin, see the role bug below |
+| Docker (`/containers`) | ping, list, create, start, stop, restart, rename | Ping: any signed-in user. The rest: admin, see the role bug below |
 | Caddy (`/caddy`) | `GET /ping` | Any signed-in user |
 | SSH (`/ssh`) | `POST /cli` | Admin |
 
@@ -132,6 +132,12 @@ user.roles = roles
 12-17 | Any other word gives the ordinary user role.
 19 | The admin role is not reachable here; it has its own endpoint that requires an admin.
 {{< /walk >}}
+
+Below, you write the request. It starts by asking for `admin`. Then try `mod`, and finally switch on the fix.
+
+{{< try "roles" >}}
+
+The word that sounds dangerous does nothing, and the short one next to it opens the door. Both come from the visitor, and that is the real fault: the list should not be read at all. The empty list shows the opposite problem, an account that exists and can do almost nothing.
 
 ## Run it
 

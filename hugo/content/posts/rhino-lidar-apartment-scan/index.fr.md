@@ -42,13 +42,13 @@ Voici la numérisation elle-même, transformée en petit modèle 3D pour cette p
 
 ## Une décimale suffit pour un divan
 
-L'application ne cache pas sa précision. Chaque longueur est précédée du signe « environ » et n'a qu'un chiffre après la virgule : ≈5,0, ≈2,4, ≈0,8, en mètres. L'arrondi seul peut décaler une telle lecture de plusieurs centimètres.
+L'application ne cache pas sa précision. Chaque longueur est précédée du signe « environ » et n'a qu'un chiffre après la virgule : ≈5,0, ≈2,4, ≈0,8, en mètres. L'arrondi seul peut décaler une telle lecture de plusieurs centimètres.
 
 C'est bien assez pour savoir si on peut circuler autour d'une table, ou quel mur peut recevoir la longue étagère. Ce n'est pas assez pour commander un comptoir ou une porte, et pour ça je sortirais encore le ruban à mesurer.
 
-Prenons le ≈2,4 de la numérisation. La vraie longueur peut se trouver n'importe où entre 2,35 et 2,45 m. Disons que je veux centrer une table de 0,9 m de large dans cet espace. Sur papier, il reste 75 cm de chaque côté. Avec l'arrondi, c'est entre 72,5 et 77,5 cm, et personne ne verrait la différence en passant. Pour un comptoir coupé à 2,4 m pile, c'est une autre histoire : il pourrait être 5 cm trop long et ne jamais entrer. Et tout ça ne compte que l'arrondi, pas l'erreur du capteur lui-même.
+Prenons le ≈2,4 de la numérisation. La vraie longueur peut se trouver n'importe où entre 2,35 et 2,45 m. Disons que je veux centrer une table de 0,9 m de large dans cet espace. Sur papier, il reste 75 cm de chaque côté. Avec l'arrondi, c'est entre 72,5 et 77,5 cm, et personne ne verrait la différence en passant. Pour un comptoir coupé à 2,4 m pile, c'est une autre histoire : il pourrait être 5 cm trop long et ne jamais entrer. Et tout ça ne compte que l'arrondi, pas l'erreur du capteur lui-même.
 
-Le même raisonnement dit quand se lever pour aller chercher le ruban. Supposons qu'une porte affiche ≈0,8. Elle fait en réalité entre 0,75 et 0,85 m de large. Essayons d'y faire passer trois choses :
+Le même raisonnement dit quand se lever pour aller chercher le ruban. Supposons qu'une porte affiche ≈0,8. Elle fait en réalité entre 0,75 et 0,85 m de large. Essayons d'y faire passer trois choses :
 
 | Largeur du meuble | Porte la plus étroite possible, 0,75 m | Porte la plus large possible, 0,85 m | Quoi faire |
 | --- | --- | --- | --- |
@@ -64,7 +64,7 @@ J'avais aussi l'appartement sous forme de plan sur mon ordinateur, avec des murs
 
 ![Vue 3D simple du même appartement dessiné comme un plan, avec le dessus des murs en orange et des meubles gris](./images/apartment-3d-plan.png "La version dessinée, sur l'ordinateur.")
 
-Une porte méritait un commentaire. iRhino permet de dessiner par-dessus une vue : elle a donc reçu un cercle rouge, le mot « door » (porte) et une croix, directement sur le modèle.
+Une porte méritait un commentaire. iRhino permet de dessiner par-dessus une vue : elle a donc reçu un cercle rouge, le mot « door » (porte) et une croix, directement sur le modèle.
 
 ![Gros plan du modèle numérisé, avec une porte encerclée en rouge et la note manuscrite door X](./images/irhino-door-markup.jpg "Une note sur le modèle vaut mieux qu'un coin décrit de mémoire.")
 

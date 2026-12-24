@@ -1,5 +1,5 @@
 ---
-title: "PolyFEMBlenderPlugin : lancer PolyFEM depuis une scène Blender"
+title: "PolyFEMBlenderPlugin : lancer PolyFEM depuis une scène Blender"
 date: 2026-11-05T12:00:00-05:00
 lastmod: 2026-12-24
 description: "Une extension Blender qui transforme les objets choisis en simulation PolyFEM, lance le solveur et ramène les formes déformées en animation."
@@ -13,7 +13,7 @@ mermaid: true
 
 La méthode des éléments finis (MEF) découpe un solide en de nombreux petits morceaux et calcule comment chacun se plie et pousse sur ses voisins. [PolyFEM](https://polyfem.github.io/) est un solveur pour cela. Il reçoit ses consignes d'un fichier JSON écrit à la main, accompagné de fichiers de maillage.
 
-Blender est l'endroit où l'on construit et place déjà des formes. Cette extension comble l'écart : on choisit les objets, les matériaux et les réglages dans un panneau, et elle écrit les fichiers, lance le solveur et recharge le résultat. Elle a été écrite pour des travaux de simulation dans un laboratoire de l'ÉTS, pour les gens qui préparent leurs scènes dans Blender et les résolvent ailleurs. Le README la dit expérimentale.
+Blender est l'endroit où l'on construit et place déjà des formes. Cette extension comble l'écart : on choisit les objets, les matériaux et les réglages dans un panneau, et elle écrit les fichiers, lance le solveur et recharge le résultat. Elle a été écrite pour des travaux de simulation dans un laboratoire de l'ÉTS, pour les gens qui préparent leurs scènes dans Blender et les résolvent ailleurs. Le README la dit expérimentale.
 
 {{< usecases >}}
 
@@ -29,7 +29,7 @@ Le panneau **PolyFem** se trouve dans l'onglet Physique de l'éditeur de propri�
 | Temps | Durée totale, taille du pas et intégrateur |
 | Exécution | Docker, ou un programme PolyFEM déjà installé |
 
-Un tétraèdre est une pyramide à quatre faces triangulaires. Un maillage de surface n'est que la peau d'un objet, et l'élasticité a besoin de l'intérieur : c'est le travail de TetWild. Pour le contact, PolyFEM s'appuie sur la méthode IPC, décrite sur la [page d'ipc-toolkit]({{< ref "/projects/notes/ipc-toolkit/index.fr.md" >}}).
+Un tétraèdre est une pyramide à quatre faces triangulaires. Un maillage de surface n'est que la peau d'un objet, et l'élasticité a besoin de l'intérieur : c'est le travail de TetWild. Pour le contact, PolyFEM s'appuie sur la méthode IPC, décrite sur la [page d'ipc-toolkit]({{< ref "/projects/notes/ipc-toolkit/index.fr.md" >}}).
 
 ## Le fichier qu'elle écrit pour vous
 
@@ -51,13 +51,19 @@ Supposons qu'on lâche un cube de caoutchouc sur un plancher d'acier. Avec les r
 }
 ```
 
-La dernière liste relie le tout : `volume_selection` donne à chaque forme son matériau, et le plancher est un obstacle, donc il ne bouge pas. Cinq secondes par pas de 0,025 font 200 pas, et 200 formes avec leurs clés sur la ligne de temps.
+La dernière liste relie le tout : `volume_selection` donne à chaque forme son matériau, et le plancher est un obstacle, donc il ne bouge pas. Cinq secondes par pas de 0,025 font 200 pas, et 200 formes avec leurs clés sur la ligne de temps.
 
-Trois valeurs par défaut méritent un coup d'œil avant de lancer :
+Trois valeurs par défaut méritent un coup d'œil avant de lancer :
 
-- **La rigidité.** La liste s'ouvre sur Steel (acier), mais les nombres en dessous commencent à E = 210 000 et une masse volumique de 1000. Les vraies valeurs de l'acier (200 milliards et 8000) arrivent quand on choisit une entrée dans la liste. En pascals, la valeur de départ est environ cinquante fois plus molle que le caoutchouc ci-dessus.
+- **La rigidité.** La liste s'ouvre sur Steel (acier), mais les nombres en dessous commencent à E = 210 000 et une masse volumique de 1000. Les vraies valeurs de l'acier (200 milliards et 8000) arrivent quand on choisit une entrée dans la liste. En pascals, la valeur de départ est environ cinquante fois plus molle que le caoutchouc ci-dessus.
 - **La gravité.** Le 9,81 est sur l'axe Y, alors que le haut est Z dans Blender. Vérifiez que les objets tombent du bon côté.
-- **Le frottement.** Il part de zéro : tout glisse comme sur de la glace.
+- **Le frottement.** Il part de zéro : tout glisse comme sur de la glace.
+
+Remplissez le panneau vous-même. Choisissez l'acier dans la liste et regardez la rigidité bondir, puis donnez le même matériau au cube et au plancher.
+
+{{< try "polyfem" >}}
+
+Chaque choix devient une ligne qu'on peut lire avant d'attendre un long calcul. C'est la façon la plus rapide de repérer un cube d'acier mou ou une gravité qui tire de côté.
 
 ## Un calcul, du début à la fin
 
@@ -78,7 +84,7 @@ Extension -> Extension: Convertit chaque pas et pose des clés
 
 {{< diagram "architecture" "Blender ne fait que préparer et afficher. Le gros calcul tourne dans des programmes à part, qui partagent un dossier avec lui." >}}
 
-Les échanges passent par des fichiers. L'extension reste ainsi petite : elle n'est pas liée à PolyFEM, et on peut relancer le même JSON depuis un terminal. En contrepartie, les deux côtés doivent s'entendre sur les chemins et les formats.
+Les échanges passent par des fichiers. L'extension reste ainsi petite : elle n'est pas liée à PolyFEM, et on peut relancer le même JSON depuis un terminal. En contrepartie, les deux côtés doivent s'entendre sur les chemins et les formats.
 
 ## Lancer un solveur sans figer Blender
 
@@ -118,7 +124,7 @@ def execute_command(self, command):
         self.report_queue.put(('ERROR', f"Unexpected error:\n{e}"))
 ===
 2-7 | Le conteneur est supprimé à la fin. Votre dossier d'export y apparaît sous `/data`.
-7 | Seul le nom du fichier est transmis : le JSON doit donc être dans le dossier d'export.
+7 | Seul le nom du fichier est transmis : le JSON doit donc être dans le dossier d'export.
 11-14 | Un programme local ne demande pas de conteneur. On vérifie d'abord qu'il existe.
 20 | On attend le programme et on capture ce qu'il affiche.
 21-24 | La sortie et les avertissements vont dans la file. Le fil ne touche jamais à l'interface de Blender.
@@ -154,14 +160,14 @@ def get_triangle_cells(self, mesh, scale_factor=1.0):
 ===
 3-4 | Le solveur range le déplacement sous le nom `solution`.
 6-10 | On l'ajoute à la position de repos. Sans lui, on montre la forme immobile et on le dit.
-12-21 | Blender dessine des surfaces : les cellules pleines sont ramenées à leurs faces.
+12-21 | Blender dessine des surfaces : les cellules pleines sont ramenées à leurs faces.
 {{< /walk >}}
 
 Chaque pas devient un objet à part. L'extension en montre ensuite un par image en jouant sur la visibilité, ce qui donne une animation sur la ligne de temps de Blender.
 
 ## Installer et lancer
 
-Il faut Blender 4.2 ou plus récent et, pour le mode par défaut, Docker. Le manifeste n'indique que Windows 64 bits comme plateforme. On télécharge les deux images, comme le dit le README :
+Il faut Blender 4.2 ou plus récent et, pour le mode par défaut, Docker. Le manifeste n'indique que Windows 64 bits comme plateforme. On télécharge les deux images, comme le dit le README :
 
 ```bash
 docker pull yixinhu/tetwild:latest
@@ -176,17 +182,18 @@ On compresse ensuite le dossier `polyfem` et on l'installe par **Edit > Preferen
 | --- | --- | --- |
 | Vos fichiers | Exporte maillages et JSON, lit les résultats | Choisissez un dossier d'export vide |
 | Docker | Fait tourner TetWild et PolyFEM | Docker a des droits étendus sur la machine, et les images `latest` changent avec le temps |
-| Réseau | Télécharge les images ; installe `meshio` avec pip à l'activation de l'extension | Un paquet Python s'ajoute au dossier utilisateur de Blender |
+| Réseau | Télécharge les images ; installe `meshio` avec pip à l'activation de l'extension | Un paquet Python s'ajoute au dossier utilisateur de Blender |
 | Un programme local | Mode exécutable | Il lance le chemin que vous lui donnez |
 
 ## Les limites
 
 - Le README signale comme problèmes connus des plantages avec une géométrie complexe et des cas limites à l'export.
+- Deux objets aux nombres de matériau identiques partagent une seule entrée dans le fichier, mais la deuxième forme garde son propre numéro, qui ne mène alors à rien.
 - FBX et glTF apparaissent dans le menu d'export, mais l'opérateur les refuse.
-- L'export OBJ transmet à Blender une option qui appartient à l'export STL (`ascii_format`) : je m'attends à ce qu'il échoue. Le STL est le choix le plus sûr.
+- L'export OBJ transmet à Blender une option qui appartient à l'export STL (`ascii_format`) : je m'attends à ce qu'il échoue. Le STL est le choix le plus sûr.
 - La création du JSON exporte chaque objet deux fois, une fois à côté du fichier et une fois dans `exported_meshes`. TetWild tourne donc deux fois aussi, ce qui se sent sur un gros maillage.
-- Le conteneur Docker a un nom fixe : deux simulations ne peuvent pas tourner en même temps.
-- Le README décrit un panneau dans la barre latérale de la vue 3D ; le code le place dans l'onglet Physique.
+- Le conteneur Docker a un nom fixe : deux simulations ne peuvent pas tourner en même temps.
+- Le README décrit un panneau dans la barre latérale de la vue 3D ; le code le place dans l'onglet Physique.
 - Le fichier `LICENSE` et le manifeste disent MIT, alors que le README mentionne encore GPL-3.0.
 - Il n'y a aucun test.
 

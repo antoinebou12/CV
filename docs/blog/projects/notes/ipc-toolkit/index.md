@@ -92,7 +92,7 @@ IPC_TOOLKIT_HOST_DEVICE T barrier_first_derivative(const T d, const T dhat)
 
 Friction is limited by how hard two things press together. With a coefficient `mu = 0.5` and a contact force of 10 N, sliding is resisted by up to 5 N.
 
-Wood does not resist the same way along the grain and across it. The model I added gives each contact two coefficients, one per direction on the surface, and blends them with an ellipse: split the direction of sliding into its two parts, multiply each part by its own coefficient, and measure the length of the result. Take static coefficients of 0.8 and 0.4, as in the library's example, and a contact force of 10 N.
+Wood does not resist the same way along the grain and across it. The model I added gives each contact two coefficients, one per direction on the surface, and blends them with an ellipse. Split the direction of sliding into its two parts, multiply each part by its own coefficient, and measure the length of the result. Take static coefficients of 0.8 and 0.4, as in the library's example, and a contact force of 10 N.
 
 | Direction of sliding | Effective coefficient | Most resistance |
 | --- | --- | --- |

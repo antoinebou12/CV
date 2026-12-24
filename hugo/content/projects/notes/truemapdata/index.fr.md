@@ -1,5 +1,5 @@
 ---
-title: "TrueMapData : lire, mesurer et exporter des cartes de hauteur"
+title: "TrueMapData : lire, mesurer et exporter des cartes de hauteur"
 date: 2026-10-24T12:00:00-04:00
 lastmod: 2026-12-24
 description: "Une bibliothèque Python et sa ligne de commande pour lire des cartes de hauteur TrueMap et GelSight, mesurer l'usure et les exporter en 3D."
@@ -11,7 +11,7 @@ mermaid: true
 
 ## Pourquoi ce projet
 
-Un profilomètre ou un capteur GelSight ne donne pas une photo. Il donne une hauteur à chaque point d'un petit bout de surface : une pièce de monnaie, une feuille de papier, la trace laissée par deux pièces frottées l'une contre l'autre. TrueMap les enregistre en fichiers `.tmd`, un format binaire que les outils courants n'ouvrent pas.
+Un profilomètre ou un capteur GelSight ne donne pas une photo. Il donne une hauteur à chaque point d'un petit bout de surface : une pièce de monnaie, une feuille de papier, la trace laissée par deux pièces frottées l'une contre l'autre. TrueMap les enregistre en fichiers `.tmd`, un format binaire que les outils courants n'ouvrent pas.
 
 TrueMapData transforme ce fichier en tableau NumPy, la grille de nombres ordinaire de Python. La même surface sert alors deux lecteurs. La personne qui étudie la tribologie, la science du frottement et de l'usure, veut la rugosité et la matière perdue. La personne en infographie veut des cartes de normales et des maillages tirés d'une vraie surface.
 
@@ -19,15 +19,15 @@ TrueMapData transforme ce fichier en tableau NumPy, la grille de nombres ordinai
 
 ## Tournez une vraie surface dans votre navigateur
 
-Ce sont des surfaces mesurées du dépôt. Tournez-en une, glissez une coupe en travers et lisez ses valeurs de rugosité ; le panneau écrit aussi le Python correspondant pour la bibliothèque.
+Ce sont des surfaces mesurées du dépôt. Tournez-en une, glissez une coupe en travers et lisez ses valeurs de rugosité ; le panneau écrit aussi le Python correspondant pour la bibliothèque.
 
 {{< demo "heightmap" >}}
 
 ## Ce que contient un fichier .tmd
 
-La structure est courte. Viennent d'abord un en-tête texte et un commentaire, puis la largeur et la hauteur de la grille, puis la longueur réelle du bout de surface en millimètres et deux décalages, et enfin un nombre de 32 bits par point, rangée après rangée. Une capture de 400 sur 400 fait donc 160 000 hauteurs, soit 640 000 octets.
+La structure est courte. Viennent d'abord un en-tête texte et un commentaire, puis la largeur et la hauteur de la grille, puis la longueur réelle du bout de surface en millimètres et deux décalages, et enfin un nombre de 32 bits par point, rangée après rangée. Une capture de 400 sur 400 fait donc 160 000 hauteurs, soit 640 000 octets.
 
-L'ancienne version 1 n'a pas de décalages. Les fichiers de version 2 ne placent pas tous les dimensions au même octet : le lecteur essaie les positions probables.
+L'ancienne version 1 n'a pas de décalages. Les fichiers de version 2 ne placent pas tous les dimensions au même octet : le lecteur essaie les positions probables.
 
 Voici `examples/v2/Dime.tmd`, une pièce de dix cents mesurée, ouverte octet par octet.
 
@@ -38,9 +38,9 @@ Voici `examples/v2/Dime.tmd`, une pièce de dix cents mesurée, ouverte octet pa
 | 56 à 63 | Largeur et hauteur, deux entiers | 300 et 300 |
 | 64 à 71 | Longueurs réelles, deux nombres à virgule | 18,957 et 18,957 mm |
 | 72 à 79 | Décalages, deux nombres à virgule | 0 et 0 |
-| 80 à la fin | Hauteurs | 0,2235, 0,2231 et 89 998 autres |
+| 80 à la fin | Hauteurs | 0,2235, 0,2231 et 89 998 autres |
 
-On peut vérifier à la calculatrice : 80 + 300 × 300 × 4 = 360 080, exactement la taille du fichier. Les échantillons GelSight du même dépôt laissent le commentaire vide, un seul octet nul au lieu de 24, si bien que leurs dimensions commencent à l'octet 33. Lu avec le tableau ci-dessus, un tel fichier donnerait une taille absurde. C'est pour cela que le lecteur sonde plusieurs positions.
+On peut vérifier à la calculatrice : 80 + 300 × 300 × 4 = 360 080, exactement la taille du fichier. Les échantillons GelSight du même dépôt laissent le commentaire vide, un seul octet nul au lieu de 24, si bien que leurs dimensions commencent à l'octet 33. Lu avec le tableau ci-dessus, un tel fichier donnerait une taille absurde. C'est pour cela que le lecteur sonde plusieurs positions.
 
 {{< walk lang="python" file="tmd/utils/utils.py" url="https://github.com/ETSim/TrueMapData/blob/9ccfd7015c5b260d03df2795314c56ed629ac741/tmd/utils/utils.py#L570-L601" >}}
 # With offsets, read row by row
@@ -76,16 +76,16 @@ else:
 
     return np.frombuffer(height_data, dtype=np.float32).reshape((height, width))
 ===
-2-5 | Un décalage veut dire que la zone mesurée ne commence pas au coin : on crée une grille de zéros plus grande.
+2-5 | Un décalage veut dire que la zone mesurée ne commence pas au coin : on crée une grille de zéros plus grande.
 8-13 | On lit une rangée de nombres de 4 octets. Un fichier tronqué est complété au lieu de planter.
 15-16 | On lit les octets comme des nombres à virgule et on les place.
-19-30 | Le cas habituel : tout lire d'un bloc, puis compléter ou couper à la taille attendue.
-32 | On redonne sa forme à la liste plate : rangées sur colonnes.
+19-30 | Le cas habituel : tout lire d'un bloc, puis compléter ou couper à la taille attendue.
+32 | On redonne sa forme à la liste plate : rangées sur colonnes.
 {{< /walk >}}
 
 ## La rugosité, avec quatre points
 
-Prenez quatre hauteurs en micromètres : 2, 2, 2 et 6. Leur moyenne est 3 : elles sont donc à -1, -1, -1 et +3 de celle-ci.
+Prenez quatre hauteurs en micromètres : 2, 2, 2 et 6. Leur moyenne est 3 : elles sont donc à -1, -1, -1 et +3 de celle-ci.
 
 | Nombre | Signification | Ici |
 | --- | --- | --- |
@@ -95,7 +95,7 @@ Prenez quatre hauteurs en micromètres : 2, 2, 2 et 6. Leur moyenne est 3 : elle
 
 Sq dépasse Sa parce qu'un point haut pèse davantage.
 
-Voici les mêmes formules sur de vraies données : les trois échantillons GelSight du dépôt, calculés pour cette page avec quelques lignes de NumPy.
+Voici les mêmes formules sur de vraies données : les trois échantillons GelSight du dépôt, calculés pour cette page avec quelques lignes de NumPy.
 
 | Distance de glissement | Sa | Sq |
 | --- | --- | --- |
@@ -103,14 +103,14 @@ Voici les mêmes formules sur de vraies données : les trois échantillons GelSi
 | 150 mm | 5,2 µm | 7,6 µm |
 | 300 mm | 5,1 µm | 7,3 µm |
 
-Sa bouge à peine après 300 mm de glissement sur un abrasif. C'est une seule moyenne sur 24 millions de points : elle ne peut pas dire où quelque chose a changé. Pour l'usure, il faut la carte des différences décrite [plus bas](#wear). Les valeurs surfaciques normalisées (ISO 25178) viennent du paquet facultatif Surfalize.
+Sa bouge à peine après 300 mm de glissement sur un abrasif. C'est une seule moyenne sur 24 millions de points : elle ne peut pas dire où quelque chose a changé. Pour l'usure, il faut la carte des différences décrite [plus bas](#wear). Les valeurs surfaciques normalisées (ISO 25178) viennent du paquet facultatif Surfalize.
 
 ## Du fichier à l'image
 
 {{< sequence title="Charger une capture et s'en servir" >}}
 actors: Vous | TMD | Lecteur | Tableau NumPy
 Vous -> TMD: `TMD.load("capture.tmd")`
-TMD -> Lecteur: De quelle version est-ce ?
+TMD -> Lecteur: De quelle version est-ce ?
 Lecteur -> Lecteur: Lit l'en-tête, la taille et les longueurs
 Lecteur -> Tableau NumPy: Remplit la grille float32
 Tableau NumPy --> TMD: Hauteurs et métadonnées
@@ -123,7 +123,13 @@ TMD -> Tableau NumPy: Lit ou copie les hauteurs
 
 {{< diagram "architecture" "Chaque fonction part de la même grille de hauteurs : le format de fichier est traité à un seul endroit." >}}
 
-En plus de lire, le paquet dessine des cartes de chaleur, des profils et des surfaces 3D ; calcule des cartes de normales, de déplacement et d'occlusion ambiante ; écrit des maillages STL, OBJ, PLY, glTF et USD ; applique une surface à un modèle gabarit à son échelle réelle ; et cherche les creux, les pics et les rayures.
+En plus de lire, le paquet peut :
+
+- dessiner des cartes de chaleur, des profils et des surfaces 3D
+- calculer des cartes de normales, de déplacement et d'occlusion ambiante
+- écrire des maillages STL, OBJ, PLY, glTF et USD
+- appliquer une surface à un modèle gabarit à son échelle réelle
+- chercher les creux, les pics et les rayures
 
 ![Surface 3D Matplotlib d'une carte de hauteur de 200 sur 200 aux hauteurs normalisées](images/readme-3d-surface.png "Exemple du README : surface 3D d'une carte de 200 × 200 aux hauteurs normalisées.")
 
@@ -164,11 +170,11 @@ def positive_loss_volume(
 20-21 | On rend le volume et la carte complète des pertes, pour voir où c'est arrivé.
 {{< /walk >}}
 
-La soustraction n'est juste que si les deux captures sont alignées. Le paquet peut d'abord les décaler ou les recaler, par corrélation de phase ou par appariement de points caractéristiques ; un mauvais alignement apparaît comme de la fausse usure.
+La soustraction n'est juste que si les deux captures sont alignées. Le paquet peut d'abord les décaler ou les recaler, par corrélation de phase ou par appariement de points caractéristiques ; un mauvais alignement apparaît comme de la fausse usure.
 
 ## Installer et utiliser
 
-Il faut Python 3.8 ou plus récent. Le paquet s'appelle `truemapdata` et s'importe sous le nom `tmd`. Pour l'instant, installez-le depuis GitHub : la version 1.0.5 sur PyPI échoue à l'importation, car il y manque un module.
+Il faut Python 3.8 ou plus récent. Le paquet s'appelle `truemapdata` et s'importe sous le nom `tmd`. Pour l'instant, installez-le depuis GitHub : la version 1.0.5 sur PyPI échoue à l'importation, car il y manque un module.
 
 ```bash
 git clone https://github.com/ETSim/TrueMapData
@@ -193,7 +199,7 @@ print(loaded.shape, loaded.metadata["x_length"])
 patch = loaded.crop(50, 50, 64, 64)
 ```
 
-J'ai adapté ceci des tests du dépôt sans le lancer. L'installation ajoute aussi deux commandes, `tmd-process` pour tout et `tmd-wear` pour l'usure :
+J'ai adapté ceci des tests du dépôt sans le lancer. L'installation ajoute aussi deux commandes, `tmd-process` pour tout et `tmd-wear` pour l'usure :
 
 ```bash
 tmd-process visualize basic examples/v2/Dime.tmd
@@ -204,7 +210,7 @@ Le dépôt contient des captures d'exemple, dont trois de GelSight prises après
 
 ## Accès et licences
 
-Il travaille sur des fichiers locaux et ne demande ni compte ni réseau une fois installé. Il écrit images, maillages et fichiers convertis là où vous le demandez. La démo plus haut ouvre votre propre fichier dans le navigateur seulement ; il n'est pas téléversé.
+Il travaille sur des fichiers locaux et ne demande ni compte ni réseau une fois installé. Il écrit images, maillages et fichiers convertis là où vous le demandez. La démo plus haut ouvre votre propre fichier dans le navigateur seulement ; il n'est pas téléversé.
 
 La bibliothèque est sous licence MIT. L'option de rugosité installe Surfalize, sous GPL-3.0, et reste donc hors de l'option `full` : vérifiez ce point avant de l'intégrer à votre propre produit.
 
@@ -212,7 +218,7 @@ La bibliothèque est sous licence MIT. L'option de rugosité installe Surfalize,
 
 - Si un fichier ne peut pas être lu, le lecteur de bas niveau consigne une erreur et rend une grille de zéros. Vérifiez les valeurs avant de vous fier à une mesure.
 - `TMD.dimensions` multiplie la taille de la grille par `resolution_x` et `resolution_y`, qu'un fichier chargé ne définit pas. Pour la taille réelle d'une capture, lisez `x_length` et `y_length` dans ses métadonnées.
-- Un point que l'instrument n'a pas pu mesurer peut être enregistré comme -10 000 000 000. C'est le cas de 29 % de `Euro coin.tmd`, et le chargement ne les enlève pas. Masquez-les avant tout calcul.
+- Un point que l'instrument n'a pas pu mesurer peut être enregistré comme -10 000 000 000. C'est le cas de 29 % de `Euro coin.tmd`, et le chargement ne les enlève pas. Masquez-les avant tout calcul.
 - Les volumes exigent l'espacement des points dans les deux directions et des hauteurs en unités cohérentes.
 - Les images de cette page sont des exemples du dépôt, pas des résultats de recherche.
 

@@ -1,6 +1,6 @@
 WEBVTT
 
-NOTE script 2856f1a571f6ece7
+NOTE script 0c2cc1f6b1eaaf7d
 
 00:00:00.500 --> 00:00:02.975
 Un labo de sécurité, avec portes et badges
@@ -11,20 +11,20 @@ Se connecter a l'air simple, jusqu'à ce que quelqu'un essaie dix mille mots de 
 00:00:09.201 --> 00:00:14.894
 Ce laboratoire d'un cours de sécurité, fait avec Laravel et React, pratique ce qui garde cette personne dehors.
 
-00:00:16.164 --> 00:00:22.138
-Chaque essai est compté avant même de vérifier le mot de passe, et après cinq échecs, la porte reste fermée un moment.
+00:00:16.164 --> 00:00:21.638
+Chaque échec est compté, et après cinq, la porte reste fermée un moment, même avec le bon mot de passe.
 
-00:00:22.458 --> 00:00:28.149
+00:00:21.958 --> 00:00:27.650
 Quand le mot de passe est bon, le visiteur reçoit une session toute neuve, et une ancienne session volée ne vaut plus rien.
 
-00:00:29.419 --> 00:00:32.048
+00:00:28.920 --> 00:00:31.548
 Trois rôles décident quelles pages une personne peut ouvrir.
 
-00:00:32.368 --> 00:00:35.492
+00:00:31.868 --> 00:00:34.992
 Lisez chaque étape, du formulaire jusqu'au tableau de bord.
 
-00:00:35.812 --> 00:00:40.470
+00:00:35.312 --> 00:00:39.970
 Un réglage de mot de passe a l'air bon et ne fait rien. La page montre pourquoi.
 
-00:00:41.740 --> 00:00:47.051
+00:00:41.240 --> 00:00:46.551
 C'est un labo, pas un produit fini. Une bonne serrure mérite quelqu'un qui essaie la poignée.

@@ -10,7 +10,7 @@
 .demo .deploy-steps .do > b { color: var(--lab-a); }
 .demo .deploy-steps .ok, .demo .deploy-steps .skip { border-color: var(--lab-c); }
 .demo .deploy-steps .fail { border-color: var(--lab-b); }
-.demo .deploy-steps .fail > b { color: var(--lab-b); }
+.demo .deploy-steps .fail > b { color: color-mix(in srgb, var(--lab-b) 75%, var(--text-strong)); }
 .demo .deploy-steps :is(.skip, .wait) > strong, .demo .deploy-steps :is(.skip, .wait) > b { color: var(--text-muted); font-weight: 500; }
 @media (min-width: 48rem) { .demo .deploy-steps li { grid-template-columns: 17rem minmax(0, 1fr) auto; align-items: center; min-height: 2.75rem; } .demo .deploy-steps li > span { grid-area: 1 / 2; } }
 @media (prefers-reduced-motion: reduce) { .demo .deploy-steps li { transition: none; } }

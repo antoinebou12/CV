@@ -1,0 +1,37 @@
+{{- /* Three pages chosen in data/related.yaml. Without an entry: others from the same topic or group. */ -}}
+{{- $fr := eq .Lang "fr" -}}{{- $slug := lower (path.Base .File.Dir) -}}
+{{- $kind := cond (eq .Section "posts") "posts" (cond (isset .Params "lab") "labs" "projects") -}}
+{{- $refs := index (index hugo.Data.related $kind) $slug | default slice -}}
+{{- if not $refs -}}
+  {{- if eq $kind "posts" -}}
+    {{- range hugo.Data.post_topics }}{{ if in .posts $slug }}{{ range first 3 (complement (slice $slug) .posts) }}{{ $refs = $refs | append (printf "posts/%s" .) }}{{ end }}{{ end }}{{ end -}}
+  {{- else -}}
+    {{- range hugo.Data.project_catalog.groups }}{{ if in .repos $slug }}{{ $refs = first 3 (complement (slice $slug) .repos) }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $refs -}}
+<section class="onward" id="onward" aria-labelledby="onward-title">
+  <h2 id="onward-title">{{ if $fr }}Continuer la visite{{ else }}Keep exploring{{ end }}</h2>
+  <ul>
+    {{- range . }}
+    {{- $path := cond (in . "/") . (printf "projects/notes/%s" .) -}}
+    {{- $p := site.GetPage (printf "/%s" $path) -}}
+    {{- if not $p }}{{ errorf "data/related.yaml: %s names an unknown page, %s" $slug . }}{{ else }}
+    {{- $name := path.Base $path -}}{{- $article := eq $p.Section "posts" -}}
+    {{- $pic := "" -}}{{- $url := "" -}}
+    {{- if $article }}{{ with partial "featured-image-resource.html" $p }}{{ if not (in (slice "svg" "gif") .MediaType.SubType) }}{{ $pic = . }}{{ end }}{{ end }}
+    {{- else if $p.Params.lab }}{{ $pic = $p.Resources.GetMatch "cover.*" }}
+    {{- else }}{{ with index hugo.Data.project_catalog.pictures $name }}{{ $pic = $p.Resources.GetMatch . }}{{ if not $pic }}{{ $url = relURL . }}{{ end }}{{ end }}{{ end -}}
+    {{- with $pic }}{{ $url = (.Fill (cond $article "640x400 webp q80" "640x400 top webp q80")).RelPermalink }}{{ end }}
+    <li>
+      {{ if $url }}<img class="onward-pic" src="{{ $url }}" width="640" height="400" alt="" loading="lazy" decoding="async">
+      {{- else }}<span class="onward-pic" aria-hidden="true">{{ with resources.Get (printf "project-icons/%s.svg" $name) }}{{ .Content | safeHTML }}{{ else }}{{ $p.Params.cover_code | default (substr $p.Title 0 1) }}{{ end }}</span>{{ end }}
+      <h3><a href="{{ $p.RelPermalink }}">{{ if $article }}{{ $p.Title }}{{ else }}{{ or $p.Params.repository_note $p.LinkTitle }}{{ end }}</a></h3>
+      <p>{{ $p.Description }}</p>
+      <span class="onward-kind">{{ if $article }}Article, {{ $p.ReadingTime }} min{{ else if or $p.Params.lab (findRE `\{\{< (try|demo) ` $p.RawContent 1) }}{{ if $fr }}Projet, avec une démo{{ else }}Project, with a demo{{ end }}{{ else }}{{ if $fr }}Projet{{ else }}Project{{ end }}{{ end }}</span>
+    </li>
+    {{- end }}{{ end }}
+  </ul>
+</section>
+{{ with resources.Get "onward.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}
+{{- end -}}

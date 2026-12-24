@@ -1,5 +1,5 @@
 ---
-title: "HDR-10bpp-Display-Test : vérifier que l'écran affiche dix bits"
+title: "HDR-10bpp-Display-Test : vérifier que l'écran affiche dix bits"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
 description: "Des scripts Python qui dessinent un dégradé gris de dix bits sur un serveur X sous Linux, pour voir si un écran HDR reçoit vraiment plus de 256 niveaux."
@@ -17,7 +17,7 @@ Un écran à 8 bits par canal dispose de 256 niveaux de gris. Étirez un dégrad
 
 Acheter un écran HDR ne veut pas dire que l'ordinateur lui envoie ces niveaux. L'application, le serveur graphique, le pilote, le câble et l'écran doivent tous s'entendre. Ce petit test s'adresse à qui installe Linux avec un tel écran et veut savoir si c'est le cas.
 
-Le dépôt fournit deux dégradés de 1280 pixels de large : un fichier à 8 bits par canal et un à 16 bits dont les valeurs vont de 0 à 1022. Dans le premier, un niveau dure environ cinq pixels. Dans le second, il change presque à chaque pixel.
+Le dépôt fournit deux dégradés de 1280 pixels de large : un fichier à 8 bits par canal et un à 16 bits dont les valeurs vont de 0 à 1022. Dans le premier, un niveau dure environ cinq pixels. Dans le second, il change presque à chaque pixel.
 
 C'est dans les zones sombres, quand un film fond au noir, que les marches se remarquent le mieux. Bougez le curseur pour regarder de plus près le bout sombre, puis ramenez-le à 1.
 
@@ -33,14 +33,14 @@ C'est dans les zones sombres, quand un film fond au noir, que les marches se rem
 
 Imaginez trois nombres de trois chiffres écrits côte à côte pour n'en former qu'un de neuf chiffres. Pour placer le rouge à gauche, on le monte de 20 positions, le vert de 10, et le bleu reste en place.
 
-Prenons un gris moyen, le niveau 512 dans les trois couleurs :
+Prenons un gris moyen, le niveau 512 dans les trois couleurs :
 
 | Couleur | Décalage | Ajoute |
 | --- | --- | --- |
-| Rouge, 512 | 20 positions | 536 870 912 |
-| Vert, 512 | 10 positions | 524 288 |
+| Rouge, 512 | 20 positions | 536 870 912 |
+| Vert, 512 | 10 positions | 524 288 |
 | Bleu, 512 | 0 | 512 |
-| Le pixel | | 537 395 712 |
+| Le pixel | | 537 395 712 |
 
 En 8 bits, ce gris est le niveau 128, tout comme ses trois voisins 513, 514 et 515 une fois leurs deux derniers bits retirés. Ce sont ces voisins perdus que le test cherche.
 
@@ -66,7 +66,7 @@ def _draw_on(self, widget, ctx):
 ===
 3-6 | Lit la taille de l'image, qu'elle ait ou non une dimension de couleur.
 8 | Une toile vide d'entiers de 32 bits, un par pixel.
-11 | Le rouge est masqué à 10 bits, élargi à 32 bits, puis décalé de 20 positions. Élargir d'abord compte : un nombre de 16 bits n'a pas de place là-haut.
+11 | Le rouge est masqué à 10 bits, élargi à 32 bits, puis décalé de 20 positions. Élargir d'abord compte : un nombre de 16 bits n'a pas de place là-haut.
 12-13 | Le vert est décalé de 10 positions, le bleu reste, et les trois sont additionnés.
 15 | Remet la même mémoire à Cairo comme surface, sans conversion.
 17-18 | La peint dans la fenêtre.
@@ -90,7 +90,7 @@ Serveur X -> Écran: Envoie l'image
 
 `Viewer.py` affiche le dégradé à 10 bits. Il cache le pointeur et ouvre une fenêtre de 1280 sur 720.
 
-`Viewer3.py` ajoute `--image-path` et `--video-path`, mais deux choses clochent. Il a perdu l'élargissement montré plus haut : avec des données de 16 bits, NumPy garde le décalage dans 16 bits, le rouge disparaît et le vert est tronqué. Et les images d'une vidéo sont d'habitude à 8 bits, que le dessin à 10 bits ne remet pas à l'échelle.
+`Viewer3.py` ajoute `--image-path` et `--video-path`, mais deux choses clochent. Il a perdu l'élargissement montré plus haut : avec des données de 16 bits, NumPy garde le décalage dans 16 bits, le rouge disparaît et le vert est tronqué. Et les images d'une vidéo sont d'habitude à 8 bits, que le dessin à 10 bits ne remet pas à l'échelle.
 
 Le fichier à 8 bits sert à comparer, mais aucune option ne choisit 8 bits, et le NumPy actuel refuse le masque de 10 bits sur des données de 8 bits. Pour comparer, ouvrez-le dans une autre visionneuse.
 
@@ -109,7 +109,7 @@ xwininfo -root | grep Depth
 python3 Viewer.py
 ```
 
-Ces étapes suivent le README ; je ne les ai pas exécutées pour cette page. `Xdepth.sh` essaie 30 bits et se rabat sur 24. `xorg.conf` montre la section `Screen` qui fait de 30 bits la valeur par défaut.
+Ces étapes suivent le README ; je ne les ai pas exécutées pour cette page. `Xdepth.sh` essaie 30 bits et se rabat sur 24. `xorg.conf` montre la section `Screen` qui fait de 30 bits la valeur par défaut.
 
 ## Les accès nécessaires
 

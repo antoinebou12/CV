@@ -1,5 +1,5 @@
 ---
-title: "novatorem : la chanson que j'écoute, en image"
+title: "novatorem : la chanson que j'écoute, en image"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
 description: "Un petit service Web qui dessine votre morceau Spotify ou Last.fm du moment en carte animée à placer dans un profil GitHub."
@@ -11,7 +11,7 @@ mermaid: true
 
 ## Une image vivante sur une page fixe
 
-Un profil GitHub est un fichier Markdown. Il ne peut pas exécuter de code. Il peut afficher une image, et rien n'oblige cette image à être toujours la même. novatorem est un petit serveur qui répond à une demande d'image par une carte fraîchement dessinée : pochette, titre, artiste et barres d'égaliseur en mouvement. Mon profil s'en sert, à [cette adresse](https://novatorem-antoinebou13.vercel.app/api/spotify).
+Un profil GitHub est un fichier Markdown. Il ne peut pas exécuter de code. Il peut afficher une image, et rien n'oblige cette image à être toujours la même. novatorem est un petit serveur qui répond à une demande d'image par une carte fraîchement dessinée : pochette, titre, artiste et barres d'égaliseur en mouvement. Mon profil s'en sert, à [cette adresse](https://novatorem-antoinebou13.vercel.app/api/spotify).
 
 {{< usecases >}}
 
@@ -19,11 +19,11 @@ Un profil GitHub est un fichier Markdown. Il ne peut pas exécuter de code. Il p
 
 C'est un fork de [novatorem/novatorem](https://github.com/novatorem/novatorem), écrit surtout par Andrew Novac avec des contributions d'autres personnes, dont AlexandrosAlexiou, Ethan Shoham et Lloyd Owen. La carte, les gabarits, les clients Spotify et Last.fm et la redirection viennent d'eux.
 
-Mes changements gardent ma copie en marche :
+Mes changements gardent ma copie en marche :
 
-- un message clair quand le jeton de renouvellement Spotify est expiré, au lieu d'une image brisée ;
-- un repli sur Last.fm en attendant ;
-- des scripts pour renouveler le jeton et l'envoyer à Vercel sans l'afficher ;
+- un message clair quand le jeton de renouvellement Spotify est expiré, au lieu d'une image brisée ;
+- un repli sur Last.fm en attendant ;
+- des scripts pour renouveler le jeton et l'envoyer à Vercel sans l'afficher ;
 - la version de Node exigée par Vercel, le README et les règles qui écartent les fichiers secrets.
 
 ## De la demande à la carte
@@ -32,22 +32,22 @@ Mes changements gardent ma copie en marche :
 actors: Page de profil | Application Flask | Spotify | Last.fm
 Page de profil -> Application Flask: Demande l'image
 Application Flask -> Spotify: Échange le jeton contre un accès
-Application Flask -> Spotify: Qu'est-ce qui joue ?
+Application Flask -> Spotify: Qu'est-ce qui joue ?
 Spotify --> Application Flask: Le morceau, ou le dernier écouté
 Application Flask -> Last.fm: Seulement si Spotify refuse la connexion
 Application Flask -> Application Flask: Tire les couleurs de la pochette
 Application Flask --> Page de profil: Une carte SVG, en cache une seconde
 {{< /sequence >}}
 
-Le **SVG** est une image écrite en texte : formes, lettres et CSS. Voilà pourquoi un serveur peut en fabriquer une avec un gabarit, et pourquoi les barres bougent sans vidéo. Chaque barre est un rectangle dont l'animation commence à un moment légèrement différent : la rangée semble vivante. Les couleurs viennent de la pochette.
+Le **SVG** est une image écrite en texte : formes, lettres et CSS. Voilà pourquoi un serveur peut en fabriquer une avec un gabarit, et pourquoi les barres bougent sans vidéo. Chaque barre est un rectangle dont l'animation commence à un moment légèrement différent : la rangée semble vivante. Les couleurs viennent de la pochette.
 
 ## Dans une vraie réponse {#inside}
 
 J'ai demandé une carte à ma propre copie le 24 décembre 2026 et j'ai lu ce qu'elle a renvoyé.
 
-![Une large carte sombre : une pochette carrée à gauche, un titre et un artiste à droite, et une rangée de barres colorées dessous](images/card.webp "La carte envoyée par mon serveur, avec un titre, un artiste et une pochette inventés à la place des vrais.")
+![Une large carte sombre : une pochette carrée à gauche, un titre et un artiste à droite, et une rangée de barres colorées dessous](images/card.webp "La carte envoyée par mon serveur, avec un titre, un artiste et une pochette inventés à la place des vrais.")
 
-Les barres sont 80 petites formes, et chacune a sa propre ligne de CSS. Voici les trois premières :
+Les barres sont 80 petites formes, et chacune a sa propre ligne de CSS. Voici les trois premières :
 
 ```css
 .bar:nth-child(1) { animation-duration: 559ms, 45000ms; animation-delay: -3ms, -0ms; }
@@ -55,11 +55,11 @@ Les barres sont 80 petites formes, et chacune a sa propre ligne de CSS. Voici le
 .bar:nth-child(3) { animation-duration: 558ms, 45000ms; animation-delay: -9ms, -1125ms; }
 ```
 
-La première paire de nombres règle le rebond. Le serveur en fait varier la durée au hasard, de 10 % au plus, et les voisines finissent par se décaler. La deuxième paire est une lente promenade dans les quatre couleurs de la pochette, longue de 45 secondes, que chaque barre commence un peu plus loin. Un délai négatif veut dire « comme si c'était déjà commencé » : rien n'attend quand l'image apparaît.
+La première paire de nombres règle le rebond. Le serveur en fait varier la durée au hasard, de 10 % au plus, et les voisines finissent par se décaler. La deuxième paire est une lente promenade dans les quatre couleurs de la pochette, longue de 45 secondes, que chaque barre commence un peu plus loin. Un délai négatif veut dire « comme si c'était déjà commencé » : rien n'attend quand l'image apparaît.
 
 Le code suivrait le tempo de la chanson si Spotify le lui donnait. Dans cette réponse, le battement était de 500 millisecondes et l'énergie de 0,6, exactement les valeurs que le code prend quand il n'en a pas.
 
-La réponse complète fait 155 273 caractères, dont 76 % pour la pochette, écrite deux fois dans l'image : une fois nette, une fois pour un arrière-plan flou que cette version de la carte cache. La pochette doit voyager à l'intérieur, parce qu'un navigateur ne laisse pas un SVG utilisé comme image aller chercher d'autres fichiers.
+La réponse complète fait 155 273 caractères, dont 76 % pour la pochette, écrite deux fois dans l'image : une fois nette, une fois pour un arrière-plan flou que cette version de la carte cache. La pochette doit voyager à l'intérieur, parce qu'un navigateur ne laisse pas un SVG utilisé comme image aller chercher d'autres fichiers.
 
 Un **jeton de renouvellement** est une clé durable qui permet au serveur d'obtenir un accès court sans que vous vous reconnectiez. Selon les notes du dépôt, Spotify y met maintenant fin après six mois.
 
@@ -96,7 +96,7 @@ def get_now_playing() -> dict[str, Any]:
 
     raise ServiceNotConfiguredError()
 ===
-9-10 | Importés dans la fonction : chaque service n'est chargé qu'au besoin.
+9-10 | Importés dans la fonction : chaque service n'est chargé qu'au besoin.
 12-14 | Spotify passe en premier dès qu'il est configuré.
 15-18 | Si la connexion échoue et que Last.fm est prêt, on l'utilise. Sinon l'erreur remonte, pour que la carte dise ce qui ne va pas.
 20-23 | Sans Spotify, on prend Last.fm. Sans aucun des deux, on le dit.
@@ -106,25 +106,25 @@ Seules les erreurs de connexion déclenchent le repli. Une panne réseau ailleur
 
 ## Le lancer ou l'héberger
 
-Copiez `.env.example` vers `.env`, remplissez l'un des deux services, puis :
+Copiez `.env.example` vers `.env`, remplissez l'un des deux services, puis :
 
 ```bash
 python start.py
 ```
 
-Le script crée un environnement virtuel, installe les dépendances et ouvre un aperçu à `http://127.0.0.1:5000/preview`. Pour l'héberger, ce fork se déploie sur Vercel, où `/api/spotify` mène à l'application. Il y a aussi un `Procfile` et un Dockerfile ; à la lecture du code, la commande de démarrage du Dockerfile ne convient pas aux importations relatives du paquet, attendez-vous à la corriger. Ces étapes viennent du dépôt ; je ne les ai pas exécutées.
+Le script crée un environnement virtuel, installe les dépendances et ouvre un aperçu à `http://127.0.0.1:5000/preview`. Pour l'héberger, ce fork se déploie sur Vercel, où `/api/spotify` mène à l'application. Il y a aussi un `Procfile` et un Dockerfile ; à la lecture du code, la commande de démarrage du Dockerfile ne convient pas aux importations relatives du paquet, attendez-vous à la corriger. Ces étapes viennent du dépôt ; je ne les ai pas exécutées.
 
-Les couleurs et la mise en page se règlent dans l'adresse : `background_color`, `border_color`, `background_type`, `show_status` et `compact`.
+Les couleurs et la mise en page se règlent dans l'adresse : `background_color`, `border_color`, `background_type`, `show_status` et `compact`.
 
 ## Les accès nécessaires
 
 | Il utilise | Pour | À savoir |
 | --- | --- | --- |
-| Identifiant, secret et jeton Spotify | Lire votre écoute | Permissions : morceau en cours et écoutes récentes |
+| Identifiant, secret et jeton Spotify | Lire votre écoute | Permissions : morceau en cours et écoutes récentes |
 | Clé d'API et nom d'utilisateur Last.fm | L'autre source | Lecture seulement |
 | Ports 5000 et 8000 | Serveur local et retour de connexion | Spotify exige `127.0.0.1`, pas `localhost` |
 | Un projet Vercel | Hébergement | Les clés vont dans des variables d'environnement, jamais dans le code |
 
 ## Les limites
 
-La carte est publique : quiconque a l'adresse voit ce que vous écoutez. Les caches d'images, comme celui de GitHub, peuvent aussi mettre la carte en retard sur votre musique.
+La carte est publique : quiconque a l'adresse voit ce que vous écoutez. Les caches d'images, comme celui de GitHub, peuvent aussi mettre la carte en retard sur votre musique.

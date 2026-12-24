@@ -21,7 +21,7 @@ Mon mémoire sur l'usure avait besoin de vraies surfaces, et les vraies surfaces
 
 Un fichier `.tmd` est simple quand on sait où regarder. Il contient un en-tête en texte, quelques nombres sur la capture, puis une grille de hauteurs rangée ligne par ligne. Les ennuis viennent des variantes. Le format a deux versions, et certains fichiers de la version 2 placent leurs dimensions à une position légèrement différente. Le lecteur doit donc en sonder plusieurs avant de se fier à ce qu'il trouve.
 
-En Python, tout cela disparaît :
+En Python, tout cela disparaît :
 
 ```python
 from tmd import TMD
@@ -33,7 +33,7 @@ metadata = capture.metadata
 
 Les métadonnées méritent autant d'attention que les hauteurs. On peut étirer une texture sur n'importe quel objet sans que personne s'en plaigne. Une surface mesurée a une taille réelle, et c'est la distance entre deux échantillons qui transforme une grille de nombres en millimètres. Si on la perd, toutes les pentes, tous les volumes et toutes les rugosités calculés ensuite sont faux.
 
-Un petit calcul montre l'enjeu. La surface d'exemple du README a 200 points sur 10 mm, donc 0,05 mm entre deux voisins. Si l'un est 0,01 mm plus haut que l'autre, la pente entre les deux est de 0,01 / 0,05, soit 20 %. Si on lit la même grille en croyant que les points sont à 1 mm l'un de l'autre, la pente tombe à 1 %. Les hauteurs sont identiques, et la surface paraît maintenant vingt fois plus plate.
+Un petit calcul montre l'enjeu. La surface d'exemple du README a 200 points sur 10 mm, donc 0,05 mm entre deux voisins. Si l'un est 0,01 mm plus haut que l'autre, la pente entre les deux est de 0,01 / 0,05, soit 20 %. Si on lit la même grille en croyant que les points sont à 1 mm l'un de l'autre, la pente tombe à 1 %. Les hauteurs sont identiques, et la surface paraît maintenant vingt fois plus plate.
 
 Le même mois, j'ai aussi contribué un lecteur `.tmd` à [Surfalize](https://github.com/fredericjs/surfalize/pull/20), un paquet Python existant pour la rugosité des surfaces, afin que ses utilisateurs puissent ouvrir ces fichiers directement.
 
@@ -41,19 +41,19 @@ Le même mois, j'ai aussi contribué un lecteur `.tmd` à [Surfalize](https://gi
 
 L'habitude la plus utile que j'ai prise dans ce projet est de regarder d'abord les hauteurs brutes. Un profil, c'est-à-dire une seule coupe de la surface, révèle en une seconde une inclinaison, un pic ou une mauvaise unité.
 
-Un des fichiers d'exemple le montre mieux que moi. `Euro coin.tmd` contient 416 016 points. Si on demande leur moyenne à NumPy, il répond environ moins 2,9 milliards de millimètres. La pièce va bien. À 120 436 endroits, soit 29 % de la grille, le fichier inscrit -10 000 000 000, bien plus bas que tout ce que l'instrument peut atteindre, ce qui se lit comme sa façon de dire *je n'ai rien vu ici*. Une fois ces points mis de côté, les hauteurs vont de -0,10 à 0,16 mm, comme on s'y attend pour une pièce de monnaie. Le lecteur donne les nombres tels quels : c'est à vous de faire cette vérification.
+Un des fichiers d'exemple le montre mieux que moi. `Euro coin.tmd` contient 416 016 points. Si on demande leur moyenne à NumPy, il répond environ moins 2,9 milliards de millimètres. La pièce va bien. À 120 436 endroits, soit 29 % de la grille, le fichier inscrit -10 000 000 000, bien plus bas que tout ce que l'instrument peut atteindre, ce qui se lit comme sa façon de dire *je n'ai rien vu ici*. Une fois ces points mis de côté, les hauteurs vont de -0,10 à 0,16 mm, comme on s'y attend pour une pièce de monnaie. Le lecteur donne les nombres tels quels : c'est à vous de faire cette vérification.
 
-![Courbe de hauteur sur 10 millimètres : un creux léger vers 3 mm et un sommet vers 6 mm](images/height-profile.webp "Une ligne de la surface d'exemple. L'axe horizontal est en millimètres parce que le fichier connaît sa propre échelle.")
+![Courbe de hauteur sur 10 millimètres : un creux léger vers 3 mm et un sommet vers 6 mm](images/height-profile.webp "Une ligne de la surface d'exemple. L'axe horizontal est en millimètres parce que le fichier connaît sa propre échelle.")
 
 À partir de là, une numérisation peut devenir plusieurs choses. Une carte normale indique au moteur de rendu dans quelle direction chaque point de la surface est tourné. Une carte de déplacement garde la hauteur elle-même. Un maillage, en STL, OBJ, PLY, glTF ou USD, peut être imprimé ou ouvert dans Blender. Quand on applique une texture sur un modèle, la bibliothèque utilise la taille physique de la numérisation pour décider combien de fois elle se répète, ce qui évite d'étaler un échantillon de deux centimètres sur une table entière.
 
 ## Mesurer ce qui a disparu
 
-Pour le mémoire, la quantité intéressante était la différence entre deux numérisations du même endroit, avant et après le frottement. Sur papier, c'est une soustraction : hauteur de référence moins hauteur courante, et un nombre positif indique de la matière partie.
+Pour le mémoire, la quantité intéressante était la différence entre deux numérisations du même endroit, avant et après le frottement. Sur papier, c'est une soustraction : hauteur de référence moins hauteur courante, et un nombre positif indique de la matière partie.
 
 En pratique, l'échantillon a été retiré, usé puis remis en place, et il ne revient jamais exactement au même endroit. Si on soustrait deux grilles décalées, on mesure le décalage. Il faut donc aligner les images d'abord, par simple translation ou en associant des détails visuels de l'une à l'autre, et les comparer seulement ensuite. Le [guide sur les séquences d'usure](https://etsim.github.io/TrueMapData/user-guide/sequential-wear-analysis/) couvre les deux méthodes.
 
-Voici une ligne de cinq hauteurs qui traverse une petite bosse, avec des valeurs inventées. Rien n'a été usé. La seconde numérisation est seulement tombée un pas plus à droite :
+Voici une ligne de cinq hauteurs qui traverse une petite bosse, avec des valeurs inventées. Rien n'a été usé. La seconde numérisation est seulement tombée un pas plus à droite :
 
 | Point | 1 | 2 | 3 | 4 | 5 |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -65,7 +65,7 @@ Le point 3 semble avoir perdu 5 et le point 4 avoir gagné 5, alors que la bosse
 
 {{< diagram "article-compare" "L'alignement vient avant la soustraction. Sans lui, le résultat mesure le décalage." >}}
 
-Le dépôt inclut des captures GelSight prises après 0, 150 et 300 mm de glissement sous 100 g, ainsi qu'une paire déjà placée sur la même grille. À partir d'un clone, cette commande compare la paire sans qu'il faille un instrument :
+Le dépôt inclut des captures GelSight prises après 0, 150 et 300 mm de glissement sous 100 g, ainsi qu'une paire déjà placée sur la même grille. À partir d'un clone, cette commande compare la paire sans qu'il faille un instrument :
 
 ```shell
 tmd-wear volume-series examples/gelsight/circle_0mm_100g_heightmap_linear_detrend.tmd \
@@ -76,7 +76,7 @@ Ces outils lisent le genre de numérisations qui composent le [jeu de données p
 
 ## Tout reprendre pour la version 1.0
 
-Les premières versions avaient grandi une fonction à la fois, et ça paraissait. Les conversions vivaient dans un gros fichier, les maillages dans un autre, et la ligne de commande ne suivait pas de logique claire. En avril 2026, j'ai fusionné [une réécriture](https://github.com/ETSim/TrueMapData/pull/13) qui regroupe tout selon ce qu'on manipule : surfaces, séquences, cartes, maillages. La version 1.0.5 est sortie sur [PyPI](https://pypi.org/project/truemapdata/) le même jour, mais il y manque un module. Pour l'instant, installez plutôt la bibliothèque à partir de [GitHub](https://github.com/ETSim/TrueMapData).
+Les premières versions avaient grandi une fonction à la fois, et ça paraissait. Les conversions vivaient dans un gros fichier, les maillages dans un autre, et la ligne de commande ne suivait pas de logique claire. En avril 2026, j'ai fusionné [une réécriture](https://github.com/ETSim/TrueMapData/pull/13) qui regroupe tout selon ce qu'on manipule : surfaces, séquences, cartes, maillages. La version 1.0.5 est sortie sur [PyPI](https://pypi.org/project/truemapdata/) le même jour, mais il y manque un module. Pour l'instant, installez plutôt la bibliothèque à partir de [GitHub](https://github.com/ETSim/TrueMapData).
 
 Une décision de cette période concerne les licences. Les paramètres de rugosité normalisés viennent de Surfalize, sous GPL-3.0, alors que TrueMapData est sous MIT. La rugosité s'installe donc à part, avec `truemapdata[roughness]`, et personne ne se retrouve avec une dépendance GPL par accident.
 

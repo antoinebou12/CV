@@ -26,10 +26,13 @@
   <nav class="proj-toc" aria-label="{{ if $fr }}Sur cette page{{ else }}On this page{{ end }}"><ul>{{ range .Fragments.Headings }}{{ range .Headings }}<li><a href="#{{ .ID }}">{{ .Title | safeHTML }}</a></li>{{ end }}{{ end }}</ul></nav>
   <div class="proj-prose">{{ .Content }}</div>
 
+  {{ partial "related-pages.html" . }}
+  {{- $onward := index hugo.Data.related.projects $slug | default slice }}
+
   <section class="proj-section" aria-labelledby="read-more">
     <h2 id="read-more" class="sr-only">{{ if $fr }}Pour aller plus loin{{ else }}Read more{{ end }}</h2>
     <ul class="proj-links">
-      {{ range (partial "project-articles.html" (dict "repo" $repo "lang" .Lang)) }}{{ with site.GetPage . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
+      {{ range (partial "project-articles.html" (dict "repo" $repo "lang" .Lang)) }}{{ if not (in $onward (strings.TrimPrefix "/" .)) }}{{ with site.GetPage . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}{{ end }}
       {{ with .OutputFormats.Get "Context" }}<li><a href="{{ .RelPermalink }}" type="text/markdown">{{ if $fr }}Cette page en Markdown{{ else }}This page as Markdown{{ end }}</a></li>{{ end }}
     </ul>
     <p class="proj-quiet">{{ if $fr }}Mis à jour le{{ else }}Updated{{ end }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_long" }}</time></p>

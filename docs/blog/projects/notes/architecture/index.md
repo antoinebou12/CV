@@ -20,7 +20,7 @@
 
 A home lab grows one machine at a time: a small rented server, a hypervisor at home (software that runs virtual machines), a storage box, a few containers. Six months later, you no longer remember what talks to what. A diagram is the map you read before you unplug something.
 
-This repository holds such a map, as I had it in 2022 and 2023. It is archived, so treat it as a picture of that time and not of what runs today. It is useful to someone who wants an example of documenting a lab, with two tools side by side.
+This repository holds such a map, as I had it in 2022 and 2023. It is archived, so treat it as a picture of that time and not of what runs today. For that, see [Website infrastructure](https://antoineboucher.info/CV/blog/projects/notes/infrastructure/), where the servers are described by files that also build them. It is useful to someone who wants an example of documenting a lab, with two tools side by side.
 
 ## Two ways to draw the same thing
 

@@ -1,4 +1,4 @@
-# LegosTracker : suivre le prix des ensembles LEGO dans le temps
+# LegosTracker : suivre le prix des ensembles LEGO dans le temps
 
 > Un collecteur, un export de catalogue et des carnets qui suivent le prix des ensembles LEGO au fil des ans, pour collectionneurs et curieux.
 
@@ -18,21 +18,21 @@
 
 ## Pourquoi ce projet
 
-Un ensemble LEGO quitte le magasin et garde un prix. Certains se revendent plus cher des années plus tard, d'autres moins. Pour le voir, il faut deux choses : la liste de ce qui existe, et le prix de chaque ensemble à différentes dates.
+Un ensemble LEGO quitte le magasin et garde un prix. Certains se revendent plus cher des années plus tard, d'autres moins. Pour le voir, il faut deux choses : la liste de ce qui existe, et le prix de chaque ensemble à différentes dates.
 
 LegosTracker est un projet de données d'[AlgoÉTS](https://github.com/AlgoETS), le club étudiant de trading algorithmique de l'ÉTS, que j'ai dirigé. La liste vient des exports du catalogue Rebrickable, les prix du site BrickEconomy, et des carnets les explorent. Il vise les collectionneurs et ceux qui apprennent la science des données sur un sujet sympathique. L'article [Économie des boîtes LEGO avec science des données](https://antoineboucher.info/CV/blog/fr/posts/economics-lego-data-science/) raconte la démarche avec des graphiques. Rien ici ne dit ce que vaudra un ensemble.
 
-![Tables de la base LEGO : ensembles, inventaires, pièces, couleurs, figurines et thèmes, reliées entre elles](https://antoineboucher.info/CV/blog/projects/notes/legostracker/images/schema.webp "Comment les tables de Rebrickable s'emboîtent.")
+![Tables de la base LEGO : ensembles, inventaires, pièces, couleurs, figurines et thèmes, reliées entre elles](https://antoineboucher.info/CV/blog/projects/notes/legostracker/images/schema.webp "Comment les tables de Rebrickable s'emboîtent.")
 
 ## Suivre un prix : un petit exemple
 
 L'historique de l'ensemble 001-1, sorti en 1965, indique 67,50 dollars canadiens le 28 juin 2016 et 108,00 le 22 mars 2018.
 
-- La variation est de 108 / 67,5 = 1,60, soit 60 % de plus.
-- Ces dates sont séparées d'environ 1,73 an. Le taux annuel constant qui donne le même résultat vaut 1,60 à la puissance 1 / 1,73, environ 1,31, soit 31 % par an.
-- Le *rendement logarithmique* vaut ln(1,60), environ 0,47. On s'en sert souvent parce que ces rendements s'additionnent : deux étapes de suite, c'est leur somme.
+- La variation est de 108 / 67,5 = 1,60, soit 60 % de plus.
+- Ces dates sont séparées d'environ 1,73 an. Le taux annuel constant qui donne le même résultat vaut 1,60 à la puissance 1 / 1,73, environ 1,31, soit 31 % par an.
+- Le *rendement logarithmique* vaut ln(1,60), environ 0,47. On s'en sert souvent parce que ces rendements s'additionnent : deux étapes de suite, c'est leur somme.
 
-Deux points donnent un taux, pas une tendance. Le choix des points change aussi la réponse. Le même fichier contient d'autres valeurs pour la même période, toujours datées du 1er juin ou du 1er décembre : 266,51 en juin 2016 et 370,14 en juin 2018. Avec elles, la variation est de 39 % et non de 60 %. Les dates régulières ressemblent aux estimations du site, les autres à des ventes. Le projet garde tous les points qu'il trouve, et c'est au lecteur de se demander ce que chacun représente.
+Deux points donnent un taux, pas une tendance. Le choix des points change aussi la réponse. Le même fichier contient d'autres valeurs pour la même période, toujours datées du 1er juin ou du 1er décembre : 266,51 en juin 2016 et 370,14 en juin 2018. Avec elles, la variation est de 39 % et non de 60 %. Les dates régulières ressemblent aux estimations du site, les autres à des ventes. Le projet garde tous les points qu'il trouve, et c'est au lecteur de se demander ce que chacun représente.
 
 ## Ce qui marche aujourd'hui
 
@@ -43,7 +43,7 @@ Deux points donnent un taux, pas une tendance. Le choix des points change aussi 
 | `analyse.ipynb` | Nettoie les prix, ajuste des modèles, trace des bandes de prix | Modélise un seul ensemble, le 001-1 |
 | `price.ipynb` | Met à jour la valeur d'une collection personnelle | Ne lit que le premier tableau d'une page de recherche |
 
-Les données collectées couvrent neuf ensembles. Aucun fichier de dépendances : elles viennent des cellules `!pip install`. Je n'ai pas lancé le collecteur pour cette page ; je ne peux donc pas dire si le site a encore la même mise en page.
+Les données collectées couvrent neuf ensembles. Aucun fichier de dépendances : elles viennent des cellules `!pip install`. Je n'ai pas lancé le collecteur pour cette page ; je ne peux donc pas dire si le site a encore la même mise en page.
 
 ## D'un numéro d'ensemble à un fichier CSV
 
@@ -70,7 +70,7 @@ Fichiers CSV --> Vous: Des données pour les carnets
 
 ## Lire les données derrière un graphique
 
-La page dessine son graphique de prix en JavaScript : les nombres se trouvent donc dans un script, sous la forme `data.addRows([...])`. Le collecteur lit ce texte plutôt que l'image.
+La page dessine son graphique de prix en JavaScript : les nombres se trouvent donc dans un script, sous la forme `data.addRows([...])`. Le collecteur lit ce texte plutôt que l'image.
 
 [brickeconomy.py](https://github.com/AlgoETS/LegosTracker/blob/c24d7e7693e838f9fd3888dd566926e7dea1fd7d/brickeconomy.py#L99-L123)
 
@@ -105,26 +105,26 @@ if matches:
 - Lignes 1 : Repère le bloc de lignes qui alimente le graphique.
 - Lignes 2 : `DOTALL` permet à la recherche de franchir les sauts de ligne.
 - Lignes 4 : Retire les sauts de ligne et met `null` entre guillemets pour le motif suivant.
-- Lignes 7 : Une ligne : une date JavaScript, un nombre, deux textes et deux textes facultatifs.
+- Lignes 7 : Une ligne : une date JavaScript, un nombre, deux textes et deux textes facultatifs.
 - Lignes 10-11 : JavaScript compte les mois à partir de 0. Sans le 1 ajouté, chaque prix tomberait un mois trop tôt.
 - Lignes 13-14 : Le nombre tracé et son étiquette, comme `C$67.50`.
-- Lignes 17-25 : Chaque ligne devient un `HistoryEntry`. Pydantic vérifie les types : un texte qui n'est pas un nombre lève une erreur.
+- Lignes 17-25 : Chaque ligne devient un `HistoryEntry`. Pydantic vérifie les types : un texte qui n'est pas un nombre lève une erreur.
 
 Si la page a un second bloc, le collecteur l'enregistre aussi, avec quatre courbes de prix. Les carnets les nomment le plus bas, moyen, au-dessus de la moyenne et le plus haut.
 
 ## Ce que les carnets en font
 
-`analyse.ipynb` tire trois sortes de courbes de l'historique de l'ensemble 001-1 :
+`analyse.ipynb` tire trois sortes de courbes de l'historique de l'ensemble 001-1 :
 
 - Une **régression linéaire** fait passer une droite par les points, puis la prolonge jusqu'en 2030.
 - Un modèle de **gradient boosting** additionne de nombreux petits arbres de décision. Il colle au passé, mais au-delà de la dernière date un arbre ne peut que répéter une valeur déjà vue.
 - Une simulation **Monte Carlo** tire des pas futurs au hasard selon la moyenne et la dispersion des rendements passés. Ici, cinq trajectoires sur trois jours.
 
-![Graphique du carnet pour l'ensemble 001-1 : une ligne bleue qui revient de 2023 à 1974 et, tout à droite, un pic rouge et gris jusqu'à 5 800](https://antoineboucher.info/CV/blog/projects/notes/legostracker/images/monte-carlo.webp "Résultat enregistré dans le carnet. La ligne bleue remonte le temps : voilà l'indice.")
+![Graphique du carnet pour l'ensemble 001-1 : une ligne bleue qui revient de 2023 à 1974 et, tout à droite, un pic rouge et gris jusqu'à 5 800](https://antoineboucher.info/CV/blog/projects/notes/legostracker/images/monte-carlo.webp "Résultat enregistré dans le carnet. La ligne bleue remonte le temps : voilà l'indice.")
 
-Ce graphique cache une erreur qu'un tableau ne montrerait pas. Le fichier donne d'abord les dates irrégulières, puis les régulières : il n'est donc pas en ordre chronologique. La simulation mesure le pas d'une ligne à la suivante, et l'un de ces pas revient de 597,24 en décembre 2023 à 8,31 en décembre 1974. Son rendement logarithmique vaut ln(8,31 / 597,24), environ -4,27, comme si l'ensemble avait perdu 99 % de sa valeur en une nuit. Trier d'abord les lignes par date ramène la dispersion des pas de 0,65 à 0,41. Le carnet les trie bien, deux cellules plus loin.
+Ce graphique cache une erreur qu'un tableau ne montrerait pas. Le fichier donne d'abord les dates irrégulières, puis les régulières : il n'est donc pas en ordre chronologique. La simulation mesure le pas d'une ligne à la suivante, et l'un de ces pas revient de 597,24 en décembre 2023 à 8,31 en décembre 1974. Son rendement logarithmique vaut ln(8,31 / 597,24), environ -4,27, comme si l'ensemble avait perdu 99 % de sa valeur en une nuit. Trier d'abord les lignes par date ramène la dispersion des pas de 0,65 à 0,41. Le carnet les trie bien, deux cellules plus loin.
 
-Ce sont des exercices sur le comportement de chaque méthode, pas des prévisions. Un seul ensemble et 79 points de deux sortes ne permettent pas davantage. Deux détails à connaître : le carnet renomme les valeurs en `C$` « USD Value » sans les convertir, et il traite des points irrégulièrement espacés comme des pas quotidiens.
+Ce sont des exercices sur le comportement de chaque méthode, pas des prévisions. Un seul ensemble et 79 points de deux sortes ne permettent pas davantage. Deux détails à connaître : le carnet renomme les valeurs en `C$` « USD Value » sans les convertir, et il traite des points irrégulièrement espacés comme des pas quotidiens.
 
 ## Le lancer
 
@@ -151,7 +151,7 @@ Aucun compte ni clé n'est nécessaire.
 
 ## Limites et leçons
 
-Un collecteur est lié aux sélecteurs de la page : quand une recherche ne renvoie aucun lien, le script s'arrête sur une erreur. Les fichiers du catalogue sont un instantané daté, et aucun script ne les met à jour.
+Un collecteur est lié aux sélecteurs de la page : quand une recherche ne renvoie aucun lien, le script s'arrête sur une erreur. Les fichiers du catalogue sont un instantané daté, et aucun script ne les met à jour.
 
 ## Où regarder dans le code
 

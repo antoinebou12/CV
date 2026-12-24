@@ -1,0 +1,22 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="signals" hidden>
+  <p class="demo-ask">{{ if $fr }}Deux règles, un seul prix. Laquelle suivriez-vous ?{{ else }}Two rules, one price. Which would you follow?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Prix inventé{{ else }}Invented price{{ end }}
+      <select data-in="path">
+        <option value="table">{{ if $fr }}Longue baisse, puis reprise{{ else }}Long fall, then recovery{{ end }}</option>
+        <option value="fake">{{ if $fr }}Longue baisse, puis fausse reprise{{ else }}Long fall, then a false recovery{{ end }}</option>
+        <option value="dip">{{ if $fr }}Creux de trois barres{{ else }}Dip of three bars{{ end }}</option>
+      </select></label>
+    <label>{{ if $fr }}Nous sommes à la barre :{{ else }}Today is bar:{{ end }} <span class="val" data-dayout></span><input type="range" data-in="day" min="40" max="99" value="62"></label>
+  </div>
+  <div class="demo-plot" data-price></div>
+  <ul class="demo-key"><li class="c">{{ if $fr }}Prix{{ else }}Price{{ end }}</li><li class="a">{{ if $fr }}Moyennes sur 9 et 21 barres{{ else }}Averages over 9 and 21 bars{{ end }}</li><li class="b">RSI</li></ul>
+  <div class="demo-plot sig-rsi" data-rsi></div>
+  <table>
+    <thead><tr><th scope="col">{{ if $fr }}Règle{{ else }}Rule{{ end }}</th><th scope="col">{{ if $fr }}Position{{ else }}Position{{ end }}</th><th scope="col">{{ if $fr }}Résultat à ce jour{{ else }}Result so far{{ end }}</th></tr></thead>
+    <tbody data-rows></tbody>
+  </table>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Les triangles vers le haut sont des achats, ceux vers le bas des ventes. Les périodes et les seuils sont ceux d’<code>ema.strategy</code> (9 et 21) et de <code>rsi.strategy</code> (14, 30 et 70). Simplifié : l’opération se fait à la clôture du signal, sans frais, et les croisements des 40 premières barres, presque plates, sont ignorés. Ce n’est pas un conseil de placement.{{ else }}Triangles pointing up are buys, those pointing down are sells. The lengths and levels are those of <code>ema.strategy</code> (9 and 21) and <code>rsi.strategy</code> (14, 30 and 70). Simplified: trades happen at the close of the signal bar, without fees, and crossings in the first 40 bars, almost flat, are ignored. This is not investment advice.{{ end }}</p>
+</div>

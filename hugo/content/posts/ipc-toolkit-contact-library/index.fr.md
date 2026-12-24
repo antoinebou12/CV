@@ -17,7 +17,7 @@ En septembre 2024, j'ai essayé de compiler IPC Toolkit avec la prise en charge 
 
 <!--more-->
 
-[IPC Toolkit](https://github.com/ipc-sim/ipc-toolkit) est une bibliothèque C++, avec une interface Python, qui répond aux questions difficiles du contact dans une simulation : ces deux triangles vont-ils se heurter pendant ce pas de temps, avec quelle force doivent-ils se repousser, combien la friction doit-elle résister? L'application garde son solveur et sa boucle temporelle. J'y suis arrivé par mon [mémoire sur l'usure des surfaces]({{< ref "/posts/thesis-wear-texture-space/index.fr.md" >}}), qui a besoin d'une bonne réponse à la question de la friction.
+[IPC Toolkit](https://github.com/ipc-sim/ipc-toolkit) est une bibliothèque C++, avec une interface Python, qui répond aux questions difficiles du contact dans une simulation. Ces deux triangles vont-ils se heurter pendant ce pas de temps ? Avec quelle force doivent-ils se repousser ? Combien la friction doit-elle résister ? L'application garde son solveur et sa boucle temporelle. J'y suis arrivé par mon [mémoire sur l'usure des surfaces]({{< ref "/posts/thesis-wear-texture-space/index.fr.md" >}}), qui a besoin d'une bonne réponse à la question de la friction.
 
 ## Deux lignes manquantes
 
@@ -39,9 +39,9 @@ Le bois ne résiste pas de la même façon dans le sens du fil et en travers. Le
 
 Le mot technique pour une friction qui change avec la direction est *anisotrope*. La friction habituelle, la même dans tous les sens, est *isotrope*.
 
-![Deux courbes en forme d'arachide : la friction statique atteint 0,8 sur l'axe horizontal et 0,4 sur l'axe vertical, la friction cinétique 0,6 et 0,3](images/direction-dependent-friction.png "La friction effective pour chaque direction de glissement, calculée avec la formule et les valeurs d'exemple de la documentation. Plus on s'éloigne du centre, plus la friction est forte.")
+![Deux courbes en forme d'arachide : la friction statique atteint 0,8 sur l'axe horizontal et 0,4 sur l'axe vertical, la friction cinétique 0,6 et 0,3](images/direction-dependent-friction.png "La friction effective pour chaque direction de glissement, calculée avec la formule et les valeurs d'exemple de la documentation. Plus on s'éloigne du centre, plus la friction est forte.")
 
-[La demande de fusion #210](https://github.com/ipc-sim/ipc-toolkit/pull/210) donne à chaque contact un coefficient par direction tangente et les combine selon le modèle [*matchstick*](https://doi.org/10.1111/cgf.13885), publié en 2019. En C++, cela donne :
+[La demande de fusion #210](https://github.com/ipc-sim/ipc-toolkit/pull/210) donne à chaque contact un coefficient par direction tangente et les combine selon le modèle [*matchstick*](https://doi.org/10.1111/cgf.13885), publié en 2019. En C++, cela donne :
 
 ```cpp
 for (size_t i = 0; i < tangential_collisions.size(); ++i) {
@@ -52,11 +52,11 @@ for (size_t i = 0; i < tangential_collisions.size(); ++i) {
 
 La première paire de nombres est la friction statique, celle qui retient un objet immobile. La seconde est la friction cinétique, celle qui le freine une fois en mouvement. Si on presse deux surfaces l'une contre l'autre avec 10 N, elles résistent, avant de glisser, avec au plus 8 N dans la première direction, 4 N dans la seconde et environ 6,3 N à 45 degrés.
 
-Faites tourner la flèche pour voir les autres angles. La baisse n'est pas régulière : de 0 à 30 degrés la friction bouge à peine, et de 45 à 75 elle tombe de 6,3 N à 4,4 N.
+Faites tourner la flèche pour voir les autres angles. La baisse n'est pas régulière : de 0 à 30 degrés la friction bouge à peine, et de 45 à 75 elle tombe de 6,3 N à 4,4 N.
 
 {{< try "friction" >}}
 
-La recette a deux étapes. L'ellipse donne une longueur : la force de la friction dans cette direction. La bibliothèque place ensuite cette longueur droit contre le mouvement. La friction retient l'objet plus ou moins, mais ne le dévie jamais sur le côté. La section suivante s'appuie sur ce détail.
+La recette a deux étapes. L'ellipse donne une longueur : la force de la friction dans cette direction. La bibliothèque place ensuite cette longueur droit contre le mouvement. La friction retient l'objet plus ou moins, mais ne le dévie jamais sur le côté. La section suivante s'appuie sur ce détail.
 
 ## Un PDF dans la révision
 
@@ -64,14 +64,14 @@ Je l'ai ouverte en février 2026 et l'accueil a été chaleureux. Puis la révis
 
 Le mainteneur a rédigé un PDF pour expliquer pourquoi. La bibliothèque tire la friction d'un potentiel, une fonction unique dont la pente donne la force. Quand le coefficient dépend lui-même de la direction du glissement, le champ de forces a un rotationnel, et aucun potentiel ne peut le reproduire exactement. Je n'avais pas du tout pensé à ce cas, et je l'ai dit.
 
-Une image aide à comprendre. Imaginons le potentiel comme un paysage de collines, et la force comme la pente sous nos pieds. Dans un paysage, une promenade qui revient à son point de départ finit à la hauteur où elle a commencé. Essayons d'en bâtir un avec les nombres ci-dessus. Un pas vers l'extérieur, dans la direction où la friction vaut 0,8, fait monter de 0,8. On suit ensuite un quart de cercle autour du point de départ : la friction tire droit vers le centre, jamais de côté, donc on ne monte pas. Un pas pour revenir, dans la direction où elle vaut 0,4, fait descendre de 0,4. Nous voilà au point de départ, 0,4 trop haut. Aucun paysage ne fait ça.
+Une image aide à comprendre. Imaginons le potentiel comme un paysage de collines, et la force comme la pente sous nos pieds. Dans un paysage, une promenade qui revient à son point de départ finit à la hauteur où elle a commencé. Essayons d'en bâtir un avec les nombres ci-dessus. Un pas vers l'extérieur, dans la direction où la friction vaut 0,8, fait monter de 0,8. On suit ensuite un quart de cercle autour du point de départ : la friction tire droit vers le centre, jamais de côté, donc on ne monte pas. Un pas pour revenir, dans la direction où elle vaut 0,4, fait descendre de 0,4. Nous voilà au point de départ, 0,4 trop haut. Aucun paysage ne fait ça.
 
-La suggestion était de faire comme la bibliothèque le fait déjà pour les forces normales : calculer le coefficient directionnel une fois à partir de l'état précédent, le garder fixe pendant que le solveur évalue les forces et les dérivées, puis le rafraîchir. C'est une approximation, et toutes les quantités restent cohérentes entre elles. J'ai réécrit le changement ainsi en avril. Certains commits de ma branche viennent du mainteneur : du code simplifié, de la documentation, une vérification que le gradient est bien l'opposé de la force. La demande a été fusionnée le 16 avril 2026, avec 53 commits, un carnet qui contient la dérivation et plus de lignes de tests que de code de bibliothèque.
+La suggestion était de faire comme la bibliothèque le fait déjà pour les forces normales : calculer le coefficient directionnel une fois à partir de l'état précédent, le garder fixe pendant que le solveur évalue les forces et les dérivées, puis le rafraîchir. C'est une approximation, et toutes les quantités restent cohérentes entre elles. J'ai réécrit le changement ainsi en avril. Certains commits de ma branche viennent du mainteneur : du code simplifié, de la documentation, une vérification que le gradient est bien l'opposé de la force. La demande a été fusionnée le 16 avril 2026, avec 53 commits, un carnet qui contient la dérivation et plus de lignes de tests que de code de bibliothèque.
 
 {{< diagram "article-lag" "Le coefficient change entre deux résolutions et jamais pendant, si bien que la force et ses dérivées décrivent le même paysage." >}}
 
 ## Ce que je dirais à quelqu'un qui commence
 
-Commencer par la compilation. Un correctif de deux lignes donne une copie qui fonctionne, une première révision et une idée de ce qui compte pour les mainteneurs. Garder une idée par demande de fusion : ma plus large est celle qui est morte. Et montrer le changement difficile pendant qu'on peut encore le réécrire. Ma première version de la friction anisotrope tournait, avait des tests, et contenait une erreur que je ne pouvais pas voir seul.
+Commencer par la compilation. Un correctif de deux lignes donne une copie qui fonctionne, une première révision et une idée de ce qui compte pour les mainteneurs. Garder une idée par demande de fusion : ma plus large est celle qui est morte. Et montrer le changement difficile pendant qu'on peut encore le réécrire. Ma première version de la friction anisotrope tournait, avait des tests, et contenait une erreur que je ne pouvais pas voir seul.
 
 Le modèle actuel fonctionne seulement dans les simulations 3D; les contacts 2D restent isotropes. La [page du projet]({{< ref "/projects/notes/ipc-toolkit/index.fr.md" >}}) présente le plan du code.

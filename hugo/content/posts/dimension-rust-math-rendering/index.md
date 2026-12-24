@@ -33,7 +33,7 @@ That parent relationship is a tree. Move a shoulder and the elbow, the wrist and
 
 ![Blue spheres linked by a line, the last ones near an orange cube, and a second chain of green spheres](images/kinematics-demo.webp "The kinematics demo in a browser. The blue chain bends to reach the orange target; a menu switches between solvers.")
 
-Kinematics is where the math pays off visibly. Going from joint angles to the position of a hand is multiplication. Going from the position you want back to the joint angles is a problem with many answers, or none, and I implemented several solvers to compare how they behave: FABRIK, which drags the chain back and forth until it fits, and others based on derivatives.
+Kinematics is where the math pays off visibly. Going from joint angles to the position of a hand is multiplication. Going from the position you want back to the joint angles is a problem with many answers, or none. I implemented several solvers to compare how they behave. FABRIK drags the chain back and forth until it fits, and others follow derivatives.
 
 Two rods of length 1, joined at an elbow and with the shoulder at `(0, 0)`, are enough to see it. Point the first one up and the second one right, and the hand is at `(1, 1)`. There is one answer, found by adding. Now start from the hand. Which pose reaches `(1, 1)`? Up then right works, and so does right then up. For a target at `(3, 0)` there is no pose at all, because two rods of length 1 never reach that far.
 

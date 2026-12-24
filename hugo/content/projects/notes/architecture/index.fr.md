@@ -1,8 +1,8 @@
 ---
-title: "architecture : un laboratoire maison dessiné en texte"
+title: "architecture : un laboratoire maison dessiné en texte"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
-description: "Un instantané archivé de mon labo maison en schémas : une version texte en C4 PlantUML et une version dessinée dans draw.io, pour qui documente des serveurs."
+description: "Un instantané archivé de mon labo maison en schémas : une version texte en C4 PlantUML et une version dessinée dans draw.io, pour qui documente des serveurs."
 translationKey: repository-note-architecture
 repository_note: "architecture"
 docs: true
@@ -11,9 +11,9 @@ mermaid: true
 
 ## Pourquoi dessiner ses propres serveurs
 
-Un laboratoire maison grandit une machine à la fois : un petit serveur loué, un hyperviseur à la maison (un logiciel qui fait tourner des machines virtuelles), une boîte de stockage, quelques conteneurs. Six mois plus tard, on ne sait plus qui parle à qui. Un schéma, c'est la carte qu'on lit avant de débrancher quelque chose.
+Un laboratoire maison grandit une machine à la fois : un petit serveur loué, un hyperviseur à la maison (un logiciel qui fait tourner des machines virtuelles), une boîte de stockage, quelques conteneurs. Six mois plus tard, on ne sait plus qui parle à qui. Un schéma, c'est la carte qu'on lit avant de débrancher quelque chose.
 
-Ce dépôt contient une telle carte, telle que je l'avais en 2022 et 2023. Il est archivé : voyez-le comme une photo de cette époque, pas de ce qui tourne aujourd'hui. Il sert à qui cherche un exemple de documentation d'un labo, avec deux outils côte à côte.
+Ce dépôt contient une telle carte, telle que je l'avais en 2022 et 2023. Il est archivé : voyez-le comme une photo de cette époque, pas de ce qui tourne aujourd'hui. Pour cela, voyez [Infrastructure du site]({{< ref "/projects/notes/infrastructure/index.fr.md" >}}), où des fichiers décrivent les serveurs et les construisent aussi. Il sert à qui cherche un exemple de documentation d'un labo, avec deux outils côte à côte.
 
 ## Deux façons de dessiner la même chose
 
@@ -24,7 +24,7 @@ Ce dépôt contient une telle carte, telle que je l'avais en 2022 et 2023. Il es
 | `architecture.drawio` | Un schéma placé à la main, dans draw.io |
 | `architecture.drawio.html`, `.png` | Sa visionneuse web et son image exportée |
 
-Les schémas en texte se comparent facilement d'une version à l'autre, mais c'est l'ordinateur qui place les boîtes. Ceux dessinés à la main ont l'air voulu, mais un changement se lit mal dans Git. C4 est une convention pour dessiner des logiciels à différents niveaux de zoom : personnes, systèmes, conteneurs et les liens entre eux.
+Les schémas en texte se comparent facilement d'une version à l'autre, mais c'est l'ordinateur qui place les boîtes. Ceux dessinés à la main ont l'air voulu, mais un changement se lit mal dans Git. C4 est une convention pour dessiner des logiciels à différents niveaux de zoom : personnes, systèmes, conteneurs et les liens entre eux.
 
 ## Le chemin d'entrée
 
@@ -42,7 +42,7 @@ Cloudflare --> Visiteur: Page
 VPS -> VPS: L'admin se connecte en SSH par Teleport
 {{< /sequence >}}
 
-Cloudflare joue le rôle du portier à l'entrée. WireGuard est un tunnel privé entre deux machines. Teleport décide qui peut ouvrir un terminal à distance. Voilà ce que décrit le schéma ; je n'ai rien vérifié sur un système en marche.
+Cloudflare joue le rôle du portier à l'entrée. WireGuard est un tunnel privé entre deux machines. Teleport décide qui peut ouvrir un terminal à distance. Voilà ce que décrit le schéma ; je n'ai rien vérifié sur un système en marche.
 
 ## Un piège du format texte
 
@@ -67,17 +67,17 @@ System_Boundary(ovh, "OVH", $tags="cloud") {
 }
 ===
 1-4 | Une frontière nommée Cloud, avec le stockage de fichiers Azure à l'intérieur.
-3-4 | La propriété est écrite après la boîte de stockage. Dans cette bibliothèque, une propriété s'attache à l'élément déclaré ensuite : elle atterrit ailleurs.
+3-4 | La propriété est écrite après la boîte de stockage. Dans cette bibliothèque, une propriété s'attache à l'élément déclaré ensuite : elle atterrit ailleurs.
 8-11 | Coût, processeur, mémoire et disque, écrits avant le serveur.
 12 | Le serveur loué. Dans l'image rendue, il affiche aussi la capacité de stockage destinée à Azure.
-13-15 | Ses trois services : accès à distance, surveillance de disponibilité et mandataire inverse, le programme qui envoie chaque requête web au bon endroit.
+13-15 | Ses trois services : accès à distance, surveillance de disponibilité et mandataire inverse, le programme qui envoie chaque requête web au bon endroit.
 {{< /walk >}}
 
-L'image rendue le montre tout de suite. Azure n'affiche aucun chiffre, et le petit serveur loué annonce dix gigaoctets de stockage en plus de ses vingt :
+L'image rendue le montre tout de suite. Azure n'affiche aucun chiffre, et le petit serveur loué annonce dix gigaoctets de stockage en plus de ses vingt :
 
-![Deux morceaux du schéma rendu : une boîte Azure sans propriété et une boîte OVH VPS dont le tableau commence par Storage Capacity 10GB](images/misplaced-property.webp "Deux morceaux découpés dans l'image rendue. La première ligne du tableau du serveur appartient à la boîte de gauche.")
+![Deux morceaux du schéma rendu : une boîte Azure sans propriété et une boîte OVH VPS dont le tableau commence par Storage Capacity 10GB](images/misplaced-property.webp "Deux morceaux découpés dans l'image rendue. La première ligne du tableau du serveur appartient à la boîte de gauche.")
 
-La correction consiste à inverser deux lignes, pour que la propriété vienne avant la boîte qu'elle décrit :
+La correction consiste à inverser deux lignes, pour que la propriété vienne avant la boîte qu'elle décrit :
 
 ```plantuml
 Deployment_Node(azure, "Azure", $tags="azure") {
@@ -86,7 +86,7 @@ Deployment_Node(azure, "Azure", $tags="azure") {
 }
 ```
 
-Le texte avait l'air juste et aucune erreur n'est apparue. Seule l'image le dit : il faut lire les deux.
+Le texte avait l'air juste et aucune erreur n'est apparue. Seule l'image le dit : il faut lire les deux.
 
 ## Le dessiner soi-même
 

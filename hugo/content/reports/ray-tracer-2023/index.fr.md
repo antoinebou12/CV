@@ -1,6 +1,6 @@
 ---
-title: "Compétition de rendu : le rapport"
-description: "Rapport du cours MTI882 à l’ÉTS, automne 2023 : les fonctions ajoutées à un lanceur de rayons en C++ et CUDA, leur validation et la scène finale."
+title: "Compétition de rendu : le rapport"
+description: "Rapport du cours MTI882 à l’ÉTS, automne 2023 : les fonctions ajoutées à un lanceur de rayons en C++ et CUDA, leur validation et la scène finale."
 date: 2023-12-12
 lastmod: 2023-12-12
 build:
@@ -9,7 +9,7 @@ images:
   - images/rendu_final_4kspp.webp
 ---
 
-Équipe Genesis : Antoine Boucher et Vincent Ducros. Cours MTI882, ÉTS, automne 2023. Pour essayer les mêmes idées dans le navigateur, voyez [la démo du lanceur de rayons]({{< ref "/projects/ray-tracer" >}}).
+Équipe Genesis : Antoine Boucher et Vincent Ducros. Cours MTI882, ÉTS, automne 2023. Pour essayer les mêmes idées dans le navigateur, voyez [la démo du lanceur de rayons]({{< ref "/projects/ray-tracer" >}}).
 
 ## Inspiration
 
@@ -34,7 +34,7 @@ Un verre sert à faire la séparation entre la salle et le monde extérieur, mai
 
 ## Rendu final
 
-9 h 20 de rendu sur un Ryzen 7 7840HS :
+9 h 20 de rendu sur un Ryzen 7 7840HS :
 - path_mis
 - max_depth 16 w/ Russian Roulette
 - 4096 spp
@@ -42,7 +42,7 @@ Un verre sert à faire la séparation entre la salle et le monde extérieur, mai
 
 ![Rendu final](images/rendu_final_4kspp.webp)
 
-Rendu présenté la semaine dernière :
+Rendu présenté la semaine dernière :
 
 ~3h de rendu sur la configuration suivante
 
@@ -149,11 +149,11 @@ Notre approche s'inspire de celle présentée dans le rapport de Gingras et Lebe
 
 #### Combinaison de Matériaux
 
-La texture est en fait constituée de deux composantes :
+La texture est en fait constituée de deux composantes :
 
-- **Matériau Diffus** : Appliqué aux pixels blancs du masque,
+- **Matériau Diffus** : Appliqué aux pixels blancs du masque,
  ce matériau reflète la lumière de manière diffuse, respectant la texture de base.
-- **Matériau Transparent** : Utilisé pour les pixels noirs du masque,
+- **Matériau Transparent** : Utilisé pour les pixels noirs du masque,
  ce matériau fonctionne comme un agent de transmission,
  créant un effet de transparence en inversant la direction du rayon entrant.
  Cela simule l'effet d'un matériau "null".
@@ -177,7 +177,7 @@ Pour vérifier le bon fonctionnement, on compare une scène vide avec juste une 
 Cette fois-ci, on va plus loin en permettant à la carte d'environnement d'impacter le rendu des autres objets présents dans la scène.
 
 La carte d'environnement devient ainsi une classe à part, et hérite de Shape. Elle ressemble quasiment trait pour trait à l'implémentation de la sphère et définit un *sampler_direct* et *pdf_direct* utilisé pour le path tracer MIS.
-On définit également un matériau émissif qui possède une méthode *evaluate* toute simple : si le rayon n'arrive pas sous la surface, on évalue la texture à la position uv reçue.
+On définit également un matériau émissif qui possède une méthode *evaluate* toute simple : si le rayon n'arrive pas sous la surface, on évalue la texture à la position uv reçue.
 
 Pour pouvoir évaluer cette forme, il faut l'ajouter au ShapeGroup qui gère la scène.
 
@@ -185,7 +185,7 @@ Les résultats du sampling uniforme sont plutôt mauvais et on préfère souvent
 
 #### Implémentation finale (par importance)
 
-Pour l'échantillonnage par importance, on s'est servi du Cours 7 et de la page suivante de PBRT : https://pbr-book.org/3ed-2018/Light_Transport_I_Surface_Reflection/Sampling_Light_Sources#InfiniteAreaLights
+Pour l'échantillonnage par importance, on s'est servi du Cours 7 et de la page suivante de PBRT : https://pbr-book.org/3ed-2018/Light_Transport_I_Surface_Reflection/Sampling_Light_Sources#InfiniteAreaLights
 
 On pré-calcule avant le rendu les valeurs de CDFde la marginale (pour p(theta)) et de la conditionnelle (pour p(phi)) à partir d'une version scalaire et normalisée de la carte d'environnement. Ensuite, lorsqu'on veut échantillonner une direction, on va parcourir dans un premier temps la marginale pré-calculée pour déterminer dans quelle ligne de l'image on se trouve. On prend un échantillon aléatoire et on s'arrête au dernier index de la CDF dont la valeur est plus grand que notre échantillon. Une fois ceci fait, on peut parcourir la bonne ligne de la conditionnelle et refaire le même chose pour l'autre valeur échantillonnée.
 
@@ -199,7 +199,7 @@ On obtient ainsi un Vec2 qui nous sert d'échantillon. On fait alors la même ch
 
 #### Vérification
 
-Pour valider cette implémentation, on a d'abord vérifié que tous les matériaux utilisés habituellement supportaient ce rendu. De gauche à droite : métal lisse, métal à rugosité 0.1, conducteur rugueux avec alpha à 0.3, vitre fine, diélectrique, diffus.
+Pour valider cette implémentation, on a d'abord vérifié que tous les matériaux utilisés habituellement supportaient ce rendu. De gauche à droite : métal lisse, métal à rugosité 0.1, conducteur rugueux avec alpha à 0.3, vitre fine, diélectrique, diffus.
 
 | ![All Materials in env](images/env_all_materials.webp)  |
 |:-------------------------------------------------------:|
@@ -298,7 +298,7 @@ On voit aisément que la texture munie d'une bump map donne une impression de re
 Pour augmenter le réalisme de notre scène, nous avons décidé d'implémenter des matériaux micro-facettes.
 On voulait notamment disposé d'un matériau approchant l'aluminium brossé pour faire le rendu du piédestal tenant notre IA.
 
-On a commencé par créer une classe MicrofacetDistribution dans laquelle on a implémenté les méthodes définies dans ce papier : https://jcgt.org/published/0007/04/01/.
+On a commencé par créer une classe MicrofacetDistribution dans laquelle on a implémenté les méthodes définies dans ce papier : https://jcgt.org/published/0007/04/01/.
 
 ![Échantillonnage GGX](images/samplingggx.webp)
 
@@ -314,10 +314,10 @@ L'implémentation est proche du matériau métallique déjà codé, ici le gros 
 Cette tâche étant effectué par la classe MicrofacetDistribution, on a juste à utiliser le même style de code que dans le matériau métallique.
 Le seul point qui change est la façon dont on a défini notre eta ici. En effet, on utilise une notation complexe (eta = partie réelle, k = partie complexe) contrairement à précédemment où on avait directement les valeurs des deux milieux.
 On a fait ce choix pour pouvoir récupérer les valeurs calculées dans des banques de données de matériaux et obtenir des métaux réalistes.
-Pour utiliser cette nouvelle notation d'eta, on a implémenté la méthode de Fresnel pour les conducteurs, qui est définie par dans les formules suivantes :
+Pour utiliser cette nouvelle notation d'eta, on a implémenté la méthode de Fresnel pour les conducteurs, qui est définie par dans les formules suivantes :
 
 ![Fresnelequations](images/fresnel_equations.webp)
-(Source : https://seblagarde.wordpress.com/2013/04/29/memo-on-fresnel-equations/)
+(Source : https://seblagarde.wordpress.com/2013/04/29/memo-on-fresnel-equations/)
 
 #### Validation
 
@@ -350,7 +350,7 @@ B = 440 nm
 | ![Image du rapport, validation](images/out-z-diff.webp)   | ![Image du rapport, validation](images/out-z-hist.webp) | ![Image du rapport, validation](images/out-z-pdf.webp) |
 | *0 Degree Diff*           | *0 Degree Hist*           | *0 Degree PDF*            |
 
-Ensuite, on a fait la comparaison avec Mitsuba pour de l'aluminium :
+Ensuite, on a fait la comparaison avec Mitsuba pour de l'aluminium :
 
 | Mitsuba   | Notre   |
 |:----------------------------:|:----------------------------:|
@@ -381,14 +381,14 @@ On se sert de ce matériau pour représenter la fenêtre de notre scène, ainsi 
 
 ![Scène de sphères — miroirs, verre et caustiques](images/ray-tracing-spheres-scene.webp)
 
-Scène de test path tracing : sphères réfléchissantes et diélectriques sous éclairage rectangulaire (réflexions spéculaires, réfraction, Fresnel et caustiques sur le plan).
+Scène de test path tracing : sphères réfléchissantes et diélectriques sous éclairage rectangulaire (réflexions spéculaires, réfraction, Fresnel et caustiques sur le plan).
 
 ### Accélération GPU via CUDA
 
 Nous avons ajouté CUDA pour la lecture et la conversion gamma des images.
 Avant l'implémentation de cette libraire dans le code du ray tracer nous avons fait des tests avec celle-ci pour voir comment l'intégrer avec notre compilateur CMake et comprendre comment l'utiliser.
 
-Voilà le morceau de code rajouté dans *CMakeLists.txt* pour ajouter CUDA :
+Voilà le morceau de code rajouté dans *CMakeLists.txt* pour ajouter CUDA :
 
 ```cmake
 find_package(CUDA REQUIRED)
@@ -413,10 +413,10 @@ Pour chaque pixel de l'image, nous pouvons lire les valeurs RGB et les convertir
 
 Le GPU est excellent dans toutes les opérations vectorielles. On voit dans le graphique suivant le net avantage d'un GPU pour des tâches impliquants ces dernières
 
-![10 000 000 operation GPU vs CPU](images/cpuvsgpu.webp)
+![10 000 000 operation GPU vs CPU](images/cpuvsgpu.webp)
 
-Une image 4K contient 8 294 400 pixels et chaque pixel contient trois valeurs RGB.
-Donc pour une image en 4K nous avons 24 883 200 opérations à faire pour lire ces valeurs RGB. C'est donc un gain de temps non négligeables de se servir d'un GPU pour réaliser cette tâche.
+Une image 4K contient 8 294 400 pixels et chaque pixel contient trois valeurs RGB.
+Donc pour une image en 4K nous avons 24 883 200 opérations à faire pour lire ces valeurs RGB. C'est donc un gain de temps non négligeables de se servir d'un GPU pour réaliser cette tâche.
 
 Pour utiliser le GPU il faut utiliser le mot clé __global__.
 Pour appeler la fonction sur le GPU il faut utiliser <<< >>> pour définir le nombre de block et de thread.
@@ -439,7 +439,7 @@ Voici un graphe des temps de calcul pour nos images de texture dans notre scène
 
 ![Image du rapport, accélération gpu via cuda](images/image64.webp)
 
-On voit que l'utilisation du GPU nous a permis d'optimiser la lecture des images : on a environ un facteur 2x par rapport au CPU. Cela nous a permis d'utiliser plus de texture de haute qualité dans la scène sans avoir de problème de performance au niveau du chargement.
+On voit que l'utilisation du GPU nous a permis d'optimiser la lecture des images : on a environ un facteur 2x par rapport au CPU. Cela nous a permis d'utiliser plus de texture de haute qualité dans la scène sans avoir de problème de performance au niveau du chargement.
 
 Un autre avantage au traitement GPU est le potentiel de traiter de meilleure façon des textures HDR.
 
@@ -486,7 +486,7 @@ En utilisant une fonction de smoothstep, on crée une transition entre le centre
 
 ### Flou de Mouvement
 
-Le flou de mouvement est calculé en fonction du temps. Ici ce dernier est représenté par un nombre aléatoire entre 0 et 1, généré durant la création du rayon. L'origine de la sphère est ainsi modifiée au fil du temps selon la formule suivante :
+Le flou de mouvement est calculé en fonction du temps. Ici ce dernier est représenté par un nombre aléatoire entre 0 et 1, généré durant la création du rayon. L'origine de la sphère est ainsi modifiée au fil du temps selon la formule suivante :
 
 ```
 vec1 + (time * (vec2 - vec1));
@@ -528,7 +528,7 @@ Pour la validation, nous avons utilisé les fichiers .json fournis dans le cadre
 | Large sphere  | ![Image du rapport, validation](images/image54.webp) | ![Image du rapport, validation](images/image55.webp) |
 | Veach      | ![Image du rapport, validation](images/veachnosa.webp) | ![Image du rapport, validation](images/veachsa.webp) |
 
-On a également récupéré le PDF sortie par le programme test.exe :
+On a également récupéré le PDF sortie par le programme test.exe :
 
 | PDF No SA            | PDF SA               |
 |:-----------------------------------:|:-----------------------------:|
@@ -616,7 +616,7 @@ Le problème est que nous n'avons pas réussi à trouver les points d'intersecti
 
 Pour la carte d'environnement, on a des problèmes avec les valeurs constantes de la carte d'environnement qui peuvent parfois ruiner le rendu.
 Également, la technique d'échantillonnage marche bien pour des textures HDR. Mais lorsqu'on utilise des jpg ou des png, alors l'effet est beaucoup trop compressé pour être réaliste.
-Ici, on a perdu tout l'intérêt d'avoir un soleil dans la carte d'environnement en utilisant la même texture en png :
+Ici, on a perdu tout l'intérêt d'avoir un soleil dans la carte d'environnement en utilisant la même texture en png :
 
 ![SkyboxJPG](images/out_jpg.webp)
 

@@ -109,7 +109,11 @@ These are real and easy to learn from. The third one in the list is the hardest 
 | `%{$fg_bold[green]%}%n@%m` | `%{[green]%}%n@%m` |
 | `RPS1=&#34;${return_code}&#34;` | `RPS1=&#34;&#34;` |
 
-The written version is what bash really prints when those lines run on their own. The names `$fg_bold` and `$return_code` mean something to zsh later, but nothing to bash while it installs, so bash replaces them with nothing. The prompt then shows the word `[green]` instead of turning green. Two quotes, `&lt;&lt; &#39;EOF&#39;`, tell bash to copy the text as it is.
+The written version is what bash really prints when those lines run on their own. The names `$fg_bold` and `$return_code` mean something to zsh later, but nothing to bash while it installs, so bash replaces them with nothing. A prompt that uses this theme then shows the word `[green]` instead of turning green. Two quotes, `&lt;&lt; &#39;EOF&#39;`, tell bash to copy the text as it is. The mistake is easy to miss here, because the installer writes this theme but turns on another one, `lukerandall`.
+
+Add the quotes and watch the colour come back. Then go back to `&lt;&lt; EOF` and find another way to save it.
+
+There are at least two other ways: a backslash before each `$`, or `%F{green}`, a zsh colour code that has no `$` for bash to replace.
 
 - **Sourcing is not running.** The README says to `source` the scripts. Sourcing `install.sh` without an option shows the help and exits your shell. Sourcing `uninstall.sh` runs every removal at once.
 - **The uninstaller is drastic.** Running `uninstall.sh` removes Java, Go, Rust, cloud tools and Node, besides the editor settings. Only the Vim and tmux files are backed up.
@@ -166,6 +170,10 @@ FinBERT gives three raw scores, one per label. A function called softmax turns t
 The total of the exponentials is 10.71, and 7.39 / 10.71 is 0.69. The article is labelled positive with a score of 0.69.
 
 That score says how sure the model is about its label. It does not say how much a price will move. A sentiment label is not investment advice.
+
+Try the first two headlines below, then push the sliders until the label changes. Tick the box last: it brings back an old mistake of this project.
+
+Two labels can look the same and rest on very different numbers. That is why the service stores all three probabilities next to the label.
 
 [app/core/services/metrics.py](https://github.com/AlgoETS/AINewsTracker/blob/74a8366f5c19e352277a74381559e310e9cf959c/app/core/services/metrics.py#L107-L128)
 
@@ -517,7 +525,7 @@ The roadmap in the README lists Traefik with a subdomain per container, automati
 
 A home lab grows one machine at a time: a small rented server, a hypervisor at home (software that runs virtual machines), a storage box, a few containers. Six months later, you no longer remember what talks to what. A diagram is the map you read before you unplug something.
 
-This repository holds such a map, as I had it in 2022 and 2023. It is archived, so treat it as a picture of that time and not of what runs today. It is useful to someone who wants an example of documenting a lab, with two tools side by side.
+This repository holds such a map, as I had it in 2022 and 2023. It is archived, so treat it as a picture of that time and not of what runs today. For that, see [Website infrastructure](https://antoineboucher.info/CV/blog/projects/notes/infrastructure/), where the servers are described by files that also build them. It is useful to someone who wants an example of documenting a lab, with two tools side by side.
 
 ## Two ways to draw the same thing
 
@@ -675,7 +683,7 @@ To find a PC without typing, the app tries the streaming port on addresses of yo
 
 ## Fitting a wide picture on a small screen
 
-The stream and the screen rarely have the same shape. Imagine hanging a wide photo in a narrower frame. Fit shows the whole photo with blank bands. Fill covers the frame and trims the sides. Stretch squeezes it. Magnify looks through a window that you can move.
+The stream and the screen do not always have the same shape. Imagine hanging a wide photo in a narrower frame. Fit shows the whole photo with blank bands. Fill covers the frame and trims the sides. Stretch squeezes it. Magnify looks through a window that you can move.
 
 The renderer does this with numbers between 0 and 1 that say which part of the video to show.
 
@@ -714,7 +722,7 @@ case PresentationMode::Magnify: {
 - Lines 16-19: Pan runs from -1 to 1. It can only move the window as far as the hidden part allows.
 - Lines 20-23: The four edges of the window, ready for the graphics chip.
 
-Put numbers in and the choice becomes concrete. The top screen is 400 by 240 pixels, a 5:3 shape. A PC usually sends 16:9, which is a little wider:
+Put numbers in and the choice becomes concrete. The top screen is 400 by 240 pixels, a 5:3 shape. The ready-made 2D profiles ask the PC for that same shape, and then Fit, Fill and Stretch look alike. The choice matters when you type your own size, such as 640 by 360. That is 16:9, like most monitors, and a little wider than the screen:
 
 | View | What you get on the top screen |
 | --- | --- |
@@ -722,6 +730,10 @@ Put numbers in and the choice becomes concrete. The top screen is 400 by 240 pix
 | Fill | No bands, but about 3 percent of the picture is cut on each side |
 | Stretch | Everything, with no bands, and people look about 7 percent taller |
 | Magnify at zoom 2 | A quarter of the picture, large enough to read small text, and you drag to move around |
+
+Try each view, then change the size asked from the PC. Watch the corners and the sun.
+
+No view is right for every game. Fill suits a film. Fit is safer for a game that writes in the corners.
 
 ## One frame can be several messages
 
@@ -1203,7 +1215,7 @@ The password line is worth a look. The settings are returned as a plain list, wh
 
 ```text
 actors: Browser | Login request | Laravel Auth | Database
-Browser -&gt; Login request: Email or username and password
+Browser -&gt; Login request: Email and password
 Login request -&gt; Login request: Too many tries for this email and IP?
 Login request -&gt; Database: Records attempt, browser, system, IP
 Login request -&gt; Laravel Auth: Checks the password
@@ -1267,6 +1279,10 @@ public function ensureIsNotRateLimited(): void
 - Lines 21: Announces a lockout, so other code could send an alert.
 - Lines 23-30: Refuses with the number of seconds left to wait.
 
+Try it below. Press the first button until the answer changes, then press the one with the right password. After that, change the place, or type the same email in capitals.
+
+The counter belongs to a pair: one email and one address. So a stranger who gets locked out in a café does not lock Noah out at home. The same rule has a weak side: someone with many addresses gets five tries from each.
+
 Here is what someone sees who mistypes the password again and again, from one computer:
 
 | Try | Failures already counted | Answer |
@@ -1278,7 +1294,9 @@ Here is what someone sees who mistypes the password again and again, from one co
 
 Five tries a minute is generous for a person with a bad memory. For a program it is a wall: a list of 10,000 common passwords, which a computer could try in moments, now takes about 33 hours for a single account. The limit slows guessing down and does not stop it, which is why it works together with good password rules and a second factor.
 
-One detail: the time is stored as `last_login` even when the password turns out to be wrong. It records the last attempt, which is a different thing. The lookup also uses the email only: a sign-in by username leaves no trace, and all usernames tried from one address share one counter.
+One detail: the time is stored as `last_login` even when the password turns out to be wrong. It records the last attempt, which is a different thing.
+
+Another happens before the limiter runs. An email with no account is refused at once, with a different answer and without touching a counter. A stranger can use that to learn which emails are registered, so a real site gives the same vague answer in both cases. The form also accepts a username, but I expect that path to fail: the server always asks for an email that exists. I read this in the code and did not run it.
 
 ## Run it
 
@@ -1526,6 +1544,10 @@ The panel is in the 3D viewport sidebar, under the **Cloud** tab.
 
 A bucket has no real folders. A name such as `props/chairs/oak.obj` is one long key, and the add-on splits it on `/` to build the tree you see.
 
+Open `chairs/` below, delete its two files, and go back up one folder. Or add a line such as `lamps/desk/red.obj`.
+
+A folder is only the beginning that several names share. When the last of those names goes, so does the folder.
+
 **Refreshing and importing**
 
 ```text
@@ -1681,7 +1703,7 @@ The rest of this page says which of the two it is talking about.
 | Area | `master` | `changes` |
 | --- | --- | --- |
 | Sign in | None | Accounts with admin and user roles, admin page |
-| Print control | Start | Start, pause, resume, stop, and a waiting queue |
+| Print control | Start | Start, pause, resume, stop, and a waiting queue (through the web API only) |
 | Finding printers | Broadcast at start | Per network interface, LAN scan, add by address |
 | Camera | None | Passes the video of camera-equipped models through |
 | Extra | | Scheduled jobs, database backups, API description page, `.goo` file viewer |
@@ -1795,6 +1817,8 @@ def _start_next(pid: str):
 - Lines 13: Tells every open page what is waiting.
 - Lines 16-22: Called when the printer goes from printing to idle, it starts the oldest waiting file.
 
+The Print button on the page does not use this queue: it sends the start order right away, even if the printer is busy. Only the web API can queue a file, with `&#34;queue&#34;: true` in the request to `/api/printer/&lt;id&gt;/print`.
+
 The queue lives in memory, so restarting ChitUI empties it. A resin printer also needs a person between jobs, to remove the part and check the tank. I would not queue prints without standing next to the machine.
 
 The code decides that a print is finished with one test: the last report said &#34;printing&#34; and this one says &#34;idle&#34;.
@@ -1802,6 +1826,10 @@ The code decides that a print is finished with one test: the last report said &#
 *Diagram: Only the direct step from printing to idle moves the queue.*
 
 That short test has two surprises, as I read it. If the printer goes straight from printing to idle when you stop a print by hand, the next file starts, which is probably not what you wanted. And if it reports any other state in between, or if you stop from a pause, the queue stays still until you act.
+
+Try it. The vase is printing and two files wait behind it. Stop the vase, start over, then stop it during a pause.
+
+The queue never knows why a print ended. It only compares the last two reports, which is why stopping one part can launch the next.
 
 ## Run it
 
@@ -2764,11 +2792,15 @@ if not _is_readonly(root):
 ```
 
 - Lines 1-5: `sqlglot` parses the text as PostgreSQL. What it cannot parse is refused.
-- Lines 7-14: Exactly one statement: no second command hidden after a semicolon.
+- Lines 7-14: Only one statement may remain. This rule looks for a second command after a semicolon.
 - Lines 18-26: A `SELECT`, a `UNION` and similar, or a `WITH` around them, count as reading.
 - Lines 28-30: Anything else is turned down.
 
 After this, the code also refuses `SELECT INTO` and words such as `DROP`. That last filter is blunt: a search for the text &#34;create&#34; is refused too. The portal&#39;s own read-only permissions remain the real barrier.
+
+Try the examples in order, then write your own query. The last example is a harmless one.
+
+Each rule catches something the previous ones let through, and the last one pays for its caution by refusing a shop&#39;s name.
 
 ## The Montréal dashboard
 
@@ -3447,6 +3479,10 @@ Renpho client --&gt; Home Assistant: Values for each sensor
 
 The session key works like a coat check ticket. You show your password once, get a ticket, and show the ticket afterwards. When Renpho answers that the ticket is no longer good (status `40302`), the client signs in again and retries.
 
+Try the timer. You weigh yourself at 7:08, take off your shoes and weigh yourself again a minute later. Change the delay and watch which numbers arrive.
+
+The integration keeps only the newest weigh-in of each answer, so two of them between two rounds become one. A short delay catches both and is on time, but it asks thousands of times a day for something that changes once.
+
 ## The parts
 
 *Diagram: One client class does all the talking to Renpho. The web explorer is a separate program with its own copy of that logic.*
@@ -3547,7 +3583,7 @@ sensor:
   platform: renpho
 ```
 
-These steps come from the README and the code; I did not run them for this page. `!secret` is standard Home Assistant: the password goes in `secrets.yaml`, not in the main file. Choose a delay of several minutes. The README warns that asking too often can get you blocked.
+These steps come from the README and the code; I did not run them for this page. `!secret` is standard Home Assistant: the password goes in `secrets.yaml`, not in the main file. Choose a delay of several minutes. The setup screen proposes 60 seconds, the README&#39;s example uses 600, and the code sets no minimum. The README warns that asking too often can get you blocked.
 
 ## Access and privacy
 
@@ -3806,7 +3842,7 @@ IPC_TOOLKIT_HOST_DEVICE T barrier_first_derivative(const T d, const T dhat)
 
 Friction is limited by how hard two things press together. With a coefficient `mu = 0.5` and a contact force of 10 N, sliding is resisted by up to 5 N.
 
-Wood does not resist the same way along the grain and across it. The model I added gives each contact two coefficients, one per direction on the surface, and blends them with an ellipse: split the direction of sliding into its two parts, multiply each part by its own coefficient, and measure the length of the result. Take static coefficients of 0.8 and 0.4, as in the library&#39;s example, and a contact force of 10 N.
+Wood does not resist the same way along the grain and across it. The model I added gives each contact two coefficients, one per direction on the surface, and blends them with an ellipse. Split the direction of sliding into its two parts, multiply each part by its own coefficient, and measure the length of the result. Take static coefficients of 0.8 and 0.4, as in the library&#39;s example, and a contact force of 10 N.
 
 | Direction of sliding | Effective coefficient | Most resistance |
 | --- | --- | --- |
@@ -4038,6 +4074,10 @@ I followed it through the code by hand, without running the theme:
 | A school from 2018 to 2021 | `2021` and `2018` | 2021 2018, in my copy&#39;s order |
 
 A date with only a year, such as `2021`, still works: no month is found, so the page prints the year alone.
+
+Now fill it in yourself. Empty the first award and keep the second, or write a date in words.
+
+The checks are not the same everywhere. For jobs and volunteering, the code counts the entries. For awards, education, skills and most other lists, it looks at the first entry only, so one blank line at the top hides the whole section. If a section is missing from your page, look there first.
 
 The same idea repeats for volunteering, education, awards and publications. It costs some repeated code, and it keeps the template easy to read for someone who only wants to change the look.
 
@@ -5091,6 +5131,12 @@ return self._submit(
 - Lines 21-22: Only limit and stop orders carry a price. A market order must not send one.
 - Lines 24-27: Sends the finished order to the trading address and returns the status it gives back.
 
+### Limit or stop?
+
+Those two words are easy to mix up. Keep the same price, switch from one to the other, and move the share.
+
+For a purchase, a limit waits for the share to fall to your price, and a stop waits for it to climb there. In the message the two orders differ by one word. Mix them up and you buy at the wrong moment.
+
 ## What comes back
 
 A page made for people gives back text made for people, and the library passes most of it on as it is. `get_price(&#34;AAPL&#34;)` returns the sentence `AAPL : $137.00`, not the number 137. The two strategy notebooks in the repository need a regular expression to dig the number out again.
@@ -5105,7 +5151,7 @@ A line of the portfolio looks like this, with the example written in the code:
 
 You can check it by hand: 200 × 160.25 = 32,050. A script has to remove the word, the dollar sign and the comma first. A client meant for scripts serves its callers better by returning a number.
 
-Two mistakes are easy to meet. The `portfolio_allocation` list always comes back empty, because the code clears the variable just before reading it. And the notebooks call `short_sell` and `cover_short`, while the library names them `short` and `cover`.
+Three mistakes are easy to meet. The `portfolio_allocation` list always comes back empty, because the code clears the variable just before reading it. And the notebooks call `short_sell` and `cover_short`, while the library names them `short` and `cover`. The third is the worst, because nothing fails: on `MarketWatchGame`, `game.buy(&#34;AAPL&#34;, 100, &#34;limit&#34;, price=130)` sends a market order. The class passes the word &#34;limit&#34; where `buy()` expects the duration, so the order type stays at its default and the price is dropped.
 
 ## Install and run
 
@@ -5406,6 +5452,10 @@ Then correct the folders in the settings of each program, since the old names ar
 | Radarr | Library | `/movies` | `/data/complete/movies` |
 
 Both must use the same name for the same folder, because Deluge tells Radarr where a file is and Radarr takes it at its word. The price is that each program can now see everything under `ROOT`, the other services&#39; settings included. I have not tested this change on this project. Try it with one small file first.
+
+Here is the same film with both arrangements. Pick one, then delete one of the two names and watch the disk.
+
+With a link, deleting a file can free nothing at all, because the space comes back only with the last name. If a disk stays full after a cleanup, look for the other name.
 
 ## Watching the machine
 
@@ -6200,6 +6250,10 @@ The unit counts in motor steps, not in degrees. This model turns by about 0.051 
 
 This explains the two ways of driving it. The arrows are for fine aim: turning 45 degrees with them takes about 175 presses. For anything bigger, you type the position.
 
+Try both. Press ▶ a few times, then send 875 with OK. After that, press an arrow again, and compare the ▲ button with the up key if you have a keyboard.
+
+The program keeps only the last number it asked for. Type a position and that number becomes text, so the arrows stop working until Reset. Ask for 1600 and the program believes it, whatever the unit did.
+
 ## The arrow keys
 
 An &#34;event filter&#34; lets a program look at every key press before the normal widgets do.
@@ -6349,6 +6403,10 @@ Three defaults deserve a look before you press Run:
 - **Gravity.** The 9.81 is on the Y axis, while up is Z in Blender. Check that things fall the way you expect.
 - **Friction.** It starts at zero, so everything slides like ice.
 
+Fill in the panel yourself. Choose Steel in the list and watch the stiffness jump, then give the cube and the floor the same material.
+
+Every choice ends up as a line you can read before you wait for a long computation. That is the quickest way to catch a cube of soft steel or a gravity that pulls sideways.
+
 ## One run, start to finish
 
 **From selected objects to animation**
@@ -6478,6 +6536,7 @@ Then zip the `polyfem` folder and install it through **Edit &gt; Preferences &gt
 ## Limits
 
 - The README lists crashes with complex geometry and mesh export edge cases as known issues.
+- Two objects with exactly the same material numbers share one entry in the file, but the second shape keeps its own number, which then points to nothing.
 - FBX and glTF appear in the export menu, but the operator refuses them.
 - The OBJ export passes Blender an option that belongs to the STL exporter (`ascii_format`), so I expect it to fail. STL is the safer choice.
 - Creating the JSON exports every object twice, once beside the file and once in `exported_meshes`. TetWild also runs twice, which you will feel on a large mesh.
@@ -7991,6 +8050,10 @@ int switch_platform_run_main_on_game_thread(SwitchPlatformMainFn entry, int argc
 
 The New 3DS package failed to start graphics on real hardware while emulators ran it fine. The cause was a description file that asked for the old console&#39;s 64 MB. The game&#39;s own code and data filled almost all of it. Asking for the New 3DS 124 MB mode fixed it, and a test now guards that setting. Emulators ignore it, which is why only a real console showed the problem.
 
+The package below fails as it did then. Find out who would have told you it was fine, then make it start on the real console.
+
+Two settings had to be right, and neither is in the game&#39;s code: how much memory the package asks for, and how much of it the stack may use.
+
 ## Install and build
 
 On a Switch that already runs homebrew, the install guide says: extract the release ZIP to the root of the SD card, add your ROM as `switch/sm64coopdx/baserom.us.z64`, and start the Homebrew Menu in full application mode.
@@ -8389,7 +8452,7 @@ The code grew past the name. The same application also lists and controls Docker
 | Auth (`/auth`) | `POST /signin`, `POST /signup`, `POST /signup/admin` | Public; the last one needs an admin |
 | Files (`/files`) | `POST /documents`, `GET /{id}` | Upload: moderator or admin. Download: any role |
 | User (`/user`) | `GET /{id}/page`, `/profile`, `/mod`, `/admin` | Varies per endpoint |
-| Docker (`/containers`) | ping, list, create, start, stop, restart, rename | Admin, see the role bug below |
+| Docker (`/containers`) | ping, list, create, start, stop, restart, rename | Ping: any signed-in user. The rest: admin, see the role bug below |
 | Caddy (`/caddy`) | `GET /ping` | Any signed-in user |
 | SSH (`/ssh`) | `POST /cli` | Admin |
 
@@ -8502,6 +8565,10 @@ user.roles = roles
 - Lines 12-17: Any other word gives the ordinary user role.
 - Lines 19: The admin role is not reachable here; it has its own endpoint that requires an admin.
 
+Below, you write the request. It starts by asking for `admin`. Then try `mod`, and finally switch on the fix.
+
+The word that sounds dangerous does nothing, and the short one next to it opens the door. Both come from the visitor, and that is the real fault: the list should not be read at all. The empty list shows the opposite problem, an account that exists and can do almost nothing.
+
 ## Run it
 
 You need Java 11, MongoDB and an S3-compatible store. The Compose file in the repository is empty, so start the two services yourself, then put the same name and password in the application&#39;s settings. I did not run these commands.
@@ -8601,6 +8668,10 @@ The default server is Cloudflare&#39;s speed test. It sees your public address, 
 ## Eight samples, three different stories
 
 One measurement lies easily. Suppose the eight round trips take 20, 22, 21, 60, 23, 22, 21 and 22 ms. The average is about 26 ms, pulled up by one bad probe. The median is 22 ms, which is what you usually get. The 95th percentile is about 47 ms: how bad the slow end is. Jitter, the average change from one probe to the next, is about 12 ms.
+
+Drag a bar up or down, or use the arrow keys. Can you make the median lie?
+
+One slow answer out of eight moves the average and leaves the median alone. It takes four to move the median. The app&#39;s history graph keeps only the median, so a short hiccup shows up in P95 and jitter, not on the graph.
 
 [include/switch_wifi/core/metrics.hpp](https://github.com/antoinebou12/switch-wifi/blob/8ff883f6925c37b14b9683f8b933a9403654d08d/include/switch_wifi/core/metrics.hpp#L187-L213)
 
@@ -8965,7 +9036,11 @@ To see it, I invented a share that stays near 100 for 40 bars, loses 2 a bar for
 | `mac` | Sell signal at 97.5, as the fall begins | 82.5 | 12 bars after |
 | `ema` | Sells at 97.5, as the fall begins | 84.5 | 15 bars after |
 
-No row wins in general. Had the fall gone on, the first two rules would have been buying into it. Had it stopped after three bars, the last two would have sold for nothing. Choosing an indicator is choosing which of these mistakes you prefer.
+No row wins in general. Had the fall gone on, the Bollinger rule would have held its purchase all the way down. The RSI rule needs a small rebound first, so a false one is enough to trap it. Had the fall stopped after three bars, the last two rules would have sold during the dip and bought back higher. Choosing an indicator is choosing which of these mistakes you prefer.
+
+Here are the RSI and the averages on that share. Move forward one bar at a time and decide which one you believe before the future shows up. Then change the price.
+
+The recovery and the false recovery are identical up to bar 62. On that day no rule, and no reader, can tell them apart.
 
 The crossover has a version you can move with sliders, on simulated prices, on the [BatchBacktesting page](https://antoineboucher.info/CV/blog/projects/notes/batchbacktesting/#reading-a-strategy).
 
@@ -9182,7 +9257,13 @@ TMD -&gt; NumPy array: Reads or copies the heights
 
 *Diagram: Every feature starts from the same height grid, so the file format is handled in one place.*
 
-Besides reading, the package draws heat maps, profiles and 3D surfaces; derives normal, displacement and ambient occlusion maps; writes STL, OBJ, PLY, glTF and USD meshes; applies a surface to a template model at its real scale; and looks for pits, peaks and scratches.
+Besides reading, the package can:
+
+- draw heat maps, profiles and 3D surfaces
+- derive normal, displacement and ambient occlusion maps
+- write STL, OBJ, PLY, glTF and USD meshes
+- apply a surface to a template model at its real scale
+- look for pits, peaks and scratches
 
 ![Matplotlib 3D surface of a 200 by 200 height map with normalised heights](https://antoineboucher.info/CV/blog/projects/notes/truemapdata/images/readme-3d-surface.png &#34;README example: a 3D surface of a 200 × 200 height map with normalised heights.&#34;)
 

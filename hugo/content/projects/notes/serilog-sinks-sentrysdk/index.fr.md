@@ -1,5 +1,5 @@
 ---
-title: "Serilog.Sinks.SentrySDK : envoyer les journaux .NET à Sentry"
+title: "Serilog.Sinks.SentrySDK : envoyer les journaux .NET à Sentry"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
 description: "Un puits Serilog qui envoie vos journaux et vos exceptions .NET à Sentry, pour les développeurs qui journalisent déjà avec Serilog."
@@ -15,7 +15,7 @@ aliases:
 
 Serilog est une bibliothèque de journalisation populaire en .NET. Au lieu d'écrire des phrases, on écrit des gabarits comme `"Order {OrderId} failed"`, et les valeurs restent à part pour qu'on puisse les chercher. Sentry est un service qui recueille les erreurs des applications en marche et vous en avise.
 
-Un puits (« sink ») est, chez Serilog, une destination : un fichier, la console, ou ici Sentry. Avec celui-ci, le code qui appelle déjà `log.Error(...)` ne change pas. On ajoute une ligne à la configuration du journal, et les erreurs arrivent dans le projet Sentry. Il part du puits communautaire [serilog-contrib/serilog-sinks-sentry](https://github.com/serilog-contrib/serilog-sinks-sentry), et il initialise lui-même le SDK de Sentry.
+Un puits (« sink ») est, chez Serilog, une destination : un fichier, la console, ou ici Sentry. Avec celui-ci, le code qui appelle déjà `log.Error(...)` ne change pas. On ajoute une ligne à la configuration du journal, et les erreurs arrivent dans le projet Sentry. Il part du puits communautaire [serilog-contrib/serilog-sinks-sentry](https://github.com/serilog-contrib/serilog-sinks-sentry), et il initialise lui-même le SDK de Sentry.
 
 ## Ce qu'il fait
 
@@ -28,7 +28,7 @@ Un puits (« sink ») est, chez Serilog, une destination : un fichier, la consol
 | Une transaction et une étendue par journal | Actif par défaut. Voir les limites plus bas |
 | Détails de la requête HTTP avec ASP.NET Core | L'intergiciel les joint, mais le puits n'en fait pas des données de requête Sentry |
 
-Il se divise en deux : le puits, et un compagnon `AspNetCore` pour les applications web. Les deux existent pour .NET 6 et .NET 10, et des paquets terminés par `.6` et `.10` permettent de n'en prendre qu'un.
+Il se divise en deux : le puits, et un compagnon `AspNetCore` pour les applications web. Les deux existent pour .NET 6 et .NET 10, et des paquets terminés par `.6` et `.10` permettent de n'en prendre qu'un.
 
 ## D'une ligne de journal à Sentry
 
@@ -45,7 +45,7 @@ SDK Sentry -> SDK Sentry: Exécute `beforeSend`
 SDK Sentry --> Votre code: Continue ; l'envoi se fait en arrière-plan
 {{< /sequence >}}
 
-Une portée est un aide-mémoire collé que Sentry lit quand il enregistre un événement. Le puits écrit sur un aide-mémoire neuf, enregistre l'événement, puis le jette : les détails d'un journal ne débordent pas sur le suivant.
+Une portée est un aide-mémoire collé que Sentry lit quand il enregistre un événement. Le puits écrit sur un aide-mémoire neuf, enregistre l'événement, puis le jette : les détails d'un journal ne débordent pas sur le suivant.
 
 ## Comment c'est construit
 
@@ -57,7 +57,7 @@ Une portée est un aide-mémoire collé que Sentry lit quand il enregistre un é
 
 ## La traduction, ligne par ligne
 
-Voici la fin de la méthode utilisée quand le traçage est désactivé. Elle montre toute l'idée d'un puits : prendre un événement structuré, répartir ses parties dans les champs de Sentry, puis capturer.
+Voici la fin de la méthode utilisée quand le traçage est désactivé. Elle montre toute l'idée d'un puits : prendre un événement structuré, répartir ses parties dans les champs de Sentry, puis capturer.
 
 {{< walk lang="csharp" file="src/Serilog.Sinks.SentrySDK/SentrySink.cs" url="https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/blob/d0b5c252b942f61f097feccef10ac2d2b43aad7b/src/Serilog.Sinks.SentrySDK/SentrySink.cs#L485-L511" >}}
     scope.SetExtras(ExceptionDataToScopeExtrasDictionary(logEvent.Exception?.Data));
@@ -92,7 +92,7 @@ Voici la fin de la méthode utilisée quand le traçage est désactivé. Elle mo
 3-7 | Les valeurs nommées dans le gabarit, comme `{OrderId}`, sont aussi ajoutées aux extras, sauf celles listées comme étiquettes.
 9-16 | Un fil d'Ariane garde le gabarit et ses valeurs comme une étape du parcours.
 18-21 | Sans exception, Sentry reçoit le gabarit et non la phrase remplie. Les valeurs voyagent dans les extras.
-24-25 | Avec une exception, la pile d'appels compte. L'étiquette `exception_type` est ajoutée après la capture : elle n'atteint pas cet événement.
+24-25 | Avec une exception, la pile d'appels compte. L'étiquette `exception_type` est ajoutée après la capture : elle n'atteint pas cet événement.
 {{< /walk >}}
 
 ### Essayer la traduction {#try}
@@ -101,7 +101,7 @@ Remplacez 512 par un autre nombre et comparez les deux côtés. Réglez ensuite 
 
 {{< try "logevent" >}}
 
-Le message de droite garde ses accolades. C'est voulu : Sentry regroupe les événements qui ont le même message. Mille commandes refusées deviennent un seul problème avec mille occurrences, et le numéro de commande reste un champ à filtrer.
+Le message de droite garde ses accolades. C'est voulu : Sentry regroupe les événements qui ont le même message. Mille commandes refusées deviennent un seul problème avec mille occurrences, et le numéro de commande reste un champ à filtrer.
 
 ## Installer et lancer
 
@@ -117,7 +117,7 @@ var log = new LoggerConfiguration()
 log.Error("This error goes to Sentry.");
 ```
 
-Le DSN est l'adresse et la clé de votre projet Sentry. Ces lignes suivent le README ; je ne les ai pas compilées pour cette page. Les mêmes réglages peuvent aller dans la section `Serilog` de `appsettings.json`.
+Le DSN est l'adresse et la clé de votre projet Sentry. Ces lignes suivent le README ; je ne les ai pas compilées pour cette page. Les mêmes réglages peuvent aller dans la section `Serilog` de `appsettings.json`.
 
 Par défaut, le puits transmet `Information` et plus. Le README dit que seules les erreurs sont capturées par défaut, mais le code passe `Information` ; réglez `restrictedToMinimumLevel: "Error"` si vous ne voulez que les erreurs.
 
@@ -140,7 +140,7 @@ Le puits appelle lui-même `SentrySdk.Init`. N'initialisez pas aussi le SDK aill
 
 Elles viennent de la lecture du code, pas d'un essai avec Sentry.
 
-- Avec le traçage actif, chaque événement reçoit une empreinte faite du gabarit et de l'identifiant de la nouvelle étendue. Cet identifiant change à chaque fois : Sentry verrait les répétitions d'une même erreur comme des problèmes distincts. Désactiver le traçage évite cela.
+- Avec le traçage actif, chaque événement reçoit une empreinte faite du gabarit et de l'identifiant de la nouvelle étendue. Cet identifiant change à chaque fois : Sentry verrait les répétitions d'une même erreur comme des problèmes distincts. Désactiver le traçage évite cela.
 - Une transaction par ligne de journal épuise vite le quota de performance d'un service occupé.
 - L'intergiciel ASP.NET joint la requête comme une propriété nommée `SinkHttpContext`. Le puits n'a pas de code qui la relit vers les champs de requête et d'utilisateur de Sentry, même si des classes fabriques existent pour cela.
 - Chaque nom du gabarit a besoin d'exactement une valeur. S'il en manque une, ou si le même nom revient deux fois sans être une étiquette, le code qui bâtit les extras lève une exception, et cet événement n'est pas capturé. Les autres puits de Serilog écrivent quand même la ligne.

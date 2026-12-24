@@ -15,7 +15,7 @@ tags:
 show_hero: false
 ---
 
-Je pourrais supprimer aujourd’hui le serveur placé devant ce site et le retrouver avec une seule commande. Il est décrit dans une poignée de fichiers texte : quelle machine louer, quoi y installer, et quel site répond à quel nom. C’est ce qu’on appelle l’infrastructure en tant que code. Voici comment les pièces s’assemblent, puis une petite version à lancer sur votre ordinateur, sans rien louer.
+Je pourrais supprimer aujourd’hui le serveur placé devant ce site et le retrouver avec une seule commande. Il est décrit dans une poignée de fichiers texte : quelle machine louer, quoi y installer, et quel site répond à quel nom. C’est ce qu’on appelle l’infrastructure en tant que code. Voici comment les pièces s’assemblent, puis une petite version à lancer sur votre ordinateur, sans rien louer.
 
 <!--more-->
 
@@ -26,7 +26,7 @@ Vous venez de faire ce trajet. Votre navigateur a demandé cette page, et la dem
 {{< diagram "article-architecture" "Le trajet d’une visite. Caddy est la seule pièce dont je dois m’occuper." >}}
 
 1. **Cloudflare** sait quelle adresse se cache derrière le nom du site. Il répond en premier, donc les visiteurs ne voient jamais l’adresse de mon serveur.
-2. **Caddy** tourne sur un petit serveur que je loue. Il travaille comme la réception d’un immeuble : il lit le nom demandé et vous envoie à la bonne porte.
+2. **Caddy** tourne sur un petit serveur que je loue. Il travaille comme la réception d’un immeuble : il lit le nom demandé et vous envoie à la bonne porte.
 3. **GitHub Pages** garde ce site et le blogue. Caddy va y chercher la page et vous la remet. D’autres noms mènent à mes applications privées.
 
 Vous pouvez voir ce trajet dans un terminal. Demandez les en-têtes de la page d’accueil, ces notes qu’un serveur joint à sa réponse. Sous Windows, écrivez `curl.exe`.
@@ -35,7 +35,7 @@ Vous pouvez voir ce trajet dans un terminal. Demandez les en-têtes de la page d
 curl -I https://antoineboucher.info/
 ```
 
-Parmi les lignes reçues, ces trois-là nomment chaque arrêt :
+Parmi les lignes reçues, ces trois-là nomment chaque arrêt :
 
 ```text
 server: cloudflare
@@ -49,9 +49,9 @@ Chaque outil répond à une question et laisse les autres tranquilles.
 
 | Question | Qui répond | Quand il travaille |
 | --- | --- | --- |
-| Qu’est-ce qui doit exister ? | Terraform | Quand il n’y a pas encore de serveur |
-| Qu’est-ce qui doit y être installé ? | Ansible | À chaque déploiement |
-| Qui va où ? | Caddy | Tout le temps |
+| Qu’est-ce qui doit exister ? | Terraform | Quand il n’y a pas encore de serveur |
+| Qu’est-ce qui doit y être installé ? | Ansible | À chaque déploiement |
+| Qui va où ? | Caddy | Tout le temps |
 
 Les fichiers ci-dessous sont raccourcis, avec des noms inventés. La forme est celle que j’utilise.
 
@@ -75,8 +75,8 @@ resource "cloudflare_record" "everything" {
   proxied = true
 }
 ===
-1-6 | Une petite machine : un processeur et un gigaoctet de mémoire. C’est bien assez pour transmettre des demandes.
-10 | L’étoile veut dire « n’importe quel nom devant le domaine ». Un nouveau site ne demande aucun nouvel enregistrement.
+1-6 | Une petite machine : un processeur et un gigaoctet de mémoire. C’est bien assez pour transmettre des demandes.
+10 | L’étoile veut dire « n’importe quel nom devant le domaine ». Un nouveau site ne demande aucun nouvel enregistrement.
 12 | Personne ne tape l’adresse. Terraform la lit sur le serveur qu’il vient de créer, donc le nom suit toujours la machine.
 13 | Le trafic passe par Cloudflare, qui garde l’adresse hors de vue.
 {{< /walk >}}
@@ -105,7 +105,7 @@ Un serveur neuf est vide. Ansible s’y connecte et le compare à une liste. Si 
     - name: Reload Caddy
       ansible.builtin.command: docker exec caddy caddy reload --config /etc/caddy/Caddyfile
 ===
-4-8 | Chaque tâche décrit un état : « est installé », et non « installer ».
+4-8 | Chaque tâche décrit un état : « est installé », et non « installer ».
 10-14 | Le fichier n’est copié que s’il diffère. C’est seulement alors qu’Ansible appelle la dernière étape.
 16-18 | Caddy prend le nouveau fichier sans couper les visites en cours. Mes fichiers arrêtent encore Caddy puis le redémarrent, une courte interruption que je veux éliminer.
 {{< /walk >}}
@@ -133,7 +133,7 @@ Avec l’étoile du premier fichier, ajouter un site revient à ajouter un bloc 
 
 ## Une commande, dans le bon ordre
 
-Trois outils dans le bon ordre, c’est encore une chose à retenir. Un court script s’en charge. Il commence par une question : le serveur répond-il ?
+Trois outils dans le bon ordre, c’est encore une chose à retenir. Un court script s’en charge. Il commence par une question : le serveur répond-il ?
 
 {{< diagram "article-deployment" "Tout part des fichiers. Les traits pleins sont ce que j’utilise aujourd’hui. Le trait en tirets est prêt, mais pas encore activé." >}}
 
@@ -147,11 +147,11 @@ Essayez les quatre situations. Faites ensuite une faute dans le fichier, et voye
 
 Les fichiers vivent dans un dépôt GitHub privé, avec trois flux de travail. Un flux de travail est une liste d’étapes que GitHub exécute sur une machine prêtée pour quelques minutes.
 
-- **Vérifier** : à chaque envoi, chercher des fautes dans les fichiers.
-- **Déployer** : quand la liste des sites change sur la branche principale, ou quand j’appuie sur un bouton, lancer la même commande que sur mon ordinateur.
-- **Créer ou supprimer le serveur** : seulement avec un bouton.
+- **Vérifier** : à chaque envoi, chercher des fautes dans les fichiers.
+- **Déployer** : quand la liste des sites change sur la branche principale, ou quand j’appuie sur un bouton, lancer la même commande que sur mon ordinateur.
+- **Créer ou supprimer le serveur** : seulement avec un bouton.
 
-Raccourci, le flux de déploiement ressemble à ceci :
+Raccourci, le flux de déploiement ressemble à ceci :
 
 {{< walk lang="yaml" file="deploy.yml, raccourci" >}}
 on:
@@ -180,7 +180,7 @@ Ils sont écrits, mais à ce jour GitHub n’en montre aucune exécution. Je dé
 
 Terraform tient un carnet de ce qu’il a créé, appelé **l’état**. Le mien est un fichier sur mon ordinateur. La machine que GitHub prête démarre vide et s’efface à la fin. Sans le carnet, elle croit que rien n’existe et commanderait un deuxième serveur.
 
-La solution est de garder le carnet à un endroit que les deux peuvent lire, avec un verrou pour qu’un seul y écrive à la fois. HashiCorp, qui fait Terraform, offre un tel endroit :
+La solution est de garder le carnet à un endroit que les deux peuvent lire, avec un verrou pour qu’un seul y écrive à la fois. HashiCorp, qui fait Terraform, offre un tel endroit :
 
 ```hcl
 terraform {
@@ -197,11 +197,11 @@ C’est la prochaine étape chez moi. Les flux de travail viendront après, une 
 
 ## Essayez sur votre ordinateur
 
-Il vous faut [Docker](https://docs.docker.com/get-started/get-docker/), et rien d’autre. Aucun compte, aucun domaine, aucune facture. Caddy joue ici tous les rôles : la réception, et deux petits sites derrière elle.
+Il vous faut [Docker](https://docs.docker.com/get-started/get-docker/), et rien d’autre. Aucun compte, aucun domaine, aucune facture. Caddy joue ici tous les rôles : la réception, et deux petits sites derrière elle.
 
 Créez un dossier avec ces deux fichiers.
 
-`compose.yaml` dit ce qui doit exister :
+`compose.yaml` dit ce qui doit exister :
 
 ```yaml
 services:
@@ -218,7 +218,7 @@ services:
     command: caddy respond --listen :80 "Hello from my notes"
 ```
 
-`caddy/Caddyfile` dit qui va où :
+`caddy/Caddyfile` dit qui va où :
 
 ```text
 http://blog.localhost {
@@ -230,7 +230,7 @@ http://notes.localhost {
 }
 ```
 
-Démarrez le tout :
+Démarrez le tout :
 
 ```bash
 docker compose up -d
@@ -240,7 +240,7 @@ Ouvrez `http://blog.localhost:8080`, puis `http://notes.localhost:8080`. Même m
 
 Maintenant, jouez avec.
 
-**Ajoutez un site.** Copiez un bloc, nommez-le `http://hello.localhost`, dirigez-le vers `blog:80`, puis vérifiez et rechargez :
+**Ajoutez un site.** Copiez un bloc, nommez-le `http://hello.localhost`, dirigez-le vers `blog:80`, puis vérifiez et rechargez :
 
 ```bash
 docker compose exec caddy caddy validate --config Caddyfile
@@ -249,7 +249,7 @@ docker compose exec caddy caddy reload --config Caddyfile
 
 **Cassez-le.** Retirez une accolade fermante et relancez la première commande. Elle dit ce qui ne va pas, et vos sites répondent encore, parce que le Caddy en marche n’a pas lu le fichier.
 
-**Détruisez-le.** Supprimez tout, puis ramenez-le :
+**Détruisez-le.** Supprimez tout, puis ramenez-le :
 
 ```bash
 docker compose down
@@ -260,13 +260,13 @@ Le troisième essai est tout le propos de l’article. Ce que vous avez supprim�
 
 ## Ce qui reste hors des fichiers
 
-Une description qu’on peut partager ne contient aucun secret. Avant de mettre la vôtre sur GitHub :
+Une description qu’on peut partager ne contient aucun secret. Avant de mettre la vôtre sur GitHub :
 
 | Quoi | Où le mettre |
 | --- | --- |
 | Clés et mots de passe | Un fichier que Git ignore, et les secrets de GitHub |
-| L’état de Terraform | Jamais dans Git : il peut contenir des mots de passe en clair |
+| L’état de Terraform | Jamais dans Git : il peut contenir des mots de passe en clair |
 | La vraie adresse du serveur | Dans l’état. Les fichiers ne font qu’y renvoyer |
 | Une clé déjà passée par Git | Remplacez-la. Effacer la ligne la laisse dans l’historique |
 
-Mon propre dépôt reste privé, d’où les exemples raccourcis. La [page du projet]({{< ref "/projects/notes/infrastructure/index.fr.md" >}}) détaille chaque partie : ce qui tourne sur le serveur, les commandes, les permissions nécessaires et les limites.
+Mon propre dépôt reste privé, d’où les exemples raccourcis. La [page du projet]({{< ref "/projects/notes/infrastructure/index.fr.md" >}}) détaille chaque partie : ce qui tourne sur le serveur, les commandes, les permissions nécessaires et les limites.

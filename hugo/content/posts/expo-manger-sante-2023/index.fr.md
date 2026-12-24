@@ -3,7 +3,7 @@ post_kind: conference
 title: "Deux jours à vendre des olives à l'Expo Manger Santé 2023"
 date: 2023-03-18T12:00:00-04:00
 lastmod: 2026-12-24T12:00:00-05:00
-description: "Deux jours derrière un kiosque d'olives au salon montréalais de l'alimentation santé, en mars 2023 : 300 $ de ventes et un nouveau déjeuner."
+description: "Deux jours derrière un kiosque d'olives au salon montréalais de l'alimentation santé, en mars 2023 : 300 $ de ventes et un nouveau déjeuner."
 translationKey: expo-manger-sante-2023
 topic: maker
 tags:
@@ -14,7 +14,7 @@ tags:
 images:
   - images/olive-kiosk.jpg
 image_alt: "Antoine Boucher, souriant, les bras croisés, à un kiosque d'olives, avec des étagères de sachets derrière lui"
-image_caption: "Au kiosque. Photo : OS7Media."
+image_caption: "Au kiosque. Photo : OS7Media."
 ---
 
 En mars 2023, j'ai laissé le clavier à la maison et j'ai vendu des olives. L'Expo Manger Santé et Vivre Vert est le grand salon montréalais de l'alimentation santé et des produits écologiques. Il se tenait cette année-là du 17 au 19 mars au Palais des congrès, et j'y ai travaillé deux jours derrière un kiosque.
@@ -23,9 +23,9 @@ En mars 2023, j'ai laissé le clavier à la maison et j'ai vendu des olives. L'E
 
 ## Derrière le kiosque
 
-J'aimais déjà les olives, ce qui aide, parce que le travail consiste à en parler : leur goût riche et salé, et leurs bienfaits pour la santé. Le meilleur, c'étaient les histoires qui revenaient de l'autre côté de la table, racontées par des gens qui les aiment autant que moi.
+J'aimais déjà les olives, ce qui aide, parce que le travail consiste à en parler : leur goût riche et salé, et leurs bienfaits pour la santé. Le meilleur, c'étaient les histoires qui revenaient de l'autre côté de la table, racontées par des gens qui les aiment autant que moi.
 
-Au bout de deux jours, le total était de 300 $. Pas de quoi changer de carrière, mais une belle pause de mes conversations avec des ordinateurs.
+Au bout de deux jours, le total était de 300 $. Pas de quoi changer de carrière, mais une belle pause de mes conversations avec des ordinateurs.
 
 ## Les voisins
 

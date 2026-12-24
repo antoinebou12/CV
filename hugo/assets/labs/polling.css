@@ -1,0 +1,4 @@
+[data-lab="polling"] .ask { stroke: var(--lab-c); stroke-width: 2; }
+[data-lab="polling"] .late { stroke: var(--lab-a); stroke-width: 2; stroke-dasharray: 2 5; }
+[data-lab="polling"] .missed { fill: none; stroke: var(--lab-a); stroke-width: 2.5; stroke-dasharray: 3 3; }
+[data-lab="polling"] .demo-say { min-height: 5.1em; }

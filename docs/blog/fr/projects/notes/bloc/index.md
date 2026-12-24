@@ -1,4 +1,4 @@
-# bloc : le stockage infonuagique dans la barre latérale de Blender
+# bloc : le stockage infonuagique dans la barre latérale de Blender
 
 > Une extension Blender pour lister, envoyer, télécharger et importer des fichiers d'Amazon S3 ou d'un serveur MinIO sans quitter la vue 3D.
 
@@ -18,7 +18,7 @@
 
 ## Pourquoi ce projet
 
-Les artistes qui partagent des modèles se passent souvent les fichiers à la main : télécharger d'une page web, retrouver le fichier, l'importer. Le *stockage d'objets* est une sorte de disque en ligne très simple. Les fichiers vivent dans un contenant nommé, le compartiment, et les programmes y accèdent avec une paire de clés. Amazon S3 est le service le plus connu ; MinIO est un serveur qui parle le même langage et tourne sur votre propre machine.
+Les artistes qui partagent des modèles se passent souvent les fichiers à la main : télécharger d'une page web, retrouver le fichier, l'importer. Le *stockage d'objets* est une sorte de disque en ligne très simple. Les fichiers vivent dans un contenant nommé, le compartiment, et les programmes y accèdent avec une paire de clés. Amazon S3 est le service le plus connu ; MinIO est un serveur qui parle le même langage et tourne sur votre propre machine.
 
 bloc place ce compartiment dans la barre latérale de Blender.
 
@@ -42,6 +42,10 @@ Le panneau est dans la barre latérale de la vue 3D, sous l'onglet **Cloud**.
 ## Lister un compartiment
 
 Un compartiment n'a pas de vrais dossiers. Un nom comme `props/chairs/oak.obj` est une seule longue clé, et l'extension la découpe aux `/` pour bâtir l'arbre que vous voyez.
+
+Ouvrez `chairs/` ci-dessous, supprimez ses deux fichiers, puis remontez d'un dossier. Ou ajoutez une ligne comme `lampes/bureau/rouge.obj`.
+
+Un dossier n'est que le début commun à plusieurs noms. Quand le dernier de ces noms s'en va, le dossier disparaît aussi.
 
 **Rafraîchir puis importer**
 
@@ -87,15 +91,15 @@ def execute(self, context):
     return {"FINISHED"}
 ```
 
-- Lignes 2-3 : On affiche « Refreshing... » tout de suite.
-- Lignes 5-8 : L'appel réseau peut être lent : il tourne à part de l'interface.
+- Lignes 2-3 : On affiche « Refreshing... » tout de suite.
+- Lignes 5-8 : L'appel réseau peut être lent : il tourne à part de l'interface.
 - Lignes 10-18 : Chaque nom est découpé aux `/` et les morceaux sont imbriqués, ce qui donne un arbre de dossiers.
-- Lignes 20 : Un fil ne doit pas modifier les données de Blender : le résultat passe par une minuterie du fil principal.
-- Lignes 22-23 : On démarre le fil et on revient aussitôt : Blender reste utilisable.
+- Lignes 20 : Un fil ne doit pas modifier les données de Blender : le résultat passe par une minuterie du fil principal.
+- Lignes 22-23 : On démarre le fil et on revient aussitôt : Blender reste utilisable.
 
 ## Un panneau, deux bibliothèques
 
-S3 et MinIO ont des bibliothèques Python différentes. L'extension lit la connexion active et construit le bon client ; le reste du code vérifie le même type.
+S3 et MinIO ont des bibliothèques Python différentes. L'extension lit la connexion active et construit le bon client ; le reste du code vérifie le même type.
 
 [addon.py](https://github.com/antoinebou12/bloc/blob/6c83c217d541b632fdb0b8acc998c37e6f910075/addon.py#L118-L140)
 
@@ -133,13 +137,13 @@ def initialize_cloud_client():
 
 ## Installer
 
-Il faut Blender 4.3 ou plus récent. Téléchargez `addon.py` depuis [mon fork](https://github.com/antoinebou12/bloc) (la commande de clonage du README pointe encore vers l'original), puis **Edit > Preferences > Add-ons > Install**. Dans les préférences de l'extension, ajoutez une connexion : type, adresse, clés, région et nom du compartiment. Il faut aussi un compartiment S3 ou un serveur MinIO en marche. Je n'ai pas exécuté ces étapes pour cette page.
+Il faut Blender 4.3 ou plus récent. Téléchargez `addon.py` depuis [mon fork](https://github.com/antoinebou12/bloc) (la commande de clonage du README pointe encore vers l'original), puis **Edit > Preferences > Add-ons > Install**. Dans les préférences de l'extension, ajoutez une connexion : type, adresse, clés, région et nom du compartiment. Il faut aussi un compartiment S3 ou un serveur MinIO en marche. Je n'ai pas exécuté ces étapes pour cette page.
 
 ## Les accès et les risques
 
 | Il utilise | Pour | Attention |
 | --- | --- | --- |
-| Clé d'accès et clé secrète | Chaque requête | Elles sont gardées dans les préférences de Blender ; le champ mot de passe ne fait que les masquer à l'écran |
+| Clé d'accès et clé secrète | Chaque requête | Elles sont gardées dans les préférences de Blender ; le champ mot de passe ne fait que les masquer à l'écran |
 | Le réseau | Votre stockage et `pip` | Au démarrage, il installe `boto3`, `minio` et `rapidfuzz` s'ils manquent |
 | Le droit de suppression | Le bouton Delete | Un clic supprime l'objet, sans confirmation dans le code |
 | Le dossier temporaire | Les téléchargements | Un fichier du même nom est écrasé |
@@ -154,8 +158,8 @@ Ces cas viennent d'une lecture du code, pas d'un essai. Aucun ne demande de modi
 | --- | --- | --- |
 | L'envoi ou la suppression échoue juste après l'ouverture de Blender | Les deux utilisent un client que seuls la liste, le téléchargement et le chargement créent | Cliquez d'abord sur Refresh File List |
 | Vous avez changé de connexion et voyez encore l'ancien serveur | La liste garde le client qu'elle a déjà | Téléchargez un fichier une fois, ou redémarrez Blender |
-| Sous Windows, Download échoue pour un fichier rangé dans un dossier | L'arbre recolle le nom avec `\`, alors que le compartiment le connaît avec `/` | Tapez une partie du nom dans Search : ces boutons utilisent le nom d'origine |
-| Un gros compartiment S3 s'arrête à 1 000 noms | S3 répond une page à la fois, et le code ne demande pas la suivante | Gardez un plus petit compartiment pour Blender. Les connexions MinIO listent tout |
+| Sous Windows, Download échoue pour un fichier rangé dans un dossier | L'arbre recolle le nom avec `\`, alors que le compartiment le connaît avec `/` | Tapez une partie du nom dans Search : ces boutons utilisent le nom d'origine |
+| Un gros compartiment S3 s'arrête à 1 000 noms | S3 répond une page à la fois, et le code ne demande pas la suivante | Gardez un plus petit compartiment pour Blender. Les connexions MinIO listent tout |
 
 ## Les limites
 

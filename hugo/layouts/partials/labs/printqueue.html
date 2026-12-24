@@ -1,0 +1,22 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="printqueue" hidden>
+  <p class="demo-ask">{{ if $fr }}Trois fichiers, une imprimante. Que se passe-t-il si vous arrêtez le premier ?{{ else }}Three files, one printer. What happens if you stop the first one?{{ end }}</p>
+  <div class="pq-lane">
+    <div><p class="pq-head">{{ if $fr }}En attente{{ else }}Waiting{{ end }}</p><ol data-wait></ol></div>
+    <div><p class="pq-head">{{ if $fr }}Dans l’imprimante{{ else }}In the printer{{ end }}</p><ul data-now></ul></div>
+    <div><p class="pq-head">{{ if $fr }}Sorti{{ else }}Out{{ end }}</p><ul data-done></ul></div>
+  </div>
+  <p class="pq-news">{{ if $fr }}Dernière nouvelle reçue par ChitUI :{{ else }}Last news ChitUI received:{{ end }} <b data-news></b></p>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-row">
+    <button type="button" class="demo-go" data-do="stop">{{ if $fr }}Arrêter à la main{{ else }}Stop it by hand{{ end }}</button>
+    <button type="button" data-do="finish">{{ if $fr }}Laisser finir{{ else }}Let it finish{{ end }}</button>
+    <button type="button" data-do="pause">Pause</button>
+    <button type="button" data-do="add">{{ if $fr }}Mettre un fichier en file{{ else }}Queue one more file{{ end }}</button>
+    <button type="button" data-do="net"></button>
+    <button type="button" data-do="restart">{{ if $fr }}Redémarrer ChitUI{{ else }}Restart ChitUI{{ end }}</button>
+    <button type="button" data-do="reset">{{ if $fr }}Recommencer{{ else }}Start over{{ end }}</button>
+  </div>
+  <div class="demo-controls"><label class="demo-check"><input type="checkbox" data-in="via"> {{ if $fr }}Cette imprimante annonce « arrêtée » avant « au repos »{{ else }}This printer says “stopped” before “idle”{{ end }}</label></div>
+  <p class="demo-note">{{ if $fr }}Simulation : aucune imprimante n’est branchée, et les fichiers sont inventés. Les règles de la file sont celles du code. J’ajoute une hypothèse : l’imprimante obéit tout de suite et annonce « imprime ».{{ else }}Simulated: no printer is connected, and the files are invented. The queue rules are those of the code. I add one assumption: the printer obeys at once and reports “printing”.{{ end }}</p>
+</div>

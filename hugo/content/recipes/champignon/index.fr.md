@@ -16,15 +16,15 @@ images:
 - **Portions :** 1
 
 ## Ingrédients
-- 3 gros champignons bella (prix : 1,99 $)
-- 2 œufs (prix : 0,50 $)
-- 100g de fromage de chèvre (prix : 1,99 $)
-- 1 poignée d'épinards (prix : 0,50 $)
-- Sel (prix : 0,01 $)
-- Huile d'avocat (prix : 0,01 $)
+- 3 gros champignons bella (prix : 1,99 $)
+- 2 œufs (prix : 0,50 $)
+- 100g de fromage de chèvre (prix : 1,99 $)
+- 1 poignée d'épinards (prix : 0,50 $)
+- Sel (prix : 0,01 $)
+- Huile d'avocat (prix : 0,01 $)
 
 ## Prix
-- Prix total : 5,00 $
+- Prix total : 5,00 $
 
 ## Instructions
 1. Préchauffez votre poêle avec de l'huile d'avocat.
@@ -36,4 +36,4 @@ images:
 7. Servez chaud avec de l'avocat tranché.
 
 ## Avis
-⭐⭐⭐⭐ - "Juteux et facile à faire. Ce plat végétarien est un mélange délicieux de textures et de saveurs. Parfait pour un repas sain et satisfaisant !"
+⭐⭐⭐⭐ - "Juteux et facile à faire. Ce plat végétarien est un mélange délicieux de textures et de saveurs. Parfait pour un repas sain et satisfaisant !"

@@ -38,7 +38,7 @@ The password line is worth a look. The settings are returned as a plain list, wh
 
 {{< sequence title="One login request" >}}
 actors: Browser | Login request | Laravel Auth | Database
-Browser -> Login request: Email or username and password
+Browser -> Login request: Email and password
 Login request -> Login request: Too many tries for this email and IP?
 Login request -> Database: Records attempt, browser, system, IP
 Login request -> Laravel Auth: Checks the password
@@ -100,6 +100,12 @@ public function ensureIsNotRateLimited(): void
 23-30 | Refuses with the number of seconds left to wait.
 {{< /walk >}}
 
+Try it below. Press the first button until the answer changes, then press the one with the right password. After that, change the place, or type the same email in capitals.
+
+{{< try "ratelimit" >}}
+
+The counter belongs to a pair: one email and one address. So a stranger who gets locked out in a café does not lock Noah out at home. The same rule has a weak side: someone with many addresses gets five tries from each.
+
 Here is what someone sees who mistypes the password again and again, from one computer:
 
 | Try | Failures already counted | Answer |
@@ -111,7 +117,9 @@ Here is what someone sees who mistypes the password again and again, from one co
 
 Five tries a minute is generous for a person with a bad memory. For a program it is a wall: a list of 10,000 common passwords, which a computer could try in moments, now takes about 33 hours for a single account. The limit slows guessing down and does not stop it, which is why it works together with good password rules and a second factor.
 
-One detail: the time is stored as `last_login` even when the password turns out to be wrong. It records the last attempt, which is a different thing. The lookup also uses the email only: a sign-in by username leaves no trace, and all usernames tried from one address share one counter.
+One detail: the time is stored as `last_login` even when the password turns out to be wrong. It records the last attempt, which is a different thing.
+
+Another happens before the limiter runs. An email with no account is refused at once, with a different answer and without touching a counter. A stranger can use that to learn which emails are registered, so a real site gives the same vague answer in both cases. The form also accepts a username, but I expect that path to fail: the server always asks for an email that exists. I read this in the code and did not run it.
 
 ## Run it
 

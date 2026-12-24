@@ -47,6 +47,21 @@ test('every link, image and anchor leads somewhere', () => {
   assert.deepEqual(broken, []);
 });
 
+test('projects and articles end with three other pages', () => {
+  const wrong = [];
+  let checked = 0;
+  for (const file of files.filter(f => /^(fr\/)?(posts|projects\/notes|projects)\/[^/]+\/index\.html$/.test(f) && !/projects\/notes\/index\.html$/.test(f))) {
+    const html = read(file);
+    if (/http-equiv=["']?refresh/i.test(html)) continue;
+    const end = html.match(/<section class="?onward[\s\S]*?<\/section>/)?.[0] || '';
+    const links = [...end.matchAll(/<h3><a href=(?:"([^"]*)"|([^\s>]+))/g)].map(m => find(new URL(m[1] ?? m[2], new URL(file.replace(/index\.html$/, ''), home))));
+    checked++;
+    if (new Set(links).size !== 3 || links.includes(file) || links.includes(undefined)) wrong.push(`${file}: ${links.join(', ') || 'nothing'}`);
+  }
+  assert.ok(checked > 200, `${checked} pages checked`);
+  assert.deepEqual(wrong, []);
+});
+
 test('old addresses redirect to the page that replaced them', () => {
   const content = resolve(root, 'hugo/content');
   const problems = [];

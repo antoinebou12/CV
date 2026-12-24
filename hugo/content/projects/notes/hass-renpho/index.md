@@ -54,6 +54,12 @@ Renpho client --> Home Assistant: Values for each sensor
 
 The session key works like a coat check ticket. You show your password once, get a ticket, and show the ticket afterwards. When Renpho answers that the ticket is no longer good (status `40302`), the client signs in again and retries.
 
+Try the timer. You weigh yourself at 7:08, take off your shoes and weigh yourself again a minute later. Change the delay and watch which numbers arrive.
+
+{{< try "polling" >}}
+
+The integration keeps only the newest weigh-in of each answer, so two of them between two rounds become one. A short delay catches both and is on time, but it asks thousands of times a day for something that changes once.
+
 ## The parts
 
 {{< diagram "architecture" "One client class does all the talking to Renpho. The web explorer is a separate program with its own copy of that logic." >}}
@@ -150,7 +156,7 @@ sensor:
   platform: renpho
 ```
 
-These steps come from the README and the code; I did not run them for this page. `!secret` is standard Home Assistant: the password goes in `secrets.yaml`, not in the main file. Choose a delay of several minutes. The README warns that asking too often can get you blocked.
+These steps come from the README and the code; I did not run them for this page. `!secret` is standard Home Assistant: the password goes in `secrets.yaml`, not in the main file. Choose a delay of several minutes. The setup screen proposes 60 seconds, the README's example uses 600, and the code sets no minimum. The README warns that asking too often can get you blocked.
 
 ## Access and privacy
 

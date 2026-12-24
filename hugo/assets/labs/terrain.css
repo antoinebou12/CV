@@ -1,0 +1,3 @@
+[data-lab="terrain"] .demo-canvas { margin-top: 1rem; }
+[data-lab="terrain"] .tr-key { display: flex; align-items: center; gap: .6rem; margin: .5rem 0 0 !important; }
+[data-lab="terrain"] .tr-key i { flex: 0 1 12rem; height: .7rem; border-radius: 2px; background: linear-gradient(90deg, var(--lab-c), var(--lab-a), var(--lab-b)); }

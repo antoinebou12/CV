@@ -83,7 +83,11 @@ To see it, I invented a share that stays near 100 for 40 bars, loses 2 a bar for
 | `mac` | Sell signal at 97.5, as the fall begins | 82.5 | 12 bars after |
 | `ema` | Sells at 97.5, as the fall begins | 84.5 | 15 bars after |
 
-No row wins in general. Had the fall gone on, the first two rules would have been buying into it. Had it stopped after three bars, the last two would have sold for nothing. Choosing an indicator is choosing which of these mistakes you prefer.
+No row wins in general. Had the fall gone on, the Bollinger rule would have held its purchase all the way down. The RSI rule needs a small rebound first, so a false one is enough to trap it. Had the fall stopped after three bars, the last two rules would have sold during the dip and bought back higher. Choosing an indicator is choosing which of these mistakes you prefer.
+
+Here are the RSI and the averages on that share. Move forward one bar at a time and decide which one you believe before the future shows up. Then change the price.
+
+The recovery and the false recovery are identical up to bar 62. On that day no rule, and no reader, can tell them apart.
 
 The crossover has a version you can move with sliders, on simulated prices, on the [BatchBacktesting page](https://antoineboucher.info/CV/blog/projects/notes/batchbacktesting/#reading-a-strategy).
 

@@ -1,5 +1,5 @@
 ---
-title: "WearBlender : des scènes Blender qui imitent l'usure"
+title: "WearBlender : des scènes Blender qui imitent l'usure"
 date: 2026-11-05T12:00:00-05:00
 lastmod: 2026-12-24
 description: "De petits fichiers Blender qui montrent aux artistes et aux étudiants comment construire arêtes usées, rayures et normales tournées avec des nœuds."
@@ -13,7 +13,7 @@ mermaid: true
 
 Regardez de près un accessoire de jeu vidéo. Les coins sont ébréchés, le métal est rayé, et pourtant l'objet n'a jamais rien touché. Un artiste a dit au matériau où paraître vieux.
 
-Ces scènes montrent comment, une idée par fichier, pour apprendre et pour enseigner. C'est le côté artiste d'une question que j'étudie aussi par simulation : comment montrer une surface usée. Dans les trois autres dépôts de ce thème, [WearMachine]({{< ref "/projects/notes/wearmachine/index.fr.md" >}}) use de vrais échantillons, [WearSurfacesDatasets]({{< ref "/projects/notes/wearsurfacesdatasets/index.fr.md" >}}) conserve leurs numérisations et [WearTrailsExperiments]({{< ref "/projects/notes/weartrailsexperiments/index.fr.md" >}}) calcule le contact dans un navigateur. Ici, rien n'est calculé à partir d'un contact : l'aspect est dessiné.
+Ces scènes montrent comment, une idée par fichier, pour apprendre et pour enseigner. C'est le côté artiste d'une question que j'étudie aussi par simulation : comment montrer une surface usée. Dans les trois autres dépôts de ce thème, [WearMachine]({{< ref "/projects/notes/wearmachine/index.fr.md" >}}) use de vrais échantillons, [WearSurfacesDatasets]({{< ref "/projects/notes/wearsurfacesdatasets/index.fr.md" >}}) conserve leurs numérisations et [WearTrailsExperiments]({{< ref "/projects/notes/weartrailsexperiments/index.fr.md" >}}) calcule le contact dans un navigateur. Ici, rien n'est calculé à partir d'un contact : l'aspect est dessiné.
 
 Un shader est le petit programme qui décide de la couleur de chaque point d'une surface. Dans Blender, on le construit en reliant des boîtes appelées nœuds. Un **masque** est une image en noir et blanc qui dit où un effet s'applique, comme du ruban de peintre.
 
@@ -23,7 +23,7 @@ J'ai lu les graphes de nœuds enregistrés dans les fichiers pour dresser ce tab
 
 | Fichier | Ce qu'il contient |
 | --- | --- |
-| `Edge wear.blend` | Un masque d'arête usée à partir des nœuds Bevel et Geometry, mis en forme par une rampe de couleurs ; une image fait varier le rayon du biseau |
+| `Edge wear.blend` | Un masque d'arête usée à partir des nœuds Bevel et Geometry, mis en forme par une rampe de couleurs ; une image fait varier le rayon du biseau |
 | `Scratched.blend` | Des rayures procédurales à partir de textures Voronoi et Noise, envoyées à un nœud Bump, sur un maillage subdivisé |
 | `NormalRotation.blend` | Une carte de normales dont les vecteurs sont tournés avec Vector Rotate |
 | `WeightPainting.blend` | Les Geometry Nodes transmettent un attribut nommé au matériau, qui mélange plusieurs shaders avec |
@@ -41,11 +41,11 @@ Une arête, c'est là où la surface tourne vite. Le nœud Bevel calcule vers o�
 
 La comparaison est un produit scalaire, un seul nombre qui vaut 1 quand deux directions concordent et diminue quand elles s'écartent. Une rampe de couleurs transforme ensuite ce nombre en couleur.
 
-Prenons l'arête d'une boîte. Juste dessus, la direction arrondie se trouve à mi-chemin entre deux faces, à 45 degrés de chacune. Le produit scalaire vaut 0,71, donc l'écart avec 1 est de 0,29. La rampe du fichier commence à 0,05 et devient toute blanche à 0,318, ce qui rend l'arête blanche à environ 90 %.
+Prenons l'arête d'une boîte. Juste dessus, la direction arrondie se trouve à mi-chemin entre deux faces, à 45 degrés de chacune. Le produit scalaire vaut 0,71, donc l'écart avec 1 est de 0,29. La rampe du fichier commence à 0,05 et devient toute blanche à 0,318, ce qui rend l'arête blanche à environ 90 %.
 
-![Trois blocs noirs aux arêtes blanches : des arêtes inégales, puis minces et égales, puis larges et égales](images/edge-mask.webp "À gauche, le matériau tel que le fichier le câble. Au centre, le simple écart avec 1. À droite, la même chose avec le repère blanc déplacé de 0,318 à 0,1.")
+![Trois blocs noirs aux arêtes blanches : des arêtes inégales, puis minces et égales, puis larges et égales](images/edge-mask.webp "À gauche, le matériau tel que le fichier le câble. Au centre, le simple écart avec 1. À droite, la même chose avec le repère blanc déplacé de 0,318 à 0,1.")
 
-Ces blocs ont été rendus pour cette page dans Blender 5.0.1, avec un rayon de biseau fixe de 0,18. Regardez celui de gauche : ses arêtes n'ont pas toutes la même clarté. Dans le fichier, le nombre ne va pas directement à la rampe. Il passe par un nœud Mix en même temps que la direction du biseau, si bien qu'une arête pâlit ou fonce aussi selon le côté vers lequel elle regarde. Pour que toutes les arêtes s'usent pareil, calculez 1 moins le produit scalaire avec un nœud Math et branchez le résultat dans la rampe.
+Ces blocs ont été rendus pour cette page dans Blender 5.0.1, avec un rayon de biseau fixe de 0,18. Regardez celui de gauche : ses arêtes n'ont pas toutes la même clarté. Dans le fichier, le nombre ne va pas directement à la rampe. Il passe par un nœud Mix en même temps que la direction du biseau, si bien qu'une arête pâlit ou fonce aussi selon le côté vers lequel elle regarde. Pour que toutes les arêtes s'usent pareil, calculez 1 moins le produit scalaire avec un nœud Math et branchez le résultat dans la rampe.
 
 ## De l'ouverture du fichier à l'effet
 
@@ -104,7 +104,7 @@ Passez ensuite à l'éditeur de shaders ou de Geometry Nodes et suivez les fils 
 | Il faut | Remarque |
 | --- | --- |
 | Blender 4.4 ou plus récent | Les fichiers ont été enregistrés avec Blender 4.4 et 4.5 |
-| Une carte graphique capable d'afficher la vue 3D | Les scènes sont petites ; le plus gros fichier fait moins de 2 Mo |
+| Une carte graphique capable d'afficher la vue 3D | Les scènes sont petites ; le plus gros fichier fait moins de 2 Mo |
 | Rien d'autre | Aucune extension, aucun compte, aucun réseau |
 
 Un fichier `.blend` peut contenir des scripts Python. Laissez désactivée l'exécution automatique des scripts de Blender pour les fichiers que vous n'avez pas faits, y compris ceux-ci.
@@ -115,7 +115,7 @@ Un fichier `.blend` peut contenir des scripts Python. Laissez désactivée l'ex�
 - Le dépôt n'offre ni aperçu rendu ni guide écrit pour chaque graphe de nœuds.
 - L'image de rugosité qui fait varier le biseau dans `Edge wear.blend` n'est pas dans le dépôt. Prenez une image grise à vous, ou débranchez-la et tapez un rayon.
 - Le README ne dit pas quel fichier couvre quel thème.
-- Les fichiers sont binaires : un changement entre deux versions ne se lit pas ligne par ligne sur GitHub.
+- Les fichiers sont binaires : un changement entre deux versions ne se lit pas ligne par ligne sur GitHub.
 
 ## Sources {#sources}
 

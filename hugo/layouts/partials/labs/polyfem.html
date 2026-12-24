@@ -1,0 +1,24 @@
+{{- $fr := eq .Lang "fr" -}}
+{{- $mats := slice (slice "Copper" "Copper" "Cuivre") (slice "Aluminum" "Aluminum" "Aluminium") (slice "Glass" "Glass" "Verre") (slice "Rubber" "Rubber" "Caoutchouc") (slice "Silicone_Gel" "Silicone gel" "Gel de silicone") -}}
+<div class="demo mini" data-lab="polyfem" hidden>
+  <p class="demo-ask">{{ if $fr }}Un cube au-dessus d’un plancher : que dira le fichier ?{{ else }}A cube above a floor: what will the file say?{{ end }}</p>
+  <div class="pf-pair">
+    <div class="demo-controls">
+      <label>{{ if $fr }}Matériau du cube{{ else }}Material of the cube{{ end }}<select data-in="cube">
+        <option value="" selected>{{ if $fr }}Acier, liste jamais touchée{{ else }}Steel, list never touched{{ end }}</option>
+        <option value="Steel">{{ if $fr }}Acier, choisi dans la liste{{ else }}Steel, chosen in the list{{ end }}</option>
+        {{ range $mats }}<option value="{{ index . 0 }}">{{ index . (cond $fr 2 1) }}</option>{{ end }}
+      </select></label>
+      <label>{{ if $fr }}Rigidité du cube (E), en pascals{{ else }}Stiffness of the cube (E), in pascals{{ end }}<input type="number" data-in="E" min="1" max="1000000000000" step="any" value="210000"></label>
+      <label>{{ if $fr }}Matériau du plancher{{ else }}Material of the floor{{ end }}<select data-in="floor">
+        <option value="Steel">{{ if $fr }}Acier{{ else }}Steel{{ end }}</option>
+        {{ range $mats }}<option value="{{ index . 0 }}"{{ if eq (index . 0) "Aluminum" }} selected{{ end }}>{{ index . (cond $fr 2 1) }}</option>{{ end }}
+      </select></label>
+      <label>{{ if $fr }}Gravité{{ else }}Gravity{{ end }}<select data-in="axis"><option value="1" selected>{{ if $fr }}9,81 sur Y, comme à l’ouverture{{ else }}9.81 on Y, as the panel opens{{ end }}</option><option value="2">{{ if $fr }}9,81 sur Z{{ else }}9.81 on Z{{ end }}</option><option value="-1">{{ if $fr }}Aucune{{ else }}None{{ end }}</option></select></label>
+      <label class="demo-check"><input type="checkbox" data-in="fixed" checked> {{ if $fr }}Le plancher est un obstacle fixe{{ else }}The floor is a fixed obstacle{{ end }}</label>
+    </div>
+    <div class="pf-file" data-file></div>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Extrait raccourci et arrondi : le vrai fichier contient aussi le contact, le temps, le solveur et la sortie. Les nombres des matériaux sont ceux de l’extension. Rien n’est calculé ici.{{ else }}A shortened, rounded extract: the real file also holds contact, time, solver and output settings. The material numbers are those of the add-on. Nothing is solved here.{{ end }}</p>
+</div>

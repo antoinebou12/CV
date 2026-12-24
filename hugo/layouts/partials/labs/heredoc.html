@@ -1,0 +1,22 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="heredoc" hidden>
+  <p class="demo-ask">{{ if $fr }}Où la couleur s’est-elle perdue ?{{ else }}Where did the colour go?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}L’invite, dans le script d’installation{{ else }}The prompt, in the install script{{ end }}<textarea data-in="line" rows="3" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false">%{$fg_bold[green]%}%n@%m%{$reset_color%} %2~ </textarea></label>
+    <fieldset>
+      <legend>{{ if $fr }}Le début du bloc de texte{{ else }}The start of the block of text{{ end }}</legend>
+      <label class="demo-check"><input type="radio" name="heredoc-quotes" data-in="quotes" value="no" checked> <code>&lt;&lt; EOF</code></label>
+      <label class="demo-check"><input type="radio" name="heredoc-quotes" data-in="quotes" value="yes"> <code>&lt;&lt; 'EOF'</code></label>
+    </fieldset>
+    <p class="demo-row">
+      <button type="button" data-escape>{{ if $fr }}Mettre \ devant chaque ${{ else }}Put \ before each ${{ end }}</button>
+      <button type="button" data-reset>{{ if $fr }}Remettre la ligne du thème{{ else }}Back to the theme’s line{{ end }}</button>
+    </p>
+  </div>
+  <p class="heredoc-head">{{ if $fr }}Ce que bash écrit dans le fichier{{ else }}What bash writes in the file{{ end }}</p>
+  <p class="heredoc-line" data-file></p>
+  <p class="heredoc-head">{{ if $fr }}Ce que zsh affiche ensuite{{ else }}What zsh then shows{{ end }}</p>
+  <p class="heredoc-line heredoc-prompt" data-prompt></p>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Une imitation dans votre navigateur : aucune commande n’est exécutée. La ligne du thème est raccourcie. La démo connaît <code>$fg</code> et <code>$fg_bold</code> suivis de <code>[green]</code> ou <code>[yellow]</code>, <code>$reset_color</code>, <code>$USER</code> et <code>$HOME</code>, puis les codes <code>%n</code>, <code>%m</code>, <code>%~</code>, <code>%2~</code>, <code>%#</code>, <code>%B</code>, <code>%b</code>, <code>%F{green}</code>, <code>%f</code> et <code>%%</code>. Elle refuse le reste au lieu de deviner.{{ else }}An imitation in your browser: no command is run. The theme’s line is shortened. The demo knows <code>$fg</code> and <code>$fg_bold</code> followed by <code>[green]</code> or <code>[yellow]</code>, <code>$reset_color</code>, <code>$USER</code> and <code>$HOME</code>, then the codes <code>%n</code>, <code>%m</code>, <code>%~</code>, <code>%2~</code>, <code>%#</code>, <code>%B</code>, <code>%b</code>, <code>%F{green}</code>, <code>%f</code> and <code>%%</code>. It refuses the rest instead of guessing.{{ end }}</p>
+</div>

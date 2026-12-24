@@ -20,7 +20,7 @@ On August 10, 2026, two days after I forked Moonlight-Switch, I was streaming my
 
 Most of the machine is not mine. [Moonlight-Switch](https://github.com/XITRIX/Moonlight-Switch), by XITRIX, already had the interface, the Moonlight streaming protocol, hardware video decoding and a renderer. The PC end is Sunshine or Apollo, which capture the desktop and send it as compressed video.
 
-My first contribution was a small one to that project. In March 2026 it no longer compiled with the current Switch toolchain, and [pull request #286](https://github.com/XITRIX/Moonlight-Switch/pull/286) fixed it in four files: arithmetic on untyped pointers, a deprecated FFmpeg call, and an `#elif` with no condition that should have been an `#else`. It was merged two days later.
+My first contribution was a small one to that project. In March 2026 it no longer compiled with the current Switch toolchain. [Pull request #286](https://github.com/XITRIX/Moonlight-Switch/pull/286) fixed it in four files: arithmetic on untyped pointers, a deprecated FFmpeg call, and an `#elif` with no condition that should have been an `#else`. It was merged two days later.
 
 [Artemis-Switch](https://antoineboucher.info/CV/blog/projects/notes/artemis-switch/), my fork, started in August. It adds scaling and sharpening for the Switch screen, saved stream profiles and a menu that opens over the stream to send keyboard shortcuts to the PC. It had 46 stars on GitHub as of December 2026.
 

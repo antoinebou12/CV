@@ -1,6 +1,6 @@
 # Auditer son réseau Wi-Fi avec Claude avant d’acheter un routeur
 
-> Modem, routeur, réseau maillé : à quoi ils servent, comment tester son Wi-Fi, une consigne à copier pour l’auditer avec Claude, et quoi acheter.
+> Modem, routeur, réseau maillé : à quoi ils servent, comment tester son Wi-Fi, une consigne à copier pour l’auditer avec Claude, et quoi acheter.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/posts/home-wifi-audit-with-claude/
 - Langue: fr

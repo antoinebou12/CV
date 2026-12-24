@@ -61,6 +61,10 @@ The unit counts in motor steps, not in degrees. This model turns by about 0.051 
 
 This explains the two ways of driving it. The arrows are for fine aim: turning 45 degrees with them takes about 175 presses. For anything bigger, you type the position.
 
+Try both. Press ▶ a few times, then send 875 with OK. After that, press an arrow again, and compare the ▲ button with the up key if you have a keyboard.
+
+The program keeps only the last number it asked for. Type a position and that number becomes text, so the arrows stop working until Reset. Ask for 1600 and the program believes it, whatever the unit did.
+
 ## The arrow keys
 
 An "event filter" lets a program look at every key press before the normal widgets do.

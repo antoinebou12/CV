@@ -1,6 +1,6 @@
 # Deux jours à vendre des olives à l'Expo Manger Santé 2023
 
-> Deux jours derrière un kiosque d'olives au salon montréalais de l'alimentation santé, en mars 2023 : 300 $ de ventes et un nouveau déjeuner.
+> Deux jours derrière un kiosque d'olives au salon montréalais de l'alimentation santé, en mars 2023 : 300 $ de ventes et un nouveau déjeuner.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/posts/expo-manger-sante-2023/
 - Langue: fr
@@ -16,9 +16,9 @@ En mars 2023, j'ai laissé le clavier à la maison et j'ai vendu des olives. L'E
 
 ## Derrière le kiosque
 
-J'aimais déjà les olives, ce qui aide, parce que le travail consiste à en parler : leur goût riche et salé, et leurs bienfaits pour la santé. Le meilleur, c'étaient les histoires qui revenaient de l'autre côté de la table, racontées par des gens qui les aiment autant que moi.
+J'aimais déjà les olives, ce qui aide, parce que le travail consiste à en parler : leur goût riche et salé, et leurs bienfaits pour la santé. Le meilleur, c'étaient les histoires qui revenaient de l'autre côté de la table, racontées par des gens qui les aiment autant que moi.
 
-Au bout de deux jours, le total était de 300 $. Pas de quoi changer de carrière, mais une belle pause de mes conversations avec des ordinateurs.
+Au bout de deux jours, le total était de 300 $. Pas de quoi changer de carrière, mais une belle pause de mes conversations avec des ordinateurs.
 
 ## Les voisins
 

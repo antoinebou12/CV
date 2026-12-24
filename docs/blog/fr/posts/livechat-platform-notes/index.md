@@ -26,7 +26,7 @@ Chatwoot est une boîte de réception partagée. Le clavardage du site, les cour
 
 ![Page de réglages de Chatwoot listant des boîtes pour Telegram, Line, le clavardage web, WhatsApp et Messenger](https://antoineboucher.info/CV/blog/posts/livechat-platform-notes/images/chatwoot-inbox.png "Chatwoot traite chaque canal comme une boîte de réception. Capture du projet, interface de 2024.")
 
-Côte à côte, les quatre donnent ceci :
+Côte à côte, les quatre donnent ceci :
 
 | Produit | Ce qu’il est d’abord | Le plus fort quand | À éviter si |
 | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Côte à côte, les quatre donnent ceci :
 
 ## Ce dont l’équipe avait besoin
 
-Je les ai comparés à partir de quatre questions. Combien de temps faudrait-il pour former les personnes qui répondent ? Pourraient-elles travailler dans les deux langues ? Qui s’occuperait du serveur ? Et à qui appartiendrait le robot, au soutien ou au marketing ?
+Je les ai comparés à partir de quatre questions. Combien de temps faudrait-il pour former les personnes qui répondent ? Pourraient-elles travailler dans les deux langues ? Qui s’occuperait du serveur ? Et à qui appartiendrait le robot, au soutien ou au marketing ?
 
 Aucun produit ne gagnait partout. ManyChat est conçu pour les campagnes, et notre problème était de répondre à des questions. Chatwoot offrait le plus de contrôle, mais l’héberger veut dire prendre en charge les sauvegardes, les mises à jour et la sécurité, et c’est un vrai travail pour une équipe dont le métier est de vendre.
 
@@ -59,7 +59,7 @@ Il y avait un prix à payer. Un système téléphonique avec un clavardage est m
 
 ## Si vous choisissez aujourd’hui
 
-Je poserais les mêmes quatre questions aujourd’hui, et une autre avant elles : qu’est-ce que vous payez déjà ? En lisant du haut vers le bas, le premier oui indique où je commencerais à regarder.
+Je poserais les mêmes quatre questions aujourd’hui, et une autre avant elles : qu’est-ce que vous payez déjà ? En lisant du haut vers le bas, le premier oui indique où je commencerais à regarder.
 
 *Schéma : Une première direction seulement. Essayez le produit avec les personnes qui répondront avant de signer quoi que ce soit.*
 

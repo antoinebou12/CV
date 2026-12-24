@@ -100,6 +100,7 @@ html.dark .demo, html.dark .lab { --lab-a: #6fdbd0; --lab-b: #ffa56b; --lab-c: #
 .demo-controls fieldset { margin: 0; padding: 0; border: 0; } .demo-controls legend { font-weight: 600; padding: 0; }
 .demo-controls .demo-check { display: flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 400; }
 .demo-check input { width: 1.25rem; height: 1.25rem; accent-color: var(--brand-accent); }
+.demo .demo-check input { flex: none; }
 .demo-controls .demo-row { grid-column: 1/-1; margin-top: 0 !important; }
 .proj-prose em { font-style: normal; }
 .proj-prose p > em:only-child { color: var(--text-muted); font-size: .9375rem; }

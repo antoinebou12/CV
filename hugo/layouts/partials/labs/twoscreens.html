@@ -1,0 +1,24 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="twoscreens" hidden>
+  <p class="demo-ask">{{ if $fr }}L’image n’a pas la forme de l’écran. Que sacrifiez-vous ?{{ else }}The picture does not have the shape of the screen. What do you give up?{{ end }}</p>
+  <div class="twoscreens-pair">
+    <figure><figcaption>{{ if $fr }}Ce que le PC envoie :{{ else }}What the PC sends:{{ end }} <span class="val" data-size></span></figcaption><div data-source></div></figure>
+    <figure><figcaption>{{ if $fr }}L’écran du haut : 400 sur 240{{ else }}The top screen: 400 by 240{{ end }}</figcaption><div data-top></div></figure>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Vue{{ else }}View{{ end }}<select data-in="mode"><option value="fit">Fit</option><option value="fill" selected>Fill</option><option value="stretch">Stretch</option><option value="magnify">Magnify</option></select></label>
+    <label>{{ if $fr }}Taille demandée au PC{{ else }}Size asked from the PC{{ end }}<select data-in="size">
+      <option value="800x480">{{ if $fr }}800 sur 480, profil fourni{{ else }}800 by 480, ready-made profile{{ end }}</option>
+      <option value="640x360" selected>{{ if $fr }}640 sur 360, écran 16:9{{ else }}640 by 360, 16:9 monitor{{ end }}</option>
+      <option value="640x480">{{ if $fr }}640 sur 480, vieux jeu 4:3{{ else }}640 by 480, old 4:3 game{{ end }}</option>
+      <option value="1024x432">{{ if $fr }}1024 sur 432, écran très large{{ else }}1024 by 432, ultrawide monitor{{ end }}</option>
+    </select></label>
+  </div>
+  <div class="demo-controls" data-lens hidden>
+    <label>Zoom <span class="val" data-zoomout></span><input type="range" data-in="zoom" min="1" max="4" step="0.25" value="2"></label>
+    <label>{{ if $fr }}Déplacer vers la droite{{ else }}Move right{{ end }}<input type="range" data-in="x" min="-1" max="1" step="0.1" value="0"></label>
+    <label>{{ if $fr }}Déplacer vers le bas{{ else }}Move down{{ end }}<input type="range" data-in="y" min="-1" max="1" step="0.1" value="0"></label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Le jeu est un dessin. Les bords sont calculés comme dans l’application, qui accepte jusqu’à 1024 sur 512. Sur la console, on déplace la loupe en glissant le doigt sur l’écran du bas.{{ else }}The game is a drawing. The edges are computed as in the app, which accepts up to 1024 by 512. On the console, you move the magnifier by dragging on the bottom screen.{{ end }}</p>
+</div>

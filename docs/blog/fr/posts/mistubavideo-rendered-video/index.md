@@ -12,13 +12,13 @@
 
 
 
-Une simulation qui tourne en temps réel a l'air d'une simulation qui tourne en temps réel. Un article ou une présentation demande le même mouvement avec une lumière réaliste, sans qu'on relance la physique chaque fois que la caméra bouge. J'ai construit MistubaVideo pour ça : on enregistre une fois, puis on filme autant de fois qu'il le faut.
+Une simulation qui tourne en temps réel a l'air d'une simulation qui tourne en temps réel. Un article ou une présentation demande le même mouvement avec une lumière réaliste, sans qu'on relance la physique chaque fois que la caméra bouge. J'ai construit MistubaVideo pour ça : on enregistre une fois, puis on filme autant de fois qu'il le faut.
 
 ## D'un dossier de fichiers OBJ à un enregistrement
 
 La première version, en mars 2025, faisait une seule chose. Elle prenait un dossier de fichiers OBJ numérotés, un par pas de temps, rendait chacun avec [Mitsuba 3](https://www.mitsuba-renderer.org/) et assemblait les images en vidéo avec FFmpeg. (Le nom du dépôt contient une coquille depuis ce premier jour. C'est bien Mitsuba.)
 
-Cela suffit pour des formes qui bougent. Cela ne pouvait pas montrer le sujet de [mon mémoire](https://antoineboucher.info/CV/blog/fr/posts/thesis-wear-texture-space/), où la forme reste la même et où la surface change. En octobre 2026, j'ai ajouté un second moteur qui lit une autre sorte d'entrée : un maillage par objet, la position de chaque objet à chaque image, et une petite image qui indique à quel point chaque endroit de sa surface est usé. Pour chaque image de la vidéo, il place les objets, mélange un matériau propre et un matériau usé selon cette carte, et laisse Mitsuba calculer la lumière.
+Cela suffit pour des formes qui bougent. Cela ne pouvait pas montrer le sujet de [mon mémoire](https://antoineboucher.info/CV/blog/fr/posts/thesis-wear-texture-space/), où la forme reste la même et où la surface change. En octobre 2026, j'ai ajouté un second moteur qui lit une autre sorte d'entrée. Il lui faut un maillage par objet et la position de chaque objet à chaque image. S'y ajoute une petite image qui indique à quel point chaque endroit de la surface est usé. Pour chaque image de la vidéo, il place les objets, mélange un matériau propre et un matériau usé selon cette carte, et laisse Mitsuba calculer la lumière.
 
 *Schéma : La physique se calcule une seule fois, en haut. Tout ce qui suit l'enregistrement peut être refait sans elle.*
 
@@ -40,7 +40,7 @@ Un *échantillon* est un de ces rayons. S'il y en a trop peu, les pixels voisins
 | `draft` | 1280 × 720 | 64 | La séquence complète |
 | `paper` | 1920 × 1080 | 256 | Le rendu final |
 
-Une image `paper` demande 64 fois plus d'échantillons qu'une image `preview`. Le rendu et l'encodage sont aussi des commandes séparées, alors changer la cadence n'oblige pas à tout rendre de nouveau :
+Une image `paper` demande 64 fois plus d'échantillons qu'une image `preview`. Le rendu et l'encodage sont aussi des commandes séparées, alors changer la cadence n'oblige pas à tout rendre de nouveau :
 
 ```bash
 mitsuba-video fixture output/demo --kind cube-throw --frames 24
@@ -56,11 +56,11 @@ La première ligne génère un petit exemple, un cube lancé dans les airs, pour
 
 ## Le calcul de la lumière était innocent
 
-Quand un traceur de chemins est lent, on soupçonne d'abord le calcul de la lumière. Le profilage d'un enregistrement de vingt cubes sur une plaque a dit autre chose. Une image prenait 1,3 seconde, dont seulement 0,19 pour la lumière. Le reste servait à préparer les textures : chaque image reconstruisait toute la surface de la plaque, même si une seule rayure avait changé. Le démarrage prenait environ 25 secondes, surtout parce que les mêmes fichiers étaient décodés plusieurs fois.
+Quand un traceur de chemins est lent, on soupçonne d'abord le calcul de la lumière. Le profilage d'un enregistrement de vingt cubes sur une plaque a dit autre chose. Une image prenait 1,3 seconde, dont seulement 0,19 pour la lumière. Le reste servait à préparer les textures : chaque image reconstruisait toute la surface de la plaque, même si une seule rayure avait changé. Le démarrage prenait environ 25 secondes, surtout parce que les mêmes fichiers étaient décodés plusieurs fois.
 
-Le correctif a consisté à en faire moins. La surface est maintenant divisée en tuiles et seules celles qui ont changé sont mélangées de nouveau, avec un test qui vérifie que le résultat est identique à une reconstruction complète. Une tuile fait 128 pixels de côté : une texture de 4096 sur 4096 pixels en compte donc 1 024. Une rayure qui en traverse cinq coûte ces cinq-là, avec une mince marge autour de chacune, au lieu des 17 millions de pixels. Les fichiers sont décodés une fois et partagés. La même scène est passée à 0,50 seconde par image, et le démarrage à environ 6 secondes.
+Le correctif a consisté à en faire moins. La surface est maintenant divisée en tuiles et seules celles qui ont changé sont mélangées de nouveau, avec un test qui vérifie que le résultat est identique à une reconstruction complète. Une tuile fait 128 pixels de côté : une texture de 4096 sur 4096 pixels en compte donc 1 024. Une rayure qui en traverse cinq coûte ces cinq-là, avec une mince marge autour de chacune, au lieu des 17 millions de pixels. Les fichiers sont décodés une fois et partagés. La même scène est passée à 0,50 seconde par image, et le démarrage à environ 6 secondes.
 
-Ce que cela change pour une vidéo de 240 images, soit dix secondes à 24 images par seconde :
+Ce que cela change pour une vidéo de 240 images, soit dix secondes à 24 images par seconde :
 
 | | Avant | Après |
 | --- | ---: | ---: |
@@ -72,7 +72,7 @@ La dernière ligne est un calcul à partir des deux autres. Je ne l'ai pas chron
 
 ## Me détacher de mon propre format
 
-Le dernier grand changement, en novembre 2026, a été de retirer mon simulateur du moteur de rendu. Le code qui lit mes enregistrements est passé dans un module d'extension. Le cœur accepte maintenant un manifeste documenté, que n'importe quel programme peut écrire en Python, et des scènes OpenUSD. L'usure y est une grandeur parmi d'autres : la température ou les dommages fonctionnent de la même façon.
+Le dernier grand changement, en novembre 2026, a été de retirer mon simulateur du moteur de rendu. Le code qui lit mes enregistrements est passé dans un module d'extension. Le cœur accepte maintenant un manifeste documenté, que n'importe quel programme peut écrire en Python, et des scènes OpenUSD. L'usure y est une grandeur parmi d'autres : la température ou les dommages fonctionnent de la même façon.
 
 L'outil est plus facile à tester et a une chance de servir à quelqu'un qui n'a jamais entendu parler de mon mémoire. La [page du projet](https://antoineboucher.info/CV/blog/fr/projects/notes/mistubavideo/) en donne la vue d'ensemble, et le [dépôt](https://github.com/ETSim/MistubaVideo) contient un carnet qui part du cube.
 

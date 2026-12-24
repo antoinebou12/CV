@@ -1,0 +1,10 @@
+[data-lab="hardlink"] .mount { fill: none; stroke: var(--text-muted); stroke-width: 1.5; }
+[data-lab="hardlink"] .demo-plot :is(.row, .name) { font-family: ui-monospace, Consolas, monospace; }
+[data-lab="hardlink"] .demo-plot .name { fill: var(--text-strong); font-size: 13px; }
+[data-lab="hardlink"] .demo-plot .gone { fill: var(--text-muted); text-decoration: line-through; }
+[data-lab="hardlink"] .link { stroke: var(--lab-b); stroke-width: 3; fill: none; }
+[data-lab="hardlink"] .data { fill: var(--lab-a); fill-opacity: .2; stroke: var(--lab-a); stroke-width: 2; }
+[data-lab="hardlink"] .data.free { fill: none; stroke: var(--lab-c); stroke-dasharray: 5 5; }
+[data-lab="hardlink"] .hardlink-total { margin: .75rem 0 0 !important; }
+[data-lab="hardlink"] .hardlink-total strong { font-size: 1.35rem; }
+[data-lab="hardlink"] button[aria-disabled="true"] { border-style: dashed; color: var(--text-muted); cursor: default; }

@@ -1,5 +1,5 @@
 ---
-title: "Simulateur : un jeu boursier que vous animez"
+title: "Simulateur : un jeu boursier que vous animez"
 date: 2026-11-05T12:00:00-05:00
 lastmod: 2026-12-24
 description: "Une plateforme Django d’AlgoÉTS où un admin scénarise un marché fictif et où des équipes échangent ses actions simulées en direct."
@@ -11,9 +11,9 @@ mermaid: true
 
 ## Pourquoi ce projet
 
-Apprendre à transiger avec du vrai argent est une façon coûteuse d’apprendre ce qu’est un ordre. Simulateur est un marché qui n’existe pas : les entreprises sont inventées, les nouvelles sont écrites par la personne qui anime la partie et les cours viennent d’un générateur de nombres aléatoires. C’est un dépôt d’AlgoÉTS, le club étudiant de trading algorithmique de l’ÉTS que j’ai dirigé.
+Apprendre à transiger avec du vrai argent est une façon coûteuse d’apprendre ce qu’est un ordre. Simulateur est un marché qui n’existe pas : les entreprises sont inventées, les nouvelles sont écrites par la personne qui anime la partie et les cours viennent d’un générateur de nombres aléatoires. C’est un dépôt d’AlgoÉTS, le club étudiant de trading algorithmique de l’ÉTS que j’ai dirigé.
 
-Une personne, l’admin, écrit un scénario : entreprises, actions, équipes, nouvelles et événements. Les joueurs rejoignent une équipe, regardent bouger les chandelles et passent des ordres d’achat et de vente. On y apprend comment fonctionne un jeu de marché. Cela ne dit rien des vrais marchés et n’est pas un conseil de placement.
+Une personne, l’admin, écrit un scénario : entreprises, actions, équipes, nouvelles et événements. Les joueurs rejoignent une équipe, regardent bouger les chandelles et passent des ordres d’achat et de vente. On y apprend comment fonctionne un jeu de marché. Cela ne dit rien des vrais marchés et n’est pas un conseil de placement.
 
 {{< usecases >}}
 
@@ -28,7 +28,7 @@ Le projet Django se trouve dans `simulateur/`. `simulateur/settings.py` déclare
 - **Création de scénarios.** Le tableau de bord admin suit cinq étapes (réglages, entreprises et actions, équipes, événements, révision). `simulation/api/ai_llm.py` peut rédiger actualités, événements, déclencheurs, entreprises ou scénarios complets avec un modèle Ollama (`OLLAMA_MODEL`, `llama3` par défaut).
 - **Application de backtesting.** `backtesting/` ajoute une recherche de graphiques, la gestion de stratégies et une page bac à sable, des points d’accès de données nommés pour FMP, CoinGecko et yfinance, ainsi que des tâches Celery pour exécuter les stratégies.
 
-`run.py` relie le tout : il installe les dépendances, applique les migrations, crée un superadmin, charge les CSV de `data/`, puis démarre Daphne (et, au besoin, les simulations et le CMS Wagtail sur le port 8001) dans des fils d’exécution séparés. Dans l’image Docker, `run.sh` exécute les mêmes étapes de migration, de chargement et de superadmin avant `run.py --start-simulation 1`.
+`run.py` relie le tout : il installe les dépendances, applique les migrations, crée un superadmin, charge les CSV de `data/`, puis démarre Daphne (et, au besoin, les simulations et le CMS Wagtail sur le port 8001) dans des fils d’exécution séparés. Dans l’image Docker, `run.sh` exécute les mêmes étapes de migration, de chargement et de superadmin avant `run.py --start-simulation 1`.
 
 {{< diagram "architecture" "La boucle de simulation écrit chaque chandelle dans la base et la pousse aussi vers les navigateurs par Redis." >}}
 
@@ -45,21 +45,21 @@ Le projet Django se trouve dans `simulateur/`. `simulateur/settings.py` déclare
 | `random` | `RandomCandle` | même code que `fbm` | même code que `fbm` |
 | `monte_carlo` | `MonteCarlo` | moyenne de 100 trajectoires simulées | max et min de ces trajectoires |
 
-Ce que chaque modèle donne en pratique :
+Ce que chaque modèle donne en pratique :
 
-- **Mouvement brownien.** Chaque clôture ajoute un pas gaussien à la précédente. Les pas sont indépendants : la série erre sans mémoire ni tendance. Le pas est absolu (en dollars), pas un pourcentage.
-- **Bruit de Perlin.** `noise.pnoise1` renvoie une valeur lisse et continue pour une entrée donnée : les chandelles successives dérivent par vagues au lieu de sauter. `t` est un compteur unique partagé par toutes les actions de la simulation et incrémenté après chaque chandelle ; avec trois actions, chacune lit donc un échantillon sur trois de la même courbe.
+- **Mouvement brownien.** Chaque clôture ajoute un pas gaussien à la précédente. Les pas sont indépendants : la série erre sans mémoire ni tendance. Le pas est absolu (en dollars), pas un pourcentage.
+- **Bruit de Perlin.** `noise.pnoise1` renvoie une valeur lisse et continue pour une entrée donnée : les chandelles successives dérivent par vagues au lieu de sauter. `t` est un compteur unique partagé par toutes les actions de la simulation et incrémenté après chaque chandelle ; avec trois actions, chacune lit donc un échantillon sur trois de la même courbe.
 - **Marche aléatoire.** Un pile ou face choisit la hausse ou la baisse, puis un montant uniforme jusqu’à `5σ` fixe l’amplitude. Les chandelles ont un corps mais pas d’ombres.
-- **« Mouvement brownien fractionnaire » et aléatoire.** Les deux tirent un haut et un bas autour de l’ouverture, puis placent la clôture n’importe où entre les deux. Rien ne relie l’accroissement d’une chandelle à celui de la suivante : la corrélation à long terme qui définit le mouvement brownien fractionnaire n’est pas modélisée, et les deux classes sont identiques ligne pour ligne.
-- **Monte-Carlo.** La classe simule 100 trajectoires de mouvement brownien géométrique sans dérive, `S(t) = S(t−1) · exp(−σ²/2 · dt + σ · √dt · Z)`, et les résume en une chandelle. C’est le seul modèle multiplicatif, donc le seul qui ne peut pas passer sous zéro. Avec l’horizon par défaut `time_horizon=1`, toutefois, la boucle `for t in range(1, 1)` ne s’exécute jamais : toutes les trajectoires restent à `P` et la chandelle est plate.
+- **« Mouvement brownien fractionnaire » et aléatoire.** Les deux tirent un haut et un bas autour de l’ouverture, puis placent la clôture n’importe où entre les deux. Rien ne relie l’accroissement d’une chandelle à celui de la suivante : la corrélation à long terme qui définit le mouvement brownien fractionnaire n’est pas modélisée, et les deux classes sont identiques ligne pour ligne.
+- **Monte-Carlo.** La classe simule 100 trajectoires de mouvement brownien géométrique sans dérive, `S(t) = S(t−1) · exp(−σ²/2 · dt + σ · √dt · Z)`, et les résume en une chandelle. C’est le seul modèle multiplicatif, donc le seul qui ne peut pas passer sous zéro. Avec l’horizon par défaut `time_horizon=1`, toutefois, la boucle `for t in range(1, 1)` ne s’exécute jamais : toutes les trajectoires restent à `P` et la chandelle est plate.
 
-Comme les cinq premiers modèles ajoutent un pas absolu au prix, rien n’empêche un cours de devenir négatif. La capture du tableau de jeu ci-dessous le montre : l’action Cambridge City Football Club s’échange autour de −146.
+Comme les cinq premiers modèles ajoutent un pas absolu au prix, rien n’empêche un cours de devenir négatif. La capture du tableau de jeu ci-dessous le montre : l’action Cambridge City Football Club s’échange autour de −146.
 
 Les données de départ s’y prêtent. Cette action commence à 4,83, et la première simulation utilise le mouvement brownien avec un taux de 0,6. Un pas de 0,6 n’est rien pour une action qui vaut 100, et le huitième d’une action qui vaut 5. Essayez les deux prix ci-dessous, puis comparez les modèles.
 
 {{< try "simulateur" >}}
 
-Une vraie action ne peut pas valoir moins que rien. La correction habituelle consiste à multiplier au lieu d’additionner : un pas de plus ou moins 2 % rapetisse avec le cours, qui n’atteint donc jamais zéro. La classe Monte-Carlo contient déjà cette formule.
+Une vraie action ne peut pas valoir moins que rien. La correction habituelle consiste à multiplier au lieu d’additionner : un pas de plus ou moins 2 % rapetisse avec le cours, qui n’atteint donc jamais zéro. La classe Monte-Carlo contient déjà cette formule.
 
 ### Un pas, dans le code
 
@@ -85,20 +85,20 @@ def apply_changes(self, stock, current_time):
     }
 ===
 2-3 | La clôture précédente devient la nouvelle ouverture. Une action sans historique part de zéro.
-5-7 | Le modèle est un objet stratégie : toute classe qui offre `generate_noise` peut être branchée. Ajouter un modèle demande donc un fichier et une ligne dans un dictionnaire.
+5-7 | Le modèle est un objet stratégie : toute classe qui offre `generate_noise` peut être branchée. Ajouter un modèle demande donc un fichier et une ligne dans un dictionnaire.
 8 | Un seul compteur pour toutes les actions. Le bruit de Perlin s’en sert comme position sur la courbe.
-10-17 | Le résultat est une chandelle : ouverture, haut, bas, clôture et heure.
+10-17 | Le résultat est une chandelle : ouverture, haut, bas, clôture et heure.
 {{< /walk >}}
 
-Jusqu’où un tel cours s’éloigne-t-il ? Des pas indépendants ne s’additionnent pas en ligne droite : après `n` pas, la distance typique croît comme `σ · √n`. Avec `σ` = 0,1 et un pas toutes les 10 secondes, une heure fait 360 pas, et 0,1 × √360 donne environ 1,9. C’est peu pour un cours de 100 et énorme pour un cours de 1.
+Jusqu’où un tel cours s’éloigne-t-il ? Des pas indépendants ne s’additionnent pas en ligne droite : après `n` pas, la distance typique croît comme `σ · √n`. Avec `σ` = 0,1 et un pas toutes les 10 secondes, une heure fait 360 pas, et 0,1 × √360 donne environ 1,9. C’est peu pour un cours de 100 et énorme pour un cours de 1.
 
 ## Cycle de vie d’une simulation {#lifecycle}
 
-`SimulationManager.state` est un champ Django `TextChoices`. `ChangeSimulationManagerState`, dans `simulation/api/simulation_manager.py`, n’accepte que les transitions ci-dessous, et les boutons « Move to … » du tableau admin proposent la même liste. La boucle de simulation réagit à l’état qu’elle lit dans la base : elle démarre sur `ongoing`, sort de sa boucle sur `stopped` ou `finished`, et le fil de surveillance s’arrête définitivement sur `finished`.
+`SimulationManager.state` est un champ Django `TextChoices`. `ChangeSimulationManagerState`, dans `simulation/api/simulation_manager.py`, n’accepte que les transitions ci-dessous, et les boutons « Move to … » du tableau admin proposent la même liste. La boucle de simulation réagit à l’état qu’elle lit dans la base : elle démarre sur `ongoing`, sort de sa boucle sur `stopped` ou `finished`, et le fil de surveillance s’arrête définitivement sur `finished`.
 
 {{< diagram "lifecycle" "Seule une partie arrêtée peut être terminée à la main. La boucle termine une partie en cours quand son temps est écoulé." >}}
 
-Deux boucles pilotent ce cycle. `manage.py start_simulation <ids>` passe chaque simulation à `ongoing` dans une transaction `select_for_update`, puis lance un fil par simulation qui relit la ligne toutes les cinq secondes, appelle `start_simulation()` quand l’état est `ongoing` et réapplique les `SimulationSettings` quand ils changent. Dans `start_simulation()`, chaque itération relit la ligne, vérifie l’état, saute le calcul des prix pendant la fermeture de la Bourse de New York (fins de semaine, et hors de 9 h à 16 h, heure de l’Est) si `close_stock_market_at_night` est activé, écrit les chandelles, puis dort `timer_step × unité` secondes (10 secondes par défaut). Après `run_duration` (100 000 secondes), la boucle écrit elle-même `finished`.
+Deux boucles pilotent ce cycle. `manage.py start_simulation <ids>` passe chaque simulation à `ongoing` dans une transaction `select_for_update`, puis lance un fil par simulation. Ce fil relit la ligne toutes les cinq secondes, appelle `start_simulation()` quand l’état est `ongoing` et réapplique les `SimulationSettings` quand ils changent. Dans `start_simulation()`, chaque itération relit la ligne, vérifie l’état, écrit les chandelles, puis dort `timer_step × unité` secondes (10 secondes par défaut). Si `close_stock_market_at_night` est activé, elle saute le calcul des prix pendant la fermeture de la Bourse de New York : les fins de semaine, et hors de 9 h à 16 h, heure de l’Est. Après `run_duration` (100 000 secondes), la boucle écrit elle-même `finished`.
 
 ## Mises à jour en direct par WebSocket {#websocket}
 
@@ -152,7 +152,7 @@ if user_portfolio.balance < total_cost:
 15-19 | Le coût est comparé au solde du portefeuille avant toute écriture.
 {{< /walk >}}
 
-La ligne 8 est à corriger avant une vraie partie. Le navigateur appartient au joueur : rien de ce qu’il envoie n’est une preuve. Un serveur devrait tirer les prix de ses propres données et n’accepter du client que l’action et la quantité.
+La ligne 8 est à corriger avant une vraie partie. Le navigateur appartient au joueur : rien de ce qu’il envoie n’est une preuve. Un serveur devrait tirer les prix de ses propres données et n’accepter du client que l’action et la quantité.
 
 ## Écrans {#screens}
 
@@ -170,7 +170,7 @@ Ces captures viennent du README du dépôt.
 
 ## Démarrage {#installation}
 
-Les commandes ci-dessous viennent du README ; je ne les ai pas lancées pour cette page.
+Les commandes ci-dessous viennent du README ; je ne les ai pas lancées pour cette page.
 
 Le parcours Docker Compose du README lance Django, Celery, PostgreSQL, un serveur Dragonfly compatible Redis et MinIO. Le fichier Compose et son `.env` se trouvent dans `simulateur/` :
 
@@ -181,7 +181,7 @@ docker compose --profile all down
 docker compose --profile all up -d --build
 ```
 
-Sans Docker, passez par `run.py` (le README écrit `python3 -m run.py`, mais le script se lance directement) :
+Sans Docker, passez par `run.py` (le README écrit `python3 -m run.py`, mais le script se lance directement) :
 
 ```shell
 cd simulateur
@@ -189,7 +189,7 @@ python3 run.py --install
 python3 run.py --start-simulation 1
 ```
 
-`--install` crée un superadmin de développement local avec l’identifiant d’exemple du README et remplit la base ; changez-le avant d’exposer l’application. Pour créer un autre superadmin avec vos propres valeurs :
+`--install` crée un superadmin de développement local avec l’identifiant d’exemple du README et remplit la base ; changez-le avant d’exposer l’application. Pour créer un autre superadmin avec vos propres valeurs :
 
 ```shell
 python3 manage.py createsuperadmin --username=<nom> --password=<mot-de-passe> --email=<courriel>
@@ -228,20 +228,20 @@ Le dépôt fournit aussi un certificat et sa clé privée pour `localhost` dans 
 
 ## Fonctionnalités {#features}
 
-- créer des entreprises avec leur historique, des actions, des équipes et des profils de joueurs ;
-- régler par simulation le pas de temps, le taux de fluctuation, la fermeture hors séance et le modèle de bruit ;
-- démarrer, arrêter et terminer les simulations depuis le tableau admin ou en ligne de commande ;
-- diffuser chandelles OHLC, actualités, événements et déclencheurs aux joueurs par WebSocket ;
-- acheter et vendre des actions selon le solde du portefeuille, puis suivre positions et rendement ;
-- classer joueurs et équipes et inviter des joueurs avec un lien d’équipe ;
-- rédiger le contenu d’un scénario avec un modèle Ollama local ;
-- se connecter avec un compte local ou Google, GitHub, Microsoft et Notion grâce à django-allauth ;
+- créer des entreprises avec leur historique, des actions, des équipes et des profils de joueurs ;
+- régler par simulation le pas de temps, le taux de fluctuation, la fermeture hors séance et le modèle de bruit ;
+- démarrer, arrêter et terminer les simulations depuis le tableau admin ou en ligne de commande ;
+- diffuser chandelles OHLC, actualités, événements et déclencheurs aux joueurs par WebSocket ;
+- acheter et vendre des actions selon le solde du portefeuille, puis suivre positions et rendement ;
+- classer joueurs et équipes et inviter des joueurs avec un lien d’équipe ;
+- rédiger le contenu d’un scénario avec un modèle Ollama local ;
+- se connecter avec un compte local ou Google, GitHub, Microsoft et Notion grâce à django-allauth ;
 - exposer des vérifications de santé, des métriques Prometheus et une description OpenAPI.
 
 ## Limites {#limits}
 
-- Le README indique Django 4.2.13 ; `requirements.txt` fixe Django 5.0.8. Le badge du README annonce Python 3.12, alors que l’image Docker utilise Python 3.10.
-- Les cours sont diffusés dans la salle WebSocket `1`, quel que soit l’identifiant de simulation : tel qu’écrit, seule la simulation 1 reçoit les mises à jour en direct.
+- Le README indique Django 4.2.13 ; `requirements.txt` fixe Django 5.0.8. Le badge du README annonce Python 3.12, alors que l’image Docker utilise Python 3.10.
+- Les cours sont diffusés dans la salle WebSocket `1`, quel que soit l’identifiant de simulation : tel qu’écrit, seule la simulation 1 reçoit les mises à jour en direct.
 - Le mode d’échange `dynamic` s’appuie sur `logic/broker.py`, qui importe le module `BuySellQueue` au lieu de la classe et omet l’argument `simulation_manager` ; ce chemin semble inachevé. Le mode par défaut est `static`.
 - `logic/noise_patterns/` contient aussi des modèles GBM, Heston, Ornstein-Uhlenbeck et Vasicek que le gestionnaire de simulation ne propose pas.
 - Le formulaire de réglages propose `other` comme fonction de bruit et le gestionnaire accepte `random` ; aucune des deux listes ne contient l’autre valeur, et choisir `other` lève `Unsupported noise function`.
@@ -250,7 +250,7 @@ Le dépôt fournit aussi un certificat et sa clé privée pour `localhost` dans 
 - Le réglage `interval` est enregistré et réappliqué, mais la boucle ne dort que `timer_step`.
 - La vue d’achat et de vente doit encore tirer son prix du serveur seulement (voir [la leçon sur la confiance](#trust)).
 - `backtesting/batchbacktesting.py` importe des modules `src.data` et `strategies` absents du dépôt.
-- Les points d’accès IA exigent un serveur Ollama joignable ; `entrypoint.sh` en démarre un et télécharge un modèle, mais ni le Dockerfile ni le fichier Compose ne l’utilisent.
+- Les points d’accès IA exigent un serveur Ollama joignable ; `entrypoint.sh` en démarre un et télécharge un modèle, mais ni le Dockerfile ni le fichier Compose ne l’utilisent.
 - Les identifiants d’exemple ne conviennent qu’à une démonstration locale, et `scripts/` contient un certificat et une clé pour localhost.
 - Les règles d'accès doivent être revues avant d'héberger le jeu publiquement.
 - `env-default` pointe Celery vers `localhost`, qui dans un conteneur n’est pas le service Redis.

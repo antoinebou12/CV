@@ -1,4 +1,4 @@
-# AudioTranscript : découper un enregistrement et le mettre en texte
+# AudioTranscript : découper un enregistrement et le mettre en texte
 
 > Une petite commande Python qui découpe un fichier WAV aux silences et envoie chaque morceau à un service vocal, pour comprendre la transcription.
 
@@ -20,22 +20,22 @@
 
 Les services de reconnaissance vocale travaillent en général mieux, et acceptent plus facilement les demandes, sur de courts morceaux que sur une heure d'audio. Couper toutes les 30 secondes est facile, mais tranche des mots en deux. Une bonne coupure tombe là où personne ne parle.
 
-Ce programme en ligne de commande fait cela : il lit un fichier WAV, le coupe aux pauses, envoie chaque morceau à un service de reconnaissance et réunit les réponses. C'est une courte expérience en un fichier, avec un second script qui essaie un autre modèle.
+Ce programme en ligne de commande fait cela : il lit un fichier WAV, le coupe aux pauses, envoie chaque morceau à un service de reconnaissance et réunit les réponses. C'est une courte expérience en un fichier, avec un second script qui essaie un autre modèle.
 
 ## Trouver un silence : un petit exemple
 
 Le niveau sonore se mesure ici en *dBFS*, des décibels par rapport à la plus forte valeur que le fichier peut contenir. 0 est le maximum, et les sons plus faibles sont négatifs. Chaque tranche de 20 dB en moins divise l'amplitude par 10.
 
-Le programme n'utilise pas un niveau fixe pour le silence. Il prend la moyenne du fichier et y ajoute un décalage. Avec le décalage par défaut de la commande, −14 :
+Le programme n'utilise pas un niveau fixe pour le silence. Il prend la moyenne du fichier et y ajoute un décalage. Avec le décalage par défaut de la commande, −14 :
 
-- un enregistrement de moyenne −20 dBFS considère comme silence tout ce qui est sous −34 dBFS ;
+- un enregistrement de moyenne −20 dBFS considère comme silence tout ce qui est sous −34 dBFS ;
 - un plus faible, de moyenne −32 dBFS, utilise −46 dBFS.
 
 Un décalage de −14 dB correspond à environ un cinquième de l'amplitude moyenne (10 à la puissance −14/20 vaut 0,20). Un enregistrement faible et un fort sont donc coupés aux mêmes endroits. Un silence doit aussi durer au moins 500 ms, et jusqu'à 500 ms restent autour de chaque morceau pour ne pas rogner les mots.
 
-Poussez le premier curseur vers −30 : la respiration à 12 secondes cesse d'être un silence, puis aucune pause n'est assez calme et l'enregistrement reste entier. Le troisième curseur baisse le volume de tout, et les coupures ne bougent pas.
+Poussez le premier curseur vers −30 : la respiration à 12 secondes cesse d'être un silence, puis aucune pause n'est assez calme et l'enregistrement reste entier. Le troisième curseur baisse le volume de tout, et les coupures ne bougent pas.
 
-Quand une coupure tombe mal, voici donc quoi régler :
+Quand une coupure tombe mal, voici donc quoi régler :
 
 | Ce que vous voyez | Ce qu'on peut essayer |
 | --- | --- |
@@ -48,13 +48,13 @@ Quand une coupure tombe mal, voici donc quoi régler :
 | Élément | État, d'après la lecture du code |
 | --- | --- |
 | Lire un WAV et couper aux silences | Fait avec `pydub` |
-| Enregistrer les morceaux dans `audio-chunks/` | Fait ; les fichiers restent là ensuite |
+| Enregistrer les morceaux dans `audio-chunks/` | Fait ; les fichiers restent là ensuite |
 | Reconnaissance | Le code appelle Amazon, alors que le README et les docstrings disent Google |
 | `--language` | Acceptée, mais jamais transmise à l'appel de reconnaissance |
-| `--path` du README | Le fichier est un argument simple : `python main.py fichier.wav` |
+| `--path` du README | Le fichier est un argument simple : `python main.py fichier.wav` |
 | `ai.py` | Une démo Whisper séparée sur un son d'exemple, non reliée à la commande |
 
-Il y a une lacune plus sérieuse. Dans le source actuel de la bibliothèque SpeechRecognition, `recognize_amazon` démarre une tâche puis lève `TranscriptionNotReady` pour dire « redemandez plus tard ». Le programme n'attrape que `UnknownValueError` : je m'attends à ce qu'il s'arrête au premier morceau. Je ne l'ai pas lancé, et la version de la bibliothèque n'est pas fixée.
+Il y a une lacune plus sérieuse. Dans le source actuel de la bibliothèque SpeechRecognition, `recognize_amazon` démarre une tâche puis lève `TranscriptionNotReady` pour dire « redemandez plus tard ». Le programme n'attrape que `UnknownValueError` : je m'attends à ce qu'il s'arrête au premier morceau. Je ne l'ai pas lancé, et la version de la bibliothèque n'est pas fixée.
 
 ## Ce qui devrait se passer
 
@@ -78,7 +78,7 @@ main.py --> Vous: Affiche toute la transcription
 
 *Schéma : Le seuil suit le volume de chaque fichier : un même réglage convient aux enregistrements faibles et forts.*
 
-La découpe tient en un appel :
+La découpe tient en un appel :
 
 ```python
 chunks = split_on_silence(sound, min_silence_len=min_silence_len,
@@ -124,12 +124,12 @@ with console.status("[bold green]Transcribing...") as status:
 - Lignes 9-10 : Le relit dans la forme attendue par la bibliothèque de reconnaissance.
 - Lignes 13-14 : S'arrête avec un message clair si les trois réglages AWS manquent.
 - Lignes 15-22 : Appelle Amazon avec une région, un nom de tâche et une clé de fichier fixes. Deux exécutions simultanées partageraient ces noms.
-- Lignes 23-24 : Seul « je n'ai pas compris » est attrapé.
+- Lignes 23-24 : Seul « je n'ai pas compris » est attrapé.
 - Lignes 26 : Réunit les morceaux avec une espace. Aucun horodatage n'est gardé.
 
 ## Le lancer
 
-Ces étapes suivent le dépôt ; je ne les ai pas lancées.
+Ces étapes suivent le dépôt ; je ne les ai pas lancées.
 
 ```bash
 git clone https://github.com/antoinebou12/AudioTranscript.git
@@ -154,7 +154,7 @@ N'envoyez pas l'enregistrement d'autres personnes sans leur accord.
 
 ## Limites et leçons
 
-La bibliothèque envoie aussi `en-US` comme langue : la valeur par défaut `es-co` de la commande n'a donc aucun effet. L'appel à une bibliothèque fait partie de votre programme : la lire montre l'envoi, la demande d'accès public et la réponse « pas prêt » que le petit script ne mentionne pas. Une reconnaissance sur votre propre machine, comme `ai.py` commence à l'essayer, garderait l'audio privé.
+La bibliothèque envoie aussi `en-US` comme langue : la valeur par défaut `es-co` de la commande n'a donc aucun effet. L'appel à une bibliothèque fait partie de votre programme : la lire montre l'envoi, la demande d'accès public et la réponse « pas prêt » que le petit script ne mentionne pas. Une reconnaissance sur votre propre machine, comme `ai.py` commence à l'essayer, garderait l'audio privé.
 
 ## Où regarder dans le code
 

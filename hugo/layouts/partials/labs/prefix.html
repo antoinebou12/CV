@@ -1,0 +1,23 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="prefix" hidden>
+  <p class="demo-ask">{{ if $fr }}D’où viennent ces dossiers&nbsp;?{{ else }}Where do these folders come from?{{ end }}</p>
+  <div class="prefix-pair">
+    <div class="demo-controls">
+      <label>{{ if $fr }}Tout ce que contient le compartiment&nbsp;: un nom par ligne{{ else }}All the bucket holds: one name per line{{ end }}<textarea data-in="keys" rows="7" maxlength="1200" autocomplete="off" autocapitalize="off" spellcheck="false">props/chairs/oak.obj
+props/chairs/stool.obj
+props/table.stl
+scenes/kitchen-v1.blend
+scenes/kitchen-v2.blend
+{{ if $fr }}lisezmoi{{ else }}readme{{ end }}.txt</textarea></label>
+      <label>{{ if $fr }}Début du nom (le préfixe){{ else }}Start of the name (the prefix){{ end }}<input type="text" data-in="prefix" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" value="props/"></label>
+      <label>{{ if $fr }}Couper les noms à (le délimiteur){{ else }}Cut the names at (the delimiter){{ end }}<select data-in="cut"><option value="/">/</option><option value="-">-</option><option value="">{{ if $fr }}rien{{ else }}nothing{{ end }}</option></select></label>
+    </div>
+    <div>
+      <p class="prefix-head">{{ if $fr }}Ce que vous voyez dans{{ else }}What you see in{{ end }} <code data-where></code></p>
+      <button type="button" data-up>{{ if $fr }}Remonter d’un dossier{{ else }}Up one folder{{ end }}</button>
+      <ul class="prefix-list" data-list tabindex="-1" aria-label="{{ if $fr }}Contenu du dossier{{ else }}Folder contents{{ end }}"></ul>
+    </div>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Les noms sont inventés et rien ne quitte votre navigateur. bloc demande la liste complète et coupe toujours aux barres obliques lui-même. Le préfixe et le délimiteur sont deux options que S3 et MinIO offrent pour ne demander qu’un dossier.{{ else }}The names are invented and nothing leaves your browser. bloc asks for the whole list and always cuts at the slashes itself. The prefix and the delimiter are two options that S3 and MinIO offer to ask for one folder only.{{ end }}</p>
+</div>

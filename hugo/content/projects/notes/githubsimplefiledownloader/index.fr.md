@@ -1,5 +1,5 @@
 ---
-title: "GithubSimpleFileDownloader : un seul fichier d'un dépôt"
+title: "GithubSimpleFileDownloader : un seul fichier d'un dépôt"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
 description: "Une extension de navigateur de 2019 qui ajoutait un bouton de téléchargement et la taille des fichiers aux listes de GitHub, GitLab et Bitbucket."
@@ -11,13 +11,13 @@ mermaid: true
 
 ## Le problème réglé
 
-On veut un seul fichier d'un projet, et le site propose tout le dépôt en ZIP, ou quelques clics jusqu'à la vue brute. Cette extension Chrome plaçait une petite icône à côté de chaque nom dans la liste des fichiers. Sur un fichier, un clic le télécharge ; sur un dossier, il l'ouvre.
+On veut un seul fichier d'un projet, et le site propose tout le dépôt en ZIP, ou quelques clics jusqu'à la vue brute. Cette extension Chrome plaçait une petite icône à côté de chaque nom dans la liste des fichiers. Sur un fichier, un clic le télécharge ; sur un dossier, il l'ouvre.
 
 Elle ne fonctionne plus. Le README le dit, et le dépôt est archivé. Elle reste ici comme une courte leçon sur ce qu'une extension de navigateur peut faire, et pourquoi elle peut cesser de le faire.
 
 {{< usecases >}}
 
-![Deux listes de fichiers avec une petite icône à côté de chaque nom et une taille à côté de chaque fichier : GitLab derrière, GitHub devant](images/both-sites.webp "L'extension en 2019, sur GitLab et sur GitHub. Les dossiers ont l'icône, mais pas de taille.")
+![Deux listes de fichiers avec une petite icône à côté de chaque nom et une taille à côté de chaque fichier : GitLab derrière, GitHub devant](images/both-sites.webp "L'extension en 2019, sur GitLab et sur GitHub. Les dossiers ont l'icône, mais pas de taille.")
 
 ## Ce qui se passe sur une page
 
@@ -76,7 +76,7 @@ Vous -> Page GitHub: Cliquez sur l'icône
 16-19 | Un dossier garde un lien ordinaire.
 {{< /walk >}}
 
-Prenons la rangée `manifest.json`, 1.03 KB sur l'image. Son lien dans la page est `/antoinebou12/GithubSimpleFileDownloader/blob/master/manifest.json`. Le script enlève `blob/` et place l'hôte brut devant :
+Prenons la rangée `manifest.json`, 1.03 KB sur l'image. Son lien dans la page est `/antoinebou12/GithubSimpleFileDownloader/blob/master/manifest.json`. Le script enlève `blob/` et place l'hôte brut devant :
 
 ```text
 https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/master/manifest.json
@@ -84,17 +84,17 @@ https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/master
 
 Cette adresse renvoie le fichier lui-même, sans la page de GitHub autour. On peut encore le faire à la main, et cela marche pour tout fichier public.
 
-Deux choix sont à remarquer. Chaque fichier de la liste est téléchargé dès le chargement de la page, même sans aucun clic, ce qui gaspille sur un gros dossier. Et le fichier est lu comme du texte : une image ou un programme en ressortirait probablement abîmé.
+Deux choix sont à remarquer. Chaque fichier de la liste est téléchargé dès le chargement de la page, même sans aucun clic, ce qui gaspille sur un gros dossier. Et le fichier est lu comme du texte : une image ou un programme en ressortirait probablement abîmé.
 
 ## Pourquoi elle a cessé
 
-Les scripts trouvent les rangées grâce aux noms de classes internes de la page, comme `td.content`. Les sites refont leur apparence, ces noms changent, et le script ne trouve plus rien. La leçon probable : plus on dépend de la mise en page des autres, plus vite on casse. Chrome a aussi depuis abandonné la version 2 du format d'extension, celle que ce fichier déclare.
+Les scripts trouvent les rangées grâce aux noms de classes internes de la page, comme `td.content`. Les sites refont leur apparence, ces noms changent, et le script ne trouve plus rien. La leçon probable : plus on dépend de la mise en page des autres, plus vite on casse. Chrome a aussi depuis abandonné la version 2 du format d'extension, celle que ce fichier déclare.
 
-Un dossier est reconnu à son absence d'extension : des fichiers comme `LICENSE` étaient donc traités comme des dossiers.
+Un dossier est reconnu à son absence d'extension : des fichiers comme `LICENSE` étaient donc traités comme des dossiers.
 
 ## La regarder aujourd'hui
 
-Pour lire le code ou le réparer, chargez le dossier comme extension non empaquetée. Le README ne donne pas ces étapes ; ce sont les étapes habituelles de Chrome pour les développeurs, et un Chrome actuel refusera l'ancien format tant que `manifest.json` n'est pas porté à la version 3.
+Pour lire le code ou le réparer, chargez le dossier comme extension non empaquetée. Le README ne donne pas ces étapes ; ce sont les étapes habituelles de Chrome pour les développeurs, et un Chrome actuel refusera l'ancien format tant que `manifest.json` n'est pas porté à la version 3.
 
 ```bash
 git clone https://github.com/antoinebou12/GithubSimpleFileDownloader.git

@@ -14,6 +14,7 @@
   {{ partial (printf "labs/%s.html" .Params.lab) . }}
   {{ partial "project-video.html" . }}
   <div class="proj-prose">{{ .Content }}</div>
+  {{ partial "related-pages.html" . }}
   {{ with resources.Get (printf "labs/%s.css" .Params.lab) }}{{ with . | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}{{ end }}
   {{ $js := resources.Get (printf "labs/%s.js" .Params.lab) | minify | fingerprint }}
   <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>

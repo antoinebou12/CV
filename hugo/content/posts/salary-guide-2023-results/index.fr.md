@@ -2,7 +2,7 @@
 title: "Ce que dit un guide salarial canadien quand on lit bien ses tableaux"
 date: 2026-11-05T12:00:00-05:00
 lastmod: 2026-12-24T12:00:00-05:00
-description: "Mon script prenait la taille d'une entreprise pour de l'ancienneté. Ce que disent les 14 305 lignes propres du guide salarial 2023."
+description: "Mon script prenait la taille d'une entreprise pour de l'ancienneté. Ce que disent les 14 305 lignes propres du guide salarial 2023."
 translationKey: salary-guide-2023-results
 topic: ai-data
 post_kind: article
@@ -12,31 +12,31 @@ image_alt: "Diagramme en barres groupées du salaire intermédiaire de sept empl
 show_hero: false
 ---
 
-Selon les premiers graphiques de notre [projet Salary]({{< ref "/projects/notes/salary/index.fr.md" >}}), le salaire le plus élevé au Canada revenait à une réceptionniste bilingue du comté de Simcoe, à 713 000 $ par an. Le projet extrait d'un PDF le guide 2023 d'une firme de recrutement pour comparer les emplois d'une région à l'autre. Je suis retourné au texte extrait pour comprendre d'où venait ce chiffre, et j'ai trouvé une erreur plus grosse en dessous.
+Selon les premiers graphiques de notre [projet Salary]({{< ref "/projects/notes/salary/index.fr.md" >}}), le salaire le plus élevé au Canada revenait à une réceptionniste bilingue du comté de Simcoe, à 713 000 $ par an. Le projet extrait d'un PDF le guide 2023 d'une firme de recrutement pour comparer les emplois d'une région à l'autre. Je suis retourné au texte extrait pour comprendre d'où venait ce chiffre, et j'ai trouvé une erreur plus grosse en dessous.
 
 <!--more-->
 
 ## La réceptionniste et la direction financière
 
-Le cas de la réceptionniste s'est réglé vite. Sa fourchette de niveau senior se lit « 63.1 - 713.0 », en milliers, et l'original disait probablement 71,3. Un point décimal avait bougé.
+Le cas de la réceptionniste s'est réglé vite. Sa fourchette de niveau senior se lit « 63.1 - 713.0 », en milliers, et l'original disait probablement 71,3. Un point décimal avait bougé.
 
-La ligne suspecte suivante était un poste de chef de la direction financière à 594 100 $, étiqueté « senior ». Ce chiffre était bon. L'étiquette ne l'était pas. Dans la plus grande partie du guide, un emploi a trois colonnes : débutant, intermédiaire et senior. Dans la section finance, les trois colonnes sont des tailles d'entreprise, soit 10 millions, 100 millions et 1 000 millions de dollars de revenus. Mon script supposait que trois colonnes voulaient toujours dire trois niveaux d'expérience : diriger les finances d'une plus grande entreprise était devenu avoir plus d'ancienneté.
+La ligne suspecte suivante était un poste de chef de la direction financière à 594 100 $, étiqueté « senior ». Ce chiffre était bon. L'étiquette ne l'était pas. Dans la plus grande partie du guide, un emploi a trois colonnes : débutant, intermédiaire et senior. Dans la section finance, les trois colonnes sont des tailles d'entreprise, soit 10 millions, 100 millions et 1 000 millions de dollars de revenus. Mon script supposait que trois colonnes voulaient toujours dire trois niveaux d'expérience : diriger les finances d'une plus grande entreprise était devenu avoir plus d'ancienneté.
 
-Voici cette ligne, en milliers de dollars, lue des deux façons :
+Voici cette ligne, en milliers de dollars, lue des deux façons :
 
 | | Première colonne | Deuxième colonne | Troisième colonne |
 | --- | --- | --- | --- |
 | Fourchette imprimée | 172,6 à 296,8 | 250,7 à 430,1 | 346,3 à 594,1 |
 | Ce que mon script comprenait | Débutant | Intermédiaire | Senior |
-| Ce que dit l'en-tête | 10 millions $ de revenus | 100 millions $ | 1 000 millions $ |
+| Ce que dit l'en-tête | 10 millions $ de revenus | 100 millions $ | 1 000 millions $ |
 
-Sur 19 387 lignes, 677 étaient chiffrées selon les revenus de l'entreprise, et 760 autres, en finance et en ressources humaines, avaient quatre colonnes pour 1, 3, 5 et 10 ans d'expérience. Mon seul et unique type de tableau était donc une mauvaise supposition pour plus de 1 400 lignes.
+Sur 19 387 lignes, 677 étaient chiffrées selon les revenus de l'entreprise, et 760 autres, en finance et en ressources humaines, avaient quatre colonnes pour 1, 3, 5 et 10 ans d'expérience. Mon seul et unique type de tableau était donc une mauvaise supposition pour plus de 1 400 lignes.
 
 ## Il reste quatorze mille lignes
 
-Deux autres problèmes sont sortis pendant le nettoyage. Les emplois de soutien industriel, comme préparateur de commandes, manœuvre ou chauffeur, sont exprimés à l'heure : un salaire annuel de 75 (milliers) se trouvait dans la même colonne qu'un taux de 22 (dollars). Et 3 607 lignes répétaient un emploi déjà inscrit pour la même région.
+Deux autres problèmes sont sortis pendant le nettoyage. Les emplois de soutien industriel, comme préparateur de commandes, manœuvre ou chauffeur, sont exprimés à l'heure : un salaire annuel de 75 (milliers) se trouvait dans la même colonne qu'un taux de 22 (dollars). Et 3 607 lignes répétaient un emploi déjà inscrit pour la même région.
 
-J'ai gardé l'en-tête de colonne avec chaque ligne, mis les emplois horaires à part et retiré les doublons, avec trois fourchettes cassées. Il reste 14 305 lignes dans 57 régions. Chaque chiffre ci-dessous est une médiane de milieux de fourchette : une fourchette de 75 à 90 compte pour 82,5.
+J'ai gardé l'en-tête de colonne avec chaque ligne, mis les emplois horaires à part et retiré les doublons, avec trois fourchettes cassées. Il reste 14 305 lignes dans 57 régions. Chaque chiffre ci-dessous est une médiane de milieux de fourchette : une fourchette de 75 à 90 compte pour 82,5.
 
 Une médiane est la valeur du milieu une fois que tout est trié. Prenons cinq salaires de 60, 70, 80, 90 et 713. Leur moyenne est de 203, un chiffre que personne ne gagne dans le groupe. Leur médiane est de 80. Avec une médiane, un point décimal mal placé ne peut plus tirer toute une province vers le haut.
 
@@ -44,31 +44,31 @@ Une médiane est la valeur du milieu une fois que tout est trié. Prenons cinq s
 
 ![Diagramme en barres horizontales du salaire intermédiaire médian par famille d'emplois, la technologie en tête à 97,2 k$](images/pay-by-job-family-fr.svg "Salaire intermédiaire médian par famille d'emplois, guide 2023.")
 
-La technologie arrive première avec 97 200 $ pour un poste intermédiaire, environ 15 000 $ de plus que l'ingénierie et le marketing. L'expérience client et le soutien administratif ferment la liste à 54 800 $.
+La technologie arrive première avec 97 200 $ pour un poste intermédiaire, environ 15 000 $ de plus que l'ingénierie et le marketing. L'expérience client et le soutien administratif ferment la liste à 54 800 $.
 
-La régularité m'a plus surpris que le classement. Pour l'emploi médian, le salaire senior vaut 1,30 fois le salaire débutant, et 80 % des emplois tombent entre 1,22 et 1,36. Le guide semble appliquer à peu près la même échelle à tout le monde. Mieux vaut le savoir avant d'interpréter la progression d'un emploi en particulier.
+La régularité m'a plus surpris que le classement. Pour l'emploi médian, le salaire senior vaut 1,30 fois le salaire débutant, et 80 % des emplois tombent entre 1,22 et 1,36. Le guide semble appliquer à peu près la même échelle à tout le monde. Mieux vaut le savoir avant d'interpréter la progression d'un emploi en particulier.
 
 ## Pour comparer les villes, il faut fixer l'emploi
 
 ![Diagramme en barres horizontales du salaire intermédiaire médian par province, de l'Alberta à 85,2 k$ à l'Île-du-Prince-Édouard à 70,3 k$](images/pay-by-province-fr.svg "Salaire intermédiaire médian par province, guide 2023.")
 
-Par province, l'Alberta mène à 85 200 $ et le Québec se retrouve près du bas à 71 400 $. Je me fie peu à ce graphique. Chaque région inscrit ses propres emplois, et le Québec compte 16 régions, la plupart loin de Montréal. Le graphique compare surtout des listes d'emplois.
+Par province, l'Alberta mène à 85 200 $ et le Québec se retrouve près du bas à 71 400 $. Je me fie peu à ce graphique. Chaque région inscrit ses propres emplois, et le Québec compte 16 régions, la plupart loin de Montréal. Le graphique compare surtout des listes d'emplois.
 
 À emploi constant, l'image est plus juste.
 
 ![Diagramme en barres groupées du salaire intermédiaire de sept emplois technos dans quatre métropoles](images/tech-pay-by-city-fr.svg "Milieux intermédiaires de sept emplois technos dans quatre métropoles, guide 2023.")
 
-Pour les développeurs et les architectes, Montréal, Toronto, Vancouver et Calgary se tiennent à environ 10 %. Un développeur full stack intermédiaire est annoncé à 112 400 $ à Montréal et à 120 200 $ dans le Grand Toronto. Le poste DevOps est même le mieux payé à Montréal, à 110 000 $. L'écart se creuse dans le soutien : un analyste de centre d'assistance est à 61 600 $ à Montréal contre 78 700 $ dans le Grand Toronto, soit 22 % de moins.
+Pour les développeurs et les architectes, Montréal, Toronto, Vancouver et Calgary se tiennent à environ 10 %. Un développeur full stack intermédiaire est annoncé à 112 400 $ à Montréal et à 120 200 $ dans le Grand Toronto. Le poste DevOps est même le mieux payé à Montréal, à 110 000 $. L'écart se creuse dans le soutien : un analyste de centre d'assistance est à 61 600 $ à Montréal contre 78 700 $ dans le Grand Toronto, soit 22 % de moins.
 
 Ce sont les fourchettes qu'annonce une firme de recrutement, et les paies réelles peuvent s'en écarter.
 
 ## Garder l'en-tête avec le chiffre
 
-La réparation ne coûte presque rien : enregistrer l'en-tête de colonne avec chaque valeur, et ne la traduire en « senior » que si l'en-tête le dit. On ajoute une unité par famille d'emplois et un avertissement quand le haut d'une fourchette dépasse trois fois le bas, et la réceptionniste comme la direction financière se font attraper dès la première exécution.
+La réparation ne coûte presque rien : enregistrer l'en-tête de colonne avec chaque valeur, et ne la traduire en « senior » que si l'en-tête le dit. On ajoute une unité par famille d'emplois et un avertissement quand le haut d'une fourchette dépasse trois fois le bas, et la réceptionniste comme la direction financière se font attraper dès la première exécution.
 
 {{< diagram "article-checks" "La direction financière se fait attraper à la première question. La réceptionniste, à la dernière : le haut de sa fourchette vaut plus de onze fois le bas." >}}
 
-Pourquoi trois fois ? J'ai compté. Le fichier 2023 enregistré contient 18 592 rangées, donc 55 776 fourchettes. Dans celle du milieu, le haut vaut 1,32 fois le bas. Les plus larges ressemblent à ceci :
+Pourquoi trois fois ? J'ai compté. Le fichier 2023 enregistré contient 18 592 rangées, donc 55 776 fourchettes. Dans celle du milieu, le haut vaut 1,32 fois le bas. Les plus larges ressemblent à ceci :
 
 | Fourchette | Imprimée, en milliers | Haut divisé par bas |
 | --- | --- | --- |
@@ -76,6 +76,6 @@ Pourquoi trois fois ? J'ai compté. Le fichier 2023 enregistré contient 18 592 
 | Surintendant, Montréal, senior | 80,0 à 180,0 | 2,25 |
 | Direction financière, Estrie, première colonne | 140,0 à 263,8 | 1,88 |
 
-Une limite de trois laisse beaucoup de place au-dessus des fourchettes honnêtes et signale une seule ligne sur 55 776. Deux autres tests, aussi courts que celui-là, trouvent deux autres anomalies : une fourchette qui commence à 0,0 et une autre à l'envers, de 37,5 à 37,2.
+Une limite de trois laisse beaucoup de place au-dessus des fourchettes honnêtes et signale une seule ligne sur 55 776. Deux autres tests, aussi courts que celui-là, trouvent deux autres anomalies : une fourchette qui commence à 0,0 et une autre à l'envers, de 37,5 à 37,2.
 
 J'ai laissé le guide 2024 de côté pour l'instant. Ses fourchettes de niveau débutant ne sont pas fiables dans les données enregistrées, et il est en français alors que l'édition 2023 est en anglais. Il faudra donc apparier les titres d'emploi avant de pouvoir dire comment la paie a bougé en un an.

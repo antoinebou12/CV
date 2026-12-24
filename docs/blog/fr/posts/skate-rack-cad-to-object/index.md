@@ -1,6 +1,6 @@
 # Un support à planches, du modèle CAO au contreplaqué
 
-> Des planches dans tous les coins et un logement loué où je ne voulais pas percer : j'ai dessiné un support autoportant, puis je l'ai taillé.
+> Des planches dans tous les coins et un logement loué où je ne voulais pas percer : j'ai dessiné un support autoportant, puis je l'ai taillé.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/posts/skate-rack-cad-to-object/
 - Langue: fr
@@ -18,11 +18,11 @@ En décembre 2021, j'avais des planches à roulettes appuyées dans tous les coi
 
 ## Le dessiner d'abord
 
-L'idée : deux panneaux verticaux reliés par des traverses, avec des fentes taillées en angle dans le bord avant. La planche glisse dedans, bascule un peu vers l'arrière, et son propre poids la retient. Pas de sangles, pas d'ancrages au mur.
+L'idée : deux panneaux verticaux reliés par des traverses, avec des fentes taillées en angle dans le bord avant. La planche glisse dedans, bascule un peu vers l'arrière, et son propre poids la retient. Pas de sangles, pas d'ancrages au mur.
 
-C'est la gravité qui fait office de verrou. Chaque fente descend en entrant dans le panneau : son fond est donc plus bas que son ouverture. Pour tomber, une planche devrait d'abord remonter. Plus la fente est inclinée, plus la montée est haute.
+C'est la gravité qui fait office de verrou. Chaque fente descend en entrant dans le panneau : son fond est donc plus bas que son ouverture. Pour tomber, une planche devrait d'abord remonter. Plus la fente est inclinée, plus la montée est haute.
 
-Un croquis suffit pour voir à quel point l'angle compte. Prenons une fente de 20 cm de long, un chiffre rond pour l'exemple et non une mesure de mon support :
+Un croquis suffit pour voir à quel point l'angle compte. Prenons une fente de 20 cm de long, un chiffre rond pour l'exemple et non une mesure de mon support :
 
 | Pente de la fente | Hauteur à remonter pour sortir | Profondeur de la fente dans le panneau |
 | --- | --- | --- |
@@ -31,7 +31,7 @@ Un croquis suffit pour voir à quel point l'angle compte. Prenons une fente de 2
 | 30° | 10 cm | 17,3 cm |
 | 45° | 14,1 cm | 14,1 cm |
 
-Passer de 10 à 30 degrés triple presque la montée et ne coûte que 2,4 cm de profondeur. Au-delà, l'échange devient moins bon : chaque degré de plus ajoute un peu moins de montée et enlève plus de profondeur.
+Passer de 10 à 30 degrés triple presque la montée et ne coûte que 2,4 cm de profondeur. Au-delà, l'échange devient moins bon : chaque degré de plus ajoute un peu moins de montée et enlève plus de profondeur.
 
 Je l'ai modélisé en CAO avant d'acheter quoi que ce soit. Le modèle a six fentes courtes de chaque côté et trois traverses. C'était une façon rapide de voir si les planches se dégageraient les unes des autres, et si l'ensemble avait l'air de tenir debout.
 
@@ -41,7 +41,7 @@ La CAO, ou conception assistée par ordinateur, consiste à dessiner les pièces
 
 ## Une feuille de contreplaqué sur un chariot
 
-Le reste venait de Home Depot : du contreplaqué pour les panneaux, du bois pour les traverses, des vis et une boîte de teinture. Une feuille complète est bien plus grande à côté de soi que dans un dessin.
+Le reste venait de Home Depot : du contreplaqué pour les panneaux, du bois pour les traverses, des vis et une boîte de teinture. Une feuille complète est bien plus grande à côté de soi que dans un dessin.
 
 ![Grande feuille de contreplaqué sur un chariot à bois orange dans un magasin](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/images/skate-rack-plywood-cart.jpg "La matière première, en route vers la caisse.")
 
@@ -75,5 +75,5 @@ Puis les planches sont sorties et le support est parti au garage pour la teintur
 
 ![Support assemblé et fraîchement teint, debout sur des sacs de plastique à côté d'une boîte ouverte](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/images/skate-rack-stained-frame.jpg "La teinture en cours.")
 
-Il fait ce que je voulais : les planches ne traînent plus par terre et les murs n'ont pas de trous. Si j'en taillais un autre, j'inclinerais encore un peu plus les fentes, parce que les longues planches dépassent, et je poserais une bande de chant sur leurs bords, puisque le contreplaqué nu fait des échardes. L'habitude de mesurer dans un logiciel avant de toucher à une scie est restée. Deux ans plus tard, je l'ai appliquée à [un appartement au complet](https://antoineboucher.info/CV/blog/fr/posts/rhino-lidar-apartment-scan/).
+Il fait ce que je voulais : les planches ne traînent plus par terre et les murs n'ont pas de trous. Si j'en taillais un autre, j'inclinerais encore un peu plus les fentes, parce que les longues planches dépassent, et je poserais une bande de chant sur leurs bords, puisque le contreplaqué nu fait des échardes. L'habitude de mesurer dans un logiciel avant de toucher à une scie est restée. Deux ans plus tard, je l'ai appliquée à [un appartement au complet](https://antoineboucher.info/CV/blog/fr/posts/rhino-lidar-apartment-scan/).
 

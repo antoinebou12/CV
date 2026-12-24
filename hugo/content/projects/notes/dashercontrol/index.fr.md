@@ -1,5 +1,5 @@
 ---
-title: "DasherControl : un tableau de bord maison en Rust et Vue"
+title: "DasherControl : un tableau de bord maison en Rust et Vue"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
 description: "Un tableau de bord auto-hébergé où l'on dispose applications web, raccourcis et un petit panneau Docker sur une grille, pour un serveur à la maison."
@@ -13,11 +13,11 @@ aliases:
 
 ## Dix onglets, une page
 
-Un serveur maison accumule vite les applications web : un serveur multimédia, un gestionnaire de téléchargements, un gestionnaire de conteneurs. Chacune occupe un onglet. Le README dit le but simplement : les voir sur un seul tableau de bord au lieu d'ouvrir dix onglets, et garder les tâches du quotidien à un clic.
+Un serveur maison accumule vite les applications web : un serveur multimédia, un gestionnaire de téléchargements, un gestionnaire de conteneurs. Chacune occupe un onglet. Le README dit le but simplement : les voir sur un seul tableau de bord au lieu d'ouvrir dix onglets, et garder les tâches du quotidien à un clic.
 
 DasherControl est une page faite de tuiles, un peu comme les gadgets de bureau de Windows Vista. Chaque tuile, appelée applet, se déplace et se redimensionne, et la disposition est enregistrée en base de données sous votre compte.
 
-![Quatre tuiles côte à côte sur la grille de DasherControl : le jeu 2048, un éditeur de texte, un outil de recherche et un gestionnaire de téléchargements qui demande son mot de passe](images/tiles.webp "Une partie de la capture du projet. Sauf l'éditeur de texte, chaque tuile est une autre application web, affichée dans son propre cadre.")
+![Quatre tuiles côte à côte sur la grille de DasherControl : le jeu 2048, un éditeur de texte, un outil de recherche et un gestionnaire de téléchargements qui demande son mot de passe](images/tiles.webp "Une partie de la capture du projet. Sauf l'éditeur de texte, chaque tuile est une autre application web, affichée dans son propre cadre.")
 
 ## Ce que font les tuiles
 
@@ -45,7 +45,7 @@ Serveur Rocket -> PostgreSQL: Note un nouvel identifiant de session
 Serveur Rocket --> Application Vue: Jeton gardé dans un témoin chiffré
 Vous -> Application Vue: Choisit un espace
 Application Vue -> Serveur Rocket: Son numéro, avec le jeton
-Serveur Rocket -> PostgreSQL: À qui est-il ? Quelles tuiles ?
+Serveur Rocket -> PostgreSQL: À qui est-il ? Quelles tuiles ?
 Serveur Rocket --> Application Vue: Position, taille et réglages
 {{< /sequence >}}
 
@@ -57,7 +57,7 @@ Le navigateur fait tourner Vue avec une bibliothèque de grille. Le serveur est 
 
 {{< diagram "data" "Une tuile n'est qu'un rectangle et un texte qui la décrit : un nouveau type d'applet ne demande aucune nouvelle table." >}}
 
-Voici le texte d'une tuile, tel que la page l'envoie quand on enregistre. L'adresse est inventée :
+Voici le texte d'une tuile, tel que la page l'envoie quand on enregistre. L'adresse est inventée :
 
 ```json
 {
@@ -66,11 +66,11 @@ Voici le texte d'une tuile, tel que la page l'envoie quand on enregistre. L'adre
 }
 ```
 
-La grille a 12 colonnes : une largeur de 4 prend donc le tiers de la page. Les rangées font 24 pixels de haut avec 1 pixel entre elles : dix rangées en font donc 249.
+La grille a 12 colonnes : une largeur de 4 prend donc le tiers de la page. Les rangées font 24 pixels de haut avec 1 pixel entre elles : dix rangées en font donc 249.
 
 ## Vérifier qui vous êtes
 
-Le serveur vous remet un JSON Web Token : un mot signé qui dit qui vous êtes et quel est votre rôle. Rocket a un bel outil pour le vérifier, la garde de requête. Une route qui met `Claims` dans ses paramètres ne peut les lire que si cette fonction accepte la requête.
+Le serveur vous remet un JSON Web Token : un mot signé qui dit qui vous êtes et quel est votre rôle. Rocket a un bel outil pour le vérifier, la garde de requête. Une route qui met `Claims` dans ses paramètres ne peut les lire que si cette fonction accepte la requête.
 
 {{< walk lang="rust" file="src/tenants/token.rs" url="https://github.com/antoinebou12/DasherControl/blob/d5e4b5af44ce8a19025fd41569978f9a3b1b910d/src/tenants/token.rs#L130-L148" >}}
     if let Some(auth_header) = request.headers().get_one("Authorization") {
@@ -97,7 +97,7 @@ Le serveur vous remet un JSON Web Token : un mot signé qui dit qui vous êtes e
 5 | Vérifie la signature et lit le contenu.
 6 | Un jeton dure 24 heures.
 7-9 | L'identifiant de session du jeton doit correspondre à celui de la base. Une nouvelle connexion le remplace, donc les anciens jetons cessent de marcher.
-15-18 | Tout le reste finit en « non autorisé ».
+15-18 | Tout le reste finit en « non autorisé ».
 {{< /walk >}}
 
 ## Vérifier ce qui est à vous
@@ -146,7 +146,7 @@ cargo run --bin create_admin -- you@example.com admin 'choose-a-long-password'
 cargo run
 ```
 
-Ces commandes viennent du README et du code source ; je ne les ai pas exécutées pour cette page. Un Dockerfile et un fichier Compose sont fournis, mais à partir d'un clone neuf je m'attends à ce que la construction s'arrête : elle copie un `Cargo.lock` absent du dépôt. Elle fixe aussi une image nightly de 2020, et le code utilise une fonction du langage que les versions récentes de Rust ont retirée. Le fichier Compose ne donne pas non plus le socket Docker au conteneur : la liste des conteneurs y resterait vide.
+Ces commandes viennent du README et du code source ; je ne les ai pas exécutées pour cette page. Un Dockerfile et un fichier Compose sont fournis, mais à partir d'un clone neuf je m'attends à ce que la construction s'arrête : elle copie un `Cargo.lock` absent du dépôt. Elle fixe aussi une image nightly de 2020, et le code utilise une fonction du langage que les versions récentes de Rust ont retirée. Le fichier Compose ne donne pas non plus le socket Docker au conteneur : la liste des conteneurs y resterait vide.
 
 ## Avant d'y laisser entrer quelqu'un
 
@@ -159,7 +159,7 @@ Traitez-le comme un projet d'apprentissage sur une machine que vous seul pouvez 
 | Port 9000 | Le serveur de terminal inachevé | Aucune connexion demandée |
 | Compte PostgreSQL | Comptes, dispositions, historique | Le fichier Compose met un mot de passe trivial |
 
-Le dépôt contient des clés et un fichier `.env` d'exemple. Générez les vôtres avant tout usage, et gardez le tableau de bord sur un réseau de confiance : l'inscription est ouverte, et certaines routes ont encore besoin d'un contrôle d'accès.
+Le dépôt contient des clés et un fichier `.env` d'exemple. Générez les vôtres avant tout usage, et gardez le tableau de bord sur un réseau de confiance : l'inscription est ouverte, et certaines routes ont encore besoin d'un contrôle d'accès.
 
 ## La suite prévue dans le README
 

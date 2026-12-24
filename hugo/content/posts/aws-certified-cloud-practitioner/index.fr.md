@@ -26,18 +26,18 @@ J’ai réussi l’examen AWS Certified Cloud Practitioner le 29 avril 2024, apr
 
 L’examen CLF-C02 couvre beaucoup de services sans en approfondir aucun. Il vérifie donc surtout un vocabulaire, et le vocabulaire appris en vidéo s’oublie vite. J’ai partagé à peu près deux semaines de travail soutenu en deux moitiés, chacune avec son format.
 
-Le [guide officiel](https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html) donne le poids de chaque partie, une bonne façon de répartir ses soirées :
+Le [guide officiel](https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html) donne le poids de chaque partie, une bonne façon de répartir ses soirées :
 
 | Partie de l’examen | Poids | En mots simples |
 | --- | --- | --- |
-| Technologies et services | 34 % | Quel service fait quoi |
-| Sécurité et conformité | 30 % | Ce qu’AWS protège, et ce qui reste à votre charge |
-| Concepts du cloud | 24 % | Pourquoi louer des ordinateurs plutôt que les acheter |
-| Facturation, prix et soutien | 12 % | Comment la facture se calcule, et qui appeler |
+| Technologies et services | 34 % | Quel service fait quoi |
+| Sécurité et conformité | 30 % | Ce qu’AWS protège, et ce qui reste à votre charge |
+| Concepts du cloud | 24 % | Pourquoi louer des ordinateurs plutôt que les acheter |
+| Facturation, prix et soutien | 12 % | Comment la facture se calcule, et qui appeler |
 
-Il y a 65 questions, dont 15 qui ne comptent pas : AWS les met à l’essai pour de futurs examens, sans dire lesquelles. Il faut 700 sur une échelle de 100 à 1 000. Une mauvaise réponse ne coûte rien de plus qu’une case vide, alors répondez à tout.
+Il y a 65 questions, dont 15 qui ne comptent pas : AWS les met à l’essai pour de futurs examens, sans dire lesquelles. Il faut 700 sur une échelle de 100 à 1 000. Une mauvaise réponse ne coûte rien de plus qu’une case vide, alors répondez à tout.
 
-La partie sécurité repose sur une idée, le modèle de responsabilité partagée. AWS s’occupe de certaines couches, vous du reste, et la limite bouge selon le service. Trois cas suffisent pour la voir :
+La partie sécurité repose sur une idée, le modèle de responsabilité partagée. AWS s’occupe de certaines couches, vous du reste, et la limite bouge selon le service. Trois cas suffisent pour la voir :
 
 | Tâche | Serveur virtuel (EC2) | Base de données gérée (RDS) | Stockage de fichiers (S3) |
 | --- | --- | --- | --- |
@@ -45,21 +45,21 @@ La partie sécurité repose sur une idée, le modèle de responsabilité partag�
 | Mettre à jour le système d’exploitation | Vous | AWS | AWS |
 | Décider qui peut lire vos données | Vous | Vous | Vous |
 
-Quand une question demande « qui est responsable », trouvez d’abord la rangée, puis le service. La dernière rangée ne change jamais.
+Quand une question demande « qui est responsable », trouvez d’abord la rangée, puis le service. La dernière rangée ne change jamais.
 
-La première, c’était le cours Ultimate AWS Certified Cloud Practitioner sur Udemy, vidéos et labs ensemble. Il m’a donné les noms et la carte : quel service stocke, lequel calcule, lequel envoie la facture.
+La première, c’était le cours Ultimate AWS Certified Cloud Practitioner sur Udemy, vidéos et labs ensemble. Il m’a donné les noms et la carte : quel service stocke, lequel calcule, lequel envoie la facture.
 
 La seconde était consacrée à la pratique sur [AWS Skill Builder](https://skillbuilder.aws/). [Cloud Quest](https://aws.amazon.com/training/digital/immersive-learning/) transforme la matière de Cloud Practitioner en jeu de rôle, où chaque quête est un petit problème à régler avec de vrais services. C’est gratuit pour ce rôle, et bien plus facile à terminer un soir de fatigue qu’un autre chapitre de vidéo.
 
 ![Page d’AWS Cloud Quest décrivant un jeu de rôle dans une ville en 3D](images/aws-cloud-quest.png "Cloud Quest : les mêmes services que dans le cours, abordés par petites tâches.")
 
-L’Escape Room propose des questions de type examen contre la montre. Je l’ai utilisée avec le cours préparatoire officiel, pendant l’essai gratuit de l’offre payante. J’ai ajouté l’[examen blanc gratuit de W3Schools](https://www.w3schools.com/aws/aws_cloudessentials_awscert.php). Une surprise dans la forme des questions coûte plus cher qu’une lacune dans la matière : je ne sauterais pas cette étape.
+L’Escape Room propose des questions de type examen contre la montre. Je l’ai utilisée avec le cours préparatoire officiel, pendant l’essai gratuit de l’offre payante. J’ai ajouté l’[examen blanc gratuit de W3Schools](https://www.w3schools.com/aws/aws_cloudessentials_awscert.php). Une surprise dans la forme des questions coûte plus cher qu’une lacune dans la matière : je ne sauterais pas cette étape.
 
 Si vous faites les labs dans votre propre compte, configurez d’abord une alerte de budget.
 
 ## Trente minutes de plus dans une seconde langue
 
-L’anglais est ma seconde langue, et les mises en situation de l’examen sont longues. AWS accorde 30 minutes de plus aux personnes dont ce n’est pas la langue maternelle, grâce à un aménagement appelé ESL +30. Il faut le demander dans son compte AWS Certification *avant* de réserver l’examen, sous « Exam accommodations ». Le mien a été approuvé sans date d’expiration.
+L’anglais est ma seconde langue, et les mises en situation de l’examen sont longues. AWS accorde 30 minutes de plus aux personnes dont ce n’est pas la langue maternelle, grâce à un aménagement appelé ESL +30. Il faut le demander dans son compte AWS Certification *avant* de réserver l’examen, sous « Exam accommodations ». Le mien a été approuvé sans date d’expiration.
 
 L’examen dure 90 minutes, donc environ 83 secondes par question. Avec la demi-heure de plus, on passe à 111 secondes. C’est assez pour lire deux fois une longue mise en situation.
 
@@ -69,11 +69,11 @@ L’examen se passe avec Pearson VUE, en centre ou en ligne sous surveillance. P
 
 ## Retour en classe pour l’API Claude
 
-En octobre 2026, j’ai terminé trois cours de la Claude Academy d’Anthropic : Claude Platform 101, Introduction to Model Context Protocol et Building with the Claude API.
+En octobre 2026, j’ai terminé trois cours de la Claude Academy d’Anthropic : Claude Platform 101, Introduction to Model Context Protocol et Building with the Claude API.
 
 Cette fois, j’arrivais avec un projet déjà en marche. [uml-mcp]({{< ref "/posts/uml-mcp/index.fr.md" >}}), mon serveur qui dessine des diagrammes pour les assistants d’IA, repose sur le Model Context Protocol. Le cours sur l’API couvre la forme d’une requête, l’appel d’outils par un modèle et la diffusion des réponses en continu. C’est l’autre bout de la conversation que mon serveur tient depuis 2025.
 
-Le protocole, MCP en abrégé, est une façon convenue pour une application d’IA de se servir d’outils externes. Le modèle lui-même ne peut pas ouvrir un fichier ni dessiner. Il peut seulement écrire qu’il veut qu’on utilise un outil, et l’application qui l’entoure fait le travail :
+Le protocole, MCP en abrégé, est une façon convenue pour une application d’IA de se servir d’outils externes. Le modèle lui-même ne peut pas ouvrir un fichier ni dessiner. Il peut seulement écrire qu’il veut qu’on utilise un outil, et l’application qui l’entoure fait le travail :
 
 {{< sequence title="Une question qui demande un outil" >}}
 actors: Application | Claude | uml-mcp
@@ -91,7 +91,7 @@ L’ordre était inversé par rapport à AWS. Pour AWS, les mots sont venus en p
 
 ## Ce que j’ai gardé
 
-Varier les formats m’a plus aidé qu’ajouter des heures. Un cours donne une structure, un lab ou un jeu montre ce que je n’ai pas compris, et les questions d’entraînement montrent comment on va m’interroger. Dernière habitude : réserver l’examen pendant que la matière est fraîche.
+Varier les formats m’a plus aidé qu’ajouter des heures. Un cours donne une structure, un lab ou un jeu montre ce que je n’ai pas compris, et les questions d’entraînement montrent comment on va m’interroger. Dernière habitude : réserver l’examen pendant que la matière est fraîche.
 
 Je garde aussi au certificat sa juste place. Cloud Practitioner dit que je peux suivre une conversation sur AWS et trouver le bon service. Quelqu’un qui y exploite déjà des systèmes en production gagnerait plus à viser un examen lié à son rôle. Pour qui découvre le vocabulaire du cloud, c’est une bonne première étape.
 

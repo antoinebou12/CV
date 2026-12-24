@@ -2,7 +2,7 @@
 title: "Pourquoi j’ai refait ce site si souvent, et ce qui a fini par aider"
 date: 2026-10-24T14:30:00-04:00
 lastmod: 2026-12-24T12:00:00-05:00
-description: "Ce site est passé de quatre chaînes d’outils à un seul dépôt et un seul design. Restait l’autre problème : il y avait trop de pages."
+description: "Ce site est passé de quatre chaînes d’outils à un seul dépôt et un seul design. Restait l’autre problème : il y avait trop de pages."
 translationKey: portfolio-hugo-website-refonte
 post_kind: article
 topic: platform
@@ -50,7 +50,7 @@ La page de liens était mon premier site Hugo, et je l’avais faite en copiant 
 
 Tout à la fin de l’année, j’ai supprimé l’ancien dossier du site, et en janvier 2024 je suis reparti avec Hugo et un thème tout fait.
 
-![Première version Hugo du site : un thème sombre avec un module de cours sur les environnements Python, un menu latéral et une table des matières](images/first-hugo-site.png "La version de janvier 2024. Le thème décidait à peu près de tout.")
+![Première version Hugo du site : un thème sombre avec un module de cours sur les environnements Python, un menu latéral et une table des matières](images/first-hugo-site.png "La version de janvier 2024. Le thème décidait à peu près de tout.")
 
 J’avais la recherche, les menus et les commentaires dès le premier jour. Plus tard, j’ai voulu des notes de conférence, des recettes et des pages de projets, et je passais mon temps à négocier avec l’idée que le thème se faisait d’une page.
 
@@ -60,7 +60,7 @@ La version que vous lisez vient d’un nouveau dépôt, créé en janvier 2026. 
 
 J’ai choisi un thème beaucoup plus simple pour le blogue et écrit par-dessus les pages dont j’avais besoin. Les couleurs, les espacements et les règles d’animation sont consignés dans [un seul document de design](https://github.com/antoinebou12/CV/blob/main/DESIGN.md) ; le CV et le blogue ont donc un air de famille sans être identiques. Quand je corrige l’en-tête d’un article, il est corrigé partout.
 
-![Page de projet du site actuel en couleurs claires : la liste des sections à gauche, puis le titre, une courte description, un bouton vers le code et quelques chiffres sur le dépôt](images/site-december-2026.fr.webp "Une page de projet en décembre 2026 : ce que c’est, où est le code, puis l’histoire.")
+![Page de projet du site actuel en couleurs claires : la liste des sections à gauche, puis le titre, une courte description, un bouton vers le code et quelques chiffres sur le dépôt](images/site-december-2026.fr.webp "Une page de projet en décembre 2026 : ce que c’est, où est le code, puis l’histoire.")
 
 Il a fallu attendre décembre 2026 pour que les deux CV partagent leurs faits. Les emplois, les projets et la formation se trouvent maintenant dans des fichiers de données où le français et l’anglais sont côte à côte. Des scripts en tirent les pages web, les versions en texte simple et les parties correspondantes du PDF. Il reste deux détails. La liste de compétences du PDF a encore son propre fichier, et chaque emploi a un texte court pour le PDF et un plus long pour le web. Je peux vivre avec ça, parce qu’une vérification automatique m’avertit quand une page générée ne correspond plus à sa source. La page sur [le code de ce site]({{< ref "/projects/notes/cv/index.fr.md" >}}) suit une vraie ligne de mon CV, du fichier de données jusqu’au PDF.
 
@@ -72,11 +72,11 @@ Une fois la publication réglée, ajouter une page est devenu facile, et j’en 
 
 En décembre 2026, je suis allé dans l’autre sens. Le blogue est passé de 59 articles à 37. Les textes sur un même sujet sont devenus une seule histoire, racontée dans l’ordre, et les anciennes adresses redirigent vers la nouvelle pour que les liens existants continuent de fonctionner. Cet article est lui-même la réunion de trois anciens.
 
-Les pages de projets avaient leur propre version du problème. Chacune avait accumulé des sections parce qu’une section était possible : statistiques de langages, tableaux de dépendances, schémas de compilation. Un visiteur veut savoir ce que fait le projet, le voir et trouver le code. Les pages commencent maintenant par là, et s’arrêtent à peu près là.
+Les pages de projets avaient leur propre version du problème. Chacune avait accumulé des sections parce qu’une section était possible : statistiques de langages, tableaux de dépendances, schémas de compilation. Un visiteur veut savoir ce que fait le projet, le voir et trouver le code. Les pages commencent maintenant par là, et s’arrêtent à peu près là.
 
 ## Montrer la chose elle-même
 
-La partie que je préfère a remplacé beaucoup de texte. Quand un projet peut tourner dans un navigateur, sa page l’exécute, une fois que vous appuyez sur démarrer. [FlashGames]({{< ref "/projects/notes/flashgames/index.fr.md" >}}), par exemple, réunit trois jeux Flash que j’ai faits vers l’âge de 12 ans, et un paragraphe à leur sujet les remplacerait mal :
+La partie que je préfère a remplacé beaucoup de texte. Quand un projet peut tourner dans un navigateur, sa page l’exécute, une fois que vous appuyez sur démarrer. [FlashGames]({{< ref "/projects/notes/flashgames/index.fr.md" >}}), par exemple, réunit trois jeux Flash que j’ai faits vers l’âge de 12 ans, et un paragraphe à leur sujet les remplacerait mal :
 
 {{< demos >}}
 FlashGames | https://antoinebou12.github.io/FlashGames/ | De vieux jeux Flash qui tournent encore dans un navigateur

@@ -1,5 +1,5 @@
 ---
-title: "La paix est-elle plus proche de Philosophie que la guerre ?"
+title: "La paix est-elle plus proche de Philosophie que la guerre ?"
 description: "Cliquez sur le premier lien d'un article de Wikipédia, encore et encore, et vous arrivez presque toujours à Philosophie. En 2017, nous avons voulu savoir si les sujets violents suivent un autre chemin que les sujets pacifiques."
 date: 2017-04-08
 lastmod: 2026-12-24
@@ -24,9 +24,9 @@ L'article donnait une moyenne de 13,7 clics pour les sujets violents et de 15,3 
 
 ## Ce que ça montre, et ce que ça ne montre pas
 
-Dans Wikipédia en anglais, les articles pacifiques sont un peu plus loin. Le français montre un écart semblable, 10,3 clics contre 11,4, et trois articles qui n'arrivent jamais. Essayez ensuite le mélange : des étiquettes tirées au hasard donnent un écart aussi grand environ quatre fois sur dix, donc 40 articles ne suffisent pas pour dire que la violence est plus proche de la philosophie.
+Dans Wikipédia en anglais, les articles pacifiques sont un peu plus loin. Le français montre un écart semblable, 10,3 clics contre 11,4, et trois articles qui n'arrivent jamais. Essayez ensuite le mélange : des étiquettes tirées au hasard donnent un écart aussi grand environ quatre fois sur dix, donc 40 articles ne suffisent pas pour dire que la violence est plus proche de la philosophie.
 
-Les quatre nombres de chaque groupe le laissent déjà deviner. Voici les clics dans Wikipédia en anglais :
+Les quatre nombres de chaque groupe le laissent déjà deviner. Voici les clics dans Wikipédia en anglais :
 
 | Groupe | Moyenne | Valeur du milieu | Le plus proche | Le plus loin |
 | --- | --- | --- | --- | --- |
@@ -35,11 +35,11 @@ Les quatre nombres de chaque groupe le laissent déjà deviner. Voici les clics 
 
 Les moyennes sont à 1,4 clic l'une de l'autre, alors que dans chaque groupe les articles s'étalent sur une vingtaine de clics. Les deux groupes couvrent à peu près le même terrain.
 
-Voici ce que fait le mélange. Imaginez les 40 nombres écrits sur des cartes, chacune avec un autocollant « pacifique » ou « violent ». Décollez tous les autocollants, mélangez-les et recollez-les au hasard. Les nouveaux groupes ne veulent rien dire, et pourtant leurs moyennes diffèrent encore un peu, par simple chance. Recommencez mille fois et vous saurez quel écart la chance peut produire à elle seule. Ici, elle fait aussi bien que nos étiquettes environ 40 % du temps. En recherche, on demande d'habitude moins de 5 % avant de prendre un écart au sérieux.
+Voici ce que fait le mélange. Imaginez les 40 nombres écrits sur des cartes, chacune avec un autocollant « pacifique » ou « violent ». Décollez tous les autocollants, mélangez-les et recollez-les au hasard. Les nouveaux groupes ne veulent rien dire, et pourtant leurs moyennes diffèrent encore un peu, par simple chance. Recommencez mille fois et vous saurez quel écart la chance peut produire à elle seule. Ici, elle fait aussi bien que nos étiquettes environ 40 % du temps. En recherche, on demande d'habitude moins de 5 % avant de prendre un écart au sérieux.
 
 C'est la partie que j'ajouterais si j'écrivais l'article aujourd'hui. Un écart entre deux moyennes, c'est là que la question commence.
 
-Deux autres limites. Nous avons choisi les 40 articles à la main, et l'un d'eux, Génocide, apparaît deux fois dans les tableaux avec deux résultats différents. Wikipédia change aussi tous les jours : ces chemins appartiennent à 2017.
+Deux autres limites. Nous avons choisi les 40 articles à la main, et l'un d'eux, Génocide, apparaît deux fois dans les tableaux avec deux résultats différents. Wikipédia change aussi tous les jours : ces chemins appartiennent à 2017.
 
 ## Essayez à la main
 

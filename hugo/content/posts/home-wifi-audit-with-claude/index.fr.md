@@ -1,7 +1,7 @@
 ---
 title: "Auditer son réseau Wi-Fi avec Claude avant d’acheter un routeur"
 date: 2026-12-24T13:00:00-05:00
-description: "Modem, routeur, réseau maillé : à quoi ils servent, comment tester son Wi-Fi, une consigne à copier pour l’auditer avec Claude, et quoi acheter."
+description: "Modem, routeur, réseau maillé : à quoi ils servent, comment tester son Wi-Fi, une consigne à copier pour l’auditer avec Claude, et quoi acheter."
 translationKey: home-wifi-audit-with-claude
 post_kind: article
 topic: platform

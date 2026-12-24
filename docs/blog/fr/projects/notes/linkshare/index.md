@@ -1,4 +1,4 @@
-# linkshare : un petit réseau social de liens
+# linkshare : un petit réseau social de liens
 
 > Une application Ruby on Rails de 2015 où les membres partagent des liens et des fichiers, les prévisualisent, votent et commentent.
 
@@ -18,9 +18,9 @@
 
 ## À quoi elle sert
 
-Un groupe veut un seul endroit pour déposer des pages intéressantes et voir ce que les autres en pensent. linkshare est ce babillard : on publie un lien avec un titre et une description, les autres voient une carte d'aperçu, votent pour ou contre et laissent un commentaire.
+Un groupe veut un seul endroit pour déposer des pages intéressantes et voir ce que les autres en pensent. linkshare est ce babillard : on publie un lien avec un titre et une description, les autres voient une carte d'aperçu, votent pour ou contre et laissent un commentaire.
 
-L'historique montre une construction en juillet 2015, étape par étape : comptes, commentaires, votes, recherche, liste des membres en ligne, puis envoi de fichiers. Le README dit qu'elle s'inspire d'un tutoriel en ligne, avec en plus un aperçu des liens, une page d'administration et davantage d'interaction.
+L'historique montre une construction en juillet 2015, étape par étape : comptes, commentaires, votes, recherche, liste des membres en ligne, puis envoi de fichiers. Le README dit qu'elle s'inspire d'un tutoriel en ligne, avec en plus un aperçu des liens, une page d'administration et davantage d'interaction.
 
 ![Le fil de linkshare, avec une carte d'aperçu ouverte sur un lien](https://antoineboucher.info/CV/blog/projects/notes/linkshare/images/feed.webp)
 
@@ -31,7 +31,7 @@ L'historique montre une construction en juillet 2015, étape par étape : compte
 ```text
 actors: Membre | Application Rails | SQLite | Embedly
 Membre -> Application Rails: Envoie titre, adresse et description
-Application Rails -> Application Rails: Cette personne est-elle connectée ?
+Application Rails -> Application Rails: Cette personne est-elle connectée ?
 Application Rails -> SQLite: Enregistre le lien pour ce membre
 Application Rails --> Membre: La page du nouveau lien
 Membre -> Embedly: Le navigateur demande un aperçu
@@ -42,13 +42,13 @@ Application Rails -> SQLite: Note le vote ou le commentaire
 
 ## Ce qui est enregistré
 
-Rails suit le modèle MVC : les modèles portent les données, les contrôleurs décident de ce qui se passe, les vues dessinent la page. Les modèles sont petits ici, et des bibliothèques font beaucoup du travail : Devise pour les comptes, `acts_as_votable` pour les votes, CarrierWave pour les fichiers, `impressionist` pour compter les vues.
+Rails suit le modèle MVC : les modèles portent les données, les contrôleurs décident de ce qui se passe, les vues dessinent la page. Les modèles sont petits ici, et des bibliothèques font beaucoup du travail : Devise pour les comptes, `acts_as_votable` pour les votes, CarrierWave pour les fichiers, `impressionist` pour compter les vues.
 
 *Schéma : Un lien appartient à un membre et accumule commentaires, votes et vues.*
 
 ## Qui peut modifier un lien
 
-La règle intéressante : seul l'auteur peut modifier ou supprimer un lien. Cacher les boutons ne suffit pas, puisque n'importe qui peut taper l'adresse. La vérification doit se faire sur le serveur.
+La règle intéressante : seul l'auteur peut modifier ou supprimer un lien. Cacher les boutons ne suffit pas, puisque n'importe qui peut taper l'adresse. La vérification doit se faire sur le serveur.
 
 [app/controllers/links_controller.rb](https://github.com/antoinebou12/linkshare/blob/2e223f99a50c07f3e60377f6c3252051b815c468/app/controllers/links_controller.rb#L1-L22)
 
@@ -81,24 +81,24 @@ class LinksController < ApplicationController
 - Lignes 3 : Avant de modifier ou de supprimer, lance la vérification de propriété.
 - Lignes 4 : Tout sauf la lecture exige un compte.
 - Lignes 5 : Compte une vue une seule fois par session de visiteur.
-- Lignes 18-20 : L'idée clé : chercher seulement parmi les liens du membre courant. Le lien d'une autre personne est introuvable, donc la demande est refusée.
+- Lignes 18-20 : L'idée clé : chercher seulement parmi les liens du membre courant. Le lien d'une autre personne est introuvable, donc la demande est refusée.
 
-Voici la différence avec quatre liens, deux membres et la même demande, « modifier le lien 3 » :
+Voici la différence avec quatre liens, deux membres et la même demande, « modifier le lien 3 » :
 
 | Qui demande | Ses propres liens | Chercher le numéro 3 parmi eux | Réponse |
 | --- | --- | --- | --- |
 | Alice | 1 et 3 | Trouvé | Le formulaire de modification |
 | Bob | 2 et 4 | Rien | Retour à la liste, avec un refus |
 
-Le code ne compare jamais deux noms : il n'y a donc pas de comparaison à oublier. Sur son propre lien, la page montre les boutons pour modifier et supprimer :
+Le code ne compare jamais deux noms : il n'y a donc pas de comparaison à oublier. Sur son propre lien, la page montre les boutons pour modifier et supprimer :
 
 ![La page d'un lien vue par son auteur, avec une carte d'aperçu, les boutons modifier et supprimer, les votes et un champ de commentaire](https://antoineboucher.info/CV/blog/projects/notes/linkshare/images/link-page.webp "Un lien d'essai tiré des captures du dépôt. La carte d'aperçu au centre est dessinée par Embedly.")
 
-L'ordre des lignes 3 et 4 compte. La vérification de propriété passe en premier : un visiteur non connecté qui ouvre une adresse de modification reçoit une page d'erreur au lieu du formulaire de connexion. Le contrôleur des commentaires, lui, ne vérifie aucune propriété : tout membre connecté peut supprimer n'importe quel commentaire.
+L'ordre des lignes 3 et 4 compte. La vérification de propriété passe en premier : un visiteur non connecté qui ouvre une adresse de modification reçoit une page d'erreur au lieu du formulaire de connexion. Le contrôleur des commentaires, lui, ne vérifie aucune propriété : tout membre connecté peut supprimer n'importe quel commentaire.
 
 ## La lancer aujourd'hui
 
-C'est une archive d'outils de 2015 : Ruby 2.2.1, Rails 4.1.5, SQLite et un serveur Redis pour l'indicateur de présence. Il faudra un vieux Ruby dans un conteneur ou un gestionnaire de versions. Je n'ai pas exécuté ces commandes.
+C'est une archive d'outils de 2015 : Ruby 2.2.1, Rails 4.1.5, SQLite et un serveur Redis pour l'indicateur de présence. Il faudra un vieux Ruby dans un conteneur ou un gestionnaire de versions. Je n'ai pas exécuté ces commandes.
 
 ```bash
 redis-server &
@@ -122,6 +122,6 @@ Ne la mettez pas telle quelle sur Internet. Ces versions de bibliothèques ne re
 
 ## Ce qu'elle enseigne
 
-C'est un exemple compact de la façon dont une fonction sociale s'assemble : une relation entre deux modèles donne la propriété, une bibliothèque ajoute les votes, un script d'une autre entreprise dessine les aperçus. Les tests sont surtout ceux, vides, que Rails génère.
+C'est un exemple compact de la façon dont une fonction sociale s'assemble : une relation entre deux modèles donne la propriété, une bibliothèque ajoute les votes, un script d'une autre entreprise dessine les aperçus. Les tests sont surtout ceux, vides, que Rails génère.
 
 

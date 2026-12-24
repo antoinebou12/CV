@@ -1,0 +1,25 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="latency" hidden>
+  <p class="demo-ask">{{ if $fr }}Huit réponses du serveur : quel chiffre dit vrai ?{{ else }}Eight answers from the server: which number tells the truth?{{ end }}</p>
+  <div class="latency-box">
+    <div class="demo-plot" data-plot></div>
+    <div class="latency-bars" role="group" aria-label="{{ if $fr }}Temps des huit réponses, en millisecondes{{ else }}Time of the eight answers, in milliseconds{{ end }}">
+      {{- range $i, $v := slice 20 22 21 60 23 22 21 22 }}
+      <input type="range" data-in="p{{ $i }}" min="5" max="120" value="{{ $v }}" aria-label="{{ if $fr }}Réponse{{ else }}Answer{{ end }} {{ add $i 1 }}">
+      {{- end }}
+    </div>
+  </div>
+  <ul class="demo-key latency-key">
+    <li class="b">{{ if $fr }}Moyenne{{ else }}Average{{ end }} <strong class="val" data-mean></strong></li>
+    <li class="a">{{ if $fr }}Médiane{{ else }}Median{{ end }} <strong class="val" data-median></strong></li>
+    <li>P95 <strong class="val" data-p95></strong></li>
+    <li class="plain">{{ if $fr }}Gigue{{ else }}Jitter{{ end }} <strong class="val" data-jitter></strong></li>
+  </ul>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-row">
+    <button type="button" data-set="20 22 21 60 23 22 21 22">{{ if $fr }}Une réponse lente{{ else }}One slow answer{{ end }}</button>
+    <button type="button" data-set="20 90 21 95 100 22 88 92">{{ if $fr }}Cinq réponses lentes{{ else }}Five slow answers{{ end }}</button>
+    <button type="button" data-sort>{{ if $fr }}Mêmes huit, en ordre{{ else }}Same eight, in order{{ end }}</button>
+  </p>
+  <p class="demo-note">{{ if $fr }}Les temps sont inventés, rien n’est mesuré ici. Les calculs sont ceux de l’application, qui montre aussi le minimum.{{ else }}The times are invented, nothing is measured here. The calculations are the app’s own, which also shows the minimum.{{ end }}</p>
+</div>

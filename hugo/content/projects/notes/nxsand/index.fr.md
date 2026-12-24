@@ -1,8 +1,8 @@
 ---
-title: "nxsand : un jeu de sable qui tombe, calculé par la puce graphique"
+title: "nxsand : un jeu de sable qui tombe, calculé par la puce graphique"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
-description: "Un bac à sable pour Switch (homebrew) et ordinateur : peindre du sable, de l'eau, du feu et de la lave, et regarder des milliers de grains réagir."
+description: "Un bac à sable pour Switch (homebrew) et ordinateur : peindre du sable, de l'eau, du feu et de la lave, et regarder des milliers de grains réagir."
 translationKey: repository-note-nxsand
 repository_note: "nxsand"
 docs: true
@@ -17,9 +17,9 @@ nxsand est ce jouet pour une Switch qui exécute du homebrew, avec une version p
 
 {{< usecases >}}
 
-![Bannière NXSAND : le titre en sable, en eau et en lave](images/banner.webp "La bannière du projet.")
+![Bannière NXSAND : le titre en sable, en eau et en lave](images/banner.webp "La bannière du projet.")
 
-![La version pour ordinateur : des bandes de glace, de bois, de verre et de plante au-dessus d'une dune de sable couverte de lave](images/world.webp "Une image tirée de la vidéo de présentation du projet. La fine ligne pâle entre la lave et le sable est du verre, né là où les deux se touchent.")
+![La version pour ordinateur : des bandes de glace, de bois, de verre et de plante au-dessus d'une dune de sable couverte de lave](images/world.webp "Une image tirée de la vidéo de présentation du projet. La fine ligne pâle entre la lave et le sable est du verre, né là où les deux se touchent.")
 
 ## Pourquoi la puce graphique fait le travail
 
@@ -29,7 +29,7 @@ Il y a un piège. Les pixels calculés en parallèle ne peuvent pas se parler. S
 
 ## De petits carrés qui s'entendent
 
-La réponse est une vieille idée, l'automate cellulaire de Margolus. La grille est découpée en blocs de 2 sur 2, et les grains ne bougent qu'à l'intérieur de leur bloc. Les quatre pixels d'un bloc font le même calcul avec les mêmes nombres aléatoires ; ils arrivent donc au même résultat, et chacun garde son quart.
+La réponse est une vieille idée, l'automate cellulaire de Margolus. La grille est découpée en blocs de 2 sur 2, et les grains ne bougent qu'à l'intérieur de leur bloc. Les quatre pixels d'un bloc font le même calcul avec les mêmes nombres aléatoires ; ils arrivent donc au même résultat, et chacun garde son quart.
 
 {{< walk lang="glsl" file="shaders/sim_rules_body.glsl" url="https://github.com/antoinebou12/nxsand/blob/af70da331e9e74ce0d5bd0365e1447f42cfc97d0/shaders/sim_rules_body.glsl#L620-L652" >}}
 uint simulateBlockCell(ivec2 c) {
@@ -66,14 +66,14 @@ uint simulateBlockCell(ivec2 c) {
     return v11;
 }
 ===
-2-7 | Dans quel bloc suis-je ? Le décalage `uPhase` déplace le début des blocs.
-10-14 | Au bord du monde il n'y a pas de bloc complet ; la cellule réagit seulement.
+2-7 | Dans quel bloc suis-je ? Le décalage `uPhase` déplace le début des blocs.
+10-14 | Au bord du monde il n'y a pas de bloc complet ; la cellule réagit seulement.
 16-19 | Lire les quatre cellules et appliquer d'abord la chimie, comme le feu qui se propage.
-21-27 | Déplacer les grains : tomber, glisser en diagonale, s'étaler, puis tomber encore.
+21-27 | Déplacer les grains : tomber, glisser en diagonale, s'étaler, puis tomber encore.
 29-32 | Chaque pixel rend seulement sa cellule. Les trois autres ont calculé les quatre mêmes valeurs et gardent la leur.
 {{< /walk >}}
 
-Avec des blocs fixes, un grain resterait prisonnier de son carré. Chaque pas fait donc quatre passes, et les frontières des blocs se décalent à chaque fois : (0,0), (1,0), (0,1), puis (1,1). Un grain au bord d'un bloc se retrouve au milieu d'un autre à la passe suivante.
+Avec des blocs fixes, un grain resterait prisonnier de son carré. Chaque pas fait donc quatre passes, et les frontières des blocs se décalent à chaque fois : (0,0), (1,0), (0,1), puis (1,1). Un grain au bord d'un bloc se retrouve au milieu d'un autre à la passe suivante.
 
 En voici une petite version pour jouer. Versez d'abord de la lave dans l'eau. Décochez ensuite la case sur les bords des carrés, et voyez à quoi servait le décalage.
 
@@ -107,18 +107,18 @@ void verticalSwap(inout uint bottom, inout uint top, ivec2 bottomPos, uint salt)
 10-17 | Le feu, la fumée, la vapeur et les braises vont dans l'autre sens, vers des cases vides seulement.
 {{< /walk >}}
 
-Comme les règles sont des échanges, un déplacement ne crée ni ne détruit de grain. Seules les réactions changent sa nature. En voici quelques-unes, tirées du fichier `docs/PHYSICS.md` du projet, qui les donne toutes :
+Comme les règles sont des échanges, un déplacement ne crée ni ne détruit de grain. Seules les réactions changent sa nature. En voici quelques-unes, tirées du fichier `docs/PHYSICS.md` du projet, qui les donne toutes :
 
 | Ce grain | Touche | Et devient |
 | --- | --- | --- |
-| Eau | Lave | Pierre, ou fumée 12 % du temps |
+| Eau | Lave | Pierre, ou fumée 12 % du temps |
 | Lave | Eau ou glace | Fumée |
 | Lave | Sable | Verre |
-| Sel | Eau | Rien : il se dissout, peu à peu |
+| Sel | Eau | Rien : il se dissout, peu à peu |
 | Bois | Fumée, sans feu | Charbon, lentement |
 | Fumée | Glace | Eau |
 
-Personne n'a écrit de règle disant « une croûte se forme sur le sable chaud ». Elle apparaît parce que le verre ne bouge pas et sépare le reste de la lave du reste du sable.
+Personne n'a écrit de règle disant « une croûte se forme sur le sable chaud ». Elle apparaît parce que le verre ne bouge pas et sépare le reste de la lave du reste du sable.
 
 ## Un geste du pouce, à l'écran
 
@@ -133,7 +133,7 @@ Boucle du jeu -> Écran: Colore chaque cellule avec une palette
 Écran --> Joueur: Le sable tombe
 {{< /sequence >}}
 
-La grille existe en deux exemplaires. Chaque passe lit l'un et écrit l'autre, puis on les échange. C'est le principe du ping-pong : aucun pixel ne lit un monde à moitié mis à jour.
+La grille existe en deux exemplaires. Chaque passe lit l'un et écrit l'autre, puis on les échange. C'est le principe du ping-pong : aucun pixel ne lit un monde à moitié mis à jour.
 
 ![Un menu rond ouvert par-dessus le jeu, avec un point de couleur par matière et le nom de celle qui est choisie au centre](images/ring.webp "Le menu des matières, tiré de la même vidéo. Il s'ouvre avec X sur la console, ou H sur un ordinateur. La vidéo montre 16 matières, et la version actuelle en a 19.")
 
@@ -145,11 +145,11 @@ Un monde immobile consomme de l'énergie pour rien. La simulation suit les tuile
 
 {{< diagram "sleep" "Peindre ou charger réveille le monde. Le calme le laisse dormir." >}}
 
-Il y a aussi des réglages de halo, de mise à l'échelle et de résolution dynamique, pour échanger de la beauté contre de la fluidité sur la portable. Une copie des règles tourne sur le processeur ; elle sert uniquement aux tests, pour vérifier le comportement sans puce graphique.
+Il y a aussi des réglages de halo, de mise à l'échelle et de résolution dynamique, pour échanger de la beauté contre de la fluidité sur la portable. Une copie des règles tourne sur le processeur ; elle sert uniquement aux tests, pour vérifier le comportement sans puce graphique.
 
 ## Le lancer
 
-Sur une Switch qui exécute déjà du homebrew, copiez `NXSand.nro` d'une version publiée dans `sdmc:/switch/` et lancez-le depuis le Homebrew Menu. Sous Linux, macOS ou WSL avec SDL2, OpenGL ES et FreeType, le README donne :
+Sur une Switch qui exécute déjà du homebrew, copiez `NXSand.nro` d'une version publiée dans `sdmc:/switch/` et lancez-le depuis le Homebrew Menu. Sous Linux, macOS ou WSL avec SDL2, OpenGL ES et FreeType, le README donne :
 
 ```bash
 git clone https://github.com/antoinebou12/nxsand.git
@@ -163,6 +163,6 @@ Je n'ai pas exécuté ces commandes pour cette page. La version Switch se constr
 
 ## Accès et limites
 
-Aucun compte ni réseau n'est nécessaire. Le programme lit ses nuanceurs et ses sons dans son propre paquet et écrit sauvegardes et réglages dans `sdmc:/switch/nxsand/`, ou `./nxsand_save/` sur un ordinateur. On peut aussi importer un petit tampon exporté de The Powder Toy, en JSON ; seuls les types de matériaux sont convertis, pas la pression ni la température.
+Aucun compte ni réseau n'est nécessaire. Le programme lit ses nuanceurs et ses sons dans son propre paquet et écrit sauvegardes et réglages dans `sdmc:/switch/nxsand/`, ou `./nxsand_save/` sur un ordinateur. On peut aussi importer un petit tampon exporté de The Powder Toy, en JSON ; seuls les types de matériaux sont convertis, pas la pression ni la température.
 
-Les mêmes règles alimentent un nuanceur de fragments et un nuanceur de calcul à partir d'un seul fichier partagé. L'idée vaut la peine d'être reprise : deux versions d'une même physique finiraient par diverger.
+Les mêmes règles alimentent un nuanceur de fragments et un nuanceur de calcul à partir d'un seul fichier partagé. L'idée vaut la peine d'être reprise : deux versions d'une même physique finiraient par diverger.

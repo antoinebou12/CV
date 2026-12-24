@@ -1,6 +1,6 @@
-# TCH099 : une petite application web pour comprendre un projet d'équipe
+# TCH099 : une petite application web pour comprendre un projet d'équipe
 
-> Matériel pour le cours TCH099 : une application PHP avec son routeur, une API de connexion, un client Android, Docker et un guide de déploiement Azure.
+> Matériel pour le cours TCH099 : une application PHP avec son routeur, une API de connexion, un client Android, Docker et un guide de déploiement Azure.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/tch099/
 - Langue: fr
@@ -18,9 +18,9 @@
 
 ## Un projet complet assez petit pour se lire
 
-Un premier projet d'équipe a beaucoup de pièces mobiles : des pages web, un serveur, une base de données, une application mobile et un endroit où mettre le tout en ligne. Lire un gros cadriciel ne montre pas comment elles s'emboîtent. Cette démo est petite exprès. On peut suivre une connexion, du bouton jusqu'à la ligne dans la base, et retour.
+Un premier projet d'équipe a beaucoup de pièces mobiles : des pages web, un serveur, une base de données, une application mobile et un endroit où mettre le tout en ligne. Lire un gros cadriciel ne montre pas comment elles s'emboîtent. Cette démo est petite exprès. On peut suivre une connexion, du bouton jusqu'à la ligne dans la base, et retour.
 
-Je l'ai écrite comme matériel pour le cours TCH099. L'application offre l'inscription, la connexion et la déconnexion, une page « hello world » qui salue la personne connectée, une page d'image au hasard et une liste des comptes pour l'administration. Une application Android parle à la même API. Un [site de documentation](https://antoinebou12.github.io/TCH099/), en français, guide une équipe étudiante : récits utilisateur, API, outils de développement du navigateur, Android Studio et étapes dans le portail Azure.
+Je l'ai écrite comme matériel pour le cours TCH099. L'application offre l'inscription, la connexion et la déconnexion, une page « hello world » qui salue la personne connectée, une page d'image au hasard et une liste des comptes pour l'administration. Une application Android parle à la même API. Un [site de documentation](https://antoinebou12.github.io/TCH099/), en français, guide une équipe étudiante : récits utilisateur, API, outils de développement du navigateur, Android Studio et étapes dans le portail Azure.
 
 *Schéma : Deux clients, un routeur. Tout ce qui touche aux données passe par les mêmes quelques fichiers PHP.*
 
@@ -31,7 +31,7 @@ Je l'ai écrite comme matériel pour le cours TCH099. L'application offre l'insc
 | `routes.php` | Une ligne par route, comme `post('/api/login', 'api/login.php')` |
 | `router.php` | Associe la requête à une route |
 | `frontend/pages/` | Pages HTML statiques qui appellent l'API avec `fetch` |
-| `api/` | Un script par action ; aides communes dans `api/utils/utils.php` |
+| `api/` | Un script par action ; aides communes dans `api/utils/utils.php` |
 | `db/` | Fichiers SQL qui créent la table `Clients` et script Python qui les exécute |
 | `MyMobileApp/` | Projet Android Studio, avec OkHttp qui garde le témoin de session |
 
@@ -52,11 +52,11 @@ Navigateur -> Routeur: `GET /admin`
 Routeur --> Navigateur: Page admin, ou 403 sinon
 ```
 
-Le serveur se souvient de vous grâce à une session : il garde une fiche de son côté et remet au navigateur un témoin (cookie) portant le numéro de la fiche. L'application Android doit aussi conserver ce témoin, sinon elle serait une inconnue à chaque appel.
+Le serveur se souvient de vous grâce à une session : il garde une fiche de son côté et remet au navigateur un témoin (cookie) portant le numéro de la fiche. L'application Android doit aussi conserver ce témoin, sinon elle serait une inconnue à chaque appel.
 
 ## Un routeur en vingt lignes
 
-Un cadriciel cache normalement ceci. Ici, on le voit : on coupe l'adresse à chaque `/` et on compare les morceaux.
+Un cadriciel cache normalement ceci. Ici, on le voit : on coupe l'adresse à chaque `/` et on compare les morceaux.
 
 [router.php](https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/router.php#L94-L115)
 
@@ -85,14 +85,14 @@ Un cadriciel cache normalement ceci. Ici, on le voit : on coupe l'adresse à cha
 }
 ```
 
-- Lignes 1-3 : Nombre de morceaux différent : cette route ne peut pas correspondre, on essaie la suivante.
+- Lignes 1-3 : Nombre de morceaux différent : cette route ne peut pas correspondre, on essaie la suivante.
 - Lignes 5-6 : On parcourt les morceaux un à un.
-- Lignes 8-11 : Un morceau qui commence par `$` est un emplacement variable. `$$route_part` crée une variable PHP de ce nom : `$langue` reçoit `es`.
+- Lignes 8-11 : Un morceau qui commence par `$` est un emplacement variable. `$$route_part` crée une variable PHP de ce nom : `$langue` reçoit `es`.
 - Lignes 12-13 : Un morceau fixe différent met fin à l'essai.
 - Lignes 16-19 : La route peut pointer vers une fonction, utilisée pour le contrôle admin.
 - Lignes 20-21 : Sinon on inclut le fichier et on s'arrête. La première correspondance gagne.
 
-Suivons une adresse. Le navigateur demande `/api/hello-world/es`, soit trois morceaux : `api`, `hello-world`, `es`. Les routes sont essayées de haut en bas :
+Suivons une adresse. Le navigateur demande `/api/hello-world/es`, soit trois morceaux : `api`, `hello-world`, `es`. Les routes sont essayées de haut en bas :
 
 | Route dans `routes.php` | Comparaison | Résultat |
 | --- | --- | --- |
@@ -100,7 +100,7 @@ Suivons une adresse. Le navigateur demande `/api/hello-world/es`, soit trois mor
 | `/api/clients` | 2 morceaux contre 3 | Route suivante |
 | `/api/hello-world/$langue` | `api` = `api`, `hello-world` = `hello-world`, `$langue` prend `es` | Exécute `api/hello-world.php` |
 
-Il y a un petit piège à la fin, parfait pour une première séance de débogage. Quand la page demande avec `GET`, le script redéfinit `$langue` à partir de `?langue=` dans l'adresse, et se rabat sur `fr` s'il est absent. `/api/hello-world/es` répond donc « Bonjour le monde ». Le routeur a fait son travail, et le fichier suivant l'a défait.
+Il y a un petit piège à la fin, parfait pour une première séance de débogage. Quand la page demande avec `GET`, le script redéfinit `$langue` à partir de `?langue=` dans l'adresse, et se rabat sur `fr` s'il est absent. `/api/hello-world/es` répond donc « Bonjour le monde ». Le routeur a fait son travail, et le fichier suivant l'a défait.
 
 ## Vérifier un mot de passe sans le conserver
 
@@ -129,13 +129,13 @@ function loginUser($username, $password) {
 }
 ```
 
-- Lignes 3-4 : Une requête préparée : le nom est envoyé à part du SQL, il ne peut donc pas modifier la requête.
+- Lignes 3-4 : Une requête préparée : le nom est envoyé à part du SQL, il ne peut donc pas modifier la requête.
 - Lignes 7 : La base garde une empreinte à sens unique. `password_verify` compare le mot de passe saisi à celle-ci.
 - Lignes 11-17 : Ce que le serveur retient pour les requêtes suivantes. Le rôle décide qui voit la page admin.
 
 ## Lancer avec Docker
 
-Ces commandes viennent du README ; je ne les ai pas relancées pour cette page. Créez un `.env` avec les variables indiquées dans le README, puis :
+Ces commandes viennent du README ; je ne les ai pas relancées pour cette page. Créez un `.env` avec les variables indiquées dans le README, puis :
 
 ```bash
 docker compose up -d --build
@@ -144,13 +144,13 @@ python3 -m pip install mysql-connector-python python-dotenv
 python3 db.py
 ```
 
-Trois conteneurs démarrent : l'application au port 8001, MariaDB au 3306 et phpMyAdmin au 8060. Ouvrez `http://localhost:8001`.
+Trois conteneurs démarrent : l'application au port 8001, MariaDB au 3306 et phpMyAdmin au 8060. Ouvrez `http://localhost:8001`.
 
 ## Mettre en ligne
 
 *Schéma : Un envoi sur main publie deux choses : l'application sur Azure et le guide sur GitHub Pages.*
 
-Sur Azure App Service, nginx sert les vrais fichiers et envoie toute autre adresse à `routes.php`. Dans Docker, Apache fait le même travail avec `.htaccess` et `router.php`. Le centre de déploiement du portail relie le dépôt à l'application web :
+Sur Azure App Service, nginx sert les vrais fichiers et envoie toute autre adresse à `routes.php`. Dans Docker, Apache fait le même travail avec `.htaccess` et `router.php`. Le centre de déploiement du portail relie le dépôt à l'application web :
 
 ![Centre de déploiement Azure de l'application du cours, lié à la branche main du dépôt GitHub, avec GitHub Actions comme fournisseur de build et PHP 8.2](https://antoineboucher.info/CV/blog/projects/notes/tch099/images/azure-deployment-center.png "Tiré du guide du dépôt : source GitHub, branche main, build par GitHub Actions, PHP 8.2.")
 
@@ -167,17 +167,17 @@ N'exposez pas cette démo au public telle quelle.
 
 ## De bons exercices : ce qu'il faut corriger
 
-La lecture du code révèle de vraies erreurs, utiles à discuter en classe :
+La lecture du code révèle de vraies erreurs, utiles à discuter en classe :
 
-- `config.php` affiche « Database connection successful. » à chaque requête, avant le JSON. Les pages appellent `response.json()`, qui ne peut pas lire cela.
+- `config.php` affiche « Database connection successful. » à chaque requête, avant le JSON. Les pages appellent `response.json()`, qui ne peut pas lire cela.
 - `config.php` a les réglages locaux de la base écrits en dur et ignore les variables d'environnement.
 - C'est au serveur de décider des rôles, sans jamais les lire dans un formulaire.
 - Une liste devrait sélectionner seulement les colonnes que sa page affiche, jamais des lignes entières.
 - Les erreurs PHP vont dans un journal, pas dans la page, et une API devrait nommer les sites qui peuvent l'appeler.
 - Les aides CSRF, qui bloquent les formulaires forgés, existent, mais il reste à les appeler.
-- L'exemple « ajouter une route » du README utilise un format en tableau que le routeur ne possède pas.
+- L'exemple « ajouter une route » du README utilise un format en tableau que le routeur ne possède pas.
 
-J'ai repéré ces points à la lecture ; je ne les ai pas testés sur un serveur en marche.
+J'ai repéré ces points à la lecture ; je ne les ai pas testés sur un serveur en marche.
 
 ## Sources {#sources}
 

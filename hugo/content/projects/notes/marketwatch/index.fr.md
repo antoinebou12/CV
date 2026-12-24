@@ -1,8 +1,8 @@
 ---
-title: "marketwatch : gérer un portefeuille virtuel en Python"
+title: "marketwatch : gérer un portefeuille virtuel en Python"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
-description: "Une bibliothèque Python qui joue au jeu boursier de MarketWatch à votre place : lire un cours, passer un ordre virtuel et suivre son portefeuille."
+description: "Une bibliothèque Python qui joue au jeu boursier de MarketWatch à votre place : lire un cours, passer un ordre virtuel et suivre son portefeuille."
 translationKey: repository-note-marketwatch
 repository_note: "marketwatch"
 docs: true
@@ -13,7 +13,7 @@ aliases:
 
 ## Pourquoi ce projet
 
-MarketWatch propose un jeu gratuit où l'on achète de vraies actions avec de l'argent fictif. Il n'a pas d'API publique : pour tester une idée, il faut cliquer dans le site à chaque ordre.
+MarketWatch propose un jeu gratuit où l'on achète de vraies actions avec de l'argent fictif. Il n'a pas d'API publique : pour tester une idée, il faut cliquer dans le site à chaque ordre.
 
 Cette bibliothèque clique à votre place. Vous écrivez `buy(partie, "AAPL", 100)` ; elle ouvre les bonnes pages, remplit l'ordre et l'envoie. Le jeu devient un endroit sans risque pour essayer une stratégie automatique sur de vrais cours.
 
@@ -34,7 +34,7 @@ Le code reste utile pour voir comment écrire un client pour un site sans API, e
 
 ## D'une ligne de Python à un ordre
 
-Voici ce que fait `buy()` quand la session est valide. L'étape à retenir est la troisième : l'ordre a besoin de deux identifiants qui n'existent que dans le formulaire HTML de la page.
+Voici ce que fait `buy()` quand la session est valide. L'étape à retenir est la troisième : l'ordre a besoin de deux identifiants qui n'existent que dans le formulaire HTML de la page.
 
 {{< sequence title="Passer un ordre virtuel" >}}
 actors: Votre script | marketwatch | Page du jeu | API d'ordres
@@ -51,7 +51,7 @@ marketwatch --> Votre script: Cet état, ou une `MarketWatchException`
 
 ## Comment c'est construit
 
-Une seule classe, `MarketWatch`, garde la session et fait tout le travail. Le reste la rend plus agréable : `MarketWatchGame` retient la partie en cours, les schémas nomment les types d'ordres, et une petite application web présente les mêmes appels en cartes HTML.
+Une seule classe, `MarketWatch`, garde la session et fait tout le travail. Le reste la rend plus agréable : `MarketWatchGame` retient la partie en cours, les schémas nomment les types d'ordres, et une petite application web présente les mêmes appels en cartes HTML.
 
 {{< diagram "architecture" "La bibliothèque au centre, ce qui l'appelle à gauche, et les pages de MarketWatch qu'elle lit à droite." >}}
 
@@ -88,20 +88,28 @@ return self._submit(
     payload=payload,
 )
 ===
-1 | Le jeu n'utilise pas « AAPL ». Il a son propre identifiant pour chaque action, caché dans le graphique de sa page.
+1 | Le jeu n'utilise pas « AAPL ». Il a son propre identifiant pour chaque action, caché dans le graphique de sa page.
 2-6 | Ouvre la même fenêtre d'ordre que celle du joueur. Toute réponse anormale s'arrête ici avec une erreur claire.
-9-10 | Prend le premier formulaire de la page. C'est la partie fragile : si le site déplace ses formulaires, la bibliothèque casse.
+9-10 | Prend le premier formulaire de la page. C'est la partie fragile : si le site déplace ses formulaires, la bibliothèque casse.
 12-14 | Les deux clés que le site attend en retour. `ledgerId` indique à quel compte de joueur l'ordre appartient.
 15-18 | L'ordre lui-même. Des énumérations comme `OrderType.BUY` évitent les fautes de frappe dans les valeurs.
 21-22 | Seuls les ordres à cours limité et stop portent un prix. Un ordre au marché ne doit pas en envoyer.
 24-27 | Envoie l'ordre terminé à l'adresse d'échange et renvoie l'état reçu.
 {{< /walk >}}
 
+### Limite ou stop ?
+
+Ces deux mots se confondent facilement. Gardez le même prix, passez de l'un à l'autre et déplacez le cours.
+
+{{< try "stockorder" >}}
+
+Pour un achat, une limite attend que le cours descende à votre prix, et un stop attend qu'il y monte. Dans le message, un seul mot distingue les deux ordres. Si vous les confondez, vous achetez au mauvais moment.
+
 ## Ce qui revient
 
 Une page faite pour des humains rend du texte fait pour des humains, et la bibliothèque le transmet presque tel quel. `get_price("AAPL")` renvoie la phrase `AAPL : $137.00`, et non le nombre 137. Les deux carnets de stratégie du dépôt ont besoin d'une expression régulière pour en ressortir le nombre.
 
-Une ligne du portefeuille ressemble à ceci, avec l'exemple écrit dans le code :
+Une ligne du portefeuille ressemble à ceci, avec l'exemple écrit dans le code :
 
 | Clé | Valeur |
 | --- | --- |
@@ -109,9 +117,9 @@ Une ligne du portefeuille ressemble à ceci, avec l'exemple écrit dans le code 
 | `price`, `price_gain` | `$160.25`, `1.32` |
 | `value` | `$32,050.00` |
 
-Le calcul se vérifie à la main : 200 × 160,25 = 32 050. Un script doit d'abord enlever le mot, le signe de dollar et la virgule. Un client destiné aux scripts leur rend un meilleur service en renvoyant un nombre.
+Le calcul se vérifie à la main : 200 × 160,25 = 32 050. Un script doit d'abord enlever le mot, le signe de dollar et la virgule. Un client destiné aux scripts leur rend un meilleur service en renvoyant un nombre.
 
-Deux erreurs se rencontrent vite. La liste `portfolio_allocation` revient toujours vide, parce que le code efface la variable juste avant de la lire. Et les carnets appellent `short_sell` et `cover_short`, alors que la bibliothèque les nomme `short` et `cover`.
+Trois erreurs se rencontrent vite. La liste `portfolio_allocation` revient toujours vide, parce que le code efface la variable juste avant de la lire. Et les carnets appellent `short_sell` et `cover_short`, alors que la bibliothèque les nomme `short` et `cover`. La troisième est la pire, parce que rien n'échoue : avec `MarketWatchGame`, `game.buy("AAPL", 100, "limit", price=130)` envoie un ordre au marché. La classe passe le mot « limit » là où `buy()` attend la durée : le type d'ordre garde sa valeur par défaut, et le prix est ignoré.
 
 ## Installer et lancer
 
@@ -128,13 +136,13 @@ market = MarketWatch(email="", password="", skip_login=True)
 print(market.get_price("AAPL"))
 ```
 
-Ces lignes viennent du README du projet ; je ne les ai pas relancées pour cette page. Si le site change sa mise en page, `get_price` répond par une `MarketWatchException`.
+Ces lignes viennent du README du projet ; je ne les ai pas relancées pour cette page. Si le site change sa mise en page, `get_price` répond par une `MarketWatchException`.
 
 ## Héberger le serveur de cartes
 
 Le dossier `api` contient une petite application FastAPI qui affiche une partie, un portefeuille, un classement ou une liste de suivi sous forme de carte HTML, à placer dans une autre page. Un Dockerfile et un fichier Compose sont fournis.
 
-Le navigateur demande un nom et un mot de passe : ce sont ceux de MarketWatch, et le serveur s'en sert pour se connecter à chaque demande. Placez-le donc derrière HTTPS, et attendez-vous à ce que le captcha l'arrête aussi.
+Le navigateur demande un nom et un mot de passe : ce sont ceux de MarketWatch, et le serveur s'en sert pour se connecter à chaque demande. Placez-le donc derrière HTTPS, et attendez-vous à ce que le captcha l'arrête aussi.
 
 ## Les accès nécessaires
 
@@ -148,4 +156,4 @@ Il ne manipule que de l'argent fictif. Aucun courtier, aucune banque.
 
 ## Ce que je ferais autrement
 
-Lire les pages d'un site, c'est lui laisser les commandes. Une classe CSS renommée suffisait à casser une fonction, et un captcha a mis fin au projet. Aujourd'hui, je garderais quelques vraies pages comme données de test : le test échouerait le jour où le site change, au lieu du script d'un utilisateur.
+Lire les pages d'un site, c'est lui laisser les commandes. Une classe CSS renommée suffisait à casser une fonction, et un captcha a mis fin au projet. Aujourd'hui, je garderais quelques vraies pages comme données de test : le test échouerait le jour où le site change, au lieu du script d'un utilisateur.

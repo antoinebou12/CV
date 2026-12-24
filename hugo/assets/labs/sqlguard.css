@@ -1,0 +1,9 @@
+[data-lab="sqlguard"] .wide { grid-column: 1/-1; }
+.demo[data-lab="sqlguard"] .demo-controls textarea { font: 400 .9375rem/1.5 ui-monospace, Consolas, monospace; resize: vertical; }
+.demo .guard-steps { margin: 1.25rem 0 0 !important; padding: 0 !important; list-style: none !important; }
+.demo .guard-steps li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 2.75rem; margin: 0 0 2px !important; padding: .3rem 0 .3rem 1rem !important; border-left: 4px solid var(--surface-border); }
+.demo .guard-steps b { flex: none; }
+.demo .guard-steps .ok { border-color: var(--lab-a); }
+.demo .guard-steps .ok b { color: var(--lab-a); }
+.demo .guard-steps .no { border-color: var(--lab-b); font-weight: 600; }
+.demo .guard-steps .wait, .demo .guard-steps .wait b { color: var(--text-muted); font-weight: 400; }

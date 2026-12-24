@@ -1,4 +1,4 @@
-# Salary : comparer la paie canadienne à partir des guides salariaux
+# Salary : comparer la paie canadienne à partir des guides salariaux
 
 > Des scripts et carnets Python qui extraient les tableaux des guides salariaux canadiens en PDF et comparent les postes par région et niveau.
 
@@ -18,13 +18,13 @@
 
 ## Pourquoi ce projet
 
-« Combien gagne un architecte infonuagique à Montréal ? » La réponse se trouve souvent dans un guide salarial : un long PDF où une firme de recrutement imprime, pour chaque région, un tableau de postes et de fourchettes. On peut lire un tableau. On ne peut pas le trier, le filtrer ni mettre deux régions côte à côte.
+« Combien gagne un architecte infonuagique à Montréal ? » La réponse se trouve souvent dans un guide salarial : un long PDF où une firme de recrutement imprime, pour chaque région, un tableau de postes et de fourchettes. On peut lire un tableau. On ne peut pas le trier, le filtrer ni mettre deux régions côte à côte.
 
 Salary est un projet de données d'[AlgoÉTS](https://github.com/AlgoETS), le club étudiant de trading algorithmique de l'ÉTS, que j'ai dirigé. Une autre personne, mrBlackHat777, y a aussi des commits. Il transforme des guides en PDF et des tableaux de salaires fédéraux (CSV) en tableaux de données, puis compare les postes entre provinces, régions et niveaux d'expérience. Le README annonce un but de plus, un modèle qui prédit le salaire selon la région, l'expérience et la scolarité. Ce modèle n'est pas encore dans le dépôt.
 
 ## Lire une fourchette : un petit exemple
 
-Un guide donne une fourchette par niveau. Pour comparer deux lignes, on prend le milieu. Voici les chiffres du guide 2023 pour un architecte infonuagique à Montréal, en milliers de dollars par an :
+Un guide donne une fourchette par niveau. Pour comparer deux lignes, on prend le milieu. Voici les chiffres du guide 2023 pour un architecte infonuagique à Montréal, en milliers de dollars par an :
 
 | Niveau | Fourchette imprimée | Milieu |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Un guide donne une fourchette par niveau. Pour comparer deux lignes, on prend le
 | Intermédiaire | 112,2 à 143,1 | 127,65 |
 | Senior | 127,6 à 160,0 | 143,8 |
 
-Senior divisé par débutant donne 143,8 / 112,05, environ 1,28 : un milieu senior supérieur d'environ 28 % au milieu débutant. La *médiane* fait l'étape suivante. Elle trie de nombreux milieux et prend celui du centre, de sorte qu'une valeur bizarre ne la déplace pas beaucoup.
+Senior divisé par débutant donne 143,8 / 112,05, environ 1,28 : un milieu senior supérieur d'environ 28 % au milieu débutant. La *médiane* fait l'étape suivante. Elle trie de nombreux milieux et prend celui du centre, de sorte qu'une valeur bizarre ne la déplace pas beaucoup.
 
 ## Ce qui marche aujourd'hui
 
@@ -105,25 +105,25 @@ data['province'].append(current_province)
 data['region'].append(current_region)
 ```
 
-- Lignes 1 : Le motif coupe au premier chiffre : les lettres à gauche, les nombres à droite.
+- Lignes 1 : Le motif coupe au premier chiffre : les lettres à gauche, les nombres à droite.
 - Lignes 4-5 : La partie gauche est le titre du poste.
 - Lignes 8 : La partie droite est tout ce qui suit.
 - Lignes 11 : Une fourchette, ce sont deux nombres décimaux autour d'un tiret, avec ou sans espaces.
 - Lignes 14 : Toutes les fourchettes de la ligne, dans l'ordre.
-- Lignes 16-19 : Trois fourchettes : débutant, intermédiaire et senior. La ligne 17 est fautive : elle termine la première avec le maximum de la deuxième.
+- Lignes 16-19 : Trois fourchettes : débutant, intermédiaire et senior. La ligne 17 est fautive : elle termine la première avec le maximum de la deuxième.
 - Lignes 20-21 : Les lignes à quatre fourchettes sont sautées.
 - Lignes 23-28 : Ajoute la rangée. Avec moins de trois fourchettes, les valeurs de la ligne précédente resservent.
 
-La ligne 17 a des conséquences. Pour l'architecte infonuagique de Montréal, la fourchette débutant devient 99,1 à 143,1. Son milieu vaut 121,1 au lieu de 112,05, environ 8 % de trop.
+La ligne 17 a des conséquences. Pour l'architecte infonuagique de Montréal, la fourchette débutant devient 99,1 à 143,1. Son milieu vaut 121,1 au lieu de 112,05, environ 8 % de trop.
 
-Le dépôt garde un résultat de chaque sorte, ce qui rend l'erreur facile à voir :
+Le dépôt garde un résultat de chaque sorte, ce qui rend l'erreur facile à voir :
 
 | Fichier enregistré | Fourchette débutant de cette rangée | Qui le lit |
 | --- | --- | --- |
 | `salary_guide.pkl` | 99,1 à 143,1, fausse | Personne |
 | `salary_guide_2023.pkl` | 99,1 à 125,0, comme imprimé | Les carnets et l'API |
 
-Dans le premier fichier, les 18 605 rangées ont toutes une fourchette débutant qui finit où finit l'intermédiaire. Le deuxième script, `pdf_salary_scraper_2023_2.py`, prend les trois fourchettes telles quelles et n'a pas ce problème. Les deux scripts écrivent sous le même nom, `salary_guide_2023.pkl` : lancer le premier remplace donc le bon fichier par un mauvais.
+Dans le premier fichier, les 18 605 rangées ont toutes une fourchette débutant qui finit où finit l'intermédiaire. Le deuxième script, `pdf_salary_scraper_2023_2.py`, prend les trois fourchettes telles quelles et n'a pas ce problème. Les deux scripts écrivent sous le même nom, `salary_guide_2023.pkl` : lancer le premier remplace donc le bon fichier par un mauvais.
 
 ## Ce que montre une seconde lecture du guide 2023
 
@@ -131,19 +131,19 @@ Le dépôt garde aussi le texte brut du guide 2023, que le README attribue à Ra
 
 | Décompte | Lignes |
 | --- | --- |
-| Lignes avec des fourchettes | 19 387 |
-| Dans des tableaux débutant, intermédiaire et senior | 17 915 |
+| Lignes avec des fourchettes | 19 387 |
+| Dans des tableaux débutant, intermédiaire et senior | 17 915 |
 | Dans des tableaux par années d'expérience | 760 |
 | Dans des tableaux par chiffre d'affaires | 677 |
-| Doublons exacts (même poste, région et province) | 3 607 |
+| Doublons exacts (même poste, région et province) | 3 607 |
 | Fourchettes cassées | 3 |
-| Lignes poste et région propres restantes | 14 305 |
+| Lignes poste et région propres restantes | 14 305 |
 
-Au moins 35 lignes n'entrent dans aucun de ces trois types de tableaux. Les 1 437 lignes des tableaux par expérience et par chiffre d'affaires concernent la finance et les RH. Lues comme débutant, intermédiaire et senior, elles transforment un chef des finances d'une très grande entreprise (594,1 k$ en haut) en salaire « senior ». Parmi les lignes propres, 1 242 sont des taux horaires ; elles sont donc séparées des 13 063 lignes annuelles, qui couvrent 371 postes dans 57 régions.
+Au moins 35 lignes n'entrent dans aucun de ces trois types de tableaux. Les 1 437 lignes des tableaux par expérience et par chiffre d'affaires concernent la finance et les RH. Lues comme débutant, intermédiaire et senior, elles transforment un chef des finances d'une très grande entreprise (594,1 k$ en haut) en salaire « senior ». Parmi les lignes propres, 1 242 sont des taux horaires ; elles sont donc séparées des 13 063 lignes annuelles, qui couvrent 371 postes dans 57 régions.
 
 Le milieu médian vaut 66,2 k$ au niveau débutant, 75,9 k$ au niveau intermédiaire et 86,8 k$ au niveau senior. Pour le poste médian, le salaire senior vaut 1,30 fois le salaire débutant.
 
-![Diagramme en barres horizontales du salaire intermédiaire médian par famille d'emplois : technologies 97,2 k$, ingénierie 81,8 k$, marketing 81,7 k$, ressources humaines 76,5 k$, fabrication 75,3 k$, ventes 64,7 k$, santé 57,0 k$, soutien administratif 54,8 k$, expérience client 54,8 k$](https://antoineboucher.info/CV/blog/projects/notes/salary/images/pay-by-job-family-fr.svg "Salaire intermédiaire médian par famille d'emplois dans le guide 2023.")
+![Diagramme en barres horizontales du salaire intermédiaire médian par famille d'emplois : technologies 97,2 k$, ingénierie 81,8 k$, marketing 81,7 k$, ressources humaines 76,5 k$, fabrication 75,3 k$, ventes 64,7 k$, santé 57,0 k$, soutien administratif 54,8 k$, expérience client 54,8 k$](https://antoineboucher.info/CV/blog/projects/notes/salary/images/pay-by-job-family-fr.svg "Salaire intermédiaire médian par famille d'emplois dans le guide 2023.")
 
 ![Diagramme en barres horizontales du salaire intermédiaire médian par province, de l'Alberta à 85,2 k$ à l'Île-du-Prince-Édouard à 70,3 k$](https://antoineboucher.info/CV/blog/projects/notes/salary/images/pay-by-province-fr.svg "Par province. Les postes listés varient d'une province à l'autre : comparez un même poste avant de conclure.")
 
@@ -155,7 +155,7 @@ Parmi les postes listés dans au moins 25 régions, les médianes intermédiaire
 
 ## Un piège dans le carnet de comparaison
 
-`sandbox/compare_2023_to_2024.ipynb` affiche 713 k$ comme salaire maximal de « receptionist (bilingual) » pour les deux années. La valeur 2023 vient d'une ligne cassée. Celle de 2024 apparaît parce que les listes 2024 du carnet lisent leur valeur senior dans le tableau 2023. De plus, le guide 2024 est en français et celui de 2023 en anglais : les titres de postes ne s'apparient pas.
+`sandbox/compare_2023_to_2024.ipynb` affiche 713 k$ comme salaire maximal de « receptionist (bilingual) » pour les deux années. La valeur 2023 vient d'une ligne cassée. Celle de 2024 apparaît parce que les listes 2024 du carnet lisent leur valeur senior dans le tableau 2023. De plus, le guide 2024 est en français et celui de 2023 en anglais : les titres de postes ne s'apparient pas.
 
 ![Graphique en barres du carnet, salaires maximums 2023 et 2024, avec 713 k$ pour les deux années au niveau senior](https://antoineboucher.info/CV/blog/projects/notes/salary/images/notebook-max-salaries.png "Les deux barres senior montrent la même valeur aberrante, celle de 2024 à cause d'un copier-coller.")
 
@@ -171,14 +171,14 @@ python src/pdf_salary_scraper_2023_2.py
 jupyter notebook
 ```
 
-Il manque à `requirements.txt` PyMuPDF, Polars et BeautifulSoup, que certains scripts importent. Le README nomme aussi deux scripts qui n'existent pas sous ces noms. Pour l'API :
+Il manque à `requirements.txt` PyMuPDF, Polars et BeautifulSoup, que certains scripts importent. Le README nomme aussi deux scripts qui n'existent pas sous ces noms. Pour l'API :
 
 ```bash
 cd api
 uvicorn app:app --reload
 ```
 
-Démarrez-la depuis `api/` : elle lit les pickles par `../data`. Les deux routes de données demandent ensuite une réparation. L'objet enregistré est un simple dictionnaire Python, et le code lui demande `to_json`, que seul un tableau de données possède. Il suffit de l'envelopper d'abord dans `pd.DataFrame(...)`. Les fichiers Docker et Vercel ne concordent pas avec cette arborescence (le Dockerfile appelle `unicorn`, Compose publie un autre port) ; prévoyez de les corriger avant d'héberger.
+Démarrez-la depuis `api/` : elle lit les pickles par `../data`. Les deux routes de données demandent ensuite une réparation. L'objet enregistré est un simple dictionnaire Python, et le code lui demande `to_json`, que seul un tableau de données possède. Il suffit de l'envelopper d'abord dans `pd.DataFrame(...)`. Les fichiers Docker et Vercel ne concordent pas avec cette arborescence (le Dockerfile appelle `unicorn`, Compose publie un autre port) ; prévoyez de les corriger avant d'héberger.
 
 ## Les accès nécessaires
 

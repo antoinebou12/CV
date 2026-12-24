@@ -52,6 +52,12 @@ The default server is Cloudflare's speed test. It sees your public address, as a
 
 One measurement lies easily. Suppose the eight round trips take 20, 22, 21, 60, 23, 22, 21 and 22 ms. The average is about 26 ms, pulled up by one bad probe. The median is 22 ms, which is what you usually get. The 95th percentile is about 47 ms: how bad the slow end is. Jitter, the average change from one probe to the next, is about 12 ms.
 
+Drag a bar up or down, or use the arrow keys. Can you make the median lie?
+
+{{< try "latency" >}}
+
+One slow answer out of eight moves the average and leaves the median alone. It takes four to move the median. The app's history graph keeps only the median, so a short hiccup shows up in P95 and jitter, not on the graph.
+
 {{< walk lang="cpp" file="include/switch_wifi/core/metrics.hpp" url="https://github.com/antoinebou12/switch-wifi/blob/8ff883f6925c37b14b9683f8b933a9403654d08d/include/switch_wifi/core/metrics.hpp#L187-L213" >}}
 inline double percentile(std::vector<double> values, double p) {
     if (values.empty()) return 0.0;
