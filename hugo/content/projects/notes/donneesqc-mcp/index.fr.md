@@ -1,5 +1,5 @@
 ---
-title: "donneesqc-mcp : interroger les données ouvertes du Québec"
+title: "donneesqc-mcp : interroger les données ouvertes du Québec"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
 description: "Un serveur MCP qui laisse un agent IA chercher, interroger et cartographier les données ouvertes du Québec et de Montréal."
@@ -30,7 +30,7 @@ C'est un projet communautaire, pas un service du gouvernement.
 | Montréal | Météo, BIXI, arrêts STM et REM, stationnement, travaux, parcs, événements |
 | Autres sources publiques | Pannes d'Hydro-Québec, terminologie de l'OQLF, généalogie NosOrigines |
 
-CKAN est le logiciel derrière plusieurs portails de données ouvertes. Le code enregistre environ 80 outils ; les comptes plus petits du README sont plus anciens. Les réponses réussies portent un bloc `_meta` avec la source, l'heure et un rappel de vérifier la licence.
+CKAN est le logiciel derrière plusieurs portails de données ouvertes. Le code enregistre environ 80 outils ; les comptes plus petits du README sont plus anciens. Les réponses réussies portent un bloc `_meta` avec la source, l'heure et un rappel de vérifier la licence.
 
 ## D'une question à un chiffre
 
@@ -52,7 +52,7 @@ L'agent écrit le SQL. Le serveur le vérifie, et le portail l'exécute.
 
 ### Une question et sa vraie réponse {#example}
 
-« Quels arbres sont les plus nombreux à Montréal ? » En cherchant *arbres* dans le catalogue, on trouve l'inventaire des arbres publics. Sa table a un long identifiant en guise de nom, et une colonne `Essence_fr` pour l'espèce. La requête est courte :
+« Quels arbres sont les plus nombreux à Montréal ? » En cherchant *arbres* dans le catalogue, on trouve l'inventaire des arbres publics. Sa table a un long identifiant en guise de nom, et une colonne `Essence_fr` pour l'espèce. La requête est courte :
 
 ```sql
 SELECT "Essence_fr", COUNT(*) AS n
@@ -60,23 +60,23 @@ FROM "64e28fe6-ef37-437a-972d-d1d3f1f7d891"
 GROUP BY "Essence_fr" ORDER BY n DESC LIMIT 5
 ```
 
-Je l'ai envoyée au portail de la Ville le 24 décembre 2026. Le fichier contenait 340 056 arbres ce jour-là :
+Je l'ai envoyée au portail de la Ville le 24 décembre 2026. Le fichier contenait 340 056 arbres ce jour-là :
 
 | Essence | Arbres |
 | --- | --- |
-| Érable argenté | 29 548 |
-| Érable de Norvège | 22 408 |
-| Frêne de Pennsylvanie | 13 794 |
-| Tilleul à petites feuilles | 13 259 |
-| Chicot du Canada | 10 441 |
+| Érable argenté | 29 548 |
+| Érable de Norvège | 22 408 |
+| Frêne de Pennsylvanie | 13 794 |
+| Tilleul à petites feuilles | 13 259 |
+| Chicot du Canada | 10 441 |
 
-Le plus dur n'a jamais été de compter. Il fallait savoir que le fichier existe, que `Essence_fr` est la bonne colonne et qu'une table peut s'appeler `64e28fe6-...`. C'est ce travail que les outils prennent en charge. Données : Ville de Montréal, CC BY 4.0.
+Le plus dur n'a jamais été de compter. Il fallait savoir que le fichier existe, que `Essence_fr` est la bonne colonne et qu'une table peut s'appeler `64e28fe6-...`. C'est ce travail que les outils prennent en charge. Données : Ville de Montréal, CC BY 4.0.
 
 ## Comment c'est construit
 
 {{< diagram "architecture" "Un seul processus Python. Les agents passent par /mcp, et un navigateur peut ouvrir la page de Montréal servie par le même processus." >}}
 
-`main.py` le lance en local ; `asgi.py` offre la même application à Vercel. Chaque outil est un petit fichier sous `tools/`. Le travail commun est dans `helpers/` : nouvelles tentatives, limite de débit par hôte, courte cache en mémoire et plafond sur les téléchargements.
+`main.py` le lance en local ; `asgi.py` offre la même application à Vercel. Chaque outil est un petit fichier sous `tools/`. Le travail commun est dans `helpers/` : nouvelles tentatives, limite de débit par hôte, courte cache en mémoire et plafond sur les téléchargements.
 
 ## Laisser un agent écrire du SQL sans danger
 
@@ -115,12 +115,18 @@ if not _is_readonly(root):
     raise ValueError(msg)
 ===
 1-5 | `sqlglot` analyse le texte comme du PostgreSQL. Ce qu'il ne comprend pas est refusé.
-7-14 | Exactement une instruction : pas de deuxième commande cachée après un point-virgule.
+7-14 | Une seule instruction doit rester. Cette règle cherche une deuxième commande après un point-virgule.
 18-26 | Un `SELECT`, une `UNION` et semblables, ou un `WITH` autour d'eux, comptent comme de la lecture.
 28-30 | Tout le reste est refusé.
 {{< /walk >}}
 
-Ensuite, le code refuse aussi `SELECT INTO` et des mots comme `DROP`. Ce dernier filtre est grossier : une recherche du texte « create » est refusée aussi. Les permissions en lecture seule du portail restent la vraie barrière.
+Ensuite, le code refuse aussi `SELECT INTO` et des mots comme `DROP`. Ce dernier filtre est grossier : une recherche du texte « create » est refusée aussi. Les permissions en lecture seule du portail restent la vraie barrière.
+
+Essayez les exemples dans l'ordre, puis écrivez votre propre requête. Le dernier exemple est sans danger.
+
+{{< try "sqlguard" >}}
+
+Chaque règle attrape ce que les précédentes laissent passer, et la dernière paie sa prudence en refusant le nom d'un commerce.
 
 ## Le tableau de bord de Montréal
 
@@ -160,7 +166,7 @@ async def section(
 
 ## Le lancer
 
-Il faut Python 3.11 ou plus et [uv](https://docs.astral.sh/uv/). Ces commandes suivent le README, dirigées vers le fork ; je ne les ai pas lancées.
+Il faut Python 3.11 ou plus et [uv](https://docs.astral.sh/uv/). Ces commandes suivent le README, dirigées vers le fork ; je ne les ai pas lancées.
 
 ```bash
 git clone https://github.com/antoinebou12/donneesqc-mcp.git
@@ -169,23 +175,23 @@ uv sync --extra dev
 uv run python main.py
 ```
 
-L'agent se connecte à `http://localhost:8000/mcp`, et `/health` répond quand le serveur est prêt. `docker compose up -d` est la voie par conteneur. `DEPLOY.md` couvre Vercel ; le bouton en un clic du README déploie le dépôt d'origine, pas ce fork.
+L'agent se connecte à `http://localhost:8000/mcp`, et `/health` répond quand le serveur est prêt. `docker compose up -d` est la voie par conteneur. `DEPLOY.md` couvre Vercel ; le bouton en un clic du README déploie le dépôt d'origine, pas ce fork.
 
 ## Les accès nécessaires et les précautions
 
 | Accès | Détail |
 | --- | --- |
-| Comptes | Aucun pour la plupart des sources ; les données STM en direct demandent une clé gratuite `STM_API_KEY` |
+| Comptes | Aucun pour la plupart des sources ; les données STM en direct demandent une clé gratuite `STM_API_KEY` |
 | Réseau | HTTPS sortant vers les portails, les services de cartes et des sites publics |
 | Port | 8000 |
-| Connexion | Aucune : quiconque atteint le port peut utiliser tous les outils |
+| Connexion | Aucune : quiconque atteint le port peut utiliser tous les outils |
 | Position | Certains outils peuvent deviner la position de l'appelant en envoyant son adresse IP publique à ipapi.co |
 
 L'adresse d'écoute par défaut est `0.0.0.0`, qui accepte les autres machines. Mettez `MCP_HOST=127.0.0.1` pour un usage local. Le programme ne lit pas `.env` de lui-même, et le fichier Docker Compose ne transmet pas `STM_API_KEY` au conteneur.
 
 ## Limites
 
-- Le 24 décembre 2026, le portail de Montréal acceptait la requête ci-dessus dans le corps d'un POST, mais répondait que la valeur `sql` manquait quand la même requête arrivait dans l'adresse. Le serveur utilise la deuxième façon : `mtl_query_sql` peut donc échouer tant qu'un des deux côtés ne change pas. `mtl_query_data`, qui filtre sans SQL, passe par une autre route du portail qui répondait normalement.
+- Le 24 décembre 2026, le portail de Montréal acceptait la requête ci-dessus dans le corps d'un POST, mais répondait que la valeur `sql` manquait quand la même requête arrivait dans l'adresse. Le serveur utilise la deuxième façon : `mtl_query_sql` peut donc échouer tant qu'un des deux côtés ne change pas. `mtl_query_data`, qui filtre sans SQL, passe par une autre route du portail qui répondait normalement.
 - Les données ouvertes peuvent être anciennes. La carte 311 du tableau de bord peut montrer le dernier mois publié plutôt que celui-ci, et affiche les dates.
 - Certaines sources sont des pages web lues par le serveur, qui peuvent casser quand un site change.
 - Les réponses sur le stationnement ne remplacent pas les panneaux dans la rue.

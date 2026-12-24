@@ -7,7 +7,7 @@ en:
     - "This lab for a security course, built with Laravel and React, practises the parts that keep that person out."
   parts: ["Browser", "Attempt limit", "Password check", "Session"]
   how:
-    - "Each try is counted before the password is even checked, and after five misses, the door stays shut for a while."
+    - "Each miss is counted, and after five of them, the door stays shut for a while, even for the right password."
     - "When the password is right, the visitor gets a brand new session, so an old stolen one is worth nothing."
   uses:
     - { label: "See roles at work", say: "Three roles decide which pages a person may open." }
@@ -21,7 +21,7 @@ fr:
     - "Ce laboratoire d'un cours de sécurité, fait avec Laravel et React, pratique ce qui garde cette personne dehors."
   parts: ["Navigateur", "Limite d'essais", "Mot de passe", "Session"]
   how:
-    - "Chaque essai est compté avant même de vérifier le mot de passe, et après cinq échecs, la porte reste fermée un moment."
+    - "Chaque échec est compté, et après cinq, la porte reste fermée un moment, même avec le bon mot de passe."
     - "Quand le mot de passe est bon, le visiteur reçoit une session toute neuve, et une ancienne session volée ne vaut plus rien."
   uses:
     - { label: "Voir les rôles", say: "Trois rôles décident quelles pages une personne peut ouvrir." }

@@ -1,0 +1,20 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="ratelimit" hidden>
+  <p class="demo-ask">{{ if $fr }}Combien d’essais avant que la porte se ferme&nbsp;?{{ else }}How many tries before the door closes?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Courriel saisi{{ else }}Email typed{{ end }}<select data-in="email"><option>noah@example.com</option><option>NOAH@example.com</option><option>lea@example.com</option><option value="nobody@example.com">nobody@example.com {{ if $fr }}(aucun compte){{ else }}(no account){{ end }}</option></select></label>
+    <label>{{ if $fr }}Depuis{{ else }}From{{ end }}<select data-in="ip"><option value="203.0.113.7">{{ if $fr }}la maison{{ else }}home{{ end }} (203.0.113.7)</option><option value="198.51.100.9">{{ if $fr }}le café{{ else }}the café{{ end }} (198.51.100.9)</option></select></label>
+    <p class="demo-row">
+      <button type="button" class="demo-go" data-do="wrong">{{ if $fr }}Essayer le mot suivant{{ else }}Try the next word{{ end }}</button>
+      <button type="button" data-do="right">{{ if $fr }}Essayer le bon mot de passe{{ else }}Try the right password{{ end }}</button>
+      <button type="button" data-do="wait">{{ if $fr }}Attendre 10 secondes{{ else }}Wait 10 seconds{{ end }}</button>
+      <button type="button" data-do="reset">{{ if $fr }}Recommencer{{ else }}Start again{{ end }}</button>
+    </p>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="ratelimit-pair">
+    <div><p class="ratelimit-head">{{ if $fr }}Les compteurs du serveur{{ else }}The server’s counters{{ end }}</p><ul class="ratelimit-keys" data-keys></ul></div>
+    <div><p class="ratelimit-head">{{ if $fr }}Les derniers essais{{ else }}The latest tries{{ end }}</p><ol class="ratelimit-log" data-log></ol></div>
+  </div>
+  <p class="demo-note">{{ if $fr }}Les comptes, les adresses et les mots sont inventés, et rien n’est envoyé. Le temps n’avance que lorsque vous appuyez&nbsp;: 4 secondes par essai. La limite, la minute et la clé sont celles du code.{{ else }}The accounts, addresses and words are invented, and nothing is sent. Time only moves when you press a button: 4 seconds per try. The limit, the minute and the key are those of the code.{{ end }}</p>
+</div>

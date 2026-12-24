@@ -1,5 +1,5 @@
 ---
-title: "retroarch-web-games : une console dans le navigateur, hébergée chez soi"
+title: "retroarch-web-games : une console dans le navigateur, hébergée chez soi"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
 description: "Une configuration Docker archivée qui sert le lecteur web RetroArch depuis votre machine, pour jouer dans un onglet aux jeux rétro que vous possédez."
@@ -13,13 +13,13 @@ aliases:
 
 ## Une console dans un onglet
 
-RetroArch est une interface pour de nombreux émulateurs d'anciennes consoles, qu'il appelle des cœurs. Le projet libretro peut le compiler en WebAssembly : il tourne alors dans une page web, sans rien installer du côté du joueur.
+RetroArch est une interface pour de nombreux émulateurs d'anciennes consoles, qu'il appelle des cœurs. Le projet libretro peut le compiler en WebAssembly : il tourne alors dans une page web, sans rien installer du côté du joueur.
 
-Ce projet place cette version web dans un conteneur Docker avec le serveur web nginx. L'idée : démarrer un conteneur à la maison, ouvrir une page depuis n'importe quel ordinateur du réseau et jouer. J'ai archivé le dépôt ; considérez-le comme la trace de sa construction.
+Ce projet place cette version web dans un conteneur Docker avec le serveur web nginx. L'idée : démarrer un conteneur à la maison, ouvrir une page depuis n'importe quel ordinateur du réseau et jouer. J'ai archivé le dépôt ; considérez-le comme la trace de sa construction.
 
 ## Jouez ici
 
-Le dépôt est archivé, mais l'émulateur qu'il empaquetait fonctionne toujours. Lancez le jeu pour charger RetroArch avec un petit casse-tête libre, Libbet and the Magic Floor. Roulez vers une tuile de la même teinte ou de la teinte plus claire suivante, puis du blanc au noir. Chaque changement de teinte laisse une trace. Laissez 90 % des traces possibles, puis rejoignez la sortie.
+Le dépôt est archivé, mais l'émulateur qu'il empaquetait fonctionne toujours. Lancez le jeu pour charger RetroArch avec un petit casse-tête libre, Libbet and the Magic Floor. Roulez vers une tuile de la même teinte ou de la teinte plus claire suivante, puis du blanc au noir. Chaque changement de teinte laisse une trace. Laissez 90 % des traces possibles, puis rejoignez la sortie.
 
 {{< demo "retroarch" >}}
 
@@ -35,14 +35,14 @@ Le dépôt contient aussi un script, lancé par défaut à la construction, qui 
 
 | Fichier | Rôle |
 | --- | --- |
-| `Dockerfile` | Construit l'image en deux temps : le lecteur web, puis le dossier web |
+| `Dockerfile` | Construit l'image en deux temps : le lecteur web, puis le dossier web |
 | `setup_retroarch.sh` | Télécharge le lecteur web de libretro et le décompresse |
 | `entrypoint.sh` | Refait les listes de fichiers, puis démarre nginx |
 | `sort_mkdir.sh` | Classe les éléments en dossiers selon la première lettre |
 | `docker-compose.yml` | Construit et lance le service sur le port 8080 |
 | `.github/workflows/` | Construit l'image pour plusieurs types de processeurs |
 
-Les émulateurs eux-mêmes sont le travail de libretro et de ses contributeurs. Le README cite aussi les Dockerfiles d'Inglebard comme base. Ma part est l'emballage : les scripts, le conteneur et l'automatisation.
+Les émulateurs eux-mêmes sont le travail de libretro et de ses contributeurs. Le README cite aussi les Dockerfiles d'Inglebard comme base. Ma part est l'emballage : les scripts, le conteneur et l'automatisation.
 
 ## De la construction à la partie
 
@@ -124,26 +124,26 @@ BrowserFS.initialize(mfs);
 var BFS = new BrowserFS.EmscriptenFS();
 FS.mount(BFS, { root: "/home" }, "/home");
 ===
-1-5 | Un dossier en lecture seule appuyé sur le serveur. `.index-xhr` est sa table des matières ; les fichiers sont chargés quand l'émulateur les ouvre.
+1-5 | Un dossier en lecture seule appuyé sur le serveur. `.index-xhr` est sa table des matières ; les fichiers sont chargés quand l'émulateur les ouvre.
 6-10 | Un second dossier du même genre, pour les fichiers sous `assets/cores/` sur le serveur.
 13 | Vos propres données vont dans `userdata`, gardé dans le stockage IndexedDB du navigateur quand il existe.
 15-16 | Les deux dossiers du serveur sont montés dans le répertoire de l'émulateur.
 17-19 | Le faux disque est remis à l'émulateur compilé.
 {{< /walk >}}
 
-Un navigateur ne peut pas lister un dossier web. C'est pourquoi `entrypoint.sh` lance un petit indexeur à chaque démarrage : il écrit la table des matières que le lecteur consulte.
+Un navigateur ne peut pas lister un dossier web. C'est pourquoi `entrypoint.sh` lance un petit indexeur à chaque démarrage : il écrit la table des matières que le lecteur consulte.
 
-Cette table est un seul fichier JSON. Un dossier est une paire d'accolades, un fichier est le mot `null`. Pour un dossier inventé qui contiendrait un jeu à vous, on lirait :
+Cette table est un seul fichier JSON. Un dossier est une paire d'accolades, un fichier est le mot `null`. Pour un dossier inventé qui contiendrait un jeu à vous, on lirait :
 
 ```json
 { "cores": { "mon-propre-jeu.gb": null } }
 ```
 
-Voilà qui explique la panne la plus déroutante. Un fichier ajouté à un conteneur en marche est bien là, et nginx le servirait, mais le lecteur ne le montre pas, parce qu'il n'est pas dans la table. Redémarrer le conteneur relance l'indexeur. Une construction qui s'arrête sur « Failed to download archive », c'est autre chose : libretro n'a pas de fichier à la date d'hier.
+Voilà qui explique la panne la plus déroutante. Un fichier ajouté à un conteneur en marche est bien là, et nginx le servirait, mais le lecteur ne le montre pas, parce qu'il n'est pas dans la table. Redémarrer le conteneur relance l'indexeur. Une construction qui s'arrête sur « Failed to download archive », c'est autre chose : libretro n'a pas de fichier à la date d'hier.
 
 ## Le lancer
 
-Il faut Docker. D'abord, modifiez le `Dockerfile` : retirez la ligne qui lance `InternetArchive.py` et les lignes qui lancent `sort_mkdir.sh` sur les dossiers qu'il aurait créés. Ensuite :
+Il faut Docker. D'abord, modifiez le `Dockerfile` : retirez la ligne qui lance `InternetArchive.py` et les lignes qui lancent `sort_mkdir.sh` sur les dossiers qu'il aurait créés. Ensuite :
 
 ```bash
 git clone https://github.com/antoinebou12/retroarch-web-games.git
@@ -151,7 +151,7 @@ cd retroarch-web-games
 docker compose up -d --build
 ```
 
-Ouvrez `http://localhost:8080`. Je n'ai pas exécuté ces commandes pour cette page. La construction dépend d'un serveur externe et d'outils qui ont pu changer depuis 2020, et le projet est archivé : attendez-vous à corriger quelque chose.
+Ouvrez `http://localhost:8080`. Je n'ai pas exécuté ces commandes pour cette page. La construction dépend d'un serveur externe et d'outils qui ont pu changer depuis 2020, et le projet est archivé : attendez-vous à corriger quelque chose.
 
 ## Accès et prudence
 
@@ -162,4 +162,4 @@ Ouvrez `http://localhost:8080`. Je n'ai pas exécuté ces commandes pour cette p
 
 ## Ce que ça enseigne
 
-Emballer le logiciel des autres demande surtout de la précision. Demander « la version d'hier » était pratique et fragile ; une version fixe avec une somme de contrôle se construirait toujours de la même façon. Séparer le lecteur des fichiers de jeux, pour que l'image n'en contienne aucun, l'aurait gardée petite et propre.
+Emballer le logiciel des autres demande surtout de la précision. Demander « la version d'hier » était pratique et fragile ; une version fixe avec une somme de contrôle se construirait toujours de la même façon. Séparer le lecteur des fichiers de jeux, pour que l'image n'en contienne aucun, l'aurait gardée petite et propre.

@@ -1,4 +1,4 @@
-# ESP32-7SEG : un décompte Wi-Fi sur quatre chiffres
+# ESP32-7SEG : un décompte Wi-Fi sur quatre chiffres
 
 > Un micrologiciel et une application Android qui font d'une carte ESP32 et d'un afficheur à quatre chiffres une minuterie commandée par Wi-Fi.
 
@@ -32,10 +32,10 @@ La carte est son propre site web. Aucun service infonuagique, aucun compte.
 | Décompte et chronomètre | Roulent dans une tâche de fond, jusqu'à 99 minutes 59 secondes à l'écran |
 | Mises à jour en direct | Envoyées aux navigateurs et à l'application par WebSocket |
 | Application Android | Commandes natives, préréglages et notification |
-| Pause | Suspend la minuterie ; « start » repart des valeurs envoyées, sans reprendre |
+| Pause | Suspend la minuterie ; « start » repart des valeurs envoyées, sans reprendre |
 | Bluetooth | Une fonction de balayage existe, mais rien ne l'appelle |
 
-Un avertissement franc : dans le code actuel, le traitement de la pause dans `web_server.cpp` utilise une variable jamais déclarée ; je m'attends donc à ce que la compilation échoue là tant qu'elle n'est pas ajoutée. Un `firmware.bin` compilé en février 2024 se trouve dans `firmware/v0.0.1.zip`.
+Un avertissement franc : dans le code actuel, le traitement de la pause dans `web_server.cpp` utilise une variable jamais déclarée ; je m'attends donc à ce que la compilation échoue là tant qu'elle n'est pas ajoutée. Un `firmware.bin` compilé en février 2024 se trouve dans `firmware/v0.0.1.zip`.
 
 ## Démarrer un décompte
 
@@ -46,7 +46,7 @@ actors: Vous | Téléphone ou navigateur | ESP32 | Afficheur
 Vous -> Téléphone ou navigateur: Choisit 5 minutes, démarre
 Téléphone ou navigateur -> ESP32: `POST /timer-action`
 ESP32 -> ESP32: Crée la tâche de minuterie
-ESP32 --> Téléphone ou navigateur: « Timer started » par WebSocket
+ESP32 --> Téléphone ou navigateur: « Timer started » par WebSocket
 ESP32 -> Afficheur: Montre 5:00
 ESP32 -> Afficheur: Une mise à jour par seconde
 ESP32 --> Téléphone ou navigateur: Temps restant à chaque tic
@@ -60,9 +60,9 @@ ESP32 --> Téléphone ou navigateur: Temps restant à chaque tic
 
 ## De cinq minutes à cinq octets
 
-L'afficheur ne sait rien du temps. Le micrologiciel transforme 5 minutes 0 seconde en un simple nombre, 500 (les minutes fois 100, plus les secondes), puis la bibliothèque Adafruit transforme chaque chiffre en un octet. Chaque bit de cet octet est une barre lumineuse. Choisissez un chiffre, ou composez votre propre forme :
+L'afficheur ne sait rien du temps. Le micrologiciel transforme 5 minutes 0 seconde en un simple nombre, 500 (les minutes fois 100, plus les secondes), puis la bibliothèque Adafruit transforme chaque chiffre en un octet. Chaque bit de cet octet est une barre lumineuse. Choisissez un chiffre, ou composez votre propre forme :
 
-Pour un décompte de cinq minutes, le premier envoi contient ces cinq valeurs :
+Pour un décompte de cinq minutes, le premier envoi contient ces cinq valeurs :
 
 | Position | Montre | Octet |
 | --- | --- | --- |
@@ -101,11 +101,11 @@ switch (currentMode)
 
 - Lignes 1-2 : `millis()` est le temps écoulé depuis l'allumage. La durée est calculée depuis le départ, donc un tic en retard ne s'accumule pas.
 - Lignes 4-5 : La suite dépend du mode.
-- Lignes 8-10 : Décompte : ce qui reste, jamais sous zéro, séparé en minutes et secondes.
+- Lignes 8-10 : Décompte : ce qui reste, jamais sous zéro, séparé en minutes et secondes.
 - Lignes 11 : Écrit les chiffres et avertit les abonnés.
 - Lignes 12-15 : À zéro, la tâche s'arrête elle-même.
 
-Il y a une subtilité. S'arrêter « soi-même » supprime sur-le-champ la tâche en cours : les lignes qui effacent l'afficheur et remettent le mode à l'arrêt ne sont pas atteintes à la fin d'un décompte. Le dernier `0` reste allumé, et le programme croit encore qu'un décompte est en cours.
+Il y a une subtilité. S'arrêter « soi-même » supprime sur-le-champ la tâche en cours : les lignes qui effacent l'afficheur et remettent le mode à l'arrêt ne sont pas atteintes à la fin d'un décompte. Le dernier `0` reste allumé, et le programme croit encore qu'un décompte est en cours.
 
 ## Trouver le réseau
 
@@ -130,7 +130,7 @@ setupWebServer();
 
 - Lignes 3 : Lit le nom et le mot de passe du réseau gardés dans la NVS, la petite mémoire permanente de la carte.
 - Lignes 4-7 : Les essaie. S'ils échouent, après un déménagement par exemple, la carte ouvre plutôt son propre réseau.
-- Lignes 8-10 : Rien d'enregistré : premier démarrage, même repli.
+- Lignes 8-10 : Rien d'enregistré : premier démarrage, même repli.
 - Lignes 13-14 : Ensuite seulement démarrent l'afficheur et le serveur web.
 
 ## La construire
@@ -144,7 +144,7 @@ pio run --target upload
 pio device monitor
 ```
 
-Ce sont les commandes habituelles de PlatformIO appliquées au `platformio.ini` du projet ; je ne les ai pas exécutées. Au premier démarrage, rejoignez le réseau `ESPTimer` et ouvrez l'adresse affichée dans le moniteur série. Choisissez votre Wi-Fi, puis utilisez `http://esptimer.local`, le nom que la carte annonce sur votre réseau. Le dossier `android` s'ouvre dans Android Studio.
+Ce sont les commandes habituelles de PlatformIO appliquées au `platformio.ini` du projet ; je ne les ai pas exécutées. Au premier démarrage, rejoignez le réseau `ESPTimer` et ouvrez l'adresse affichée dans le moniteur série. Choisissez votre Wi-Fi, puis utilisez `http://esptimer.local`, le nom que la carte annonce sur votre réseau. Le dossier `android` s'ouvre dans Android Studio.
 
 ## Accès et prudence
 

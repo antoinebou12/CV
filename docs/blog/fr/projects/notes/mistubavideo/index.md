@@ -1,4 +1,4 @@
-# MistubaVideo : transformer des résultats de simulation en vidéo
+# MistubaVideo : transformer des résultats de simulation en vidéo
 
 > Un outil Python qui rend avec Mitsuba 3 les formes, les mouvements et les valeurs de surface enregistrés, image par image, puis en fait une vidéo.
 
@@ -38,7 +38,7 @@ Un *champ scalaire* est un nombre gardé pour chaque point d'une surface, comme 
 
 ## Un enregistrement en trois lignes
 
-La scène d'essai montre à quel point un enregistrement a peu de choses à dire. Un programme écrit une seule fois la forme du cube et son matériau bleu, puis une ligne par image : le temps, la position du cube et sa rotation. Voici trois de ces valeurs, calculées avec la formule de `cube_throw.py`.
+La scène d'essai montre à quel point un enregistrement a peu de choses à dire. Un programme écrit une seule fois la forme du cube et son matériau bleu, puis une ligne par image : le temps, la position du cube et sa rotation. Voici trois de ces valeurs, calculées avec la formule de `cube_throw.py`.
 
 | Temps | De côté | Hauteur | Rotation |
 | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ La scène d'essai montre à quel point un enregistrement a peu de choses à dire
 | 0,3 s | 0 m | 0,99 m | 69° |
 | 0,6 s | 1,2 m | 0,55 m | 138° |
 
-C'est une balle lancée à un ami : régulière de côté, montante puis descendante en hauteur. La commande donnée plus bas écrit 24 lignes comme celles-là. On n'y trouve ni lumière, ni caméra, ni qualité d'image, et c'est voulu. Ces choix appartiennent au rendu : on peut les changer aussi souvent qu'on veut.
+C'est une balle lancée à un ami : régulière de côté, montante puis descendante en hauteur. La commande donnée plus bas écrit 24 lignes comme celles-là. On n'y trouve ni lumière, ni caméra, ni qualité d'image, et c'est voulu. Ces choix appartiennent au rendu : on peut les changer aussi souvent qu'on veut.
 
 ## D'un dossier à une vidéo
 
@@ -55,7 +55,7 @@ C'est une balle lancée à un ami : régulière de côté, montante puis descend
 ```text
 actors: Vous | mitsuba-video | Source | Mitsuba 3 | FFmpeg
 Vous -> mitsuba-video: `render manifest.json -q preview`
-mitsuba-video -> Source: Quel genre d'entrée est-ce ?
+mitsuba-video -> Source: Quel genre d'entrée est-ce ?
 Source --> mitsuba-video: Corps, images et champs
 mitsuba-video -> Mitsuba 3: Construit la scène une fois
 mitsuba-video -> Source: Pose et champ d'une image
@@ -73,7 +73,7 @@ Les images sont enregistrées en PNG numérotés avant l'encodage. Si un long re
 
 ## Une seule interface pour tous les simulateurs
 
-Le cœur ne connaît aucun simulateur en particulier. Il demande un objet qui offre les membres ci-dessous : un greffon peut donc ajouter un format sans toucher au moteur.
+Le cœur ne connaît aucun simulateur en particulier. Il demande un objet qui offre les membres ci-dessous : un greffon peut donc ajouter un format sans toucher au moteur.
 
 [packages/mitsuba_video/src/mitsuba_video/source.py](https://github.com/ETSim/MistubaVideo/blob/bffb103b43426f680c2ba71170939723a233fe87/packages/mitsuba_video/src/mitsuba_video/source.py#L44-L73)
 
@@ -111,15 +111,15 @@ class Source(Protocol):
 ```
 
 - Lignes 1-2 : Un `Protocol` décrit une forme. Une classe qui a ces membres convient, sans héritage.
-- Lignes 3-12 : Ce que tout enregistrement doit dire : son titre, la direction du haut, ses objets, ses images et ses champs.
-- Lignes 14-17 : « Ce fichier est-il pour moi ? » permet à l'outil de choisir le lecteur seul.
+- Lignes 3-12 : Ce que tout enregistrement doit dire : son titre, la direction du haut, ses objets, ses images et ses champs.
+- Lignes 14-17 : « Ce fichier est-il pour moi ? » permet à l'outil de choisir le lecteur seul.
 - Lignes 22-24 : Pour une image donnée, où se trouve chaque objet et comment il est tourné.
 
 ## Ne refaire que ce qui a changé
 
 Une texture de surface peut compter des millions de pixels, et d'une image à l'autre seules quelques rayures apparaissent. Le code découpe le champ en tuiles de 128 pixels et reconstruit celles qui ont changé.
 
-Prenons une texture de 4096 sur 4096 pixels. Elle compte presque 17 millions de pixels, en 1 024 tuiles. Si une nouvelle rayure en traverse cinq, le programme reconstruit ces cinq-là, avec une marge autour de chacune, et laisse les 1 019 autres comme elles étaient.
+Prenons une texture de 4096 sur 4096 pixels. Elle compte presque 17 millions de pixels, en 1 024 tuiles. Si une nouvelle rayure en traverse cinq, le programme reconstruit ces cinq-là, avec une marge autour de chacune, et laisse les 1 019 autres comme elles étaient.
 
 [packages/mitsuba_video/src/mitsuba_video/pipeline.py](https://github.com/ETSim/MistubaVideo/blob/bffb103b43426f680c2ba71170939723a233fe87/packages/mitsuba_video/src/mitsuba_video/pipeline.py#L284-L298)
 
@@ -142,14 +142,14 @@ def _update_tiles(self, value: np.ndarray, changed: np.ndarray) -> None:
 ```
 
 - Lignes 2-4 : Les réglages, la taille d'une tuile et la marge qu'un flou peut atteindre.
-- Lignes 5-6 : On ramène « quels pixels ont changé » à « quelles tuiles ont changé ».
-- Lignes 7-11 : Pour chacune, on ajoute une marge : un flou au bord voit ainsi ses voisins.
+- Lignes 5-6 : On ramène « quels pixels ont changé » à « quelles tuiles ont changé ».
+- Lignes 7-11 : Pour chacune, on ajoute une marge : un flou au bord voit ainsi ses voisins.
 - Lignes 12-13 : On mélange les matériaux de ce petit morceau seulement.
 - Lignes 14-15 : On recopie le résultat, sans la marge, dans les textures complètes.
 
 ## Installer et essayer
 
-Le paquet demande Python 3.10 ou plus récent ; l'ancien `main.py` demande 3.11. Il faut FFmpeg pour produire les vidéos. Ces commandes viennent du README ; je ne les ai pas lancées pour cette page.
+Le paquet demande Python 3.10 ou plus récent ; l'ancien `main.py` demande 3.11. Il faut FFmpeg pour produire les vidéos. Ces commandes viennent du README ; je ne les ai pas lancées pour cette page.
 
 ```bash
 git clone https://github.com/ETSim/MistubaVideo.git
@@ -161,7 +161,7 @@ mitsuba-video fixture output/demo --kind cube-throw --frames 24
 mitsuba-video render output/demo -q preview --look plain
 ```
 
-La scène d'essai est un lancer de cube généré : on peut tester toute la chaîne sans simulation à soi. Le README montre [l'animation obtenue](https://github.com/ETSim/MistubaVideo/blob/main/docs/images/cube-throw.gif). Il y a aussi un carnet d'initiation, un mode guidé dans le terminal (`mitsuba-video tui`), une version Windows portable, un Dockerfile et un fichier Compose.
+La scène d'essai est un lancer de cube généré : on peut tester toute la chaîne sans simulation à soi. Le README montre [l'animation obtenue](https://github.com/ETSim/MistubaVideo/blob/main/docs/images/cube-throw.gif). Il y a aussi un carnet d'initiation, un mode guidé dans le terminal (`mitsuba-video tui`), une version Windows portable, un Dockerfile et un fichier Compose.
 
 | Qualité | Taille | Échantillons par pixel |
 | --- | --- | --- |
@@ -173,15 +173,15 @@ Plus d'échantillons donnent moins de grain et des rendus plus longs.
 
 ## Où il tourne et ce qu'il lui faut
 
-Il tourne sur votre ordinateur ou sur une machine de rendu ; il n'y a ni serveur ni compte. Il lit le dossier d'entrée et écrit images, réglages et vidéo dans un dossier de sortie. Mitsuba choisit un GPU NVIDIA (CUDA), Metal d'Apple ou le processeur. Blender est facultatif, comme second moteur de rendu.
+Il tourne sur votre ordinateur ou sur une machine de rendu ; il n'y a ni serveur ni compte. Il lit le dossier d'entrée et écrit images, réglages et vidéo dans un dossier de sortie. Mitsuba choisit un GPU NVIDIA (CUDA), Metal d'Apple ou le processeur. Blender est facultatif, comme second moteur de rendu.
 
-Un greffon de source est du code que vous installez et exécutez : ne prenez que ceux en qui vous avez confiance.
+Un greffon de source est du code que vous installez et exécutez : ne prenez que ceux en qui vous avez confiance.
 
 ## Les limites
 
-- L'entrée USD couvre les maillages et les mouvements rigides ; elle n'apporte aucun champ de surface.
+- L'entrée USD couvre les maillages et les mouvements rigides ; elle n'apporte aucun champ de surface.
 - Un champ mesure ce qu'il couvre sur la surface, pas ce que la caméra voit.
-- Changer l'échelle de couleurs change l'allure des mêmes données : gardez les réglages avec la vidéo.
+- Changer l'échelle de couleurs change l'allure des mêmes données : gardez les réglages avec la vidéo.
 - La vitesse dépend de la scène, des échantillons et du matériel. Cette page ne donne aucun temps.
 
 Un [article d'accompagnement](https://antoineboucher.info/CV/blog/fr/posts/mistubavideo-rendered-video/) présente le projet, et [TrueMapData](https://antoineboucher.info/CV/blog/fr/projects/notes/truemapdata/) lit des surfaces mesurées.

@@ -1,4 +1,4 @@
-# dotfiles : préparer une nouvelle machine Linux
+# dotfiles : préparer une nouvelle machine Linux
 
 > Des scripts shell qui installent Vim, Zsh, tmux et des outils de développement sur une machine neuve, pour ne plus le faire à la main.
 
@@ -31,7 +31,7 @@ bash install.sh help              # list the options
 bash install.sh install_vimrc     # run one
 ```
 
-Je n'ai pas exécuté les scripts pour cette page. Lisez-les d'abord : ils utilisent `sudo`.
+Je n'ai pas exécuté les scripts pour cette page. Lisez-les d'abord : ils utilisent `sudo`.
 
 **Installer la configuration Vim**
 
@@ -47,7 +47,7 @@ install.sh --> Vous: Ajoute `alias vi=vim` une seule fois
 
 ## Un script, plusieurs distributions
 
-Les distributions Linux ne s'entendent pas sur la façon d'installer un logiciel : `apt-get`, `pacman`, `dnf`, `yum`. Une fonction cache la différence.
+Les distributions Linux ne s'entendent pas sur la façon d'installer un logiciel : `apt-get`, `pacman`, `dnf`, `yum`. Une fonction cache la différence.
 
 *Schéma : Le fichier /etc/os-release décide du gestionnaire de paquets.*
 
@@ -95,26 +95,30 @@ install_package(){
 - Lignes 4-9 : Debian, Ubuntu et Raspberry Pi OS partagent `apt-get`. La boucle installe un nom à la fois.
 - Lignes 10-15 : Arch utilise `pacman`. `-Syu` met aussi à jour tout le système, plus que demandé.
 - Lignes 28-33 : Prévu pour macOS, mais `dist_check` a déjà arrêté le script, puisque macOS n'a pas de `/etc/os-release`.
-- Lignes 34 : Tout le reste : signaler l'échec.
+- Lignes 34 : Tout le reste : signaler l'échec.
 
 La fonction `exec_root` qu'elle appelle n'ajoute `sudo` que si vous n'êtes pas déjà administrateur.
 
 ## Des pièges à connaître
 
-Ils sont réels et faciles à comprendre. Le troisième de la liste est le plus difficile à voir, alors le voici au ralenti. Un document en ligne est le bloc de texte entre `<< EOF` et `EOF` qu'un script écrit dans un fichier. L'installateur écrit ainsi les couleurs de l'invite de commande :
+Ils sont réels et faciles à comprendre. Le troisième de la liste est le plus difficile à voir, alors le voici au ralenti. Un document en ligne est le bloc de texte entre `<< EOF` et `EOF` qu'un script écrit dans un fichier. L'installateur écrit ainsi les couleurs de l'invite de commande :
 
 | Dans `install.sh` | Dans le fichier écrit |
 | --- | --- |
 | `%{$fg_bold[green]%}%n@%m` | `%{[green]%}%n@%m` |
 | `RPS1="${return_code}"` | `RPS1=""` |
 
-La version écrite est ce que bash affiche vraiment quand ces lignes sont exécutées seules. Les noms `$fg_bold` et `$return_code` auront un sens pour zsh plus tard, mais aucun pour bash pendant l'installation : il les remplace donc par du vide. L'invite montre alors le mot `[green]` au lieu de devenir verte. Deux apostrophes, `<< 'EOF'`, disent à bash de copier le texte tel quel.
+La version écrite est ce que bash affiche vraiment quand ces lignes sont exécutées seules. Les noms `$fg_bold` et `$return_code` auront un sens pour zsh plus tard, mais aucun pour bash pendant l'installation : il les remplace donc par du vide. Une invite qui utilise ce thème montre alors le mot `[green]` au lieu de devenir verte. Deux apostrophes, `<< 'EOF'`, disent à bash de copier le texte tel quel. L'erreur passe facilement inaperçue ici, parce que l'installateur écrit ce thème, mais en active un autre, `lukerandall`.
+
+Ajoutez les apostrophes et regardez la couleur revenir. Revenez ensuite à `<< EOF` et trouvez une autre façon de la sauver.
+
+Il y a au moins deux autres façons : une barre oblique inversée devant chaque `$`, ou `%F{green}`, un code de couleur de zsh sans aucun `$` à remplacer.
 
 - **Sourcer n'est pas exécuter.** Le README dit de `source` les scripts. Sourcer `install.sh` sans option affiche l'aide et ferme votre shell. Sourcer `uninstall.sh` lance toutes les suppressions d'un coup.
 - **Le désinstallateur est radical.** Exécuter `uninstall.sh` retire Java, Go, Rust, les outils infonuagiques et Node, en plus des réglages de l'éditeur. Seuls les fichiers de Vim et de tmux sont sauvegardés.
 - **Des documents en ligne sans guillemets.** Le thème zsh et `.tmux.conf` sont écrits avec `<< EOF` : le shell remplace les `$variables` pendant l'écriture. `<< 'EOF'` les garderait en texte.
 - **Les réglages tmux supposent leur cadre.** La plupart des lignes suivent le format d'Oh my tmux!, que le script n'installe pas.
-- **`update.sh` ne fait que définir des fonctions** : l'exécuter ne fait rien ; il faut le sourcer et en appeler une.
+- **`update.sh` ne fait que définir des fonctions** : l'exécuter ne fait rien ; il faut le sourcer et en appeler une.
 - **Des versions figées en 2021**, comme Go 1.16.5 et .NET 3.1, tous deux hors support.
 
 ## Les accès nécessaires
@@ -122,7 +126,7 @@ La version écrite est ce que bash affiche vraiment quand ces lignes sont exécu
 | Il utilise | Pour | À savoir |
 | --- | --- | --- |
 | `sudo` | Installer et retirer des paquets | Lancez-le comme votre utilisateur et laissez-le demander |
-| Des téléchargements | Oh My Zsh, nvm, rustup, Docker et d'autres | Plusieurs envoient un script téléchargé directement au shell : vous faites confiance à l'éditeur chaque fois |
+| Des téléchargements | Oh My Zsh, nvm, rustup, Docker et d'autres | Plusieurs envoient un script téléchargé directement au shell : vous faites confiance à l'éditeur chaque fois |
 | Votre dossier personnel | `.vimrc`, `.zshrc`, `.tmux.conf`, `.bashrc` | `.tmux.conf` est écrasé |
 | `/etc/update-motd.d` | `motd/motd.sh`, qui affiche des informations système à la connexion | Exige les droits d'administrateur |
 

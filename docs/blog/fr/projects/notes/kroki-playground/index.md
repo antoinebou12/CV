@@ -1,4 +1,4 @@
-# kroki-playground : écrire un diagramme et le voir en direct
+# kroki-playground : écrire un diagramme et le voir en direct
 
 > Un éditeur Next.js qui affiche vos diagrammes Kroki pendant la saisie, les partage par la barre d'adresse et offre une petite API de rendu.
 
@@ -20,9 +20,9 @@
 
 [Kroki](https://kroki.io) est un service web qui dessine des diagrammes à partir de texte dans plusieurs notations. Pour en essayer une, il faut placer la source dans une URL sous une forme compressée, ce que personne ne fait à la main.
 
-Ce bac à sable est l'interface qui manque : on choisit un type, on tape en haut, on regarde en bas. L'image suit la saisie, et la barre d'adresse garde une copie du travail que l'on peut envoyer à quelqu'un.
+Ce bac à sable est l'interface qui manque : on choisit un type, on tape en haut, on regarde en bas. L'image suit la saisie, et la barre d'adresse garde une copie du travail que l'on peut envoyer à quelqu'un.
 
-![La page de l'éditeur : un menu de types réglé sur PlantUML, une zone de texte avec un court échange de connexion, et le diagramme de séquence dessiné dessous](https://antoineboucher.info/CV/blog/projects/notes/kroki-playground/images/editor.webp "La page en ligne avec un court texte PlantUML. La barre d'adresse contient le même texte, compressé.")
+![La page de l'éditeur : un menu de types réglé sur PlantUML, une zone de texte avec un court échange de connexion, et le diagramme de séquence dessiné dessous](https://antoineboucher.info/CV/blog/projects/notes/kroki-playground/images/editor.webp "La page en ligne avec un court texte PlantUML. La barre d'adresse contient le même texte, compressé.")
 
 ## Ce qui marche, et à quoi s'attendre
 
@@ -55,7 +55,7 @@ Page de l'éditeur -> Page de l'éditeur: La décompresse dans l'éditeur
 
 *Schéma : La page parle à Kroki directement depuis votre navigateur. La route d'API est une seconde porte, pour les programmes.*
 
-`components/DiagramGenerator.tsx` est toute la page. `lib/kroki` contient la liste des types, leurs formats, l'encodeur et la vérification des entrées, chacun avec ses tests. La route d'API et la page partagent l'encodeur : la même source donne la même URL des deux côtés.
+`components/DiagramGenerator.tsx` est toute la page. `lib/kroki` contient la liste des types, leurs formats, l'encodeur et la vérification des entrées, chacun avec ses tests. La route d'API et la page partagent l'encodeur : la même source donne la même URL des deux côtés.
 
 ## Des réponses qui arrivent dans le désordre
 
@@ -118,22 +118,22 @@ void (async () => {
 - Lignes 1 : Un drapeau qui appartient à cette seule version du texte.
 - Lignes 4-5 : Compresse la source et construit l'adresse attendue par Kroki.
 - Lignes 7-10 : Demande à Kroki, et s'arrête tout de suite si le texte a changé.
-- Lignes 11-20 : Une bonne réponse met à jour l'image et le lien ensemble : ils concordent toujours.
+- Lignes 11-20 : Une bonne réponse met à jour l'image et le lien ensemble : ils concordent toujours.
 - Lignes 24-33 : Un échec affiche un message et efface l'ancienne image, sauf si une demande plus récente est en cours.
 
-React exécute le nettoyage juste après cet extrait : il met le drapeau à `true` dès que le texte ou le type change. La vieille demande atteint quand même Kroki, seule sa réponse est ignorée. Une vraie annulation, ou une courte pause avant de demander, épargnerait aussi le serveur.
+React exécute le nettoyage juste après cet extrait : il met le drapeau à `true` dès que le texte ou le type change. La vieille demande atteint quand même Kroki, seule sa réponse est ignorée. Une vraie annulation, ou une courte pause avant de demander, épargnerait aussi le serveur.
 
 Pour voir ce que `encodeDiagramPayload` fait d'un texte, essayez le [fabricant de liens de la page uml-skill](https://antoineboucher.info/CV/blog/fr/projects/notes/uml-skill/#link). Il suit les deux mêmes étapes.
 
 ## Vérifier ce qu'envoie un programme
 
-L'API reçoit des entrées d'inconnus : elle vérifie avant d'appeler Kroki.
+L'API reçoit des entrées d'inconnus : elle vérifie avant d'appeler Kroki.
 
 *Schéma : Chaque refus est un 400 avec un code qui nomme le champ fautif. Un échec de Kroki est un 502.*
 
 ## Le lancer et le déployer
 
-Il faut Node.js 22. Ces commandes sont celles du README ; je ne les ai pas lancées pour cette page.
+Il faut Node.js 22. Ces commandes sont celles du README ; je ne les ai pas lancées pour cette page.
 
 ```bash
 git clone https://github.com/antoinebou12/kroki-playground.git
@@ -142,7 +142,7 @@ npm install
 npm run dev
 ```
 
-Ouvrez `http://localhost:3000` ; `npm test` lance les tests Vitest. `vercel.json` prépare le projet pour Vercel. Pour appeler l'API :
+Ouvrez `http://localhost:3000` ; `npm test` lance les tests Vitest. `vercel.json` prépare le projet pour Vercel. Pour appeler l'API :
 
 ```bash
 curl -X POST http://localhost:3000/api/generate-diagram \
@@ -159,14 +159,14 @@ curl -X POST http://localhost:3000/api/generate-diagram \
 | Compte ou clé | Aucun | Quiconque atteint l'application peut utiliser l'API |
 | Stockage local | Type et source | Reste dans votre navigateur |
 
-Votre source part chez le serveur Kroki, et un lien partagé la contient au complet : compresser n'est pas chiffrer. L'aperçu insère directement dans la page le SVG renvoyé par Kroki : utilisez un serveur Kroki de confiance.
+Votre source part chez le serveur Kroki, et un lien partagé la contient au complet : compresser n'est pas chiffrer. L'aperçu insère directement dans la page le SVG renvoyé par Kroki : utilisez un serveur Kroki de confiance.
 
 ## Limites
 
 Elles viennent de la lecture du code.
 
 - Le chemin d'API documenté est `/api/generateDiagram`, dans le README et le fichier OpenAPI, mais le dossier de la route est `generate-diagram`. Utilisez le second.
-- Chaque touche envoie une demande et ajoute une entrée à l'historique : le bouton Précédent remonte la saisie sans changer l'éditeur.
+- Chaque touche envoie une demande et ajoute une entrée à l'historique : le bouton Précédent remonte la saisie sans changer l'éditeur.
 - La copie du stockage local est relue quand on revient à l'onglet, pas au chargement de la page.
 
 

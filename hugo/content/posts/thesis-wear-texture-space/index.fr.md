@@ -2,7 +2,7 @@
 title: "Apprendre à une surface simulée à se souvenir du contact"
 date: 2026-08-14T14:00:00-04:00
 lastmod: 2026-12-23T12:00:00-05:00
-description: "Mon mémoire à l'ÉTS : une simulation en temps réel où l'usure apparaît là où les objets ont frotté, comparée à de vrais échantillons usés."
+description: "Mon mémoire à l'ÉTS : une simulation en temps réel où l'usure apparaît là où les objets ont frotté, comparée à de vrais échantillons usés."
 translationKey: thesis-wear-texture-space
 topic: graphics
 post_kind: article
@@ -21,7 +21,7 @@ image_alt: "Plancher poli dont la moitié rouge est traversée de longues rayure
 image_caption: "Des rayures dans un plancher, tirées des premières diapositives d'une présentation sur ce travail. Chaque ligne marque un endroit où l'on a traîné quelque chose."
 ---
 
-Traînez une caisse cent fois sur le plancher d'un jeu vidéo : il reste impeccable. Un vrai plancher garderait une trace. Mon mémoire de maîtrise à l'ÉTS comble une partie de cet écart en donnant à une surface simulée la mémoire du contact, pour que les rayures apparaissent là où les objets ont vraiment frotté.
+Traînez une caisse cent fois sur le plancher d'un jeu vidéo : il reste impeccable. Un vrai plancher garderait une trace. Mon mémoire de maîtrise à l'ÉTS comble une partie de cet écart en donnant à une surface simulée la mémoire du contact, pour que les rayures apparaissent là où les objets ont vraiment frotté.
 
 <!--more-->
 
@@ -41,7 +41,7 @@ Ma méthode travaille à l'échelle du contact. Les points de contact voisins so
 
 ![Un tore au-dessus d'un plan sombre avec une marque en anneau derrière lui; trois petites vues montrent le tore du dessus, du dessous, et l'anneau blanc de leur recouvrement](images/torus-contact-mask.webp "Un tore qui glisse sur un plan. Les petites vues à droite observent le contact du dessus et du dessous; leur intersection est la zone qui peut s'user.")
 
-Dans cette région, le GPU reconstruit la vitesse de glissement et la force de friction de chaque petite cellule. Ensemble, elles donnent l'énergie perdue en frottement, une bonne raison physique pour qu'une surface s'use. Le résultat s'ajoute à des cartes qui persistent d'une image à l'autre : distance glissée, direction principale, usure accumulée. Le matériau affiché évolue avec elles, sans qu'on touche au maillage 3D.
+Dans cette région, le GPU reconstruit la vitesse de glissement et la force de friction de chaque petite cellule. Ensemble, elles donnent l'énergie perdue en frottement, une bonne raison physique pour qu'une surface s'use. Le résultat s'ajoute à des cartes qui persistent d'une image à l'autre : distance glissée, direction principale, usure accumulée. Le matériau affiché évolue avec elles, sans qu'on touche au maillage 3D.
 
 ![Un anneau laisse une traînée pâle de cercles superposés sur un sol sombre, entouré de lignes colorées](images/ring-contact-path.webp "La trace laissée par un anneau dans le simulateur, avec les lignes de débogage activées.")
 
@@ -49,7 +49,7 @@ Le simulateur est une application de bureau construite avec Qt 6 et OpenGL.
 
 ## Fabriquer de vraies rayures pour comparer
 
-Une carte d'usure peut sembler convaincante et être fausse. Il me fallait donc de vraies surfaces usées. Le montage du laboratoire est un petit banc d'abrasion : un échantillon fait des allers-retours contre du papier sablé sous un poids connu, puis passe sous un capteur GelSight, qui presse un gel souple sur la surface pour en saisir le relief. On le fait glisser un peu plus, on numérise encore.
+Une carte d'usure peut sembler convaincante et être fausse. Il me fallait donc de vraies surfaces usées. Le montage du laboratoire est un petit banc d'abrasion : un échantillon fait des allers-retours contre du papier sablé sous un poids connu, puis passe sous un capteur GelSight, qui presse un gel souple sur la surface pour en saisir le relief. On le fait glisser un peu plus, on numérise encore.
 
 ![Un disque orange dans un support vert imprimé en 3D, sous une caméra et au-dessus d'une plaque de verre](images/gelsight-sample-capture.jpg "Le montage de capture, avec un support imprimé sous la caméra.")
 
@@ -59,7 +59,7 @@ On obtient une série de surfaces de plus en plus usées, pour des matériaux co
 
 Dans les scènes testées, le nombre de cellules de texture écrites par le contact suivait mieux l'usure accumulée que la distance parcourue par l'objet. La forme du contact changeait aussi les marques, ce qu'une trace peinte rate complètement.
 
-Un cube ou un tore sur un plan tourne à une vitesse interactive. Le coût grimpe nettement quand il faut traiter plusieurs groupes de contacts ensemble, et c'est le premier point que je reprendrais. La méthode est un modèle d'apparence : elle utilise des grandeurs physiques pour placer et orienter les marques, sans prédire combien de matière une pièce va perdre. Elle dépend aussi d'un bon dépliage UV, puisque la mémoire vit dans la texture.
+Un cube ou un tore sur un plan tourne à une vitesse interactive. Le coût grimpe nettement quand il faut traiter plusieurs groupes de contacts ensemble, et c'est le premier point que je reprendrais. La méthode est un modèle d'apparence : elle utilise des grandeurs physiques pour placer et orienter les marques, sans prédire combien de matière une pièce va perdre. Elle dépend aussi d'un bon dépliage UV, puisque la mémoire vit dans la texture.
 
 ## Une affiche, une soutenance, beaucoup d'aide
 

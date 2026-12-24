@@ -1,4 +1,4 @@
-# Workshop1 : de la première ligne de Python au graphique boursier
+# Workshop1 : de la première ligne de Python au graphique boursier
 
 > Neuf notebooks Jupyter d'AlgoÉTS en français, pour débuter en Python et aller jusqu'aux API, à pandas et aux graphiques de cours boursiers.
 
@@ -18,7 +18,7 @@
 
 ## Un atelier où chaque idée sert à quelque chose
 
-Apprendre Python à coups de listes de règles est ennuyant. Cet atelier d'[AlgoÉTS](https://github.com/AlgoETS) donne un travail à chaque nouvelle idée : une requête web devient un tableau, le tableau gagne une colonne de moyennes, la colonne devient une courbe. Les notebooks sont en français et s'adressent aux gens qui débutent en Python, surtout ceux que les marchés intriguent. L'histoire du club est racontée dans [cet article](https://antoineboucher.info/CV/blog/fr/posts/algoets-markets-first-competition/).
+Apprendre Python à coups de listes de règles est ennuyant. Cet atelier d'[AlgoÉTS](https://github.com/AlgoETS) donne un travail à chaque nouvelle idée : une requête web devient un tableau, le tableau gagne une colonne de moyennes, la colonne devient une courbe. Les notebooks sont en français et s'adressent aux gens qui débutent en Python, surtout ceux que les marchés intriguent. L'histoire du club est racontée dans [cet article](https://antoineboucher.info/CV/blog/fr/posts/algoets-markets-first-competition/).
 
 Un notebook est un document où le texte et le code exécutable alternent. On lance un bloc, on regarde le résultat, on change un nombre et on relance.
 
@@ -53,7 +53,7 @@ Notebook --> Vous: Trace le prix et les moyennes
 Vous -> Notebook: Change une période et relance
 ```
 
-Le fichier CSV sauvegardé fait survivre la leçon : sans clé, avec une clé expirée ou un service modifié, il reste des données.
+Le fichier CSV sauvegardé fait survivre la leçon : sans clé, avec une clé expirée ou un service modifié, il reste des données.
 
 ## Ce qu'une moyenne mobile retient
 
@@ -69,7 +69,7 @@ Deux notebooks tracent le cours d'Apple avec une moyenne sur 20 jours, à partir
 
 ![Courbe de prix bleue qui monte d'environ 55 en 2018 à environ 180 en 2023, suivie d'une moyenne sur 20 jours en rouge](https://antoineboucher.info/CV/blog/projects/notes/workshop1/images/oldest-first.webp "Chapitre 5. L'axe horizontal est une date.")
 
-Apple n'a pas chuté. Le service de prix envoie le jour le plus récent en premier, et le chapitre 4 trace les lignes dans l'ordre d'arrivée : le temps va de droite à gauche. Les moyennes sont fausses aussi, car celle d'un jour donné est faite avec les jours qui l'ont suivi. Le chapitre 5 ajoute la ligne manquante, `df.sort_values('date', inplace=True)`.
+Apple n'a pas chuté. Le service de prix envoie le jour le plus récent en premier, et le chapitre 4 trace les lignes dans l'ordre d'arrivée : le temps va de droite à gauche. Les moyennes sont fausses aussi, car celle d'un jour donné est faite avec les jours qui l'ont suivi. Le chapitre 5 ajoute la ligne manquante, `df.sort_values('date', inplace=True)`.
 
 La paire fait un bon exercice. Avant de se fier à un indicateur, on regarde l'axe.
 
@@ -120,7 +120,7 @@ Avec seulement huit prix, une moyenne sur 26 jours enseigne surtout la formule, 
 
 ## Lancer les notebooks
 
-On peut ouvrir le [notebook des bases de Python dans Colab](https://colab.research.google.com/github/AlgoETS/Workshop1/blob/main/1.0-basic/1.1_python_basic.ipynb) sans rien installer. Pour travailler sur sa machine, le README donne ces commandes, que je n'ai pas relancées pour cette page :
+On peut ouvrir le [notebook des bases de Python dans Colab](https://colab.research.google.com/github/AlgoETS/Workshop1/blob/main/1.0-basic/1.1_python_basic.ipynb) sans rien installer. Pour travailler sur sa machine, le README donne ces commandes, que je n'ai pas relancées pour cette page :
 
 ```bash
 git clone https://github.com/AlgoETS/Workshop1.git
@@ -140,12 +140,12 @@ Il demande Python 3.10 ou plus récent.
 | Des clés Finnhub ou Binance | Les exemples d'API |
 | L'accès au disque | De petits fichiers texte, SQLite et CSV écrits par les exemples |
 
-Mettez vos clés à la place des valeurs d'exemple dans votre propre copie et n'en envoyez jamais une vraie dans Git. Une clé Binance peut permettre de passer des ordres ; pour apprendre, créez-la en lecture seule.
+Mettez vos clés à la place des valeurs d'exemple dans votre propre copie et n'en envoyez jamais une vraie dans Git. Une clé Binance peut permettre de passer des ordres ; pour apprendre, créez-la en lecture seule.
 
 ## Aspérités connues {#limits}
 
 - Le notebook du projet cherche son fichier de secours à `./5.0-project/apple_stock_data.csv`. Jupyter démarre habituellement un notebook dans son propre dossier, où ce chemin n'existe pas. Gardez seulement le nom du fichier.
-- La cellule suivante de ce notebook reconstruit son tableau à partir de `historical_data`, un nom qui n'existe que dans la fonction de téléchargement. Dans une session neuve, elle s'arrête sur une `NameError`. Supprimez cette ligne : `df` contient déjà les prix.
+- La cellule suivante de ce notebook reconstruit son tableau à partir de `historical_data`, un nom qui n'existe que dans la fonction de téléchargement. Dans une session neuve, elle s'arrête sur une `NameError`. Supprimez cette ligne : `df` contient déjà les prix.
 - Certains exemples utilisent des adresses fictives comme `api.exemple.com`, qui ne répondront pas.
 - Les versions de `requirements.txt` ne sont pas fixées et les services boursiers changent. Des cellules plus anciennes peuvent demander une mise à jour.
 - Dans la copie Markdown de l'exemple d'indicateurs, il manque une parenthèse à la dernière cellule.

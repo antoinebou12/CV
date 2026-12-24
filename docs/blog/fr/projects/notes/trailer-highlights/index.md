@@ -1,4 +1,4 @@
-# Moments forts : les dix meilleures secondes
+# Moments forts : les dix meilleures secondes
 
 > Un outil Python qui mesure le mouvement dans une bande-annonce, puis en découpe les dix secondes les plus animées.
 
@@ -13,13 +13,13 @@
 
 ## Pourquoi ce projet
 
-Une bande-annonce résume un film en deux minutes de coupes rapides, de poursuites et de plans calmes. Je voulais trouver le moment où il se passe le plus de choses, sans regarder chaque bande-annonce. L’outil n’essaie pas de comprendre l’histoire. Il pose une question plus simple : quand l’image bouge-t-elle le plus ?
+Une bande-annonce résume un film en deux minutes de coupes rapides, de poursuites et de plans calmes. Je voulais trouver le moment où il se passe le plus de choses, sans regarder chaque bande-annonce. L’outil n’essaie pas de comprendre l’histoire. Il pose une question plus simple : quand l’image bouge-t-elle le plus ?
 
 On lui donne un fichier vidéo, un lien vers une bande-annonce, ou rien du tout. Dans ce dernier cas, il prend la liste des films populaires de The Movie Database, trouve leurs bandes-annonces et colle tous les meilleurs moments bout à bout dans une seule vidéo.
 
 ## Comment il mesure le mouvement
 
-Une vidéo est une pile d’images fixes, souvent 24 par seconde ou plus. L’outil compare chaque image à la précédente et donne à la paire une note en trois parties :
+Une vidéo est une pile d’images fixes, souvent 24 par seconde ou plus. L’outil compare chaque image à la précédente et donne à la paire une note en trois parties :
 
 | Partie | Ce qu’elle remarque | Poids |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ La vitesse vient du **flot optique**, une technique qui suit de petits morceaux 
 
 Une seule image animée ne suffit pas, sinon le moindre éclair gagnerait. L’outil fait glisser une fenêtre de dix secondes le long de la vidéo et additionne les notes qu’elle contient. La fenêtre au plus grand total l’emporte.
 
-Voici l’idée sur six secondes, avec une fenêtre de trois. Les notes sont inventées pour l’exemple :
+Voici l’idée sur six secondes, avec une fenêtre de trois. Les notes sont inventées pour l’exemple :
 
 | Fenêtre | Notes à l’intérieur | Total |
 | --- | --- | --- |
@@ -66,19 +66,19 @@ L’outil --> Vous: L’extrait
 
 - La durée de l’extrait, dix secondes au départ.
 - Le poids de la vitesse, des sursauts et des pixels changés.
-- La taille des petites copies : plus petites, c’est plus rapide et moins précis.
+- La taille des petites copies : plus petites, c’est plus rapide et moins précis.
 - Le nombre de lecteurs qui travaillent en même temps.
 - Un mode rapide qui saute le flot optique et compare seulement les pixels.
 
 ## Ce qu’il lui faut
 
-Il tourne sur votre ordinateur, en ligne de commande. Un fichier vidéo ne demande ni compte ni connexion. Un lien demande une connexion, et la liste des films populaires demande une clé gratuite de The Movie Database. Les bandes-annonces appartiennent à leurs studios : les extraits servent à des essais personnels, pas à être publiés.
+Il tourne sur votre ordinateur, en ligne de commande. Un fichier vidéo ne demande ni compte ni connexion. Un lien demande une connexion, et la liste des films populaires demande une clé gratuite de The Movie Database. Les bandes-annonces appartiennent à leurs studios : les extraits servent à des essais personnels, pas à être publiés.
 
 ## Ses limites
 
 Le mouvement n’est pas le sens. Une caméra qui tremble ou un fondu rapide peut battre une grande réplique dite en silence.
 
-La lecture par parties, qui rend l’outil rapide, cache deux pièges :
+La lecture par parties, qui rend l’outil rapide, cache deux pièges :
 
 - **Des parties trop courtes.** Chaque partie doit être plus longue que la fenêtre, sinon elle n’en remplit jamais une. Avec les 24 lecteurs du réglage de départ et dix secondes, il faut une vidéo d’un peu plus de quatre minutes. Sur une vidéo plus courte, aucune fenêtre n’est notée et l’outil rend, sans rien dire, les dix premières secondes. Avec huit lecteurs, une bande-annonce de deux minutes passe.
 - **Un moment sur la frontière.** Si les dix meilleures secondes commencent dans une partie et finissent dans la suivante, aucun lecteur ne les voit en entier et un moment plus faible l’emporte. Un seul lecteur évite ce problème, mais prend plus de temps.

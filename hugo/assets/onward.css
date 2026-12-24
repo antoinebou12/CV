@@ -1,0 +1,28 @@
+/* Three related pages at the end of a project or an article (partials/related-pages.html).
+   The first line lifts the rules above the article theme, whose selectors are boosted. */
+:is(#d#d#d#d#d#d#d#d, .onward) {
+  margin: clamp(2.75rem, 6vw, 4rem) 0 0; padding: 2rem 0 0; border-top: 1px solid var(--surface-border);
+  h2 { margin: 0 0 1.25rem; color: var(--text-strong); font: 600 clamp(1.6rem, 3.5vw, 2.15rem)/1.12 var(--type-display); letter-spacing: -.02em; }
+  ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+  li { position: relative; display: flex; flex-direction: column; gap: .35rem; margin: 0; padding: 0; }
+  .onward-pic { display: block; width: 100%; height: auto; aspect-ratio: 16/10; margin: 0 0 .5rem; object-fit: cover; border-radius: 6px; }
+  span.onward-pic { display: grid; place-items: center; background: color-mix(in srgb, var(--brand-accent) 13%, var(--surface-1)); color: var(--brand-accent); font: 600 3.5rem/1 var(--type-display); }
+  .onward-pic svg { display: block; width: 38%; height: auto; fill: none; stroke: var(--text-strong); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .onward-pic svg .a { stroke: var(--brand-accent); }
+  .onward-pic svg .f { fill: var(--brand-accent); stroke: none; }
+  h3 { margin: 0; font: 700 1.125rem/1.35 var(--type-body); letter-spacing: 0; }
+  a { color: var(--brand-accent); font: inherit; text-decoration: underline; text-underline-offset: .2em; }
+  a::after { content: ""; position: absolute; inset: 0; }
+  a:focus-visible { outline: none; }
+  li:has(a:focus-visible) { outline: 3px solid var(--brand-accent); outline-offset: 6px; border-radius: 6px; }
+  p { max-width: none; margin: 0; color: var(--text-strong); font-size: 1rem; line-height: 1.55; }
+  .onward-kind { color: var(--text-muted); font-size: .9375rem; }
+  @media (max-width: 640px) {
+    ul { grid-template-columns: minmax(0, 1fr); }
+    li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .2rem 1rem; }
+    li > :not(.onward-pic) { grid-column: 2; }
+    .onward-pic { grid-row: 1 / span 3; align-self: start; margin: .25rem 0 0; }
+    span.onward-pic { font-size: 2rem; }
+    h3 { font-size: 1.0625rem; overflow-wrap: anywhere; }
+  }
+}

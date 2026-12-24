@@ -109,6 +109,10 @@ I followed it through the code by hand, without running the theme:
 
 A date with only a year, such as `2021`, still works: no month is found, so the page prints the year alone.
 
+Now fill it in yourself. Empty the first award and keep the second, or write a date in words.
+
+The checks are not the same everywhere. For jobs and volunteering, the code counts the entries. For awards, education, skills and most other lists, it looks at the first entry only, so one blank line at the top hides the whole section. If a section is missing from your page, look there first.
+
 The same idea repeats for volunteering, education, awards and publications. It costs some repeated code, and it keeps the template easy to read for someone who only wants to change the look.
 
 ## Use it

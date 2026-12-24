@@ -64,6 +64,10 @@ Three defaults deserve a look before you press Run:
 - **Gravity.** The 9.81 is on the Y axis, while up is Z in Blender. Check that things fall the way you expect.
 - **Friction.** It starts at zero, so everything slides like ice.
 
+Fill in the panel yourself. Choose Steel in the list and watch the stiffness jump, then give the cube and the floor the same material.
+
+Every choice ends up as a line you can read before you wait for a long computation. That is the quickest way to catch a cube of soft steel or a gravity that pulls sideways.
+
 ## One run, start to finish
 
 **From selected objects to animation**
@@ -193,6 +197,7 @@ Then zip the `polyfem` folder and install it through **Edit > Preferences > Add-
 ## Limits
 
 - The README lists crashes with complex geometry and mesh export edge cases as known issues.
+- Two objects with exactly the same material numbers share one entry in the file, but the second shape keeps its own number, which then points to nothing.
 - FBX and glTF appear in the export menu, but the operator refuses them.
 - The OBJ export passes Blender an option that belongs to the STL exporter (`ascii_format`), so I expect it to fail. STL is the safer choice.
 - Creating the JSON exports every object twice, once beside the file and once in `exported_meshes`. TetWild also runs twice, which you will feel on a large mesh.

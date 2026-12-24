@@ -114,10 +114,10 @@
     </div>
   </div>
 
-  {{ if eq .Section "posts" }}{{ partial "article-references.html" . }}{{ end }}
+  {{ if eq .Section "posts" }}{{ partial "article-references.html" . }}{{ partial "related-pages.html" . }}{{ end }}
 
   <!-- Post Nav -->
-  {{- if not site.Params.disablePostNavigation -}}<!---->
+  {{- if and (ne .Section "posts") (not site.Params.disablePostNavigation) -}}<!---->
   {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections -}}<!---->
   {{- if and (gt (len $pages) 1) (in $pages . ) -}}
   <nav

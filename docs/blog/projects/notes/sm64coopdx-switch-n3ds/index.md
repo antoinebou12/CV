@@ -165,6 +165,10 @@ int switch_platform_run_main_on_game_thread(SwitchPlatformMainFn entry, int argc
 
 The New 3DS package failed to start graphics on real hardware while emulators ran it fine. The cause was a description file that asked for the old console's 64 MB. The game's own code and data filled almost all of it. Asking for the New 3DS 124 MB mode fixed it, and a test now guards that setting. Emulators ignore it, which is why only a real console showed the problem.
 
+The package below fails as it did then. Find out who would have told you it was fine, then make it start on the real console.
+
+Two settings had to be right, and neither is in the game's code: how much memory the package asks for, and how much of it the stack may use.
+
 ## Install and build
 
 On a Switch that already runs homebrew, the install guide says: extract the release ZIP to the root of the SD card, add your ROM as `switch/sm64coopdx/baserom.us.z64`, and start the Homebrew Menu in full application mode.

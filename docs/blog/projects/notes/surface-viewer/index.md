@@ -34,6 +34,10 @@ The page starts with a flat sheet made of small triangles. Each corner of the sh
 
 Heights are first brought between 0 and 1. A surface that goes from 200 to 700 then gives 0 for its lowest point, 1 for its highest, and 0.5 for 450. The same palette now works for a mountain or a coin. A separate slider exaggerates the relief, because a real scratch is far too shallow to see at its true scale.
 
+Shape one here. Bring the relief down to zero, then remove the layers of detail one by one. Drag the picture to turn it.
+
+Even flat, the sheet keeps its colours, because they are chosen from the numbers before the relief is stretched.
+
 Try it with numbers. Take a scratch 5 micrometres deep on a sample 10 mm wide, and draw the sample 20 cm wide on a screen. Everything grows 20 times, so the scratch is now 0.1 mm deep, less than one pixel on an ordinary computer monitor. To give it a depth of 1 cm you have to stretch the heights 100 times more than the width. The picture becomes readable, and its slopes stop being true. That is a fair trade for looking, not for measuring.
 
 **Changing the terrain**

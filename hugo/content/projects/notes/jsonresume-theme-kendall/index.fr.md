@@ -1,5 +1,5 @@
 ---
-title: "jsonresume-theme-kendall : un fichier de données, une page de CV"
+title: "jsonresume-theme-kendall : un fichier de données, une page de CV"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
 description: "Un fork du thème Kendall pour JSON Resume, qui transforme un CV écrit sous forme de données en une page Web imprimable."
@@ -11,7 +11,7 @@ mermaid: true
 
 ## Le contenu d'un côté, l'apparence de l'autre
 
-[JSON Resume](https://jsonresume.org/) est un format commun : emplois, études et compétences vont dans un fichier nommé `resume.json`. Un **thème** est le programme qui en fait une page. C'est comme verser le même texte dans un autre formulaire imprimé : on change de thème, on garde le contenu.
+[JSON Resume](https://jsonresume.org/) est un format commun : emplois, études et compétences vont dans un fichier nommé `resume.json`. Un **thème** est le programme qui en fait une page. C'est comme verser le même texte dans un autre formulaire imprimé : on change de thème, on garde le contenu.
 
 {{< usecases >}}
 
@@ -19,7 +19,7 @@ mermaid: true
 
 Le thème est l'œuvre de M. Adam Kendall ([LinuxBozo](https://github.com/LinuxBozo/jsonresume-theme-kendall)), avec l'aide de contributeurs comme JaredCubilla, dbkaplun, atomfrede, anthu et mchelen. Il utilise Bootstrap pour la mise en page et Font Awesome pour les icônes.
 
-Ma copie change une ligne, en avril 2023 : dans la section des études, l'année de fin est écrite avant l'année de début. Tout le reste décrit ici vient d'eux.
+Ma copie change une ligne, en avril 2023 : dans la section des études, l'année de fin est écrite avant l'année de début. Tout le reste décrit ici vient d'eux.
 
 ## Ce qui se passe au rendu
 
@@ -66,16 +66,16 @@ if (resumeObject.work && resumeObject.work.length) {
     });
 }
 ===
-1-2 | Un drapeau dit « il y a au moins un emploi » : le gabarit peut afficher le titre de la section une fois, ou pas du tout.
+1-2 | Un drapeau dit « il y a au moins un emploi » : le gabarit peut afficher le titre de la section une fois, ou pas du tout.
 3 | Chaque emploi est préparé de la même façon.
 4-8 | `2021-05-01` devient `May` et `2021`. Le mois est trouvé à partir des sixième et septième caractères.
-9-14 | Sans date de fin, l'emploi est en cours : la page écrit Present.
+9-14 | Sans date de fin, l'emploi est en cours : la page écrit Present.
 15-21 | Les points de liste ne s'affichent que si le premier n'est pas vide.
 {{< /walk >}}
 
 ## Un tout petit CV, suivi pas à pas {#example}
 
-Prenons ce fichier inventé, avec un emploi et une école :
+Prenons ce fichier inventé, avec un emploi et une école :
 
 ```json
 {
@@ -88,23 +88,29 @@ Prenons ce fichier inventé, avec un emploi et une école :
 }
 ```
 
-Je l'ai suivi à la main dans le code, sans lancer le thème :
+Je l'ai suivi à la main dans le code, sans lancer le thème :
 
 | Dans le fichier | Ce que le code prépare pour le gabarit | Ce que la page affiche |
 | --- | --- | --- |
-| Un emploi dans `work` | `workBool` est vrai | Le titre « Work Experience » |
+| Un emploi dans `work` | `workBool` est vrai | Le titre « Work Experience » |
 | `startDate` vaut `2021-05-01` | `May` et `2021` | May 2021 |
 | Pas de `endDate` | `Present` | May 2021 – Present |
-| Rien dans `awards` | Aucun drapeau | Pas de titre « Awards » |
+| Rien dans `awards` | Aucun drapeau | Pas de titre « Awards » |
 | Une école de 2018 à 2021 | `2021` et `2018` | 2021 2018, dans l'ordre de ma copie |
 
-Une date qui ne contient que l'année, comme `2021`, fonctionne aussi : aucun mois n'est trouvé, et la page affiche l'année seule.
+Une date qui ne contient que l'année, comme `2021`, fonctionne aussi : aucun mois n'est trouvé, et la page affiche l'année seule.
+
+À vous de le remplir. Videz le premier prix en gardant le deuxième, ou écrivez une date en mots.
+
+{{< try "template" >}}
+
+La vérification n'est pas la même partout. Pour les emplois et le bénévolat, le code compte les entrées. Pour les prix, les études, les compétences et la plupart des autres listes, il regarde seulement la première : une ligne vide en haut cache toute la section. S'il manque une section à votre page, commencez par là.
 
 La même idée revient pour le bénévolat, les études, les prix et les publications. Cela répète un peu de code, et garde le gabarit facile à lire pour qui veut seulement changer l'apparence.
 
 ## L'utiliser
 
-Il faut Node.js et l'outil en ligne de commande de JSON Resume. Ces commandes suivent le README ; je ne les ai pas exécutées.
+Il faut Node.js et l'outil en ligne de commande de JSON Resume. Ces commandes suivent le README ; je ne les ai pas exécutées.
 
 ```bash
 git clone https://github.com/antoinebou12/jsonresume-theme-kendall.git
@@ -114,16 +120,16 @@ npm install -g resume-cli
 resume serve --theme .
 ```
 
-Placez votre `resume.json` dans le dossier, ou créez-en un avec `resume init`. Attention : `--theme kendall` chargerait le thème publié, pas cette copie. Pour garder un PDF, imprimez la page depuis le navigateur : une deuxième feuille de style cache la photo et les adresses des liens.
+Placez votre `resume.json` dans le dossier, ou créez-en un avec `resume init`. Attention : `--theme kendall` chargerait le thème publié, pas cette copie. Pour garder un PDF, imprimez la page depuis le navigateur : une deuxième feuille de style cache la photo et les adresses des liens.
 
 ## Les accès nécessaires
 
 | Il utilise | Pour | À savoir |
 | --- | --- | --- |
-| Votre `resume.json` | Le contenu | La page montre tout ce que vous y mettez : retirez ce qui doit rester privé |
+| Votre `resume.json` | Le contenu | La page montre tout ce que vous y mettez : retirez ce qui doit rester privé |
 | Gravatar | Une photo quand aucune n'est donnée | La page interroge Gravatar avec une empreinte de votre courriel |
 | Deux réseaux de diffusion publics | Bootstrap et Font Awesome | Il faut Internet pour un bel affichage |
 
 ## Les limites
 
-Les noms de mois et des mots comme « Present » sont seulement en anglais. Le thème vise la version 1.0.0 du format de CV, et il n'y a aucun test.
+Les noms de mois et des mots comme « Present » sont seulement en anglais. Le thème vise la version 1.0.0 du format de CV, et il n'y a aucun test.

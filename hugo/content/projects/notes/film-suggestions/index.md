@@ -48,6 +48,12 @@ Here is that search replayed on the public MovieLens file of 100,000 ratings, wi
 
 Both columns look like sensible films, so nothing on the screen gives the mistake away. You see it only by checking who the 20 people are. The fix is to move your ratings to the same scale before the search.
 
+The same mistake fits in eight people. You loved *Titanic* and hated *Alien*. Look at who comes first, then untick the box.
+
+{{< try "neighbours" >}}
+
+The sum is right in both cases. Only the meaning of a 1 changes, from "I hated it" to "one more point".
+
 ## Second way: titles with the same meaning
 
 You type a title or a few words. A language model turns the text into 384 numbers that sum up its meaning, and the app looks for the films whose numbers are closest. Words do not need to match, only their sense.

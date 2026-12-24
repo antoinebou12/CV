@@ -1,0 +1,22 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="pantilt" hidden>
+  <p class="demo-ask">{{ if $fr }}Combien de pressions pour tourner la tête de 45 degrés ?{{ else }}How many presses to turn the head by 45 degrees?{{ end }}</p>
+  <div class="pt-grid">
+    <div class="demo-plot" data-plot></div>
+    <div class="pt-pad" data-pad tabindex="0" role="group" aria-label="{{ if $fr }}Direction, avec les boutons ou les flèches du clavier{{ else }}Direction, with the buttons or the arrow keys{{ end }}">
+      <button type="button" data-press="up" aria-label="{{ if $fr }}Bouton haut{{ else }}Up button{{ end }}">▲</button>
+      <button type="button" data-press="left" aria-label="{{ if $fr }}Bouton gauche{{ else }}Left button{{ end }}">◀</button>
+      <button type="button" data-press="right" aria-label="{{ if $fr }}Bouton droite{{ else }}Right button{{ end }}">▶</button>
+      <button type="button" data-press="down" aria-label="{{ if $fr }}Bouton bas{{ else }}Down button{{ end }}">▼</button>
+      <p>{{ if $fr }}Cliquez ici, puis essayez aussi les flèches du clavier.{{ else }}Click here, then try the arrow keys too.{{ end }}</p>
+    </div>
+  </div>
+  <p class="pt-wire">{{ if $fr }}Envoyé sur le câble :{{ else }}Sent down the cable:{{ end }} <code data-wire></code></p>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Position horizontale (pan), en pas{{ else }}Pan position, in steps{{ end }}<input type="number" data-in="pan" value="875" step="1"></label>
+    <label>{{ if $fr }}Position verticale (tilt), en pas{{ else }}Tilt position, in steps{{ end }}<input type="number" data-in="tilt" value="0" step="1"></label>
+    <p class="demo-row"><button type="button" class="demo-go" data-ok>OK</button><button type="button" data-reset>Reset</button></p>
+  </div>
+  <p class="demo-note">{{ if $fr }}Aucun moteur n’est branché. Je dessine un nombre plus grand vers la droite et vers le haut, alors que le vrai sens dépend du montage. Le refus au-delà des limites suit la documentation d’un modèle voisin du même fabricant.{{ else }}No motor is connected. I draw a larger number as right and up, while the real direction depends on how the unit is mounted. Refusing a position past the limits follows the documentation of a sister model from the same maker.{{ end }}</p>
+</div>

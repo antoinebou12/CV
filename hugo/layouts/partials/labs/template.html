@@ -1,0 +1,18 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="template" hidden>
+  <p class="demo-ask">{{ if $fr }}Que devient une case laissée vide&nbsp;?{{ else }}What happens to a box you leave empty?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Employeur{{ else }}Employer{{ end }}<input type="text" data-in="name" maxlength="60" autocomplete="off" value="{{ if $fr }}Boulangerie du Coin{{ else }}Corner Bakery{{ end }}"></label>
+    <label>{{ if $fr }}Poste{{ else }}Position{{ end }}<input type="text" data-in="position" maxlength="60" autocomplete="off" value="{{ if $fr }}Boulangère{{ else }}Baker{{ end }}"></label>
+    <label>{{ if $fr }}Date de début{{ else }}Start date{{ end }}<input type="text" data-in="start" maxlength="20" autocomplete="off" value="2021-05-01"></label>
+    <label>{{ if $fr }}Date de fin{{ else }}End date{{ end }}<input type="text" data-in="end" maxlength="20" autocomplete="off" value=""></label>
+    <label>{{ if $fr }}Premier prix{{ else }}First award{{ end }}<input type="text" data-in="first" maxlength="60" autocomplete="off" value="{{ if $fr }}Meilleur pain de seigle{{ else }}Best rye bread{{ end }}"></label>
+    <label>{{ if $fr }}Deuxième prix{{ else }}Second award{{ end }}<input type="text" data-in="second" maxlength="60" autocomplete="off" value="{{ if $fr }}Fouet d’or{{ else }}Golden whisk{{ end }}"></label>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="template-pair">
+    <div><p class="template-head">{{ if $fr }}Le gabarit{{ else }}The template{{ end }}</p><ol class="template-code" data-code></ol></div>
+    <div><p class="template-head">{{ if $fr }}La page{{ else }}The page{{ end }}</p><div class="template-page" data-page></div></div>
+  </div>
+  <p class="demo-note">{{ if $fr }}Un CV inventé et un gabarit raccourci&nbsp;: deux sections, sans les balises HTML. Les règles et les étiquettes sont celles du thème, qui n’écrit qu’en anglais. Rien n’est enregistré.{{ else }}An invented résumé and a shortened template: two sections, without the HTML tags. The rules and the labels are those of the theme. Nothing is saved.{{ end }}</p>
+</div>

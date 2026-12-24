@@ -1,4 +1,4 @@
-# another-install-script : monter un serveur à partir d'un menu
+# another-install-script : monter un serveur à partir d'un menu
 
 > Un menu Bash qui installe outils de base, Docker et services auto-hébergés sur un serveur Linux personnel, pour ne plus refaire la même installation.
 
@@ -18,11 +18,11 @@
 
 ## Encore un serveur neuf
 
-Le README raconte le début : je venais d'acheter un serveur virtuel pour héberger TeamSpeak et Minecraft, j'ai parcouru la communauté de l'auto-hébergement et trouvé bien des services que Docker peut installer. Chacun demandait ses propres commandes. Ce projet en fait des cases à cocher.
+Le README raconte le début : je venais d'acheter un serveur virtuel pour héberger TeamSpeak et Minecraft, j'ai parcouru la communauté de l'auto-hébergement et trouvé bien des services que Docker peut installer. Chacun demandait ses propres commandes. Ce projet en fait des cases à cocher.
 
 On choisit dans une fenêtre texte qui fonctionne par SSH, et le script tape les commandes. Il convient à un utilisateur de Linux qui veut essayer des services vite sur une machine qu'il peut se permettre de réinstaller.
 
-![Menu en mode texte dans un terminal : Installation, Add Extra, Uninstall, Help, Exit](https://antoineboucher.info/CV/blog/projects/notes/another-install-script/images/menu.webp "Le menu, qui se pilote avec les flèches.")
+![Menu en mode texte dans un terminal : Installation, Add Extra, Uninstall, Help, Exit](https://antoineboucher.info/CV/blog/projects/notes/another-install-script/images/menu.webp "Le menu, qui se pilote avec les flèches.")
 
 ![Liste de conteneurs à cocher dans un terminal, de cloud-torrent à komga](https://antoineboucher.info/CV/blog/projects/notes/another-install-script/images/containers.webp "On coche les services à installer.")
 
@@ -35,7 +35,7 @@ On choisit dans une fenêtre texte qui fonctionne par SSH, et le script tape les
 | Remove Container | Arrête et retire ceux qu'on choisit |
 | Uninstall, Backup | Les deux lancent `uninstall.sh` ; le code de sauvegarde n'est pas encore relié au menu |
 
-Il y a environ 80 dossiers de services : gestionnaire de mots de passe, serveurs Git, notes, lecteurs multimédias, surveillance, clavardage et plus. Le README présente le projet comme un travail en cours, testé seulement sur Ubuntu 18.04.
+Il y a environ 80 dossiers de services : gestionnaire de mots de passe, serveurs Git, notes, lecteurs multimédias, surveillance, clavardage et plus. Le README présente le projet comme un travail en cours, testé seulement sur Ubuntu 18.04.
 
 ## La première utilisation
 
@@ -84,12 +84,12 @@ manage_firewall_ports_allow_list
 - Lignes 2-4 : Une liste dans `/tmp` retient les choix. Les réponses du menu arrivent un nom par ligne et deviennent un tableau.
 - Lignes 8 : Note le service.
 - Lignes 9 : Charge `containers/nom/nom.sh`, pour que ses fonctions existent.
-- Lignes 10 : Colle le préfixe au nom et exécute le résultat : `create_docker_sonarr`, par exemple.
+- Lignes 10 : Colle le préfixe au nom et exécute le résultat : `create_docker_sonarr`, par exemple.
 - Lignes 14-16 : Copie la liste dans le dossier de l'usager Docker, puis ouvre le pare-feu.
 
 ### Ajouter votre propre service
 
-Disons que vous voulez `whoami`, un minuscule serveur web qui répond avec les détails de la requête reçue. Il n'est pas dans le projet. Sur le modèle des services existants, il demande quatre petits morceaux :
+Disons que vous voulez `whoami`, un minuscule serveur web qui répond avec les détails de la requête reçue. Il n'est pas dans le projet. Sur le modèle des services existants, il demande quatre petits morceaux :
 
 | Où | Quoi écrire | Qui le lit |
 | --- | --- | --- |
@@ -98,7 +98,7 @@ Disons que vous voulez `whoami`, un minuscule serveur web qui répond avec les d
 | `containers/containers.txt` | `whoami,Montre la requête reçue` | Le menu, pour le nom et la description |
 | `config.yml`, sous `containers` | `name`, `ports: [8085]` et `implemented: yes` | Le menu et le pare-feu |
 
-Le script peut être une copie de `containers/sonarr/sonarr.sh` avec le nom et le port changés. Oubliez la dernière rangée et rien ne proteste : le service manque simplement au menu, qui saute tout ce qui n'est pas marqué `implemented: yes`. Cette recette vient de la lecture du code. Je ne l'ai pas exécutée.
+Le script peut être une copie de `containers/sonarr/sonarr.sh` avec le nom et le port changés. Oubliez la dernière rangée et rien ne proteste : le service manque simplement au menu, qui saute tout ce qui n'est pas marqué `implemented: yes`. Cette recette vient de la lecture du code. Je ne l'ai pas exécutée.
 
 ## N'être root qu'au besoin
 
@@ -126,8 +126,8 @@ exec_root() {
 
 - Lignes 2 : Réunit tous les arguments en une ligne de commande.
 - Lignes 4 : `$UID` vaut 0 pour root.
-- Lignes 5-6 : Un usager normal reçoit `sudo`, et la commande est affichée d'abord : on voit ce qui s'exécute en root.
-- Lignes 11 : La fonction annonce un succès quoi qu'il arrive : une installation ratée n'arrête pas le script.
+- Lignes 5-6 : Un usager normal reçoit `sudo`, et la commande est affichée d'abord : on voit ce qui s'exécute en root.
+- Lignes 11 : La fonction annonce un succès quoi qu'il arrive : une installation ratée n'arrête pas le script.
 
 ## Installer
 
@@ -137,21 +137,21 @@ cd another-install-script
 sudo bash setup.sh
 ```
 
-Ceci vient du README ; je ne l'ai pas exécuté. Lisez d'abord `config.yml` et les dossiers des services voulus. Pour défaire, lancez `sudo bash uninstall.sh`, puis vérifiez à la main.
+Ceci vient du README ; je ne l'ai pas exécuté. Lisez d'abord `config.yml` et les dossiers des services voulus. Pour défaire, lancez `sudo bash uninstall.sh`, puis vérifiez à la main.
 
 ## Ce qu'il prend sur votre machine
 
 | Accès | Pourquoi | À savoir |
 | --- | --- | --- |
 | Root, par `sudo` | Paquets, usagers, pare-feu, fichiers dans `/usr/local/bin` | Considérez que le script est maître de la machine |
-| Un nouvel usager, `udocker` | Détient les fichiers des conteneurs | Il entre dans les groupes `docker` et `sudo`. À cause d'un bogue, son mot de passe devient son propre nom : changez-le tout de suite |
+| Un nouvel usager, `udocker` | Détient les fichiers des conteneurs | Il entre dans les groupes `docker` et `sudo`. À cause d'un bogue, son mot de passe devient son propre nom : changez-le tout de suite |
 | Téléchargements | Dépôt Docker, Compose 1.25.0, dry, ctop, emojify et autres | Certains sont envoyés directement à un interpréteur |
 | Socket Docker | Portainer et Statping, si choisis | Contrôler Docker, c'est contrôler l'hôte |
 | Conteneur privilégié | Le service qBittorrent avec RPV, si choisi | Presque les mêmes droits que l'hôte |
 | Ports ouverts | Chaque service ajouté | HTTP simple par défaut |
 | `ipinfo.io` | Trouver l'adresse publique à afficher | Un tiers apprend l'adresse de votre serveur |
 
-Une mise en garde sur le pare-feu. Docker écrit ses propres règles réseau : un port publié par un conteneur peut rester joignable même quand `ufw` semble le bloquer. De plus, le script ne configure `ufw` que s'il n'est pas déjà installé, alors qu'Ubuntu l'a d'habitude. Vérifiez les ports ouverts depuis une autre machine.
+Une mise en garde sur le pare-feu. Docker écrit ses propres règles réseau : un port publié par un conteneur peut rester joignable même quand `ufw` semble le bloquer. De plus, le script ne configure `ufw` que s'il n'est pas déjà installé, alors qu'Ubuntu l'a d'habitude. Vérifiez les ports ouverts depuis une autre machine.
 
 ## Ce qui risque de casser
 

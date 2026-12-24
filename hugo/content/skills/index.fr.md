@@ -6,7 +6,7 @@ translationKey: skill-map
 comments: false
 ---
 
-La carte regroupe par domaine les compétences du CV, à partir du même fichier `data/cv.yaml` qui produit le PDF. Les catégories occupent l’anneau intérieur et chaque compétence l’anneau extérieur ; un point creux signale une compétence de niveau intermédiaire. Cliquez sur une catégorie pour replier sa branche, ou suivez une compétence vers sa documentation officielle.
+La carte regroupe par domaine les compétences du CV, à partir du même fichier `data/cv.yaml` qui produit le PDF. Les catégories occupent l’anneau intérieur et chaque compétence l’anneau extérieur ; un point creux signale une compétence de niveau intermédiaire. Cliquez sur une catégorie pour replier sa branche, ou suivez une compétence vers sa documentation officielle.
 
 {{< skill-map >}}
 

@@ -54,7 +54,7 @@ You can always find a ticker that makes a few lines like these look smart. The u
 
 ## From one chart to 502 stocks
 
-[BatchBacktesting](https://github.com/AlgoETS/BatchBacktesting) is the runner built for that question. It takes a list of instruments, downloads daily prices from Financial Modeling Prep or Binance, runs a [backtesting.py](https://kernc.github.io/backtesting.py/) strategy on each one in a thread pool, and writes one CSV per instrument, one per strategy and an HTML chart if you ask for it. Every run starts with 100,000 in cash and pays a 0.2% commission, so the rows can be compared.
+[BatchBacktesting](https://github.com/AlgoETS/BatchBacktesting) is the runner built for that question. It takes a list of instruments, downloads daily prices from Financial Modeling Prep or Binance, and runs a [backtesting.py](https://kernc.github.io/backtesting.py/) strategy on each one in a thread pool. It then writes one CSV per instrument and one per strategy, with an HTML chart if you ask for it. Every run starts with 100,000 in cash and pays a 0.2% commission, so the rows can be compared.
 
 The runs go from April 2018 to April 2023, a window that includes the 2020 crash and the 2021 crypto boom. I ran the EMA rule, then a MACD crossover with no stop and no target. The files are still in the repository, along with charts such as [Apple's](https://algoets.github.io/BatchBacktesting/output/charts/EMA/AAPL-2018-04-04-2023-04-03.html).
 

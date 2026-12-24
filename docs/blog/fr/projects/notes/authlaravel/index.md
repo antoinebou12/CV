@@ -1,6 +1,6 @@
-# AuthLaravel : un laboratoire sur la connexion, les rôles et les sessions
+# AuthLaravel : un laboratoire sur la connexion, les rôles et les sessions
 
-> Un laboratoire Laravel et React pour un cours de sécurité : s'inscrire, se connecter avec un nombre d'essais limité et voir une page d'administration.
+> Un laboratoire Laravel et React pour un cours de sécurité : s'inscrire, se connecter avec un nombre d'essais limité et voir une page d'administration.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/authlaravel/
 - Langue: fr
@@ -32,12 +32,12 @@ Le point de départ est Laravel Breeze, la trousse officielle de connexion, avec
 | Vérification du courriel avant le tableau de bord | Présent |
 | Page d'administration qui liste les comptes | Présent |
 | Blocage après 5 échecs pour un courriel et une adresse | Présent |
-| Listes des clients résidentiels et d'affaires | Non construites ; seuls les noms de rôles existent |
+| Listes des clients résidentiels et d'affaires | Non construites ; seuls les noms de rôles existent |
 | Authentification à deux facteurs | Colonnes en base et un panneau, aucun code vérifié |
 | Règles de mot de passe (majuscules, chiffres, symboles) | Écrites, mais pas appliquées |
 | reCAPTCHA sur le formulaire d'inscription | Affiché dans la page, non vérifié par le serveur |
 
-La ligne sur les mots de passe mérite un arrêt. Les réglages sont renvoyés comme une simple liste, alors que Laravel attend ici un objet de règle et ignore le reste. Seul son minimum par défaut de 8 caractères s'applique. Un réglage de sécurité peut avoir l'air correct et ne rien faire : il faut un test qui essaie un mot de passe faible.
+La ligne sur les mots de passe mérite un arrêt. Les réglages sont renvoyés comme une simple liste, alors que Laravel attend ici un objet de règle et ignore le reste. Seul son minimum par défaut de 8 caractères s'applique. Un réglage de sécurité peut avoir l'air correct et ne rien faire : il faut un test qui essaie un mot de passe faible.
 
 ## Se connecter
 
@@ -45,8 +45,8 @@ La ligne sur les mots de passe mérite un arrêt. Les réglages sont renvoyés c
 
 ```text
 actors: Navigateur | Requête de connexion | Laravel Auth | Base
-Navigateur -> Requête de connexion: Courriel ou nom et mot de passe
-Requête de connexion -> Requête de connexion: Trop d'essais pour ce courriel et cette IP ?
+Navigateur -> Requête de connexion: Courriel et mot de passe
+Requête de connexion -> Requête de connexion: Trop d'essais pour ce courriel et cette IP ?
 Requête de connexion -> Base: Note essai, navigateur, système, IP
 Requête de connexion -> Laravel Auth: Vérifie le mot de passe
 Laravel Auth -> Base: Compare avec le hachage bcrypt
@@ -104,27 +104,33 @@ public function ensureIsNotRateLimited(): void
 ```
 
 - Lignes 4 : Trouve le compte par courriel, pour y laisser une trace.
-- Lignes 5 : Le limiteur compte les échecs par clé : le courriel saisi plus l'adresse du visiteur. Sous cinq, la demande continue.
-- Lignes 7-13 : Chaque essai sur un compte connu note qui a frappé : navigateur, système, adresse et heure.
+- Lignes 5 : Le limiteur compte les échecs par clé : le courriel saisi plus l'adresse du visiteur. Sous cinq, la demande continue.
+- Lignes 7-13 : Chaque essai sur un compte connu note qui a frappé : navigateur, système, adresse et heure.
 - Lignes 21 : Annonce un blocage, pour qu'un autre code puisse envoyer une alerte.
 - Lignes 23-30 : Refuse en indiquant le nombre de secondes à attendre.
 
-Voici ce que voit une personne qui se trompe de mot de passe encore et encore, depuis un même ordinateur :
+Essayez ci-dessous. Appuyez sur le premier bouton jusqu'à ce que la réponse change, puis sur celui du bon mot de passe. Ensuite, changez d'endroit, ou tapez le même courriel en majuscules.
+
+Le compteur appartient à une paire : un courriel et une adresse. Un inconnu qui se fait bloquer dans un café ne bloque donc pas Noah à la maison. La même règle a un côté faible : une personne qui dispose de plusieurs adresses obtient cinq essais avec chacune.
+
+Voici ce que voit une personne qui se trompe de mot de passe encore et encore, depuis un même ordinateur :
 
 | Essai | Échecs déjà comptés | Réponse |
 | --- | --- | --- |
 | 1 à 5 | 0 à 4 | Mauvais mot de passe, et le compteur monte d'un cran |
-| 6, même avec le bon mot de passe | 5 | Refusé avant de vérifier le mot de passe : « attendez 40 secondes » |
+| 6, même avec le bon mot de passe | 5 | Refusé avant de vérifier le mot de passe : « attendez 40 secondes » |
 | 60 secondes après le premier échec | 0 | Le compteur est vide, cinq nouveaux essais |
 | Une réussite | retour à 0 | Connexion ouverte |
 
-Cinq essais par minute, c'est généreux pour une personne distraite. Pour un programme, c'est un mur : une liste de 10 000 mots de passe courants, qu'un ordinateur essaierait en quelques instants, demande maintenant environ 33 heures pour un seul compte. La limite ralentit les essais sans les arrêter. Voilà pourquoi elle va de pair avec de bonnes règles de mot de passe et un deuxième facteur.
+Cinq essais par minute, c'est généreux pour une personne distraite. Pour un programme, c'est un mur : une liste de 10 000 mots de passe courants, qu'un ordinateur essaierait en quelques instants, demande maintenant environ 33 heures pour un seul compte. La limite ralentit les essais sans les arrêter. Voilà pourquoi elle va de pair avec de bonnes règles de mot de passe et un deuxième facteur.
 
-Un détail : l'heure est enregistrée dans `last_login` même quand le mot de passe est mauvais. Cela note le dernier essai, ce qui n'est pas la même chose. La recherche se fait aussi par courriel seulement : une connexion par nom d'utilisateur ne laisse aucune trace, et tous les noms essayés depuis une adresse partagent un même compteur.
+Un détail : l'heure est enregistrée dans `last_login` même quand le mot de passe est mauvais. Cela note le dernier essai, ce qui n'est pas la même chose.
+
+Un autre se joue avant le limiteur. Un courriel sans compte est refusé tout de suite, avec une réponse différente et sans toucher à un compteur. Un inconnu peut s'en servir pour savoir quels courriels sont inscrits : un vrai site donne donc la même réponse vague dans les deux cas. Le formulaire accepte aussi un nom d'utilisateur, mais je m'attends à ce que ce chemin échoue : le serveur exige toujours un courriel qui existe. Je l'ai lu dans le code, sans l'exécuter.
 
 ## Le lancer
 
-L'application se trouve dans le sous-dossier `AuthLaravel/`. Il faut PHP 8.1 ou plus récent, Composer, Node et Docker. Les commandes suivent le README et les fichiers du projet ; je ne les ai pas exécutées pour cette page.
+L'application se trouve dans le sous-dossier `AuthLaravel/`. Il faut PHP 8.1 ou plus récent, Composer, Node et Docker. Les commandes suivent le README et les fichiers du projet ; je ne les ai pas exécutées pour cette page.
 
 ```bash
 cd AuthLaravel

@@ -17,9 +17,9 @@ MarketWatch propose un jeu gratuit où l'on négocie de vraies actions avec de l
 
 ## Un jeu sans porte d'entrée
 
-Dans le jeu, tout passe par des pages web : s'inscrire à une partie, acheter, vendre, consulter le classement. Deux projets antérieurs, [MarketWatch_API](https://github.com/kevindong/MarketWatch_API) et [pymarketwatch](https://github.com/bwees/pymarketwatch), avaient déjà montré qu'on pouvait imiter le navigateur. Je suis parti de leur code en visant un paquet qui s'installe en une commande.
+Dans le jeu, tout passe par des pages web : s'inscrire à une partie, acheter, vendre, consulter le classement. Deux projets antérieurs, [MarketWatch_API](https://github.com/kevindong/MarketWatch_API) et [pymarketwatch](https://github.com/bwees/pymarketwatch), avaient déjà montré qu'on pouvait imiter le navigateur. Je suis parti de leur code en visant un paquet qui s'installe en une commande.
 
-Une *API* est une entrée faite pour les programmes. On demande un prix et on reçoit un nombre, sans page autour. Sans elle, un programme doit faire ce que fait un navigateur : ouvrir la page, garder les témoins et chercher le nombre dans le HTML.
+Une *API* est une entrée faite pour les programmes. On demande un prix et on reçoit un nombre, sans page autour. Sans elle, un programme doit faire ce que fait un navigateur : ouvrir la page, garder les témoins et chercher le nombre dans le HTML.
 
 Le dépôt a ouvert le 23 mars 2023 et la première version est arrivée sur PyPI quatre jours plus tard. Les listes de suivi ont suivi dans la semaine, puis la création de parties à partir du code, la documentation et des tests exécutés contre une vraie partie.
 
@@ -59,7 +59,7 @@ Une moyenne mobile est la moyenne des derniers prix, recalculée chaque fois qu'
 
 {{< diagram "article-bot" "Ce que le robot se demande pour chacune des neuf entreprises. La plupart du temps, la réponse est de ne rien faire." >}}
 
-Les deux mêmes nombres veulent dire autre chose ici, parce que l'horloge a changé :
+Les deux mêmes nombres veulent dire autre chose ici, parce que l'horloge a changé :
 
 | | Test sur le S&P 500 | Robot du jeu |
 | --- | --- | --- |
@@ -70,15 +70,15 @@ Les deux mêmes nombres veulent dire autre chose ici, parce que l'horloge a chan
 
 La dernière ligne est la plus sérieuse. Une exécution dure 160 lectures, environ deux heures quarante, et ne peut rien décider avant la 80e. Pendant ce temps, le planificateur demande une nouvelle exécution toutes les cinq minutes. Si GitHub les démarrait toutes, une trentaine de copies du robot surveilleraient en même temps les neuf mêmes titres, chacune avec sa propre mémoire et chacune libre de passer le même ordre. Un verrou, ou un seul fichier de prix conservé, l'éviterait.
 
-La version encore présente dans le dépôt est une ébauche. Elle est passée à une autre source de prix et oublie de l'importer : elle s'arrêterait à la première cote. L'idée tient quand même. Un planificateur gratuit, un jeu gratuit et une centaine de lignes suffisent pour regarder une stratégie échouer en direct.
+La version encore présente dans le dépôt est une ébauche. Elle est passée à une autre source de prix et oublie de l'importer : elle s'arrêterait à la première cote. L'idée tient quand même. Un planificateur gratuit, un jeu gratuit et une centaine de lignes suffisent pour regarder une stratégie échouer en direct.
 
-D'autres ont aussi trouvé le paquet. PyPI l'a servi 39 461 fois en date de décembre 2026, selon [pepy](https://pepy.tech/projects/marketwatch), un compte qui inclut les miroirs et les installations automatisées.
+D'autres ont aussi trouvé le paquet. PyPI l'a servi 39 461 fois en date de décembre 2026, selon [pepy](https://pepy.tech/projects/marketwatch), un compte qui inclut les miroirs et les installations automatisées.
 
 ## Puis la connexion a cessé
 
-Le 19 mars 2024, un rapport de bogue est arrivé sous le titre « REALLY broken » : les parties ne se chargeaient plus et les prix renvoyaient des erreurs. MarketWatch avait changé ses pages et commencé à bloquer selon l'emplacement. En avril, un autre annonçait « Broken (again) », cette fois avec tous les appels redirigés ailleurs. C'est la vie ordinaire d'un client bâti sur des pages que quelqu'un d'autre contrôle. Le site change, on ouvre l'onglet réseau du navigateur, on corrige.
+Le 19 mars 2024, un rapport de bogue est arrivé sous le titre « REALLY broken » : les parties ne se chargeaient plus et les prix renvoyaient des erreurs. MarketWatch avait changé ses pages et commencé à bloquer selon l'emplacement. En avril, un autre annonçait « Broken (again) », cette fois avec tous les appels redirigés ailleurs. C'est la vie ordinaire d'un client bâti sur des pages que quelqu'un d'autre contrôle. Le site change, on ouvre l'onglet réseau du navigateur, on corrige.
 
-En juin, j'y ai passé deux jours, un commit après l'autre sur la connexion, le nonce et le proxy. Le 24 juin, le README a reçu une nouvelle première ligne : « Broken login by captcha ». Il n'y avait plus rien à corriger. Un captcha, c'est un site qui dit vouloir une personne au clavier, et j'avais écrit un robot.
+En juin, j'y ai passé deux jours, un commit après l'autre sur la connexion, le nonce et le proxy. Le 24 juin, le README a reçu une nouvelle première ligne : « Broken login by captcha ». Il n'y avait plus rien à corriger. Un captcha, c'est un site qui dit vouloir une personne au clavier, et j'avais écrit un robot.
 
 La dernière version, en août 2024, a ajouté une option pour sauter la connexion et annoté chaque méthode dans le README. La lecture d'un prix était la seule encore marquée comme fonctionnelle. Le dépôt est maintenant archivé.
 

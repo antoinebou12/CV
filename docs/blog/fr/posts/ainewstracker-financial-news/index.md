@@ -12,7 +12,7 @@
 
 
 
-L'actualité financière arrive plus vite qu'on ne peut la lire, et la plus grande partie n'a pas d'importance. En mai 2023, j'ai commencé AINewsTracker à AlgoÉTS, le club de trading de l'ÉTS, pour confier le premier tri à un programme : récupérer chaque article, dire de quelle entreprise il parle et deviner si la nouvelle est bonne ou mauvaise. La chaîne fonctionnait. Une de ses réponses était à l'envers, et elle l'est restée pendant trois ans.
+L'actualité financière arrive plus vite qu'on ne peut la lire, et la plus grande partie n'a pas d'importance. En mai 2023, j'ai commencé AINewsTracker à AlgoÉTS, le club de trading de l'ÉTS, pour confier le premier tri à un programme : récupérer chaque article, dire de quelle entreprise il parle et deviner si la nouvelle est bonne ou mauvaise. La chaîne fonctionnait. Une de ses réponses était à l'envers, et elle l'est restée pendant trois ans.
 
 ## Un article, quatre questions
 
@@ -26,7 +26,7 @@ Les réponses sont enregistrées dans MongoDB à côté du texte original, de so
 
 ## Ce que les modèles ne voient pas
 
-Prendre des modèles tout faits, c'est accepter leurs limites. FinBERT lit au plus 512 jetons : la chaîne coupe donc les articles plus longs et juge le ton sur les premiers paragraphes. Le modèle de résumé en reçoit deux fois plus. Un texte qui commence par des ventes record et finit par une poursuite sera classé comme une bonne nouvelle.
+Prendre des modèles tout faits, c'est accepter leurs limites. FinBERT lit au plus 512 jetons : la chaîne coupe donc les articles plus longs et juge le ton sur les premiers paragraphes. Le modèle de résumé en reçoit deux fois plus. Un texte qui commence par des ventes record et finit par une poursuite sera classé comme une bonne nouvelle.
 
 Un *jeton* est un mot court ou un morceau de mot plus long. Les modèles comptent leur lecture en jetons, et ici tout ce qui suit le 512e est retiré avant que FinBERT commence.
 
@@ -36,7 +36,7 @@ Les modèles s'attendaient aussi à une carte graphique. Faire coopérer CUDA a 
 
 FinBERT renvoie trois probabilités dans un ordre fixe. Sa configuration publiée indique positif, négatif, neutre. Mon code lisait négatif, positif, neutre.
 
-Prenons une nouvelle sur des profits qui ont doublé, avec des chiffres inventés pour l'exemple. FinBERT répond 0,91, 0,03 et 0,06. Les chiffres sont bons, mais pas les noms que mon code leur donnait :
+Prenons une nouvelle sur des profits qui ont doublé, avec des chiffres inventés pour l'exemple. FinBERT répond 0,91, 0,03 et 0,06. Les chiffres sont bons, mais pas les noms que mon code leur donnait :
 
 | Position | Score | Ce que FinBERT veut dire | Ce que mon code enregistrait |
 | --- | ---: | --- | --- |
@@ -44,7 +44,7 @@ Prenons une nouvelle sur des profits qui ont doublé, avec des chiffres inventé
 | Deuxième | 0,03 | Négatif | Positif |
 | Troisième | 0,06 | Neutre | Neutre |
 
-La nouvelle entre dans la base comme une mauvaise nouvelle, avec un score de 0,91 pour l'appuyer. Le correctif remet les deux premiers noms dans l'ordre :
+La nouvelle entre dans la base comme une mauvaise nouvelle, avec un score de 0,91 pour l'appuyer. Le correctif remet les deux premiers noms dans l'ordre :
 
 ```diff
  return {
@@ -58,7 +58,7 @@ La nouvelle entre dans la base comme une mauvaise nouvelle, avec un score de 0,9
 
 Rien n'a planté. Chaque article recevait une étiquette, un score assuré et une place dans la base. L'erreur est restée de 2023 jusqu'en octobre 2026, quand une personne a envoyé ce correctif, quelques jours avant d'ajouter un flux destiné à un autre service.
 
-Je sais comment l'attraper. Un seul test aurait suffi : donner à la fonction une phrase comme « les profits ont doublé ce trimestre » et vérifier que la réponse est positive. Les tests du dépôt couvraient la base, les routes et les modèles de données, et aucun ne posait au modèle de sentiment une question dont on connaissait la réponse. Il pourrait ressembler à ceci, une ébauche qui n'est pas dans le dépôt :
+Je sais comment l'attraper. Un seul test aurait suffi : donner à la fonction une phrase comme « les profits ont doublé ce trimestre » et vérifier que la réponse est positive. Les tests du dépôt couvraient la base, les routes et les modèles de données, et aucun ne posait au modèle de sentiment une question dont on connaissait la réponse. Il pourrait ressembler à ceci, une ébauche qui n'est pas dans le dépôt :
 
 ```python
 def test_good_news_is_positive():
@@ -66,15 +66,15 @@ def test_good_news_is_positive():
     assert max(scores, key=scores.get) == "positive"
 ```
 
-Deux lignes de travail, sans avoir à connaître l'ordre des étiquettes. C'est tout l'intérêt : le test vérifie la réponse et non la tuyauterie.
+Deux lignes de travail, sans avoir à connaître l'ordre des étiquettes. C'est tout l'intérêt : le test vérifie la réponse et non la tuyauterie.
 
 ## De l'étiquette à la transaction
 
-L'ambition de départ était plus grande. Je voulais rejouer les nouvelles passées contre les prix passés et voir si le sentiment valait quelque chose. Le dépôt contient une première classe de stratégie pour cela : toutes les cinq barres, elle lit les articles récents sur une entreprise et achète quand assez d'entre eux sont positifs.
+L'ambition de départ était plus grande. Je voulais rejouer les nouvelles passées contre les prix passés et voir si le sentiment valait quelque chose. Le dépôt contient une première classe de stratégie pour cela : toutes les cinq barres, elle lit les articles récents sur une entreprise et achète quand assez d'entre eux sont positifs.
 
 *Schéma : La règle de la classe de stratégie inachevée. Avec les deux premières étiquettes inversées, une série de bonnes nouvelles aurait mené à Vendre.*
 
-Cette partie n'a jamais été terminée. Sa route n'est pas branchée à l'application, et la classe attend un seul nombre signé par article alors que la chaîne enregistre une étiquette et une probabilité. Un pont simple serait la probabilité positive moins la négative : 0,91 − 0,03 = +0,88 pour la nouvelle de tout à l'heure. Avec les noms inversés, la même nouvelle obtient −0,88, aussi loin que possible de la vérité et tout aussi sûre d'elle. Je n'ai donc aucun rendement à montrer et, avec les étiquettes inversées, il n'aurait rien voulu dire. Mes [backtests par lots](https://antoineboucher.info/CV/blog/fr/posts/batchbacktesting-engine/) m'avaient déjà montré à quel point un mauvais résultat peut convaincre.
+Cette partie n'a jamais été terminée. Sa route n'est pas branchée à l'application, et la classe attend un seul nombre signé par article alors que la chaîne enregistre une étiquette et une probabilité. Un pont simple serait la probabilité positive moins la négative : 0,91 − 0,03 = +0,88 pour la nouvelle de tout à l'heure. Avec les noms inversés, la même nouvelle obtient −0,88, aussi loin que possible de la vérité et tout aussi sûre d'elle. Je n'ai donc aucun rendement à montrer et, avec les étiquettes inversées, il n'aurait rien voulu dire. Mes [backtests par lots](https://antoineboucher.info/CV/blog/fr/posts/batchbacktesting-engine/) m'avaient déjà montré à quel point un mauvais résultat peut convaincre.
 
 Ce qui a pris sa place est plus modeste et plus utile. Depuis octobre 2026, le service offre un flux que d'autres programmes peuvent interroger par symbole et par période, et chaque article y porte les trois probabilités et le nom du modèle qui les a produites. Un service nommé TickerTools doit s'en servir pour calculer une humeur quotidienne du S&P 500.
 

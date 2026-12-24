@@ -1,8 +1,8 @@
 ---
-title: "Artemis-Switch : jouer à ses jeux PC sur une Nintendo Switch"
+title: "Artemis-Switch : jouer à ses jeux PC sur une Nintendo Switch"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
-description: "Un client de diffusion de jeux pour Switch : le PC exécute le jeu, la console l'affiche et renvoie vos commandes, avec mise à l'échelle et télémétrie."
+description: "Un client de diffusion de jeux pour Switch : le PC exécute le jeu, la console l'affiche et renvoie vos commandes, avec mise à l'échelle et télémétrie."
 translationKey: repository-note-artemis-switch
 repository_note: "Artemis-Switch"
 docs: true
@@ -13,7 +13,7 @@ aliases:
 
 ## Une fenêtre sur un ordinateur plus puissant
 
-Un PC de jeu peut dessiner ce qu'une Switch ne peut pas. La diffusion de jeux en profite : le PC exécute le jeu, compresse chaque image en vidéo et l'envoie sur le réseau. La Switch lit la vidéo et renvoie vos boutons. C'est comme un appel vidéo où la manette parle et le jeu répond.
+Un PC de jeu peut dessiner ce qu'une Switch ne peut pas. La diffusion de jeux en profite : le PC exécute le jeu, compresse chaque image en vidéo et l'envoie sur le réseau. La Switch lit la vidéo et renvoie vos boutons. C'est comme un appel vidéo où la manette parle et le jeu répond.
 
 Artemis Switch est le programme du côté de la console. Il parle le protocole Moonlight et GameStream, donc il se connecte à des hôtes comme Sunshine, Apollo ou Vibepollo. Il vise une personne qui a déjà un hôte à la maison et veut une meilleure image et des chiffres clairs sur la console portable.
 
@@ -23,7 +23,7 @@ Artemis Switch est le programme du côté de la console. Il parle le protocole M
 
 La base est [Moonlight-Switch](https://github.com/XITRIX/Moonlight-Switch), de XITRIX. On y trouvait déjà l'interface (avec la bibliothèque Borealis), le transport de la diffusion, le décodage vidéo matériel, le rendu deko3d et la gestion des manettes. C'est le cœur difficile, et il n'est pas de moi.
 
-Mon fork travaille sur la dernière partie du trajet, de l'image décodée à l'écran, et sur ce qu'on peut voir et régler :
+Mon fork travaille sur la dernière partie du trajet, de l'image décodée à l'écran, et sur ce qu'on peut voir et régler :
 
 - Ajuster, remplir, étirer, zoomer et pivoter dans un seul chemin d'affichage.
 - Des filtres de mise à l'échelle (FSR, SGSR, NIS), de la netteté et du tramage.
@@ -74,7 +74,7 @@ La console n'a pas de puissance à perdre, donc le travail est réparti entre le
 
 Le PC envoie des images à un rythme régulier. Le Wi-Fi les livre de travers, parfois deux d'un coup, parfois aucune pendant un moment. L'écran, lui, en demande une toutes les 16,7 millisecondes, peu importe ce qui s'est passé en route. Si rien n'est prêt, vous revoyez l'ancienne image. Si deux sont prêtes, il y en a une de trop.
 
-Le remède est de retenir chaque image un court moment prévu d'avance, pour qu'une retardataire arrive quand même avant son tour. Le prix : tout ce que vous voyez est plus vieux. Essayez : augmentez l'attente voulue jusqu'à ce que les marques orange disparaissent, et surveillez l'âge de l'image.
+Le remède est de retenir chaque image un court moment prévu d'avance, pour qu'une retardataire arrive quand même avant son tour. Le prix : tout ce que vous voyez est plus vieux. Essayez : augmentez l'attente voulue jusqu'à ce que les marques orange disparaissent, et surveillez l'âge de l'image.
 
 {{< try "pacing" >}}
 
@@ -84,7 +84,7 @@ Par défaut, Artemis montre les images dans l'ordre et tente de garder une petit
 
 ## Le bogue où les nouvelles images bloquaient l'écran
 
-Imaginez un autobus qui attend cinq minutes de plus à chaque passager qui arrive. S'il y en a assez, il ne part jamais. Une version précédente de la cadence faisait ça : elle jetait d'abord les vieilles images, puis regardait l'heure prévue de la plus récente, que chaque arrivée repoussait. La correction consiste à vérifier l'heure de la plus vieille image avant de toucher à la file.
+Imaginez un autobus qui attend cinq minutes de plus à chaque passager qui arrive. S'il y en a assez, il ne part jamais. Une version précédente de la cadence faisait ça : elle jetait d'abord les vieilles images, puis regardait l'heure prévue de la plus récente, que chaque arrivée repoussait. La correction consiste à vérifier l'heure de la plus vieille image avant de toucher à la file.
 
 {{< walk lang="cpp" file="app/src/streaming/LowLatencyFrameSelection.hpp" url="https://github.com/antoinebou12/Artemis-Switch/blob/75e15aeabc1496a5ffd24e4e434370a412e8a015/app/src/streaming/LowLatencyFrameSelection.hpp#L10-L36" >}}
 // Preserve the oldest deadline until a frame can actually be released. Moving
@@ -154,7 +154,7 @@ inline double presentGateLeadMs(double renderP95Ms, double gpuSubmitP95Ms,
 4-7 | Tant qu'aucune mesure n'existe, l'avance par défaut est de 3 ms.
 8-11 | Les temps récents de rendu et de soumission graphique (95e centile) plus une milliseconde, gardés entre 1,5 et 8 ms.
 19-21 | La gigue mesure l'irrégularité des arrivées. Les valeurs invalides ou négatives comptent pour zéro, avec un plafond de 8 ms.
-22 | On ajoute une fois et demie la gigue : un réseau instable a droit à plus de marge.
+22 | On ajoute une fois et demie la gigue : un réseau instable a droit à plus de marge.
 {{< /walk >}}
 
 Cette approche de file et de barrière s'appuie sur le travail du projet d'origine et sur un chemin de synchronisation de cadence porté de la branche Moonlight-Switch de nyanpasu64, comme l'indique le fichier source.
@@ -178,7 +178,7 @@ cmake -B build/switch -DCMAKE_BUILD_TYPE=Release -DPLATFORM_SWITCH=ON -DUSE_DEKO
 cmake --build build/switch --target Moonlight.nro --parallel
 ```
 
-Une bonne partie de la logique (géométrie d'affichage, cadence, profils) ne dépend pas de la console. Elle est donc testée sur un ordinateur ordinaire, avec des détecteurs d'erreurs mémoire et de comportement indéfini dans l'intégration continue. Il n'y a aucun serveur de ma part à héberger : le logiciel hôte sur votre PC sert de serveur.
+Une bonne partie de la logique (géométrie d'affichage, cadence, profils) ne dépend pas de la console. Elle est donc testée sur un ordinateur ordinaire, avec des détecteurs d'erreurs mémoire et de comportement indéfini dans l'intégration continue. Il n'y a aucun serveur de ma part à héberger : le logiciel hôte sur votre PC sert de serveur.
 
 ## Les accès demandés
 

@@ -1,4 +1,4 @@
-# Temps libre en commun : comparer deux horaires
+# Temps libre en commun : comparer deux horaires
 
 > Compare deux calendriers et donne les moments où les deux personnes sont libres, sur ordinateur, dans un navigateur ou un terminal.
 
@@ -13,15 +13,15 @@
 
 ## Pourquoi ce projet
 
-« T’es libre quand ? » prend souvent dix messages. Les deux réponses se trouvent déjà dans deux calendriers. Ce projet les pose sur la même grille de la semaine et montre les espaces vides qu’ils ont en commun.
+« T’es libre quand ? » prend souvent dix messages. Les deux réponses se trouvent déjà dans deux calendriers. Ce projet les pose sur la même grille de la semaine et montre les espaces vides qu’ils ont en commun.
 
-Je l’ai commencé en 2018 : un programme de bureau avec une grille à remplir à la main. J’y suis revenu en 2026 pour lire de vrais calendriers exportés, et pour ajouter une petite page web et une commande.
+Je l’ai commencé en 2018 : un programme de bureau avec une grille à remplir à la main. J’y suis revenu en 2026 pour lire de vrais calendriers exportés, et pour ajouter une petite page web et une commande.
 
 ## Toute l’idée tient dans une grille
 
 Une semaine devient sept colonnes de 48 cases, une par demi-heure. Cela fait 336 cases, chacune occupée ou libre. Deux personnes sont libres ensemble quand la même case est libre sur les deux grilles.
 
-Les calendriers suivent rarement les demi-heures. Un événement remplit donc toutes les cases qu’il touche. Un cours de 9 h 10 à 10 h 05 prend trois cases, de 9 h à 10 h 30 :
+Les calendriers suivent rarement les demi-heures. Un événement remplit donc toutes les cases qu’il touche. Un cours de 9 h 10 à 10 h 05 prend trois cases, de 9 h à 10 h 30 :
 
 | Case | 8 h 30 | 9 h | 9 h 30 | 10 h | 10 h 30 |
 | --- | --- | --- | --- | --- | --- |
@@ -31,7 +31,7 @@ Les calendriers suivent rarement les demi-heures. Un événement remplit donc to
 
 Arrondir ainsi peut cacher dix minutes libres. Mais on ne propose jamais une demi-heure qu’un événement touche, et c’est cette erreur-là qui compte.
 
-Les cases libres voisines sont ensuite réunies : on lit « de 13 h à 17 h », pas huit demi-heures. Essayez : marquez une heure comme occupée et regardez le plus long moment en commun se déplacer.
+Les cases libres voisines sont ensuite réunies : on lit « de 13 h à 17 h », pas huit demi-heures. Essayez : marquez une heure comme occupée et regardez le plus long moment en commun se déplacer.
 
 *Schéma : Ce qui arrive à chaque événement avant de comparer les deux semaines.*
 
@@ -43,7 +43,7 @@ Les cases libres voisines sont ensuite réunies : on lit « de 13 h à 17 h », 
 - **Dans un navigateur**, on choisit deux fichiers de calendrier et un fuseau horaire. La page donne les moments libres, jour par jour.
 - **Dans un terminal**, une commande compare deux fichiers, ce qui est pratique dans un script.
 
-La page web et la commande font le même test strict : elles sont toujours d’accord. La fenêtre garde sa comparaison de 2018, qui demande si deux cases sont dans le même état. Deux cases occupées sont aussi « dans le même état », alors elle peut surligner une heure où personne n’est libre. Pour choisir une heure de rencontre, fiez-vous à la page web ou à la commande.
+La page web et la commande font le même test strict : elles sont toujours d’accord. La fenêtre garde sa comparaison de 2018, qui demande si deux cases sont dans le même état. Deux cases occupées sont aussi « dans le même état », alors elle peut surligner une heure où personne n’est libre. Pour choisir une heure de rencontre, fiez-vous à la page web ou à la commande.
 
 **Comparer deux calendriers dans le navigateur**
 
@@ -60,14 +60,14 @@ Page web --> Vous: La liste du temps libre en commun
 
 ## Ce qu’il lit et ce qu’il garde
 
-Il lit les fichiers ICS, le format qu’exportent Google Agenda et la plupart des calendriers. Le programme de bureau ouvre aussi de simples tableaux CSV et enregistre ses propres semaines. Il ne demande jamais l’accès à votre compte : vous choisissez le fichier à partager. La version web lit les deux fichiers pour répondre, et son code ne les enregistre pas.
+Il lit les fichiers ICS, le format qu’exportent Google Agenda et la plupart des calendriers. Le programme de bureau ouvre aussi de simples tableaux CSV et enregistre ses propres semaines. Il ne demande jamais l’accès à votre compte : vous choisissez le fichier à partager. La version web lit les deux fichiers pour répondre, et son code ne les enregistre pas.
 
 ## Ses limites
 
 - La comparaison se fait entre deux personnes. Pour un groupe, il faudrait comparer le résultat avec une troisième semaine, et ainsi de suite.
 - Tous les événements tombent sur une seule semaine type. Un rendez-vous chez le dentiste du printemps dernier bloque encore sa case du mardi. Mieux vaut donc exporter une période récente.
 - Un événement qui se répète ne compte que le jour de sa première date. Un cours tous les mardis, ça va. Un cours du lundi et du mercredi, écrit comme un seul événement, ne bloque que le lundi.
-- Un événement marqué « libre » dans votre calendrier est ignoré, et un événement d’une journée remplit toute la journée.
+- Un événement marqué « libre » dans votre calendrier est ignoré, et un événement d’une journée remplit toute la journée.
 
 ## En bref
 

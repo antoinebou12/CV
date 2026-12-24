@@ -16,23 +16,23 @@ J’ai monté un homelab parce que je payais des factures infonuagiques pour des
 
 ## Un serveur sur une tablette de placard
 
-Mes cours couvraient IP, le routage et les VPN sur papier. Je voulais un endroit où me tromper pour vrai, sans recevoir de facture. Le premier matériel : un serveur Dell pas cher et une machine plus vieille, de 2004.
+Mes cours couvraient IP, le routage et les VPN sur papier. Je voulais un endroit où me tromper pour vrai, sans recevoir de facture. Le premier matériel : un serveur Dell pas cher et une machine plus vieille, de 2004.
 
 Je les réinstallais souvent. J’ai donc écrit des scripts Bash pour Ubuntu, CentOS et Proxmox, histoire que chaque nouveau départ fasse un peu moins mal. Une partie de ce travail est encore publique dans [another-install-script](https://github.com/antoinebou12/another-install-script), un menu qui installe un conteneur ou un morceau de configuration système à la fois.
 
-![Tablette de placard vue de face : un switch, un modem et un routeur à gauche, un serveur rack à droite et un onduleur en dessous, chacun étiqueté](https://antoineboucher.info/CV/blog/posts/home-networking-evolution/images/homelab-shelf-labelled.jpg "Octobre 2022. J’ai étiqueté la photo pendant que j’apprenais encore ce qui se branchait où.")
+![Tablette de placard vue de face : un switch, un modem et un routeur à gauche, un serveur rack à droite et un onduleur en dessous, chacun étiqueté](https://antoineboucher.info/CV/blog/posts/home-networking-evolution/images/homelab-shelf-labelled.jpg "Octobre 2022. J’ai étiqueté la photo pendant que j’apprenais encore ce qui se branchait où.")
 
-Le Dell est un PowerEdge R710 avec deux processeurs Xeon X5667 à quatre cœurs et 24 Go de mémoire. Les caractéristiques sont écrites sur une bande de papier collée à l’avant : c’était tout mon système d’inventaire. Cette machine est conçue pour une salle de serveurs, et la mienne était installée près d’une chambre. D’où la mousse acoustique, et mon intérêt soudain pour les courbes de ventilateur.
+Le Dell est un PowerEdge R710 avec deux processeurs Xeon X5667 à quatre cœurs et 24 Go de mémoire. Les caractéristiques sont écrites sur une bande de papier collée à l’avant : c’était tout mon système d’inventaire. Cette machine est conçue pour une salle de serveurs, et la mienne était installée près d’une chambre. D’où la mousse acoustique, et mon intérêt soudain pour les courbes de ventilateur.
 
 ![Façade d’un Dell PowerEdge R710 entouré de mousse acoustique, avec une note manuscrite indiquant ses processeurs et sa mémoire](https://antoineboucher.info/CV/blog/posts/home-networking-evolution/images/dell-poweredge-r710.jpg "Deux Xeon X5667, 24 Go de mémoire et un peu de mousse acoustique.")
 
 ## Un fichier compose, un dossier sur le disque
 
-C’est Docker qui a rendu ces deux ordinateurs utiles. J’ai dressé la liste des tâches que je payais un service infonuagique pour accomplir, et j’ai cherché un conteneur gratuit qui faisait la même chose. Le premier commit de [mon projet de serveur multimédia](https://antoineboucher.info/CV/blog/fr/projects/notes/mediaboxdockercompose/) date de mai 2020 : un seul fichier compose, où chaque service range ses données sous le même dossier racine.
+C’est Docker qui a rendu ces deux ordinateurs utiles. J’ai dressé la liste des tâches que je payais un service infonuagique pour accomplir, et j’ai cherché un conteneur gratuit qui faisait la même chose. Le premier commit de [mon projet de serveur multimédia](https://antoineboucher.info/CV/blog/fr/projects/notes/mediaboxdockercompose/) date de mai 2020 : un seul fichier compose, où chaque service range ses données sous le même dossier racine.
 
 Un conteneur est un programme emballé avec tout ce qu’il lui faut et tenu à l’écart des autres sur la même machine. On peut le supprimer et en repartir une copie en quelques instants, à condition que ses données vivent ailleurs, dans un dossier sur le disque. Un fichier compose est la liste des conteneurs à démarrer, avec les dossiers que chacun a le droit de voir.
 
-Voici deux services de ce fichier, réduits aux lignes qui comptent :
+Voici deux services de ce fichier, réduits aux lignes qui comptent :
 
 ```yaml
 jellyfin:
@@ -43,7 +43,7 @@ filebrowser:
         - '${ROOT}:/srv'
 ```
 
-À gauche du deux-points se trouve un vrai dossier du disque. À droite, le nom que voit le programme. Un film a donc trois noms et prend la place d’un seul :
+À gauche du deux-points se trouve un vrai dossier du disque. À droite, le nom que voit le programme. Un film a donc trois noms et prend la place d’un seul :
 
 | Qui regarde | Où est le film |
 | --- | --- |
@@ -53,7 +53,7 @@ filebrowser:
 
 Ce dossier partagé est la décision qui a duré. Un lecteur multimédia et un gestionnaire de fichiers doivent voir les mêmes fichiers, et avec une seule racine, c’est le cas, sans rien copier. Quand un service faisait des siennes, je recréais son conteneur et je laissais le reste de la machine tranquille. C’était aussi la façon la plus rapide de découvrir ce qui avait vraiment été enregistré sur le disque.
 
-Autour de la bibliothèque multimédia, je faisais tourner de petits outils : Netdata pour savoir si le disque était encore plein, FreshRSS pour les flux, BookStack pour les notes sur le lab, Gitea pour les essais pas encore prêts pour GitHub, Firefly III pour mon budget. Ma liste de choses à essayer a atteint 86 images Docker, et beaucoup n’ont jamais quitté la liste. Démarrer un conteneur une fois, c’est facile. Le garder en marche est un autre travail.
+Autour de la bibliothèque multimédia, je faisais tourner de petits outils : Netdata pour savoir si le disque était encore plein, FreshRSS pour les flux, BookStack pour les notes sur le lab, Gitea pour les essais pas encore prêts pour GitHub, Firefly III pour mon budget. Ma liste de choses à essayer a atteint 86 images Docker, et beaucoup n’ont jamais quitté la liste. Démarrer un conteneur une fois, c’est facile. Le garder en marche est un autre travail.
 
 Compose n’était pas toujours le bon format. Quand je voulais une vraie isolation plutôt que des fichiers partagés, je créais un conteneur séparé sur Proxmox, souvent avec les [scripts de la communauté](https://github.com/community-scripts/ProxmoxVE). Les deux approches ont fini par cohabiter sur le même serveur.
 
@@ -71,9 +71,9 @@ Le serveur de façade est devenu un projet en soi, que je raconte dans [l’hist
 
 ## Dix onglets, puis un tableau de bord
 
-Chacun de ces services est une page web. En mars 2021, j’ai commencé [DasherControl](https://antoineboucher.info/CV/blog/fr/projects/notes/dashercontrol/) pour ne plus en garder dix ouvertes : un tableau de bord où chaque service est un panneau qu’on déplace et redimensionne, et où la disposition est enregistrée comme espace de travail. L’interface est en Vue, le serveur en Rust avec Rocket, et les dispositions sont stockées dans PostgreSQL. Presque tous ses 131 commits ont été faits en trois mois.
+Chacun de ces services est une page web. En mars 2021, j’ai commencé [DasherControl](https://antoineboucher.info/CV/blog/fr/projects/notes/dashercontrol/) pour ne plus en garder dix ouvertes : un tableau de bord où chaque service est un panneau qu’on déplace et redimensionne, et où la disposition est enregistrée comme espace de travail. L’interface est en Vue, le serveur en Rust avec Rocket, et les dispositions sont stockées dans PostgreSQL. Presque tous ses 131 commits ont été faits en trois mois.
 
-![DasherControl avec une liste d’espaces de travail et trois panneaux : un lecteur de musique, le jeu 2048 et un éditeur de texte](https://antoineboucher.info/CV/blog/posts/home-networking-evolution/images/dashercontrol-workspace.png "Une des premières versions, recadrée. Chaque panneau est une page web ou un petit outil intégré.")
+![DasherControl avec une liste d’espaces de travail et trois panneaux : un lecteur de musique, le jeu 2048 et un éditeur de texte](https://antoineboucher.info/CV/blog/posts/home-networking-evolution/images/dashercontrol-workspace.png "Une des premières versions, recadrée. Chaque panneau est une page web ou un petit outil intégré.")
 
 Je voulais aussi gérer les conteneurs au même endroit. DasherControl a donc reçu un panneau Docker qui les liste et permet de démarrer ou d’arrêter chacun d’eux.
 
@@ -81,7 +81,7 @@ Je voulais aussi gérer les conteneurs au même endroit. DasherControl a donc re
 
 L’idée venait avec une limite que je ne pouvais pas contourner par du code. Un site peut refuser d’être affiché à l’intérieur d’un autre, et les connexions dans un cadre échouent souvent même quand la page s’affiche. Le README en parle comme d’un problème connu. Ces services ont besoin d’un bouton qui ouvre un onglet normal.
 
-L’autre problème venait de moi. Voici comment le serveur demandait à Docker la liste de ses images, et celle des conteneurs fonctionnait de la même façon :
+L’autre problème venait de moi. Voici comment le serveur demandait à Docker la liste de ses images, et celle des conteneurs fonctionnait de la même façon :
 
 ```rust
 match self.docker.images().list(&Default::default()).await {
@@ -93,13 +93,13 @@ match self.docker.images().list(&Default::default()).await {
 }
 ```
 
-Si Docker ne répond pas, l’erreur part dans la sortie du serveur et le tableau de bord reçoit une liste vide. À l’écran, « rien ne tourne » et « je n’arrive pas à joindre Docker » sont identiques. Pour un outil dont le travail est de montrer l’état d’un serveur, c’est un mauvais endroit pour être vague. Dans une nouvelle version, je retournerais l’erreur et je l’afficherais.
+Si Docker ne répond pas, l’erreur part dans la sortie du serveur et le tableau de bord reçoit une liste vide. À l’écran, « rien ne tourne » et « je n’arrive pas à joindre Docker » sont identiques. Pour un outil dont le travail est de montrer l’état d’un serveur, c’est un mauvais endroit pour être vague. Dans une nouvelle version, je retournerais l’erreur et je l’afficherais.
 
 ## Ce qui est resté à la maison
 
 Après un déménagement, le lab a encore grandi, avec plus de machines virtuelles sur Proxmox, dont certaines pour des projets de clubs étudiants. En juillet 2023, j’ai redessiné l’ensemble sous forme de diagramme C4 écrit en texte, pour pouvoir le garder sous gestion de versions.
 
-Ensuite, j’en ai réduit une partie volontairement. Mes sites publics n’avaient pas besoin d’un serveur allumé jour et nuit, alors je les ai déplacés vers de l’hébergement statique. Le lab a gardé ce qui a sa place à la maison : des services privés et des données que je préfère ne pas laisser à un fournisseur, comme [les mesures de mon pèse-personne](https://antoineboucher.info/CV/blog/fr/posts/renpho-health-api-blueprint/).
+Ensuite, j’en ai réduit une partie volontairement. Mes sites publics n’avaient pas besoin d’un serveur allumé jour et nuit, alors je les ai déplacés vers de l’hébergement statique. Le lab a gardé ce qui a sa place à la maison : des services privés et des données que je préfère ne pas laisser à un fournisseur, comme [les mesures de mon pèse-personne](https://antoineboucher.info/CV/blog/fr/posts/renpho-health-api-blueprint/).
 
 | Quoi | Où c’est à sa place | Pourquoi |
 | --- | --- | --- |

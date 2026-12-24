@@ -14,33 +14,33 @@ tags:
   - CloudWatch
 images:
   - images/cloudwatch-dashboard.png
-image_alt: "Tableau de bord CloudWatch de mai 2024 : taux d’erreur, requêtes, trafic réseau de l’instance et taille du stockage"
+image_alt: "Tableau de bord CloudWatch de mai 2024 : taux d’erreur, requêtes, trafic réseau de l’instance et taille du stockage"
 show_hero: false
 aliases:
   - /posts/caddy-ec2-cloudwatch-lambda/
 ---
 
-Mes sites personnels se trouvent derrière un petit serveur qui fait tourner Caddy. Je l’ai construit deux fois : d’abord à la main sur AWS, avec une chaîne de traitement nocturne pour savoir qui passait, puis sous forme de code, avec Terraform et Ansible. La deuxième version est bien meilleure. Et pourtant, en la relisant, j’ai découvert que ses contrôles arrivaient trop tard pour protéger quoi que ce soit.
+Mes sites personnels se trouvent derrière un petit serveur qui fait tourner Caddy. Je l’ai construit deux fois : d’abord à la main sur AWS, avec une chaîne de traitement nocturne pour savoir qui passait, puis sous forme de code, avec Terraform et Ansible. La deuxième version est bien meilleure. Et pourtant, en la relisant, j’ai découvert que ses contrôles arrivaient trop tard pour protéger quoi que ce soit.
 
 <!--more-->
 
 ## Dix cents par jour sur AWS
 
-Au printemps 2024, je voulais un point d’entrée public pour mes sites, et je voulais voir leur trafic sans payer un produit de surveillance. Caddy s’imposait : je l’utilisais déjà pour [mon homelab]({{< ref "/posts/home-networking-evolution/index.fr.md" >}}), et il obtient et renouvelle les certificats HTTPS tout seul.
+Au printemps 2024, je voulais un point d’entrée public pour mes sites, et je voulais voir leur trafic sans payer un produit de surveillance. Caddy s’imposait : je l’utilisais déjà pour [mon homelab]({{< ref "/posts/home-networking-evolution/index.fr.md" >}}), et il obtient et renouvelle les certificats HTTPS tout seul.
 
 Un proxy inverse est la réception d’un immeuble. Tous les visiteurs arrivent au même comptoir, disent quel site ils cherchent et sont conduits à la bonne porte. Les sites derrière n’ont jamais affaire à la rue, et le chiffrement qui met un cadenas dans le navigateur se gère à un seul endroit.
 
-Il tournait sur une `t4g.nano`, une des plus petites machines qu’EC2 loue : un demi-gigaoctet de mémoire pour 0,0042 $ US l’heure, soit environ dix cents par jour.
+Il tournait sur une `t4g.nano`, une des plus petites machines qu’EC2 loue : un demi-gigaoctet de mémoire pour 0,0042 $ US l’heure, soit environ dix cents par jour.
 
 ![Page de lancement EC2 avec Amazon Linux 2023 sur Arm et le type d’instance t4g.nano sélectionné](images/ec2-launch.png "Le serveur au complet, tel que commandé en mai 2024.")
 
-Caddy écrivait ses journaux d’accès en JSON, un fichier par site. Chaque nuit, un script Python envoyait ces fichiers à CloudWatch. Un flux Step Functions exécutait ensuite deux fonctions Lambda à la suite : la première cherchait dans les journaux de la journée les adresses des visiteurs, la seconde trouvait à peu près où chacune se situait. Le résultat aboutissait sur un tableau de bord, à côté du nombre de requêtes et des taux d’erreur.
+Caddy écrivait ses journaux d’accès en JSON, un fichier par site. Chaque nuit, un script Python envoyait ces fichiers à CloudWatch. Un flux Step Functions exécutait ensuite deux fonctions Lambda à la suite : la première cherchait dans les journaux de la journée les adresses des visiteurs, la seconde trouvait à peu près où chacune se situait. Le résultat aboutissait sur un tableau de bord, à côté du nombre de requêtes et des taux d’erreur.
 
-![Tableau de bord CloudWatch avec quatre panneaux : taux d’erreur et requêtes, trafic réseau de l’instance, un panneau grisé et la taille du stockage](images/cloudwatch-dashboard.png "Une semaine de trafic en mai 2024. J’ai grisé le panneau qui listait les adresses des visiteurs.")
+![Tableau de bord CloudWatch avec quatre panneaux : taux d’erreur et requêtes, trafic réseau de l’instance, un panneau grisé et la taille du stockage](images/cloudwatch-dashboard.png "Une semaine de trafic en mai 2024. J’ai grisé le panneau qui listait les adresses des visiteurs.")
 
 ## Une requête qui répondait toujours un
 
-Un des chiffres était faux depuis le début. Je voulais savoir qui passait et à quelle fréquence, et voici ma requête :
+Un des chiffres était faux depuis le début. Je voulais savoir qui passait et à quelle fréquence, et voici ma requête :
 
 ```sql
 fields @message
@@ -49,7 +49,7 @@ fields @message
 | sort unique_ip desc
 ```
 
-Chaque ligne affichait 1. La requête regroupe les lignes par adresse, puis compte combien d’adresses différentes contient chaque groupe. La réponse ne peut être qu’une. Ce que je voulais, c’était le nombre de requêtes par adresse :
+Chaque ligne affichait 1. La requête regroupe les lignes par adresse, puis compte combien d’adresses différentes contient chaque groupe. La réponse ne peut être qu’une. Ce que je voulais, c’était le nombre de requêtes par adresse :
 
 ```sql
 fields @message
@@ -73,9 +73,9 @@ Aucune de ces erreurs n’a produit de message. La chaîne roulait, le tableau d
 
 La machine AWS avait été configurée à coups de commandes tapées dessus. Si elle était morte, je l’aurais remontée à partir de mes notes. La deuxième génération règle ce problème. Terraform crée un petit VPS et ses enregistrements DNS, Ansible installe et configure tout ce qui se trouve dessus, et Caddy tourne dans un conteneur.
 
-Un enregistrement DNS est la ligne de l’annuaire d’Internet qui relie un nom à un serveur. Les deux outils lisent une description écrite de ce qui doit exister et mettent la machine en accord avec elle. Les fichiers restent sous gestion de versions : je vois ce qui a changé et je peux les relancer sur un serveur vide.
+Un enregistrement DNS est la ligne de l’annuaire d’Internet qui relie un nom à un serveur. Les deux outils lisent une description écrite de ce qui doit exister et mettent la machine en accord avec elle. Les fichiers restent sous gestion de versions : je vois ce qui a changé et je peux les relancer sur un serveur vide.
 
-Partager le travail entre deux outils soulève une question qu’on oublie facilement : quand les deux peuvent modifier le même enregistrement DNS, à qui appartient-il ? Si aucun ne connaît l’existence de l’autre, chaque déploiement peut défaire le précédent. Chez moi, Terraform publie un indicateur disant qu’il gère les enregistrements principaux ; Ansible le lit et n’y touche pas. C’est un tout petit bout de code, et il règle la question : chaque enregistrement a un seul propriétaire, et c’est écrit.
+Partager le travail entre deux outils soulève une question qu’on oublie facilement : quand les deux peuvent modifier le même enregistrement DNS, à qui appartient-il ? Si aucun ne connaît l’existence de l’autre, chaque déploiement peut défaire le précédent. Chez moi, Terraform publie un indicateur disant qu’il gère les enregistrements principaux ; Ansible le lit et n’y touche pas. C’est un tout petit bout de code, et il règle la question : chaque enregistrement a un seul propriétaire, et c’est écrit.
 
 Pour le système entier expliqué depuis le début, avec une petite version à lancer chez vous, voyez [comment fonctionne l’infrastructure de mon site]({{< ref "/posts/infrastructure-as-code-guide/index.fr.md" >}}).
 
@@ -83,13 +83,13 @@ J’ai aussi abandonné la chaîne nocturne. Une commande télécharge les journ
 
 ## Vérifier le fichier une fois en ligne
 
-À l’automne 2026, j’ai relu tout le dépôt, étape par étape, dans l’ordre où un déploiement s’exécute réellement. Le code est privé : je décris donc la séquence et je laisse les détails de côté.
+À l’automne 2026, j’ai relu tout le dépôt, étape par étape, dans l’ordre où un déploiement s’exécute réellement. Le code est privé : je décris donc la séquence et je laisse les détails de côté.
 
-Un déploiement sauvegardait la configuration en place, écrivait la nouvelle par-dessus, redémarrait Caddy, puis validait le fichier. La validation elle-même était bonne : elle utilisait la même version sur mesure de Caddy que la production, extensions comprises, et attrapait donc des erreurs qu’une image standard aurait laissées passer. Elle arrivait simplement en dernier. Au moment où elle pouvait se plaindre, le fichier brisé était déjà en ligne.
+Un déploiement sauvegardait la configuration en place, écrivait la nouvelle par-dessus, redémarrait Caddy, puis validait le fichier. La validation elle-même était bonne : elle utilisait la même version sur mesure de Caddy que la production, extensions comprises, et attrapait donc des erreurs qu’une image standard aurait laissées passer. Elle arrivait simplement en dernier. Au moment où elle pouvait se plaindre, le fichier brisé était déjà en ligne.
 
 La sauvegarde avait un défaut semblable. La restauration automatique ne couvrait que les dernières étapes du déploiement, alors qu’une mauvaise configuration échoue plus tôt. La copie existait, mais il aurait fallu la remettre en place à la main.
 
-Le bon ordre tient en quelques lignes (simplifiées ici) :
+Le bon ordre tient en quelques lignes (simplifiées ici) :
 
 ```bash
 # 1. Écrire la nouvelle configuration à côté de celle en ligne
@@ -106,7 +106,7 @@ Si la deuxième étape échoue, il ne s’est encore rien passé, et les sites r
 
 L’intégration continue semblait complète. À chaque push, elle vérifiait la syntaxe Ansible, lançait l’analyseur statique et validait les fichiers Terraform. Le badge était toujours vert.
 
-Il ne pouvait pas être autre chose. Chaque étape portait cette ligne :
+Il ne pouvait pas être autre chose. Chaque étape portait cette ligne :
 
 ```yaml
 continue-on-error: true
@@ -116,7 +116,7 @@ C’est un réglage courant quand on ajoute un analyseur à un vieux projet et q
 
 Les contrôles de santé avaient le même optimisme. Ils étaient écrits pour informer, jamais pour arrêter un déploiement, et presque n’importe quelle réponse HTTP leur convenait. Une page d’erreur du proxy prouve que le proxy est debout. Elle ne dit pas si l’application derrière fonctionne. Un contrôle utile demande à une page importante un code et une phrase que je sais devoir y trouver, et arrête tout quand la réponse est mauvaise.
 
-Dans sa plus petite forme, avec une adresse d’exemple, c’est une seule commande :
+Dans sa plus petite forme, avec une adresse d’exemple, c’est une seule commande :
 
 ```bash
 curl --fail --silent --max-time 10 \
@@ -127,20 +127,20 @@ curl --fail --silent --max-time 10 \
 
 `--fail` transforme un code d’erreur en réponse vide, `grep` cherche la phrase, et `exit 1` est ce qui arrête le déploiement.
 
-| Ce que reçoit le visiteur | « Toute réponse est bonne » | Une page, une phrase |
+| Ce que reçoit le visiteur | « Toute réponse est bonne » | Une page, une phrase |
 | --- | --- | --- |
 | La bonne page | Passe | Passe |
 | La page d’erreur du proxy, code 502 | Passe | Arrête |
 | Un code 200 avec une page vide | Passe | Arrête |
 | La bonne page, mais la phrase a été reformulée | Passe | Arrête, à tort |
 
-La dernière rangée est le prix à payer : quand le texte change, le contrôle doit changer aussi. Je préfère cette fausse alerte aux deux silences au-dessus.
+La dernière rangée est le prix à payer : quand le texte change, le contrôle doit changer aussi. Je préfère cette fausse alerte aux deux silences au-dessus.
 
 ## L’ordre dans lequel je le construirais
 
-Les deux générations ont échoué de la même façon. En 2024, un tableau de bord affichait des chiffres que personne n’avait testés ; en 2026, un feu vert que personne n’avait testé non plus. Les deux fois, j’avais construit l’outil qui rapporte avant de m’assurer qu’il pouvait rapporter une mauvaise nouvelle.
+Les deux générations ont échoué de la même façon. En 2024, un tableau de bord affichait des chiffres que personne n’avait testés ; en 2026, un feu vert que personne n’avait testé non plus. Les deux fois, j’avais construit l’outil qui rapporte avant de m’assurer qu’il pouvait rapporter une mauvaise nouvelle.
 
-Je commencerais donc par la panne. Briser la configuration exprès, la pousser, et regarder si quelque chose vire au rouge. Valider avant de remplacer, laisser la restauration couvrir toutes les étapes, et donner à chaque site important un contrôle qui a le droit de bloquer. Rien de tout ça ne se voit un jour normal ; il faut donc l’essayer un jour où je brise les choses volontairement.
+Je commencerais donc par la panne. Briser la configuration exprès, la pousser, et regarder si quelque chose vire au rouge. Valider avant de remplacer, laisser la restauration couvrir toutes les étapes, et donner à chaque site important un contrôle qui a le droit de bloquer. Rien de tout ça ne se voit un jour normal ; il faut donc l’essayer un jour où je brise les choses volontairement.
 
 {{< diagram "article-deploy" "L’ordre que je veux. Peu importe le chemin, les sites finissent sur une configuration qui fonctionne." >}}
 

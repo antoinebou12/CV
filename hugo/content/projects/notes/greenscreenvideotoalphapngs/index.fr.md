@@ -1,5 +1,5 @@
 ---
-title: "GreenScreenVideotoAlphaPNGs : découper le fond vert d'une vidéo"
+title: "GreenScreenVideotoAlphaPNGs : découper le fond vert d'une vidéo"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
 description: "Une ligne de commande Python qui change une vidéo sur fond vert en images PNG transparentes, puis en GIF ou en vidéo, pour la réalité augmentée."
@@ -39,7 +39,7 @@ Les images restent sur le disque entre les étapes. On peut les ouvrir, en suppr
 
 Le programme convertit chaque image en YCbCr. Cela sépare une couleur en luminosité (Y) et en deux valeurs de teinte (Cb et Cr). En ignorant Y, une ombre sur le drap, plus foncée mais toujours verte, est jugée presque comme le reste.
 
-Il prend le pixel près du coin supérieur gauche comme vert de référence, puis mesure l'écart de couleur de chaque pixel avec lui. Sous 50, le pixel est retiré ; à partir de 130, il est gardé ; entre les deux, il est partiellement transparent. Un pixel à 90 est à mi-chemin, donc à moitié opaque. C'est cette zone qui évite que les cheveux aient l'air découpés aux ciseaux.
+Il prend le pixel près du coin supérieur gauche comme vert de référence, puis mesure l'écart de couleur de chaque pixel avec lui. Sous 50, le pixel est retiré ; à partir de 130, il est gardé ; entre les deux, il est partiellement transparent. Un pixel à 90 est à mi-chemin, donc à moitié opaque. C'est cette zone qui évite que les cheveux aient l'air découpés aux ciseaux.
 
 {{< walk lang="python" file="src/greenscreen/chroma.py" url="https://github.com/antoinebou12/GreenScreenVideotoAlphaPNGs/blob/b487e51f3c702aee2b21f0149727c3cb2708f09a/src/greenscreen/chroma.py#L12-L26" >}}
 def _alpha_from_cb_cr(
@@ -58,7 +58,7 @@ def _alpha_from_cb_cr(
     z[mid] = (temp[mid] - tola) / (tolb - tola)
     return (255.0 * z).astype(np.uint8)
 ===
-1-7 | Les valeurs de teinte de tous les pixels, celles de la couleur clé, et deux seuils : le début et la fin de la zone douce.
+1-7 | Les valeurs de teinte de tous les pixels, celles de la couleur clé, et deux seuils : le début et la fin de la zone douce.
 10 | La distance entre deux couleurs, calculée pour toute l'image d'un coup avec NumPy.
 11-12 | On part d'un tout transparent, puis les couleurs éloignées deviennent opaques.
 13-14 | Dans la zone, l'opacité monte en ligne droite.
@@ -80,7 +80,7 @@ cleaned = ImageChops.subtract(rgba, color_mask)
 out_path.parent.mkdir(parents=True, exist_ok=True)
 cleaned.save(out_path, "PNG")
 ===
-1-2 | On construit le masque, puis on l'inverse : élevé là où l'on voit le fond.
+1-2 | On construit le masque, puis on l'inverse : élevé là où l'on voit le fond.
 4-6 | Une couche de la couleur clé, présente seulement à travers ce masque.
 8-9 | La soustraire enlève la teinte verte et baisse l'alpha selon le même masque.
 10-11 | On enregistre l'image en PNG avec transparence.
@@ -88,19 +88,19 @@ cleaned.save(out_path, "PNG")
 
 ## Pourquoi une chemise blanche devient un fantôme
 
-La règle ne connaît que l'écart entre une couleur et le vert. Le blanc, le gris et le noir n'ont pas de teinte propre : ils sont donc tous à la même distance du vert. Si le drap n'est pas d'un vert très vif, cette distance tombe dans la zone douce.
+La règle ne connaît que l'écart entre une couleur et le vert. Le blanc, le gris et le noir n'ont pas de teinte propre : ils sont donc tous à la même distance du vert. Si le drap n'est pas d'un vert très vif, cette distance tombe dans la zone douce.
 
-Voici cinq pixels filmés devant un vert de studio courant, (0, 177, 64), avec les limites du programme, 50 et 130 :
+Voici cinq pixels filmés devant un vert de studio courant, (0, 177, 64), avec les limites du programme, 50 et 130 :
 
 | Pixel | Distance du vert | Opacité |
 | --- | --- | --- |
-| Le drap | 0 | 0 %, retiré |
-| Le drap à l'ombre, deux fois moins lumineux | 42 | 0 %, retiré |
-| Une chemise blanche, grise ou noire | 84 | 43 %, un fantôme |
-| La peau, (224, 172, 140) | 108 | 72 % |
-| Une cravate rouge | 139 | 100 %, gardée |
+| Le drap | 0 | 0 %, retiré |
+| Le drap à l'ombre, deux fois moins lumineux | 42 | 0 %, retiré |
+| Une chemise blanche, grise ou noire | 84 | 43 %, un fantôme |
+| La peau, (224, 172, 140) | 108 | 72 % |
+| Une cravate rouge | 139 | 100 %, gardée |
 
-Devant un vert pur, (0, 255, 0), le blanc est à 137 et reste plein. C'est l'ombre qui pose alors problème : deux fois moins lumineuse, elle est à 68 et garde 22 % de son opacité. Baissez le deuxième curseur ci-dessous pour ravoir la chemise, puis remontez-le et changez de drap.
+Devant un vert pur, (0, 255, 0), le blanc est à 137 et reste plein. C'est l'ombre qui pose alors problème : deux fois moins lumineuse, elle est à 68 et garde 22 % de son opacité. Baissez le deuxième curseur ci-dessous pour ravoir la chemise, puis remontez-le et changez de drap.
 
 {{< try "greenscreen" >}}
 
@@ -115,21 +115,21 @@ uv run greenscreen gif --fast-ffmpeg <folder>_alpha
 uv run greenscreen video <folder>_alpha --fps 30
 ```
 
-Je n'ai pas lancé ces commandes pour cette page. La méthode GIF par défaut utilise APNGLib, une petite extension C++ qui demande libpng et zlib à la compilation. Le script d'installation la saute : prenez `--fast-ffmpeg` sauf si vous l'avez compilée. Les anciens noms de scripts, comme `GreenVideotoAlphaPNGs.py`, fonctionnent encore et appellent les mêmes commandes.
+Je n'ai pas lancé ces commandes pour cette page. La méthode GIF par défaut utilise APNGLib, une petite extension C++ qui demande libpng et zlib à la compilation. Le script d'installation la saute : prenez `--fast-ffmpeg` sauf si vous l'avez compilée. Les anciens noms de scripts, comme `GreenVideotoAlphaPNGs.py`, fonctionnent encore et appellent les mêmes commandes.
 
 La vidéo utilise le codec QuickTime Animation, qui conserve la transparence au prix de gros fichiers.
 
 ## Ce qu'il lui faut
 
-Il lit votre vidéo et écrit des dossiers dans le répertoire courant ; `convert` déplace aussi dans un dossier `project_` les fichiers dont le nom commence par celui de la vidéo : lancez-le donc dans un répertoire vide. Le réseau ne sert que pour les liens. Il n'y a ni compte ni rien à héberger. Ne téléchargez que des vidéos que vous avez le droit d'utiliser.
+Il lit votre vidéo et écrit des dossiers dans le répertoire courant ; `convert` déplace aussi dans un dossier `project_` les fichiers dont le nom commence par celui de la vidéo : lancez-le donc dans un répertoire vide. Le réseau ne sert que pour les liens. Il n'y a ni compte ni rien à héberger. Ne téléchargez que des vidéos que vous avez le droit d'utiliser.
 
 ## Les limites
 
 - Le coin supérieur gauche doit montrer le fond vert.
 - La ligne de commande n'a pas d'option pour les deux distances. En Python, `green_screen_rgba` accepte une paire `tolerance`, comme `(50, 80)` pour la chemise ci-dessus.
 - Un vêtement vert disparaît avec le drap, et un éclairage inégal peut laisser des taches.
-- Avec un lien, le son est enregistré à côté en MP3 ; la vidéo produite n'a pas de piste audio.
-- Un GIF ne connaît que des pixels tout à fait transparents ou opaques : les bords doux s'y perdent.
+- Avec un lien, le son est enregistré à côté en MP3 ; la vidéo produite n'a pas de piste audio.
+- Un GIF ne connaît que des pixels tout à fait transparents ou opaques : les bords doux s'y perdent.
 
 ## Dans Lens Studio
 

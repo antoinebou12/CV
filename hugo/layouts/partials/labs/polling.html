@@ -1,0 +1,12 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="polling" hidden>
+  <p class="demo-ask">{{ if $fr }}Vous vous pesez deux fois de suite. Que voit la maison ?{{ else }}You weigh yourself twice in a row. What does the house see?{{ end }}</p>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="a">{{ if $fr }}Vos pesées{{ else }}Your weigh-ins{{ end }}</li><li class="b">{{ if $fr }}Le capteur dans Home Assistant{{ else }}The sensor in Home Assistant{{ end }}</li><li>{{ if $fr }}Une demande au nuage{{ else }}One round of questions to the cloud{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Délai entre deux demandes :{{ else }}Time between two rounds:{{ end }} <span class="val" data-everyout></span><input type="range" data-in="every" min="0" max="8" value="5"></label>
+    <label>{{ if $fr }}Deuxième pesée, après :{{ else }}Second weigh-in, after:{{ end }} <span class="val" data-gapout></span><input type="range" data-in="gap" min="1" max="45" value="1"></label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Les poids et les heures sont inventés. Le trajet de la balance au nuage est compté comme immédiat, alors qu’il passe par votre téléphone. Le calcul prend trois requêtes par tour, comme le code, sans les reprises en cas d’erreur.{{ else }}The weights and times are invented. The trip from the scale to the cloud counts as instant, although it goes through your phone. The count uses three requests a round, like the code, without retries after an error.{{ end }}</p>
+</div>

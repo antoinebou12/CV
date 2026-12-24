@@ -13,7 +13,7 @@ tags:
   - Side Project
 images:
   - images/lens-insights-february-2023.png
-image_alt: "Lens Insights de Snapchat en février 2023 : 6,21 millions de lectures, 12,11 millions de vues et les lentilles les plus jouées, dont Face Ghosting et BIG SMILE"
+image_alt: "Lens Insights de Snapchat en février 2023 : 6,21 millions de lectures, 12,11 millions de vues et les lentilles les plus jouées, dont Face Ghosting et BIG SMILE"
 show_hero: false
 ---
 
@@ -31,14 +31,14 @@ Une lecture, c'est quelqu'un qui ouvre la lentille. Une vue, c'est quelqu'un qui
 | --- | --- | --- |
 | Lectures | 6,21 millions | 14,07 millions |
 | Vues | 12,11 millions | 20,48 millions |
-| Partages | 616 400 | 712 900 |
-| Favoris | 6 893 | 10 250 |
+| Partages | 616 400 | 712 900 |
+| Favoris | 6 893 | 10 250 |
 
-Quelques lentilles font l'essentiel du total. En 2023, [Go Crazy Facetime](https://lens.snap.com/experience/5f5c0865-026f-4453-af59-b7cd592ebece) comptait à elle seule environ 2,93 millions de lectures, Face Ghosting 1,24 million et [BIG SMILE](https://lens.snap.com/experience/fa538826-5448-4420-9390-b775b823eb5c) 520 000. À elles trois, elles font 4,69 millions, environ les trois quarts du total, et les 39 autres se partagent le reste.
+Quelques lentilles font l'essentiel du total. En 2023, [Go Crazy Facetime](https://lens.snap.com/experience/5f5c0865-026f-4453-af59-b7cd592ebece) comptait à elle seule environ 2,93 millions de lectures, Face Ghosting 1,24 million et [BIG SMILE](https://lens.snap.com/experience/fa538826-5448-4420-9390-b775b823eb5c) 520 000. À elles trois, elles font 4,69 millions, environ les trois quarts du total, et les 39 autres se partagent le reste.
 
 Je ne m'explique pas tout à fait la croissance qui a suivi. Le graphique de la capture montre environ deux cents lectures par jour ordinaire, ce qui ne donne pas près de huit millions en moins de quatre ans. Certaines lentilles sont peut-être revenues par vagues, ou Snapchat compte peut-être autrement aujourd'hui.
 
-Le calcul est court. De la mi-février 2023 à octobre 2026, il y a environ 1 330 jours. À 200 lectures par jour, ça donne 266 000. L'augmentation réelle est de 7,86 millions, soit près de 5 900 par jour en moyenne, une trentaine de fois plus.
+Le calcul est court. De la mi-février 2023 à octobre 2026, il y a environ 1 330 jours. À 200 lectures par jour, ça donne 266 000. L'augmentation réelle est de 7,86 millions, soit près de 5 900 par jour en moyenne, une trentaine de fois plus.
 
 Le tableau cache un deuxième changement. Jusqu'en 2023, il y avait presque deux vues par lecture. Depuis, les lentilles ont gagné 7,86 millions de lectures et 8,37 millions de vues, donc à peu près une pour une. Les gens envoient peut-être le résultat à moins d'amis ou, encore une fois, c'est peut-être le compte qui a changé.
 
@@ -58,7 +58,7 @@ Elles n'ont pas toutes vu le jour. Certaines ont été refusées à la révision
 
 Dans Lens Studio, les effets animés se font avec une séquence d'images PNG à fond transparent. Ma source était en général une vidéo ou un GIF, parfois tourné sur fond vert, et découper tout ça en images à la main est un travail lent.
 
-En février 2019, j'ai écrit un script Python pour le faire : on lui donne une vidéo, il enlève le vert et produit un PNG transparent par image. Je l'ai mis sur GitHub sous le nom de [GreenScreenVideotoAlphaPNGs]({{< ref "/projects/notes/greenscreenvideotoalphapngs/index.fr.md" >}}), et d'autres créateurs de lentilles se sont mis à l'utiliser.
+En février 2019, j'ai écrit un script Python pour le faire : on lui donne une vidéo, il enlève le vert et produit un PNG transparent par image. Je l'ai mis sur GitHub sous le nom de [GreenScreenVideotoAlphaPNGs]({{< ref "/projects/notes/greenscreenvideotoalphapngs/index.fr.md" >}}), et d'autres créateurs de lentilles se sont mis à l'utiliser.
 
 Un extrait de trois secondes à 30 images par seconde, c'est 90 images, donc 90 découpages soignés autour du sujet. Chaque PNG produit garde aussi le degré de transparence de chaque pixel. Là où il y avait du vert, on voit la caméra, et un chien qui danse, filmé devant un drap, se retrouve à danser sur votre tête.
 

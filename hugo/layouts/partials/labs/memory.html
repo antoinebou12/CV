@@ -1,0 +1,18 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="memory" hidden>
+  <p class="demo-ask">{{ if $fr }}Pourquoi le jeu ne démarre-t-il pas ?{{ else }}Why does the game not start?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Mémoire demandée dans le paquet{{ else }}Memory asked for in the package{{ end }}<select data-in="mode"><option value="64" selected>{{ if $fr }}64 Mo, mode de l’ancienne 3DS{{ else }}64 MB, the old 3DS mode{{ end }}</option><option value="124">{{ if $fr }}124 Mo, mode de la New 3DS{{ else }}124 MB, the New 3DS mode{{ end }}</option></select></label>
+    <label>{{ if $fr }}Pile du programme principal{{ else }}Stack of the main program{{ end }}<select data-in="stack"><option value="0.03">{{ if $fr }}32 Ko, valeur par défaut{{ else }}32 KB, the default{{ end }}</option><option value="1" selected>{{ if $fr }}1 Mo, choix du portage{{ else }}1 MB, the port’s choice{{ end }}</option></select></label>
+    <label>{{ if $fr }}Où vous l’essayez{{ else }}Where you try it{{ end }}<select data-in="place"><option value="cia" selected>{{ if $fr }}Vraie console, installé (.cia){{ else }}Real console, installed (.cia){{ end }}</option><option value="hbl">{{ if $fr }}Vraie console, Homebrew Launcher (.3dsx){{ else }}Real console, Homebrew Launcher (.3dsx){{ end }}</option><option value="emu">{{ if $fr }}Émulateur{{ else }}Emulator{{ end }}</option></select></label>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key">
+    <li>{{ if $fr }}Code et données du jeu{{ else }}The game’s code and data{{ end }} <strong class="val" data-game></strong></li>
+    <li class="b">{{ if $fr }}Pile{{ else }}Stack{{ end }} <strong class="val" data-stackout></strong></li>
+    <li class="a">{{ if $fr }}Libre pour les images et le son{{ else }}Free for pictures and sound{{ end }} <strong class="val" data-free></strong></li>
+  </ul>
+  <ol class="memory-steps" data-steps></ol>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Les tailles viennent des notes du portage : code 4,8 Mo, données fixes 36,6, variables 21. Simplifié : les notes disent que le Homebrew Launcher donne la mémoire étendue et que les émulateurs ignorent la demande, alors la démo compte 124 Mo dans ces deux cas. Rien ne tourne ici.{{ else }}The sizes come from the port notes: code 4.8 MB, fixed data 36.6, variables 21. Simplified: the notes say that the Homebrew Launcher gives extended memory and that emulators ignore the request, so the demo counts 124 MB in both cases. Nothing runs here.{{ end }}</p>
+</div>

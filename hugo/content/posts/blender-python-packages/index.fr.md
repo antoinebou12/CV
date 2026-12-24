@@ -25,11 +25,11 @@ Vous écrivez une extension Blender, elle a besoin de `meshio`, vous lancez `pip
 
 Blender est livré avec son propre interpréteur Python. Celui de votre terminal est un autre programme, avec un autre dossier de paquets, souvent une autre version, et aucun des deux ne regarde dans le dossier de l'autre.
 
-*pip* est l'outil qui télécharge les paquets Python et les range dans un dossier. Il travaille pour le Python qui l'a lancé. Dans un terminal, c'est celui de l'ordinateur : l'installation réussit, et Blender ne trouve toujours rien.
+*pip* est l'outil qui télécharge les paquets Python et les range dans un dossier. Il travaille pour le Python qui l'a lancé. Dans un terminal, c'est celui de l'ordinateur : l'installation réussit, et Blender ne trouve toujours rien.
 
 {{< diagram "article-pythons" "Les deux installations réussissent. Seule celle du script arrive là où Blender regarde." >}}
 
-Deux éléments règlent le problème. Dans Blender, `sys.executable` désigne le Python de Blender : on peut donc s'en servir pour lancer pip. Et chaque utilisateur a un dossier `scripts/modules` que Blender ajoute à son chemin d'importation. On peut y écrire sans droits d'administrateur, contrairement au dossier du programme sous Windows.
+Deux éléments règlent le problème. Dans Blender, `sys.executable` désigne le Python de Blender : on peut donc s'en servir pour lancer pip. Et chaque utilisateur a un dossier `scripts/modules` que Blender ajoute à son chemin d'importation. On peut y écrire sans droits d'administrateur, contrairement au dossier du programme sous Windows.
 
 Je suis tombé sur ce problème en ajoutant des paquets à [bloc, mon extension de stockage infonuagique]({{< ref "/posts/bloc-blender-cloud-storage/index.fr.md" >}}), qui utilise la même astuce.
 
@@ -98,9 +98,9 @@ Pour l'essayer, ouvrez l'espace Scripting, collez-le dans l'éditeur de texte et
 
 Dans une extension, gardez les fonctions et appelez `install_missing()` depuis `register()`. Importez les paquets dans les opérateurs qui s'en servent. Un import en haut du fichier s'exécute avant l'installation et empêche l'extension de se charger.
 
-`REQUIRED` associe le nom qu'on importe au nom qu'on installe, parce qu'ils peuvent différer : on installe `Pillow` et on importe `PIL`.
+`REQUIRED` associe le nom qu'on importe au nom qu'on installe, parce qu'ils peuvent différer : on installe `Pillow` et on importe `PIL`.
 
-Lu de haut en bas, le script fait ceci :
+Lu de haut en bas, le script fait ceci :
 
 {{< diagram "article-install" "La boucle garde Blender utilisable. Elle pose une courte question chaque seconde et n'attend jamais la réponse." >}}
 
@@ -124,7 +124,7 @@ Vérifiez la version de Blender dans sa console Python avec `import numpy; numpy
 
 ## Si l'importation échoue encore
 
-Deux lignes tapées dans la console Python de Blender répondent à la plupart des questions :
+Deux lignes tapées dans la console Python de Blender répondent à la plupart des questions :
 
 ```python
 import importlib.util
@@ -145,7 +145,7 @@ La première indique quel Python s'exécute. Sur mon ordinateur Windows, c'est `
 
 ## Si vous comptez la publier
 
-Télécharger du code au premier lancement convient à vos propres outils ou à une petite équipe. Pour ce que vous distribuez, Blender 4.2 a apporté une meilleure solution : des extensions qui transportent leurs paquets. On télécharge les fichiers wheel, on les place dans un dossier `wheels` et on les énumère dans `blender_manifest.toml` :
+Télécharger du code au premier lancement convient à vos propres outils ou à une petite équipe. Pour ce que vous distribuez, Blender 4.2 a apporté une meilleure solution : des extensions qui transportent leurs paquets. On télécharge les fichiers wheel, on les place dans un dossier `wheels` et on les énumère dans `blender_manifest.toml` :
 
 Un *wheel* est un paquet déjà prêt à installer, dans un seul fichier. Son nom dit à quoi il convient. Dans l'exemple donné ici, `py3-none-any` signifie n'importe quel Python 3, sur n'importe quel système.
 

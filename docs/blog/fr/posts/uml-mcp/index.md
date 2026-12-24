@@ -1,6 +1,6 @@
 # Trois ans pour qu’un assistant dessine un diagramme juste
 
-> D’un gabarit de prompt à un plugin ChatGPT, puis un GPT à 25 000 conversations et uml-mcp, un serveur MCP libre pour les diagrammes.
+> D’un gabarit de prompt à un plugin ChatGPT, puis un GPT à 25 000 conversations et uml-mcp, un serveur MCP libre pour les diagrammes.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/posts/uml-mcp/
 - Langue: fr
@@ -16,7 +16,7 @@
 
 ## Un formulaire plutôt qu’une conversation
 
-L’UML est un ensemble de conventions partagées pour dessiner un logiciel. Un diagramme de séquence, par exemple, montre qui parle à qui et dans quel ordre. Plusieurs langages permettent de l’écrire en texte simple :
+L’UML est un ensemble de conventions partagées pour dessiner un logiciel. Un diagramme de séquence, par exemple, montre qui parle à qui et dans quel ordre. Plusieurs langages permettent de l’écrire en texte simple :
 
 ```text
 Navigateur -> Serveur: Je peux voir cette page ?
@@ -25,7 +25,7 @@ Serveur --> Navigateur: La voici
 
 PlantUML transforme ces deux lignes en deux colonnes et deux flèches, et s’occupe seul de la mise en page. Mermaid et D2 suivent la même idée, chacun avec son orthographe.
 
-Demandez à un modèle de « dessiner un diagramme de séquence » et la réponse change de forme à chaque fois : du PlantUML, puis du Mermaid, parfois des boîtes génériques. Le correctif le moins cher consistait à ne plus lui laisser ce choix. J’ai écrit un gabarit à quatre champs et je l’ai publié sur [AIPRM](https://www.aiprm.com/), une extension de navigateur qui conserve des prompts pour ChatGPT :
+Demandez à un modèle de « dessiner un diagramme de séquence » et la réponse change de forme à chaque fois : du PlantUML, puis du Mermaid, parfois des boîtes génériques. Le correctif le moins cher consistait à ne plus lui laisser ce choix. J’ai écrit un gabarit à quatre champs et je l’ai publié sur [AIPRM](https://www.aiprm.com/), une extension de navigateur qui conserve des prompts pour ChatGPT :
 
 ```text
 [DIAGRAM TYPE] - Sequence
@@ -48,22 +48,22 @@ Les plugins ChatGPT ont comblé ce manque. Le 25 avril 2023, j’ai créé [D2CO
 <video controls muted loop playsinline preload="metadata" width="1114" height="1116" style="width:100%;height:auto" aria-label="Enregistrement de ChatGPT en avril 2023 qui appelle le plugin de diagrammes : la requête en JSON, le lien vers l’image, puis le diagramme de séquence et son explication">
   <source src="../../../posts/uml-mcp/images/d2c-plugin-demo.mp4" type="video/mp4">
 </video>
-<figcaption>Avril 2023 : une phrase en entrée, un diagramme de séquence PlantUML avec OAuth et un cache en sortie.</figcaption>
+<figcaption>Avril 2023 : une phrase en entrée, un diagramme de séquence PlantUML avec OAuth et un cache en sortie.</figcaption>
 </figure>
 
-Il a fini par prendre en charge PlantUML, Mermaid et D2. J’avais la boucle que je voulais : quelqu’un de l’équipe décrit un flux et, dix minutes plus tard, le diagramme est dans le dépôt, sous forme de texte qu’on peut relire dans un diff. Une photo de tableau blanc n’a jamais permis ça.
+Il a fini par prendre en charge PlantUML, Mermaid et D2. J’avais la boucle que je voulais : quelqu’un de l’équipe décrit un flux et, dix minutes plus tard, le diagramme est dans le dépôt, sous forme de texte qu’on peut relire dans un diff. Une photo de tableau blanc n’a jamais permis ça.
 
 ## Le GPT personnalisé a trouvé son public
 
 OpenAI est ensuite passé des plugins aux GPT personnalisés. J’en ai placé un devant la même API, je l’ai appelé UML Diagram Expert et je l’ai publié sur le GPT Store. Il ne demandait rien de plus qu’une phrase.
 
-En octobre 2025, sa page affichait plus de 25 000 conversations et une note de 4,0. Le dépôt où se trouve le code compte 9 étoiles GitHub en décembre 2026. La plupart des gens qui voulaient un diagramme n’allaient jamais lire un README.
+En octobre 2025, sa page affichait plus de 25 000 conversations et une note de 4,0. Le dépôt où se trouve le code compte 9 étoiles GitHub en décembre 2026. La plupart des gens qui voulaient un diagramme n’allaient jamais lire un README.
 
-Le GPT avait toutefois une limite qu’aucun code ne pouvait lever : il vivait dans ChatGPT, alors que ma documentation et mon code étaient dans un éditeur. J’étais revenu au copier-coller entre deux fenêtres.
+Le GPT avait toutefois une limite qu’aucun code ne pouvait lever : il vivait dans ChatGPT, alors que ma documentation et mon code étaient dans un éditeur. J’étais revenu au copier-coller entre deux fenêtres.
 
 ## Avec MCP, l’outil est arrivé dans mon éditeur
 
-Le Model Context Protocol permet à tout assistant compatible d’appeler le même serveur. J’ai donc commencé [uml-mcp](https://github.com/antoinebou12/uml-mcp) à la fin de mars 2025. Cursor, VS Code ou Codex s’y connectent avec une seule entrée de configuration, qui ressemble à ceci :
+Le Model Context Protocol permet à tout assistant compatible d’appeler le même serveur. J’ai donc commencé [uml-mcp](https://github.com/antoinebou12/uml-mcp) à la fin de mars 2025. Cursor, VS Code ou Codex s’y connectent avec une seule entrée de configuration, qui ressemble à ceci :
 
 ```json
 "uml-mcp": {
@@ -74,11 +74,11 @@ Le Model Context Protocol permet à tout assistant compatible d’appeler le mê
 
 MCP fonctionne comme une prise de courant standard. Le serveur annonce ce qu’il sait faire, l’assistant choisit un outil et lui envoie le texte d’un diagramme, et aucun des deux n’a besoin de savoir qui a fabriqué l’autre.
 
-L’assistant dispose de cinq outils : produire un diagramme, le produire sous forme d’image dans le chat, valider la source, lister les types pris en charge et traiter un lot. La version 1.4.0 gérait 46 types de diagrammes, dont 37 avec [Kroki](https://kroki.io/), qui réunit de nombreux langages de diagrammes derrière une seule interface HTTP.
+L’assistant dispose de cinq outils : produire un diagramme, le produire sous forme d’image dans le chat, valider la source, lister les types pris en charge et traiter un lot. La version 1.4.0 gérait 46 types de diagrammes, dont 37 avec [Kroki](https://kroki.io/), qui réunit de nombreux langages de diagrammes derrière une seule interface HTTP.
 
-Le choix de conception auquel je tiens le plus, c’est ce que le serveur renvoie. Une image se corrige mal. La réponse contient donc l’image, un lien vers le fichier et un lien vers un éditeur en ligne où la source reste modifiable. `validate_uml` existe pour une raison semblable : le modèle reçoit une erreur exploitable avant qu’on dessine quoi que ce soit.
+Le choix de conception auquel je tiens le plus, c’est ce que le serveur renvoie. Une image se corrige mal. La réponse contient donc l’image, un lien vers le fichier et un lien vers un éditeur en ligne où la source reste modifiable. `validate_uml` existe pour une raison semblable : le modèle reçoit une erreur exploitable avant qu’on dessine quoi que ce soit.
 
-En voici une que j’ai provoquée en décembre 2026. La dernière flèche ne pointe vers personne, et le contrôle strict le dit :
+En voici une que j’ai provoquée en décembre 2026. La dernière flèche ne pointe vers personne, et le contrôle strict le dit :
 
 ```text
 sequenceDiagram
@@ -94,14 +94,14 @@ Server-->>
 }
 ```
 
-Un numéro de ligne et une raison suffisent à un modèle pour réparer son texte et recommencer. Sans l’option stricte, le même texte passe : l’assistant qui veut cette aide doit donc la demander.
+Un numéro de ligne et une raison suffisent à un modèle pour réparer son texte et recommencer. Sans l’option stricte, le même texte passe : l’assistant qui veut cette aide doit donc la demander.
 
-Ouvrir le serveur à d’autres a amené de nouveaux problèmes. Le moteur Mermaid de Kroki peut se bloquer : le serveur lui accorde huit secondes puis, si le repli est activé, essaie un autre moteur. Les clients locaux communiquent avec le serveur par la sortie standard, où un affichage égaré coupe la connexion. Une personne qui contribue au projet a corrigé ce défaut avant la première version étiquetée, en avril 2026. En décembre 2026, le projet compte 112 étoiles et 29 forks. La [page du projet](https://antoineboucher.info/CV/blog/fr/projects/notes/uml-mcp/) suit un appel étape par étape et montre en vidéo le visualiseur qui s’ouvre dans le chat.
+Ouvrir le serveur à d’autres a amené de nouveaux problèmes. Le moteur Mermaid de Kroki peut se bloquer : le serveur lui accorde huit secondes puis, si le repli est activé, essaie un autre moteur. Les clients locaux communiquent avec le serveur par la sortie standard, où un affichage égaré coupe la connexion. Une personne qui contribue au projet a corrigé ce défaut avant la première version étiquetée, en avril 2026. En décembre 2026, le projet compte 112 étoiles et 29 forks. La [page du projet](https://antoineboucher.info/CV/blog/fr/projects/notes/uml-mcp/) suit un appel étape par étape et montre en vidéo le visualiseur qui s’ouvre dans le chat.
 
 | Version | Ce qu’on donne | Ce qu’on reçoit | Ce qui manquait encore |
 | --- | --- | --- | --- |
 | Gabarit de prompt | Quatre champs remplis | Le diagramme en texte | L’image |
-| Plugin ChatGPT | Une phrase | L’image, dans le chat | Un avenir : ChatGPT a remplacé les plugins par les GPT |
+| Plugin ChatGPT | Une phrase | L’image, dans le chat | Un avenir : ChatGPT a remplacé les plugins par les GPT |
 | GPT personnalisé | Une phrase | La même chose, pour tout le monde sur le GPT Store | Une façon de sortir de ChatGPT |
 | uml-mcp | Une demande dans son éditeur | L’image, un fichier et un lien modifiable | Quelqu’un pour vérifier que c’est vrai |
 

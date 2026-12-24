@@ -1,4 +1,4 @@
-# hass_renpho : les mesures d'une balance dans Home Assistant
+# hass_renpho : les mesures d'une balance dans Home Assistant
 
 > Une intégration Home Assistant qui va chercher les mesures d'une balance Renpho dans le nuage du fabricant et les affiche comme capteurs.
 
@@ -42,7 +42,7 @@ Il y a 78 définitions de capteurs. Beaucoup restent vides, car une balance donn
 
 ## De la pesée au capteur
 
-Renpho n'envoie rien à Home Assistant. L'intégration doit demander, à intervalle régulier. C'est l'interrogation périodique : comme aller voir la boîte aux lettres toutes les quelques minutes parce que le facteur ne sonne jamais.
+Renpho n'envoie rien à Home Assistant. L'intégration doit demander, à intervalle régulier. C'est l'interrogation périodique : comme aller voir la boîte aux lettres toutes les quelques minutes parce que le facteur ne sonne jamais.
 
 **Une configuration, puis une actualisation**
 
@@ -60,6 +60,10 @@ Client Renpho --> Home Assistant: Une valeur par capteur
 ```
 
 La clé de session fonctionne comme un billet de vestiaire. On montre son mot de passe une fois, on reçoit un billet, puis on montre le billet. Quand Renpho répond que le billet n'est plus bon (statut `40302`), le client se reconnecte et recommence.
+
+Essayez. Vous vous pesez à 7 h 08, vous enlevez vos souliers et vous vous pesez de nouveau une minute plus tard. Changez le délai et regardez quels nombres arrivent.
+
+L'intégration ne garde que la pesée la plus récente de chaque réponse : deux pesées entre deux demandes n'en font donc plus qu'une. Un délai court attrape les deux et arrive à l'heure, mais il pose la question des milliers de fois par jour pour un nombre qui change une fois.
 
 ## Les pièces
 
@@ -137,19 +141,19 @@ elif metric_type == METRIC_TYPE_GIRTH:
 
 - Lignes 2-3 : Va chercher la liste des tours seulement si rien n'est en mémoire.
 - Lignes 5 : Garde les enregistrements où cette mesure est remplie, du plus récent au plus ancien. `neck` devient le champ `neck_value`.
-- Lignes 6-9 : Renvoie la première vraie valeur. Ici, zéro veut dire « non mesuré », donc il est ignoré.
-- Lignes 10 : Aucun enregistrement ne l'a : le capteur reste vide.
+- Lignes 6-9 : Renvoie la première vraie valeur. Ici, zéro veut dire « non mesuré », donc il est ignoré.
+- Lignes 10 : Aucun enregistrement ne l'a : le capteur reste vide.
 
 ## Installer
 
-Il faut une balance Renpho, un compte de l'ancienne application et Home Assistant. Le README passe par HACS, le magasin communautaire de modules, ou par une copie à la main :
+Il faut une balance Renpho, un compte de l'ancienne application et Home Assistant. Le README passe par HACS, le magasin communautaire de modules, ou par une copie à la main :
 
 ```bash
 git clone https://github.com/antoinebou12/hass_renpho
 cp -r hass_renpho/custom_components/renpho <config_dir>/custom_components/
 ```
 
-Redémarrez Home Assistant et ajoutez l'intégration Renpho dans ses réglages. La voie YAML fonctionne aussi :
+Redémarrez Home Assistant et ajoutez l'intégration Renpho dans ses réglages. La voie YAML fonctionne aussi :
 
 ```yaml
 renpho:
@@ -161,7 +165,7 @@ sensor:
   platform: renpho
 ```
 
-Ces étapes viennent du README et du code ; je ne les ai pas exécutées pour cette page. `!secret` est une fonction normale de Home Assistant : le mot de passe va dans `secrets.yaml`, pas dans le fichier principal. Prenez un délai de plusieurs minutes. Le README prévient qu'interroger trop souvent peut vous faire bloquer.
+Ces étapes viennent du README et du code ; je ne les ai pas exécutées pour cette page. `!secret` est une fonction normale de Home Assistant : le mot de passe va dans `secrets.yaml`, pas dans le fichier principal. Prenez un délai de plusieurs minutes. L'écran de configuration propose 60 secondes, l'exemple du README en met 600, et le code n'impose aucun minimum. Le README prévient qu'interroger trop souvent peut vous faire bloquer.
 
 ## Accès et vie privée
 
@@ -176,17 +180,17 @@ Ce sont des données de santé, alors regardons où elles vont.
 
 Se connecter depuis Home Assistant déconnecte aussi l'application du téléphone.
 
-Deux mises en garde tirées du code. L'étape de configuration écrit tout ce que vous avez saisi, mot de passe compris, dans le journal quand le mode débogage est actif : ne partagez pas ces journaux sans les nettoyer. Et la clé de session voyage dans l'adresse de chaque requête, une habitude héritée de l'API de l'application.
+Deux mises en garde tirées du code. L'étape de configuration écrit tout ce que vous avez saisi, mot de passe compris, dans le journal quand le mode débogage est actif : ne partagez pas ces journaux sans les nettoyer. Et la clé de session voyage dans l'adresse de chaque requête, une habitude héritée de l'API de l'application.
 
 ## L'API web pour les essais
 
-Le dossier `api` est un programme FastAPI qui expose les mêmes appels à Renpho avec une page de documentation à `/docs`, pratique pour voir ce que renvoie votre compte. Il est hébergé sur Vercel et lié dans le README. Envoyer son mot de passe à une page hébergée, c'est faire confiance à qui l'exploite ; lancer sa propre copie est plus sûr.
+Le dossier `api` est un programme FastAPI qui expose les mêmes appels à Renpho avec une page de documentation à `/docs`, pratique pour voir ce que renvoie votre compte. Il est hébergé sur Vercel et lié dans le README. Envoyer son mot de passe à une page hébergée, c'est faire confiance à qui l'exploite ; lancer sa propre copie est plus sûr.
 
-Pour l'héberger, il faut `RSA_PRIVATE_KEY` et `RSA_PUBLIC_KEY` dans l'environnement : il peut émettre une clé d'accès qui contient courriel et mot de passe, chiffrés. Cette route reçoit les deux en paramètres d'adresse, que les serveurs web ont tendance à journaliser, et l'API accepte les appels de n'importe quelle origine web. Gardez votre copie privée. Le Dockerfile de ce dossier ne semble pas prêt : il copie un chemin absent de son contexte de construction et lance `unicorn` là où l'on attend `uvicorn`.
+Pour l'héberger, il faut `RSA_PRIVATE_KEY` et `RSA_PUBLIC_KEY` dans l'environnement : il peut émettre une clé d'accès qui contient courriel et mot de passe, chiffrés. Cette route reçoit les deux en paramètres d'adresse, que les serveurs web ont tendance à journaliser, et l'API accepte les appels de n'importe quelle origine web. Gardez votre copie privée. Le Dockerfile de ce dossier ne semble pas prêt : il copie un chemin absent de son contexte de construction et lance `unicorn` là où l'on attend `uvicorn`.
 
 ## Quand la configuration dit qu'elle ne peut pas se connecter
 
-L'écran de configuration n'a qu'un message, « cannot connect », pour plusieurs problèmes différents. Le journal de Home Assistant est plus précis. Cherchez-y une de ces lignes :
+L'écran de configuration n'a qu'un message, « cannot connect », pour plusieurs problèmes différents. Le journal de Home Assistant est plus précis. Cherchez-y une de ces lignes :
 
 | Dans le journal | Ce que ça veut dire | Quoi essayer |
 | --- | --- | --- |
@@ -199,6 +203,6 @@ Si la configuration réussit et que les capteurs se vident plus tard, commencez 
 
 ## Ce qui reste ouvert
 
-La feuille de route du README contient deux points : prendre en charge davantage du profil de l'usager et trouver comment éviter que Home Assistant déconnecte le téléphone. La grande question reste le passage à Renpho Health, que ce code ne prend pas en charge.
+La feuille de route du README contient deux points : prendre en charge davantage du profil de l'usager et trouver comment éviter que Home Assistant déconnecte le téléphone. La grande question reste le passage à Renpho Health, que ce code ne prend pas en charge.
 
 

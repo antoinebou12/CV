@@ -1,0 +1,30 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="stockorder" hidden>
+  <p class="demo-ask">{{ if $fr }}L’action vaut 137 $. Que fera votre ordre quand le cours bougera ?{{ else }}The share costs $137. What will your order do when the price moves?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Opération{{ else }}Action{{ end }}
+      <select data-in="side">
+        <option value="buy">{{ if $fr }}Acheter{{ else }}Buy{{ end }}</option>
+        <option value="sell">{{ if $fr }}Vendre des actions que vous avez{{ else }}Sell shares you own{{ end }}</option>
+        <option value="short">{{ if $fr }}Vendre à découvert (actions empruntées){{ else }}Short (sell borrowed shares){{ end }}</option>
+        <option value="cover">{{ if $fr }}Racheter pour rendre l’emprunt{{ else }}Cover (buy back what you borrowed){{ end }}</option>
+      </select></label>
+    <label>{{ if $fr }}Type d’ordre{{ else }}Order type{{ end }}
+      <select data-in="type">
+        <option value="MARKET">{{ if $fr }}Au marché : tout de suite{{ else }}Market: right now{{ end }}</option>
+        <option value="LIMIT" selected>{{ if $fr }}Limite : à ce prix ou mieux{{ else }}Limit: this price or better{{ end }}</option>
+        <option value="STOP">{{ if $fr }}Stop : dès que le cours atteint ce prix{{ else }}Stop: once the share reaches this price{{ end }}</option>
+      </select></label>
+    <label>{{ if $fr }}Quantité{{ else }}Quantity{{ end }}<input type="number" data-in="shares" min="1" max="9999" step="1" value="100" inputmode="numeric"></label>
+    <label data-priced>{{ if $fr }}Votre prix ($){{ else }}Your price ($){{ end }}<input type="number" data-price min="1" max="999" step="0.5" value="130" inputmode="decimal"></label>
+    <label>{{ if $fr }}Le cours va ensuite à :{{ else }}The share then goes to:{{ end }} <span class="val" data-toout></span><input type="range" data-in="to" min="110" max="165" value="133"></label>
+    <label class="demo-check"><input type="checkbox" data-in="day"> {{ if $fr }}Annuler à la fin de la journée{{ else }}Cancel at the end of the day{{ end }}</label>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="order-code">
+    <div><p class="order-head">{{ if $fr }}La ligne de Python{{ else }}The line of Python{{ end }}</p><p class="order-line" data-line></p></div>
+    <div><p class="order-head">{{ if $fr }}Ce que la bibliothèque envoie{{ else }}What the library sends{{ end }}</p><p class="order-line" data-json></p></div>
+  </div>
+  <p class="demo-note">{{ if $fr }}Aucun ordre ne part d’ici, et le cours est inventé. La ligne et l’envoi suivent le code. Le résultat suit le sens habituel de ces ordres en bourse, sans frais ni délai : le jeu a ses propres règles, qui peuvent différer.{{ else }}No order leaves this page, and the price is invented. The line and what is sent follow the code. The result follows the usual meaning of these orders, without fees or delays: the game has its own rules, which may differ.{{ end }}</p>
+</div>

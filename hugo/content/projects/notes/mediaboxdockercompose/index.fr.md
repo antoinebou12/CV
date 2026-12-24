@@ -1,5 +1,5 @@
 ---
-title: "MediaBoxDockerCompose : un serveur multimédia maison en un fichier"
+title: "MediaBoxDockerCompose : un serveur multimédia maison en un fichier"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
 description: "Un fichier Docker Compose qui démarre un serveur multimédia maison avec gestionnaires, lecteurs et outils d'administration, sur sa propre machine."
@@ -15,7 +15,7 @@ aliases:
 
 Un serveur multimédia maison est rarement un seul programme. L'un fait jouer la bibliothèque, un autre classe les séries, un troisième s'occupe des sous-titres, un quatrième montre à quel point la machine est occupée. Les installer un par un, c'est vingt jeux de dépendances et vingt façons de mettre à jour.
 
-Docker place chaque programme dans sa propre boîte, un conteneur, avec tout ce qu'il lui faut. Compose est la liste des boîtes : quelle image lancer, quels dossiers partager et quels ports ouvrir. Ce dépôt est cette liste, et `docker-compose up -d` démarre l'ensemble. Servez-vous-en avec des médias que vous avez le droit de conserver.
+Docker place chaque programme dans sa propre boîte, un conteneur, avec tout ce qu'il lui faut. Compose est la liste des boîtes : quelle image lancer, quels dossiers partager et quels ports ouvrir. Ce dépôt est cette liste, et `docker-compose up -d` démarre l'ensemble. Servez-vous-en avec des médias que vous avez le droit de conserver.
 
 ## Ce qu'il y a dans la boîte
 
@@ -28,7 +28,7 @@ Docker place chaque programme dans sa propre boîte, un conteneur, avec tout ce 
 | Administration | Netdata, FileBrowser, Dashmachine |
 | Fichiers facultatifs | Portainer, Samba, WireGuard sous `extra/`, un service Whisper de transcription |
 
-Le fichier rassemble des images toutes faites, surtout de LinuxServer et de Hotio. Ma part est le câblage : dossiers, ports, utilisateurs et configuration du mandataire inverse. C'est une installation personnelle, modifiée la dernière fois en 2023, et certains de ces projets ont évolué ou cessé depuis.
+Le fichier rassemble des images toutes faites, surtout de LinuxServer et de Hotio. Ma part est le câblage : dossiers, ports, utilisateurs et configuration du mandataire inverse. C'est une installation personnelle, modifiée la dernière fois en 2023, et certains de ces projets ont évolué ou cessé depuis.
 
 ## Le câblage
 
@@ -72,20 +72,20 @@ radarr:
         - '${ROOT}/complete/movies:/movies'
         - '${ROOT}/downloads:/downloads'
 ===
-2-3 | Quel conteneur, à partir de quelle image. `latest` suit les nouvelles versions : une mise à jour peut surprendre.
+2-3 | Quel conteneur, à partir de quelle image. `latest` suit les nouvelles versions : une mise à jour peut surprendre.
 4 | Redémarre après une panne ou un redémarrage, sauf si vous l'avez arrêté.
 5-6 | `hôte:conteneur`. Ouvre la page web de Radarr à votre réseau.
 7-10 | L'utilisateur et le groupe propriétaires des fichiers écrits, et le fuseau horaire, tirés de `.env`.
-12-15 | Les montages : horloge (lecture seule), réglages, bibliothèque de films et dossier de téléchargement.
+12-15 | Les montages : horloge (lecture seule), réglages, bibliothèque de films et dossier de téléchargement.
 {{< /walk >}}
 
-Comme `/movies` et `/downloads` sont deux montages distincts, Linux ne peut pas créer de lien physique de l'un à l'autre : classer un film veut dire le copier. Monter un seul dossier parent commun évite cela.
+Comme `/movies` et `/downloads` sont deux montages distincts, Linux ne peut pas créer de lien physique de l'un à l'autre : classer un film veut dire le copier. Monter un seul dossier parent commun évite cela.
 
 ### À changer vous-même : un montage au lieu de deux
 
 Un lien physique est un deuxième nom pour le même fichier. Grâce à lui, un film de 20 Go reste dans le dossier de téléchargement et apparaît dans la bibliothèque, et le disque n'en contient toujours que 20 Go. Avec une copie, il en contient 40.
 
-Dans Radarr comme dans le programme de téléchargement, remplacez les montages séparés par le parent :
+Dans Radarr comme dans le programme de téléchargement, remplacez les montages séparés par le parent :
 
 ```yaml
     volumes:
@@ -93,7 +93,7 @@ Dans Radarr comme dans le programme de téléchargement, remplacez les montages 
         - '${ROOT}:/data'
 ```
 
-Corrigez ensuite les dossiers dans les réglages de chaque programme, puisque les anciens noms n'existent plus :
+Corrigez ensuite les dossiers dans les réglages de chaque programme, puisque les anciens noms n'existent plus :
 
 | Programme | Dossier | Avant | Après |
 | --- | --- | --- | --- |
@@ -101,6 +101,12 @@ Corrigez ensuite les dossiers dans les réglages de chaque programme, puisque le
 | Radarr | Bibliothèque | `/movies` | `/data/complete/movies` |
 
 Les deux doivent donner le même nom au même dossier, parce que Deluge dit à Radarr où se trouve un fichier et que Radarr le croit sur parole. En contrepartie, chaque programme voit maintenant tout ce qui est sous `ROOT`, y compris les réglages des autres services. Je n'ai pas testé ce changement sur ce projet. Essayez-le d'abord avec un petit fichier.
+
+Voici le même film avec les deux montages. Choisissez-en un, puis supprimez l'un des deux noms et regardez le disque.
+
+{{< try "hardlink" >}}
+
+Avec un lien, supprimer un fichier peut ne rien libérer du tout, parce que la place ne revient qu'avec le dernier nom. Si un disque reste plein après un ménage, cherchez l'autre nom.
 
 ## Surveiller la machine
 
@@ -125,7 +131,7 @@ volumes:
 7-11 | Vues en lecture seule des utilisateurs, processus et composants de l'hôte.
 {{< /walk >}}
 
-Lecture seule veut quand même dire lisible : le tableau de bord en dit long sur la machine à quiconque l'ouvre.
+Lecture seule veut quand même dire lisible : le tableau de bord en dit long sur la machine à quiconque l'ouvre.
 
 ## Le lancer
 
@@ -139,7 +145,7 @@ docker compose config
 docker compose up -d
 ```
 
-Je ne les ai pas exécutées pour cette page. La ligne `touch` crée d'abord le fichier de base de FileBrowser (adaptez le chemin à votre `ROOT`) ; sinon Docker crée un dossier de ce nom. `docker compose config` vérifie le fichier sans rien démarrer. Démarrer quelques services à la fois facilite le débogage.
+Je ne les ai pas exécutées pour cette page. La ligne `touch` crée d'abord le fichier de base de FileBrowser (adaptez le chemin à votre `ROOT`) ; sinon Docker crée un dossier de ce nom. `docker compose config` vérifie le fichier sans rien démarrer. Démarrer quelques services à la fois facilite le débogage.
 
 ## Les accès, et quoi changer d'abord
 
@@ -159,7 +165,7 @@ Changez chaque mot de passe par défaut au premier démarrage, et remplacez ceux
 
 - Le fichier Caddy, un mandataire inverse qui donne à chaque service un sous-domaine avec mot de passe, n'est pas démarré par Compose. Il utilise des directives de limitation de débit et de cache qu'une version standard de Caddy n'inclut pas.
 - Le fichier Caddy envoie Tautulli vers le port 8181 alors que Compose le publie sur 8063, et le README donne pour NZBGet un autre port que celui du mandataire.
-- Jellyseerr est relié au port 8097 dans le conteneur ; son port habituel est 5055, je m'attends donc à devoir corriger celui-là.
+- Jellyseerr est relié au port 8097 dans le conteneur ; son port habituel est 5055, je m'attends donc à devoir corriger celui-là.
 - Parmi les extras, Portainer entre en conflit avec Whisper sur le port 9000 et avec WireGuard sur le port 8000.
 
 Pour une installation neuve avec un script, voyez [another-install-script](https://github.com/antoinebou12/another-install-script).

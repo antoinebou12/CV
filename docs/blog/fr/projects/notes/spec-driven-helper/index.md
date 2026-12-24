@@ -1,4 +1,4 @@
-# Spec-Driven-Helper : écrire la conception avant le code
+# Spec-Driven-Helper : écrire la conception avant le code
 
 > SDD Studio est un espace auto-hébergé pour rédiger des documents de conception, où l'IA et les agents proposent et les personnes approuvent.
 
@@ -18,7 +18,7 @@
 
 ## Pourquoi ce projet
 
-Un agent de code construit ce qu'on lui dit. Si la consigne est une idée de deux lignes, il comble les vides par des suppositions. Un document de conception logicielle (SDD, pour « software design document ») écrit d'abord les réponses : qui utilise le système, ce qu'il doit faire, quelles décisions ont été prises et comment les tester.
+Un agent de code construit ce qu'on lui dit. Si la consigne est une idée de deux lignes, il comble les vides par des suppositions. Un document de conception logicielle (SDD, pour « software design document ») écrit d'abord les réponses : qui utilise le système, ce qu'il doit faire, quelles décisions ont été prises et comment les tester.
 
 En écrire un à partir d'une page blanche est difficile. L'application de ce dépôt, SDD Studio, en fait une entrevue guidée de 14 modules, en anglais ou en français, comme la liste d'un inspecteur en bâtiment qui change selon le type d'immeuble. Le résultat se remet à une équipe et à ses agents.
 
@@ -63,13 +63,13 @@ C'est la règle principale du projet. Les spécifications ne changent que par de
 
 *Schéma : L'API est la partie qui modifie les spécifications ; le travailleur exécute les longues tâches d'IA.*
 
-Les règles du domaine sont dans `packages/shared` et ne font aucune entrée ni sortie : le navigateur et le serveur exécutent le même code. Deux autres services facultatifs tournent à part : un exécuteur d'agent pour les sessions Claude Agent dans un espace jetable, et un générateur de PDF sans accès réseau pendant le rendu.
+Les règles du domaine sont dans `packages/shared` et ne font aucune entrée ni sortie : le navigateur et le serveur exécutent le même code. Deux autres services facultatifs tournent à part : un exécuteur d'agent pour les sessions Claude Agent dans un espace jetable, et un générateur de PDF sans accès réseau pendant le rendu.
 
 ## Fusionner les changements de deux personnes
 
 Supposons qu'un fichier dans Git a été modifié pendant que quelqu'un d'autre modifiait la même spécification dans le navigateur. Une fusion à trois voies compare les deux avec la version de départ, champ par champ.
 
-Voici quatre champs d'une spécification inventée, et ce que le code fait de chacun :
+Voici quatre champs d'une spécification inventée, et ce que le code fait de chacun :
 
 | Champ | Au départ | Dans le navigateur | Dans Git | Après la fusion |
 | --- | --- | --- | --- | --- |
@@ -114,9 +114,9 @@ for (const path of all) {
 
 - Lignes 1 : Chaque champ présent dans l'une des trois versions.
 - Lignes 3-4 : Si le côté entrant ne l'a pas changé, ou si les deux ont fait le même changement, rien à faire.
-- Lignes 5-8 : Les deux l'ont changé différemment : on garde la valeur locale et on signale un conflit.
+- Lignes 5-8 : Les deux l'ont changé différemment : on garde la valeur locale et on signale un conflit.
 - Lignes 9-11 : Sinon, on prend la valeur entrante.
-- Lignes 12-16 : Les réponses sont fusionnées une à une ; une réponse retirée reste, par prudence.
+- Lignes 12-16 : Les réponses sont fusionnées une à une ; une réponse retirée reste, par prudence.
 - Lignes 17-26 : Les listes d'éléments, de liens et de questions notent ajouts et retraits à part.
 
 ## Surveiller le budget d'IA
@@ -146,11 +146,11 @@ try {
 - Lignes 3 : Un projet marqué local seulement accepte Ollama et rien d'autre.
 - Lignes 4-7 : Une limite quotidienne de tâches.
 - Lignes 8-9 : Un budget mensuel de jetons.
-- Lignes 10-14 : Le modèle doit pouvoir faire le travail ; sinon, la raison est retournée.
+- Lignes 10-14 : Le modèle doit pouvoir faire le travail ; sinon, la raison est retournée.
 
 ## Le lancer
 
-Ces commandes viennent du README ; je ne les ai pas lancées.
+Ces commandes viennent du README ; je ne les ai pas lancées.
 
 ```bash
 git clone https://github.com/antoinebou12/Spec-Driven-Helper.git
@@ -159,7 +159,7 @@ cp .env.example .env
 docker compose up -d --build
 ```
 
-Avant la dernière commande, définissez `ENCRYPTION_KEY` (64 caractères hexadécimaux), `BOOTSTRAP_EMAIL` et `BOOTSTRAP_PASSWORD` (12 caractères ou plus) dans `.env`. L'application répond sur `http://localhost:3001`. Ajoutez `--profile ollama` pour faire tourner les modèles dans un conteneur. Pour le développement, il faut Node.js 24 et pnpm : `corepack enable && pnpm install`, puis `pnpm dev`.
+Avant la dernière commande, définissez `ENCRYPTION_KEY` (64 caractères hexadécimaux), `BOOTSTRAP_EMAIL` et `BOOTSTRAP_PASSWORD` (12 caractères ou plus) dans `.env`. L'application répond sur `http://localhost:3001`. Ajoutez `--profile ollama` pour faire tourner les modèles dans un conteneur. Pour le développement, il faut Node.js 24 et pnpm : `corepack enable && pnpm install`, puis `pnpm dev`.
 
 ## Les accès nécessaires et les précautions
 
@@ -171,12 +171,12 @@ Avant la dernière commande, définissez `ENCRYPTION_KEY` (64 caractères hexad�
 | Clés facultatives | Fournisseurs d'IA, hébergeurs Git et outils comme Jira ou Notion |
 | Secrets | Chiffrés avec votre `ENCRYPTION_KEY` : sauvegardez-la avec la base |
 
-Le mot de passe d'exemple de la base dans Compose sert à l'usage local ; changez-le partout ailleurs. Les fournisseurs d'IA infonuagiques reçoivent les parties de la spécification qu'on leur envoie. Un projet local seulement les bloque, ainsi que le rendu externe des diagrammes.
+Le mot de passe d'exemple de la base dans Compose sert à l'usage local ; changez-le partout ailleurs. Les fournisseurs d'IA infonuagiques reçoivent les parties de la spécification qu'on leur envoie. Un projet local seulement les bloque, ainsi que le rendu externe des diagrammes.
 
 ## Limites
 
-- Le projet en est à la version 0.1.0 ; je ne l'ai pas lancé.
-- Une fusion ne supprime jamais une réponse : les retraits demandent un coup d'œil.
+- Le projet en est à la version 0.1.0 ; je ne l'ai pas lancé.
+- Une fusion ne supprime jamais une réponse : les retraits demandent un coup d'œil.
 - Les petits modèles locaux reçoivent un contexte réduit et peuvent être lents sur un processeur.
 
 

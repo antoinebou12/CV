@@ -4,7 +4,7 @@ post_kind: article
 title: "Refaire mes CodePen de 2017 sans jQuery"
 date: 2017-01-10T10:00:00-04:00
 lastmod: 2026-12-24T12:00:00-05:00
-description: "Vers 2017, j'ai appris le frontal en faisant de petits essais : un tableau noir, une vague de cubes, un compte à rebours. J'en ai refait six pour cette page, et la plupart des bibliothèques ne servaient plus à rien."
+description: "Vers 2017, j'ai appris le frontal en faisant de petits essais : un tableau noir, une vague de cubes, un compte à rebours. J'en ai refait six pour cette page, et la plupart des bibliothèques ne servaient plus à rien."
 translationKey: codepen-demos-antoinebou13
 aliases:
   - /posts/codepen-blackboard-canvas-tutorial/
@@ -32,7 +32,7 @@ C'était le plus ambitieux. L'original utilisait Three.js, avec la souris, le cl
 
 Le nouveau dessine sur un simple canevas 2D. Il fait tourner chaque coin avec deux rotations, trie les cubes de l'arrière vers l'avant et les peint dans cet ordre. Pour 484 cubes, ça suffit. Pour une vraie scène, je reprendrais Three.js sans hésiter.
 
-Un canevas 2D ignore tout de la profondeur. C'est une feuille de papier, et ce qu'on peint en dernier couvre le reste. L'ordre compte donc : si on peint un cube lointain après un cube proche, il apparaît par-dessus. On appelle ça l'algorithme du peintre, parce qu'un peintre fait pareil : le ciel d'abord, l'arbre ensuite.
+Un canevas 2D ignore tout de la profondeur. C'est une feuille de papier, et ce qu'on peint en dernier couvre le reste. L'ordre compte donc : si on peint un cube lointain après un cube proche, il apparaît par-dessus. On appelle ça l'algorithme du peintre, parce qu'un peintre fait pareil : le ciel d'abord, l'arbre ensuite.
 
 {{< diagram "article-wave" "Tout recommence à chaque image. C'est le tri qui donne de la profondeur à un canevas plat." >}}
 
@@ -42,7 +42,7 @@ Un canevas 2D ignore tout de la profondeur. C'est une feuille de papier, et ce q
 
 Choisissez une craie, dessinez, déposez une image, enregistrez le résultat. Souris, doigt et stylet demandaient autrefois trois séries d'événements. Les événements de pointeur couvrent maintenant les trois, et un stylet envoie aussi sa pression.
 
-Une ligne du code fait un travail qu'on remarque seulement quand elle manque. À l'intérieur, le tableau a toujours 1600 points de large, peu importe sa taille à l'écran. Il faut donc convertir la position du pointeur :
+Une ligne du code fait un travail qu'on remarque seulement quand elle manque. À l'intérieur, le tableau a toujours 1600 points de large, peu importe sa taille à l'écran. Il faut donc convertir la position du pointeur :
 
 ```javascript
 const at = e => {
@@ -51,7 +51,7 @@ const at = e => {
 };
 ```
 
-Sur un téléphone où le tableau fait 400 pixels de large, un doigt posé à 100 pixels du bord gauche est au quart du chemin : la craie va donc au point 400. Sans la conversion, elle apparaîtrait au point 100, bien à gauche du doigt. L'image enregistrée garde aussi ses 1600 points sur 900, même dessinée sur un petit écran.
+Sur un téléphone où le tableau fait 400 pixels de large, un doigt posé à 100 pixels du bord gauche est au quart du chemin : la craie va donc au point 400. Sans la conversion, elle apparaîtrait au point 100, bien à gauche du doigt. L'image enregistrée garde aussi ses 1600 points sur 900, même dessinée sur un petit écran.
 
 ## Un compte à rebours
 
@@ -59,7 +59,7 @@ Sur un téléphone où le tableau fait 400 pixels de large, un doigt posé à 10
 
 La première version enlevait une seconde à chaque battement. Les navigateurs ralentissent les minuteries des onglets en arrière-plan, alors elle prenait du retard. Celle-ci garde l'heure de fin et calcule ce qui reste. Elle demeure juste même si l'onglet s'endort.
 
-Prenons un compte à rebours de cinq minutes, et supposons que le navigateur ne laisse passer que 20 battements par minute quand l'onglet est caché :
+Prenons un compte à rebours de cinq minutes, et supposons que le navigateur ne laisse passer que 20 battements par minute quand l'onglet est caché :
 
 | Moment | En comptant les battements | En lisant l'heure |
 | --- | --- | --- |
@@ -75,7 +75,7 @@ Le premier a maintenant 40 secondes de retard et ne les rattrapera jamais. Le se
 
 L'ancien ne faisait que recopier votre texte dans une fausse invite. Maintenant, il répond un peu. Tapez `aide`.
 
-Les réponses se trouvent dans un objet ordinaire, et le mot tapé sert de clé. C'est suffisant pour un terminal aussi petit, à un piège près :
+Les réponses se trouvent dans un objet ordinaire, et le mot tapé sert de clé. C'est suffisant pour un terminal aussi petit, à un piège près :
 
 ```javascript
 const r = Object.hasOwn(cmds, k) ? cmds[k] : null;
@@ -105,6 +105,6 @@ Partager un écran demandait autrefois une extension. Avec `getDisplayMedia`, c'
 
 ## Ce qui a changé depuis
 
-Les six démos tiennent dans un seul script, sans bibliothèque. Ça en dit plus sur les navigateurs que sur moi : ils ont absorbé ce que faisaient jQuery et ses extensions.
+Les six démos tiennent dans un seul script, sans bibliothèque. Ça en dit plus sur les navigateurs que sur moi : ils ont absorbé ce que faisaient jQuery et ses extensions.
 
 Ce qui me manque, c'est la vitesse. Une idée après le souper, quelque chose à l'écran dix minutes plus tard. J'essaie encore de travailler comme ça, et [la suite de l'histoire]({{< ref "/posts/software-engineering-journey" >}}) commence avec la même habitude.

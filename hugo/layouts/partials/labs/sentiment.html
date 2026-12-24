@@ -1,0 +1,24 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="sentiment" hidden>
+  <p class="demo-ask">{{ if $fr }}Quelle confiance mérite l’étiquette « négatif » ?{{ else }}How much trust does the label “negative” deserve?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Titre inventé{{ else }}Invented headline{{ end }}
+      <select data-pick>
+        <option value="0.9,1,0.6">{{ if $fr }}L’action recule moins que prévu{{ else }}Shares fall less than feared{{ end }}</option>
+        <option value="1.1,1.3,-0.9">{{ if $fr }}Des postes supprimés, un profit en hausse{{ else }}Jobs are cut and profit rises{{ end }}</option>
+        <option value="3.2,-1.8,-0.4">{{ if $fr }}Le profit double{{ else }}Profit doubles{{ end }}</option>
+        <option value="-1.4,3,0.1">{{ if $fr }}L’entreprise perd son plus gros client{{ else }}The company loses its biggest client{{ end }}</option>
+        <option value="-1,-1.4,2.8">{{ if $fr }}Les résultats seront publiés jeudi{{ else }}Results will be published on Thursday{{ end }}</option>
+        <option value="">{{ if $fr }}Vos propres notes{{ else }}Your own scores{{ end }}</option>
+      </select></label>
+  </div>
+  <ul class="senti-bars" data-bars></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Note brute, positif :{{ else }}Raw score, positive:{{ end }} <span class="val" data-v0></span><input type="range" data-in="s0" min="-4" max="4" step="0.1" value="0.9"></label>
+    <label>{{ if $fr }}Note brute, négatif :{{ else }}Raw score, negative:{{ end }} <span class="val" data-v1></span><input type="range" data-in="s1" min="-4" max="4" step="0.1" value="1"></label>
+    <label>{{ if $fr }}Note brute, neutre :{{ else }}Raw score, neutral:{{ end }} <span class="val" data-v2></span><input type="range" data-in="s2" min="-4" max="4" step="0.1" value="0.6"></label>
+    <label class="demo-check"><input type="checkbox" data-in="old"> {{ if $fr }}Nommer les notes comme avant le 2 octobre 2026{{ else }}Name the scores as the code did before October 2, 2026{{ end }}</label>
+  </div>
+  <p class="demo-note">{{ if $fr }}FinBERT ne tourne pas ici : les titres et leurs notes brutes sont inventés. Le calcul des pourcentages et le choix de l’étiquette sont ceux du service.{{ else }}FinBERT does not run here: the headlines and their raw scores are invented. The percentages and the label are worked out as the service does it.{{ end }}</p>
+</div>

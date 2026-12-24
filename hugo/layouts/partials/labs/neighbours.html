@@ -1,0 +1,20 @@
+{{- $fr := eq .Lang "fr" -}}
+{{- $films := slice "Titanic" "Alien" "Shrek" "Rocky" "Casablanca" -}}{{- $start := slice 5 1 0 0 0 -}}
+<div class="demo mini" data-lab="neighbours" hidden>
+  <p class="demo-ask">{{ if $fr }}Qui note les films comme vous ?{{ else }}Who rates films like you?{{ end }}</p>
+  <div class="demo-controls">
+    {{- range $i, $film := $films }}
+    <label>{{ $film }}<select data-in="f{{ $i }}">
+      {{- range $v, $text := cond $fr (slice "Pas vu" "1, détesté" "2" "3, correct" "4" "5, adoré") (slice "Not seen" "1, hated it" "2" "3, it was fine" "4" "5, loved it") }}<option value="{{ $v }}"{{ if eq $v (index $start $i) }} selected{{ end }}>{{ $text }}</option>{{ end -}}
+    </select></label>
+    {{- end }}
+    <label class="demo-check wide"><input type="checkbox" data-in="fixed" checked> {{ if $fr }}Passer mes notes sur l’échelle de -1 à 1, comme celles des autres{{ else }}Move my ratings to the -1 to 1 scale, like everyone else’s{{ end }}</label>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <table>
+    <thead><tr><th scope="col">{{ if $fr }}Personne{{ else }}Person{{ end }}</th><th scope="col">{{ if $fr }}Ses notes pour vos films{{ else }}Their ratings of your films{{ end }}</th><th scope="col">{{ if $fr }}Accord{{ else }}Match{{ end }}</th></tr></thead>
+    <tbody data-rows></tbody>
+  </table>
+  <p class="near-tips"><b>{{ if $fr }}Les trois premiers vous proposent :{{ else }}The top three suggest:{{ end }}</b> <span data-tips></span></p>
+  <p class="demo-note">{{ if $fr }}Les films existent, mais les huit personnes et leurs notes sont inventées. L’accord est la somme, film par film, de votre note multipliée par la leur, sur l’échelle de -1 à 1. L’application cherche 20 voisins parmi de vraies notes, ici il y en a trois.{{ else }}The films are real, the eight people and their ratings are invented. The match is the sum, film by film, of your rating times theirs, on the -1 to 1 scale. The app looks for 20 neighbours among real ratings, here there are three.{{ end }}</p>
+</div>

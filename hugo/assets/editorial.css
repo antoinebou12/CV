@@ -504,6 +504,8 @@ html:not(.dark) .blog-site .terminal {
 /* Syntax colours on the dark code surface (Chroma inline styles and highlight.js):
    Monokai's comment grey is 3.8:1 there, and its error style paints shell prompts red on maroon. */
 pre span[style*="color:#75715e"] { color: #a09b82 !important; }
+pre span[style*="color:#f92672"] { color: #ff6f9f !important; }
+pre span[style*="color:#960050"] { color: #f8f8f2 !important; background: none !important; }
 .blog-site .single-post-surface .prose pre :is(.hljs-comment, .hljs-quote, .hljs-section, .hljs-meta),
 .terminal pre :is(.hljs-comment, .hljs-quote, .hljs-section, .hljs-meta) { color: #a09b82 !important; }
 pre span[style*="background-color:#1e0010"] { color: inherit !important; background: none !important; }

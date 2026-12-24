@@ -102,6 +102,12 @@ Then correct the folders in the settings of each program, since the old names ar
 
 Both must use the same name for the same folder, because Deluge tells Radarr where a file is and Radarr takes it at its word. The price is that each program can now see everything under `ROOT`, the other services' settings included. I have not tested this change on this project. Try it with one small file first.
 
+Here is the same film with both arrangements. Pick one, then delete one of the two names and watch the disk.
+
+{{< try "hardlink" >}}
+
+With a link, deleting a file can free nothing at all, because the space comes back only with the last name. If a disk stays full after a cleanup, look for the other name.
+
 ## Watching the machine
 
 Most services only need their folders. A monitoring tool needs to look at the host itself.

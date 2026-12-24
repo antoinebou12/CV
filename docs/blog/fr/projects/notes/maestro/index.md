@@ -1,4 +1,4 @@
-# Maestro : d'une page de partition à un fichier MIDI
+# Maestro : d'une page de partition à un fichier MIDI
 
 > Une application web d'équipe qui lit une partition numérisée avec Audiveris et rend un fichier MIDI, avec mon travail sur les conteneurs, la CI et le serveur.
 
@@ -18,17 +18,17 @@
 
 ## Entendre une partition qu'on ne sait pas jouer
 
-L'image d'une partition est muette. Pour l'entendre, quelqu'un doit lire les notes et les entrer dans un logiciel de musique. Maestro essaie de faire cette lecture à votre place : envoyez un PDF, un PNG ou un JPG, indiquez la vitesse voulue et récupérez un fichier MIDI, soit une liste de notes et de durées que les logiciels de musique savent jouer.
+L'image d'une partition est muette. Pour l'entendre, quelqu'un doit lire les notes et les entrer dans un logiciel de musique. Maestro essaie de faire cette lecture à votre place : envoyez un PDF, un PNG ou un JPG, indiquez la vitesse voulue et récupérez un fichier MIDI, soit une liste de notes et de durées que les logiciels de musique savent jouer.
 
 Il s'adresse à un musicien ou à un étudiant qui a une page imprimée ou numérisée et pas envie de la retaper. Le plus difficile est la reconnaissance optique de la musique, la lecture des symboles dans une image. Le projet ne l'invente pas. Il appelle [Audiveris](https://github.com/Audiveris/audiveris), un moteur libre existant, et construit une application web autour.
 
-![Page web de Maestro : une zone où déposer une partition, et des options de tempo et de mesure](https://antoineboucher.info/CV/blog/projects/notes/maestro/images/app.webp "L'application : on dépose une partition, on choisit le tempo, on reçoit un fichier MIDI.")
+![Page web de Maestro : une zone où déposer une partition, et des options de tempo et de mesure](https://antoineboucher.info/CV/blog/projects/notes/maestro/images/app.webp "L'application : on dépose une partition, on choisit le tempo, on reçoit un fichier MIDI.")
 
 ## Qui a fait quoi
 
 Maestro est né comme projet de fin d'études à l'ÉTS, dans le [dépôt de l'équipe](https://github.com/MaestroETS/PFE008), par JereDacosta, Alfech, CharliePoncsak, PrimePhil et XJeanson. Cette page décrit leur application.
 
-Mon fork ajoute des commits d'août 2024 : des images de conteneur séparées pour l'interface et le serveur, un fichier Compose, un flux d'intégration continue (CI) et des changements au contrôleur de téléversement, à ses tests, au script MIDI, au client web et au guide du serveur.
+Mon fork ajoute des commits d'août 2024 : des images de conteneur séparées pour l'interface et le serveur, un fichier Compose et un flux d'intégration continue (CI). Il apporte aussi des changements au contrôleur de téléversement, à ses tests, au script MIDI, au client web et au guide du serveur.
 
 ## De l'image aux notes
 
@@ -78,7 +78,7 @@ Path filePath = FileUtil.saveFile(fileExtension, multipartFile, "In");
 ```
 
 - Lignes 1-5 : Les fichiers de plus de 10 Mo sont refusés avant tout travail lourd.
-- Lignes 7-11 : Le type est lu dans les premiers octets du fichier : renommer un fichier ne trompe pas la vérification.
+- Lignes 7-11 : Le type est lu dans les premiers octets du fichier : renommer un fichier ne trompe pas la vérification.
 - Lignes 13-15 : Le fichier est sauvegardé sous un nom aléatoire de huit caractères, pour éviter les collisions.
 
 ## Le tempo sans écraser le compositeur
@@ -112,16 +112,16 @@ def apply_custom_tempos(score, custom_tempos):
 ```
 
 - Lignes 1-5 : Insère un tempo dans une mesure d'un instrument, sauf s'il y en a déjà un.
-- Lignes 7-12 : La page envoie une liste JSON ; une liste brisée arrête le script.
+- Lignes 7-12 : La page envoie une liste JSON ; une liste brisée arrête le script.
 - Lignes 14-21 : Chaque entrée est une mesure et une vitesse en battements par minute, appliquée à toutes les parties.
 
 ## Ce que le lecteur comprend d'une vraie ligne
 
 L'équipe a dessiné dix petites partitions pour mettre le lecteur à l'épreuve. Voici la première ligne de la cinquième, qui porte sur la vitesse.
 
-![Quatre mesures de musique sur deux portées, marquées dans l'ordre : croche pointée égale 200, croche pointée égale noire, Swing, Allegretto](https://antoineboucher.info/CV/blog/projects/notes/maestro/images/test-score.webp "La première ligne de la partition d'essai 05 de l'équipe.")
+![Quatre mesures de musique sur deux portées, marquées dans l'ordre : croche pointée égale 200, croche pointée égale noire, Swing, Allegretto](https://antoineboucher.info/CV/blog/projects/notes/maestro/images/test-score.webp "La première ligne de la partition d'essai 05 de l'équipe.")
 
-Le dépôt garde aussi ce qu'Audiveris y a lu. Le script cherche ensuite une vitesse dans ce texte : un nombre après un signe égal, ou un mot italien qu'il connaît.
+Le dépôt garde aussi ce qu'Audiveris y a lu. Le script cherche ensuite une vitesse dans ce texte : un nombre après un signe égal, ou un mot italien qu'il connaît.
 
 | Imprimé | Ce qu'Audiveris a noté | Vitesse retenue par le script |
 | --- | --- | --- |
@@ -134,20 +134,20 @@ La première rangée cache une erreur facile à manquer. La petite note devant l
 
 ## Où en est le fork {#limits}
 
-J'ai vérifié en lisant le code ; je ne l'ai ni assemblé ni lancé.
+J'ai vérifié en lisant le code ; je ne l'ai ni assemblé ni lancé.
 
-- Dans son état actuel, mon fork ne compile pas : le contrôleur appelle `getFileAsResource` comme une méthode statique, ce qu'elle n'est pas.
-- Le script MIDI appelle une fonction, `mxl_to_midi`, retirée pendant mon nettoyage : la conversion s'arrêterait là.
+- Dans son état actuel, mon fork ne compile pas : le contrôleur appelle `getFileAsResource` comme une méthode statique, ce qu'elle n'est pas.
+- Le script MIDI appelle une fonction, `mxl_to_midi`, retirée pendant mon nettoyage : la conversion s'arrêterait là.
 - Le fichier Compose monte le dossier local `backend` par-dessus celui assemblé dans l'image, ce qui masque le résultat.
 - Le dépôt original de l'équipe n'a pas les deux premiers changements. Commencez par là.
 
-D'autres limites touchent les deux :
+D'autres limites touchent les deux :
 
 - Le serveur construit des commandes du système avec des valeurs envoyées par le navigateur et accepte les requêtes de n'importe quelle page web. Gardez-le sur votre ordinateur et ne l'exposez jamais à l'Internet.
-- Les fichiers temporaires sont supprimés avec des chemins à la Windows : ils restent sur Linux.
+- Les fichiers temporaires sont supprimés avec des chemins à la Windows : ils restent sur Linux.
 - La page attend les erreurs en JSON, mais le serveur répond en texte brut.
 - L'option de forcer les tempos du formulaire n'est pas utilisée par le script.
-- La reconnaissance dépend de la numérisation. Une page croche ou manuscrite peut donner de fausses notes : écoutez avant de faire confiance.
+- La reconnaissance dépend de la numérisation. Une page croche ou manuscrite peut donner de fausses notes : écoutez avant de faire confiance.
 
 ## Essayer l'original
 
@@ -168,7 +168,7 @@ Ouvrez ensuite `http://localhost:3000`. Les adresses ci-dessus gardent les deux 
 | Internet pendant l'assemblage | Télécharger ces outils |
 | Ports 3000 et 8080 | Page web et serveur |
 
-Aucun compte ni aucune clé n'est nécessaire. La licence est l'AGPL : si vous modifiez le programme et l'offrez à d'autres par un réseau, vous devez partager votre code source.
+Aucun compte ni aucune clé n'est nécessaire. La licence est l'AGPL : si vous modifiez le programme et l'offrez à d'autres par un réseau, vous devez partager votre code source.
 
 ## Sources {#sources}
 

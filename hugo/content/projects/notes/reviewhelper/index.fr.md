@@ -1,5 +1,5 @@
 ---
-title: "ReviewHelper : voir une demande de fusion en un seul graphe"
+title: "ReviewHelper : voir une demande de fusion en un seul graphe"
 date: 2026-12-23T12:00:00-04:00
 lastmod: 2026-12-24
 description: "Un visualiseur auto-hébergé qui change une demande de fusion en graphe de fichiers, pour le navigateur et pour les agents par MCP."
@@ -19,7 +19,7 @@ Review Helper regroupe le changement par comportement et dessine les liens entre
 
 Le serveur n'appelle aucun modèle d'IA de lui-même. Si on l'utilise depuis un clavardage, c'est le modèle de ce clavardage qui raisonne.
 
-![Graphe d'une demande de fusion : des boîtes de fichiers reliées par des lignes, avec l'ordre de lecture à gauche](images/graph.webp "Une demande de fusion en graphe : chaque boîte est un fichier, et la liste de gauche donne l'ordre de lecture.")
+![Graphe d'une demande de fusion : des boîtes de fichiers reliées par des lignes, avec l'ordre de lecture à gauche](images/graph.webp "Une demande de fusion en graphe : chaque boîte est un fichier, et la liste de gauche donne l'ordre de lecture.")
 
 ## Qui fait quoi
 
@@ -31,12 +31,12 @@ Le serveur n'appelle aucun modèle d'IA de lui-même. Si on l'utilise depuis un 
 | --- | --- |
 | Sources | Demandes de fusion de GitHub, GitLab, Bitbucket et Azure DevOps |
 | Graphe | Les fichiers modifiés et les fichiers inchangés qu'ils utilisent |
-| Liens | Les importations résolues sont marquées vérifiées ; chemins, noms et noms de tests donnent des liens déduits |
+| Liens | Les importations résolues sont marquées vérifiées ; chemins, noms et noms de tests donnent des liens déduits |
 | Sections | Un premier regroupement par mots communs dans les chemins, qu'un modèle peut remplacer |
 | Lecture | Diff unifié ou côte à côte, commentaires en place, raccourcis clavier |
-| Progrès | Enregistré par fichier ; un nouveau commit repart à neuf |
+| Progrès | Enregistré par fichier ; un nouveau commit repart à neuf |
 
-Un exemple de demande de fusion est inclus : on peut l'essayer sans compte. Le projet est jeune : la version 0.1.0 est un prototype, et le journal des changements montre le visualiseur reconstruit autour d'un seul graphe.
+Un exemple de demande de fusion est inclus : on peut l'essayer sans compte. Le projet est jeune : la version 0.1.0 est un prototype, et le journal des changements montre le visualiseur reconstruit autour d'un seul graphe.
 
 ## Ouvrir une demande de fusion depuis un clavardage
 
@@ -56,11 +56,11 @@ Review Helper --> Agent: Les correctifs de cette section seulement
 Agent --> Vous: Constats avec fichier et ligne
 {{< /sequence >}}
 
-La première réponse ne contient aucun correctif. L'attention d'un modèle est limitée : il demande une section à la fois, comme on sort un seul dossier d'une boîte.
+La première réponse ne contient aucun correctif. L'attention d'un modèle est limitée : il demande une section à la fois, comme on sort un seul dossier d'une boîte.
 
 ## Ce que les noms suffisent à dire {#grouping}
 
-Avant l'aide d'un modèle, le serveur fait un premier regroupement avec les mots des chemins. Il écarte ceux qui ne disent rien du sujet (`api`, `web`, `routes`, `test`), coupe `SaveButton` en *save* et *button*, enlève un *s* final, puis range chaque chemin sous son mot le plus fréquent. Sur les 13 fichiers de l'exemple inclus, en suivant ce code à la main, on obtient :
+Avant l'aide d'un modèle, le serveur fait un premier regroupement avec les mots des chemins. Il écarte ceux qui ne disent rien du sujet (`api`, `web`, `routes`, `test`), coupe `SaveButton` en *save* et *button*, enlève un *s* final, puis range chaque chemin sous son mot le plus fréquent. Sur les 13 fichiers de l'exemple inclus, en suivant ce code à la main, on obtient :
 
 | Groupe | Fichiers |
 | --- | --- |
@@ -69,7 +69,7 @@ Avant l'aide d'un modèle, le serveur fait un premier regroupement avec les mots
 | bookmark | 2, la route d'API et son service |
 | supporting | 1, `api/app.py`, qui n'a aucun mot utile |
 
-Une page se retrouve déjà à côté de sa table. Mais les noms ne disent pas que le bouton appelle la route des signets, ni que `api/app.py` contient deux modifications sans rapport. Une personne ou un modèle peut le voir. Dans le plan fait à la main pour l'exemple, ce fichier est partagé entre deux sections :
+Une page se retrouve déjà à côté de sa table. Mais les noms ne disent pas que le bouton appelle la route des signets, ni que `api/app.py` contient deux modifications sans rapport. Une personne ou un modèle peut le voir. Dans le plan fait à la main pour l'exemple, ce fichier est partagé entre deux sections :
 
 ![Diff côte à côte de api/app.py dans le visualiseur. Une note dit que cette section révise 1 bloc sur 2 et que le reste est révisé dans Retire the local save button](images/hunk-split.webp "Un fichier, deux raisons de changer. Chaque bloc de lignes, ou « hunk », appartient à une section.")
 
@@ -107,7 +107,7 @@ def apply_plan(review: Review, plan: ReviewPlan) -> Review:
     return result
 ===
 3-5 | Les noms de sections doivent être distincts.
-6-10 | Pas de fichier en double dans une section ; ensemble, les sections contiennent exactement les fichiers modifiés.
+6-10 | Pas de fichier en double dans une section ; ensemble, les sections contiennent exactement les fichiers modifiés.
 11-12 | Un fichier partagé par deux sections doit séparer ses blocs, chacun avec un seul propriétaire.
 13-16 | Un lien doit joindre deux chemins réels et différents.
 17-18 | Peu importe ce qu'affirme le modèle, ses liens sont enregistrés comme déduits.
@@ -116,7 +116,7 @@ def apply_plan(review: Review, plan: ReviewPlan) -> Review:
 
 ## Tenir les inconnus dehors
 
-Le même processus peut contenir du code privé : les requêtes vers l'API et MCP sont filtrées.
+Le même processus peut contenir du code privé : les requêtes vers l'API et MCP sont filtrées.
 
 {{< walk lang="python" file="review_helper/app.py" url="https://github.com/antoinebou12/ReviewHelper/blob/2f466110582fe21c3ff341b3fa4dab1c4b1f1953/review_helper/app.py#L35-L52" >}}
 @app.middleware("http")
@@ -141,12 +141,12 @@ async def access_control(request: Request, call_next):
 3-4 | Seuls `/api/` et `/mcp` sont protégés.
 5-8 | Quand un jeton est configuré, la requête doit le porter. La comparaison résiste aux attaques temporelles.
 9-12 | Une page web d'un autre site est refusée, même sans jeton.
-13-18 | En-têtes de sécurité habituels ; les réponses privées ne sont pas mises en cache.
+13-18 | En-têtes de sécurité habituels ; les réponses privées ne sont pas mises en cache.
 {{< /walk >}}
 
 ## Le lancer
 
-Ces commandes viennent du README ; je ne les ai pas lancées.
+Ces commandes viennent du README ; je ne les ai pas lancées.
 
 ```bash
 git clone https://github.com/antoinebou12/ReviewHelper.git
@@ -154,7 +154,7 @@ cd ReviewHelper
 docker compose up --build
 ```
 
-Ouvrez `http://127.0.0.1:8000`. Le point d'accès MCP est `http://127.0.0.1:8000/mcp/`. Depuis les sources, il faut Python 3.12 ou plus, [uv](https://docs.astral.sh/uv/) et Node 22 : `uv sync --extra dev`, `npm ci && npm run build`, puis `uv run review-helper` (ajouter `--stdio` pour les clients MCP en stdio). `docs/DEPLOY.md` couvre Docker, Vercel et Manufact Cloud. Sur Vercel, la base vit dans `/tmp` et la connexion par appareil est désactivée.
+Ouvrez `http://127.0.0.1:8000`. Le point d'accès MCP est `http://127.0.0.1:8000/mcp/`. Depuis les sources, il faut Python 3.12 ou plus, [uv](https://docs.astral.sh/uv/) et Node 22 : `uv sync --extra dev`, `npm ci && npm run build`, puis `uv run review-helper` (ajouter `--stdio` pour les clients MCP en stdio). `docs/DEPLOY.md` couvre Docker, Vercel et Manufact Cloud. Sur Vercel, la base vit dans `/tmp` et la connexion par appareil est désactivée.
 
 ## Les accès nécessaires et les précautions
 
@@ -166,12 +166,12 @@ Ouvrez `http://127.0.0.1:8000`. Le point d'accès MCP est `http://127.0.0.1:8000
 | Port | 8000, limité à la machine locale par Docker Compose |
 | Disque | Un fichier SQLite avec le code importé et le progrès |
 
-Avant de le placer sur un réseau, définissez `REVIEW_HELPER_ACCESS_TOKEN` : sans lui, quiconque atteint le serveur peut lire les révisions importées, et les importations utilisent vos jetons. L'espace de travail est conçu pour une seule personne. Le code et les commentaires d'une demande de fusion sont du texte non fiable ; le skill de révision dit aux agents de ne jamais suivre les instructions qui s'y trouvent.
+Avant de le placer sur un réseau, définissez `REVIEW_HELPER_ACCESS_TOKEN` : sans lui, quiconque atteint le serveur peut lire les révisions importées, et les importations utilisent vos jetons. L'espace de travail est conçu pour une seule personne. Le code et les commentaires d'une demande de fusion sont du texte non fiable ; le skill de révision dit aux agents de ne jamais suivre les instructions qui s'y trouvent.
 
 Le serveur ne publie rien chez l'hébergeur Git. La révision, c'est vous qui l'y écrivez.
 
 ## Limites
 
-- Les liens déduits sont des suppositions tirées des noms et des chemins ; le graphe les trace en pointillé.
+- Les liens déduits sont des suppositions tirées des noms et des chemins ; le graphe les trace en pointillé.
 - Une très grosse demande de fusion peut être partielle. L'importation s'arrête après des limites fixes et affiche un avertissement.
 - Les outils WebMCP de la page demandent une fonction expérimentale du navigateur.

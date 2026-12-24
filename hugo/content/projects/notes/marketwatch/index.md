@@ -97,6 +97,14 @@ return self._submit(
 24-27 | Sends the finished order to the trading address and returns the status it gives back.
 {{< /walk >}}
 
+### Limit or stop?
+
+Those two words are easy to mix up. Keep the same price, switch from one to the other, and move the share.
+
+{{< try "stockorder" >}}
+
+For a purchase, a limit waits for the share to fall to your price, and a stop waits for it to climb there. In the message the two orders differ by one word. Mix them up and you buy at the wrong moment.
+
 ## What comes back
 
 A page made for people gives back text made for people, and the library passes most of it on as it is. `get_price("AAPL")` returns the sentence `AAPL : $137.00`, not the number 137. The two strategy notebooks in the repository need a regular expression to dig the number out again.
@@ -111,7 +119,7 @@ A line of the portfolio looks like this, with the example written in the code:
 
 You can check it by hand: 200 × 160.25 = 32,050. A script has to remove the word, the dollar sign and the comma first. A client meant for scripts serves its callers better by returning a number.
 
-Two mistakes are easy to meet. The `portfolio_allocation` list always comes back empty, because the code clears the variable just before reading it. And the notebooks call `short_sell` and `cover_short`, while the library names them `short` and `cover`.
+Three mistakes are easy to meet. The `portfolio_allocation` list always comes back empty, because the code clears the variable just before reading it. And the notebooks call `short_sell` and `cover_short`, while the library names them `short` and `cover`. The third is the worst, because nothing fails: on `MarketWatchGame`, `game.buy("AAPL", 100, "limit", price=130)` sends a market order. The class passes the word "limit" where `buy()` expects the duration, so the order type stays at its default and the price is dropped.
 
 ## Install and run
 

@@ -38,6 +38,12 @@ The panel is in the 3D viewport sidebar, under the **Cloud** tab.
 
 A bucket has no real folders. A name such as `props/chairs/oak.obj` is one long key, and the add-on splits it on `/` to build the tree you see.
 
+Open `chairs/` below, delete its two files, and go back up one folder. Or add a line such as `lamps/desk/red.obj`.
+
+{{< try "prefix" >}}
+
+A folder is only the beginning that several names share. When the last of those names goes, so does the folder.
+
 {{< sequence title="Refreshing and importing" >}}
 actors: You | Panel | Storage client | Bucket
 You -> Panel: Refresh File List

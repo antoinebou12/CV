@@ -130,7 +130,13 @@ TMD -> NumPy array: Reads or copies the heights
 
 *Diagram: Every feature starts from the same height grid, so the file format is handled in one place.*
 
-Besides reading, the package draws heat maps, profiles and 3D surfaces; derives normal, displacement and ambient occlusion maps; writes STL, OBJ, PLY, glTF and USD meshes; applies a surface to a template model at its real scale; and looks for pits, peaks and scratches.
+Besides reading, the package can:
+
+- draw heat maps, profiles and 3D surfaces
+- derive normal, displacement and ambient occlusion maps
+- write STL, OBJ, PLY, glTF and USD meshes
+- apply a surface to a template model at its real scale
+- look for pits, peaks and scratches
 
 ![Matplotlib 3D surface of a 200 by 200 height map with normalised heights](https://antoineboucher.info/CV/blog/projects/notes/truemapdata/images/readme-3d-surface.png "README example: a 3D surface of a 200 × 200 height map with normalised heights.")
 

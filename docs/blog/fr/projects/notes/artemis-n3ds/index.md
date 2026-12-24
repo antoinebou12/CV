@@ -1,6 +1,6 @@
-# Artemis-N3DS : diffuser ses jeux PC sur une Nintendo 3DS
+# Artemis-N3DS : diffuser ses jeux PC sur une Nintendo 3DS
 
-> Un client de diffusion de jeux pour la famille 3DS : la vidéo en haut, les commandes tactiles, les réglages et les mesures sur l'écran du bas.
+> Un client de diffusion de jeux pour la famille 3DS : la vidéo en haut, les commandes tactiles, les réglages et les mesures sur l'écran du bas.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/artemis-n3ds/
 - Langue: fr
@@ -20,13 +20,13 @@
 
 Votre PC exécute le jeu et encode chaque image en vidéo H.264. La 3DS la décode, l'affiche et renvoie vos commandes. Une petite portable peut ainsi jouer, à sa taille, à des jeux qu'elle ne pourrait jamais exécuter.
 
-La 3DS ajoute deux particularités. Elle a un second écran, tactile, sous l'image. Et toute la machine est modeste : une New 3DS peut décoder la vidéo avec son matériel, alors que les anciens modèles le font avec le processeur, à beaucoup moins d'images par seconde.
+La 3DS ajoute deux particularités. Elle a un second écran, tactile, sous l'image. Et toute la machine est modeste : une New 3DS peut décoder la vidéo avec son matériel, alors que les anciens modèles le font avec le processeur, à beaucoup moins d'images par seconde.
 
 ## Trois couches de travail, et la mienne par-dessus
 
 - [Moonlight Embedded](https://github.com/moonlight-stream/moonlight-embedded) et moonlight-common-c fournissent le protocole de diffusion et le client.
-- [moonlight-N3DS](https://github.com/zoeyjodon/moonlight-N3DS), de zoeyjodon, l'a amené sur la 3DS : décodage, rendu, commandes tactiles et les vues étirée, agrandie et miroir.
-- Mon fork retravaille l'expérience autour de ça : un menu graphique pour les hôtes et les réglages, la recherche des hôtes sur le réseau, des profils de diffusion gardés par hôte, les modes Fit et Fill, un menu de raccourcis Windows et macOS à la place de la vue miroir, une page de performance avec export CSV, ainsi que des correctifs et des gains de vitesse au décodage et au dessin.
+- [moonlight-N3DS](https://github.com/zoeyjodon/moonlight-N3DS), de zoeyjodon, l'a amené sur la 3DS : décodage, rendu, commandes tactiles et les vues étirée, agrandie et miroir.
+- Mon fork retravaille l'expérience autour de ça : un menu graphique pour les hôtes et les réglages, la recherche des hôtes sur le réseau, des profils de diffusion gardés par hôte, les modes Fit et Fill, un menu de raccourcis Windows et macOS à la place de la vue miroir, une page de performance avec export CSV, ainsi que des correctifs et des gains de vitesse au décodage et au dessin.
 
 ## D'un toucher à une image
 
@@ -53,7 +53,7 @@ Pour trouver un PC sans rien taper, l'application essaie le port de diffusion su
 
 ## Faire entrer une image large dans un petit écran
 
-La diffusion et l'écran ont rarement la même forme. Imaginez une photo large dans un cadre plus étroit. Fit montre toute la photo avec des bandes vides. Fill couvre le cadre et coupe les côtés. Stretch la comprime. Magnify regarde par une fenêtre qu'on peut déplacer.
+La diffusion et l'écran n'ont pas toujours la même forme. Imaginez une photo large dans un cadre plus étroit. Fit montre toute la photo avec des bandes vides. Fill couvre le cadre et coupe les côtés. Stretch la comprime. Magnify regarde par une fenêtre qu'on peut déplacer.
 
 Le rendu fait ça avec des nombres entre 0 et 1 qui disent quelle partie de la vidéo montrer.
 
@@ -92,7 +92,7 @@ case PresentationMode::Magnify: {
 - Lignes 16-19 : Le déplacement va de -1 à 1. La fenêtre ne peut bouger que dans les limites de la partie cachée.
 - Lignes 20-23 : Les quatre bords de la fenêtre, prêts pour la puce graphique.
 
-Avec des nombres, le choix devient concret. L'écran du haut fait 400 pixels sur 240, un format 5:3. Un PC envoie d'habitude du 16:9, un peu plus large :
+Avec des nombres, le choix devient concret. L'écran du haut fait 400 pixels sur 240, un format 5:3. Les profils 2D fournis demandent au PC cette même forme, et Fit, Fill et Stretch se ressemblent alors. Le choix compte quand vous tapez votre propre taille, comme 640 sur 360. C'est du 16:9, comme la plupart des moniteurs, un peu plus large que l'écran :
 
 | Vue | Ce qu'on voit sur l'écran du haut |
 | --- | --- |
@@ -100,6 +100,10 @@ Avec des nombres, le choix devient concret. L'écran du haut fait 400 pixels sur
 | Fill | Aucune bande, mais environ 3 pour cent de l'image coupés de chaque côté |
 | Stretch | Tout, sans bande, et les gens paraissent environ 7 pour cent plus grands |
 | Magnify au zoom 2 | Un quart de l'image, assez gros pour lire du petit texte, et on glisse pour se déplacer |
+
+Essayez chaque vue, puis changez la taille demandée au PC. Surveillez les coins et le soleil.
+
+Aucune vue ne convient à tous les jeux. Fill va bien pour un film. Fit est plus sûr pour un jeu qui écrit dans les coins.
 
 ## Une image peut être plusieurs messages
 
@@ -145,8 +149,8 @@ for (int iteration = 0; remaining > 0 && iteration < 64; ++iteration) {
 
 - Lignes 1 : Au plus 64 tours, pour que des données abîmées ne coincent pas l'application.
 - Lignes 6-10 : Donner au décodeur ce qui reste et arrêter sur une vraie erreur.
-- Lignes 12-16 : Une image complète est prête : la dessiner et signaler le succès.
-- Lignes 21-27 : Il reste des octets : avancer exactement jusque-là et recommencer.
+- Lignes 12-16 : Une image complète est prête : la dessiner et signaler le succès.
+- Lignes 21-27 : Il reste des octets : avancer exactement jusque-là et recommencer.
 - Lignes 29-32 : Tout a été lu sans produire d'image, ce qui est normal pour des réglages.
 
 ## Installer et compiler
@@ -161,7 +165,7 @@ docker run --rm -it -v .:/moonlight-N3DS -w /moonlight-N3DS moonlight-n3ds:lates
 make
 ```
 
-Le code de géométrie ne dépend pas de la console ; des tests sommaires le vérifient sur ordinateur.
+Le code de géométrie ne dépend pas de la console ; des tests sommaires le vérifient sur ordinateur.
 
 ## Les accès demandés
 

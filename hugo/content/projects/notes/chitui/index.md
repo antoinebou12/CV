@@ -29,7 +29,7 @@ The rest of this page says which of the two it is talking about.
 | Area | `master` | `changes` |
 | --- | --- | --- |
 | Sign in | None | Accounts with admin and user roles, admin page |
-| Print control | Start | Start, pause, resume, stop, and a waiting queue |
+| Print control | Start | Start, pause, resume, stop, and a waiting queue (through the web API only) |
 | Finding printers | Broadcast at start | Per network interface, LAN scan, add by address |
 | Camera | None | Passes the video of camera-equipped models through |
 | Extra | | Scheduled jobs, database backups, API description page, `.goo` file viewer |
@@ -138,6 +138,8 @@ def _start_next(pid: str):
 16-22 | Called when the printer goes from printing to idle, it starts the oldest waiting file.
 {{< /walk >}}
 
+The Print button on the page does not use this queue: it sends the start order right away, even if the printer is busy. Only the web API can queue a file, with `"queue": true` in the request to `/api/printer/<id>/print`.
+
 The queue lives in memory, so restarting ChitUI empties it. A resin printer also needs a person between jobs, to remove the part and check the tank. I would not queue prints without standing next to the machine.
 
 The code decides that a print is finished with one test: the last report said "printing" and this one says "idle".
@@ -145,6 +147,12 @@ The code decides that a print is finished with one test: the last report said "p
 {{< diagram "queue" "Only the direct step from printing to idle moves the queue." >}}
 
 That short test has two surprises, as I read it. If the printer goes straight from printing to idle when you stop a print by hand, the next file starts, which is probably not what you wanted. And if it reports any other state in between, or if you stop from a pause, the queue stays still until you act.
+
+Try it. The vase is printing and two files wait behind it. Stop the vase, start over, then stop it during a pause.
+
+{{< try "printqueue" >}}
+
+The queue never knows why a print ended. It only compares the last two reports, which is why stopping one part can launch the next.
 
 ## Run it
 

@@ -38,6 +38,10 @@ The total of the exponentials is 10.71, and 7.39 / 10.71 is 0.69. The article is
 
 That score says how sure the model is about its label. It does not say how much a price will move. A sentiment label is not investment advice.
 
+Try the first two headlines below, then push the sliders until the label changes. Tick the box last: it brings back an old mistake of this project.
+
+Two labels can look the same and rest on very different numbers. That is why the service stores all three probabilities next to the label.
+
 [app/core/services/metrics.py](https://github.com/AlgoETS/AINewsTracker/blob/74a8366f5c19e352277a74381559e310e9cf959c/app/core/services/metrics.py#L107-L128)
 
 ```python

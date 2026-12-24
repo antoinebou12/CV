@@ -1,4 +1,4 @@
-# WearMachine : un banc qui use des échantillons de façon mesurée
+# WearMachine : un banc qui use des échantillons de façon mesurée
 
 > Fichiers CAO, code Arduino et guide de câblage d'un petit banc qui frotte des échantillons sur du papier abrasif pour numériser et mesurer leur usure.
 
@@ -22,13 +22,13 @@ Frottez dix échantillons à la main sur du papier abrasif et vous obtiendrez di
 
 Ce banc s'en charge. Un moteur pas à pas traîne un chariot lesté en va-et-vient sur du papier abrasif. À des distances fixées, on retire l'échantillon et on numérise sa surface avec un capteur GelSight, qui en enregistre le relief. On obtient une suite de cartes de hauteur et de normales de la même zone à mesure qu'elle s'use. Ces mesures appuient ma recherche de maîtrise sur l'usure.
 
-![Le banc : une masse cylindrique brillante sur un support vert, dans un chariot étroit posé sur deux rails de bois au-dessus d'une feuille de papier abrasif brun](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/images/rig-photo.webp "Le banc assemblé. La masse presse le chariot sur le papier abrasif, les rails le gardent droit.")
+![Le banc : une masse cylindrique brillante sur un support vert, dans un chariot étroit posé sur deux rails de bois au-dessus d'une feuille de papier abrasif brun](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/images/rig-photo.webp "Le banc assemblé. La masse presse le chariot sur le papier abrasif, les rails le gardent droit.")
 
-Il s'adresse à qui veut reconstruire ou adapter le banc : pour étudier l'usure ou le frottement, ou pour comparer une simulation à quelque chose de réel.
+Il s'adresse à qui veut reconstruire ou adapter le banc : pour étudier l'usure ou le frottement, ou pour comparer une simulation à quelque chose de réel.
 
 ## Quatre dépôts, une question
 
-Comment une surface change-t-elle quand quelque chose glisse dessus ? Je l'aborde sous quatre angles.
+Comment une surface change-t-elle quand quelque chose glisse dessus ? Je l'aborde sous quatre angles.
 
 *Schéma : La flèche pleine représente des données qui existent. Les flèches pointillées comparent des approches, sans lien logiciel.*
 
@@ -48,7 +48,7 @@ Comment une surface change-t-elle quand quelque chose glisse dessus ? Je l'abord
 | `firmware/` | le programme Arduino et le premier croquis d'essai |
 | `docs/` | un guide de montage en français (LaTeX et PDF), un schéma de câblage et des photos |
 
-La station GelSight est un produit commercial : ces fichiers ne servent pas à la construire.
+La station GelSight est un produit commercial : ces fichiers ne servent pas à la construire.
 
 ## Un essai du début à la fin
 
@@ -67,17 +67,17 @@ Vous -> GelSight: Numérise de nouveau l'échantillon
 Vous -> Vous: Note la distance totale et recommence
 ```
 
-À la fin, toutes les numérisations d'un échantillon sont alignées sur la première : un pixel désigne alors le même point de la surface du début à la fin. Le jeu de données va jusqu'à 8000 mm de glissement.
+À la fin, toutes les numérisations d'un échantillon sont alignées sur la première : un pixel désigne alors le même point de la surface du début à la fin. Le jeu de données va jusqu'à 8000 mm de glissement.
 
 ## À quoi ressemble l'usure
 
 ![Un échantillon carré gris avec de longues rayures pâles horizontales, serrées le long des bords du haut et du bas, et un coin ébréché](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/images/worn-sample.webp "Un échantillon après glissement. Toutes les rayures suivent le mouvement du chariot, et les bords en ont reçu plus que le milieu.")
 
-![Quatre cartes de relief colorées de la même zone : la première montre une texture fine et désordonnée, les trois suivantes des crêtes horizontales qui apparaissent au milieu](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/images/normals-scans.webp "La même zone à la 1re, 3e, 5e et 8e numérisation, de gauche à droite puis de haut en bas.")
+![Quatre cartes de relief colorées de la même zone : la première montre une texture fine et désordonnée, les trois suivantes des crêtes horizontales qui apparaissent au milieu](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/images/normals-scans.webp "La même zone à la 1re, 3e, 5e et 8e numérisation, de gauche à droite puis de haut en bas.")
 
-Ces quatre images sont des cartes de normales. Chaque couleur dit vers où regarde ce petit bout de surface : une zone plate est uniforme, et une rayure se voit comme une ligne claire et une ligne sombre côte à côte. Sur la première numérisation, on ne voit que la texture d'origine. À la troisième, des lignes traversent le milieu dans le sens du glissement. À la huitième, elles forment une large bande, alors que le relief autour est encore celui du départ. C'est pour cela que les numérisations doivent être alignées : sinon, on ne distinguerait pas une nouvelle rayure d'une ancienne qui s'est déplacée.
+Ces quatre images sont des cartes de normales. Chaque couleur dit vers où regarde ce petit bout de surface : une zone plate est uniforme, et une rayure se voit comme une ligne claire et une ligne sombre côte à côte. Sur la première numérisation, on ne voit que la texture d'origine. À la troisième, des lignes traversent le milieu dans le sens du glissement. À la huitième, elles forment une large bande, alors que le relief autour est encore celui du départ. C'est pour cela que les numérisations doivent être alignées : sinon, on ne distinguerait pas une nouvelle rayure d'une ancienne qui s'est déplacée.
 
-L'appui est plus doux que les marques le laissent croire. Une masse de 100 g pèse environ 1 N, et les échantillons du jeu de données font 50 sur 40 mm. Répartie sur cette surface, elle exerce à peu près 490 Pa, la pression au fond d'un verre qui contient 5 cm d'eau. C'est la distance qui fait le travail : 8000 mm, ce sont 40 allers-retours d'une course de 100 mm.
+L'appui est plus doux que les marques le laissent croire. Une masse de 100 g pèse environ 1 N, et les échantillons du jeu de données font 50 sur 40 mm. Répartie sur cette surface, elle exerce à peu près 490 Pa, la pression au fond d'un verre qui contient 5 cm d'eau. C'est la distance qui fait le travail : 8000 mm, ce sont 40 allers-retours d'une course de 100 mm.
 
 ## Comment le mouvement est câblé
 
@@ -116,7 +116,7 @@ void runTest(float distanceMm) {
 }
 ```
 
-- Lignes 2-3 : Affiche ce que fera l'essai avant tout mouvement : une faute de frappe se voit.
+- Lignes 2-3 : Affiche ce que fera l'essai avant tout mouvement : une faute de frappe se voit.
 - Lignes 5 : Le nombre d'allers-retours complets.
 - Lignes 6 : Le reste est coupé en deux, moitié à l'aller et moitié au retour.
 - Lignes 8 : Un tour de boucle de plus traite ce trajet plus court.
@@ -128,7 +128,7 @@ Avec une course de 100 mm, `run 450` donne deux allers-retours complets (400 mm)
 
 ## Vue 3D des pièces {#model}
 
-La visionneuse charge les fichiers STL du dépôt, convertis en un seul GLB pour le navigateur. Faites glisser pour tourner, faites défiler ou pincez pour zoomer. Les pièces du rail sont en bleu, les porte-poids en orange, les porte-échantillons GelSight en vert. Les pièces sont posées à plat, pas assemblées. L'écrou T8 est laissé de côté : c'est une pièce du commerce, et son STL pèse à lui seul 6,7 Mo.
+La visionneuse charge les fichiers STL du dépôt, convertis en un seul GLB pour le navigateur. Faites glisser pour tourner, faites défiler ou pincez pour zoomer. Les pièces du rail sont en bleu, les porte-poids en orange, les porte-échantillons GelSight en vert. Les pièces sont posées à plat, pas assemblées. L'écrou T8 est laissé de côté : c'est une pièce du commerce, et son STL pèse à lui seul 6,7 Mo.
 
 Les dimensions sont celles des boîtes englobantes des STL, en millimètres.
 
@@ -150,7 +150,7 @@ Les dimensions sont celles des boîtes englobantes des STL, en millimètres.
 
 Ces vues sont recadrées des planches de `Picture/`.
 
-![Dessin isométrique du cadre assemblé : deux rails, une traverse percée de cinq trous de taille croissante et des pattes d'angle arrondies](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/images/assembly-iso.png "`Picture/Assembly.png` : les deux rails, le chariot à cinq ouvertures et les pattes d'angle. Daté de mars 2025, échelle 1:8.")
+![Dessin isométrique du cadre assemblé : deux rails, une traverse percée de cinq trous de taille croissante et des pattes d'angle arrondies](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/images/assembly-iso.png "`Picture/Assembly.png` : les deux rails, le chariot à cinq ouvertures et les pattes d'angle. Daté de mars 2025, échelle 1:8.")
 
 ![Vue de dessus du cadre assemblé avec la traverse et ses cinq trous](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/images/assembly-top.png "Vue de dessus du même assemblage.")
 
@@ -162,13 +162,13 @@ Ces vues sont recadrées des planches de `Picture/`.
 
 ## Construire et lancer {#installation}
 
-Ces étapes viennent du README ; je ne les ai pas relancées pour cette page.
+Ces étapes viennent du README ; je ne les ai pas relancées pour cette page.
 
 1. Découpez les pièces plates du cadre et du chariot dans une plaque de 6 mm (MDF ou contreplaqué) avec les fichiers DXF. Les rails dépassent la plupart des plateaux d'imprimante.
 2. Imprimez les petites pièces en PLA à partir de `Print/`.
 3. Assemblez le cadre, câblez l'Arduino et le pilote comme ci-dessus, puis téléversez `wear_machine.ino` avec l'IDE Arduino.
 4. Réglez `PULSES_PER_REV` et `LEAD_MM` en haut du fichier selon votre pilote et votre vis.
-5. Ouvrez le moniteur série à 115200 bauds avec la fin de ligne « Newline » :
+5. Ouvrez le moniteur série à 115200 bauds avec la fin de ligne « Newline » :
 
 ```text
 stroke 100     length of one pass, mm
@@ -187,7 +187,7 @@ run 150        slide 150 mm
 | Du papier abrasif P40 à P240 et des masses étalons | L'usure elle-même |
 | Une station GelSight Benchtop et son logiciel GSCapture | La numérisation |
 
-Réglez le courant du pilote selon votre moteur et prenez la tension d'alimentation dans les fiches techniques. Gardez les doigts loin du chariot. Le programme ne lit aucun interrupteur de fin de course : il se fie au compte d'impulsions, vérifiez donc à la main que toute la course est libre avant un essai.
+Réglez le courant du pilote selon votre moteur et prenez la tension d'alimentation dans les fiches techniques. Gardez les doigts loin du chariot. Le programme ne lit aucun interrupteur de fin de course : il se fie au compte d'impulsions, vérifiez donc à la main que toute la course est libre avant un essai.
 
 ## Limites {#limits}
 

@@ -1,6 +1,6 @@
-# Suggestions de films : par les goûts et par le sens
+# Suggestions de films : par les goûts et par le sens
 
-> Une petite application web qui propose des films de deux façons : selon les gens qui notent comme vous, ou selon le sens d’un titre.
+> Une petite application web qui propose des films de deux façons : selon les gens qui notent comme vous, ou selon le sens d’un titre.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/film-suggestions/
 - Langue: fr
@@ -13,7 +13,7 @@
 
 ## Pourquoi ce projet
 
-Je l’ai fait en quelques jours, en mai 2024, pour comprendre la **recherche vectorielle**, la technique derrière bien des listes « vous aimerez aussi ». Les films sont un bon sujet, parce qu’on peut juger la réponse soi-même : on sait si une suggestion a du sens.
+Je l’ai fait en quelques jours, en mai 2024, pour comprendre la **recherche vectorielle**, la technique derrière bien des listes « vous aimerez aussi ». Les films sont un bon sujet, parce qu’on peut juger la réponse soi-même : on sait si une suggestion a du sens.
 
 Un **vecteur** est une liste de nombres qui place une chose sur une carte. Deux choses qui se ressemblent tombent près l’une de l’autre. L’application utilise cette idée de deux façons.
 
@@ -25,21 +25,21 @@ Vous dites quels films vous avez aimés ou non. Chaque personne devient un point
 
 Les notes enregistrées, de 1 à 5, passent d’abord sur une échelle de -1 à 1. Un 5 devient 1, un 3 devient 0 et un 1 devient -1. Une mauvaise note compte alors contre un film, et une note tiède ne compte pas.
 
-Voici un tout petit exemple inventé. Vous avez aimé le film A, mais pas le film B :
+Voici un tout petit exemple inventé. Vous avez aimé le film A, mais pas le film B :
 
-| Personne | Film A | Film B | Film C | Proche de vous ? |
+| Personne | Film A | Film B | Film C | Proche de vous ? |
 | --- | --- | --- | --- | --- |
 | Vous | 1 | -1 | pas vu | C’est vous |
 | Personne 1 | 1 | -1 | 1 | Oui, mêmes goûts |
 | Personne 2 | -1 | 1 | -1 | Non, l’inverse |
 
-La personne 1 est d’accord avec vous et a adoré le film C : le film C est proposé. Personne n’a eu à décrire de quoi parlent les films.
+La personne 1 est d’accord avec vous et a adoré le film C : le film C est proposé. Personne n’a eu à décrire de quoi parlent les films.
 
 ### L’erreur qui donnait quand même de belles réponses
 
-Les notes de la base passent à la nouvelle échelle. Les vôtres, non : la page envoie votre 1 à 5 tel quel. Or 1 reste un nombre positif. Détester un film vous rapprochait donc des gens qui l’ont adoré.
+Les notes de la base passent à la nouvelle échelle. Les vôtres, non : la page envoie votre 1 à 5 tel quel. Or 1 reste un nombre positif. Détester un film vous rapprochait donc des gens qui l’ont adoré.
 
-Voici cette recherche refaite sur le fichier public de MovieLens, avec ses 100 000 notes, dans un petit script plutôt que dans l’application. Vous donnez 5 étoiles à *Fargo* et 1 étoile à *Independence Day* :
+Voici cette recherche refaite sur le fichier public de MovieLens, avec ses 100 000 notes, dans un petit script plutôt que dans l’application. Vous donnez 5 étoiles à *Fargo* et 1 étoile à *Independence Day* :
 
 | | Vos notes de 1 à 5, telles quelles | Vos notes sur la nouvelle échelle |
 | --- | --- | --- |
@@ -48,7 +48,11 @@ Voici cette recherche refaite sur le fichier public de MovieLens, avec ses 100 0
 | Suggestion 2 | *Return of the Jedi* | *Pulp Fiction* |
 | Suggestion 3 | *Contact* | *The Godfather* |
 
-Les deux colonnes proposent des films crédibles : rien à l’écran ne trahit l’erreur. On la voit seulement en regardant qui sont les 20 personnes. La correction consiste à passer vos notes à la même échelle avant de chercher.
+Les deux colonnes proposent des films crédibles : rien à l’écran ne trahit l’erreur. On la voit seulement en regardant qui sont les 20 personnes. La correction consiste à passer vos notes à la même échelle avant de chercher.
+
+La même erreur tient dans un groupe de huit personnes. Vous avez adoré *Titanic* et détesté *Alien*. Regardez qui arrive en tête, puis décochez la case.
+
+Le calcul est juste dans les deux cas. Seul le sens du 1 change : « j’ai détesté » devient « un point de plus ».
 
 ## Deuxième façon : des titres au sens proche
 
@@ -62,7 +66,7 @@ Vous -> Application: Un titre ou quelques mots
 Application -> Application: Enlève la ponctuation et les petits mots
 Application -> Modèle de langage: Les mots qui restent
 Modèle de langage --> Application: 384 nombres
-Application -> Base vectorielle: Qu’y a-t-il près de ce point ?
+Application -> Base vectorielle: Qu’y a-t-il près de ce point ?
 Base vectorielle --> Application: Les 20 films les plus proches
 Application --> Vous: Les cinq premiers, avec leur note
 ```
@@ -76,7 +80,7 @@ On crée un compte et on peut garder une liste de films. Il faut être connecté
 ## Ses limites
 
 - Sur MovieLens, la recherche par le sens connaît seulement le titre et la date de sortie, pas l’histoire. Elle trouve des titres semblables plus que des histoires semblables. Ajouter des résumés serait la première amélioration.
-- La première façon additionne des notes : un film vu par beaucoup de monde part donc avec un avantage. *Star Wars* et *Pulp Fiction* reviennent pour des goûts très différents.
+- La première façon additionne des notes : un film vu par beaucoup de monde part donc avec un avantage. *Star Wars* et *Pulp Fiction* reviennent pour des goûts très différents.
 - Un film que personne n’a noté ne peut jamais sortir de la première façon. C’est le problème classique du **démarrage à froid**.
 - C’était un projet d’apprentissage de quelques jours, pas un service. Il n’est pas en ligne, et je n’ai pas mesuré la qualité de ses suggestions.
 

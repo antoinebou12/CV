@@ -1,5 +1,5 @@
 ---
-title: "nova-backtest : rejouer une règle de trading sur des bougies passées"
+title: "nova-backtest : rejouer une règle de trading sur des bougies passées"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
 description: "Un fork archivé d'une bibliothèque Python qui rejoue une règle de trading sur d'anciens cours crypto, pour comprendre les backtests."
@@ -11,9 +11,9 @@ mermaid: true
 
 ## À quoi ça sert
 
-Un *backtest* rejoue une règle sur d'anciens prix : « si cette condition avait été vraie, que se serait-il passé ensuite ? » Les prix arrivent en *bougies*, une par pas de temps, avec une ouverture, un plus haut, un plus bas et une clôture. La bibliothèque télécharge les bougies, applique votre règle à plusieurs paires à la fois et calcule des statistiques.
+Un *backtest* rejoue une règle sur d'anciens prix : « si cette condition avait été vraie, que se serait-il passé ensuite ? » Les prix arrivent en *bougies*, une par pas de temps, avec une ouverture, un plus haut, un plus bas et une clôture. La bibliothèque télécharge les bougies, applique votre règle à plusieurs paires à la fois et calcule des statistiques.
 
-La bibliothèque a été écrite par NovaLabs, et ceci en est un fork archivé. Mes trois commits d'avril 2023 ajoutent des fichiers de projet (configuration, tests, réglages de documentation), renomment le dossier du paquet et modifient le README. L'algorithme décrit plus bas est le travail des auteurs d'origine. Cette page explique du logiciel et de l'arithmétique. Un backtest décrit le passé ; il ne dit rien des résultats futurs, et ce n'est pas un conseil de placement.
+La bibliothèque a été écrite par NovaLabs, et ceci en est un fork archivé. Mes trois commits d'avril 2023 ajoutent des fichiers de projet (configuration, tests, réglages de documentation), renomment le dossier du paquet et modifient le README. L'algorithme décrit plus bas est le travail des auteurs d'origine. Cette page explique du logiciel et de l'arithmétique. Un backtest décrit le passé ; il ne dit rien des résultats futurs, et ce n'est pas un conseil de placement.
 
 {{< usecases >}}
 
@@ -25,16 +25,16 @@ La bibliothèque a été écrite par NovaLabs, et ceci en est un fork archivé. 
 | --- | --- | --- |
 | Clients de plateformes | Binance, Bybit, OKX, KuCoin, Huobi, MEXC, BTCEX, Oanda | Huit clients, mais des frais pour six. MEXC et Oanda lèvent une `KeyError` à la création d'un test |
 | Simulation | Stops, objectifs, durée de détention, signaux de sortie | Le cœur de la bibliothèque |
-| Limite de portefeuille | Un nombre maximal de positions | Retire les transactions en trop au hasard : deux exécutions peuvent différer |
+| Limite de portefeuille | Un nombre maximal de positions | Retire les transactions en trop au hasard : deux exécutions peuvent différer |
 | Contrôle du futur | `not_any_future_info()` | À appeler soi-même après une exécution |
 | Installation | `pip install` | L'index de paquets n'avait pas `novalabs-backtest` le 23 décembre 2026 |
 | Lancement depuis les sources | | Le dossier s'appelle `novalabs-backtest`, mais le code importe toujours `novalabs` |
 
-La dernière ligne vient du renommage fait dans le fork : les imports n'ont pas suivi. De plus, un nom de dossier avec un trait d'union ne s'importe pas en Python.
+La dernière ligne vient du renommage fait dans le fork : les imports n'ont pas suivi. De plus, un nom de dossier avec un trait d'union ne s'importe pas en Python.
 
 ## D'une stratégie aux statistiques
 
-Une stratégie est une sous-classe de `BackTest` qui remplit trois méthodes sur un tableau pandas de bougies : `build_indicators`, `entry_strategy` (signal, objectif, stop, taille) et `exit_strategy`.
+Une stratégie est une sous-classe de `BackTest` qui remplit trois méthodes sur un tableau pandas de bougies : `build_indicators`, `entry_strategy` (signal, objectif, stop, taille) et `exit_strategy`.
 
 {{< sequence title="Une exécution de backtest" >}}
 actors: Vous | BackTest | Client | Stratégie
@@ -58,11 +58,11 @@ Les bougies sont enregistrées sous `database/<plateforme>/` et relues à l'exé
 
 {{< diagram "trade" "Une transaction a une entrée et se termine au premier de quatre événements." >}}
 
-Un signal sur la bougie *t* est exécuté à l'ouverture de la bougie *t + 1*. La règle ne peut pas négocier à la clôture qu'elle vient d'utiliser pour décider. Le stop est aussi rapproché au besoin, pour rester avant le prix où une position à effet de levier serait liquidée : avec un levier de 10, le stop d'un achat n'est jamais à plus de 10 % sous l'entrée.
+Un signal sur la bougie *t* est exécuté à l'ouverture de la bougie *t + 1*. La règle ne peut pas négocier à la clôture qu'elle vient d'utiliser pour décider. Le stop est aussi rapproché au besoin, pour rester avant le prix où une position à effet de levier serait liquidée : avec un levier de 10, le stop d'un achat n'est jamais à plus de 10 % sous l'entrée.
 
 ## Trouver les sorties sans boucle bougie par bougie
 
-Au lieu de suivre chaque transaction bougie après bougie, le code décale des colonnes entières. La colonne `sl_lead_3` répond, pour toutes les lignes à la fois : « la bougie trois pas plus loin a-t-elle touché mon stop ? »
+Au lieu de suivre chaque transaction bougie après bougie, le code décale des colonnes entières. La colonne `sl_lead_3` répond, pour toutes les lignes à la fois : « la bougie trois pas plus loin a-t-elle touché mon stop ? »
 
 {{< walk lang="python" file="novalabs-backtest/utils/backtest.py" url="https://github.com/antoinebou12/nova-backtest/blob/dda19e6e09bdd59dd483a964f2e47085d2a1bdef/novalabs-backtest/utils/backtest.py#L328-L352" >}}
 for i in range(1, nb_candle):
@@ -93,8 +93,8 @@ df['closest_tp'] = df[lead_tp].min(axis=1)
 ===
 1 | Un passage par pas d'anticipation, jusqu'à un de moins que la durée de détention en bougies.
 2-3 | Un achat est stoppé quand un plus bas suivant atteint le stop, une vente à découvert quand un plus haut l'atteint.
-4-7 | Un objectif ne compte que si le stop n'a pas été touché dans la même bougie. Si les deux le sont, la transaction est stoppée : l'ordre des mouvements dans une bougie est inconnu.
-8-12 | Garde l'heure du contact, ou « aucune heure » (`NaT`).
+4-7 | Un objectif ne compte que si le stop n'a pas été touché dans la même bougie. Si les deux le sont, la transaction est stoppée : l'ordre des mouvements dans une bougie est inconnu.
+8-12 | Garde l'heure du contact, ou « aucune heure » (`NaT`).
 14-18 | Un signal de sortie opposé ferme la transaction à l'ouverture de la bougie suivante.
 24-25 | L'heure la plus ancienne de toutes les colonnes l'emporte.
 {{< /walk >}}
@@ -103,27 +103,27 @@ Voici ce décalage sur deux achats inventés. Les bougies qui suivent *t* ont po
 
 | Signal à | Stop | `sl_lead_1` | `sl_lead_2` | `sl_lead_3` | `closest_sl` |
 | --- | ---: | --- | --- | --- | --- |
-| t | 95 | 98 : vide | 96 : vide | 94 : **t + 3** | t + 3 |
-| t + 1 | 97 | 96 : **t + 2** | 94 : t + 3 | 97 : t + 4 | t + 2 |
+| t | 95 | 98 : vide | 96 : vide | 94 : **t + 3** | t + 3 |
+| t + 1 | 97 | 96 : **t + 2** | 94 : t + 3 | 97 : t + 4 | t + 2 |
 
-Chaque colonne regarde une bougie plus loin. Dans la seconde ligne, les trois trouvent un contact, et la plus petite heure, le premier contact, est celle qui a eu lieu. Personne n'a eu à demander « cette transaction est-elle encore ouverte ? ».
+Chaque colonne regarde une bougie plus loin. Dans la seconde ligne, les trois trouvent un contact, et la plus petite heure, le premier contact, est celle qui a eu lieu. Personne n'a eu à demander « cette transaction est-elle encore ouverte ? ».
 
 Le prix à payer est la mémoire. Avec des bougies d'une heure et des transactions gardées jusqu'à trois jours, la boucle fait 71 passages et ajoute 142 colonnes au tableau, 213 avec les signaux de sortie, avant de toutes les retirer.
 
 ## Une transaction détaillée
 
-Prenons un cas inventé. La règle dit « acheter », avec un objectif 5 % plus haut et un stop 5 % plus bas. La bougie suivante ouvre à 100 : l'objectif vaut 105 et le stop 95 (la bougie du signal avait aussi clos à 100).
+Prenons un cas inventé. La règle dit « acheter », avec un objectif 5 % plus haut et un stop 5 % plus bas. La bougie suivante ouvre à 100 : l'objectif vaut 105 et le stop 95 (la bougie du signal avait aussi clos à 100).
 
 | Bougie | Plus bas | Plus haut | Résultat |
 | --- | --- | --- | --- |
 | t + 2 | 97 | 103 | Aucun niveau touché |
-| t + 3 | 96 | 105,5 | Le haut atteint 105, le bas reste au-dessus de 95 : sortie à 105 |
+| t + 3 | 96 | 105,5 | Le haut atteint 105, le bas reste au-dessus de 95 : sortie à 105 |
 
-La variation est de +5 %. La bibliothèque compte sur un nominal de 100, avec les frais *maker* de Binance de 0,02 % : `100 × (2 + 0,05 − 0,0002) × 0,0002 = 0,041`, donc un chiffre net de 5 − 0,041 = 4,959. Avec un plus bas de 94 à la bougie t + 3, la même transaction aurait compté comme une perte.
+La variation est de +5 %. La bibliothèque compte sur un nominal de 100, avec les frais *maker* de Binance de 0,02 % : `100 × (2 + 0,05 − 0,0002) × 0,0002 = 0,041`, donc un chiffre net de 5 − 0,041 = 4,959. Avec un plus bas de 94 à la bougie t + 3, la même transaction aurait compté comme une perte.
 
 ## Vérifier que la règle ne triche pas
 
-L'erreur classique d'un backtest est le *biais d'anticipation* : une règle qui lit le futur sans le vouloir. `not_any_future_info()` prend jusqu'à cinq transactions, coupe les données juste avant chaque entrée, recalcule le signal et vérifie que l'entrée, l'objectif et le stop n'ont pas changé. L'idée est simple et utile.
+L'erreur classique d'un backtest est le *biais d'anticipation* : une règle qui lit le futur sans le vouloir. `not_any_future_info()` prend jusqu'à cinq transactions, coupe les données juste avant chaque entrée, recalcule le signal et vérifie que l'entrée, l'objectif et le stop n'ont pas changé. L'idée est simple et utile.
 
 ## Le lancer
 
@@ -148,8 +148,8 @@ L'exemple `MACD_HIST` du README lit des fichiers CSV locaux et n'hérite pas de 
 
 ## Limites et leçons
 
-- La boucle s'arrête une bougie avant la durée maximale, et son coût croît avec cette durée : des colonnes de plus pour chaque bougie ajoutée.
-- L'entrée et la sortie sont facturées au taux maker. Le glissement et le financement ne sont pas modélisés : les résultats sont plus favorables que ceux d'un vrai compte.
+- La boucle s'arrête une bougie avant la durée maximale, et son coût croît avec cette durée : des colonnes de plus pour chaque bougie ajoutée.
+- L'entrée et la sortie sont facturées au taux maker. Le glissement et le financement ne sont pas modélisés : les résultats sont plus favorables que ceux d'un vrai compte.
 - Parmi des transactions qui se chevauchent sur une paire, seule la première est gardée.
 
 ## Où regarder dans le code

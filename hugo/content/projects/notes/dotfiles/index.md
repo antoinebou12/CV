@@ -97,7 +97,13 @@ These are real and easy to learn from. The third one in the list is the hardest 
 | `%{$fg_bold[green]%}%n@%m` | `%{[green]%}%n@%m` |
 | `RPS1="${return_code}"` | `RPS1=""` |
 
-The written version is what bash really prints when those lines run on their own. The names `$fg_bold` and `$return_code` mean something to zsh later, but nothing to bash while it installs, so bash replaces them with nothing. The prompt then shows the word `[green]` instead of turning green. Two quotes, `<< 'EOF'`, tell bash to copy the text as it is.
+The written version is what bash really prints when those lines run on their own. The names `$fg_bold` and `$return_code` mean something to zsh later, but nothing to bash while it installs, so bash replaces them with nothing. A prompt that uses this theme then shows the word `[green]` instead of turning green. Two quotes, `<< 'EOF'`, tell bash to copy the text as it is. The mistake is easy to miss here, because the installer writes this theme but turns on another one, `lukerandall`.
+
+Add the quotes and watch the colour come back. Then go back to `<< EOF` and find another way to save it.
+
+{{< try "heredoc" >}}
+
+There are at least two other ways: a backslash before each `$`, or `%F{green}`, a zsh colour code that has no `$` for bash to replace.
 
 - **Sourcing is not running.** The README says to `source` the scripts. Sourcing `install.sh` without an option shows the help and exits your shell. Sourcing `uninstall.sh` runs every removal at once.
 - **The uninstaller is drastic.** Running `uninstall.sh` removes Java, Go, Rust, cloud tools and Node, besides the editor settings. Only the Vim and tmux files are backed up.

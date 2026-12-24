@@ -1,0 +1,20 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="hardlink" hidden>
+  <p class="demo-ask">{{ if $fr }}Un film est rangé dans la bibliothèque. Combien de place prend-il ?{{ else }}A film is filed in the library. How much disk does it take?{{ end }}</p>
+  <div class="demo-controls">
+    <fieldset>
+      <legend>{{ if $fr }}Ce que Radarr voit du disque{{ else }}What Radarr sees of the disk{{ end }}</legend>
+      <label class="demo-check"><input type="radio" name="hardlink-mount" data-in="mount" value="two" checked> {{ if $fr }}Deux montages, comme dans le fichier{{ else }}Two mounts, as in the file{{ end }}</label>
+      <label class="demo-check"><input type="radio" name="hardlink-mount" data-in="mount" value="one"> {{ if $fr }}Un seul montage, le dossier parent{{ else }}One mount, the parent folder{{ end }}</label>
+    </fieldset>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <p class="hardlink-total">{{ if $fr }}Place prise sur le disque :{{ else }}Space used on the disk:{{ end }} <strong class="val" data-total></strong></p>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-row">
+    <button type="button" data-drop="0">{{ if $fr }}Supprimer le téléchargement{{ else }}Delete the download{{ end }}</button>
+    <button type="button" data-drop="1">{{ if $fr }}Supprimer de la bibliothèque{{ else }}Delete from the library{{ end }}</button>
+    <button type="button" data-reset>{{ if $fr }}Recommencer{{ else }}Start over{{ end }}</button>
+  </p>
+  <p class="demo-note">{{ if $fr }}Rien n’est écrit sur votre disque. Le film de 20 Go est inventé, et Radarr range en réalité chaque film dans son propre dossier. Les deux montages viennent du fichier Compose, le montage unique est le changement proposé plus haut.{{ else }}Nothing is written to your disk. The 20 GB film is invented, and Radarr really gives each film its own folder. The two mounts come from the Compose file, the single one is the change suggested above.{{ end }}</p>
+</div>

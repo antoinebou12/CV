@@ -1,4 +1,4 @@
-# ipc-toolkit : contact et frottement pour les simulations physiques
+# ipc-toolkit : contact et frottement pour les simulations physiques
 
 > Une bibliothèque C++ et Python qui empêche les objets simulés de se traverser, avec mon travail fusionné sur le frottement.
 
@@ -28,7 +28,7 @@ La bibliothèque appartient à [ipc-sim](https://github.com/ipc-sim/ipc-toolkit)
 
 | Fusionné | Demande de fusion | Ce qu'elle a changé |
 | --- | --- | --- |
-| Septembre 2024 | [#123](https://github.com/ipc-sim/ipc-toolkit/pull/123) | La détection sur GPU ne compilait pas : deux valeurs n'étaient jamais déclarées |
+| Septembre 2024 | [#123](https://github.com/ipc-sim/ipc-toolkit/pull/123) | La détection sur GPU ne compilait pas : deux valeurs n'étaient jamais déclarées |
 | Novembre 2024 | [#136](https://github.com/ipc-sim/ipc-toolkit/pull/136) | Un conteneur de développement, des préréglages CMake et des vérifications de format |
 | Décembre 2024 | [#144](https://github.com/ipc-sim/ipc-toolkit/pull/144) | Une première version de la documentation sur l'adhésion |
 | Janvier 2026 | [#208](https://github.com/ipc-sim/ipc-toolkit/pull/208) | La voie GPU respecte la tolérance et le nombre d'itérations demandés |
@@ -82,17 +82,17 @@ IPC_TOOLKIT_HOST_DEVICE T barrier_first_derivative(const T d, const T dhat)
 ```
 
 - Lignes 1 : La même fonction se compile pour le processeur et pour un GPU NVIDIA.
-- Lignes 6 : Un écart nul ou négatif coûte l'infini : cet état est interdit.
+- Lignes 6 : Un écart nul ou négatif coûte l'infini : cet état est interdit.
 - Lignes 7 : Sous la distance d'activation, la formule du tableau ci-dessus.
 - Lignes 8 : Loin, rien. La plupart des paires d'une scène finissent ici.
 - Lignes 11-12 : La pente du coût. Le solveur la lit comme une force.
-- Lignes 22 : Une pente négative : s'approcher augmente le coût, donc la force repousse.
+- Lignes 22 : Une pente négative : s'approcher augmente le coût, donc la force repousse.
 
 ## Le frottement, et le frottement avec un sens du grain
 
 Le frottement est limité par la force avec laquelle deux objets sont pressés. Avec un coefficient `mu = 0,5` et une force de contact de 10 N, le glissement rencontre au plus 5 N de résistance.
 
-Le bois ne résiste pas de la même façon dans le sens du grain et en travers. Le modèle que j'ai ajouté donne à chaque contact deux coefficients, un par direction sur la surface, et les combine à l'aide d'une ellipse : on sépare la direction du glissement en ses deux parts, on multiplie chaque part par son propre coefficient, puis on mesure la longueur du résultat. Prenons des coefficients statiques de 0,8 et 0,4, comme dans l'exemple de la bibliothèque, et une force de contact de 10 N.
+Le bois ne résiste pas de la même façon dans le sens du grain et en travers. Le modèle que j'ai ajouté donne à chaque contact deux coefficients, un par direction sur la surface, et les combine à l'aide d'une ellipse. On sépare la direction du glissement en ses deux parts, on multiplie chaque part par son propre coefficient, puis on mesure la longueur du résultat. Prenons des coefficients statiques de 0,8 et 0,4, comme dans l'exemple de la bibliothèque, et une force de contact de 10 N.
 
 | Direction du glissement | Coefficient effectif | Résistance maximale |
 | --- | --- | --- |
@@ -140,10 +140,10 @@ std::pair<double, double> anisotropic_mu_eff_from_tau_aniso(
 }
 ```
 
-- Lignes 2-4 : La vitesse de glissement dans le plan du contact, et les deux ellipses : statique et cinétique.
+- Lignes 2-4 : La vitesse de glissement dans le plan du contact, et les deux ellipses : statique et cinétique.
 - Lignes 9-11 : Un appelant qui a désactivé les coefficients reçoit une valeur neutre.
-- Lignes 15-16 : Une ellipse laissée à zéro veut dire « non utilisée » : les anciens programmes ne changent pas.
-- Lignes 18-20 : Aucune dépendance à la direction : on rend les nombres habituels.
+- Lignes 15-16 : Une ellipse laissée à zéro veut dire « non utilisée » : les anciens programmes ne changent pas.
+- Lignes 18-20 : Aucune dépendance à la direction : on rend les nombres habituels.
 - Lignes 22-23 : On transforme la vitesse en direction, puis on mesure l'ellipse le long de celle-ci.
 - Lignes 24-29 : Le statique et le cinétique sont choisis indépendamment.
 
@@ -163,7 +163,7 @@ Maillage --> Votre simulateur: Une liste de collisions normales
 Votre simulateur -> Potentiels: Barrière et frottement de ces paires
 Potentiels --> Votre simulateur: Énergie, gradient, hessienne creuse
 Votre simulateur -> Votre simulateur: Résout pour une direction de Newton
-Votre simulateur -> CCD: Jusqu'où avancer sans traverser ?
+Votre simulateur -> CCD: Jusqu'où avancer sans traverser ?
 CCD --> Votre simulateur: Un pas entre 0 et 1
 == On recommence jusqu'à convergence
 ```
@@ -204,7 +204,7 @@ print(B(collisions, mesh, vertices))
 
 J'ai adapté ces lignes du README sans les lancer pour cette page. Le frottement qui dépend de la direction est dans les versions 1.6.0 et suivantes. Après avoir construit les collisions tangentielles, réglez `mu_s_aniso` et `mu_k_aniso` sur chacune, puis appelez `update_lagged_anisotropic_friction_coefficients` chaque fois que les positions ou les vitesses décalées changent.
 
-En C++, ajoutez la bibliothèque à un projet CMake. CMake télécharge les dépendances : la première compilation demande le réseau. Deux options comptent ici : `IPC_TOOLKIT_BUILD_PYTHON` pour les liaisons Python et `IPC_TOOLKIT_WITH_CUDA` pour la vérification sur GPU, qui exige une carte NVIDIA et la trousse CUDA. Les deux sont désactivées par défaut.
+En C++, ajoutez la bibliothèque à un projet CMake. CMake télécharge les dépendances : la première compilation demande le réseau. Deux options comptent ici : `IPC_TOOLKIT_BUILD_PYTHON` pour les liaisons Python et `IPC_TOOLKIT_WITH_CUDA` pour la vérification sur GPU, qui exige une carte NVIDIA et la trousse CUDA. Les deux sont désactivées par défaut.
 
 Il n'y a rien à héberger. La bibliothèque tourne dans votre propre programme, sur votre machine, sans compte ni port ouvert.
 

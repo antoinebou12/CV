@@ -1,6 +1,6 @@
-# CV : un seul dépôt pour un CV bilingue et un blogue de projets
+# CV : un seul dépôt pour un CV bilingue et un blogue de projets
 
-> Le code de ce site : un CV bilingue en pages Web, en PDF et en JSON, et un blogue Hugo qui documente mes dépôts publics.
+> Le code de ce site : un CV bilingue en pages Web, en PDF et en JSON, et un blogue Hugo qui documente mes dépôts publics.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/cv/
 - Langue: fr
@@ -20,7 +20,7 @@
 
 Un CV existe sous plusieurs formes à la fois. Un recruteur veut un PDF. Un téléphone veut une page Web. Un programme veut du JSON. En deux langues, cela fait beaucoup de copies des mêmes faits, et des copies finissent par diverger.
 
-Ce dépôt les garde ensemble, à côté d'un blogue qui contient des articles et une page pour chacun de mes projets publics. Vous lisez l'une de ces pages. L'objectif écrit pour les pages de projet : qu'une personne puisse dire ce que fait un logiciel, à qui il sert et comment le démarrer.
+Ce dépôt les garde ensemble, à côté d'un blogue qui contient des articles et une page pour chacun de mes projets publics. Vous lisez l'une de ces pages. L'objectif écrit pour les pages de projet : qu'une personne puisse dire ce que fait un logiciel, à qui il sert et comment le démarrer.
 
 ## Ce qu'il publie
 
@@ -30,16 +30,16 @@ Ce dépôt les garde ensemble, à côté d'un blogue qui contient des articles e
 | CV en PDF | Fichiers LaTeX de `cv-fr/` et `cv-en/`, écrits en grande partie par des scripts à partir des mêmes données, puis compilés avec XeLaTeX |
 | `resume.json` et `resume.md` | `data/cv-page.yaml`, par `data/resume.fr.json` et `data/resume.en.json` |
 | Blogue, recettes et pages de projet | `hugo/`, construit avec Hugo |
-| Balados et petits films de projet | Des scripts que je lance à la main ; les fichiers finis sont rangés à côté de chaque page |
+| Balados et petits films de projet | Des scripts que je lance à la main ; les fichiers finis sont rangés à côté de chaque page |
 | `llms.txt`, copie Markdown de chaque page du blogue, plan du site | Générés pendant la construction |
 
-La dernière ligne vise les programmes qui lisent des sites, comme les assistants IA : ils reçoivent du texte simple, sans la mise en page.
+La dernière ligne vise les programmes qui lisent des sites, comme les assistants IA : ils reçoivent du texte simple, sans la mise en page.
 
-Un seul gabarit dessine les deux langues : les pages française et anglaise ne peuvent donc pas se retrouver avec des sections différentes. Sur GitHub, une vérification échoue quand un fichier généré ne correspond plus à sa source. L'orthographe et les liens ne donnent que des avertissements.
+Un seul gabarit dessine les deux langues : les pages française et anglaise ne peuvent donc pas se retrouver avec des sections différentes. Sur GitHub, une vérification échoue quand un fichier généré ne correspond plus à sa source. L'orthographe et les liens ne donnent que des avertissements.
 
 ## Suivre une ligne
 
-Voici une vraie ligne tirée de mon emploi à l'IMC2, un institut de recherche en cybersécurité. Elle est écrite une seule fois, avec les deux langues côte à côte :
+Voici une vraie ligne tirée de mon emploi à l'IMC2, un institut de recherche en cybersécurité. Elle est écrite une seule fois, avec les deux langues côte à côte :
 
 ```yaml
 - { text: ["Split a monolith into one repository per service and ran 5 GitLab CI/CD
@@ -48,15 +48,15 @@ Voici une vraie ligne tirée de mon emploi à l'IMC2, un institut de recherche e
       GitLab CI/CD sur des runners dédiés, sur deux clusters GKE."] }
 ```
 
-Ensuite, ce sont des scripts qui la transportent :
+Ensuite, ce sont des scripts qui la transportent :
 
 1. `build_resume.py` copie la moitié française dans `data/resume.fr.json` et la moitié anglaise dans `data/resume.en.json`.
 2. Le même script écrit chaque moitié dans un fichier LaTeX, sous forme de `\item`. Il place une barre oblique inverse devant des caractères comme `%` et `&`, que LaTeX prendrait sinon pour des commandes.
 3. `render_resume_md.py` transforme le JSON en `resume-fr.md` et `resume.md`.
 
-![Le même emploi montré deux fois : une liste de cinq longs points sur la page Web, et quatre points courts dans le PDF](https://antoineboucher.info/CV/blog/projects/notes/cv/images/one-job.fr.webp "Le même emploi sur la page Web, en haut, et dans le PDF, en bas.")
+![Le même emploi montré deux fois : une liste de cinq longs points sur la page Web, et quatre points courts dans le PDF](https://antoineboucher.info/CV/blog/projects/notes/cv/images/one-job.fr.webp "Le même emploi sur la page Web, en haut, et dans le PDF, en bas.")
 
-La page Web en dit plus que le PDF, parce qu'elle a la place. Son texte plus long pour chaque emploi se trouve dans `data/cv-page-jobs.yaml`. J'écris donc encore chaque emploi deux fois, en version courte et en version longue, et aucun script ne peut me dire si les deux se contredisent. La liste des compétences a la même faiblesse : le PDF lit la sienne, dans `data/cv.yaml`.
+La page Web en dit plus que le PDF, parce qu'elle a la place. Son texte plus long pour chaque emploi se trouve dans `data/cv-page-jobs.yaml`. J'écris donc encore chaque emploi deux fois, en version courte et en version longue, et aucun script ne peut me dire si les deux se contredisent. La liste des compétences a la même faiblesse : le PDF lit la sienne, dans `data/cv.yaml`.
 
 ## Comment les morceaux s'emboîtent
 
@@ -78,7 +78,7 @@ Publication -> Construction: Construit tout le site
 Construction -> Construction: Copie, lance Hugo dans un dossier temporaire
 Construction -> Construction: Vérifie le résultat et le plan du site
 Construction --> Publication: `docs/` mis à jour
-Publication -> GitHub: Chaque dépôt cité est-il public ?
+Publication -> GitHub: Chaque dépôt cité est-il public ?
 GitHub --> Publication: Oui, vérifié sans connexion
 Publication -> GitHub: Valide `docs/` et pousse
 GitHub --> Auteur: Pages sert la nouvelle version
@@ -88,7 +88,7 @@ La vérification des dépôts est un détail utile. Un lien vers un dépôt priv
 
 ## Retirer ce qui n'existe plus
 
-Une construction qui ne fait que copier les nouveaux fichiers laisse les anciens en ligne pour toujours : une page renommée, une image supprimée. Cette fonction fait le ménage sans toucher aux dossiers écrits à la main.
+Une construction qui ne fait que copier les nouveaux fichiers laisse les anciens en ligne pour toujours : une page renommée, une image supprimée. Cette fonction fait le ménage sans toucher aux dossiers écrits à la main.
 
 [scripts/deploy/build_docs.py](https://github.com/antoinebou12/CV/blob/ea392c6cac5747ed445dc228f13d99e464297bd4/scripts/deploy/build_docs.py#L90-L106)
 
@@ -130,7 +130,7 @@ cd hugo && hugo server -D          # preview the blog
 cd .. && python build_cv.py build --all   # build both PDFs
 ```
 
-Le sous-module est le thème Paper de nanxiaobei, sur lequel le blogue est bâti. Pour héberger votre propre copie, servez le dossier `docs/` comme des fichiers statiques ; ici, GitHub Pages le sert depuis la branche `main`.
+Le sous-module est le thème Paper de nanxiaobei, sur lequel le blogue est bâti. Pour héberger votre propre copie, servez le dossier `docs/` comme des fichiers statiques ; ici, GitHub Pages le sert depuis la branche `main`.
 
 ## Les accès nécessaires
 
@@ -140,7 +140,7 @@ Le sous-module est le thème Paper de nanxiaobei, sur lequel le blogue est bâti
 | Docker | Compiler le LaTeX | Aucune installation TeX locale requise |
 | Le réseau | Polices, mise à jour des données, vérification des liens | Le site publié n'est fait que de fichiers statiques |
 | Une connexion GitHub avec `gh` | La page des étoiles | Facultatif |
-| Une clé d'API Anthropic | Rédiger de nouveaux scripts de balado | Facultatif ; les voix viennent d'edge-tts |
+| Une clé d'API Anthropic | Rédiger de nouveaux scripts de balado | Facultatif ; les voix viennent d'edge-tts |
 
 Le flux GitHub Actions qui compile les PDF a le droit d'écriture pour les enregistrer dans le dépôt. Les contrôles de qualité ne font que lire.
 

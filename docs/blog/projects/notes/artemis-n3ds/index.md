@@ -53,7 +53,7 @@ To find a PC without typing, the app tries the streaming port on addresses of yo
 
 ## Fitting a wide picture on a small screen
 
-The stream and the screen rarely have the same shape. Imagine hanging a wide photo in a narrower frame. Fit shows the whole photo with blank bands. Fill covers the frame and trims the sides. Stretch squeezes it. Magnify looks through a window that you can move.
+The stream and the screen do not always have the same shape. Imagine hanging a wide photo in a narrower frame. Fit shows the whole photo with blank bands. Fill covers the frame and trims the sides. Stretch squeezes it. Magnify looks through a window that you can move.
 
 The renderer does this with numbers between 0 and 1 that say which part of the video to show.
 
@@ -92,7 +92,7 @@ case PresentationMode::Magnify: {
 - Lines 16-19: Pan runs from -1 to 1. It can only move the window as far as the hidden part allows.
 - Lines 20-23: The four edges of the window, ready for the graphics chip.
 
-Put numbers in and the choice becomes concrete. The top screen is 400 by 240 pixels, a 5:3 shape. A PC usually sends 16:9, which is a little wider:
+Put numbers in and the choice becomes concrete. The top screen is 400 by 240 pixels, a 5:3 shape. The ready-made 2D profiles ask the PC for that same shape, and then Fit, Fill and Stretch look alike. The choice matters when you type your own size, such as 640 by 360. That is 16:9, like most monitors, and a little wider than the screen:
 
 | View | What you get on the top screen |
 | --- | --- |
@@ -100,6 +100,10 @@ Put numbers in and the choice becomes concrete. The top screen is 400 by 240 pix
 | Fill | No bands, but about 3 percent of the picture is cut on each side |
 | Stretch | Everything, with no bands, and people look about 7 percent taller |
 | Magnify at zoom 2 | A quarter of the picture, large enough to read small text, and you drag to move around |
+
+Try each view, then change the size asked from the PC. Watch the corners and the sun.
+
+No view is right for every game. Fill suits a film. Fit is safer for a game that writes in the corners.
 
 ## One frame can be several messages
 

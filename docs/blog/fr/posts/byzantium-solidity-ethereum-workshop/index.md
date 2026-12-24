@@ -1,6 +1,6 @@
 # Déployer un jeton au premier atelier Ethereum de Byzantium
 
-> Une soirée à l'ÉTS avec le club de blockchain : écrire un petit contrat ERC-20, le déployer sur un réseau de test et s'échanger des jetons.
+> Une soirée à l'ÉTS avec le club de blockchain : écrire un petit contrat ERC-20, le déployer sur un réseau de test et s'échanger des jetons.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/posts/byzantium-solidity-ethereum-workshop/
 - Langue: fr
@@ -16,7 +16,7 @@ En mars 2024, Byzantium, le club de blockchain de l'ÉTS, a tenu son premier ate
 
 ## Commencer dans le navigateur
 
-Khalil Anis Zabat a organisé et animé la soirée pour une salle mixte, des vrais débutants aux personnes plus avancées. Nous avons commencé dans [Remix](https://remix.ethereum.org/), un éditeur qui compile et déploie depuis un onglet : tout le monde avait quelque chose qui fonctionnait avant de devoir installer un outil. Le même contrat est ensuite passé dans un éditeur local, plus près de la façon dont un projet se construit vraiment.
+Khalil Anis Zabat a organisé et animé la soirée pour une salle mixte, des vrais débutants aux personnes plus avancées. Nous avons commencé dans [Remix](https://remix.ethereum.org/), un éditeur qui compile et déploie depuis un onglet : tout le monde avait quelque chose qui fonctionnait avant de devoir installer un outil. Le même contrat est ensuite passé dans un éditeur local, plus près de la façon dont un projet se construit vraiment.
 
 ![Présentateur à côté d'un éditeur de code projeté dans une salle de l'ÉTS, avec des participants qui suivent sur leur portable](https://antoineboucher.info/CV/blog/posts/byzantium-solidity-ethereum-workshop/images/live-demo.jpg "Le contrat au grand écran pendant la démonstration.")
 
@@ -37,20 +37,20 @@ contract MyToken is ERC20 {
 
 On choisit un nom, un symbole et le nombre de jetons à créer. Les transferts, les soldes et les autorisations viennent d'[OpenZeppelin](https://docs.openzeppelin.com/contracts), une bibliothèque de contrats partagée. Quand du code détient de la valeur et ne peut plus être modifié après sa publication, hériter d'une version que beaucoup d'autres ont déjà examinée est le choix raisonnable.
 
-Deux choses dans ces lignes méritent qu'on s'y arrête. ERC-20 est une liste commune de fonctions, comme « quel est le solde de cette adresse ? » et « envoie ce montant ». Un portefeuille qui connaît la liste peut afficher n'importe quel jeton qui la respecte, même un jeton créé dix minutes plus tôt dans une salle de cours.
+Deux choses dans ces lignes méritent qu'on s'y arrête. ERC-20 est une liste commune de fonctions, comme « quel est le solde de cette adresse ? » et « envoie ce montant ». Un portefeuille qui connaît la liste peut afficher n'importe quel jeton qui la respecte, même un jeton créé dix minutes plus tôt dans une salle de cours.
 
-L'autre est `1000000 * 10 ** decimals()`. Le contrat ne manipule que des nombres entiers. Les montants y sont donc écrits en toutes petites unités, comme une banque pourrait compter en cents plutôt qu'en dollars. Un jeton ERC-20 a 18 décimales par défaut : un jeton s'écrit 1 suivi de 18 zéros. La ligne en crée un million et les donne tous à `msg.sender`, la personne qui déploie.
+L'autre est `1000000 * 10 ** decimals()`. Le contrat ne manipule que des nombres entiers. Les montants y sont donc écrits en toutes petites unités, comme une banque pourrait compter en cents plutôt qu'en dollars. Un jeton ERC-20 a 18 décimales par défaut : un jeton s'écrit 1 suivi de 18 zéros. La ligne en crée un million et les donne tous à `msg.sender`, la personne qui déploie.
 
-Un jeton est donc un tableau à l'intérieur du contrat. Aucune pièce ne voyage. Si j'en envoie 5 à la personne assise à côté, deux lignes changent :
+Un jeton est donc un tableau à l'intérieur du contrat. Aucune pièce ne voyage. Si j'en envoie 5 à la personne assise à côté, deux lignes changent :
 
 | Adresse | Avant | Après |
 | --- | --- | --- |
-| La mienne | 1 000 000 | 999 995 |
+| La mienne | 1 000 000 | 999 995 |
 | Celle de ma voisine | 0 | 5 |
 
 ## La partie compliquée, c'est tout le reste
 
-Le reste, c'était de la plomberie : un portefeuille MetaMask, de la monnaie de test tirée d'un robinet, une connexion au réseau Sepolia, une confirmation de plus à approuver. Sepolia fonctionne comme Ethereum avec de l'argent qui ne vaut rien : une transaction ratée ne coûte que de la patience.
+Le reste, c'était de la plomberie : un portefeuille MetaMask, de la monnaie de test tirée d'un robinet, une connexion au réseau Sepolia, une confirmation de plus à approuver. Sepolia fonctionne comme Ethereum avec de l'argent qui ne vaut rien : une transaction ratée ne coûte que de la patience.
 
 **Qui fait quoi, de l'éditeur au jeton**
 
@@ -72,15 +72,15 @@ L'éditeur ne détient jamais la clé du portefeuille. Il prépare une transacti
 
 Nous avons ensuite copié des adresses de contrat et nous nous sommes envoyé des jetons. Jusque-là, Solidity n'était que de la syntaxe. Voir ma transaction dans un explorateur de blocs, avec un expéditeur, un destinataire, des frais et un numéro de bloc, a donné un sens au reste.
 
-Les questions qui ont suivi étaient bonnes. Pourquoi une boucle infinie échoue-t-elle ? Parce que chaque étape coûte du gaz et qu'il finit par manquer. Où ranger une image ? D'habitude ailleurs, avec seulement son adresse ou son empreinte sur la chaîne, parce que le stockage y coûte cher.
+Les questions qui ont suivi étaient bonnes. Pourquoi une boucle infinie échoue-t-elle ? Parce que chaque étape coûte du gaz et qu'il finit par manquer. Où ranger une image ? D'habitude ailleurs, avec seulement son adresse ou son empreinte sur la chaîne, parce que le stockage y coûte cher.
 
 ![Six personnes devant le tableau, à côté de la diapositive intitulée Workshop sur Solidity (Ethereum)](https://antoineboucher.info/CV/blog/posts/byzantium-solidity-ethereum-workshop/images/group.jpg "Une partie du groupe à la fin de la soirée.")
 
-Le club disait vouloir continuer avec d'autres types de jetons et des techniques plus avancées. Je garderais la formule : d'abord un résultat qui marche dans le navigateur, ensuite l'installation professionnelle. Le bilan du club est sur [LinkedIn](https://www.linkedin.com/posts/antoineboucher12_retour-sur-notre-tout-premier-workshop-activity-7173128307155156992-tQy4).
+Le club disait vouloir continuer avec d'autres types de jetons et des techniques plus avancées. Je garderais la formule : d'abord un résultat qui marche dans le navigateur, ensuite l'installation professionnelle. Le bilan du club est sur [LinkedIn](https://www.linkedin.com/posts/antoineboucher12_retour-sur-notre-tout-premier-workshop-activity-7173128307155156992-tQy4).
 
 ## La suite : un grand prix
 
-Plus tard en 2024, j'ai rejoint l'équipe Byzantium à [ZK Hack Montréal](https://zkhack.dev/), un hackathon sur les preuves à divulgation nulle de connaissance. L'idée : prouver qu'une chose est vraie sans montrer les données qui la rendent vraie.
+Plus tard en 2024, j'ai rejoint l'équipe Byzantium à [ZK Hack Montréal](https://zkhack.dev/), un hackathon sur les preuves à divulgation nulle de connaissance. L'idée : prouver qu'une chose est vraie sans montrer les données qui la rendent vraie.
 
 Un exemple classique demande deux balles, une rouge et une verte. Une amie qui ne distingue pas ces couleurs les croit identiques, et vous voulez lui prouver le contraire. Elle les cache derrière son dos, les échange ou non, puis les montre de nouveau. Vous dites si elles ont été échangées. Un menteur aurait raison une fois sur deux, alors un seul essai ne prouve pas grand-chose. Vingt bonnes réponses de suite n'arriveraient par chance qu'environ une fois sur un million. Votre amie est maintenant convaincue que les balles sont différentes, et elle ne sait toujours pas laquelle est rouge.
 

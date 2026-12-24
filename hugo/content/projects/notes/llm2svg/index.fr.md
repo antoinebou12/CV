@@ -1,5 +1,5 @@
 ---
-title: "LLM2SVG : des outils pour étudier des dessins écrits par des modèles"
+title: "LLM2SVG : des outils pour étudier des dessins écrits par des modèles"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
 description: "Des utilitaires Python qui chargent des descriptions et des dessins SVG, les vérifient selon des règles strictes et les analysent avant l'entraînement."
@@ -11,9 +11,9 @@ mermaid: true
 
 ## Le problème
 
-Le SVG est une image écrite en texte : `<circle cx="50" cy="50" r="40"/>` dessine un cercle. Un modèle de langage écrit du texte, il peut donc dessiner. Bien le faire est plus difficile : le fichier peut être invalide, trop gros, ou ne ressembler en rien à la demande.
+Le SVG est une image écrite en texte : `<circle cx="50" cy="50" r="40"/>` dessine un cercle. Un modèle de langage écrit du texte, il peut donc dessiner. Bien le faire est plus difficile : le fichier peut être invalide, trop gros, ou ne ressembler en rien à la demande.
 
-La tâche ici est de transformer une courte description, comme « a starlit night over snow-covered peaks », en SVG. Elle vient avec des règles de concours : au plus 10 000 octets, seulement les éléments autorisés, aucune image intégrée ou externe, et une note selon la proximité entre l'image rendue et le texte.
+La tâche ici est de transformer une courte description, comme « a starlit night over snow-covered peaks », en SVG. Elle vient avec des règles de concours : au plus 10 000 octets, seulement les éléments autorisés, aucune image intégrée ou externe, et une note selon la proximité entre l'image rendue et le texte.
 
 La description de la tâche vient de [pranavAL/LLM2SVG](https://github.com/pranavAL/LLM2SVG). Mon fork ajoute le dossier de données et les utilitaires Python. Il ne contient pas de modèle.
 
@@ -30,15 +30,15 @@ La description de la tâche vient de [pranavAL/LLM2SVG](https://github.com/prana
 | `text_parser.py` | Repère les couleurs, les formes et les matières d'une description |
 | `svg_utils.py` | Construit des formes simples et rend le SVG en PNG avec cairosvg |
 
-Plusieurs modèles ont dessiné la même phrase, ce qui permet de les comparer côte à côte :
+Plusieurs modèles ont dessiné la même phrase, ce qui permet de les comparer côte à côte :
 
-![Neuf dessins d'une nuit étoilée sur des sommets enneigés, dans une grille qui porte le nom des modèles : certains ont des montagnes en couches et une lune, d'autres quelques triangles et des points](images/one-sentence.webp "Une seule description, une nuit étoilée sur des sommets enneigés, dessinée par neuf des fichiers du dépôt. Les étiquettes sont les noms des fichiers.")
+![Neuf dessins d'une nuit étoilée sur des sommets enneigés, dans une grille qui porte le nom des modèles : certains ont des montagnes en couches et une lune, d'autres quelques triangles et des points](images/one-sentence.webp "Une seule description, une nuit étoilée sur des sommets enneigés, dessinée par neuf des fichiers du dépôt. Les étiquettes sont les noms des fichiers.")
 
 {{< diagram "architecture" "Les boîtes pleines existent dans le dépôt. Les pointillées, le modèle et la notation, restent à écrire." >}}
 
 ## Le gardien à l'entrée
 
-On ne peut pas se fier à un fichier généré. Il pourrait contenir un script, appeler une adresse web ou cacher une image. Le validateur vérifie d'abord la taille, analyse le XML avec `defusedxml`, qui refuse les attaques XML connues, puis examine chaque élément selon une liste d'autorisations : tout ce qui n'est pas nommé est refusé.
+On ne peut pas se fier à un fichier généré. Il pourrait contenir un script, appeler une adresse web ou cacher une image. Le validateur vérifie d'abord la taille, analyse le XML avec `defusedxml`, qui refuse les attaques XML connues, puis examine chaque élément selon une liste d'autorisations : tout ce qui n'est pas nommé est refusé.
 
 {{< walk lang="python" file="utils/svg_constraints.py" url="https://github.com/antoinebou12/LLM2SVG/blob/a8337761b49bbdcbac24f58c6adc5f17d1ac2a07/utils/svg_constraints.py#L193-L221" >}}
 # Check elements and attributes
@@ -80,18 +80,18 @@ for element in tree.iter():
 
 ### Essayer le gardien {#try}
 
-Modifiez le dessin et regardez à la fois l'image et le verdict. Choisissez ensuite le deuxième exemple : la même image, refusée pour un mot.
+Modifiez le dessin et regardez à la fois l'image et le verdict. Choisissez ensuite le deuxième exemple : la même image, refusée pour un mot.
 
 {{< try "svgtext" >}}
 
-Ce deuxième cas est le plus courant dans le dépôt. J'ai réécrit les mêmes vérifications à part et les ai passées sur les 49 dessins d'exemple que le chargeur trouve : 36 passent et 13 sont refusés.
+Ce deuxième cas est le plus courant dans le dépôt. J'ai réécrit les mêmes vérifications à part et les ai passées sur les 49 dessins d'exemple que le chargeur trouve : 36 passent et 13 sont refusés.
 
 | Raison | Dessins |
 | --- | --- |
 | Un attribut `style` sur le `<stop>` d'un dégradé | 8 |
 | Un élément absent de la liste (`feDropShadow`, `feDisplacementMap`, `style`) | 3 |
 | Un attribut `version` sur `<svg>` | 1 |
-| Plus de 10 000 octets | 1 |
+| Plus de 10 000 octets | 1 |
 
 La plupart sont de bons dessins écrits d'une manière un peu différente. Une petite étape de nettoyage qui réécrit `style="stop-color:..."` en `stop-color="..."` en récupérerait huit.
 
@@ -102,7 +102,7 @@ actors: Votre code | SVGDataset | Chargeur | Validateur
 Votre code -> SVGDataset: Donne-moi l'élément 0
 SVGDataset -> Chargeur: Description et chemin du dessin
 Chargeur --> SVGDataset: Les deux
-SVGDataset -> Validateur: Ce SVG respecte-t-il les règles ?
+SVGDataset -> Validateur: Ce SVG respecte-t-il les règles ?
 Validateur --> SVGDataset: Oui, ou une erreur
 SVGDataset --> Votre code: Description et SVG
 {{< /sequence >}}
@@ -111,7 +111,7 @@ Quand un dessin échoue, le jeu de données affiche pourquoi et rend un `<svg></
 
 ## Le faire tourner
 
-Il n'y a pas de fichier de dépendances. Le code importe PyTorch, pandas, matplotlib, `defusedxml` et `cairosvg`. Le chemin de données par défaut des classes de chargement désigne mon propre ordinateur : passez le vôtre.
+Il n'y a pas de fichier de dépendances. Le code importe PyTorch, pandas, matplotlib, `defusedxml` et `cairosvg`. Le chemin de données par défaut des classes de chargement désigne mon propre ordinateur : passez le vôtre.
 
 ```python
 from utils.svg_dataset import SVGDataset
@@ -124,8 +124,8 @@ J'ai écrit ceci à partir des signatures des classes, sans le lancer. Tout se p
 
 ## Les limites
 
-- Le chargeur cherche les dessins dans un dossier nommé `svg` sous chaque description. Les trois fichiers de `f9edd5` sont dans des dossiers aux autres noms : ils ne sont jamais chargés.
+- Le chargeur cherche les dessins dans un dossier nommé `svg` sous chaque description. Les trois fichiers de `f9edd5` sont dans des dossiers aux autres noms : ils ne sont jamais chargés.
 - Le README montre `from model import Model`, mais il n'y a pas de `model.py`.
 - La note de similarité qu'il décrit, avec un modèle SigLIP, n'est pas programmée.
-- Le test intégré d'un fichier trop gros utilise 6 000 caractères, sous la limite de 10 000 octets : cet exemple n'échoue pas comme annoncé.
+- Le test intégré d'un fichier trop gros utilise 6 000 caractères, sous la limite de 10 000 octets : cet exemple n'échoue pas comme annoncé.
 - Le dépôt n'a pas de fichier de licence.

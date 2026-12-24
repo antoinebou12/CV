@@ -1,5 +1,5 @@
 ---
-title: "uml-skill : apprendre à un agent à dessiner des diagrammes"
+title: "uml-skill : apprendre à un agent à dessiner des diagrammes"
 date: 2026-10-23T12:00:00-04:00
 lastmod: 2026-12-24
 description: "Un skill qui montre aux agents de code comment planifier, écrire et rendre des diagrammes en texte, avec un petit script quand aucun serveur n'est là."
@@ -28,11 +28,11 @@ C'est le compagnon d'[uml-mcp](https://github.com/antoinebou12/uml-mcp) : le ser
 | `scripts/kroki_url.py` | Construit un lien vers l'image sans le serveur |
 | `AGENTS.md`, `CLAUDE.md` | L'ordre de lecture pour les agents de code |
 
-Les règles sont concrètes : rester autour de 25 nœuds en Mermaid et 30 en PlantUML, étiqueter chaque branche, mettre en évidence une seule chose au plus.
+Les règles sont concrètes : rester autour de 25 nœuds en Mermaid et 30 en PlantUML, étiqueter chaque branche, mettre en évidence une seule chose au plus.
 
 ## D'une demande à une image
 
-Avant d'écrire une ligne, l'agent doit remplir six cases. Pour « Dessine notre connexion », en suivant le formulaire de `SKILL.md`, cela pourrait donner :
+Avant d'écrire une ligne, l'agent doit remplir six cases. Pour « Dessine notre connexion », en suivant le formulaire de `SKILL.md`, cela pourrait donner :
 
 | Case | Réponse |
 | --- | --- |
@@ -84,7 +84,7 @@ def kroki_url(
 3-4 | Rien à dessiner donne une chaîne vide.
 5-6 | Compresse avec zlib au niveau le plus fort.
 7 | Base64 avec l'alphabet sûr pour les URL.
-8 | Ce remplacement ne change rien : la ligne 7 utilise déjà `-` et `_`.
+8 | Ce remplacement ne change rien : la ligne 7 utilise déjà `-` et `_`.
 11-18 | Assemble le serveur, le type, le format et la source encodée.
 {{< /walk >}}
 
@@ -92,11 +92,11 @@ Ci-dessous, les mêmes étapes s'exécutent dans votre navigateur. Choisissez d'
 
 {{< try "kroki" >}}
 
-La dernière étape coûte toujours un tiers de plus : base64 écrit trois octets avec quatre lettres. La compression doit regagner cette place, ce qu'un texte court ne permet pas. Votre navigateur compresse à son niveau habituel et le script au niveau le plus fort : leurs liens peuvent différer de quelques caractères. Kroki ouvre les deux.
+La dernière étape coûte toujours un tiers de plus : base64 écrit trois octets avec quatre lettres. La compression doit regagner cette place, ce qu'un texte court ne permet pas. Votre navigateur compresse à son niveau habituel et le script au niveau le plus fort : leurs liens peuvent différer de quelques caractères. Kroki ouvre les deux.
 
 ## Installer et utiliser
 
-Le README donne cette voie, parmi d'autres ; je ne l'ai pas lancée.
+Le README donne cette voie, parmi d'autres ; je ne l'ai pas lancée.
 
 ```bash
 npx @smithery/cli@latest skill add antoinebou12/uml
@@ -113,4 +113,4 @@ cat diagram.puml | python scripts/kroki_url.py -t plantuml
 - Le skill lui-même ne demande ni compte ni clé. La commande ci-dessus demande Node.js.
 - Un lien Kroki contient votre source. Quiconque a le lien peut la lire, et `kroki.io` la reçoit à l'ouverture de l'image. Utilisez `--base` pour votre propre serveur Kroki.
 - Le script prend les noms de Kroki (`plantuml`, `mermaid`), pas ceux d'uml-mcp (`class`, `sequence`).
-- Un skill est un conseil : l'agent peut ne pas suivre chaque étape.
+- Un skill est un conseil : l'agent peut ne pas suivre chaque étape.

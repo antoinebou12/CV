@@ -1,0 +1,20 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="sqlguard" hidden>
+  <p class="demo-ask">{{ if $fr }}Quelle requête passera devant le gardien ?{{ else }}Which query gets past the guard?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Exemple{{ else }}Example{{ end }}
+      <select data-pick>
+        <option value="hidden">{{ if $fr }}Lire en cachant un effacement{{ else }}Hide a deletion inside a read{{ end }}</option>
+        <option value="count">{{ if $fr }}Compter les arbres par essence{{ else }}Count the trees by species{{ end }}</option>
+        <option value="drop">{{ if $fr }}Détruire la table{{ else }}Destroy the table{{ end }}</option>
+        <option value="two">{{ if $fr }}Lire, puis détruire{{ else }}Read, then destroy{{ end }}</option>
+        <option value="into">{{ if $fr }}Copier la table dans une nouvelle{{ else }}Copy the table into a new one{{ end }}</option>
+        <option value="shop">{{ if $fr }}Chercher le commerce « Copy Nova »{{ else }}Look for the shop “Copy Nova”{{ end }}</option>
+        <option value="">{{ if $fr }}Votre propre requête{{ else }}Your own query{{ end }}</option>
+      </select></label>
+    <label class="wide">{{ if $fr }}Requête (modifiez-la){{ else }}Query (edit it){{ end }}<textarea data-in="sql" rows="3" maxlength="1000" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></label>
+  </div>
+  <ol class="guard-steps" data-steps></ol>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Rien n’est envoyé, et les tables sont inventées. Les règles et leur ordre sont ceux du serveur. Il lit d’abord la requête avec un vrai analyseur PostgreSQL. Cette petite copie n’en lit que les grandes lignes : elle peut laisser passer une faute de syntaxe que le serveur refuserait.{{ else }}Nothing is sent, and the tables are invented. The rules and their order are the server’s. It first reads the query with a real PostgreSQL parser. This small copy reads only the outline, so it can let through a syntax mistake that the server would refuse.{{ end }}</p>
+</div>

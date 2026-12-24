@@ -1,0 +1,15 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="terrain" hidden>
+  <p class="demo-ask">{{ if $fr }}Aplatissez le paysage. Que reste-t-il ?{{ else }}Flatten the landscape. What is left?{{ end }}</p>
+  <canvas class="demo-canvas" data-canvas role="img" aria-label="{{ if $fr }}Un petit paysage en relief, coloré selon la hauteur{{ else }}A small landscape in relief, coloured by height{{ end }}"></canvas>
+  <p class="tr-key"><span>{{ if $fr }}Bas{{ else }}Low{{ end }}</span><i></i><span>{{ if $fr }}Haut{{ else }}High{{ end }}</span></p>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Forme de départ{{ else }}Starting shape{{ end }}<select data-in="shape"><option value="noise" selected>{{ if $fr }}Bruit doux{{ else }}Soft noise{{ end }}</option><option value="waves">{{ if $fr }}Vagues{{ else }}Waves{{ end }}</option><option value="steps">{{ if $fr }}Marches{{ else }}Steps{{ end }}</option><option value="rings">{{ if $fr }}Cercles{{ else }}Circles{{ end }}</option></select></label>
+    <label>{{ if $fr }}Couches de détail :{{ else }}Layers of detail:{{ end }} <span class="val" data-layersout></span><input type="range" data-in="layers" min="1" max="6" value="5"></label>
+    <label>{{ if $fr }}Relief :{{ else }}Relief:{{ end }} <span class="val" data-reliefout></span><input type="range" data-in="relief" min="0" max="100" value="60"></label>
+    <label>{{ if $fr }}Tourner :{{ else }}Turn:{{ end }} <span class="val" data-turnout></span><input type="range" data-in="turn" min="0" max="359" value="35"></label>
+    <p class="demo-row"><button type="button" data-seed>{{ if $fr }}Un autre paysage{{ else }}Another landscape{{ end }}</button></p>
+  </div>
+  <p class="demo-note">{{ if $fr }}Une version réduite faite pour cette page, avec mes propres formules. Le prototype suivait les mêmes étapes : une grille de nombres, des hauteurs ramenées entre 0 et 1, puis une couleur par hauteur.{{ else }}A reduced version made for this page, with its own formulas. The prototype followed the same steps: a grid of numbers, heights brought between 0 and 1, then one colour per height.{{ end }}</p>
+</div>

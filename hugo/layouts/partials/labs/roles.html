@@ -1,0 +1,23 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="roles" hidden>
+  <p class="demo-ask">{{ if $fr }}Quel mot vous ouvre des portes&nbsp;?{{ else }}Which word opens doors for you?{{ end }}</p>
+  <div class="demo-controls">
+    <fieldset>
+      <legend>{{ if $fr }}Rôles écrits dans votre demande{{ else }}Roles written in your request{{ end }}</legend>
+      <label class="demo-check"><input type="checkbox" data-in="user"> user</label>
+      <label class="demo-check"><input type="checkbox" data-in="mod"> mod</label>
+      <label class="demo-check"><input type="checkbox" data-in="admin" checked> admin</label>
+    </fieldset>
+    <fieldset>
+      <legend>{{ if $fr }}Du côté du serveur{{ else }}On the server’s side{{ end }}</legend>
+      <label class="demo-check"><input type="checkbox" data-in="fix"> {{ if $fr }}Ignorer cette liste (la correction){{ else }}Ignore that list (the fix){{ end }}</label>
+    </fieldset>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="roles-pair">
+    <div><p class="roles-head">{{ if $fr }}Ce que vous envoyez{{ else }}What you send{{ end }}</p><p class="roles-body" data-body></p>
+      <p class="roles-head">{{ if $fr }}Ce que votre compte reçoit{{ else }}What your account receives{{ end }}</p><p class="roles-given" data-given></p></div>
+    <div><p class="roles-head">{{ if $fr }}Ce que ce compte peut ouvrir{{ else }}What this account can open{{ end }}</p><ul class="roles-doors" data-doors></ul></div>
+  </div>
+  <p class="demo-note">{{ if $fr }}Une imitation dans votre navigateur, avec les règles du dépôt et quelques-unes de ses adresses. Aucun compte n’est créé. La correction est celle que je propose sur cette page&nbsp;: elle n’est pas dans le code.{{ else }}An imitation in your browser, with the rules of the repository and some of its addresses. No account is created. The fix is the one I suggest on this page: it is not in the code.{{ end }}</p>
+</div>

@@ -22,13 +22,13 @@ Tous les shaders ci-dessous tournent dans la page. Lancez-les, passez le pointeu
 
 Un shader de ce genre est une seule fonction, `mainImage`. La carte graphique l'appelle une fois par pixel, à chaque image. Elle reçoit la position du pixel, le temps et le pointeur, et elle renvoie une couleur. Elle ne se souvient de rien et ne voit pas ses voisins. Tout ce que vous voyez doit sortir de ces trois entrées.
 
-Les images de cette page font 800 pixels sur 450, donc une seule image demande 360 000 appels. À 60 images par seconde, ça fait plus de 21 millions d'appels chaque seconde. La carte graphique y arrive parce que les appels ne dépendent pas les uns des autres et se font côte à côte.
+Les images de cette page font 800 pixels sur 450, donc une seule image demande 360 000 appels. À 60 images par seconde, ça fait plus de 21 millions d'appels chaque seconde. La carte graphique y arrive parce que les appels ne dépendent pas les uns des autres et se font côte à côte.
 
 ## Du bruit qui se plie lui-même
 
 Le premier est mon préféré, et le plus simple à expliquer. On part d'un bruit aléatoire lisse. On en ajoute cinq couches, chacune deux fois plus fine et deux fois moins forte. C'est le *mouvement brownien fractal*, ou `fbm`, et seul, il ressemble à des nuages.
 
-Ensuite, au lieu de dessiner le bruit, on s'en sert pour déplacer le point où on lit le bruit. Deux fois :
+Ensuite, au lieu de dessiner le bruit, on s'en sert pour déplacer le point où on lit le bruit. Deux fois :
 
 ```glsl
 vec2 q = vec2(fbm(st), fbm(st + vec2(1.0)));
@@ -44,7 +44,7 @@ Imaginez une carte qu'on lit à travers une vitre ondulée. La carte est le mêm
 
 ## La spirale d'or sans spirale
 
-J'ai appelé celui-ci « Golden number spiral ». Le code déclare l'angle d'or, 137,508°, et ne l'utilise jamais. Les points « premiers » viennent d'un nombre au hasard, et rien ne vérifie si un nombre est premier. Ce que vous voyez, ce sont des anneaux et du bruit.
+J'ai appelé celui-ci « Golden number spiral ». Le code déclare l'angle d'or, 137,508°, et ne l'utilise jamais. Les points « premiers » viennent d'un nombre au hasard, et rien ne vérifie si un nombre est premier. Ce que vous voyez, ce sont des anneaux et du bruit.
 
 Appuyez sur *Version corrigée* pour voir ce que le titre promettait. Le point numéro *n* se place à l'angle *n* × 137,508° et à la distance √*n* du centre, comme les graines d'un tournesol. Les points orange sont de vrais nombres premiers. J'avais déjà écrit [un petit article sur cette spirale](https://antoineboucher.info/CV/blog/fr/projects/prime-spiral/) en 2017, ce qui rend l'erreur un peu plus gênante.
 
@@ -52,11 +52,11 @@ Les premiers points montrent le motif. Le point 1 est à 137,5°, le point 2 à 
 
 ## Une grille qui oublie une règle
 
-Celui-ci contient le truc le plus utile des six. `fwidth(x)` indique de combien `x` change d'un pixel au suivant. Divisez une distance par cette valeur et vous l'obtenez en pixels : les lignes gardent un pixel d'épaisseur à n'importe quel zoom.
+Celui-ci contient le truc le plus utile des six. `fwidth(x)` indique de combien `x` change d'un pixel au suivant. Divisez une distance par cette valeur et vous l'obtenez en pixels : les lignes gardent un pixel d'épaisseur à n'importe quel zoom.
 
 Il contient aussi un bogue. `mix(a, b, t)` ne s'arrête pas à `a` quand `t` est négatif. Il continue plus loin. Au milieu de chaque case, mon `t` descendait à environ −10, ce qui poussait les couleurs hors limites et laissait des carrés plats et criards. Un seul `min` règle le problème et le fond doux revient.
 
-`mix` glisse d'une valeur à une autre. Prenons un fond à 0,5 et une ligne à 1,0, où 0 est le noir et 1 la pleine lumière :
+`mix` glisse d'une valeur à une autre. Prenons un fond à 0,5 et une ligne à 1,0, où 0 est le noir et 1 la pleine lumière :
 
 | `t` | Calcul | Résultat |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ La *version corrigée* reste en radians et donne douze rayons bien nets. Je pré
 
 ## Une mer faite du travail des autres
 
-[Sea and Stars](https://www.shadertoy.com/view/lcjXzh) était un collage de trois shaders bien connus : [Seascape](https://www.shadertoy.com/view/Ms2SD1) d'Alexander Alekseev, [Star Nest](https://www.shadertoy.com/view/XlfGRj) de Pablo Román Andrioli et [Protean clouds](https://www.shadertoy.com/view/3l23Rh) de nimitz. Ma part, c'était trois sphères qui flottent dans l'eau. À la relecture, j'ai vu qu'un `pow` de trop avait éteint presque tous les reflets, et que l'éclat de lumière ne pouvait jamais apparaître.
+[Sea and Stars](https://www.shadertoy.com/view/lcjXzh) était un collage de trois shaders bien connus : [Seascape](https://www.shadertoy.com/view/Ms2SD1) d'Alexander Alekseev, [Star Nest](https://www.shadertoy.com/view/XlfGRj) de Pablo Román Andrioli et [Protean clouds](https://www.shadertoy.com/view/3l23Rh) de nimitz. Ma part, c'était trois sphères qui flottent dans l'eau. À la relecture, j'ai vu qu'un `pow` de trop avait éteint presque tous les reflets, et que l'éclat de lumière ne pouvait jamais apparaître.
 
 Leur code a ses propres licences, alors la version ci-dessus est nouvelle, plus petite, et je peux la partager. La mer est une somme de vagues sinusoïdales, chaque octave étant tournée et réduite. Chaque rayon avance vers l'eau jusqu'à la toucher. Cette fois, les reflets fonctionnent.
 
@@ -85,17 +85,17 @@ Leur code a ses propres licences, alors la version ci-dessus est nouvelle, plus 
 
 [Warping Mouse](https://www.shadertoy.com/view/McjSz1) partait d'un shader de Quilez. J'avais perdu un seul mot, `out`, devant un paramètre. Sans lui, la fonction ne pouvait pas renvoyer ses valeurs de déformation, et la moitié de la palette n'apparaissait jamais.
 
-La version d'ici est nouvelle aussi. Le pointeur attire le motif vers lui, et la lumière vient du bruit traité comme un relief : on compare chaque point à ses deux voisins et on sait de quel côté la surface penche.
+La version d'ici est nouvelle aussi. Le pointeur attire le motif vers lui, et la lumière vient du bruit traité comme un relief : on compare chaque point à ses deux voisins et on sait de quel côté la surface penche.
 
 ## Changer un nombre
 
-La façon la plus rapide de comprendre un shader est de le casser un peu. Ouvrez le code sous une image, changez la ligne ci-dessous, appuyez sur « Exécuter », et devinez le résultat avant de regarder.
+La façon la plus rapide de comprendre un shader est de le casser un peu. Ouvrez le code sous une image, changez la ligne ci-dessous, appuyez sur « Exécuter », et devinez le résultat avant de regarder.
 
 | Shader | Cherchez | Mettez | Ce qui arrive |
 | --- | --- | --- | --- |
 | Déformation de domaine | `fbm(st + r)` | `fbm(st)` | La dernière lecture n'est plus déplacée. La forme redevient de simples nuages, et seules les couleurs tournoient encore |
 | Déformation de domaine | `* 3.0;` à la première ligne de `mainImage` | `* 10.0;` | On recule et on voit une plus grande étendue du même bruit |
-| Spirale dorée, version corrigée | `radians(137.508)` | `radians(120.0)` | 120°, c'est un tiers de tour : chaque point tombe derrière un autre et le tournesol devient trois bras droits |
+| Spirale dorée, version corrigée | `radians(137.508)` | `radians(120.0)` | 120°, c'est un tiers de tour : chaque point tombe derrière un autre et le tournesol devient trois bras droits |
 | Rayons de soleil, version corrigée | `theta * 12.0` | `theta * 5.0` | Cinq rayons, un par cycle du cosinus |
 
 La troisième montre à quoi sert l'angle d'or. Un seul nombre sépare un disque plein de trois lignes.

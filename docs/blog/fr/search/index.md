@@ -1,6 +1,6 @@
 # Recherche
 
-> Recherche plein texte sur articles et pages : titres, étiquettes et extraits pour ouvrir la bonne note.
+> Recherche plein texte sur articles et pages : titres, étiquettes et extraits pour ouvrir la bonne note.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/search/
 - Langue: fr

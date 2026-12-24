@@ -123,11 +123,15 @@ if not _is_readonly(root):
 ```
 
 - Lines 1-5: `sqlglot` parses the text as PostgreSQL. What it cannot parse is refused.
-- Lines 7-14: Exactly one statement: no second command hidden after a semicolon.
+- Lines 7-14: Only one statement may remain. This rule looks for a second command after a semicolon.
 - Lines 18-26: A `SELECT`, a `UNION` and similar, or a `WITH` around them, count as reading.
 - Lines 28-30: Anything else is turned down.
 
 After this, the code also refuses `SELECT INTO` and words such as `DROP`. That last filter is blunt: a search for the text "create" is refused too. The portal's own read-only permissions remain the real barrier.
+
+Try the examples in order, then write your own query. The last example is a harmless one.
+
+Each rule catches something the previous ones let through, and the last one pays for its caution by refusing a shop's name.
 
 ## The Montréal dashboard
 
