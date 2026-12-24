@@ -1,0 +1,67 @@
+{
+  "title": "Which box went silent?",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "The Wi-Fi drops. Every phone, every TV, all at once. What's the first thing you do?"
+    },
+    {
+      "speaker": "B",
+      "text": "Unplug something, plug it back in, and look at new routers online."
+    },
+    {
+      "speaker": "A",
+      "text": "Antoine tried something else. He spent a day measuring his home network, with Claude Code running the tests on his PC, and he turned what he learned into a guide."
+    },
+    {
+      "speaker": "B",
+      "text": "So where does it start?"
+    },
+    {
+      "speaker": "A",
+      "text": "With three words people mix up. The modem brings your provider's line into the house. The router shares that line between your devices. The access point turns it into Wi-Fi. Often two of them, or all three, live in the same box."
+    },
+    {
+      "speaker": "B",
+      "text": "And a mesh is just more access points?"
+    },
+    {
+      "speaker": "A",
+      "text": "Exactly, sharing one network name. The trick is where you put the second box. It repeats what it hears, so it goes about halfway to the bad room, not inside it."
+    },
+    {
+      "speaker": "B",
+      "text": "Okay, but how do you find out which box is the problem?"
+    },
+    {
+      "speaker": "A",
+      "text": "You ask each one if it's still there. The router, the second box, the modem, the internet, every few seconds. When something drops, the first one to go silent is your suspect. There's a small script for that in the guide."
+    },
+    {
+      "speaker": "B",
+      "text": "And Claude's part in this?"
+    },
+    {
+      "speaker": "A",
+      "text": "The patient part. It read almost four months of Windows logs and repeated the speed tests. The guide has a prompt you can copy. It says look first, change one thing at a time, and never ask for my passwords."
+    },
+    {
+      "speaker": "B",
+      "text": "Did it find anything he wouldn't have found?"
+    },
+    {
+      "speaker": "A",
+      "text": "An upload limit, set to twenty on a plan that gives fifty. With the limit off, his uploads became almost three times faster. And the logs showed it didn't drop at the hours he was so sure about."
+    },
+    {
+      "speaker": "B",
+      "text": "So before buying a new router..."
+    },
+    {
+      "speaker": "A",
+      "text": "Measure. Sometimes the fix is a setting, a cable, or moving a box across the room. The full guide has the prompt, the diagrams, and a little tool where you tick what still answers."
+    }
+  ],
+  "audio_hash": "db558b7696c1915e",
+  "duration_seconds": 111
+}

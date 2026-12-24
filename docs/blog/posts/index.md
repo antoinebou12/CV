@@ -8,6 +8,8 @@
 
 Each entry links the HTML page and its Markdown view (append `index.md` to the URL).
 
+- [Audit your home Wi-Fi with Claude before you buy a new router](https://antoineboucher.info/CV/blog/posts/home-wifi-audit-with-claude/) — [Markdown](https://antoineboucher.info/CV/blog/posts/home-wifi-audit-with-claude/index.md) · 2026-12-24
+  What a modem, router and mesh do, how to test speed, delay and noise, a prompt to audit your Wi-Fi with Claude, and what to buy if you must.
 - [How I copied my GTA 6 saves from Xbox to my PC](https://antoineboucher.info/CV/blog/posts/xbox-gta-6-saves-to-pc/) — [Markdown](https://antoineboucher.info/CV/blog/posts/xbox-gta-6-saves-to-pc/index.md) · 2026-12-24
   A read-only copy of my GTA 6 saves, from the Xbox cloud to my PC, with no USB stick or console hacking, and how I checked that nothing changed.
 - [The night my LG TV erased its own home screen](https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/) — [Markdown](https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/index.md) · 2026-12-24
