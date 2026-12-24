@@ -77,8 +77,6 @@ def render(data: dict, labels: dict) -> str:
     lines.extend(["", f"## {labels['contact']}"])
     if basics.get("email"):
         lines.append(f"- Email: {basics['email']}")
-    if basics.get("phone"):
-        lines.append(f"- Phone: {basics['phone']}")
     if basics.get("url"):
         lines.append(f"- Web: {basics['url']}")
     loc = basics.get("location") or {}

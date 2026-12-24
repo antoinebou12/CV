@@ -14,19 +14,15 @@ if ($LASTEXITCODE -ne 0) { throw 'test_merge_root_sitemap failed' }
 python scripts/tests/test_render_resume_md.py
 if ($LASTEXITCODE -ne 0) { throw 'test_render_resume_md failed' }
 
-python scripts/tests/test_generate_aeo_content.py
-if ($LASTEXITCODE -ne 0) { throw 'test_generate_aeo_content failed' }
-
 python scripts/tests/test_spellcheck.py
 if ($LASTEXITCODE -ne 0) { throw 'test_spellcheck failed' }
 
-python scripts/build/generate_cv.py --check
-if ($LASTEXITCODE -ne 0) { throw 'generate_cv --check failed (run: python scripts/build/generate_cv.py, then commit skills.tex)' }
+foreach ($script in @('build_cv_page.py', 'build_resume.py', 'generate_cv.py', 'build_agent_home.py', 'generate_podcasts.py', 'generate_project_videos.py')) {
+    python "scripts/build/$script" --check
+    if ($LASTEXITCODE -ne 0) { throw "$script --check failed (run it without --check, then commit the result)" }
+}
 
 python scripts/verify/validate_cv_data.py
 if ($LASTEXITCODE -ne 0) { throw 'validate_cv_data failed' }
-
-python scripts/verify/check_en_fr_parity.py
-if ($LASTEXITCODE -ne 0) { throw 'check_en_fr_parity failed' }
 
 Write-Host "`nAll local tests passed." -ForegroundColor Green

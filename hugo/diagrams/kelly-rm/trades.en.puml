@@ -1,0 +1,13 @@
+left to right direction
+cloud "Wikipedia\nsymbol list" as wiki
+cloud "Financial Modeling Prep\ndaily prices" as fmp
+component "Split each series\nfirst 3 years, then the rest" as split
+component "Optimize RSI rule\nbacktesting.py" as opt
+component "Trades per ticker\nwin or loss, size" as trades
+component "p, b and f*\nper ticker" as kelly
+wiki --> fmp
+fmp --> split
+split --> opt
+split --> trades
+opt ..> trades : not reused
+trades --> kelly

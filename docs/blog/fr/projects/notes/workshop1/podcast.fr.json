@@ -1,67 +1,64 @@
 {
-  "title": "Un premier atelier Python qui finit en graphique",
+  "title": "Du tableau à la courbe",
   "lines": [
     {
+      "speaker": "B",
+      "text": "J’ai essayé d’apprendre Python. Je me suis endormi au chapitre des listes."
+    },
+    {
       "speaker": "A",
-      "text": "Imaginez apprendre Python en regardant une requête devenir un tableau, puis le tableau devenir un graphique. Chaque nouvelle notion a une suite."
+      "text": "C’est ce qui arrive quand on apprend des règles qui ne servent à rien tout de suite. Dans cet atelier, chaque idée a un travail."
     },
     {
       "speaker": "B",
-      "text": "Ça paraît bien plus accueillant que de commencer par un tas de syntaxe."
+      "text": "Quel genre de travail ?"
     },
     {
       "speaker": "A",
-      "text": "C’est la logique de Workshop1, un atelier Python d’AlgoÉTS construit autour de notebooks. C’est un atelier d’initiation, pensé comme premier contact avec Python pour des étudiants en finance."
+      "text": "Une requête web devient un tableau. Le tableau gagne une colonne de moyennes. La colonne devient une courbe. À la fin, tu as tracé le cours de l’action d’Apple."
     },
     {
       "speaker": "B",
-      "text": "À quoi ressemble le parcours ?"
+      "text": "Ça, c’est plus motivant qu’une liste d’épicerie."
     },
     {
       "speaker": "A",
-      "text": "Ça commence par l’installation, puis les bases de Python, les appels à une API, le nettoyage et l’exploration de données avec pandas, et la visualisation. En tout, neuf notebooks Jupyter répartis dans six dossiers numérotés."
+      "text": "Ce sont neuf notebooks en français, pour AlgoÉTS, le club étudiant de trading algorithmique qu’Antoine a dirigé. Un notebook, c’est un document où le texte et le code alternent. Tu lances un bloc, tu changes un nombre, tu relances."
     },
     {
       "speaker": "B",
-      "text": "Faut-il installer quelque chose pour commencer ?"
+      "text": "Et la moyenne, elle sert à quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Non. Le README renvoie le premier notebook directement dans Google Colab, donc on l’ouvre dans un navigateur. On peut aussi cloner le dépôt et lancer Jupyter en local, et les notebooks d’installation guident la mise en place de l’environnement."
+      "text": "À lisser. Elle fait davantage confiance aux jours récents. Disons qu’elle est à 100 et que la journée finit à 110. Avec une période de 20 jours, elle avance seulement jusqu’à environ 100,95."
     },
     {
       "speaker": "B",
-      "text": "Et ça se termine comment ?"
+      "text": "Elle n’est pas pressée."
     },
     {
       "speaker": "A",
-      "text": "Par un projet final. Un notebook prend les cours de clôture d’Apple et les trace avec des moyennes mobiles exponentielles de douze, vingt-six, cinquante, cent et deux cents jours."
+      "text": "Non, et le graphique le montre bien, avec plusieurs périodes une par-dessus l’autre. Mais deux courbes qui se croisent, ça ne prouve pas qu’une transaction serait payante."
     },
     {
       "speaker": "B",
-      "text": "C’est quoi, une moyenne mobile exponentielle ?"
+      "text": "Dommage. Il faut un abonnement à quelque chose ?"
     },
     {
       "speaker": "A",
-      "text": "Une courbe lissée qui suit le prix, en donnant plus de poids aux jours récents. Plus elle est longue, plus elle réagit lentement : les cinq courbes sur un même graphique montrent donc les tendances rapides et lentes ensemble."
+      "text": "Certaines cellules demandent une clé pour les données boursières. Pour le projet final, un fichier de prix est déjà sauvegardé, au cas où le service ne répondrait pas. Des cellules plus anciennes peuvent demander une mise à jour."
     },
     {
       "speaker": "B",
-      "text": "Le dernier exercice rassemble donc tout l’atelier."
+      "text": "Et je commence où ?"
     },
     {
       "speaker": "A",
-      "text": "Exactement. Une requête, des données tabulaires, des colonnes d’indicateurs et un graphique annoté, dans un seul exercice. La page propose aussi des vérifications utiles en classe : garder les dates en ordre, traiter les valeurs manquantes volontairement, et se demander pourquoi une moyenne plus longue réagit plus lentement."
-    },
-    {
-      "speaker": "B",
-      "text": "Et après ?"
-    },
-    {
-      "speaker": "A",
-      "text": "L’étape suivante est une expérience par lots comme BatchBacktesting, un autre projet de ces notes. C’est un premier pas, de zéro jusqu’à un vrai graphique. La page écrite a le tableau des notebooks, étape par étape."
+      "text": "Par les bases. Ce notebook-là s’ouvre en ligne, sans rien installer. Le parcours complet est sur la page."
     }
   ],
-  "audio_hash": "66aea487a71095e3",
-  "duration_seconds": 129
+  "audio_hash": "cc92d4294fadcaf8",
+  "duration_seconds": 105,
+  "source_hash": "d8df266db594c5e0"
 }

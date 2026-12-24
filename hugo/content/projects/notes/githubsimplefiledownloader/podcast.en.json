@@ -1,40 +1,68 @@
 {
-  "title": "One-click file downloads on GitHub",
+  "title": "The button that disappeared",
   "lines": [
     {
       "speaker": "A",
-      "text": "Ever wanted just one file from a repository, without cloning the whole thing?"
+      "text": "Let's start with the ending. This one doesn't work anymore."
     },
     {
       "speaker": "B",
-      "text": "That's the idea behind GithubSimpleFileDownloader, a browser extension."
+      "text": "Bold opening. What was it?"
     },
     {
       "speaker": "A",
-      "text": "What does it add?"
+      "text": "A Chrome extension from 2019. You know when you want a single file from a project on GitHub, and the site offers you the whole thing in a zip?"
     },
     {
       "speaker": "B",
-      "text": "A one-click button that downloads a single raw file, right inside the GitHub and GitLab pages you're already browsing."
+      "text": "Or a small treasure hunt through three pages."
     },
     {
       "speaker": "A",
-      "text": "How does it do that?"
+      "text": "Antoine's extension put a little download icon beside every file name, with the size next to it. One click and you had your file. It worked on GitHub, GitLab and Bitbucket."
     },
     {
       "speaker": "B",
-      "text": "It works with the structure of the page itself, injecting the buttons next to the files in the repository browser. It's mostly JavaScript with a little CSS."
+      "text": "How can an extension add a button to someone else's site?"
     },
     {
       "speaker": "A",
-      "text": "Small, focused, and it does exactly what its name says."
+      "text": "With a script the browser runs inside the page you're visiting. It can read what's there and change it, a bit like writing notes in the margin of somebody else's book."
     },
     {
       "speaker": "B",
-      "text": "A nice example of a tiny tool that removes a daily bit of friction. The full write-up has the rest."
+      "text": "And then somebody printed a new edition of the book."
+    },
+    {
+      "speaker": "A",
+      "text": "That's very likely what happened. The script found each row of the list by the internal names the site used. Sites get redesigned, the names change, and the script finds nothing to hold on to."
+    },
+    {
+      "speaker": "B",
+      "text": "So the notes were in the margin of a page that moved."
+    },
+    {
+      "speaker": "A",
+      "text": "And Chrome has since retired the extension format it was written for. The repository is archived now."
+    },
+    {
+      "speaker": "B",
+      "text": "Why keep it on the site, then?"
+    },
+    {
+      "speaker": "A",
+      "text": "Because it's a short lesson. The more you depend on someone else's layout, the sooner you break. If you ever write an extension, that's worth hearing before you start."
+    },
+    {
+      "speaker": "B",
+      "text": "And if I only want one file today?"
+    },
+    {
+      "speaker": "A",
+      "text": "Then you're back to the treasure hunt. Sorry."
     }
   ],
-  "audio_hash": "66cb62fe9f727d84",
-  "duration_seconds": 42,
-  "source_hash": "999daf004a408b6e"
+  "audio_hash": "b664dfabef471170",
+  "duration_seconds": 84,
+  "source_hash": "a599d30386113e7d"
 }

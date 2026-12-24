@@ -1,72 +1,76 @@
 {
-  "title": "Making pip work inside Blender",
+  "title": "Two Pythons, one computer",
   "lines": [
     {
       "speaker": "A",
-      "text": "Picture this. You write a Blender add-on that needs NumPy, you type pip install, and Blender still says it has never heard of the module. What's going on?"
+      "text": "You install a package. The terminal says success. You open Blender, and Blender says: never heard of it."
     },
     {
       "speaker": "B",
-      "text": "I'd have blamed pip. What's the real reason?"
+      "text": "I've lived this. I've blamed the computer, the weather, myself."
     },
     {
       "speaker": "A",
-      "text": "Blender ships its own Python. The pip on your system installs for a completely different interpreter. So Antoine wrote a small installer that talks to Blender's own Python instead."
+      "text": "None of the above. There are two Pythons on your machine. Blender ships with its own, and it doesn't look at the one in your terminal. It's like ordering a parcel to your house when you're staying at the cottage."
     },
     {
       "speaker": "B",
-      "text": "How does it find the right one?"
+      "text": "So the parcel arrived, just at the other address."
     },
     {
       "speaker": "A",
-      "text": "Inside Blender, the system executable value points at Blender's bundled interpreter. The script runs pip through that, so packages are installed for the Python that will actually import them. It works on Windows with Blender 4.2 and up."
+      "text": "Right. Antoine ran into this while building a Blender add-on, and wrote a tutorial with a short script that delivers to the correct address."
     },
     {
       "speaker": "B",
-      "text": "And where do the packages go?"
+      "text": "How does it know the address?"
     },
     {
       "speaker": "A",
-      "text": "Into a per-user modules folder that Blender itself can name. It's writable without admin rights, and it survives add-on reloads. Then the script adds that folder to the import path, so the next import just works."
+      "text": "Blender tells you. From inside, you can ask which Python is running, and use that one to install. Every user also has a folder for extra modules that Blender checks when it imports something, and you can write to it without administrator rights."
     },
     {
       "speaker": "B",
-      "text": "Think of it as a delivery driver who always uses the building's own side door rather than the front desk of a different building."
+      "text": "That sounds simple enough. Is there a catch?"
     },
     {
       "speaker": "A",
-      "text": "Nice. What about waiting for downloads? Doesn't Blender freeze?"
+      "text": "There's manners. Installing can take a while, and if you do it the obvious way, the whole window freezes. So the script starts the installation as a separate program, then goes back to work."
     },
     {
       "speaker": "B",
-      "text": "That's the other trick. The install runs in a background thread, with a progress bar, so the interface stays responsive. Blender only lets the main thread touch the UI, so popups go through a timer that runs on the main side. You get a message when everything is installed."
+      "text": "And how does it find out when it's done?"
     },
     {
       "speaker": "A",
-      "text": "Does it reinstall everything each time?"
+      "text": "It sets a timer. Once a second, Blender looks over and asks, finished yet? No? Fine, see you in a second. When the answer is yes, it shows a small message."
     },
     {
       "speaker": "B",
-      "text": "No. It tries to import each package first and skips the ones already there, so a second run is quick. The list lives in one dictionary at the top, with pinned versions like meshio and requests."
+      "text": "Like a parent checking on the oven without standing in front of it."
     },
     {
       "speaker": "A",
-      "text": "How do you use it?"
+      "text": "Exactly, and only the parent talks to the guests. In Blender, only the main thread should touch the interface, and this design respects that."
     },
     {
       "speaker": "B",
-      "text": "Two ways. Paste it into the Scripting workspace, press Run Script and wait for the popup. Or call it from the add-on's register function, so the dependencies arrive with the add-on and users never have to guess which Python to use."
+      "text": "Does it cover the case where a package brings other packages along?"
     },
     {
       "speaker": "A",
-      "text": "That sounds like fewer support emails."
+      "text": "It does. If you ask for a mesh library, it may bring its own copy of NumPy next to Blender's. So he recommends writing down exact versions, and shows how to check which one Blender already uses."
     },
     {
       "speaker": "B",
-      "text": "Exactly. You own the package list in one place. The full write-up has the complete script and a screenshot of the Scripting workspace, if you want to copy it."
+      "text": "And if I want to share my add-on with the world?"
+    },
+    {
+      "speaker": "A",
+      "text": "Then there's a cleaner way since Blender four point two. You pack everything inside the extension, a bit like a lunch box, and it installs even offline. He says that's where he'd start today for anything public. The full script is in the article, ready to copy, with the reason behind every part."
     }
   ],
-  "source_hash": "1908bc938ffdc4d7",
-  "audio_hash": "48c15dd6a8f2b48c",
-  "duration_seconds": 127
+  "audio_hash": "88d81884460171f5",
+  "duration_seconds": 130,
+  "source_hash": "c80b257172894036"
 }

@@ -1,80 +1,186 @@
-# WearSurfacesDatasets: measured wear-surface sequences
+# WearSurfacesDatasets: measured surfaces as they wear
 
-> GelSight surface maps of materials worn under controlled grit, load and distance, packed as Parquet and WebDataset, with alignment tools and a WebGPU viewer.
+> Scanned surface maps of materials worn under known grit, load and distance, with alignment tools and a browser viewer, for graphics and wear researchers.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/wearsurfacesdatasets/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/wearsurfacesdatasets/index.md
 - Published: 2026-11-05
-- Updated: 2026-11-05
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/ETSim/WearSurfacesDatasets
-- Inspected revision: 6841dff6be997b20c0ec288fd1f2f36a9d8bd8fe
+- Created: 2025-04-02. Last activity: 2026-08-31
+- Commits: 61. Stars: 0. License: MIT
+- Languages: Python 100%
 
 
-## Use cases
 
-Measured wear-surface map sequences (material, grit, load, distance) with Python tools and a WebGPU viewer.
+## Why measure real wear
 
-- **Download the map sequences** (Graphics researcher, Git LFS storage): Parquet leaves and WebDataset shards are Git LFS objects, so git lfs pull replaces the pointers under data/parquet and data/shards.
-- **Scrub a wear timeline** (Graphics researcher, WebGPU browser): docs/serve_local.py serves docs/index.html, which reads Parquet with parquet-wasm and renders the maps with WebGPU while the user scrubs distance or presses Play.
-- **Align a sequence** (Graphics researcher, WebGPU browser): POST /api/align/sequence runs a two-pass SIFT/ECC registration of the normal maps to frame 0, crops the common region and caches PNGs in data/aligned.
-- **Interpolate and extrapolate** (Graphics researcher): python -m alignment.bake adds Catmull-Rom midpoints and FFT plus SLERP extrapolated normal maps after the last measured step.
-- **Pack Parquet and shards** (Graphics researcher): generate_datasets.py parquet and webdataset turn a wear/ tree of PNG maps into nested Parquet leaves and shard-*.tar files.
-- **Extract maps as PNG** (Graphics researcher): read_datasets.py decompress and generate_datasets.py extract write the JPEG bytes stored per map_type back to image files.
+A simulation can draw a convincing scratch that no real material would ever make. To know whether simulated wear is right, you need the same surface measured again and again while it wears.
 
-### Scenario: Inspect cardboard wear under 200 g
+This repository holds such measurements. A sample rubs on sandpaper on the [WearMachine](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/) rig, comes off at set distances and is scanned with a GelSight sensor. Each step is a set of maps: a flip book of one patch of surface losing its relief. The data supports my master's research on wear.
 
-1. Clone the repository, run git lfs pull and pip install -r requirements.txt.
-2. Start python docs/serve_local.py and open http://127.0.0.1:8080/docs/index.html.
-3. Pick Cartboard / Raw / Normal · S60 · 200 g and click Load sequence.
-4. Click Align sequence, then scrub the distance from 0 mm to 2400 mm or press Play.
-5. Run python -m alignment.bake --sequence-id cartboard-raw-normal-s60-200g --pack to add interpolated and extrapolated steps.
+It is meant for people in computer graphics and tribology, the study of friction and wear, who need real progressions to compare against.
 
-## Languages (GitHub Linguist bytes)
+## What is measured
 
-| Language | % |
-| --- | ---: |
-| Python | 100 |
+Every state is one Parquet file, and its folder path says what happened to the sample:
 
-## Getting started (repository commands, not run here)
+```text
+data/parquet/<material>/<shape>/<direction>/S<grit>/<load>g/<distance>mm/data.parquet
+```
 
-### README.md · Quick start — WebGPU wear viewer
+So `Cartboard/Raw/Normal/S60/200g/800mm` is cardboard, grit 60, a 200 g mass, after 800 mm of sliding. (`Cartboard` is a historical spelling kept in the paths.) Inside, each row is one map stored as JPEG bytes, labelled with its type: normal, height, displacement, bump, ambient occlusion or hillshade. A normal map stores which way each tiny piece of surface faces, written as a colour.
+
+`data/parquet/sequences.json` lists 20 timelines:
+
+| Material | Sequences |
+| --- | --- |
+| Cardboard | five loads, 10 to 200 g, grit 60 |
+| Foam, soft wood | one each |
+| MDF | a circular path and a straight one |
+| PLA (3D printed) | several grits, linear and non-linear motion |
+| Unworn sandpaper | references from grit 40 to 240 |
+
+The same records are also packed as WebDataset archives, `shard-0000.tar` to `shard-0839.tar`, which suit training code that reads files in a stream.
+
+## Why scans need aligning
+
+You cannot put a sample back under the sensor in exactly the same place. It comes back shifted and a little rotated. Comparing two scans pixel by pixel would then compare two different bumps.
+
+The fix is the one your eyes use when lining up two photos: find recognisable details in both, then shift and turn one until the details sit on top of each other.
+
+*Diagram: Only the normal maps decide the alignment. The other maps receive the same movement.*
+
+## Finding the same bump twice
+
+This is the matching step in `alignment/align.py`. It uses SIFT, a classic way to find distinctive points in an image, then keeps the movement that most points agree on.
+
+[alignment/align.py](https://github.com/ETSim/WearSurfacesDatasets/blob/6841dff6be997b20c0ec288fd1f2f36a9d8bd8fe/alignment/align.py#L83-L113)
+
+```python
+if best_transform is None:
+    for ref_idx in range(max(0, i - 3), i):
+        kp1, des1 = sift.detectAndCompute(work_grays[i], None)
+        kp2, des2 = sift.detectAndCompute(work_grays[ref_idx], None)
+        if des1 is None or des2 is None or len(des1) < 4 or len(des2) < 4:
+            continue
+        try:
+            matches = matcher.knnMatch(des1, des2, k=2)
+        except cv.error:
+            continue
+        good = []
+        for pair in matches:
+            if len(pair) == 2:
+                m, n_other = pair
+                if m.distance < cfg.lowe_ratio * n_other.distance:
+                    good.append(m)
+        if len(good) < 10:
+            continue
+        pts1 = np.float32([kp1[m.queryIdx].pt for m in good])
+        pts2 = np.float32([kp2[m.trainIdx].pt for m in good])
+        M, inliers = cv.estimateAffinePartial2D(
+            pts1,
+            pts2,
+            method=cv.RANSAC,
+            ransacReprojThreshold=cfg.ransac_thresh,
+            maxIters=cfg.ransac_iters,
+        )
+        if M is not None and inliers is not None and np.sum(inliers) > best_score:
+            best_transform = M
+            best_score = float(np.sum(inliers))
+            best_ref_idx = ref_idx
+```
+
+- Lines 2: A frame is compared with up to three earlier ones, not only with the first scan, which may look very different by now.
+- Lines 3-4: SIFT picks out points and describes the neighbourhood of each one.
+- Lines 11-16: Lowe's ratio test: a match counts only if it is clearly better than the second best. Repeating textures fail it.
+- Lines 17-18: Fewer than ten good matches is not enough to trust.
+- Lines 21-27: RANSAC tries movements built from a few points and keeps the one most points agree with. Only shift, rotation and uniform scale are allowed.
+- Lines 28-31: The reference with the most agreeing points wins.
+
+The movements are then chained back to the first scan, a second pass refines them, and the largest rectangle that every frame covers is cut out. If a sequence is too large for memory, the code falls back to no movement at all and the frames stay unaligned. It only says so in verbose mode.
+
+## Looking at a sequence
+
+The viewer in `docs/index.html` reads Parquet in the browser with parquet-wasm and draws the material with WebGPU. A small FastAPI server serves the files and does the alignment.
+
+**Scrubbing through a wear sequence**
+
+```text
+actors: You | Viewer | Server | Parquet files
+You -> Viewer: Picks a sequence, clicks Load
+Viewer -> Server: Asks for the files
+Server -> Parquet files: Reads one leaf per distance
+Server --> Viewer: Sends the Parquet bytes
+Viewer -> Viewer: Decodes the maps
+You -> Viewer: Clicks Align
+Viewer -> Server: `POST /api/align/sequence`
+Server -> Server: Aligns, crops, caches the result
+Server --> Viewer: Links to the aligned images
+You -> Viewer: Drags the distance slider
+```
+
+## Frames that were never measured
+
+`alignment/bake.py` can fill gaps and go past the end. Midpoints between two scans come from a Catmull-Rom curve, which passes smoothly through the measured values. Future frames come from `extrapolate.py`: it measures how the frames changed in frequency space (an FFT) and repeats that change forward.
+
+Treat those as pictures of a guess. The code keeps only how much each pixel tilts, not which way, and rebuilds the normal map from that. Baked frames are written into folders named by distance, the same way as scans, so keep track of which distances were measured before you cite a number.
+
+*Diagram: Git LFS holds the large files. Everything else is code that reads or rebuilds them.*
+
+## Run it
+
+These commands come from the README; I did not run them for this page. Git LFS is needed, because the data files are stored outside normal Git.
 
 ```bash
 git clone https://github.com/ETSim/WearSurfacesDatasets
 cd WearSurfacesDatasets
 git lfs pull
 pip install -r requirements.txt
-python docs/serve_local.py
+python docs/serve_local.py --host 127.0.0.1
+# open http://127.0.0.1:8080/docs/index.html
 ```
 
-### README.md · Quick start — WebGPU wear viewer
+To bake one sequence and repack it:
 
 ```bash
 python -m alignment.bake --sequence-id cartboard-raw-normal-s60-200g --pack
-python -m alignment.bake --all --pack
-python -m alignment.bake_extrapolate_all
 ```
 
-### README.md · Quick start — WebGPU wear viewer
+To rebuild the dataset from your own PNG maps, or to extract images:
 
 ```bash
-python docs/prepare_viewer_parquets.py --source data/parquet --dest data/parquet
+python generate_datasets.py parquet --input-dir wear --output-dir data/parquet
+python read_datasets.py decompress --shards-dir data/shards --output-dir data/images
 ```
 
-### README.md · Install (Python pipeline)
+## Access and care
 
-```bash
-pip install -r requirements.txt
-```
+| It uses | For | What to know |
+| --- | --- | --- |
+| Git LFS bandwidth and disk | Downloading the data | A clone without `git lfs pull` contains only small pointer files |
+| Port 8080 | The local viewer | The server listens on every network interface unless you pass `--host 127.0.0.1`, and it has no login |
+| Memory and CPU | Alignment and baking | Full-resolution sequences can be heavy |
+| A browser with WebGPU | The viewer | On a static host, frames load but alignment is off |
 
-### data/parquet/README.md · Sync / rebuild sequences
+Python, pandas and pyarrow handle the tables, OpenCV the image work. Parquet keeps a map and its labels together in one file.
 
-```bash
-python docs/prepare_viewer_parquets.py --source data/parquet --dest data/parquet
-```
+## Limits {#limits}
 
+- The README and `metadata.json` name Alu and Resin, but no data or sequence for them is in the repository.
+- The source PNG tree used to build the dataset is not included.
+- Sequences have very different lengths. Some have only two steps, and one foam step is named `4000000mm`, which does not match the rest of the set (8000 mm at most).
+- `docs/README.md` and `metadata.json` give different capture settings, so read them as descriptions, not calibration.
+- There are no automated tests.
+
+## Sources {#sources}
+
+- [README](https://github.com/ETSim/WearSurfacesDatasets/blob/main/README.md)
+- [`data/parquet/sequences.json`](https://github.com/ETSim/WearSurfacesDatasets/blob/main/data/parquet/sequences.json)
+- [`alignment/align.py`](https://github.com/ETSim/WearSurfacesDatasets/blob/main/alignment/align.py)
+- [`docs/serve_local.py`](https://github.com/ETSim/WearSurfacesDatasets/blob/main/docs/serve_local.py)
 
 

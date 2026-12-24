@@ -1,74 +1,69 @@
 ---
 post_kind: article
-images: ["images/featured.png"]
-image_alt: "Lens Insights : ancienne capture des statistiques"
-image_caption: "Ancienne capture Lens Insights. Les totaux actualisés figurent dans l’article ci-dessous."
-title: "Créateur de Lenses Snapchat"
-date: 2022-09-06T10:00:00-04:00
-lastmod: 2026-10-24T14:00:00-04:00
-description: "Lenses Snapchat avec des millions de lectures (2017-2020), clients Fiverr, outil GIF vers PNG, retours Lens Studio et totaux Lens Insights 2026."
+title: "Mes lentilles Snapchat ont été jouées 14 millions de fois"
+date: 2023-02-16T12:00:00-05:00
+lastmod: 2026-12-24T09:00:00-05:00
+description: "J'ai créé 42 lentilles Snapchat entre 2017 et 2020, pour le plaisir et pour des clients Fiverr. On y joue encore longtemps après mon arrêt."
 translationKey: snapchat-lens-creator
+topic: maker
 tags:
   - Snapchat
   - Lens Studio
   - AR
   - Side Project
+images:
+  - images/lens-insights-february-2023.png
+image_alt: "Lens Insights de Snapchat en février 2023 : 6,21 millions de lectures, 12,11 millions de vues et les lentilles les plus jouées, dont Face Ghosting et BIG SMILE"
+show_hero: false
 ---
 
-*Mise à jour octobre 2026 avec les chiffres Lens Insights de ma publication LinkedIn mise en avant.* J’ai commencé les **lenses Snapchat** pour le fun en **2017** et je me suis retrouvé avec un petit **Fiverr**, un utilitaire encore utilisé par d’autres créateurs, et un appel Snapchat sur **Lens Studio**.
+J'ai créé ma dernière lentille Snapchat en 2020. Quand j'ai regardé les statistiques en février 2023, mes lentilles avaient été jouées 6,21 millions de fois. En octobre 2026, la même page affichait 14,07 millions. Tout a commencé en 2017, pour le plaisir, et c'est devenu 42 lentilles, une petite activité sur Fiverr, un outil repris par d'autres créateurs et un appel de Snapchat.
 
 <!--more-->
 
-## Chiffres (Lens Insights)
+![Page Lens Insights de Snapchat en février 2023, avec le total des lectures, un graphique quotidien et les lentilles les plus jouées](./images/lens-insights-february-2023.png "La page Lens Insights en février 2023. Les visages sont le mien.")
 
-À ce jour : **14,07 M lectures**, **20,48 M vues**, **712,9 k partages**, **10 250 favoris**, **804 publications**, **470 auteurs uniques** (cumul). Lectures et vues ne mesurent pas la même chose : une lens peut s’ouvrir une fois et se regarder plusieurs fois, donc je regarde les deux quand un client demande si ça a marché.
+## Des chiffres qui ont continué de monter
 
-Source des totaux 2026 : [mise à jour LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7032088581389094912/).
+Une lecture, c'est quelqu'un qui ouvre la lentille. Une vue, c'est quelqu'un qui voit le résultat, souvent dans le snap d'un ami. C'est pourquoi il y a plus de vues que de lectures.
 
-Entre **2017 et 2020**, **42 lenses** pour moi et pour des clients. Exemples par usage :
+| Total cumulatif | Février 2023 | Octobre 2026 |
+| --- | --- | --- |
+| Lectures | 6,21 millions | 14,07 millions |
+| Vues | 12,11 millions | 20,48 millions |
+| Partages | 616 400 | 712 900 |
+| Favoris | 6 893 | 10 250 |
 
-| Lens | Lectures approx. |
-|------|------------------|
-| **Go Crazy Facetime** | ~2,9 M |
-| **Face Ghosting** | ~1,2 M |
-| **BIG SMILE** | ~520 k |
+Quelques lentilles font l'essentiel du total. En 2023, [Go Crazy Facetime](https://lens.snap.com/experience/5f5c0865-026f-4453-af59-b7cd592ebece) comptait à elle seule environ 2,93 millions de lectures, Face Ghosting 1,24 million et [BIG SMILE](https://lens.snap.com/experience/fa538826-5448-4420-9390-b775b823eb5c) 520 000.
 
-Outils audience Snapchat : **~596–623 M** d’audience potentielle, forte présence **Inde** / **États-Unis**, mix **Android ~70 %** / **iOS ~30 %** — à tester sur du matériel modeste, pas seulement son téléphone.
+Je ne m'explique pas tout à fait la croissance qui a suivi. Le graphique de la capture montre environ deux cents lectures par jour ordinaire, ce qui ne donne pas près de huit millions en moins de quatre ans. Certaines lentilles sont peut-être revenues par vagues, ou Snapchat compte peut-être autrement aujourd'hui.
 
-## Débuts
+Le calcul est court. De la mi-février 2023 à octobre 2026, il y a environ 1 330 jours. À 200 lectures par jour, ça donne 266 000. L'augmentation réelle est de 7,86 millions, soit près de 5 900 par jour en moyenne, une trentaine de fois plus.
 
-**Lens Studio** était abordable : tracking visage, matériaux simples, publication directe. Premières lenses = blagues entre amis, puis l’onglet **métriques** et chaque sortie traitée comme un mini lancement (vignette, preview, accroche claire).
+Le tableau cache un deuxième changement. Jusqu'en 2023, il y avait presque deux vues par lecture. Depuis, les lentilles ont gagné 7,86 millions de lectures et 8,37 millions de vues, donc à peu près une pour une. Les gens envoient peut-être le résultat à moins d'amis ou, encore une fois, c'est peut-être le compte qui a changé.
 
-## Workflow Fiverr
+## Un visage, une idée
 
-1. **Brief** — référence vidéo ou lens concurrente, ambiance, date.
-2. **Prototype** — greybox Lens Studio, enregistrement écran avant polish.
-3. **Cycles** — review Snapchat + goût client (souvent plus strict que Snapchat).
-4. **Livraison** — publication sur leur compte ou le mien selon contrat.
+Les lentilles qui ont marché se décrivent en une phrase. BIG SMILE étire votre sourire beaucoup trop loin. [Old School Paint](https://lens.snap.com/experience/880efb0b-515a-4fc6-b160-5d88fc7965d0) met votre visage dans la fenêtre d'un logiciel de dessin des années 1990. [Half Life Face](https://lens.snap.com/experience/37a9a4d6-9e42-4476-af95-1327e472cf3a) et [Scared Hamster](https://lens.snap.com/experience/b32900f3-428d-45cc-bada-0a7515ce2e68) portent bien leur nom, et [ETS HELMET](https://lens.snap.com/experience/2ef5605f-dd55-4b48-b279-b8e22ff61263) était pour mon école de génie. Les liens ouvrent les lentilles dans le navigateur si vous autorisez la caméra.
 
-Tarifs modestes ; le vrai apprentissage : **cadrage** et **limite de révisions**. Pire cas : « rends-le viral » sans direction créative.
+Je les construisais dans Lens Studio, l'éditeur gratuit de Snapchat, qui s'occupe du suivi du visage. Il me restait l'idée, le dessin et le rythme. J'ai aussi vendu le même travail sur Fiverr et créé des lentilles pour des clients.
 
-## Quand la review refuse
+Le suivi du visage, c'est le programme qui retrouve les yeux, le nez et la bouche dans chaque image de la caméra, plusieurs fois par seconde. Quand vous tournez la tête, le dessin tourne avec vous, et la personne qui crée la lentille n'a pas à écrire cette partie.
 
-Refus **Snapchat** ou **client** : audio copyrighté, objectif flou, perf Android faible, effet sur la mauvaise zone du visage. Chaque refus = ligne sur une checklist pour la lens suivante.
+Elles n'ont pas toutes vu le jour. Certaines ont été refusées à la révision de Snapchat, d'autres par le client. Un refus me servait d'exercice pour la suivante.
 
-## GIF / vidéo → séquences PNG
+{{< diagram "article-path" "La plupart des étapes concernent l'idée et le dessin. Le script n'intervient que si quelque chose doit bouger." >}}
 
-Beaucoup d’effets veulent des séquences d’images. Petit utilitaire **GIF ou vidéo → PNG** : [lien outil](https://lnkd.in/gN-DFZX7). Plus de temps gagné que n’importe quel shader one-shot.
+## Le script repris par d'autres créateurs
 
-## Retour produit Lens Studio
+Dans Lens Studio, les effets animés se font avec une séquence d'images PNG à fond transparent. Ma source était en général une vidéo ou un GIF, parfois tourné sur fond vert, et découper tout ça en images à la main est un travail lent.
 
-Appel Snapchat pour recueillir des retours créateurs : temps de chargement, écart preview / téléphone, trous de doc. Pas tout livré, mais utile d’être entendu.
+En février 2019, j'ai écrit un script Python pour le faire : on lui donne une vidéo, il enlève le vert et produit un PNG transparent par image. Je l'ai mis sur GitHub sous le nom de [GreenScreenVideotoAlphaPNGs]({{< ref "/projects/notes/greenscreenvideotoalphapngs/index.fr.md" >}}), et d'autres créateurs de lentilles se sont mis à l'utiliser.
 
-## Meta Spark ensuite
+Un extrait de trois secondes à 30 images par seconde, c'est 90 images, donc 90 découpages soignés autour du sujet. Chaque PNG produit garde aussi le degré de transparence de chaque pixel. Là où il y avait du vert, on voit la caméra, et un chien qui danse, filmé devant un drap, se retrouve à danser sur votre tête.
 
-Piste **Meta Spark** pour l’AR multi-plateforme : [Spark learn](https://spark.meta.com/spark-ar/learn/). Tutos qui mappent bien depuis Lens Studio — je collecte les recommandations.
+## Un appel de Snapchat
 
-## Bilan
+À un moment, Snapchat m'a téléphoné pour savoir ce que je pensais de Lens Studio, en recueillant l'avis de gens qui s'en servaient. J'avais commencé à créer des lentilles pour m'amuser, et voilà que l'entreprise me demandait comment améliorer son propre outil.
 
-Première expérience de livraison créative à des **millions d’utilisateurs anonymes** avec analytics — plus proche du produit que du portfolio. Boucles courtes, tests appareils, accepter que la plateforme change les règles.
-
-## Articles liés
-
-- [Prompts diagrammes ChatGPT et AIPRM]({{< ref "/posts/chatgpt-airprm-sequence-diagrams/index.fr.md" >}})
-- [Support à planches — CAO au contreplaqué]({{< ref "/posts/skate-rack-cad-to-object/index.fr.md" >}})
+Quand j'ai écrit sur le sujet pour la première fois, en 2023, je regardais du côté de Meta Spark pour la suite. Meta a depuis [fermé cette plateforme](https://spark.meta.com/blog/meta-spark-announcement/) aux créateurs externes, avec les effets qu'ils y avaient faits. Une expérience ultérieure suivait le corps entier avec une [Kinect et p5.js]({{< ref "/posts/kinectron-p5-sketch-gif/index.fr.md" >}}), pour un cours. Les lentilles Snapchat, elles, tournent encore, six ans après la dernière.

@@ -1,0 +1,16 @@
+left to right direction
+rectangle "PNG maps\n(not in the repo)" as W
+rectangle "generate_datasets.py" as G
+database "data/parquet\n(Git LFS)" as P
+database "data/shards\n(Git LFS)" as S
+rectangle "alignment/\nalign, bake" as A
+rectangle "serve_local.py" as SV
+rectangle "WebGPU viewer" as V
+W --> G
+G --> P
+G --> S
+P --> A
+A --> P : repack
+P --> SV
+SV --> A : align request
+SV --> V

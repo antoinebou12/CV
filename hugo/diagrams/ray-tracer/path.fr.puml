@@ -1,0 +1,10 @@
+start
+:Lancer un rayon de la caméra à travers un pixel;
+repeat
+  :Trouver le premier objet touché;
+  :S’il brille, ajouter sa lumière;
+  :Viser une lampe : ajouter sa lumière si rien ne bloque;
+  :Rebondir : miroir, verre ou mat;
+repeat while (Assez de lumière pour compter ?) is (oui) not (non)
+:Faire la moyenne avec les chemins précédents;
+stop

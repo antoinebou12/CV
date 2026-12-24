@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script bbc02b164f4b76fa
+
+00:00:00.500 --> 00:00:02.459
+Learn how artists fake wear in Blender
+
+00:00:03.729 --> 00:00:10.057
+Look closely at a prop in a game: the corners are chipped, the metal is scratched, and it has never left a computer.
+
+00:00:10.377 --> 00:00:14.581
+This set of Blender scenes shows how that kind of wear is faked, one trick per file.
+
+00:00:15.851 --> 00:00:20.099
+Open a scene and you find a simple object, with the node graph that ages it.
+
+00:00:20.419 --> 00:00:26.583
+The graph builds a mask that says where the wear goes, and the material uses it to mix clean and damaged.
+
+00:00:27.853 --> 00:00:31.703
+Move one color ramp and watch the worn edges grow or shrink.
+
+00:00:32.023 --> 00:00:35.802
+Brush the wear where you want it, and the material follows your strokes.
+
+00:00:36.122 --> 00:00:38.869
+Copy the nodes into your own material and start from there.
+
+00:00:40.139 --> 00:00:45.437
+None of it is real physics. It is a well-made illusion, and here you can see how the trick works.

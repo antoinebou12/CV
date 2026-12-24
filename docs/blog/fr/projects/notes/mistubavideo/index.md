@@ -1,98 +1,175 @@
-# MistubaVideo
+# MistubaVideo : transformer des résultats de simulation en vidéo
 
-> MistubaVideo est un dépôt ETSim consacré à un travail vidéo avec Mitsuba.
+> Un outil Python qui rend avec Mitsuba 3 les formes, les mouvements et les valeurs de surface enregistrés, image par image, puis en fait une vidéo.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/mistubavideo/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/mistubavideo/index.md
 - Publié: 2026-10-24
-- Mis à jour: 2026-10-24
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/ETSim/MistubaVideo
-- Révision inspectée: 87b180b9f03333b773fecd7708be86c75b1f822d
+- Créé: 2025-03-03. Dernière activité: 2026-11-14
+- Commits : 28. Étoiles : 1. Licence : MIT
+- Langages : Python 98%, Jupyter Notebook 2%
 
 
-## Cas d’utilisation
 
-Outils Mitsuba 3 d'ETSim qui rendent par lancer de rayons des suites OBJ et des enregistrements d'usure en images, MP4 et GIF.
+## Pourquoi ce projet
 
-- **Rendre une suite d'OBJ** (Chercheur (simulation), Mitsuba 3 et FFmpeg): python main.py multi --folder exports --regex "\d+\.obj" crée une scène XML par OBJ trouvé, la rend sur CPU ou CUDA avec le spp et la résolution voulus, puis encode MP4 et GIF avec FFmpeg.
-- **Rendre plusieurs vues** (Chercheur (simulation)): --view front --view top ou --all-views rend chaque image depuis les caméras avant, arrière, gauche, droite, dessus, dessous ou perspective de src/mitsuba/camera.py, avec le nom de la vue dans le fichier.
-- **Débruiter et extraire les AOV** (Chercheur (simulation), Mitsuba 3 et FFmpeg): python main.py denoise <chemin> applique le débruiteur OptiX de src/mitsuba/denoising.py aux images rendues, et python main.py aov <fichier.exr> extrait les couches AOV d'un EXR dans des fichiers séparés.
-- **Produire une vidéo de champ** (Chercheur (simulation), Mitsuba 3 et FFmpeg): mitsuba-video render <manifest.json> -q paper rend les corps rigides à leurs poses enregistrées avec un mélange de matériaux piloté par le champ et une carte de chaleur, ajoute l'atlas UV et un graphique d'aire couverte, puis encode un MP4.
-- **Rendre un essai d'usure** (Chercheur (simulation), Essais TextureFriction): python main.py wear render simulation_<ts> ou tf-render lit un dossier --record ou un fichier .h5 de TextureFriction via la source texturefriction.
-- **Écrire et valider un manifeste** (Chercheur (simulation)): Tout projet peut produire un manifest.json versionné avec ManifestWriter ; mitsuba-video validate le vérifie avec manifest-v1.schema.json, et mitsuba-video fixture crée un petit exemple synthétique.
+Une simulation peut tourner des heures et laisser un dossier de fichiers numérotés. Ils disent où était chaque objet et comment sa surface a changé, mais personne ne peut les regarder.
 
-### Scénario : Rendre la vidéo de champ de démonstration
+MistubaVideo transforme une simulation enregistrée en images et en vidéo avec [Mitsuba 3](https://www.mitsuba-renderer.org/), un moteur de rendu qui suit la lumière dans une scène. Comme le rendu est séparé de la simulation, on peut changer la caméra, l'éclairage ou les matériaux et recommencer sans refaire la physique. Il sert les personnes qui ont besoin d'une vidéo claire pour un rapport ou une présentation.
 
-1. Installer FFmpeg et Mitsuba 3, puis lancer pip install -e "packages/mitsuba_video[texturefriction]" pour obtenir mitsuba-video et tf-render.
-2. Créer une entrée synthétique avec mitsuba-video fixture demo.
-3. Vérifier rapidement le cadrage avec mitsuba-video preview demo.
-4. Lancer mitsuba-video render demo -q preview pour rendre les images et encoder le MP4.
-5. Pour des données réelles, lancer python main.py wear render sur un dossier simulation_<ts> de TextureFriction avec -q paper.
+Le dépôt garde aussi un ancien programme par lots, `main.py`, pour des dossiers de fichiers OBJ. Le nouveau travail passe par la commande `mitsuba-video`. (Oui, deux lettres de Mitsuba ont changé de place dans le nom.)
 
-## Langages (octets GitHub Linguist)
+![Quatre images rendues d'un cube bleu qui roule sur un sol gris](https://antoineboucher.info/CV/blog/projects/notes/mistubavideo/images/cube-throw.webp "Quatre images de la scène d'essai, tirées du README.")
 
-| Langage | % |
-| --- | ---: |
-| Python | 99.67 |
-| Dockerfile | 0.33 |
+## Ce qu'il lit et ce qu'il montre
 
-## Démarrage (commandes du dépôt, non exécutées ici)
+| Entrée | Ce qu'elle contient |
+| --- | --- |
+| Manifeste (fichier JSON) | Maillages OBJ, textures, positions dans le temps et une valeur par point de la surface |
+| Scène OpenUSD | Maillages et mouvements rigides |
+| Greffon de source | Un lecteur que vous écrivez pour votre propre simulateur |
 
-### README.md · Basic Usage
+Un *champ scalaire* est un nombre gardé pour chaque point d'une surface, comme une température ou une quantité de dommage. Pensez à une carte météo peinte sur l'objet. L'outil peut l'afficher en couleurs (`--look heatmap`) ou s'en servir pour passer d'un matériau à un autre (`--look material`), par exemple d'un métal propre à un métal rayé. Un rendu simple n'a besoin d'aucun champ.
 
-```bash
-python main.py multi --folder exports --regex "\d+\.obj"
+## D'un dossier à une vidéo
+
+**Rendre un enregistrement**
+
+```text
+actors: Vous | mitsuba-video | Source | Mitsuba 3 | FFmpeg
+Vous -> mitsuba-video: `render manifest.json -q preview`
+mitsuba-video -> Source: Quel genre d'entrée est-ce ?
+Source --> mitsuba-video: Corps, images et champs
+mitsuba-video -> Mitsuba 3: Construit la scène une fois
+mitsuba-video -> Source: Pose et champ d'une image
+mitsuba-video -> Mitsuba 3: Met à jour ce qui a changé et rend
+Mitsuba 3 --> mitsuba-video: Une image
+mitsuba-video -> FFmpeg: Toutes les images
+FFmpeg --> Vous: Un MP4 ou un GIF
 ```
 
-### README.md · Command-line Options
+Les images sont enregistrées en PNG numérotés avant l'encodage. Si un long rendu s'arrête, `--resume` garde les images terminées. Il compare les réglages avec ceux de `render_config.json` et refuse de mélanger deux apparences dans une même vidéo.
 
-```bash
-Options:
-  -f, --folder TEXT               Folder containing OBJ files  [required]
-  -r, --regex TEXT                Regex pattern for OBJ filenames  [default: \d+\.obj]
-  -n, --name TEXT                 Base name for output files  [default: multi_obj]
-  -t, --threaded                  Enable multi-threading
-  -w, --workers INTEGER           Max worker threads (if threaded)
-  --video / --no-video            Enable video creation  [default: video]
-  --gif / --no-gif                Enable GIF creation  [default: gif]
-  -d, --device TEXT               Rendering device (cpu/cuda)  [default: cpu]
-  -s, --spp INTEGER               Samples per pixel  [default: 256]
-  --width INTEGER                 Output image width  [default: 1920]
-  --height INTEGER                Output image height  [default: 1080]
+## Les morceaux
+
+*Schéma : Les lecteurs à gauche sont interchangeables. Tout ce qui suit l'interface commune reste identique.*
+
+## Une seule interface pour tous les simulateurs
+
+Le cœur ne connaît aucun simulateur en particulier. Il demande un objet qui offre les membres ci-dessous : un greffon peut donc ajouter un format sans toucher au moteur.
+
+[packages/mitsuba_video/src/mitsuba_video/source.py](https://github.com/ETSim/MistubaVideo/blob/bffb103b43426f680c2ba71170939723a233fe87/packages/mitsuba_video/src/mitsuba_video/source.py#L44-L73)
+
+```python
+@runtime_checkable
+class Source(Protocol):
+    kind: ClassVar[str]  # registry name
+    path: Path  # the file that was opened
+    root: Path  # directory used for default outputs (<root>/render_<look>)
+    title: str  # human description (scenario, run name...)
+    up_axis: str  # "x" | "y" | "z"
+    fields: dict[str, FieldSpec]
+    primary_field: str
+    bodies: list[Body]
+    frames: list[Frame]
+    capabilities: frozenset[str]  # e.g. {"reset_detection"}
+
+    @classmethod
+    def probe(cls, path: Path) -> bool:
+        """True when ``path`` looks like this source's input."""
+        ...
+
+    @classmethod
+    def open(cls, path: Path, **options: object) -> Source: ...
+
+    def pose(self, frame: Frame) -> tuple[np.ndarray, np.ndarray]:
+        """(positions [N, 3], orientations [N, 4] as (w, x, y, z)), indexed by ``Body.index``."""
+        ...
+
+    def describe(self) -> list[tuple[str, str]]:
+        """Header rows for ``inspect``."""
+        ...
+
+    def close(self) -> None: ...
 ```
 
-### README.md · Additional Commands
+- Lignes 1-2 : Un `Protocol` décrit une forme. Une classe qui a ces membres convient, sans héritage.
+- Lignes 3-12 : Ce que tout enregistrement doit dire : son titre, la direction du haut, ses objets, ses images et ses champs.
+- Lignes 14-17 : « Ce fichier est-il pour moi ? » permet à l'outil de choisir le lecteur seul.
+- Lignes 22-24 : Pour une image donnée, où se trouve chaque objet et comment il est tourné.
 
-```bash
-python main.py info
+## Ne refaire que ce qui a changé
+
+Une texture de surface peut compter des millions de pixels, et d'une image à l'autre seules quelques rayures apparaissent. Le code découpe le champ en tuiles de 128 pixels et reconstruit celles qui ont changé.
+
+[packages/mitsuba_video/src/mitsuba_video/pipeline.py](https://github.com/ETSim/MistubaVideo/blob/bffb103b43426f680c2ba71170939723a233fe87/packages/mitsuba_video/src/mitsuba_video/pipeline.py#L284-L298)
+
+```python
+def _update_tiles(self, value: np.ndarray, changed: np.ndarray) -> None:
+    look, stack, blend, display, threshold, texel_scale = self.args
+    h, w = value.shape
+    t, r = self.TILE, self.reach
+    ys, xs = np.arange(0, h, t), np.arange(0, w, t)
+    tiles = np.logical_or.reduceat(np.logical_or.reduceat(changed, ys, axis=0), xs, axis=1)
+    for iy, ix in zip(*np.nonzero(tiles), strict=True):
+        y0, x0 = int(ys[iy]), int(xs[ix])
+        uy0, ux0, uy1, ux1 = max(y0 - r, 0), max(x0 - r, 0), min(y0 + t + r, h), min(x0 + t + r, w)
+        cy0, cx0, cy1, cx1 = max(uy0 - r, 0), max(ux0 - r, 0), min(uy1 + r, h), min(ux1 + r, w)
+        rows, cols = slice(cy0, cy1), slice(cx0, cx1)
+        sub = _blended_textures(look, value[rows, cols], _crop_stack(stack, rows, cols), blend, display,
+                                threshold, texel_scale)  # fmt: skip
+        for key, arr in self.textures.items():
+            arr[uy0:uy1, ux0:ux1] = sub[key][uy0 - cy0:uy1 - cy0, ux0 - cx0:ux1 - cx0]
 ```
 
-### README.md · Command-line Usage
+- Lignes 2-4 : Les réglages, la taille d'une tuile et la marge qu'un flou peut atteindre.
+- Lignes 5-6 : On ramène « quels pixels ont changé » à « quelles tuiles ont changé ».
+- Lignes 7-11 : Pour chacune, on ajoute une marge : un flou au bord voit ainsi ses voisins.
+- Lignes 12-13 : On mélange les matériaux de ce petit morceau seulement.
+- Lignes 14-15 : On recopie le résultat, sans la marge, dans les textures complètes.
+
+## Installer et essayer
+
+Le paquet demande Python 3.10 ou plus récent ; l'ancien `main.py` demande 3.11. Il faut FFmpeg pour produire les vidéos. Ces commandes viennent du README ; je ne les ai pas lancées pour cette page.
 
 ```bash
-python main.py multi --folder models --view front --view top --view right
+git clone https://github.com/ETSim/MistubaVideo.git
+cd MistubaVideo
+python -m venv .venv          # puis l'activer
+python -m pip install ".[usd,notebook]"
+mitsuba-video doctor
+mitsuba-video fixture output/demo --kind cube-throw --frames 24
+mitsuba-video render output/demo -q preview --look plain
 ```
 
-### README.md · Command-line Usage
+La scène d'essai est un lancer de cube généré : on peut tester toute la chaîne sans simulation à soi. Le README montre [l'animation obtenue](https://github.com/ETSim/MistubaVideo/blob/main/docs/images/cube-throw.gif). Il y a aussi un carnet d'initiation, un mode guidé dans le terminal (`mitsuba-video tui`), une version Windows portable, un Dockerfile et un fichier Compose.
 
-```bash
-python main.py multi --folder models --all-views
-```
+| Qualité | Taille | Échantillons par pixel |
+| --- | --- | --- |
+| `preview` | 960 × 540 | 16 |
+| `draft` (par défaut) | 1280 × 720 | 64 |
+| `paper` | 1920 × 1080 | 256 |
 
-### packages/mitsuba_video/README.md · Install and run
+Plus d'échantillons donnent moins de grain et des rendus plus longs.
 
-```bash
-pip install -e "packages/mitsuba_video[texturefriction]"   # drop the extra if you don't need h5py
-mitsuba-video fixture demo                                   # synthetic manifest to try things on
-mitsuba-video inspect demo
-mitsuba-video preview demo                                   # 960x540, 16 spp, every 8th frame
-mitsuba-video render  demo -q paper --camera orbit --title "Wear on a plane" --ramp 0.2
-mitsuba-video encode  demo/render_heatmap --fps 15 --hold 4  # new fps/title without re-rendering
-mitsuba-video render  demo --resume                          # continue an interrupted render
-```
+## Où il tourne et ce qu'il lui faut
 
+Il tourne sur votre ordinateur ou sur une machine de rendu ; il n'y a ni serveur ni compte. Il lit le dossier d'entrée et écrit images, réglages et vidéo dans un dossier de sortie. Mitsuba choisit un GPU NVIDIA (CUDA), Metal d'Apple ou le processeur. Blender est facultatif, comme second moteur de rendu.
+
+Un greffon de source est du code que vous installez et exécutez : ne prenez que ceux en qui vous avez confiance.
+
+## Les limites
+
+- L'entrée USD couvre les maillages et les mouvements rigides ; elle n'apporte aucun champ de surface.
+- Un champ mesure ce qu'il couvre sur la surface, pas ce que la caméra voit.
+- Changer l'échelle de couleurs change l'allure des mêmes données : gardez les réglages avec la vidéo.
+- La vitesse dépend de la scène, des échantillons et du matériel. Cette page ne donne aucun temps.
+
+Un [article d'accompagnement](https://antoineboucher.info/CV/blog/fr/posts/mistubavideo-rendered-video/) présente le projet, et [TrueMapData](https://antoineboucher.info/CV/blog/fr/projects/notes/truemapdata/) lit des surfaces mesurées.
 
 

@@ -1,32 +1,60 @@
 {
-  "title": "Bringing a game port to Switch and New 3DS",
+  "title": "Moving Mario's house to a new street",
   "lines": [
     {
       "speaker": "A",
-      "text": "How do you run the same game on a Switch and on a New 3DS?"
+      "text": "Say you're moving a house to another street. The rooms don't change. But every pipe and every wire has to be connected again."
     },
     {
       "speaker": "B",
-      "text": "That's the question behind this fork of sm64coopdx, the co-op version of Super Mario 64. Antoine explores both consoles as targets."
+      "text": "I came here for video games."
     },
     {
       "speaker": "A",
-      "text": "Do you rewrite the whole game for each?"
+      "text": "That's what porting a game is. There's a project called S M 64 Coop D X, by the Coop Deluxe Team, that lets people play the PC version of Super Mario 64 together. Antoine's fork connects it to the Nintendo Switch."
     },
     {
       "speaker": "B",
-      "text": "No. The shared game and co-op code sit on top, and the graphics, audio and input live behind platform-specific layers. Each console only has to fill in those layers."
+      "text": "So the multiplayer itself isn't his."
     },
     {
       "speaker": "A",
-      "text": "Nice and tidy. Anything to check the hardware side?"
+      "text": "No. The game, the online play and the mods are the original team's work. He did the plumbing: controls, sound, crash logs, local wireless, and a text panel for typing."
     },
     {
       "speaker": "B",
-      "text": "Yes, a small platform probe, a lighter executable than the full game, to test things on the device. The work is mostly low-level C, aimed at tuning networking and memory use for handheld consoles, and the upstream project is credited. The written page has the structure."
+      "text": "The original must keep changing. How does he keep up?"
+    },
+    {
+      "speaker": "A",
+      "text": "The build copies a few of the original files and makes tiny, exact edits. If the text it expects has changed, it stops right there. Like a tailor's pin that refuses to go in because the cloth moved."
+    },
+    {
+      "speaker": "B",
+      "text": "I like a tool that complains early. And what about the 3DS?"
+    },
+    {
+      "speaker": "A",
+      "text": "There's a start on the New 3DS, but the project's own notes say not to call it playable yet. On a Switch that already runs homebrew, there are releases, with online lobbies, direct connection and local wireless."
+    },
+    {
+      "speaker": "B",
+      "text": "Does it come with the game?"
+    },
+    {
+      "speaker": "A",
+      "text": "No. It's unofficial, and it contains no game data. You bring your own legally obtained North American copy."
+    },
+    {
+      "speaker": "B",
+      "text": "So he moves the house, and I bring the furniture."
+    },
+    {
+      "speaker": "A",
+      "text": "That works. The page has the steps for joining friends from the couch."
     }
   ],
-  "audio_hash": "12e393e30dd58390",
-  "duration_seconds": 49,
-  "source_hash": "9354bf84e206288e"
+  "audio_hash": "55deef2e59fa8d37",
+  "duration_seconds": 91,
+  "source_hash": "47ca3a0ac9954486"
 }

@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script b215c32aacb8c16b
+
+00:00:00.500 --> 00:00:03.103
+Turns simulation results into a proper film
+
+00:00:04.373 --> 00:00:09.835
+A simulation can run for hours and leave you with a folder of numbered files that nobody wants to look at.
+
+00:00:10.155 --> 00:00:15.859
+MistubaVideo takes that folder and renders it as a video with realistic light and materials.
+
+00:00:17.129 --> 00:00:21.459
+It reads the recorded shapes and positions, and prepares a scene for each frame.
+
+00:00:21.779 --> 00:00:29.028
+Mitsuba 3 follows the light through every scene, and FFmpeg joins the images into a video.
+
+00:00:30.298 --> 00:00:34.820
+Show the same result from the front or from above without running the simulation again.
+
+00:00:35.140 --> 00:00:39.855
+Let a worn material appear where the surface was touched, with a heatmap if you want one.
+
+00:00:40.175 --> 00:00:44.200
+Check the framing on a quick version before you launch the high-quality one.
+
+00:00:45.470 --> 00:00:51.914
+And yes, two letters of Mitsuba traded places in the project's name. The videos come out fine anyway.

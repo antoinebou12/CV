@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 9d5f1b65eef33ebd
+
+00:00:00.500 --> 00:00:03.042
+Cut a recording where nobody is talking
+
+00:00:04.312 --> 00:00:10.371
+Speech services prefer short clips, but if you cut every thirty seconds, you slice words in half.
+
+00:00:10.691 --> 00:00:14.670
+This small Python experiment looks for the pauses, and cuts there instead.
+
+00:00:15.940 --> 00:00:21.842
+It measures how loud the recording is on average, then treats anything well below that as silence.
+
+00:00:22.162 --> 00:00:27.028
+Each clip is meant to go to a speech service, and the answers are joined into one text.
+
+00:00:28.298 --> 00:00:32.395
+Turn one long file into clips that start and end on a pause.
+
+00:00:32.715 --> 00:00:36.259
+See how decibels help a program tell a voice from a quiet room.
+
+00:00:36.579 --> 00:00:39.542
+Use the splitting part as a base for a transcription tool.
+
+00:00:40.812 --> 00:00:46.480
+The cutting is the good part. The link to the speech service still needs a repair, and the page says where.

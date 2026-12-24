@@ -1,0 +1,17 @@
+left to right direction
+actor "Trader" as t
+folder "This repository" {
+  file ".indicator files\nonly draw" as ind
+  file ".strategy files\ndraw and order" as str
+}
+cloud "TradingView" {
+  component "Pine Editor" as ed
+  component "Chart" as chart
+  component "Strategy Tester\nlists simulated trades" as test
+}
+t --> ind
+t --> str
+ind --> ed
+str --> ed
+ed --> chart
+ed --> test

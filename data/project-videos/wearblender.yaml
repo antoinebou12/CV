@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Learn how artists fake wear in Blender"
+  goal:
+    - "Look closely at a prop in a game: the corners are chipped, the metal is scratched, and it has never left a computer."
+    - "This set of Blender scenes shows how that kind of wear is faked, one trick per file."
+  parts: ["Blender scene", "Node graph", "Wear mask", "Worn material"]
+  how:
+    - "Open a scene and you find a simple object, with the node graph that ages it."
+    - "The graph builds a mask that says where the wear goes, and the material uses it to mix clean and damaged."
+  uses:
+    - { label: "Age some edges", say: "Move one color ramp and watch the worn edges grow or shrink." }
+    - { label: "Paint the damage", say: "Brush the wear where you want it, and the material follows your strokes." }
+    - { label: "Borrow a setup", say: "Copy the nodes into your own material and start from there." }
+  close: "None of it is real physics. It is a well-made illusion, and here you can see how the trick works."
+fr:
+  tagline: "Apprendre à imiter l'usure dans Blender"
+  goal:
+    - "Regardez de près un objet de jeu vidéo : les coins sont écaillés, le métal est rayé, et il n'est jamais sorti d'un ordinateur."
+    - "Cette série de scènes Blender montre comment on imite ce genre d'usure, un truc par fichier."
+  parts: ["Scène Blender", "Graphe de nœuds", "Masque d'usure", "Matériau usé"]
+  how:
+    - "Ouvrez une scène et vous trouvez un objet simple, avec le graphe de nœuds qui le vieillit."
+    - "Le graphe fabrique un masque qui dit où va l'usure, et le matériau s'en sert pour mélanger le propre et l'abîmé."
+  uses:
+    - { label: "Vieillir des arêtes", say: "Déplacez une rampe de couleur et voyez les arêtes usées s'élargir ou rétrécir." }
+    - { label: "Peindre les dégâts", say: "Mettez l'usure où vous voulez au pinceau, et le matériau suit vos traits." }
+    - { label: "Emprunter un montage", say: "Copiez les nœuds dans votre propre matériau et partez de là." }
+  close: "Rien de tout ça n'est de la vraie physique. C'est une illusion bien faite, et on vous montre le truc."

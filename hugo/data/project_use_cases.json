@@ -113,8 +113,8 @@
             "pkgmgr"
           ],
           "label": [
-            "Remove tools with backups",
-            "Désinstaller avec sauvegarde"
+            "Remove tools",
+            "Désinstaller des outils"
           ],
           "detail": [
             "uninstall.sh copies ~/.vimrc and ~/.tmux.conf to .backup files before deleting them, and purges JDK, Python, Rust, Go, Jupyter, AWS CLI, Azure CLI and nvm; run with bash, it calls every uninstall function in turn.",
@@ -5906,14 +5906,6 @@
             "Mitsuba 3 and FFmpeg",
             "Mitsuba 3 et FFmpeg"
           ]
-        },
-        {
-          "id": "tf",
-          "kind": "system",
-          "label": [
-            "TextureFriction runs",
-            "Essais TextureFriction"
-          ]
         }
       ],
       "use_cases": [
@@ -5998,26 +5990,6 @@
           ]
         },
         {
-          "id": "wear",
-          "actors": [
-            "researcher",
-            "tf"
-          ],
-          "label": [
-            "Render a wear recording",
-            "Rendre un essai d'usure"
-          ],
-          "detail": [
-            "python main.py wear render simulation_<ts> or tf-render reads a TextureFriction --record folder or .h5 file through the texturefriction source.",
-            "python main.py wear render simulation_<ts> ou tf-render lit un dossier --record ou un fichier .h5 de TextureFriction via la source texturefriction."
-          ],
-          "evidence": [
-            "README.md",
-            "main.py",
-            "packages/mitsuba_video/src/mitsuba_video/sources/texturefriction/recording.py"
-          ]
-        },
-        {
           "id": "manifest",
           "actors": [
             "researcher"
@@ -6044,8 +6016,8 @@
         ],
         "steps": [
           [
-            "Install FFmpeg and Mitsuba 3, then run pip install -e \"packages/mitsuba_video[texturefriction]\" to get mitsuba-video and tf-render.",
-            "Installer FFmpeg et Mitsuba 3, puis lancer pip install -e \"packages/mitsuba_video[texturefriction]\" pour obtenir mitsuba-video et tf-render."
+            "Install FFmpeg and Mitsuba 3, then run pip install -e packages/mitsuba_video to get mitsuba-video.",
+            "Installer FFmpeg et Mitsuba 3, puis lancer pip install -e packages/mitsuba_video pour obtenir mitsuba-video."
           ],
           [
             "Create a synthetic input with mitsuba-video fixture demo.",
@@ -6058,10 +6030,6 @@
           [
             "Run mitsuba-video render demo -q preview to path-trace the frames and encode the MP4.",
             "Lancer mitsuba-video render demo -q preview pour rendre les images et encoder le MP4."
-          ],
-          [
-            "For real data, point python main.py wear render at a TextureFriction simulation_<ts> folder with -q paper.",
-            "Pour des données réelles, lancer python main.py wear render sur un dossier simulation_<ts> de TextureFriction avec -q paper."
           ]
         ]
       },
@@ -7150,8 +7118,8 @@
     "retroarch-web-games": {
       "repo": "retroarch-web-games",
       "summary": [
-        "Docker image that self-hosts the RetroArch web player behind nginx, with game folders fetched at build time.",
-        "Image Docker qui héberge le lecteur web RetroArch derrière nginx, avec des dossiers de jeux récupérés à la construction."
+        "Docker image that self-hosts the RetroArch web player behind nginx, for games you own.",
+        "Image Docker qui héberge le lecteur web RetroArch derrière nginx, pour les jeux que vous possédez."
       ],
       "actors": [
         {
@@ -7196,43 +7164,6 @@
           ],
           "evidence": [
             "setup_retroarch.sh",
-            "Dockerfile"
-          ]
-        },
-        {
-          "id": "fetch-games",
-          "actors": [
-            "hoster",
-            "sources"
-          ],
-          "label": [
-            "Download game sets",
-            "Télécharger les jeux"
-          ],
-          "detail": [
-            "InternetArchive.py (typer, rich, requests) scrapes the listed archive pages for .zip and .7z files in parallel and saves them under downloads/<system name>.",
-            "InternetArchive.py (typer, rich, requests) parcourt en parallèle les pages d’archives listées pour les fichiers .zip et .7z et les range sous downloads/<nom du système>."
-          ],
-          "evidence": [
-            "InternetArchive.py",
-            "InternetArchive.sh"
-          ]
-        },
-        {
-          "id": "sort",
-          "actors": [
-            "hoster"
-          ],
-          "label": [
-            "Sort games by first letter",
-            "Trier les jeux par lettre"
-          ],
-          "detail": [
-            "sort_mkdir.sh moves each file into a 0-9 or A-Z subfolder; the Dockerfile runs it for every Nintendo system folder.",
-            "sort_mkdir.sh déplace chaque fichier dans un sous-dossier 0-9 ou A-Z ; le Dockerfile l’exécute pour chaque dossier de système Nintendo."
-          ],
-          "evidence": [
-            "sort_mkdir.sh",
             "Dockerfile"
           ]
         },
@@ -7301,10 +7232,6 @@
           [
             "Clone the repository and check there is room for an image of about 10 GB, as the README warns.",
             "Cloner le dépôt et prévoir la place pour une image d’environ 10 Go, comme le prévient le README."
-          ],
-          [
-            "Run docker-compose up -d; the build runs setup_retroarch.sh, InternetArchive.py and sort_mkdir.sh.",
-            "Lancer docker-compose up -d ; la construction exécute setup_retroarch.sh, InternetArchive.py et sort_mkdir.sh."
           ],
           [
             "When the container starts, entrypoint.sh indexes the cores and bundle, then nginx serves the site.",
@@ -7606,8 +7533,8 @@
             "Joindre le contexte HTTP"
           ],
           "detail": [
-            "The AspNetCore package adds app.AddSentryContext() middleware and HttpContextDestructingPolicy so events carry the user, headers and request data.",
-            "Le paquet AspNetCore ajoute le middleware app.AddSentryContext() et HttpContextDestructingPolicy pour que les événements portent l’utilisateur, les en-têtes et la requête."
+            "The AspNetCore package adds the app.AddSentryContext() middleware and HttpContextDestructingPolicy, which collect the user, headers and request data.",
+            "Le paquet AspNetCore ajoute le middleware app.AddSentryContext() et HttpContextDestructingPolicy, qui recueillent l’utilisateur, les en-têtes et la requête."
           ],
           "evidence": [
             "src/Serilog.Sinks.SentrySDK.AspNetCore/SentrySinkContextMiddleware.cs",
@@ -8344,8 +8271,8 @@
             "Répartir la mise"
           ],
           "detail": [
-            "For each opportunity, script.js prints the arbitrage percentage, optimal stakes, returns per outcome and guaranteed profit.",
-            "Pour chaque occasion, script.js affiche le pourcentage d’arbitrage, les mises optimales, le gain par issue et le profit garanti."
+            "For each opportunity, script.js prints the arbitrage percentage, optimal stakes, returns per outcome and the computed profit.",
+            "Pour chaque occasion, script.js affiche le pourcentage d’arbitrage, les mises optimales, le gain par issue et le profit calculé."
           ],
           "evidence": [
             "script.js"

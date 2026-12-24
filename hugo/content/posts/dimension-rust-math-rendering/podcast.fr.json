@@ -1,68 +1,76 @@
 {
-  "title": "Des maths en Rust jusqu'aux pixels",
+  "title": "D'une grille de nombres à un bras articulé",
   "lines": [
     {
       "speaker": "A",
-      "text": "Comment passe-t-on de quelques nombres dans une matrice à un cube qui tourne à l'écran ? C'est ce que le projet Rust d'Antoine, Dimension, explique, couche par couche."
+      "text": "Tu ouvres un onglet, tu déplaces un cube orange, et une chaîne de sphères bleues se plie pour l'atteindre. En dessous, il n'y a que des grilles de nombres."
     },
     {
       "speaker": "B",
-      "text": "D'accord, par où commence un projet comme ça ?"
+      "text": "Des matrices. J'ai des souvenirs d'examen. C'est de qui?"
     },
     {
       "speaker": "A",
-      "text": "Par la bibliothèque de maths, mathlib. Elle stocke les matrices en format dense et en formats creux, et offre des vecteurs, des vues et des sous-matrices. Par-dessus, on trouve des outils numériques classiques : décompositions LU, Cholesky et SVD, recherche de racines et intégration numérique."
+      "text": "D'Antoine, dans un projet qui s'appelle Dimension. Il l'a commencé en février 2026 pour regarder à l'intérieur d'une chose dont l'infographie se sert tout le temps sans l'ouvrir : la bibliothèque de mathématiques."
     },
     {
       "speaker": "B",
-      "text": "On dirait un manuel d'algèbre linéaire."
+      "text": "Pourquoi écrire la sienne? Il en existe de bonnes."
     },
     {
       "speaker": "A",
-      "text": "Un peu, oui, et c'est voulu. Le moteur de rendu réutilise ces mêmes briques côté CPU pour les transformations et les calculs de caméra. Les maths ne sont pas une expérience à part : elles alimentent le dessin."
+      "text": "Oui. En l'écrivant lui-même, il peut ouvrir et suivre chaque étape. Il a commencé par la façon de ranger une grille de nombres en mémoire. Si presque tout vaut zéro, on garde seulement le reste, et ce choix décide de ce qui sera rapide ensuite."
     },
     {
       "speaker": "B",
-      "text": "Et le dessin, comment ça marche ?"
+      "text": "C'est donc un projet pour apprendre. Quand est-ce que ça devient visuel?"
     },
     {
       "speaker": "A",
-      "text": "Imagine un parcours : la géométrie passe par les transformations CPU, puis par une scène avec des caméras, puis par un moteur de rendu basé sur wgpu. Le résultat s'affiche dans une fenêtre native ou dans un canevas web grâce à WebAssembly."
+      "text": "En moins de deux semaines. Il a ajouté un moteur de rendu, qui dessine avec la carte graphique, puis de la géométrie, de la physique et ce bras qu'on peut déplacer. Tout repose sur les mêmes calculs."
     },
     {
       "speaker": "B",
-      "text": "Qu'est-ce qu'il y a dans la scène ?"
+      "text": "Comment le bras sait-il se plier?"
     },
     {
       "speaker": "A",
-      "text": "Un monde d'entités, chacune avec une transformation, plus des caméras et des cibles de rendu. La scène est un arbre de parents et d'enfants. Pense à une main qui tient une tasse : tu bouges la main, la tasse suit, parce que sa position est décrite par rapport à la main."
+      "text": "Pense à ton propre bras. Tu bouges l'épaule, et le coude, le poignet et la main suivent, parce que chacun est attaché au précédent. C'est un arbre, et le descendre est facile."
     },
     {
       "speaker": "B",
-      "text": "Bien vu. Et séparer le natif du web ?"
+      "text": "Et dans l'autre sens? Je veux ma main sur la tasse, où va mon coude?"
     },
     {
       "speaker": "A",
-      "text": "Le code de plateforme a sa propre couche, à part de la scène et des calculs, donc les deux cibles partagent les mêmes briques. Il y a aussi une sérialisation optionnelle avec la fonctionnalité serde, et des fonctions GPU optionnelles derrière un drapeau."
+      "text": "C'est le problème amusant, parce qu'il a parfois plusieurs réponses, parfois aucune. Une des méthodes s'appelle FABRIK. Elle tire la chaîne à partir de la cible, puis à partir de l'épaule, et elle recommence jusqu'à ce que les deux bouts soient contents."
     },
     {
       "speaker": "B",
-      "text": "C'est seulement des maths et du rendu ?"
+      "text": "Comme deux personnes qui tendent une corde."
     },
     {
       "speaker": "A",
-      "text": "Le workspace est plus large. Le manifeste d'Antoine liste des crates pour la géométrie, les collisions, la cinématique, la physique, le réseau, le parsing et le calcul neuronal, à côté de mathlib. Il s'appuie sur ce manifeste et sur les points d'entrée des modules pour voir comment tout s'assemble."
+      "text": "Presque exactement. Et un menu permet de changer de méthode pour voir à quel point elles se comportent différemment."
     },
     {
       "speaker": "B",
-      "text": "Donc on retient un chemin clair des matrices aux pixels."
+      "text": "Il faut installer quelque chose pour jouer avec?"
     },
     {
       "speaker": "A",
-      "text": "Oui : stockage, transformations, scène, rendu. Et pas besoin de le croire sur parole : la page fait tourner les démos directement dans le navigateur. On appuie sur lancer et on a le rendu, les maillages de géométrie, la bibliothèque mathématique et les plongements, le tout compilé en WebAssembly. L’article complet a le schéma d’architecture et les liens vers chaque fichier source."
+      "text": "Rien. Le code est en Rust, et le Rust peut être compilé pour rouler dans une page web. Chaque démo est donc un simple lien. Il y a des objets qu'on sélectionne et qu'on déplace, les bras, et une scène de physique où on laisse tomber un bloc de gelée."
+    },
+    {
+      "speaker": "B",
+      "text": "Tu aurais dû commencer par la gelée."
+    },
+    {
+      "speaker": "A",
+      "text": "C'est noté. Ce que j'aime, c'est que ça reste un atelier, un endroit où construire de petites versions de grandes choses. Les démos tournent directement dans l'article. Pour celles en 3D, il faut un navigateur récent."
     }
   ],
-  "source_hash": "463ca90468b73819",
-  "audio_hash": "bcee91f2cb77724f",
-  "duration_seconds": 154
+  "audio_hash": "e5d9db2ed5dfcd53",
+  "duration_seconds": 149,
+  "source_hash": "26c2bb62487e2ef8"
 }

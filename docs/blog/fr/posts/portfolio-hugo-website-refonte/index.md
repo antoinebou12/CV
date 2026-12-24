@@ -1,78 +1,74 @@
-# Refonte du site avec Hugo (partie 2)
+# Pourquoi j’ai refait ce site si souvent, et ce qui a fini par aider
 
-> Refonte du portfolio Hugo : identité commune, articles bilingues, skills de dépôt, diagrammes interactifs et publication locale.
+> Ce site est passé de quatre chaînes d’outils à un seul dépôt et un seul design. Restait l’autre problème : il y avait trop de pages.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/posts/portfolio-hugo-website-refonte/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/portfolio-hugo-website-refonte/index.md
 - Publié: 2026-10-24
-- Mis à jour: 2026-10-26
-- Tags: Hugo, Portfolio, Paper, MCP
-- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)La première version réunissait le CV et quelques articles sous Hugo. Cette refonte donne au CV, au blog et aux notes de dépôt une identité visuelle commune, avec une mise en page adaptée à chaque lecture. Elle fait suite à [Créer un portfolio avec Hugo (semaine 1)](https://antoineboucher.info/CV/blog/fr/posts/portfolio-hugo-week-1/).
+- Mis à jour: 2026-12-24
+- Tags: Hugo, Portfolio, JSON Resume, Static Site
+- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-![Architecture du projet](https://antoineboucher.info/CV/blog/posts/portfolio-hugo-website-refonte/images/featured.png)
 
-## Une identité commune, de la place pour le contenu
 
-Le fond bleu ardoise et la surface claire relient maintenant le CV au blog. Le vert sarcelle indique les liens, les filtres sélectionnés et les actions utiles. Fraunces porte les grands titres. Le texte et les commandes utilisent une typographie plus discrète. La palette, les espacements et les règles de mouvement sont décrits dans [DESIGN.md](https://github.com/antoinebou12/CV/blob/main/DESIGN.md).
+J’ai refait ce site plusieurs fois, et la plupart du temps, c’était une histoire d’outils. Ils ont aidé. Mais en décembre 2026, alors que tout fonctionnait enfin à partir d’un seul endroit, le site restait difficile à tenir à jour, parce qu’il comptait 59 articles et que plusieurs racontaient la même histoire. Voici comment il en est arrivé là, et ce que j’ai retiré.
 
-Cette identité prend des proportions différentes selon la page. Le CV présente d’abord le nom, le portrait et le téléchargement PDF. Un article demande une colonne de lecture confortable et des sections claires. Une référence technique doit accueillir commandes, tableaux d’API et schémas, avec une navigation latérale sur grand écran.
+| Quand | Ce qui a changé | Ce qui restait à régler |
+| --- | --- | --- |
+| 2022 | Le CV web devient un seul fichier JSON Resume | Le PDF s’écrit encore à part |
+| Fin 2023 | Quatre façons de construire dans un même dépôt | Seul le CV web est publié automatiquement |
+| Janvier 2024 | Nouveau départ avec Hugo et un thème tout fait | Le thème décide de ce qu’une page peut être |
+| Janvier 2026 | Un dépôt et un design pour l’ensemble | Ajouter une page est si facile qu’il y en a trop |
+| Décembre 2026 | 59 articles deviennent 37 | Rester à ce nombre |
 
-Sur petit écran, la navigation et les actions passent à la ligne. Le code défile dans son propre bloc et le texte reste sur une colonne. Les figures sont affichées en entier : rogner les axes d’une surface ou les étiquettes d’une architecture retire de l’information.
+## Un fichier de CV, puis un deuxième
 
-## Maîtriser les surcharges de Paper
+La première bonne décision a été d’arrêter d’écrire mon CV comme une page. En 2022, je l’ai fait passer à [JSON Resume](https://jsonresume.org/), un format ouvert où le CV au complet tient dans un fichier structuré. Les emplois, les dates et les compétences sont des données, et un thème en fait une page web ou un PDF. Changer l’apparence ne demandait plus de toucher au texte.
 
-Le blog est passé de HBTheme à [Paper](https://github.com/nanxiaobei/hugo-paper). Les templates de `hugo/layouts/` définissent l’en-tête des articles, les listes, la recherche et les pages de projet. Les styles communs se trouvent dans `hugo/assets/`.
+![Grille de huit thèmes JSON Resume montrant le même CV d’exemple avec des mises en page différentes](https://antoineboucher.info/CV/blog/posts/portfolio-hugo-website-refonte/images/json-resume-themes.png "Un fichier, plusieurs mises en page : des thèmes du projet JSON Resume.")
 
-Une correction du template s’applique ainsi à tous les articles. L’en-tête rassemble le type de contenu, la date, le temps de lecture et les sujets. Les articles longs ont un sommaire repliable. Les versions anglaise et française sont reliées par `translationKey` et par le sélecteur de langue de l’en-tête. Répéter un lien de traduction dans l’introduction ajoute un choix de navigation au milieu du propos.
+Ça fonctionnait pour la version web. Le PDF, lui, était un document LaTeX séparé qui ne savait rien de ce fichier. Il y avait donc deux CV, et chaque nouvel emploi devait être écrit deux fois.
 
-La description de l’article reste dans les métadonnées de recherche et de partage. Le début visible vient du premier paragraphe, ce qui évite de lire deux fois la même introduction.
+## Quatre chaînes d’outils, dont une seule automatisée
 
-## Articles et références techniques
+À la fin de 2023, l’ancien dépôt contenait quatre façons de construire les choses. Le CV web utilisait npm, le PDF utilisait LaTeX, une petite page de liens utilisait Hugo, et des fichiers Docker servaient à en exécuter une partie. Seul le CV web était publié automatiquement. Pour le reste, je devais me rappeler comment ça marchait.
 
-Le champ `post_kind` distingue les articles, les conférences et les tutoriels dans les listes et la recherche. Les recettes gardent leur section. Les fiches de dépôt se trouvent dans `projects/notes/`, où le catalogue peut pointer vers une référence technique stable.
+Hugo est un programme qui lit des fichiers de texte simple et en tire un site web complet. Un thème est l’ensemble de gabarits qui décide de l’apparence de ce site.
 
-Un article suit une idée dans le code. La fiche associée rassemble les commandes, les sources et, selon le projet, l’API ou le déploiement. Un projet Docker a besoin de ports, de stockage et de relations de démarrage. Une bibliothèque numérique demande une explication de ses structures de données et de ses algorithmes. Les sections vides alourdissent la lecture.
+La page de liens était mon premier site Hugo, et je l’avais faite en copiant un thème dans mon projet pour le modifier. Les fichiers de démonstration du thème étaient donc devenus les miens, avec des réglages qui pointaient vers des dossiers que je n’avais pas, et chaque correctif de l’auteur devait être fusionné à la main. Quant au blogue, c’était un lien vers le thème de quelqu’un d’autre, et ses articles n’étaient plus dans le dépôt.
 
-Le catalogue permet de rechercher et de combiner des filtres. Documentation et GitHub restent deux actions distinctes sur chaque carte. Les badges d’archive et de fork décrivent l’état du dépôt sans remplacer son titre ou son résumé.
+Tout à la fin de l’année, j’ai supprimé l’ancien dossier du site, et en janvier 2024 je suis reparti avec Hugo et un thème tout fait.
 
-## Des schémas utilisables à la taille de lecture
+![Première version Hugo du site : un thème sombre avec un module de cours sur les environnements Python, un menu latéral et une table des matières](https://antoineboucher.info/CV/blog/posts/portfolio-hugo-website-refonte/images/first-hugo-site.png "La version de janvier 2024. Le thème décidait à peu près de tout.")
 
-Les diagrammes Mermaid proposent le zoom, l’ajustement, la taille réelle, le plein écran et l’export SVG. Au départ, le schéma s’ajuste à la largeur disponible. Le lecteur peut ensuite examiner une étiquette sans faire défiler toute la page horizontalement.
+J’avais la recherche, les menus et les commentaires dès le premier jour. Plus tard, j’ai voulu des notes de conférence, des recettes et des pages de projets, et je passais mon temps à négocier avec l’idée que le thème se faisait d’une page.
 
-Le texte et les liens source continuent d’expliquer les relations. Une flèche de déploiement doit avoir un sens précis : `depends_on` dans Compose décrit l’ordre de démarrage, tandis que la disponibilité du service est une autre question.
+## Un seul dépôt, un seul design
 
-```mermaid
-flowchart TB
-  Source["Fichiers dans git"] --> CV["CV anglais et français"]
-  Source --> Posts["Articles Markdown appariés"]
-  Source --> Notes["Notes de dépôt et données"]
-  Posts --> Hugo["Paper et surcharges Hugo"]
-  Notes --> Hugo
-  CV --> Build["Compilation locale de production"]
-  Hugo --> Build
-  Build --> Pages["Site statique publié"]
-```
+La version que vous lisez vient d’un nouveau dépôt, créé en janvier 2026. Le CV, les articles et les pages de projets y cohabitent sous forme de fichiers simples, en français et en anglais, et sont publiés ensemble.
 
-La [source du premier schéma](https://antoineboucher.info/CV/blog/posts/portfolio-hugo-website-refonte/images/site-refonte-flow.mmd) conserve la vue du thème et des outils éditoriaux utilisés pendant la refonte.
+J’ai choisi un thème beaucoup plus simple pour le blogue et écrit par-dessus les pages dont j’avais besoin. Les couleurs, les espacements et les règles d’animation sont consignés dans [un seul document de design](https://github.com/antoinebou12/CV/blob/main/DESIGN.md) ; le CV et le blogue ont donc un air de famille sans être identiques. Quand je corrige l’en-tête d’un article, il est corrigé partout.
 
-## Des skills pour les règles récurrentes
+Il a fallu attendre décembre 2026 pour que les deux CV partagent leurs faits. Les emplois, les projets et la formation s’écrivent maintenant une seule fois, dans un fichier de données où le français et l’anglais sont côte à côte. Des scripts en tirent les pages web, les versions en texte simple et les parties correspondantes du PDF. La liste de compétences du PDF a encore son propre fichier. Je peux vivre avec ça, parce qu’une vérification automatique m’avertit quand une page générée ne correspond plus à sa source.
 
-Les skills du dépôt donnent un cadre aux modifications répétées. `cv-hero` identifie les pages CV canoniques et leur copie anglaise générée. `hugo-site` décrit les templates, les articles bilingues et la navigation. `project-docs` précise la structure des fiches et les sources nécessaires aux affirmations techniques.
+*Schéma : Deux endroits où écrire, un seul site à l’arrivée. Entre les deux, tout est fait par des scripts.*
 
-Les recommandations Apple servent à examiner la hiérarchie, la taille des cibles, le contraste et le mouvement. Sur ce site, ces principes s’appliquent aux commandes du navigateur et aux mises en page adaptatives. La passe humanizer porte sur le texte : explications directes, détails concrets et moins d’introductions répétées.
+## De 59 articles à 37 histoires
 
-Ces règles indiquent où regarder avant de modifier un composant partagé. Il faut encore examiner la page réelle. Une règle ne suffit pas à vérifier qu’une image appartient au projet ou que les étiquettes d’un schéma sont lisibles.
+Une fois la publication réglée, ajouter une page est devenu facile, et j’en ai ajouté beaucoup. Mon homelab était raconté dans trois articles. Ce site aussi. Le proxy inverse en avait deux, et le second prenait un paragraphe pour expliquer son lien avec le premier. Quand un fait changeait, il fallait le corriger partout où il était mentionné.
 
-## Prévisualiser et publier
+En décembre 2026, je suis allé dans l’autre sens. Le blogue est passé de 59 articles à 37. Les textes sur un même sujet sont devenus une seule histoire, racontée dans l’ordre, et les anciennes adresses redirigent vers la nouvelle pour que les liens existants continuent de fonctionner. Cet article est lui-même la réunion de trois anciens.
 
-Les sources restent dans git : HTML pour le CV, paires Markdown pour les articles et fichiers de données pour les fiches techniques. L’[article JSON Resume](https://antoineboucher.info/CV/blog/fr/posts/professional-resume-json-resume/) présente le CV lisible par machine qui accompagne ces pages.
+Les pages de projets avaient leur propre version du problème. Chacune avait accumulé des sections parce qu’une section était possible : statistiques de langages, tableaux de dépendances, schémas de compilation. Un visiteur veut savoir ce que fait le projet, le voir et trouver le code. Les pages commencent maintenant par là, et s’arrêtent à peu près là.
 
-Je construis la sortie de production localement, vérifie les pages générées puis publie l’arborescence statique. Les mentions de mise à jour utilisent la date de publication du site dans America/Toronto. Les dates originales des articles gardent leur sens historique.
+## Montrer la chose elle-même
 
-Une compilation réussie ne remplace pas la lecture de la page. Je vérifie les modes clair et sombre, les petits et grands écrans, les langues, les images et les commandes. La réduction des animations doit laisser tout le contenu accessible. L’aperçu du diaporama utilise maintenant des diapositives rendues localement, disponibles pendant le développement comme après publication.
+La partie que je préfère a remplacé beaucoup de texte. Quand un projet peut tourner dans un navigateur, sa page l’exécute, une fois que vous appuyez sur démarrer. [FlashGames](https://antoineboucher.info/CV/blog/fr/projects/notes/flashgames/), par exemple, est une petite collection de vieux jeux Flash que j’ai mise en ligne, et un paragraphe à leur sujet les remplacerait mal :
 
-## Articles liés
+FlashGames | https://antoinebou12.github.io/FlashGames/ | De vieux jeux Flash qui tournent encore dans un navigateur
 
-- [Créer un portfolio avec Hugo (semaine 1)](https://antoineboucher.info/CV/blog/fr/posts/portfolio-hugo-week-1/)
-- [Parcours en génie logiciel](https://antoineboucher.info/CV/blog/fr/posts/software-engineering-journey/)
+Rien ne se charge avant que vous le demandiez, ce qui garde la page légère pour ceux qui sont venus lire.
+
+Chaque refonte a réglé un vrai problème. Mais ce qui a rendu le site plus facile à entretenir, c’est d’avoir moins d’endroits où le même fait est écrit. Avant d’ajouter une page, je chercherais maintenant celle qui raconte déjà cette histoire.
+

@@ -1,120 +1,195 @@
 ---
-title: "TrueMapData : des cartes de hauteur pour la métrologie et l’infographie"
+title: "TrueMapData : lire, mesurer et exporter des cartes de hauteur"
 date: 2026-10-24T12:00:00-04:00
-description: "TrueMapData lit des cartes de hauteur TrueMap et GelSight, les traite et exporte des résultats visuels, surfaciques et orientés maillage."
-lastmod: 2026-11-06T02:00:00-05:00
+lastmod: 2026-12-23
+description: "Une bibliothèque Python et sa ligne de commande pour lire des cartes de hauteur TrueMap et GelSight, mesurer l'usure et les exporter en 3D."
 translationKey: repository-note-truemapdata
 repository_note: "TrueMapData"
+docs: true
+mermaid: true
 ---
 
-# TrueMapData
+## Pourquoi ce projet
 
-TrueMapData est une bibliothèque Python et une CLI `tmd-process` pour les cartes de hauteur TrueMap et GelSight, maintenue sous [ETSim](https://github.com/ETSim). Elle lit les captures de surface comme des tableaux NumPy et fournit analyse et export graphique. Les faits ci-dessous viennent du README et des guides du dépôt, lus pour l'[article associé]({{< ref "/posts/truemapdata-height-maps/index.fr.md" >}}).
+Un profilomètre ou un capteur GelSight ne donne pas une photo. Il donne une hauteur à chaque point d'un petit bout de surface : une pièce de monnaie, une feuille de papier, la trace laissée par deux pièces frottées l'une contre l'autre. TrueMap les enregistre en fichiers `.tmd`, un format binaire que les outils courants n'ouvrent pas.
 
-## Aperçu
+TrueMapData transforme ce fichier en tableau NumPy, la grille de nombres ordinaire de Python. La même surface sert alors deux lecteurs. La personne qui étudie la tribologie, la science du frottement et de l'usure, veut la rugosité et la matière perdue. La personne en infographie veut des cartes de normales et des maillages tirés d'une vraie surface.
 
-**Pourquoi il existe.** Une même représentation de surface qui sert à la métrologie et aux ressources graphiques comme les cartes de déplacement ou les maillages.
+{{< usecases >}}
 
-**Cas d'usage.** Inspecter des surfaces mesurées, comparer des captures dans le temps (usure) et exporter cartes de normales, cartes de déplacement ou maillages en conservant l'échelle physique.
+## Tournez une vraie surface dans votre navigateur
 
-## Démarrage
+Ce sont des surfaces mesurées du dépôt. Tournez-en une, glissez une coupe en travers et lisez ses valeurs de rugosité ; le panneau écrit aussi le Python correspondant pour la bibliothèque.
 
-**Paquet.** TrueMapData est publié sur PyPI sous le nom [`truemapdata`](https://pypi.org/project/truemapdata/) (licence MIT, Python 3.8 ou plus récent). La dernière version sur PyPI est la 1.0.5 ; le `pyproject.toml` du dépôt en est déjà à 1.0.6. Il n’existe pas de paquet .NET ni NuGet : la bibliothèque est uniquement en Python, et le nom d’import est `tmd`.
+{{< demo "heightmap" >}}
 
-```bash
-pip install truemapdata
-```
+## Ce que contient un fichier .tmd
 
-Les extras ajoutent des fonctions optionnelles. Chacun est déclaré dans `pyproject.toml` :
+La structure est courte. Viennent d'abord un en-tête texte et un commentaire, puis la largeur et la hauteur de la grille, puis la longueur réelle du bout de surface en millimètres et deux décalages, et enfin un nombre de 32 bits par point, rangée après rangée. Une capture de 400 sur 400 fait donc 160 000 hauteurs, soit 640 000 octets.
 
-| Extra | Ajoute | Pour |
+L'ancienne version 1 n'a pas de décalages. Les fichiers de version 2 ne placent pas tous les dimensions au même octet : le lecteur essaie les positions probables.
+
+{{< walk lang="python" file="tmd/utils/utils.py" url="https://github.com/ETSim/TrueMapData/blob/9ccfd7015c5b260d03df2795314c56ed629ac741/tmd/utils/utils.py#L570-L601" >}}
+# With offsets, read row by row
+if px_off_x != 0 or px_off_y != 0:
+    full_width = width + px_off_x
+    full_height = height + px_off_y
+    height_map = np.zeros((full_height, full_width), dtype=np.float32)
+
+    # Read each row and position with offset
+    for y in range(height):
+        row_data = f.read(width * 4)
+        if len(row_data) != width * 4:
+            if debug:
+                print(f"Warning: Row {y} - Expected {width * 4} bytes, got {len(row_data)}")
+            row_data = row_data.ljust(width * 4, b"\0")
+
+        row_floats = np.frombuffer(row_data, dtype=np.float32)
+        height_map[y + px_off_y, px_off_x:px_off_x + width] = row_floats
+
+    return height_map
+else:
+    # No offset, read as a block
+    height_data = f.read(width * height * 4)
+
+    if len(height_data) < width * height * 4:
+        if debug:
+            print(f"Warning: Expected {width * height * 4} bytes, got {len(height_data)}")
+        height_data = height_data.ljust(width * height * 4, b"\0")
+    elif len(height_data) > width * height * 4:
+        if debug:
+            print("Warning: Extra data detected. Trimming.")
+        height_data = height_data[:width * height * 4]
+
+    return np.frombuffer(height_data, dtype=np.float32).reshape((height, width))
+===
+2-5 | Un décalage veut dire que la zone mesurée ne commence pas au coin : on crée une grille de zéros plus grande.
+8-13 | On lit une rangée de nombres de 4 octets. Un fichier tronqué est complété au lieu de planter.
+15-16 | On lit les octets comme des nombres à virgule et on les place.
+19-30 | Le cas habituel : tout lire d'un bloc, puis compléter ou couper à la taille attendue.
+32 | On redonne sa forme à la liste plate : rangées sur colonnes.
+{{< /walk >}}
+
+## La rugosité, avec quatre points
+
+Prenez quatre hauteurs en micromètres : 2, 2, 2 et 6. Leur moyenne est 3 : elles sont donc à -1, -1, -1 et +3 de celle-ci.
+
+| Nombre | Signification | Ici |
 | --- | --- | --- |
-| `viz` | PyVista, ipywidgets, Kaleido | Vues 3D et export Plotly statique |
-| `mesh` | trimesh, pygltflib, numpy-stl | Export STL, OBJ, PLY et glTF |
-| `advanced` | Polyscope, scikit-image, Open3D | Visionneuse interactive et traitement d’image |
-| `roughness` | Surfalize (GPL-3.0, Python 3.10+) | Rugosité surfacique ISO 25178 ; tenu hors de `full` à cause de sa licence |
-| `full` | dev, docs, viz, mesh et advanced, plus pandas et nbformat | Travailler sur la bibliothèque elle-même |
+| Sa | Écart moyen avec la moyenne | 1,5 µm |
+| Sq | Moyenne quadratique de ces écarts | 1,73 µm |
+| Sz | Du point le plus bas au plus haut | 4 µm |
+
+Sq dépasse Sa parce qu'un point haut pèse davantage. Les valeurs surfaciques normalisées (ISO 25178) viennent du paquet facultatif Surfalize.
+
+## Du fichier à l'image
+
+{{< sequence title="Charger une capture et s'en servir" >}}
+actors: Vous | TMD | Lecteur | Tableau NumPy
+Vous -> TMD: `TMD.load("capture.tmd")`
+TMD -> Lecteur: De quelle version est-ce ?
+Lecteur -> Lecteur: Lit l'en-tête, la taille et les longueurs
+Lecteur -> Tableau NumPy: Remplit la grille float32
+Tableau NumPy --> TMD: Hauteurs et métadonnées
+TMD --> Vous: Un objet surface
+Vous -> TMD: Tracer, découper, filtrer, exporter
+TMD -> Tableau NumPy: Lit ou copie les hauteurs
+{{< /sequence >}}
+
+## Comment c'est construit
+
+{{< diagram "architecture" "Chaque fonction part de la même grille de hauteurs : le format de fichier est traité à un seul endroit." >}}
+
+En plus de lire, le paquet dessine des cartes de chaleur, des profils et des surfaces 3D ; calcule des cartes de normales, de déplacement et d'occlusion ambiante ; écrit des maillages STL, OBJ, PLY, glTF et USD ; applique une surface à un modèle gabarit à son échelle réelle ; et cherche les creux, les pics et les rayures.
+
+![Surface 3D Matplotlib d'une carte de hauteur de 200 sur 200 aux hauteurs normalisées](images/readme-3d-surface.png "Exemple du README : surface 3D d'une carte de 200 × 200 aux hauteurs normalisées.")
+
+![Profil de hauteur le long de la rangée 100, de 0 à 10 mm](images/readme-x-profile.png "Exemple du README : la coupe à la rangée 100, avec l'axe horizontal en millimètres.")
+
+## Mesurer l'usure
+
+On numérise un échantillon, on le frotte, on le numérise de nouveau. Là où la deuxième surface est plus basse, de la matière est partie. Disons que trois points ont perdu 2, 1 et 0 µm et que chacun représente un carré de 10 sur 10 µm. Le volume enlevé est de (2 + 1 + 0) × 10 × 10 = 300 µm³.
+
+{{< walk lang="python" file="tmd/sequence/wear_analysis.py" url="https://github.com/ETSim/TrueMapData/blob/9ccfd7015c5b260d03df2795314c56ed629ac741/tmd/sequence/wear_analysis.py#L251-L271" >}}
+def positive_loss_volume(
+    z_ref: np.ndarray,
+    z_i: np.ndarray,
+    dx: float,
+    dy: float,
+    *,
+    valid_mask: Optional[np.ndarray] = None,
+) -> Tuple[float, np.ndarray]:
+    ref = np.asarray(z_ref, dtype=np.float64)
+    cur = np.asarray(z_i, dtype=np.float64)
+    if ref.shape != cur.shape:
+        raise ValueError("z_ref and z_i must have the same shape")
+    loss = ref - cur
+    finite = np.isfinite(loss) & np.isfinite(ref) & np.isfinite(cur)
+    if valid_mask is not None:
+        finite &= np.asarray(valid_mask, dtype=bool)
+    pos = np.clip(loss, 0.0, None)
+    pos = np.where(finite, pos, 0.0)
+    volume = float(np.sum(pos) * float(dx) * float(dy))
+    out_loss = np.where(finite, loss, np.nan)
+    return volume, out_loss
+===
+1-4 | La première capture, une capture plus tardive et l'espacement des points dans chaque direction.
+11-12 | On ne peut pas soustraire deux captures de tailles différentes.
+13 | Une valeur positive veut dire que la surface est maintenant plus basse.
+14-16 | On ignore les valeurs manquantes et les points masqués.
+17-19 | On garde la matière perdue, on l'additionne et on multiplie par l'aire d'un point.
+20-21 | On rend le volume et la carte complète des pertes, pour voir où c'est arrivé.
+{{< /walk >}}
+
+La soustraction n'est juste que si les deux captures sont alignées. Le paquet peut d'abord les décaler ou les recaler, par corrélation de phase ou par appariement de points caractéristiques ; un mauvais alignement apparaît comme de la fausse usure.
+
+## Installer et utiliser
+
+Il faut Python 3.8 ou plus récent. Le paquet s'appelle `truemapdata` et s'importe sous le nom `tmd`. Pour l'instant, installez-le depuis GitHub : la version 1.0.5 sur PyPI échoue à l'importation, car il y manque un module.
 
 ```bash
-pip install "truemapdata[mesh,viz]"
-pip install "truemapdata[roughness]"
+git clone https://github.com/ETSim/TrueMapData
+cd TrueMapData
+pip install . PyWavelets          # PyWavelets est aussi requis
+pip install ".[mesh,viz]"         # maillages et vues 3D
+pip install ".[roughness]"        # ISO 25178, Python 3.10+
 ```
-
-Le paquet installe deux commandes, `tmd-process` (la boîte à outils complète) et `tmd-wear` (le sous-ensemble consacré à l’usure).
-
-**Un premier script.** Cet exemple suit `tests/core/test_tmd.py` et fonctionne donc sans fichier de capture : il construit une carte de hauteurs en mémoire, l’enregistre au format TMD v2, la relit et l’examine.
 
 ```python
 import numpy as np
 from tmd import TMD
 
-# Une grille de 200 x 200 hauteurs, 0,05 mm entre deux points
 y, x = np.mgrid[0:200, 0:200]
 heights = (np.sin(x / 25) * np.cos(y / 30)).astype(np.float32)
 
-surface = TMD(heights, {"comment": "synthetic", "resolution_x": 0.05, "resolution_y": 0.05})
-path = surface.save("synthetic.tmd")            # version 2 par défaut, renvoie le chemin .tmd
+surface = TMD(heights, {"x_length": 10.0, "y_length": 10.0})
+path = surface.save("synthetic.tmd")
 
 loaded = TMD.load(path)
-print(loaded.shape)                              # (200, 200)
-print(loaded.dimensions)                         # largeur et hauteur physiques : 10,0 x 10,0
-print(loaded.stats["min"], loaded.stats["max"])  # calculées au premier accès
-
-patch = loaded.crop(50, 50, 64, 64)              # x_start, y_start, largeur, hauteur
-small = loaded.resize(100, 100)
+print(loaded.shape, loaded.metadata["x_length"])
+patch = loaded.crop(50, 50, 64, 64)
 ```
 
-`TMD.load` lève `FileNotFoundError` ou `TMDProcessingError` si le fichier manque, et `dimensions` multiplie la taille de la grille par `resolution_x` et `resolution_y` tirés des métadonnées (1,0 s’ils sont absents). Avec une vraie capture, remplacez la grille synthétique par `TMD.load("capture.tmd")`. Le dépôt suit des captures d’exemple pour cela : des fichiers TrueMap dans `examples/v1/` et `examples/v2/` (une pièce de dix cents, une marche, des pièces de monnaie, du papier et, en v2, un marquage laser et une empreinte Vickers) et trois captures GelSight dans `examples/gelsight/`, prises après 0, 150 et 300 mm de glissement sous 100 g.
-
-**En ligne de commande.** Les exemples d’usure du README tournent sur ces fichiers :
+J'ai adapté ceci des tests du dépôt sans le lancer. L'installation ajoute aussi deux commandes, `tmd-process` pour tout et `tmd-wear` pour l'usure :
 
 ```bash
 tmd-process visualize basic examples/v2/Dime.tmd
 tmd-wear bearing curve examples/gelsight/circle_0mm_100g_heightmap_linear_detrend.tmd --json
-tmd-wear volume-series examples/gelsight/circle_0mm_100g_heightmap_linear_detrend.tmd \
-  tests/fixtures/gelsight_wear_volume_second_frame.tmd --json
 ```
 
-La première commande d’usure affiche la courbe de portance (Abbott–Firestone) d’une capture ; la seconde compare des captures de même grille et donne la perte par rapport à la première (`z_ref - z_i`, positive là où la surface a baissé).
+Le dépôt contient des captures d'exemple, dont trois de GelSight prises après 0, 150 et 300 mm de glissement.
 
-![Surface 3D Matplotlib d’une carte de hauteurs de 200 sur 200 aux hauteurs normalisées](images/readme-3d-surface.png "Exemple du README : la surface 3D d’une carte de hauteurs de 200 × 200 aux hauteurs normalisées.")
+## Accès et licences
 
-![Profil de hauteur le long de la ligne 100, de 0 à 10 mm](images/readme-x-profile.png "Exemple du README : la coupe en X à la ligne 100, axe horizontal en millimètres.")
+Il travaille sur des fichiers locaux et ne demande ni compte ni réseau une fois installé. Il écrit images, maillages et fichiers convertis là où vous le demandez. La démo plus haut ouvre votre propre fichier dans le navigateur seulement ; il n'est pas téléversé.
 
-## Fonctions et composants
+La bibliothèque est sous licence MIT. L'option de rugosité installe Surfalize, sous GPL-3.0, et reste donc hors de l'option `full` : vérifiez ce point avant de l'intégrer à votre propre produit.
 
-| Domaine | Contenu |
-| --- | --- |
-| Format de fichier | En-tête `.tmd`, métadonnées spatiales et grille de hauteurs `float32` en ordre ligne ; formats v1 (ancien) et v2 de type TrueMap v6, avec vérification des en-têtes v2 alternatifs |
-| Visualisation | Carte de chaleur 2D, surface 3D, profils ligne et colonne, contours, comparaison de fichiers ; Matplotlib, HTML Plotly, Polyscope en option |
-| Cartes dérivées | Cartes de normales, cartes de déplacement, application sur maillage avec un gabarit OBJ/MTL utilisant les bornes du gabarit, `mm_per_pixel` et les dimensions de la capture pour le tuilage |
-| Métrologie | Rugosité surfacique ISO 25178 via Surfalize (optionnel) |
-| Usure | Commandes `tmd-wear` : séries de volume, évolution des rayures, heuristiques d'axe de glissement, trajectoires de rugosité ; alignement par translation et recalage OpenCV/SIFT, y compris guidé par les normales |
-| Outils de pipeline | Filtres, détection de défauts, export de séquences, compression |
+## Les limites à connaître
 
-## Architecture
+- Si un fichier ne peut pas être lu, le lecteur de bas niveau consigne une erreur et rend une grille de zéros. Vérifiez les valeurs avant de vous fier à une mesure.
+- `TMD.dimensions` multiplie la taille de la grille par `resolution_x` et `resolution_y`, qu'un fichier chargé ne définit pas. Pour la taille réelle d'une capture, lisez `x_length` et `y_length` dans ses métadonnées.
+- Les volumes exigent l'espacement des points dans les deux directions et des hauteurs en unités cohérentes.
+- Les images de cette page sont des exemples du dépôt, pas des résultats de recherche.
 
-```mermaid
-flowchart TB
-  Capture["Capture TrueMap ou GelSight"] --> Read["Grille de hauteurs et métadonnées spatiales"]
-  Read --> Inspect["Carte de chaleur, profil ou surface 3D"]
-  Inspect --> Metrics["Rugosité et métriques de surface"]
-  Inspect --> Maps["Cartes de normales et de déplacement"]
-  Inspect --> Mesh["Export de maillage et texturage de gabarit"]
-```
-
-## Limites et points à vérifier
-
-- La rugosité décrit une capture ; l'usure compare des captures dans le temps et exige la même grille et la même région dans le plan avant de soustraire les hauteurs.
-- Convention de perte : `hauteur de référence − hauteur courante` ; une perte positive signifie une surface courante plus basse. Le volume physique demande aussi l'espacement des pixels dans les deux directions.
-- Des erreurs de recalage ou des unités de hauteur incohérentes changent les résultats d'usure.
-- Les figures du README sont des exemples du dépôt avec des hauteurs normalisées, pas des mesures du mémoire.
-
-## Liens
-
-- [Dépôt](https://github.com/ETSim/TrueMapData)
-- [Paquet PyPI `truemapdata`](https://pypi.org/project/truemapdata/)
-- [`tests/core/test_tmd.py`](https://github.com/ETSim/TrueMapData/blob/main/tests/core/test_tmd.py), source de l’exemple d’utilisation
-- [Documentation](https://etsim.github.io/TrueMapData/)
-- [Guide du format binaire](https://github.com/ETSim/TrueMapData/blob/main/docs/user-guide/working-with-tmd-files.md) · [Analyse séquentielle de l'usure](https://github.com/ETSim/TrueMapData/blob/main/docs/user-guide/sequential-wear-analysis.md)
-- [MistubaVideo]({{< ref "/projects/notes/mistubavideo/index.fr.md" >}}) rend les champs de surface enregistrés que cet outillage mesure
+Le [site de documentation](https://etsim.github.io/TrueMapData/) couvre le [format binaire](https://github.com/ETSim/TrueMapData/blob/main/docs/user-guide/working-with-tmd-files.md) et la ligne de commande, le paquet est sur [PyPI](https://pypi.org/project/truemapdata/), et un [article d'accompagnement]({{< ref "/posts/truemapdata-height-maps/index.fr.md" >}}) raconte comment il a grandi.

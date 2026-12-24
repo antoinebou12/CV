@@ -1,0 +1,16 @@
+start
+:Prendre un nombre entier n;
+:Le diviser par 44 et garder le reste.
+Le reste est le numéro de son bras;
+if (Reste pair ?) then (oui)
+  :n est pair :
+  seul 2 peut être premier;
+  stop
+endif
+if (Reste 11 ou 33 ?) then (oui)
+  :n est un multiple de 11 :
+  seul 11 peut être premier;
+  stop
+endif
+:Un des 20 bras où les premiers se rassemblent;
+stop

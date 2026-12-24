@@ -3,7 +3,6 @@
 <article class="site-search-page">
   <header class="journal-intro site-search-page-header">
     <div>
-      <p class="journal-eyebrow">{{ if eq .Lang "fr" }}Index du site{{ else }}Site index{{ end }}</p>
       <h1>{{ .Title }}</h1>
     </div>
     <p class="site-search-page-intro">{{ i18n "searchIntro" }}</p>
@@ -642,4 +641,5 @@
     if (sortSel) sortSel.addEventListener("change", rerenderSort);
   })();
 </script>
+{{ partial "site-tag-chip-paint.html" . }}
 {{ end }}

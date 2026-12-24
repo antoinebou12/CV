@@ -1,0 +1,16 @@
+state "Signal" as Signal
+state "Ouverte" as Open
+state "Stoppée" as Stopped
+state "Objectif" as Target
+state "Expirée" as Expired
+state "Renversée" as Reversed
+[*] --> Signal : entry_signal
+Signal --> Open : ouverture suivante
+Open --> Stopped : stop touché
+Open --> Target : objectif seul
+Open --> Expired : durée écoulée
+Open --> Reversed : signal de sortie opposé
+Stopped --> [*]
+Target --> [*]
+Expired --> [*]
+Reversed --> [*]

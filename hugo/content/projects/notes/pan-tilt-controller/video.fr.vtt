@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script cb772a6fdc90080d
+
+00:00:00.500 --> 00:00:02.941
+Orienter un support motorisé avec les flèches
+
+00:00:04.211 --> 00:00:09.612
+Ce support motorisé tourne de gauche à droite comme une tête qui dit non, et de haut en bas comme une tête qui dit oui.
+
+00:00:09.932 --> 00:00:15.487
+Il n'écoute que de courtes commandes tapées, alors ce projet de 2017 place une petite fenêtre devant lui.
+
+00:00:16.757 --> 00:00:20.270
+Chaque appui sur une flèche ajoute ou retire cinq pas à la position visée.
+
+00:00:20.590 --> 00:00:24.241
+La fenêtre écrit la commande sur le câble série, et le support tourne.
+
+00:00:25.511 --> 00:00:29.198
+Déplacez un peu le support à gauche, à droite, en haut ou en bas.
+
+00:00:29.518 --> 00:00:32.343
+Parlez directement au support depuis une invite de texte.
+
+00:00:32.663 --> 00:00:35.750
+Voyez comment quelques lettres sur un câble font bouger un moteur.
+
+00:00:37.020 --> 00:00:42.883
+Le programme retient où il a demandé au support d'aller. Savoir s'il a obéi, c'est entre eux deux.

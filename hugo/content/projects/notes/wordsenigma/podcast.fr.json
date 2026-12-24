@@ -1,44 +1,68 @@
 {
-  "title": "WordsEnigma : un jeu de mots, de bout en bout",
+  "title": "Le piège de la lettre en double",
   "lines": [
     {
       "speaker": "A",
-      "text": "Un jeu de mots paraît simple en surface. En dessous, il faut suivre les joueurs, les langues, les listes de mots et chaque essai."
+      "text": "Cinq lettres, six essais. Tu tapes « tasse ». Il y a deux S. Et c’est là que la personne qui programme commence à transpirer."
     },
     {
       "speaker": "B",
-      "text": "Alors comment WordsEnigma est-il organisé ?"
+      "text": "Pour des S ?"
     },
     {
       "speaker": "A",
-      "text": "Il repose sur Redwood, avec des espaces de travail séparés pour le web et l'API. Le modèle de données relie utilisateurs, langues, banques de mots, parties et essais individuels."
+      "text": "Pour des couleurs. Dans WordsEnigma, un jeu à la Wordle en français, le vert veut dire bonne lettre, bonne place. Le jaune, bonne lettre, mauvaise place. Le gris, pas dans le mot."
     },
     {
       "speaker": "B",
-      "text": "Et comment le front parle-t-il à la base de données ?"
+      "text": "Je connais. Où est le problème ?"
     },
     {
       "speaker": "A",
-      "text": "Par des services GraphQL, qui traduisent ce que l'application veut faire en appels Prisma sur la base. C'est presque entièrement du TypeScript."
+      "text": "Si tu colories de gauche à droite, le premier S peut prendre la couleur qui revenait au deuxième. Alors on passe deux fois. D’abord, seulement les lettres bien placées : elles deviennent vertes, et leur place est prise. Ensuite, on regarde si les lettres qui restent vont ailleurs."
     },
     {
       "speaker": "B",
-      "text": "Que fait le moteur de jeu ?"
+      "text": "Les évidentes d’abord, les douteuses après."
     },
     {
       "speaker": "A",
-      "text": "Le projet décrit un validateur de dictionnaires et un solveur qui gèrent plusieurs langues et plusieurs longueurs de mots. Il peut donc vérifier des mots et aider à trouver des réponses, pas seulement les enregistrer."
+      "text": "Comme dans un casse-tête. Et tout ça se fait dans ton navigateur, avec la liste de mots. Aucun serveur pendant la partie."
     },
     {
       "speaker": "B",
-      "text": "C'est entièrement d'Antoine ?"
+      "text": "C’est Antoine qui a fait ça ?"
     },
     {
       "speaker": "A",
-      "text": "C'est un fork, avec le crédit du projet amont, testé avec Jest et Testing Library. La page écrite montre comment les pièces s'articulent."
+      "text": "Sa copie est un fork du dépôt de l’organisation UFOKEK, où il a aussi écrit du code. Le dépôt de l’organisation est allé plus loin par la suite."
+    },
+    {
+      "speaker": "B",
+      "text": "Et le serveur, il sert à quoi, s’il ne joue pas ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Aux comptes et aux pages d’administration. Le projet est bâti avec RedwoodJS, qui sépare les écrans d’un côté et les données de l’autre."
+    },
+    {
+      "speaker": "B",
+      "text": "On peut y jouer ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Oui, mais dans cette copie, la réponse est toujours le même mot."
+    },
+    {
+      "speaker": "B",
+      "text": "Enfin un jeu à mon niveau."
+    },
+    {
+      "speaker": "A",
+      "text": "Tu vas battre tous les records. La page montre un essai complet, une étape à la fois."
     }
   ],
-  "audio_hash": "041ffcf9e8008665",
-  "duration_seconds": 63,
-  "source_hash": "67c36596b3901142"
+  "audio_hash": "560407d15a8d180d",
+  "duration_seconds": 99,
+  "source_hash": "3ef59ef9a6f38d8b"
 }

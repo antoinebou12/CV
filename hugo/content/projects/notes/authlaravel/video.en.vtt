@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 6d896ba06434133f
+
+00:00:00.500 --> 00:00:03.039
+A security lab about doors and badges
+
+00:00:04.309 --> 00:00:09.013
+Signing in looks simple, until someone tries ten thousand passwords on your form.
+
+00:00:09.333 --> 00:00:15.584
+This lab for a security course, built with Laravel and React, practises the parts that keep that person out.
+
+00:00:16.854 --> 00:00:23.478
+Each try is counted before the password is even checked, and after five misses, the door stays shut for a while.
+
+00:00:23.798 --> 00:00:29.562
+When the password is right, the visitor gets a brand new session, so an old stolen one is worth nothing.
+
+00:00:30.832 --> 00:00:33.612
+Three roles decide which pages a person may open.
+
+00:00:33.932 --> 00:00:36.623
+Read each step, from the form to the dashboard.
+
+00:00:36.943 --> 00:00:40.772
+One password setting looks right and does nothing. The page shows why.
+
+00:00:42.042 --> 00:00:46.548
+It is a lab, not a finished product. Good locks deserve someone who tries the handle.

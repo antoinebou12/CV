@@ -1,0 +1,16 @@
+left to right direction
+actor "Utilisateur" as op
+rectangle "Ordinateur Windows" {
+  component "Fenêtre\npantiltcontroller.py" as gui
+  component "Invite de texte\nPTC-command.py" as cli
+  component "Ancien écran Kivy\nold/PTC.py" as old
+  component "Port série COM3\n9600 bauds" as com
+}
+component "PTU-46-17.5\nmoteurs de rotation" as ptu
+op --> gui
+op --> cli
+op --> old
+gui --> com
+cli --> com
+old --> com
+com <--> ptu : commandes texte

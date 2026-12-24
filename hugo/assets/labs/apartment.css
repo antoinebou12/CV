@@ -1,0 +1,28 @@
+/* 3D viewer of solid models. labs/skaterack.css starts with the same rules: each page loads only its own lab. */
+.solid-stage { position: relative; overflow: hidden; border-radius: 6px; background: #e4ecec; }
+html.dark .solid-stage { background: #131d28; }
+.solid .solid-stage .demo-canvas { aspect-ratio: 16/10; }
+.solid canvas:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: -3px; }
+.demo .solid-cover { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 6px; overflow: hidden; }
+.demo .solid-cover img { display: block; width: 100%; height: 100%; max-width: none; margin: 0; border-radius: 0; object-fit: cover; }
+.demo .solid-cover .solid-dark { display: none; }
+html.dark .demo .solid-cover .solid-light { display: none; }
+html.dark .demo .solid-cover .solid-dark { display: block; }
+.solid-cover span { position: absolute; left: 50%; bottom: 1.25rem; transform: translateX(-50%); display: flex; align-items: center; min-height: 48px; padding: 0 1.5rem; border-radius: 24px; background: var(--brand-accent); color: var(--surface-1); font-weight: 700; white-space: nowrap; }
+.demo .solid-cover:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: -3px; }
+.is-running .solid-cover { display: none !important; }
+.solid-labels, .solid-labels span, .solid-tip, .solid-dot { position: absolute; top: 0; left: 0; pointer-events: none; }
+.solid-labels { inset: 0; overflow: hidden; }
+.solid-labels span, .solid-tip { padding: 0 .3rem; border-radius: 3px; background: color-mix(in srgb, var(--surface-1) 88%, transparent); color: var(--text-strong); font: 400 .8125rem/1.4 var(--type-body); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.solid-labels .strong { background: var(--text-strong); color: var(--surface-1); font-weight: 600; }
+.solid-tip { padding: .3rem .6rem; background: var(--text-strong); color: var(--surface-1); font-size: .9375rem; }
+.solid-dot { width: 20px; height: 20px; border: 4px solid #fff; border-radius: 50%; background: var(--lab-b); box-shadow: 0 0 0 1.5px #24343f; }
+.solid .demo-say { min-height: 3.4em; }
+.solid-one { display: flex; flex-wrap: wrap; gap: .5rem; padding-bottom: 1rem; }
+.demo .solid-arrow { width: 44px; padding: 0; }
+.solid button:disabled { opacity: .55; }
+.solid .solid-key { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.solid .solid-key li { display: flex; align-items: center; gap: .5rem; margin: 0 !important; padding: 0 !important; }
+.solid-key i { width: 16px; height: 16px; border-radius: 3px; }
+.solid .solid-note { margin-top: 1rem !important; color: var(--text-muted); font-size: .9375rem; line-height: 1.6; }
+@media (max-width: 640px) { .solid .solid-stage .demo-canvas { aspect-ratio: 4/5; } .solid .demo-say { min-height: 5.1em; } }

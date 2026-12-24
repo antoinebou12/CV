@@ -1,21 +1,23 @@
 ---
-title: "Simulateur : un jeu de simulation boursière en Django"
+title: "Simulateur : un jeu boursier que vous animez"
 date: 2026-11-05T12:00:00-05:00
-description: "Simulateur est une plateforme Django où des admins scénarisent un marché et où des équipes échangent des actions simulées en direct."
+lastmod: 2026-12-23
+description: "Une plateforme Django d’AlgoÉTS où un admin scénarise un marché fictif et où des équipes échangent ses actions simulées en direct."
 translationKey: repository-note-simulateur
 repository_note: "Simulateur"
+docs: true
 mermaid: true
 ---
 
-# Simulateur
+## Pourquoi ce projet
 
-<div class="repo-status-row"><span class="repo-badge kind">Application web</span><span class="repo-badge api">API</span><span class="repo-badge docker">Docker</span></div>
+Apprendre à transiger avec du vrai argent est une façon coûteuse d’apprendre ce qu’est un ordre. Simulateur est un marché qui n’existe pas : les entreprises sont inventées, les nouvelles sont écrites par la personne qui anime la partie et les cours viennent d’un générateur de nombres aléatoires. C’est un dépôt d’AlgoÉTS, le club étudiant de trading algorithmique de l’ÉTS que j’ai dirigé.
 
-<div class="repo-tech-badges"><span class="tag tool">Python</span><span class="tag tool">Django</span><span class="tag tool">Django REST framework</span><span class="tag tool">Channels</span><span class="tag tool">Daphne</span><span class="tag tool">Celery</span><span class="tag tool">PostgreSQL</span><span class="tag tool">Redis</span><span class="tag tool">MinIO</span><span class="tag tool">Ollama</span><span class="tag tool">Wagtail</span></div>
+Une personne, l’admin, écrit un scénario : entreprises, actions, équipes, nouvelles et événements. Les joueurs rejoignent une équipe, regardent bouger les chandelles et passent des ordres d’achat et de vente. On y apprend comment fonctionne un jeu de marché. Cela ne dit rien des vrais marchés et n’est pas un conseil de placement.
 
-Simulateur est une plateforme de simulation boursière construite avec Django : un administrateur prépare un scénario avec des entreprises fictives, des actualités et des événements, puis des équipes de joueurs échangent les actions simulées pendant que les cours bougent en temps réel. C’est un dépôt [AlgoÉTS](https://github.com/AlgoETS) pour les groupes qui veulent animer un jeu de marché, avec une interface d’administration qui règle les paramètres et le déroulement de chaque simulation.
+{{< usecases >}}
 
-## Aperçu {#overview}
+## Ce qui tourne où {#overview}
 
 Le projet Django se trouve dans `simulateur/`. `simulateur/settings.py` déclare deux applications locales, `simulation` et `backtesting`, et utilise SQLite sauf si `DATABASE_ENGINE=postgresql` est défini.
 
@@ -27,6 +29,8 @@ Le projet Django se trouve dans `simulateur/`. `simulateur/settings.py` déclare
 - **Application de backtesting.** `backtesting/` ajoute une recherche de graphiques, la gestion de stratégies et une page bac à sable, des points d’accès de données nommés pour FMP, CoinGecko et yfinance, ainsi que des tâches Celery pour exécuter les stratégies.
 
 `run.py` relie le tout : il installe les dépendances, applique les migrations, crée un superadmin, charge les CSV de `data/`, puis démarre Daphne (et, au besoin, les simulations et le CMS Wagtail sur le port 8001) dans des fils d’exécution séparés. Dans l’image Docker, `run.sh` exécute les mêmes étapes de migration, de chargement et de superadmin avant `run.py --start-simulation 1`.
+
+{{< diagram "architecture" "La boucle de simulation écrit chaque chandelle dans la base et la pousse aussi vers les navigateurs par Redis." >}}
 
 ## Comment bougent les cours {#price-engine}
 
@@ -51,22 +55,42 @@ Ce que chaque modèle donne en pratique :
 
 Comme les cinq premiers modèles ajoutent un pas absolu au prix, rien n’empêche un cours de devenir négatif. La capture du tableau de jeu ci-dessous le montre : l’action Cambridge City Football Club s’échange autour de −146.
 
+### Un pas, dans le code
+
+Un pas lit la dernière clôture, demande une chandelle au modèle et avance un compteur.
+
+{{< walk lang="python" file="simulateur/simulation/logic/simulation_manager.py" url="https://github.com/AlgoETS/Simulateur/blob/77f9e70c9982784327ac522c6dc6fcd050ad2ffc/simulateur/simulation/logic/simulation_manager.py#L177-L193" >}}
+def apply_changes(self, stock, current_time):
+    last_price_entry = stock.price_history.order_by('-timestamp').first()
+    last_price = last_price_entry.close_price if last_price_entry else 0.0
+
+    change = self.noise_strategy.generate_noise(
+        last_price, self.fluctuation_rate, self.time_index
+    )
+    self.time_index += 1
+
+    return {
+        "ticker": stock.ticker,
+        "open": change["Open"],
+        "high": change["High"],
+        "low": change["Low"],
+        "close": change["Close"],
+        "time": current_time.isoformat(),
+    }
+===
+2-3 | La clôture précédente devient la nouvelle ouverture. Une action sans historique part de zéro.
+5-7 | Le modèle est un objet stratégie : toute classe qui offre `generate_noise` peut être branchée. Ajouter un modèle demande donc un fichier et une ligne dans un dictionnaire.
+8 | Un seul compteur pour toutes les actions. Le bruit de Perlin s’en sert comme position sur la courbe.
+10-17 | Le résultat est une chandelle : ouverture, haut, bas, clôture et heure.
+{{< /walk >}}
+
+Jusqu’où un tel cours s’éloigne-t-il ? Des pas indépendants ne s’additionnent pas en ligne droite : après `n` pas, la distance typique croît comme `σ · √n`. Avec `σ` = 0,1 et un pas toutes les 10 secondes, une heure fait 360 pas, et 0,1 × √360 donne environ 1,9. C’est peu pour un cours de 100 et énorme pour un cours de 1.
+
 ## Cycle de vie d’une simulation {#lifecycle}
 
 `SimulationManager.state` est un champ Django `TextChoices`. `ChangeSimulationManagerState`, dans `simulation/api/simulation_manager.py`, n’accepte que les transitions ci-dessous, et les boutons « Move to … » du tableau admin proposent la même liste. La boucle de simulation réagit à l’état qu’elle lit dans la base : elle démarre sur `ongoing`, sort de sa boucle sur `stopped` ou `finished`, et le fil de surveillance s’arrête définitivement sur `finished`.
 
-```mermaid
-stateDiagram-v2
-  [*] --> initialized
-  initialized --> created
-  created --> published
-  published --> ongoing: l’admin lance la partie
-  ongoing --> stopped: l’admin met en pause
-  stopped --> ongoing: l’admin reprend
-  stopped --> finished: l’admin termine la partie
-  ongoing --> finished: run_duration atteint (posé par la boucle)
-  finished --> [*]
-```
+{{< diagram "lifecycle" "Seule une partie arrêtée peut être terminée à la main. La boucle termine une partie en cours quand son temps est écoulé." >}}
 
 Deux boucles pilotent ce cycle. `manage.py start_simulation <ids>` passe chaque simulation à `ongoing` dans une transaction `select_for_update`, puis lance un fil par simulation qui relit la ligne toutes les cinq secondes, appelle `start_simulation()` quand l’état est `ongoing` et réapplique les `SimulationSettings` quand ils changent. Dans `start_simulation()`, chaque itération relit la ligne, vérifie l’état, saute le calcul des prix pendant la fermeture de la Bourse de New York (fins de semaine, et hors de 9 h à 16 h, heure de l’Est) si `close_stock_market_at_night` est activé, écrit les chandelles, puis dort `timer_step × unité` secondes (10 secondes par défaut). Après `run_duration` (100 000 secondes), la boucle écrit elle-même `finished`.
 
@@ -74,30 +98,55 @@ Deux boucles pilotent ce cycle. `manage.py start_simulation <ids>` passe chaque 
 
 Les cours arrivent au navigateur par Django Channels, avec une couche de canaux Redis pub/sub (`channels_redis.pubsub.RedisPubSubChannelLayer`, hôte `redis` par défaut).
 
-```mermaid
-sequenceDiagram
-  participant Sim as Boucle SimulationManager
-  participant DB as PostgreSQL
-  participant Layer as Couche de canaux Redis
-  participant Consumer as SimulationConsumer
-  participant Browser as Tableau de jeu
-  Browser->>Consumer: connexion ws/simulation/<simulation_manager_id>/
-  Consumer->>Layer: group_add("simulation_<id>")
-  loop à chaque pas de temps
-    Sim->>Sim: le modèle de bruit produit une chandelle OHLC
-    Sim->>DB: StockPriceHistory.objects.create(...)
-    Sim->>Layer: group_send("simulation_1", type="stock_update")
-    Layer->>Consumer: stock_update(event)
-    Consumer->>Browser: JSON {ticker, open, high, low, close, timestamp}
-    Browser->>Browser: bufferUpdate() redessine le graphique
-  end
-  Browser->>Consumer: JSON type news avec un message
-  Consumer->>Layer: group_send(type="news_update")
-  Layer->>Consumer: news_update(event)
-  Consumer->>Browser: JSON type news avec le message
-```
+{{< sequence title="Un cours qui arrive jusqu’au joueur" >}}
+actors: Joueur | Serveur | Base | Redis
+Joueur -> Serveur: Ouvre `ws/simulation/1/`
+Serveur -> Redis: Rejoint le groupe de la salle 1
+== à chaque pas
+Serveur -> Serveur: Le modèle de bruit crée une chandelle
+Serveur -> Base: Enregistre la chandelle
+Serveur -> Redis: Publie la mise à jour
+Redis --> Serveur: La remet à chaque membre
+Serveur --> Joueur: JSON : ouverture, haut, bas, clôture
+== ordre
+Joueur -> Serveur: Acheter 10 actions
+Serveur -> Base: Ordre, solde et positions
+Serveur --> Joueur: Succès et numéro d’ordre
+{{< /sequence >}}
 
 Le consommateur (`simulation/channels/consumers.py`) rejoint un groupe par salle et répartit les messages entrants selon leur `type` : `stock`, `news`, `trigger`, `event` et `transaction`. Chaque gestionnaire rediffuse au groupe, et la méthode `*_update` correspondante renvoie le contenu à chaque navigateur connecté. Le tableau de jeu (`templates/dashboard/game_dashboard.html`) lit l’identifiant de simulation dans le paramètre `simulation_manager_id` de l’URL (`1` par défaut), se reconnecte jusqu’à dix fois toutes les cinq secondes et envoie au tampon du graphique les messages qui portent un `ticker` et un `timestamp`.
+
+## Acheter une action, et une leçon sur la confiance
+
+{{< walk lang="python" file="simulateur/simulation/api/portfolio.py" url="https://github.com/AlgoETS/Simulateur/blob/77f9e70c9982784327ac522c6dc6fcd050ad2ffc/simulateur/simulation/api/portfolio.py#L40-L58" >}}
+# Get the latest price from StockPriceHistory
+latest_price_history = StockPriceHistory.objects.filter(stock=stock).order_by('-timestamp').first()
+if not latest_price_history:
+    return JsonResponse({'status': 'error', 'message': 'No price history available for this stock'},
+                        status=404)
+
+# Ensure the price is a valid decimal
+try:
+    price = Decimal(data.get('price', latest_price_history.close_price))
+except (ValueError, decimal.InvalidOperation) as e:
+    return JsonResponse({'status': 'error', 'message': f'Invalid price value: {str(e)}'}, status=400)
+
+if amount <= 0:
+    return JsonResponse({'status': 'error', 'message': 'Amount must be greater than zero'}, status=400)
+
+total_cost = amount * price
+user_portfolio = Portfolio.objects.get_or_create(owner=user_profile,simulation_manager=simulation_manager)[0]
+if user_portfolio.balance < total_cost:
+    return JsonResponse({'status': 'error', 'message': 'Insufficient funds'}, status=400)
+===
+1-5 | Le serveur cherche la dernière chandelle. Sans historique de prix, pas de transaction.
+8 | Le prix vient de la requête quand elle en contient un. La clôture enregistrée ne sert que de repli.
+9-10 | Un prix qui n’est pas un nombre est refusé.
+12-13 | La quantité doit être positive. Le prix n’est comparé ni à zéro ni au marché.
+15-19 | Le coût est comparé au solde du portefeuille avant toute écriture.
+{{< /walk >}}
+
+La ligne 8 est à corriger avant une vraie partie : un joueur qui modifie la requête choisit son prix. Un serveur devrait tirer les prix de ses propres données et ne prendre du client que l’action et la quantité.
 
 ## Écrans {#screens}
 
@@ -114,6 +163,8 @@ Ces captures viennent du README du dépôt.
 ![Tableau d’équipe avec le solde, le bouton de lien d’invitation et les fiches des membres](images/team-dashboard.png "Tableau d’équipe : solde de l’équipe, génération du lien d’invitation et soldes des membres.")
 
 ## Démarrage {#installation}
+
+Les commandes ci-dessous viennent du README ; je ne les ai pas lancées pour cette page.
 
 Le parcours Docker Compose du README lance Django, Celery, PostgreSQL, un serveur Dragonfly compatible Redis et MinIO. Le fichier Compose et son `.env` se trouvent dans `simulateur/` :
 
@@ -139,6 +190,18 @@ python3 manage.py createsuperadmin --username=<nom> --password=<mot-de-passe> --
 ```
 
 Les tests Django de `simulation/tests/` se lancent avec `python3 manage.py test`. Les pages Swagger et ReDoc sont servies à `/swagger/` et `/redoc/`.
+
+## Accès et prudence
+
+| Il faut | Pour | À surveiller |
+| --- | --- | --- |
+| Les ports 8000, 5432, 6379, 9000 et 9001 | Django, PostgreSQL, Redis, MinIO | Compose les publie tous. Gardez-les hors des réseaux publics |
+| Un fichier `.env` avec des secrets | Django, base, stockage | Remplacez chaque valeur d’exemple et mettez `DEBUG` à faux |
+| Les compartiments MinIO | Fichiers déposés et statiques | Le script de départ rend les deux lisibles par tous |
+| Les réglages OAuth et courriel | Connexion et messages | Seulement si vous les voulez |
+| Un serveur Ollama | Rédiger les textes d’un scénario | Tourne sur votre machine, sans clé infonuagique |
+
+Le dépôt fournit aussi un certificat et sa clé privée pour `localhost` dans `scripts/`. Générez les vôtres et ne réutilisez jamais ceux-là ailleurs.
 
 ## Guide du dépôt {#reader-guide}
 
@@ -183,10 +246,11 @@ Les tests Django de `simulation/tests/` se lancent avec `python3 manage.py test`
 - `backtesting/batchbacktesting.py` importe des modules `src.data` et `strategies` absents du dépôt.
 - Les points d’accès IA exigent un serveur Ollama joignable ; `entrypoint.sh` en démarre un et télécharge un modèle, mais ni le Dockerfile ni le fichier Compose ne l’utilisent.
 - Les valeurs par défaut reposent sur des identifiants de démonstration faibles (`admin`/`admin`, `minioadmin`, `postgres`), et `scripts/` contient un certificat et une clé pour localhost.
+- Les règles d'accès doivent être revues avant d'héberger le jeu publiquement.
+- `env-default` pointe Celery vers `localhost`, qui dans un conteneur n’est pas le service Redis.
 
 ## Sources {#sources}
 
-- [Dépôt GitHub](https://github.com/AlgoETS/Simulateur)
 - [README](https://github.com/AlgoETS/Simulateur/blob/main/README.md)
 - [`simulateur/run.py`](https://github.com/AlgoETS/Simulateur/blob/main/simulateur/run.py)
 - [`simulateur/simulation/logic/simulation_manager.py`](https://github.com/AlgoETS/Simulateur/blob/main/simulateur/simulation/logic/simulation_manager.py)

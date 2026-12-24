@@ -1,219 +1,85 @@
-# Kinectron + p5.js — gestures, sketch controls and GIF export
+# Detecting claps and raised hands with a Kinect in p5.js
 
-> Stream Kinect v2 skeletons from Kinectron into p5.js, detect simple gestures from joint positions, replay recorded frames, stop/play the sketch, and save the canvas as a GIF.
+> A creative-coding sketch that reads a Kinect v2 skeleton in the browser, reacts to six gestures, and got two of them wrong in useful ways.
 
 - HTML page: https://antoineboucher.info/CV/blog/posts/kinectron-p5-sketch-gif/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/kinectron-p5-sketch-gif/index.md
 - Published: 2024-03-15
-- Updated: 2026-11-05
-- Tags: Kinect, Kinectron, P5.js, JavaScript, Creative Coding, Tutorial
-- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)For a creative-coding class I needed **Kinectron** skeleton data inside **p5.js**, with simple **play / stop** controls and a way to export a short **GIF** for demos. The sketch draws every tracked joint as a dot, checks six gestures on each body frame, and answers them with particle effects: fireworks on a clap, rising bubbles when a hand is above the hips, falling stars when it is below. As a side experiment, a clap could also toggle a smart device through a tiny local Node server. Notes below follow the code I used.
+- Updated: 2026-12-24
+- Tags: Kinect, P5.js, JavaScript, Creative Coding
+- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-### Prerequisites
-- Basic knowledge of JavaScript and p5.js.
-- A **Kinect v2** and a machine running the **Kinectron** server. The sketch connects to it over the LAN by IP address.
-- The Kinectron **client** build (`kinectron-client.js`) and p5.js loaded in the page.
-- Optional: Node.js if you want the clap-to-toggle bridge at the end.
 
-The joint indices in my sketch follow the **Kinect v2** order (25 joints). Azure Kinect DK body tracking uses a different joint list, so with that sensor you would have to remap the constants before any gesture check works.
 
-### Step 1: Set up the page
-Load **one** p5.js build, then the Kinectron client, then your sketch. My first version had both `p5.min.js` and `p5.js` in the head, which is a mistake: the second copy redefines the globals. The sketch does not use `p5.sound`, so it can go too.
+For a creative-coding class I wanted a sketch you could control by standing in front of it: clap and fireworks go off, raise a hand and bubbles float up. A Kinect v2 sees the body, a small server called Kinectron sends the skeleton to the browser, and p5.js draws it. The drawing was quick. Deciding when two hands count as a clap took longer, and one of my six gestures never worked at all.
 
-```html
-<html>
-  <head>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
-    <!-- path depends on where your sketch sits relative to the Kinectron client build -->
-    <script src="./client/dist/kinectron-client.js"></script>
-    <script src="sketch.js"></script>
-  </head>
-  <body></body>
-</html>
-```
+![A skeleton of grey dots moving its arms while the detected gestures appear in red at the top](https://antoineboucher.info/CV/blog/posts/kinectron-p5-sketch-gif/images/kinectron-gestures.gif "A recorded skeleton replayed through the sketch, exported from the browser.")
 
-### Step 2: Joint map and variables
-In `sketch.js` I keep a small object that maps joint names to Kinect v2 indices (`SPINEBASE = 0` … `THUMBRIGHT = 24`). Name it something other than `Kinectron`: the client library already defines a `Kinectron` constructor, and a function with the same name would shadow it. Mine is `Kinectron2`.
+## Twenty-five dots
+
+[Kinectron](https://kinectron.github.io/) runs on the computer the sensor is plugged into and broadcasts its data over the local network. In the browser, my sketch connects to that machine and asks for tracked bodies. For each one it receives 25 joints, from the base of the spine to the thumbs, many times per second.
+
+Every joint has a position between 0 and 1 across the image, so drawing the skeleton is one dot per joint, multiplied by the size of the canvas. It also means every distance in the gesture code is a fraction of the picture. A clap at 0.05 is 5% of the frame, whether you stand close or far, which already hints at a problem: from the back of the room, your hands look closer together than they are.
+
+Hands 20 cm apart at four metres cover the same part of the picture as hands 10 cm apart at two metres. One way around it is to compare the gap with something that shrinks at the same rate, such as the width of your own shoulders.
+
+## Six gestures, looked up by name
+
+Each gesture is a function that takes the body and answers yes or no. Clapping means both hands are less than 0.05 apart. Both hands raised means they are above the head. Rather than a long chain of conditions, the sketch builds the function name from the label it will display:
 
 ```javascript
-function Kinectron2() {
-  this.SPINEBASE = 0;
-  this.HEAD = 3;
-  this.HANDLEFT = 7;
-  this.HANDRIGHT = 11;
-  // ... the 25 Kinect v2 joints, up to THUMBRIGHT = 24
-}
-
-let kinectron = new Kinectron2();       // replaced by the real client in live mode
-const liveData = true;                  // false = replay a recorded JSON file
-const recorded_data_file = '../shared/recorded_skeleton.json';
-let recorded_skeleton, stopButton, playButton, saveGifButton;
-let currentFrame = 0;
-
-function preload() {
-  if (!liveData) recorded_skeleton = loadJSON(recorded_data_file);
-}
-```
-
-### Step 3: Canvas, connection and buttons
-In live mode the sketch opens the connection and registers `bodyTracked` as the callback for each tracked body. In recorded mode it adds **Stop** and **Play** buttons instead. **Save as GIF** is created in both modes. All buttons sit just under the 640×480 canvas (`height + 10`).
-
-```javascript
-function setup() {
-  createCanvas(640, 480);
-  background(0);
-  if (liveData) {
-    kinectron = new Kinectron("192.0.2.10"); // your Kinectron server's LAN address
-    kinectron.makeConnection();
-    kinectron.startTrackedBodies(bodyTracked);
-  } else {
-    // createButton('Stop') -> stopSketch, createButton('Play') -> playSketch
+gestures.forEach(gesture => {
+  let fn = `is${gesture.replace(/\s/g, '')}`;   // "Hand Up" -> isHandUp
+  if (typeof window[fn] === 'function' && window[fn](body)) {
+    detected.push(gesture);
   }
-  saveGifButton = createButton('Save as GIF');
-  saveGifButton.position(90, height + 10);
-  saveGifButton.mousePressed(startCreatingGif);
-}
+});
 ```
 
-### Step 4: Draw loop and body callback
-The two modes feed the same function. Live data arrives through the Kinectron callback. Recorded data is a JSON object keyed by frame index, and `draw()` plays one frame per tick, wrapping around with a modulo so the clip loops. After that, `draw()` updates the three particle lists and removes the ones that faded out or left the canvas.
+Adding a gesture meant writing one function and adding one word to a list, and I reused that trick in later assignments. It only works because these are plain functions in a classic script, where the browser attaches them to `window`. In a modern module I would write an ordinary lookup table.
 
-```javascript
-function draw() {
-  if (!liveData && recorded_skeleton) {
-    currentFrame = currentFrame % Object.keys(recorded_skeleton).length;
-    bodyTracked(recorded_skeleton[currentFrame]);
-    currentFrame++;
-  }
-  // update + show fireworks, bubbles, stars; splice the finished ones
-}
+## The clap that fired twice too often
 
-function bodyTracked(body) {
-  background(0);
-  drawSkeleton(body);    // one dot per joint at (depthX * width, depthY * height)
-  checkForGestures(body);
-}
-```
-
-Joint positions come as `depthX` / `depthY` values normalized to 0–1, so every threshold below is a fraction of the frame, not pixels.
-
-### Step 5: Gesture checks
-Each gesture is a plain function that takes the body and returns a boolean. Instead of a long `if` chain, the sketch builds the function name from a label and looks it up on `window`, then prints the matching labels at the top of the canvas:
-
-```javascript
-function checkForGestures(body) {
-  let detected = [];
-  const gestures = ["Clapping", "OK Sign", "Hand Up", "Hand Down",
-                    "Hands Crossed", "Both Hands Raised"];
-  gestures.forEach(gesture => {
-    let fn = `is${gesture.replace(/\s/g, '')}`;   // "OK Sign" -> isOKSign
-    if (typeof window[fn] === 'function' && window[fn](body)) {
-      detected.push(gesture);
-    }
-  });
-  if (detected.length > 0) displayText(detected.join(", "));
-}
-```
-
-This only works because the checks are top-level function declarations in a classic script, which puts them on `window`. If you move the sketch to ES modules, use an explicit lookup object instead.
-
-What each check compares:
-
-| Gesture | Rule in the code | Effect |
-|---------|------------------|--------|
-| Clapping | distance between both hands < 0.05 | 50 firework particles at the right hand |
-| OK Sign | hand–thumb and hand–index distances < 0.03 | text only |
-| Hand Up | either hand above `SPINEBASE` | 10 bubbles per hand |
-| Hand Down | either hand below `SPINEBASE` | 15 stars per hand |
-| Both Hands Raised | both hands above `HEAD` | text only |
-| Hands Crossed | left hand's x greater than right hand's x | text only |
-
-The clap check is the only one with state. It sets a flag, spawns fireworks, and schedules a request one second later:
+A clap has to happen once. A sensor sees it for several frames in a row, so I kept a flag to remember that a clap was in progress:
 
 ```javascript
 if (distance < 0.05 && !isClapped) {
   isClapped = true;
-  triggerFireworks(rightHand.depthX * width, rightHand.depthY * height);
-  if (clapTimeout) clearTimeout(clapTimeout);
-  clapTimeout = setTimeout(() => {
-    const req = new XMLHttpRequest();
-    req.open("GET", "http://localhost:3000/toggleDevice");
-    req.send();
-    isClapped = false;
-  }, clapWaitTime);   // 1000 ms
-  return true;
+  triggerFireworks(x, y);
+  // a timer clears the flag one second later
 } else {
   isClapped = false;
 }
 ```
 
-Because each new trigger clears the pending timeout, the toggle request goes out once, a second after the last clap frame. The `else` branch, though, resets the flag on the very next frame, so while the hands stay together the fireworks fire every other frame. A real cooldown would leave the flag alone until the timeout clears it.
+The `else` undoes the whole idea. On the next frame the hands are still together, but the flag is set, so the condition is false and the code resets the flag. One frame later the clap counts again. Holding your hands together set off fireworks every second frame. The fix is to leave the flag alone and let the timer clear it.
 
-### Step 6: Stop, play and GIF
+Here are five frames in a row with the hands held together. "Up" means the flag remembers a clap:
 
-```javascript
-function stopSketch() { noLoop(); }
-function playSketch() { loop(); }
+| Frame | Flag before | My code | With the fix |
+| --- | --- | --- | --- |
+| 1 | Down | Fireworks, flag up | Fireworks, flag up |
+| 2 | Up | Nothing, flag down | Nothing |
+| 3 | Down | Fireworks, flag up | Nothing |
+| 4 | Up | Nothing, flag down | Nothing |
+| 5 | Down | Fireworks, flag up | Nothing |
 
-function startCreatingGif() {
-  saveGif('mySketch', 5);   // records 5 seconds of the canvas, then downloads mySketch.gif
-}
-```
+The "flag before" column is for my code. With the fix, the flag stays up from frame 1 until the timer runs out. Hands held together for three seconds would still count about once a second. To count them once, the flag should also wait until the hands come apart.
 
-`saveGif` records and triggers the download by itself. My first version called an extra `downloadGif()` after it, which does not exist anywhere and only threw an error once the recording had started.
+I had also wired the clap to something real. The sketch sent a request to a small Node server, which used the [tuyapi](https://github.com/codetheweb/tuyapi) library to switch a smart device on or off. That part behaved, because each new clap cancelled the previous timer and only the last one sent the request.
 
-### Optional: clap to toggle a device
-The request in the clap check goes to a small Express server that uses **tuyapi** to flip a Tuya smart device on the local network. It reads the device state, inverts the boolean at data point `1`, and disconnects:
+## Two rules that were wrong
 
-```javascript
-async function toggleDevice(deviceId, deviceKey) {
-  const device = new TuyAPI({ id: deviceId, key: deviceKey });
-  try {
-    await device.find();
-    await device.connect();
-    const status = await device.get({ schema: true });
-    await device.set({ set: !status.dps['1'] });
-  } finally {
-    device.disconnect();
-  }
-}
-app.get('/toggleDevice', (req, res) => {
-  toggleDevice('<device-id>', '<local-key>');
-  res.send('ok');
-});
-```
+The OK sign compared the thumb with the index finger. The Kinect v2 has no index finger. It reports the hand, the thumb and the tip of the hand, and my check asked for a joint that did not exist, got nothing, and politely returned false every time. The closest thing the sensor offers is the hand tip.
 
-The dependencies are `express`, `cors` and `tuyapi`. CORS is needed because the sketch page and the server run on different origins. My version allowed every origin and answered before the toggle finished, which is fine for a desk demo and not for anything else. The device ID and local key are what tuyapi needs to reach the device locally; keep them out of the repository.
+Hand Up and Hand Down were wrong in the other direction. Each one looks at either hand, so with one arm up and one down, both are true. You can see the same kind of overlap in the recording, where a single pose is labelled clapping, hand up and hands crossed at once. None of those is false. The sketch has no idea which one you meant, and it would need an order of priority to choose.
 
-### Step 7: Run it
-1. Start the Kinectron server on the Kinect machine and note its LAN address.
-2. Serve the sketch folder over HTTP (any static server). Opening `index.html` from disk breaks `loadJSON` in recorded mode.
-3. Optional: `npm install` then `node server.js` for the device bridge.
-4. Stand in front of the sensor, or set `liveData = false` to replay a recorded skeleton file.
+## A skeleton you can replay
 
-## When to use Kinectron + p5
+Testing gestures alone is tiring: you change a number, walk to the sensor, clap, walk back. So the sketch has a second mode that reads a recorded skeleton from a JSON file and plays it in a loop, one frame at a time, through exactly the same functions. Two buttons stop and restart it, and a third calls p5.js's [`saveGif`](https://p5js.org/reference/p5/saveGif/), which records the canvas for a few seconds and downloads the file. The animation above came out of that button.
 
-| Use case | Fit |
-|----------|-----|
-| Class demo of skeleton data | Strong |
-| Production body tracking | Prefer vendor SDK + maintained stack |
-| Offline recorded performance | Set `liveData = false` |
-| Mobile browsers | Poor — desktop lab |
+*Diagram: The gesture functions receive the same kind of body in both modes, so what I fix on the recording is fixed for the live sensor too.*
 
-## Pitfalls
+If I picked this up again I would begin with the recording and mark by hand where the real claps are. Then a threshold like 0.05 could be tested instead of felt. The sketch is from the same part of my life as my [CodePen demos](https://antoineboucher.info/CV/blog/posts/codepen-demos-antoinebou13/): small, a bit fragile, and fun to stand in front of.
 
-- **Duplicate p5 script tags** in HTML — load one p5 build only.
-- **Shadowing the client** — a sketch-side function named `Kinectron` hides the library's constructor. Use another name for your joint map.
-- **Kinectron server not running** — the client connects to nothing silently until you check the console.
-- **Joints that do not exist** — my OK-sign check asks for `INDEXLEFT` / `INDEXRIGHT`, which are not in the Kinect v2 joint list. The guard returns `false`, so that gesture never fires. `HANDTIPLEFT` / `HANDTIPRIGHT` are the closest joints the sensor provides.
-- **Checks that overlap** — "Hand Up" and "Hand Down" test either hand, so one hand up and one hand down reports both. The crossed-hands test compares the same pair of x values twice, so it is really a single comparison.
-- **Canvas clearing in live mode** — `background(0)` runs in `bodyTracked`, so the canvas is only cleared when a skeleton frame arrives. With nobody in view, particles leave trails.
-- **`saveGif` duration** — long captures freeze older laptops; keep clips under ~5 s for demos.
-
-## Related posts
-
-- [CodePen demos collection](https://antoineboucher.info/CV/blog/posts/codepen-demos-antoinebou13/) — same creative-coding era
-- [Snapchat Lens Creator](https://antoineboucher.info/CV/blog/posts/snapchat-lens-creator/) — another tracked-face pipeline
-
-From there you can swap in your own gesture checks or flip `liveData` to replay recorded clips. The buttons, the name-based gesture dispatch and the `saveGif` hook are the parts I kept reusing across assignments.

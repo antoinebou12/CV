@@ -1,85 +1,68 @@
-# Skate rack — from CAD to plywood
+# A skate rack, from a CAD model to plywood
 
-> Vertical skate rack — shop-class welded frame detour, then Home Depot plywood, CAD slots, and a rental-friendly build, December 2021.
+> I had boards leaning in every corner and a rental I could not drill into, so I drew a freestanding skate rack and cut it out of plywood.
 
 - HTML page: https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/skate-rack-cad-to-object/index.md
 - Published: 2021-12-21
-- Updated: 2026-05-22
+- Updated: 2026-12-24
 - Tags: CAD, Woodworking, DIY, Maker
-- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)I had boards leaning in every corner, so I designed a **vertical rack** in CAD, cut **angled slots** in plywood, and built something that could hold **skateboards and a snowboard** without drilling into rental walls. December 2021; photos cropped from old stories.
+- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-## Requirements
 
-| Need | Design response |
-|------|-----------------|
-| **6+ boards** | Six slots per side panel |
-| **Snowboard + skates** | Taller top bay, wider slot mouth |
-| **Rental-friendly** | Freestanding lean, no lag bolts |
-| **Cheap** | 3/4" plywood, screws, stain |
 
-## Design in CAD
+In December 2021 I had skateboards leaning in every corner, a snowboard with nowhere to go, and a rental where I did not want to drill into the walls. I drew a rack that stands on its own, bought plywood and cut it. The rack in the drawing and the rack in the room are not quite the same object, and the differences are the interesting part.
 
-Two side panels, three horizontal ties, **six downward-angled slots** per side so decks slide in and stay put. I modeled in a mainstream mechanical CAD workflow (dimension-driven sketches, assembly check for interference) before buying sheet goods.
+![Plywood rack against a wall, with a snowboard in the top notch and skateboards stacked in the slots below](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/images/skate-rack-loaded.jpg "The rack at work, with the wood still bare.")
 
-Rough intent (not build drawings):
+## Drawing it first
 
-- **Panel height** ~6 ft — snowboard diagonal fit
-- **Slot depth** ~3/4 deck width — catch without binding on grip
-- **Slot angle** ~15–20° down — gravity holds board; longboards were tight
+The idea is two upright panels joined by cross pieces, with slots cut at an angle in the front edge. A board slides in, tips back slightly, and its own weight keeps it there. No straps and no wall anchors.
 
-![CAD model of vertical six-slot skateboard rack](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/images/skate-rack-cad-model.jpeg)
+Gravity does the locking. Each slot slopes down as it goes into the panel, so its closed end sits lower than its opening. To fall out, a board would first have to climb. The steeper the slot, the higher the climb.
 
-The CAD render is optimistic — no sawdust, no cat, perfect orthogonality.
+I modelled it in CAD before buying anything. The model has six short slots on each side and three cross pieces. It was a quick way to see whether the boards would clear each other, and whether the thing looked like it would stay up.
 
-## Metal frame detour (shop class energy)
+CAD, or computer-aided design, means drawing the parts in 3D on a computer, at their real proportions. You can turn the object around, move a piece and spot a clash while a mistake still costs nothing.
 
-Before the plywood version landed, I welded a **tubular orange frame** in a school shop — good practice for squareness, honestly overkill for an apartment rack. It never became the final bedroom solution: too heavy, too industrial, and my landlord did not need to know I owned a mini weldment. It still proved the layout — **upright posts plus cross-members**, slots implied by spacing even before I cut wood.
+![CAD model of a rack with two grey side panels, three cross pieces and six short angled slots per side](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/images/skate-rack-cad-model.jpg "The model: six slots a side, perfectly clean edges.")
 
-That prototype was the confidence boost; the rack I actually live with came later from sheet goods, not tube stock.
+## A sheet of plywood and a lumber cart
 
-![Orange tubular metal rack frame in a workshop — welded uprights and cross members before the plywood build](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/images/skate-rack-metal-frame-shop.jpeg)
+The rest came from Home Depot: plywood for the panels, lumber for the cross pieces, wood screws and a can of stain. A full sheet is a lot bigger next to you than it is in a drawing.
 
-The photo is pure shop-class energy: fluorescent lights, concrete floor, and a frame that taught me the geometry without surviving the move indoors.
+![Large plywood sheet loaded on an orange lumber cart in a store](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/images/skate-rack-plywood-cart.jpg "The raw material, on its way to the checkout.")
 
-## Materials — Home Depot run
+## Five slots instead of six
 
-Once the metal idea stayed in the garage, I went to **Home Depot** for buildable material: one cart of **3/4" plywood** (two side panels and shelves), **wood screws**, **stain**, and **scrap 2×4** for a temporary stand while I dry-fit. No exotic lumber — whatever was flat enough that day.
+By the time I was cutting, the design had moved. The panels have five slots, much longer and steeper than the ones in the model, so that a deck sits deep in the wood instead of resting on the edge. The gap under the top slot is wider than the others, because the snowboard goes there with its bindings on.
 
-- **3/4" plywood** — two sides + horizontal ties
-- **Wood screws** — pre-drill near ends so the ply does not split
-- **Stain** — brushed on a tarp in a cold December garage
-- **2×4 scrap** — propped the frame while slots were still rough
+| | In the drawing | In plywood |
+| --- | --- | --- |
+| Slots on each side | Six | Five |
+| Shape of a slot | Short | Much longer and steeper |
+| Where a board sits | Near the front edge | Deep in the wood |
+| Gap under the top slot | Same as the others | Wider, for the snowboard's bindings |
+| Edges | Perfectly clean | Filed by hand |
 
-## Cutting slots
+Each slot was the same routine. I drilled the closed end with a spade bit to get a round bottom, cut the two straight sides with a circular saw, then filed the inside until it stopped catching.
 
-Diagonal notch with rounded bottom: **spade bit** at end, **circular saw** on straights, **file** burrs. Clamps, dust, repeat.
+![Plywood panel on a workbench with five long diagonal slots, next to a circular saw, a spade bit and a file](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/images/skate-rack-slot-cutting.jpg "Spade bit, circular saw, file, and again.")
 
-![Plywood side panel with diagonal slots cut on a workbench](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/images/skate-rack-slot-cutting-workshop.jpeg)
+## A test fit, an inspection, a coat of stain
 
-## Assembly and inspection
+I put the panels together and loaded the boards while the wood was still bare. The cat ran its own inspection from one of the cross pieces.
 
-Dry-fit, stain in cold December garage, **cat QA** on every flat surface.
+![Black and white cat sitting on a cross piece of the unfinished rack](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/images/skate-rack-cat.jpg "Quality control.")
 
-![Plywood skate rack frame during assembly](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/images/skate-rack-plywood-assembly.jpeg)
+There is a good reason to load a rack before finishing it. A slot that grips too tightly can still be filed at this stage, without ruining a coat of stain.
 
-![Cat sitting on a shelf of the unfinished skate rack](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/images/skate-rack-build-quality-inspector.jpeg)
+*Diagram: The order of the work. The routine in the middle repeats for every slot, and the real boards go in before the stain.*
 
-## Finished rack
+Then the boards came off and the rack went to the garage for stain, which in December means cold fingers and garbage bags on the floor.
 
-Snowboard on top (Union bindings), skates in slots, spare on floor.
+![Assembled rack with a fresh coat of stain, standing on plastic bags beside an open can](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/images/skate-rack-stained-frame.jpg "The stain going on.")
 
-![Finished wooden skate and snowboard rack with boards loaded](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/images/skate-rack-finished-loaded.jpeg)
+It does what I wanted: the boards are off the floor and the walls have no holes. If I cut another one, I would make the slots a little steeper again, because long boards stick out, and I would put edge banding on the slots, since bare plywood splinters. The habit of measuring in software before touching a saw stayed. Two years later I measured [a whole apartment](https://antoineboucher.info/CV/blog/posts/rhino-lidar-apartment-scan/) the same way.
 
-## Next time
-
-- Steeper slot angle for longboards
-- **Edge banding** on slot mouths
-- **French cleat** wall mount when not renting
-
-## Related posts
-
-- [LiDAR apartment scan with Rhino](https://antoineboucher.info/CV/blog/posts/rhino-lidar-apartment-scan/) — measure before you build
-- [Home networking lab](https://antoineboucher.info/CV/blog/posts/home-networking-evolution/) — another home project thread
-- [AI figurines / 3D print](https://antoineboucher.info/CV/blog/posts/ai-figurines-3d-printing/) — CAD → object years later

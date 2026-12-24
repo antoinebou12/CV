@@ -1,0 +1,36 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Ask for a diagram, get it in chat"
+  goal:
+    - "You ask your AI assistant to explain a login flow, and it answers with six paragraphs where one drawing would do."
+    - "With uml-mcp connected, it can draw the diagram and show it in the conversation."
+  parts: ["Your AI assistant", "Source check", "Kroki and plugins", "Diagram in the chat"]
+  how:
+    - "The assistant writes the diagram as text, and the server checks that text before drawing anything."
+    - "Then Kroki or a built-in plugin turns it into a picture, which comes back to the chat with a link to edit it."
+  uses:
+    - { label: "Draw from a sentence", say: "Describe a sequence of calls in plain words and get the diagram right where you asked." }
+    - { label: "Retouch the result", say: "In chats that support the viewer, change the source or the theme, then export a PDF." }
+    - { label: "Host it yourself", say: "Run the server and its drawing engine on your own machine." }
+  close: "The assistant can still get your architecture wrong. At least now you can see it."
+  image: images/projects/uml-mcp.webp
+  image_alt: "The uml-mcp viewer showing a component diagram of an order API"
+  number: { value: "112", unit: "GitHub stars" }
+fr:
+  tagline: "Demandez un diagramme, il arrive dans la conversation"
+  goal:
+    - "Vous demandez à votre assistant IA d'expliquer une connexion, et il répond par six paragraphes là où un dessin aurait suffi."
+    - "Avec uml-mcp branché, il peut tracer le diagramme et l'afficher dans la conversation."
+  parts: ["Votre assistant IA", "Vérification du texte", "Kroki et extensions", "Diagramme affiché"]
+  how:
+    - "L'assistant écrit le diagramme sous forme de texte, et le serveur vérifie ce texte avant de dessiner."
+    - "Kroki ou une extension intégrée en fait ensuite une image, qui revient dans la conversation avec un lien pour la modifier."
+  uses:
+    - { label: "Dessiner d'une phrase", say: "Décrivez une suite d'appels dans vos mots, et le diagramme arrive là où vous l'avez demandé." }
+    - { label: "Retoucher le résultat", say: "Si votre application prend en charge le visualiseur, changez la source ou le thème, puis exportez en PDF." }
+    - { label: "L'héberger soi-même", say: "Faites tourner le serveur et son moteur de dessin sur votre machine." }
+  close: "L'assistant peut encore se tromper sur votre architecture. Au moins, maintenant, ça se voit."
+  image: images/projects/uml-mcp.webp
+  image_alt: "Le visualiseur uml-mcp avec un diagramme de composants d'une API de commandes"
+  number: { value: "112", unit: "étoiles GitHub" }

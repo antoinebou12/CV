@@ -1,0 +1,16 @@
+start
+:Add scripts/modules\nto the import path;
+if (Is a package missing?) then (no)
+  :Nothing to do;
+  stop
+endif
+:Start pip as a\nseparate program;
+repeat
+  :Let Blender work\nfor one second;
+repeat while (Is pip still running?) is (yes) not (no)
+if (Did pip end with code 0?) then (yes)
+  :Say it is installed;
+else (no)
+  :Say it failed;
+endif
+stop

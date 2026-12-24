@@ -1,0 +1,18 @@
+start
+:Écrire la nouvelle configuration
+à côté de celle en ligne;
+if (Valide dans le même Caddy ?) then (non)
+  :Arrêter. L'ancienne
+n'a pas bougé;
+  stop
+else (oui)
+endif
+:Échanger les fichiers et recharger;
+if (Une page importante
+répond-elle bien ?) then (non)
+  :Restaurer la sauvegarde;
+  stop
+else (oui)
+endif
+:Garder la nouvelle configuration;
+stop

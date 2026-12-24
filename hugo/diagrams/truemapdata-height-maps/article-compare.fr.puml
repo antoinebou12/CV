@@ -1,0 +1,9 @@
+start
+:Charger la numérisation d'avant\net celle d'après;
+if (Couvrent-elles exactement\nle même endroit ?) then (non)
+  :Décaler ou recaler\nl'une sur l'autre;
+endif
+:Les soustraire,\npoint par point;
+:Garder les points\nqui ont baissé;
+:Les additionner, fois\nl'aire d'un point;
+stop

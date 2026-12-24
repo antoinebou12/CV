@@ -1,40 +1,68 @@
 {
-  "title": "Rôles et tableaux de bord avec Laravel",
+  "title": "Le badge, les portes et l'autocollant",
   "lines": [
     {
       "speaker": "A",
-      "text": "Tu te connectes en simple utilisateur, tu vois ton tableau de bord. En administrateur, tu vois autre chose. Comment l'application décide-t-elle ?"
+      "text": "Tu arrives dans un immeuble de bureaux. À l'accueil, on regarde ton badge. Qu'est-ce qu'on vient de vérifier, au juste ?"
     },
     {
       "speaker": "B",
-      "text": "C'est le cœur d'AuthLaravel, un projet d'apprentissage où Antoine pratique le contrôle d'accès avec Laravel."
+      "text": "Que j'ai le droit d'entrer ?"
     },
     {
       "speaker": "A",
-      "text": "Laravel côté serveur, et côté interface ?"
+      "text": "Que c'est bien toi. Ça, c'est l'authentification. Les pièces que ton badge ouvre, c'est l'autorisation. Et l'autocollant de visiteur, qui évite qu'on te redemande ton badge à chaque porte, c'est la session."
     },
     {
       "speaker": "B",
-      "text": "Des pages Vue servies par Inertia, qui permet au backend de livrer les pages sans couche d'API séparée. Les routes montrent le chemin : l'utilisateur authentifié arrive à son tableau de bord, l'administrateur a sa propre vue."
+      "text": "D'un coup, c'est pas mal plus clair."
     },
     {
       "speaker": "A",
-      "text": "Et pour la sécurité ?"
+      "text": "Antoine a pratiqué les trois dans AuthLaravel, un laboratoire du cours de sécurité GTI619. On peut s'inscrire, se connecter, réinitialiser son mot de passe, et une page d'administration liste les comptes."
     },
     {
       "speaker": "B",
-      "text": "Ça sert de modèle d'authentification propre, avec sessions, JWT et politiques par rôle. C'est surtout du PHP, avec du TypeScript pour les pages Vue."
+      "text": "Et si quelqu'un essaie des mots de passe au hasard ?"
     },
     {
       "speaker": "A",
-      "text": "Un bon point de départ pour toute application avec des utilisateurs et des rôles."
+      "text": "Après cinq échecs pour le même compte, depuis la même adresse, le site le fait patienter. Un programme qui voudrait en essayer des milliers perdrait bien du temps."
     },
     {
       "speaker": "B",
-      "text": "Oui. La page complète détaille les routes."
+      "text": "C'est simple, mais efficace."
+    },
+    {
+      "speaker": "A",
+      "text": "Il y a aussi une protection plus discrète. Au moment de la connexion, le site te donne un autocollant tout neuf, avec un nouveau numéro."
+    },
+    {
+      "speaker": "B",
+      "text": "J'en avais déjà un, pourtant."
+    },
+    {
+      "speaker": "A",
+      "text": "Oui, mais quelqu'un aurait pu te coller le sien avant ton arrivée. S'il connaît le numéro et que le numéro ne change pas, il entre avec toi. Ça s'appelle la fixation de session."
+    },
+    {
+      "speaker": "B",
+      "text": "Sournois."
+    },
+    {
+      "speaker": "A",
+      "text": "Côté technique, Laravel décide qui voit quoi, et React dessine la page. Le point de départ est la trousse de connexion officielle de Laravel."
+    },
+    {
+      "speaker": "B",
+      "text": "On pourrait partir de là pour un vrai site ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Non. C'est un travail de cours, avec des morceaux inachevés. On y va pour apprendre."
     }
   ],
-  "audio_hash": "eb63f4ab33e234bd",
-  "duration_seconds": 58,
-  "source_hash": "85981ea8ef16645b"
+  "audio_hash": "efb1bdf5a10e4276",
+  "duration_seconds": 104,
+  "source_hash": "0a09f049f201f872"
 }

@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 1812e7495f0ac96a
+
+00:00:00.500 --> 00:00:01.936
+D'une partition papier au son
+
+00:00:03.206 --> 00:00:08.646
+Vous trouvez une vieille partition dans un tiroir, vous aimeriez l'entendre, mais personne à la maison ne sait la jouer.
+
+00:00:08.966 --> 00:00:13.884
+Maestro lit une page numérisée et rend un fichier MIDI, qu'un logiciel de musique peut jouer.
+
+00:00:15.154 --> 00:00:18.383
+Vous déposez une image ou un PDF et vous choisissez le tempo.
+
+00:00:18.703 --> 00:00:23.950
+Audiveris lit les symboles, puis music21 en fait des notes, avec une durée et une vitesse.
+
+00:00:25.220 --> 00:00:27.465
+Écoutez une page imprimée avant de l'apprendre.
+
+00:00:27.785 --> 00:00:30.916
+Ouvrez le résultat dans votre logiciel de musique et corrigez-le là.
+
+00:00:31.236 --> 00:00:34.613
+Voyez comment il vérifie la vraie nature d'un fichier avant de s'y fier.
+
+00:00:35.883 --> 00:00:43.563
+Maestro est un projet de fin d'études fait en équipe à l'ÉTS. Mon fork touche aux conteneurs et aux tests, pas au piano.

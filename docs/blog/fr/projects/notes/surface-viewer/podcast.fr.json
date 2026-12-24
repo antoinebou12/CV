@@ -1,0 +1,72 @@
+{
+  "title": "D’une page de nombres à un paysage",
+  "lines": [
+    {
+      "speaker": "B",
+      "text": "Si je te donnais une page pleine de nombres, tu pourrais y trouver la rayure ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Aucune chance. Mais si chaque nombre devenait une petite colline, je la verrais tout de suite. C’est à ça que servait cette visionneuse."
+    },
+    {
+      "speaker": "B",
+      "text": "Une carte de hauteurs ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Oui. Une grille où chaque nombre dit à quelle hauteur est la surface à cet endroit. En mars 2025, Antoine a passé une dizaine de jours à voir jusqu’où un navigateur pouvait aller avec ça. Est-ce que ça peut ressembler à un vrai logiciel, sans rien installer ?"
+    },
+    {
+      "speaker": "B",
+      "text": "Et qu’est-ce qu’elle fait des nombres ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Elle part d’une feuille plate, faite de tout petits triangles. Chaque coin de la feuille lit un nombre et monte d’autant. Ensuite, il reçoit une couleur selon sa hauteur."
+    },
+    {
+      "speaker": "B",
+      "text": "Comme dans un atlas, avec les vallées vertes et les montagnes brunes."
+    },
+    {
+      "speaker": "A",
+      "text": "C’est une de ses six palettes. Et avant de choisir la couleur, elle ramène toutes les hauteurs entre zéro et un. Le point le plus bas vaut zéro, le plus haut vaut un. La même palette marche donc pour une montagne ou une pièce de monnaie."
+    },
+    {
+      "speaker": "B",
+      "text": "Et je peux tourner tout ça ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Oui, et ça semble léger. La forme est déjà sur ta carte graphique. Quand tu tournes la vue, seule la caméra bouge."
+    },
+    {
+      "speaker": "B",
+      "text": "Ils viennent d’où, ces paysages ?"
+    },
+    {
+      "speaker": "A",
+      "text": "De formules. Des collines douces, des vagues, des marches, des cercles, même un ensemble de Mandelbrot. Elle ouvre aussi des modèles 3D, ceux qu’on envoie à une imprimante, et donne leur taille et leur nombre de triangles."
+    },
+    {
+      "speaker": "B",
+      "text": "Et elle est devenue quoi ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Elle a fait son travail. C’était un prototype, et ses meilleures idées sont passées dans la démo de la page TrueMapData, où on peut tourner de vraies surfaces mesurées."
+    },
+    {
+      "speaker": "B",
+      "text": "Il a gardé le meilleur."
+    },
+    {
+      "speaker": "A",
+      "text": "Avec une leçon en prime : montrer une bonne vue avant de construire dix panneaux. La page a les schémas, du premier nombre jusqu’au paysage."
+    }
+  ],
+  "source_hash": "11361fd8fe053cba",
+  "audio_hash": "829bf25560a26335",
+  "duration_seconds": 118
+}

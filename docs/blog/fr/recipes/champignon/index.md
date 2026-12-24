@@ -7,7 +7,11 @@
 - Traduction (en): https://antoineboucher.info/CV/blog/recipes/champignon/index.md
 - Publié: 2024-01-05
 - Mis à jour: 2024-01-05
-- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)## Catégorie
+- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
+
+
+
+## Catégorie
 - **Type :** Végétarien
 - **Ingrédient Principal :** Champignons
 - **Temps de Préparation :** 1 minute
@@ -37,3 +41,4 @@
 
 ## Avis
 ⭐⭐⭐⭐ - "Juteux et facile à faire. Ce plat végétarien est un mélange délicieux de textures et de saveurs. Parfait pour un repas sain et satisfaisant !"
+

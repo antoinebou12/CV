@@ -1,114 +1,105 @@
-# uml-skill: Instructions with a small encoding fallback
+# uml-skill: teach an agent to draw diagrams
 
-> uml-skill packages diagram-writing instructions and a small Python helper. It is a skill bundle, not an MCP server or an image-generation model. The…
+> A skill that tells AI coding agents how to plan, write and render UML and other text diagrams, with a small script for when no server is there.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/uml-skill/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/uml-skill/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/uml-skill
-- License: MIT
-- Inspected revision: 05b27cdbe68ea3a9543b8ce8f66586b62194892a
+- Created: 2026-04-14. Last activity: 2026-04-22
+- Commits: 9. Stars: 0. License: MIT
+- Languages: Python 100%
 
-## Summary
 
-uml-skill packages diagram-writing instructions and a small Python helper. It is a skill bundle, not an MCP server or an image-generation model. The helper can produce a Kroki URL from diagram source.
 
-**Why it exists:** Agent skill bundle providing direct tool definitions and prompt guides for diagram generation.
+## Why it exists
 
-**Best fit:** Drop-in diagram generation capabilities for LLM agent frameworks.
+An agent can write diagram code, but it may guess a type that does not exist, pack forty boxes into one picture or stop at raw text. A skill is a folder of instructions the agent reads when a task calls for it. This one, named `diagramming-uml`, is the recipe card for diagrams.
 
-## Use cases
+It is the companion of [uml-mcp](https://github.com/antoinebou12/uml-mcp): the server draws, the skill says how to work.
 
-Agent skill (diagramming-uml) that guides AI coding agents to write diagram source and render it via uml-mcp or Kroki.
+## What is inside
 
-- **Install the skill** (Developer, AI coding agent): The README lists npx @smithery/cli@latest skill add antoinebou12/uml, or copying the folder into .cursor/skills/diagramming-uml/ so the agent loads SKILL.md.
-- **Plan and write diagram code** (AI coding agent): SKILL.md walks the agent through purpose, diagram type, outline and readability rules (about 25 Mermaid or 30 PlantUML nodes, labelled transitions) before it writes source.
-- **Pick a diagram_type** (AI coding agent): references/DIAGRAM-TYPES.md maps intents such as sequence, swimlane, ER or architecture to a Kroki diagram_type and Mermaid or PlantUML form, to be confirmed with uml://types.
-- **Render through uml-mcp** (AI coding agent, uml-mcp / Kroki): When uml-mcp is connected, the skill tells the agent to call validate_uml then generate_uml or generate_uml_batch and to return the Kroki url and playground link.
-- **Build a Kroki URL offline** (Developer, uml-mcp / Kroki): Without MCP, scripts/kroki_url.py compresses the source with zlib, encodes it in base64url and prints a https://kroki.io/<backend>/<format>/... URL.
+| File | Role |
+| --- | --- |
+| `SKILL.md` | When to start, the planning steps, the tool calls, readability rules |
+| `references/DIAGRAM-TYPES.md` | Which diagram type suits which intent |
+| `scripts/kroki_url.py` | Builds a picture link without the server |
+| `AGENTS.md`, `CLAUDE.md` | Reading order for coding agents |
 
-### Scenario: Get a shareable sequence diagram link
+The rules are concrete: stay near 25 nodes in Mermaid and 30 in PlantUML, label every branch, highlight one thing at most.
 
-1. Install the skill with npx @smithery/cli@latest skill add antoinebou12/uml.
-2. Ask the agent for a sequence diagram of a checkout flow; the skill activates on the diagram request.
-3. The agent picks sequence or Mermaid sequenceDiagram from the intent table and writes the source.
-4. With uml-mcp connected, it calls validate_uml and generate_uml and replies with the url, the playground link and a copy of the code.
-5. Without uml-mcp, run python scripts/kroki_url.py -t mermaid diagram.mmd to get the link.
+## From a request to a picture
 
-## Languages (GitHub Linguist bytes)
+*Diagram: What the skill asks the agent to do, depending on what it has at hand.*
 
-| Language | % |
-| --- | ---: |
-| Python | 100 |
+**With the server connected**
 
-## Getting started (repository commands, not run here)
+```text
+actors: You | Agent | uml-mcp
+You -> Agent: Draw our login flow
+Agent -> Agent: Reads the skill, picks a sequence diagram
+Agent -> uml-mcp: `validate_uml` (optional)
+Agent -> uml-mcp: `generate_uml`
+uml-mcp --> Agent: Link, or an error to fix
+Agent --> You: Link and the source
+```
 
-### scripts/README.md · Usage
+## The fallback script
+
+Kroki is a web service that draws text diagrams. Its links carry the whole source, compressed, so building one needs no server call at all.
+
+[scripts/kroki_url.py](https://github.com/antoinebou12/uml-skill/blob/05b27cdbe68ea3a9543b8ce8f66586b62194892a/scripts/kroki_url.py#L22-L39)
+
+```python
+def encode_for_kroki(text: str) -> str:
+    """Compress and base64url-encode text for Kroki GET requests."""
+    if not text:
+        return ""
+    compress_obj = zlib.compressobj(level=9, method=zlib.DEFLATED, wbits=15)
+    compressed = compress_obj.compress(text.encode("utf-8")) + compress_obj.flush()
+    encoded = base64.urlsafe_b64encode(compressed).decode("ascii")
+    return encoded.replace("+", "-").replace("/", "_")
+
+def kroki_url(
+    code: str,
+    diagram_type: str = "plantuml",
+    fmt: str = "svg",
+    base: str = "https://kroki.io",
+) -> str:
+    """Build a Kroki diagram URL from diagram source text."""
+    return f"{base.rstrip('/')}/{diagram_type}/{fmt}/{encode_for_kroki(code)}"
+```
+
+- Lines 3-4: Nothing to draw gives an empty string.
+- Lines 5-6: Compresses with zlib at the strongest level.
+- Lines 7: Base64 with the URL-safe alphabet.
+- Lines 8: This replacement changes nothing: line 7 already uses `-` and `_`.
+- Lines 11-18: Assembles server, diagram type, format and encoded source.
+
+## Install and use
+
+The README gives this route, among others; I did not run it.
 
 ```bash
-python kroki_url.py --help
+npx @smithery/cli@latest skill add antoinebou12/uml
 ```
 
-### scripts/README.md · Usage
+For Cursor, you can also copy the folder into `.cursor/skills/diagramming-uml/`. The script needs only Python's standard library.
 
 ```bash
-python kroki_url.py -t mermaid diagram.mmd
-python kroki_url.py -t plantuml -f png diagram.puml
+cat diagram.puml | python scripts/kroki_url.py -t plantuml
 ```
 
-### scripts/README.md · Usage
+## What to watch
 
-```bash
-Get-Content diagram.puml -Raw | python kroki_url.py -t plantuml
-```
-
-### scripts/README.md · Usage
-
-```bash
-cat diagram.puml | python kroki_url.py -t plantuml
-```
-
-
-## Features and components
-
-- **Instruction layer** — SKILL.md describes the workflow and points to diagram references. An agent can use those instructions with available diagram tools. References supply syntax guidance without becoming an application runtime.
-- **Encoding helper** — scripts/kroki_url.py uses standard-library compression and encoding to construct a rendering URL. Generating that URL and requesting the rendered image are separate operations.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- Diagram request → Skill and syntax references
-- Skill and syntax references → Diagram source
-- Diagram source → Kroki URL helper
-- Kroki URL helper → Rendering endpoint
-
-```mermaid
-flowchart LR
-  n0["Diagram request"]
-  n1["Skill and syntax references"]
-  n2["Diagram source"]
-  n3["Kroki URL helper"]
-  n4["Rendering endpoint"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
-```
-
-**One path through the code:** Read the encoder to see how source becomes a URL-safe payload. The helper transports the source; syntax validation and visual quality still depend on the diagram language and renderer.
-
-## Constraints and checks
-
-A URL payload is recoverable text, not encryption. The bundle’s instructions do not guarantee that a chosen external renderer is available.
-
-## Files to read
-
-- [scripts/kroki_url.py](https://github.com/antoinebou12/uml-skill/blob/main/scripts/kroki_url.py)
-- [README.md](https://github.com/antoinebou12/uml-skill/blob/main/README.md)
+- The skill itself needs no account or key. The command above needs Node.js.
+- A Kroki link contains your source. Anyone with the link can read it, and `kroki.io` receives it when the picture is opened. Use `--base` for your own Kroki server.
+- The script takes Kroki's names (`plantuml`, `mermaid`), not uml-mcp's (`class`, `sequence`).
+- A skill is advice: the agent may not follow every step.
 
 

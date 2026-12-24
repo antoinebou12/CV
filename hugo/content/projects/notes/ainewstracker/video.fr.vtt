@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 3bd6b00de9a00ec4
+
+00:00:00.500 --> 00:00:03.163
+Des nouvelles financières notées et faciles à interroger
+
+00:00:04.433 --> 00:00:08.571
+Une entreprise fait les manchettes, et vous aimeriez savoir si le ton est bon ou mauvais.
+
+00:00:08.891 --> 00:00:15.491
+AINewsTracker, un projet du club AlgoÉTS, ramasse les nouvelles et donne une note de sentiment à chaque article.
+
+00:00:16.761 --> 00:00:22.290
+Les articles arrivent par des fils de nouvelles, et un service FastAPI télécharge le texte complet de chacun.
+
+00:00:22.610 --> 00:00:28.940
+FinBERT, un modèle de langue fait pour la finance, évalue le ton, puis le résultat est rangé dans MongoDB.
+
+00:00:30.210 --> 00:00:33.446
+Demandez une entreprise et récupérez les articles qui parlent d'elle.
+
+00:00:33.766 --> 00:00:37.859
+Ouvrez un article et voyez sa note, avec les probabilités derrière l'étiquette.
+
+00:00:38.179 --> 00:00:42.488
+Envoyez une période de nouvelles notées à un backtest, qui rejoue une règle sur le passé.
+
+00:00:43.758 --> 00:00:48.321
+La note dit comment un article sonne. Elle ne dit pas ce que l'action va faire.

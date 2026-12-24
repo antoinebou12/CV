@@ -1,0 +1,481 @@
+<!doctype html><html class="not-ready lg:text-base" style=--bg:#faf8f1;--page-bg:#faf8f1 lang=en dir=ltr><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no"><title>Film suggestions, by taste and by meaning - Antoine Boucher</title><meta name=theme-color><meta name=description content="A small web app that suggests films in two ways: from people who rated like you, or from titles close in meaning."><meta name=author content="Antoine Boucher"><link rel=preload as=font type=font/woff2 crossorigin href=/CV/blog/fonts/fraunces-latin.woff2><link rel=preload as=font type=font/woff2 crossorigin href=/CV/blog/fonts/open-sans-latin.woff2><link rel=preload as=style href=/CV/blog/main-notes-bundle.min.3418901360ef11602c34e1318aafae39c53db092716c399aef38385be2a9b649.css integrity="sha256-NBiQE2DvEWAsNOExiq+uOcU9sJJxbDma7zg4W+Kptkk="><link rel=stylesheet href=/CV/blog/main-notes-bundle.min.3418901360ef11602c34e1318aafae39c53db092716c399aef38385be2a9b649.css integrity="sha256-NBiQE2DvEWAsNOExiq+uOcU9sJJxbDma7zg4W+Kptkk="><link rel=stylesheet href=/CV/blog/repository-notes.min.141778834d8e61e4daf431d86abb69f26c1fd7386ca0b9477b67c76991b5ee14.css integrity="sha256-FBd4g02OYeTa9DHYartp8mwf1zhsoLlHe2fHaZG17hQ="><link rel=stylesheet href=/CV/blog/project-bundle.min.4482490214bb2ea30a97e9b499fe45357423b35472e2b749261e9b54da5d7684.css integrity="sha256-RIJJAhS7LqMKl+m0mf5FNXQjs1Ry4rdJJh6bVNpddoQ="><link rel=stylesheet href=/CV/blog/desktop-layout.min.6054d56d930c78e7e8dbc5869f6de5e330dc0a0d9c92f30d75411c00b81f6512.css><script>(function(e){e.classList.add("js");function t(){e.classList.add("page-loaded")}document.readyState==="complete"?t():addEventListener("load",t,{once:!0}),document.addEventListener("DOMContentLoaded",function(){e.classList.add("page-parsed")},{once:!0})})(document.documentElement)</script><script defer src=/CV/blog/motion.min.df7a35296d9cb7305ad3980b6124d06d025a7b281cfd5197c3801477ad67d8dd.js integrity="sha256-33o1KW2ctzBa05gLYSTQbQJaeygc/VGXw4AUd61n2N0="></script><script defer src=/CV/blog/site-webmcp.min.028878ee259bc889c7e272c6e4ebfca1bf1e62746fcefc932d571b3cb5e9f0c7.js integrity="sha256-Aoh47iWbyInH4nLG5Ov8ob8eYnRvzvyTLVcbPLXp8Mc="></script><link rel=preload as=image href=/CV/blog/theme.svg><link rel=preload as=image href=/CV/blog/github.svg><link rel=preload as=image href=/CV/blog/linkedin.svg><link rel=preload as=image href=/CV/blog/rss.svg><script defer src=/CV/blog/highlight.min.js onload=hljs.initHighlightingOnLoad()></script><link rel=icon type=image/x-icon href=/CV/favicon.ico><link rel=apple-touch-icon href=/CV/favicon.ico><meta name=generator content="Hugo 0.160.1"><meta itemprop=name content="Film suggestions, by taste and by meaning"><meta itemprop=description content="A small web app that suggests films in two ways: from people who rated like you, or from titles close in meaning."><meta itemprop=datePublished content="2026-12-24T09:00:00-05:00"><meta itemprop=dateModified content="2026-12-24T00:00:00-05:00"><meta itemprop=wordCount content="593"><meta itemprop=image content="https://antoineboucher.info/CV/images/og-card.jpg"><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://antoineboucher.info/CV/blog/","name":"Antoine Boucher","position":1},{"@type":"ListItem","item":"https://antoineboucher.info/CV/blog/projects/","name":"Projects","position":2},{"@type":"ListItem","item":"https://antoineboucher.info/CV/blog/projects/notes/film-suggestions/","name":"Film suggestions, by taste and by meaning","position":3}]}</script><script type=application/ld+json>{"@context":"https://schema.org","@id":"https://antoineboucher.info/CV/blog/projects/notes/film-suggestions/#article","@type":"Article","author":{"@id":"https://antoineboucher.info/CV/#person","@type":"Person","name":"Antoine Boucher","sameAs":["https://github.com/antoinebou12","https://www.linkedin.com/in/antoineboucher12"],"url":"https://antoineboucher.info/CV/"},"dateModified":"2026-12-24T00:00:00-05:00","datePublished":"2026-12-24T09:00:00-05:00","description":"A small web app that suggests films in two ways: from people who rated like you, or from titles close in meaning.","headline":"Film suggestions, by taste and by meaning","image":["https://antoineboucher.info/CV/blog/projects/notes/film-suggestions/video.en.webp"],"inLanguage":"en","isAccessibleForFree":true,"mainEntityOfPage":{"@id":"https://antoineboucher.info/CV/blog/projects/notes/film-suggestions/","@type":"WebPage"},"publisher":{"@id":"https://antoineboucher.info/CV/#person","@type":"Person","name":"Antoine Boucher","sameAs":["https://github.com/antoinebou12","https://www.linkedin.com/in/antoineboucher12"],"url":"https://antoineboucher.info/CV/"},"url":"https://antoineboucher.info/CV/blog/projects/notes/film-suggestions/","video":{"@type":"VideoObject","contentUrl":"https://antoineboucher.info/CV/blog/projects/notes/film-suggestions/video.en.mp4","description":"A small web app that suggests films in two ways: from people who rated like you, or from titles close in meaning.","duration":"PT0M41S","inLanguage":"en","name":"Film suggestions, by taste and by meaning","thumbnailUrl":"https://antoineboucher.info/CV/blog/projects/notes/film-suggestions/video.en.webp","transcript":"Two ways to find your next film A friend who loves the same films as you is the best guide there is. This small app finds people like that in a public set of film ratings, and can also search by meaning. Your ratings place you on a map, and the app looks at what your twenty nearest neighbours loved. A second search turns a title into 384 numbers, and finds the films whose numbers are closest. Say what you liked and what you did not, and get five films back. Type a title, and find others with a similar meaning. See how a list of suggestions works, with an example small enough to do by hand. It is a map. Your next film lives somewhere in your neighbourhood.","uploadDate":"2026-12-24T00:00:00-05:00"},"wordCount":593,"workTranslation":[{"@id":"https://antoineboucher.info/CV/blog/fr/projects/notes/film-suggestions/#article","@type":"Article","inLanguage":"fr","url":"https://antoineboucher.info/CV/blog/fr/projects/notes/film-suggestions/"}]}</script><meta property="og:url" content="https://antoineboucher.info/CV/blog/projects/notes/film-suggestions/"><meta property="og:site_name" content="Antoine Boucher"><meta property="og:title" content="Film suggestions, by taste and by meaning"><meta property="og:description" content="A small web app that suggests films in two ways: from people who rated like you, or from titles close in meaning."><meta property="og:locale" content="en"><meta property="og:type" content="article"><meta property="article:section" content="projects"><meta property="article:published_time" content="2026-12-24T09:00:00-05:00"><meta property="article:modified_time" content="2026-12-24T00:00:00-05:00"><meta property="og:image" content="https://antoineboucher.info/CV/blog/projects/notes/film-suggestions/video.en.webp"><meta name=twitter:card content="summary_large_image"><meta name=twitter:image content="https://antoineboucher.info/CV/blog/projects/notes/film-suggestions/video.en.webp"><meta name=twitter:title content="Film suggestions, by taste and by meaning"><meta name=twitter:description content="A small web app that suggests films in two ways: from people who rated like you, or from titles close in meaning."><link rel=alternate type=text/markdown href=https://antoineboucher.info/CV/blog/projects/notes/film-suggestions/index.md title="Antoine Boucher"><link rel=canonical href=https://antoineboucher.info/CV/blog/projects/notes/film-suggestions/><link rel=alternate hreflang=en href=https://antoineboucher.info/CV/blog/projects/notes/film-suggestions/><link rel=alternate hreflang=fr href=https://antoineboucher.info/CV/blog/fr/projects/notes/film-suggestions/><link rel=alternate hreflang=x-default href=https://antoineboucher.info/CV/blog/projects/notes/film-suggestions/></head><body class="blog-site bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"><div class=page-load aria-hidden=true><span></span></div><a class=site-skip-link href=#main-content>Skip to content</a><header class=site-header data-site-header><div class=site-bar><a class=site-brand href=https://antoineboucher.info/CV/blog/>Antoine Boucher</a><div id=site-nav-panel class=nav-wrapper><nav class=site-nav-main aria-label="Site sections"><a href=/CV/blog/posts/>Posts</a><a href=/CV/blog/projects/ aria-current=true>Projects</a><a href=/CV/blog/tags/conference/>Conference</a><a href=/CV/blog/recipes/>Recipes</a><a href=/CV/blog/search/>Search</a><a class=site-cv href=https://antoineboucher.info/CV/index-en.html>CV</a></nav><nav class=site-lang-switch aria-label=Language><span aria-current=true lang=en>EN</span><a href=https://antoineboucher.info/CV/blog/fr/projects/notes/film-suggestions/ lang=fr hreflang=fr>FR</a></nav></div><div class=site-header-tools><button type=button class=btn-dark aria-pressed=false data-theme-switch aria-label="Dark theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"/></svg></button>
+<button type=button class=btn-menu aria-label="Open menu" aria-expanded=false aria-controls=site-nav-panel data-menu-open="Open menu" data-menu-close="Close menu"><span class=site-menu-bars aria-hidden=true><i></i><i></i></span></button></div></div><script>const htmlClass=document.documentElement.classList;setTimeout(()=>{htmlClass.remove("not-ready")},10);const btnMenu=document.querySelector(".btn-menu"),navPanel=document.getElementById("site-nav-panel");if(btnMenu){const s=btnMenu.dataset.menuOpen,o=btnMenu.dataset.menuClose,e=e=>{e?htmlClass.add("open"):htmlClass.remove("open"),btnMenu.setAttribute("aria-expanded",e?"true":"false"),btnMenu.setAttribute("aria-label",e?o:s),navPanel&&(navPanel.inert=!e&&!window.matchMedia("(min-width: 1024px)").matches),document.querySelector("main")?.toggleAttribute("inert",e),document.querySelector("footer")?.toggleAttribute("inert",e)};btnMenu.addEventListener("click",()=>{e(!htmlClass.contains("open"))}),document.addEventListener("keydown",t=>{if(t.key==="Escape"&&htmlClass.contains("open")&&(e(!1),btnMenu.focus()),t.key==="Tab"&&htmlClass.contains("open")){const e=[...document.querySelectorAll(".site-header a[href], .site-header button:not([disabled])")].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden"&&!e.closest("[inert]")),n=e[0],s=e[e.length-1];t.shiftKey&&document.activeElement===n?(t.preventDefault(),s?.focus()):!t.shiftKey&&document.activeElement===s&&(t.preventDefault(),n?.focus())}}),navPanel&&navPanel.addEventListener("click",t=>{if(t.target===navPanel){e(!1),btnMenu.focus();return}t.target.closest("a")&&e(!1)});const t=window.matchMedia("(min-width: 1024px)"),n=()=>{e(!1)};n(t),typeof t.addEventListener=="function"?t.addEventListener("change",n):typeof t.addListener=="function"&&t.addListener(n)}const metaTheme=document.querySelector('meta[name="theme-color"]'),lightBg="#faf8f1".replace(/"/g,""),themeSwitches=document.querySelectorAll("[data-theme-switch]"),setDark=e=>{metaTheme.setAttribute("content",e?"rgb(0 0 0 / 85%)":lightBg),htmlClass[e?"add":"remove"]("dark"),localStorage.setItem("dark",e),themeSwitches.forEach(t=>t.setAttribute("aria-pressed",String(e)))},darkScheme=window.matchMedia("(prefers-color-scheme: dark)");if(htmlClass.contains("dark"))setDark(!0);else{const e=localStorage.getItem("dark");setDark(e?e==="true":darkScheme.matches)}darkScheme.addEventListener("change",e=>{setDark(e.matches)}),themeSwitches.forEach(e=>{e.addEventListener("click",()=>{setDark(localStorage.getItem("dark")!=="true")})})</script></header><main id=main-content tabindex=-1 class="site-main prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) pt-14 pb-16"><article class="proj proj--docs" data-repo-shell><nav class=proj-back aria-label=Breadcrumb><a href=/CV/blog/projects/>All projects</a></nav><header class=proj-head><div class=proj-title><span class=proj-icon aria-hidden=true><svg viewBox="0 0 64 64"><path d="M8 52V8M8 52h48"/><path class="f" d="M18 38a3 3 0 10.1.0zm8 6a3 3 0 10.1.0zM50 14a3 3 0 10.1.0z"/><path class="a" d="M36 19a9 9 0 10.1.0z"/><path d="M36 25l1 3h3l-2 2 1 3-3-2-3 2 1-3-2-2h3z"/></svg></span><h1 id=single-post-title>Film suggestions</h1></div><p class=proj-lede>A small web app that suggests films in two ways: from people who rated like you, or from titles close in meaning.</p><p class=proj-actions></p><p class=proj-quiet>Private project: the code is not public. This page explains the idea and how it works.</p></header><figure class=proj-video><video controls playsinline preload=none width=1280 height=720 poster=/CV/blog/projects/notes/film-suggestions/video.en.webp aria-label="Project video">
+<source src=/CV/blog/projects/notes/film-suggestions/video.en.mp4 type=video/mp4><track kind=captions src=/CV/blog/projects/notes/film-suggestions/video.en.vtt srclang=en label=English></video></figure><details class="podcast-player not-prose"><summary>Listen <span>1 min 43, synthetic voices</span></summary><p class=podcast-player__title>A map where films have neighbours</p><audio class=podcast-player__audio controls preload=none src=/CV/blog/projects/notes/film-suggestions/podcast.en.mp3><a href=/CV/blog/projects/notes/film-suggestions/podcast.en.mp3>Download the audio</a></audio><div class=podcast-player__tools><button type=button class=podcast-player__speed data-podcast-speed aria-label="Playback speed" hidden>1×</button>
+<a class=podcast-player__download href=/CV/blog/projects/notes/film-suggestions/podcast.en.mp3 download>Download MP3</a>
+<span class=podcast-player__meta>Script written with AI.</span></div><details class=podcast-player__transcript><summary>Transcript</summary><p><strong>Ava:</strong> Say a friend loves the same films as you and hates the same ones too. One day they tell you about a film you've never heard of. Do you watch it?</p><p><strong>Andrew:</strong> Of course. They've earned it.</p><p><strong>Ava:</strong> That's half of this project. Antoine built a small web app that finds those friends for you, except they're strangers in a public set of film ratings.</p><p><strong>Andrew:</strong> How does it know who's like me?</p><p><strong>Ava:</strong> It puts everyone on a map. Your ratings decide where you stand, and people with the same taste end up standing close to you. The app takes your 20 nearest neighbours and looks at what they loved that you haven't rated yet.</p><p><strong>Andrew:</strong> And if they hated something?</p><p><strong>Ava:</strong> It counts against it. A five becomes plus one, a three is worth nothing, and a one becomes minus one. So a bad rating really pulls a film down.</p><p><strong>Andrew:</strong> Nobody ever has to say what the films are about.</p><p><strong>Ava:</strong> Nobody. That's what I like about it. But there's a second way in. You type a title, or just a few words, and a language model turns them into 384 numbers.</p><p><strong>Andrew:</strong> 384 numbers for a title?</p><p><strong>Ava:</strong> Think of them as an address. Texts that mean similar things get addresses on the same street, even if they don't share a single word. The app looks around your street and gives you the five closest films.</p><p><strong>Andrew:</strong> So one map of people, and one map of meaning.</p><p><strong>Ava:</strong> That's the whole project. He made it over a few days in May 2024, to understand the technique behind all those "you may also like" lists.</p><p><strong>Andrew:</strong> Films seem like a nice way to learn it.</p><p><strong>Ava:</strong> They are, because you can judge the answer yourself. You know right away if a suggestion makes sense. The page has a tiny example with three people and three films, and you can follow the whole thing by hand.</p></details></details><script defer src=/CV/blog/podcast-player.min.886e59367e54ba2feaa721707dc124c6b753cf425c516bb481f1b3ba0d3c3bc8.js integrity="sha256-iG5ZNn5Uui/qpyFwfcEkxrdTz0JcUWu0gfGzug08O8g="></script><nav class=proj-toc aria-label="On this page"><ul><li><a href=#why-i-built-it>Why I built it</a></li><li><a href=#first-way-people-who-rated-like-you>First way: people who rated like you</a></li><li><a href=#second-way-titles-with-the-same-meaning>Second way: titles with the same meaning</a></li><li><a href=#the-data>The data</a></li><li><a href=#its-limits>Its limits</a></li><li><a href=#in-short>In short</a></li></ul></nav><div class=proj-prose><h2 id=why-i-built-it>Why I built it</h2><p>I made this over a few days in May 2024 to understand <strong>vector search</strong>, the technique behind many &ldquo;you may also like&rdquo; lists. Films are a good subject, because you can judge the answer yourself: you know whether a suggestion makes sense.</p><p>A <strong>vector</strong> is a list of numbers that places something on a map. Two things that resemble each other land close together. The app uses that idea in two different ways.</p><figure class=uml style=--w:404px><div class=uml-view tabindex=0 role=img aria-label="One app, two searches, and a database made for finding neighbours."><svg width="404" height="450" aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 404 450"><g lengthAdjust="spacing"><g class="cluster"><rect x="7" y="91.26" width="361" height="110.27" fill="none" style="stroke:#b0c2d3;stroke-width:1" rx="5" ry="5"/><text x="158.075" y="105.327" fill="#000" font-size="13" textLength="58.849" font-weight="700">The app</text></g><g class="entity"><rect x="22.52" y="125.26" width="138.966" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="141.486" y="130.26" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="139.486" y="132.26" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="139.486" y="136.26" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="37.52" y="157.327" fill="#000" font-size="13" textLength="66.028">By ratings</text><text x="37.52" y="172.46" fill="#000" font-size="13" textLength="98.966">people like you</text></g><g class="entity"><rect x="196.38" y="125.26" width="155.248" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="331.628" y="130.26" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="329.628" y="132.26" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="329.628" y="136.26" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="211.38" y="157.327" fill="#000" font-size="13" textLength="77.714">By meaning</text><text x="211.38" y="172.46" fill="#000" font-size="13" textLength="115.248">titles like this one</text></g><g class="entity"><rect x="130.15" y="13.06" width="105.705" height="45.133" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="215.855" y="18.06" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="213.855" y="20.06" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="213.855" y="24.06" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="145.15" y="45.127" fill="#000" font-size="13" textLength="65.705">Web page</text></g><g class="entity"><rect x="176.17" y="245.53" width="173.656" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="329.826" y="250.53" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="327.826" y="252.53" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="327.826" y="256.53" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="191.17" y="277.597" fill="#000" font-size="13" textLength="108.767">Language model</text><text x="191.17" y="292.73" fill="#000" font-size="13" textLength="133.656">text to 384 numbers</text></g><g class="entity"><path d="M118.99 375.79c0-10 64.012-10 64.012-10s64.012.0 64.012 10v39.266c0 10-64.012 10-64.012 10s-64.012.0-64.012-10V375.79" style="stroke:#006a62;stroke-width:.5" fill="#FFF"/><path d="M118.99 375.79c0 10 64.012 10 64.012 10s64.012.0 64.012-10" style="stroke:#006a62;stroke-width:.5" fill="none"/><text x="128.99" y="401.857" fill="#000" font-size="13" textLength="106.837">Vector database</text><text x="128.99" y="416.99" fill="#000" font-size="13" textLength="108.024">people and films</text></g><g class="entity"><path d="M270.96 16C270.96 6 325 6 325 6s54.04.0 54.04 10V55.266c0 10-54.04 10-54.04 10s-54.04.0-54.04-10V16" style="stroke:#006a62;stroke-width:.5" fill="#FFF"/><path d="M270.96 16c0 10 54.04 10 54.04 10s54.04.0 54.04-10" style="stroke:#006a62;stroke-width:.5" fill="none"/><text x="280.96" y="42.067" fill="#000" font-size="13" textLength="88.08">Accounts and</text><text x="280.96" y="57.2" fill="#000" font-size="13" textLength="54.463">film lists</text></g><g class="link"><path d="M166.1 58.51c-14.5 18.75-32.443 41.984-48.393 62.624" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="114.65,125.09,123.318,120.414,117.707,121.134,116.988,115.523,114.65,125.09" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M199.9 58.51c14.5 18.75 32.443 41.984 48.393 62.624" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="251.35,125.09,249.012,115.523,248.293,121.134,242.682,120.414,251.35,125.09" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M236.25 35.63c11.44.0 17.88.0 29.32.0" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="270.57,35.63,261.57,31.63,265.57,35.63,261.57,39.63,270.57,35.63" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M271.25 185.93C269.57 204 267.893 222.041 266.213 240.111" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="265.75,245.09,270.566,236.499,266.213,240.111,262.6,235.758,265.75,245.09" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M243.02 306.07c-12.31 18.13-25.221 37.134-37.481 55.184" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="202.73,365.39,211.096,360.192,205.539,361.254,204.478,355.697,202.73,365.39" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M103.16 185.58c17.51 45.81 49.464 129.4 66.944 175.12" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="171.89,365.37,172.412,355.535,170.104,360.7,164.94,358.392,171.89,365.37" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g></g></svg></div><figcaption>One app, two searches, and a database made for finding neighbours.</figcaption></figure><h2 id=first-way-people-who-rated-like-you>First way: people who rated like you</h2><p>You say which films you liked and which you did not. Each person becomes one point on the map, placed by their ratings. The app finds the 20 people closest to you, then adds up what they thought of the films you have not rated. The five best totals become your suggestions.</p><p>Ratings from 1 to 5 are first moved to a scale from -1 to 1. A 5 becomes 1, a 3 becomes 0 and a 1 becomes -1. A bad rating now counts against a film, and a lukewarm one counts for nothing.</p><p>Here is a tiny made-up example. You liked film A and disliked film B:</p><div class="post-table-scroll is-short"><table><thead><tr><th>Person</th><th>Film A</th><th>Film B</th><th>Film C</th><th>Close to you?</th></tr></thead><tbody><tr><td data-label=Person>You</td><td data-label="Film A">1</td><td data-label="Film B">-1</td><td data-label="Film C">not seen</td><td data-label="Close to you?">That is you</td></tr><tr><td data-label=Person>Person 1</td><td data-label="Film A">1</td><td data-label="Film B">-1</td><td data-label="Film C">1</td><td data-label="Close to you?">Yes, same taste</td></tr><tr><td data-label=Person>Person 2</td><td data-label="Film A">-1</td><td data-label="Film B">1</td><td data-label="Film C">-1</td><td data-label="Close to you?">No, the opposite</td></tr></tbody></table></div><p>Person 1 agrees with you and loved film C, so film C is suggested. Nobody had to describe what the films are about.</p><h2 id=second-way-titles-with-the-same-meaning>Second way: titles with the same meaning</h2><p>You type a title or a few words. A language model turns the text into 384 numbers that sum up its meaning, and the app looks for the films whose numbers are closest. Words do not need to match, only their sense.</p><figure class=seq style=--n:4 data-seq><figcaption>Asking for films close to a title</figcaption><div class=seq-actors aria-hidden=true><span>You</span><span>Web app</span><span>Language model</span><span>Vector database</span></div><ol class=seq-steps><li class=right style=--at:1;--span:2><span class=seq-who>You to Web app</span>
+<span class=seq-text>A title or a few words</span></li><li class=self style=--at:2;--span:1><span class=seq-who>Web app</span>
+<span class=seq-text>Removes punctuation and small words</span></li><li class=right style=--at:2;--span:2><span class=seq-who>Web app to Language model</span>
+<span class=seq-text>The words that are left</span></li><li class="left reply" style=--at:2;--span:2><span class=seq-who>Language model to Web app</span>
+<span class=seq-text>384 numbers</span></li><li class=right style=--at:2;--span:3><span class=seq-who>Web app to Vector database</span>
+<span class=seq-text>What is close to this point?</span></li><li class="left reply" style=--at:2;--span:3><span class=seq-who>Vector database to Web app</span>
+<span class=seq-text>The 20 nearest films</span></li><li class="left reply" style=--at:1;--span:2><span class=seq-who>Web app to You</span>
+<span class=seq-text>The five closest, with their score</span></li></ol></figure><h2 id=the-data>The data</h2><p>The ratings come from <a href=https://grouplens.org/datasets/movielens/>MovieLens</a>, a public dataset made for research by the University of Minnesota. The project also has a loader for the public IMDb files, for actors, directors and genres.</p><p>Visitors create an account and can keep a list of films. The recommendations need that sign-in, and each list belongs to one account.</p><h2 id=its-limits>Its limits</h2><ul><li>The meaning search on MovieLens only knows the title and the release date, not the plot. It finds similar titles more than similar stories. Adding plot summaries would be the first improvement.</li><li>A film that nobody rated can never come from the first way. This is the classic <strong>cold start</strong> problem.</li><li>It was a learning project of a few days, not a service. It is not online, and I have not measured how good its suggestions are.</li></ul><p>I tell what I learned about this kind of search in <a href=https://antoineboucher.info/CV/blog/posts/vector-databases-similar-movies/>Finding similar movies, and what a similarity score hides</a>.</p><h2 id=in-short>In short</h2><div class="post-table-scroll is-short"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td data-label>Period</td><td data-label>May 2024</td></tr><tr><td data-label>Language</td><td data-label>Python</td></tr><tr><td data-label>Main tools</td><td data-label>FastAPI for the site, Qdrant for vectors, MongoDB for accounts and films, a MiniLM sentence model</td></tr><tr><td data-label>Where it runs</td><td data-label>On a computer, with Docker</td></tr></tbody></table></div></div><section class=proj-section aria-labelledby=read-more><h2 id=read-more class=sr-only>Read more</h2><ul class=proj-links><li><a href=/CV/blog/projects/notes/film-suggestions/index.md type=text/markdown>This page as Markdown</a></li></ul><p class=proj-quiet>Updated <time datetime=2026-12-24>December 24, 2026</time></p></section><script type=module>
+  const frPage = document.documentElement.lang.startsWith('fr');
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const block = button.closest('.terminal')?.querySelector('pre, code');
+      const text = block?.innerText || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = frPage ? 'Copié' : 'Copied';
+        setTimeout(() => { button.textContent = frPage ? 'Copier' : 'Copy'; }, 1600);
+      } catch {
+        button.textContent = frPage ? 'Sélectionnez' : 'Select text';
+      }
+    });
+  });
+  document.querySelectorAll('[data-terminal]').forEach((term) => {
+    const panel = term.querySelector('[data-terminal-panel]');
+    const closed = term.querySelector('[data-terminal-closed]');
+    const toggle = term.querySelector('[data-terminal-toggle]');
+    const closeBtn = term.querySelector('[data-terminal-close]');
+    const expandBtn = term.querySelector('[data-terminal-expand]');
+    const restore = term.querySelector('[data-terminal-restore]');
+    const setCollapsed = (collapsed) => {
+      term.classList.toggle('is-collapsed', collapsed);
+      if (panel) panel.hidden = collapsed;
+      if (toggle) toggle.setAttribute('aria-expanded', String(!collapsed));
+    };
+    const setClosed = (isClosed) => {
+      term.classList.toggle('is-closed', isClosed);
+      if (panel) panel.hidden = isClosed || term.classList.contains('is-collapsed');
+      if (closed) closed.hidden = !isClosed;
+      if (toggle) toggle.disabled = isClosed;
+      if (expandBtn) expandBtn.disabled = isClosed;
+    };
+    closeBtn?.addEventListener('click', () => setClosed(true));
+    restore?.addEventListener('click', () => { setClosed(false); setCollapsed(false); });
+    toggle?.addEventListener('click', () => setCollapsed(!term.classList.contains('is-collapsed')));
+    expandBtn?.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement === term) await document.exitFullscreen();
+        else await term.requestFullscreen();
+      } catch { term.classList.toggle('is-expanded'); }
+    });
+  });
+  const shell = document.querySelector('[data-repo-shell]');
+  const pageNavigation = shell?.querySelector('.repo-sidenav-disclosure');
+  if (pageNavigation) {
+    const compact = matchMedia('(max-width: 1099px)');
+    
+    
+    const adaptNavigation = () => { pageNavigation.open = !compact.matches; pageNavigation.dataset.navAdapted = 'true'; };
+    adaptNavigation();
+    compact.addEventListener('change', adaptNavigation);
+    pageNavigation.addEventListener('click', event => {
+      if (compact.matches && event.target.closest('a')) pageNavigation.open = false;
+    });
+  }
+  if (shell) {
+    const installTabs = shell.querySelectorAll('[data-install-tabs] [data-tab]');
+    if (installTabs.length) {
+      const showInstall = (name) => {
+        installTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.tab === name)));
+        shell.querySelectorAll('[data-tab-panel]').forEach((panel) => {
+          panel.hidden = panel.dataset.tabPanel !== name;
+        });
+      };
+      showInstall('native');
+      installTabs.forEach((tab) => tab.addEventListener('click', () => showInstall(tab.dataset.tab)));
+    }
+    const archTabs = shell.querySelectorAll('[data-arch-tabs] [data-arch]');
+    if (archTabs.length) {
+      const showArch = (name) => {
+        archTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.arch === name)));
+        const titles = {
+          context: frPage ? 'Contexte système' : 'System context',
+          deployment: frPage ? 'Déploiement' : 'Deployment',
+        };
+        const title = shell.querySelector('[data-arch-title]');
+        if (title) title.textContent = titles[name] || titles.context;
+        shell.querySelectorAll('[data-arch-panel]').forEach((panel) => {
+          panel.hidden = panel.dataset.archPanel !== name;
+        });
+      };
+      showArch('context');
+      archTabs.forEach((tab) => tab.addEventListener('click', () => showArch(tab.dataset.arch)));
+    }
+    const workflow = shell.querySelector('[data-workflow]');
+    if (workflow) {
+      const raw = workflow.querySelector('[data-workflow-steps]')?.textContent || '[]';
+      let steps = [];
+      try {
+        steps = JSON.parse(raw);
+        if (typeof steps === 'string') steps = JSON.parse(steps);
+        if (!Array.isArray(steps)) steps = [];
+      } catch { steps = []; }
+      const langIndex = frPage ? 1 : 0;
+      let pos = 0;
+      const number = workflow.querySelector('[data-step-number]');
+      const title = workflow.querySelector('[data-step-title]');
+      const body = workflow.querySelector('[data-step-body]');
+      const dots = workflow.querySelector('[data-step-dots]');
+      const prev = workflow.querySelector('[data-step-prev]');
+      const next = workflow.querySelector('[data-step-next]');
+      const reset = workflow.querySelector('[data-step-reset]');
+      const paint = () => {
+        if (!steps.length) return;
+        const step = steps[pos];
+        number.textContent = (frPage ? 'ÉTAPE ' : 'STEP ') + (pos + 1) + (frPage ? ' SUR ' : ' OF ') + steps.length;
+        title.textContent = (step.title && step.title[langIndex]) || step.title?.[0] || '';
+        body.textContent = (step.body && step.body[langIndex]) || step.body?.[0] || '';
+        prev.disabled = pos === 0;
+        next.disabled = pos === steps.length - 1;
+        dots.innerHTML = steps.map((_, index) => `<span class="dot${index <= pos ? ' on' : ''}"></span>`).join('');
+      };
+      prev?.addEventListener('click', () => { if (pos > 0) { pos -= 1; paint(); } });
+      next?.addEventListener('click', () => { if (pos < steps.length - 1) { pos += 1; paint(); } });
+      reset?.addEventListener('click', () => { pos = 0; paint(); });
+      paint();
+    }
+    const navLinks = [...shell.querySelectorAll('.repo-sidenav a')];
+    const sections = navLinks
+      .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+      .filter(Boolean);
+    if (navLinks.length && sections.length && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        const current = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!current) return;
+        navLinks.forEach((link) => link.classList.toggle('active', decodeURIComponent(link.hash) === `#${current.target.id}`));
+      }, { rootMargin: '-80px 0px -55% 0px', threshold: [0, 0.15, 0.5] });
+      sections.forEach((section) => observer.observe(section));
+    }
+  }
+  for (const pre of document.querySelectorAll('.repo-note pre:not(.repo-mermaid-source), .repo-auto-docs pre:not(.repo-mermaid-source), .journal-article pre, .proj .highlight pre')) {
+    if (pre.dataset.copyReady || pre.querySelector('code.language-mermaid') || pre.closest('.terminal')) continue;
+    pre.dataset.copyReady = '1';
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'repo-copy';
+    control.textContent = frPage ? 'Copier' : 'Copy';
+    control.addEventListener('click', async () => {
+      const text = pre.querySelector('code')?.innerText || pre.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        control.textContent = frPage ? 'Copié' : 'Copied';
+      } catch {
+        control.textContent = frPage ? 'Sélectionnez le texte' : 'Select the text';
+      }
+    });
+    
+    (pre.closest('.proj .highlight') || pre).append(control);
+  }
+  const blocks = [...document.querySelectorAll('pre > code.language-mermaid')].map(block => {
+    const original = block.parentElement;
+    const sourceDisclosure = document.createElement('details');
+    sourceDisclosure.className = 'article-diagram-loading';
+    const summary = document.createElement('summary');
+    summary.textContent = frPage ? 'Chargement du diagramme · Voir la source' : 'Loading diagram · View source';
+    original.replaceWith(sourceDisclosure);
+    sourceDisclosure.append(summary, original);
+    return {
+      source: block.textContent,
+      original: sourceDisclosure,
+      lazyHost: original.closest('[data-mermaid-lazy]'),
+      imageFallback: original.closest('[data-mermaid-fallback]')?.querySelector('[data-mermaid-image-fallback]') || null,
+      figure: null,
+      container: null,
+      zoom: null,
+      painted: false,
+    };
+  });
+  
+  function makeInteractive(block, figure, downloadName) {
+    figure.className = 'post-diagram';
+    figure.tabIndex = 0;
+    figure.setAttribute('aria-label', document.documentElement.lang.startsWith('fr') ? 'Diagramme du projet' : 'Project diagram');
+    const fr = document.documentElement.lang.startsWith('fr');
+    const container = document.createElement('div');
+    container.className = 'diagram-interactive';
+    const toolbar = document.createElement('div');
+    toolbar.className = 'diagram-tools';
+    toolbar.setAttribute('role', 'group');
+    toolbar.setAttribute('aria-label', fr ? 'Commandes du diagramme' : 'Diagram controls');
+    const status = document.createElement('output');
+    status.setAttribute('aria-live', 'polite');
+    const svgElement = figure.querySelector('svg');
+    const natural = svgElement?.viewBox?.baseVal?.width || 800;
+    function resize(width, minimum = Math.min(160, natural)) {
+      block.zoom = Math.max(minimum, Math.min(Math.max(12000, natural), width));
+      svgElement.style.width = block.zoom + 'px';
+      svgElement.style.minWidth = '0';
+      svgElement.style.maxWidth = 'none';
+      svgElement.style.maxHeight = 'none';
+      status.textContent = Math.round(block.zoom / natural * 100) + '%';
+    }
+    function fit() {
+      const style = getComputedStyle(figure);
+      const available = figure.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      if (available <= 0) return;
+      resize(Math.min(natural, available), 1);
+      figure.scrollLeft = 0;
+      figure.scrollTop = 0;
+    }
+    function button(label, action, handler) {
+      const control = document.createElement('button');
+      control.type = 'button';
+      control.textContent = label;
+      control.dataset.diagramAction = action;
+      control.addEventListener('click', handler);
+      toolbar.append(control);
+      return control;
+    }
+    button(fr ? 'Réduire' : 'Zoom out', 'out', () => resize((block.zoom || natural) / 1.25));
+    button(fr ? 'Agrandir' : 'Zoom in', 'in', () => resize((block.zoom || natural) * 1.25));
+    button(fr ? 'Ajuster' : 'Fit', 'fit', fit);
+    button(fr ? '100 %' : '100%', 'actual', () => resize(natural));
+    button(fr ? 'Plein écran' : 'Fullscreen', 'full', async () => {
+      try {
+        if (document.fullscreenElement === container) await document.exitFullscreen();
+        else await container.requestFullscreen();
+      } catch {
+        status.textContent = fr ? 'Plein écran indisponible' : 'Fullscreen unavailable';
+      }
+    });
+    button(fr ? 'Exporter SVG' : 'Export SVG', 'export', () => {
+      const copy = svgElement.cloneNode(true);
+      copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      copy.setAttribute('width', String(natural));
+      copy.removeAttribute('style');
+      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], { type: 'image/svg+xml' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = downloadName;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    toolbar.append(status);
+    container.append(toolbar, figure);
+    let drag = null;
+    let suppressClick = false;
+    figure.addEventListener('pointerdown', event => {
+      suppressClick = false;
+      if (!event.isPrimary) { stopPan(); return; }
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+          !event.target.closest('svg') || event.target.closest('a, button, input, select, textarea, [role="button"], [contenteditable]')) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: figure.scrollLeft, top: figure.scrollTop, active: false };
+    });
+    figure.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!drag.active) {
+        if (Math.hypot(dx, dy) < 6) return;
+        
+        if (event.pointerType === 'touch' && Math.abs(dy) >= Math.abs(dx)) { stopPan(); return; }
+        if (figure.scrollWidth <= figure.clientWidth &&
+            (event.pointerType === 'touch' || figure.scrollHeight <= figure.clientHeight)) { stopPan(); return; }
+        drag.active = true;
+        figure.setPointerCapture(event.pointerId);
+        figure.classList.add('is-panning');
+        figure.focus({ preventScroll: true });
+      }
+      event.preventDefault();
+      figure.scrollLeft = drag.left - dx;
+      if (event.pointerType !== 'touch') figure.scrollTop = drag.top - dy;
+    });
+    function stopPan(event) {
+      if (!drag || (event && event.pointerId !== drag.id)) return;
+      const previous = drag;
+      drag = null;
+      suppressClick = previous.active && (!event || event.type === 'pointerup');
+      figure.classList.remove('is-panning');
+      if (figure.hasPointerCapture(previous.id)) figure.releasePointerCapture(previous.id);
+    }
+    figure.addEventListener('pointerup', stopPan);
+    figure.addEventListener('pointercancel', stopPan);
+    figure.addEventListener('lostpointercapture', event => {
+      
+      
+      if (event.target === figure) stopPan(event);
+    });
+    figure.addEventListener('pointerleave', event => { if (!drag?.active) stopPan(event); });
+    figure.addEventListener('click', event => {
+      if (!suppressClick || event.detail === 0) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+    figure.addEventListener('keydown', event => {
+      if (event.target !== figure || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === '+' || event.key === '=') resize((block.zoom || natural) * 1.25);
+      else if (event.key === '-' || event.key === '_') resize((block.zoom || natural) / 1.25);
+      else if (event.key === '0') resize(natural);
+      else if (event.key === 'f' || event.key === 'F') fit();
+      else if (event.key.startsWith('Arrow')) {
+        const delta = 80;
+        if (event.key === 'ArrowLeft') figure.scrollLeft -= delta;
+        if (event.key === 'ArrowRight') figure.scrollLeft += delta;
+        if (event.key === 'ArrowUp') figure.scrollTop -= delta;
+        if (event.key === 'ArrowDown') figure.scrollTop += delta;
+      }
+      else return;
+      event.preventDefault();
+    });
+    const focusedAction = block.container?.contains(document.activeElement) ? document.activeElement.dataset.diagramAction : null;
+    (block.container || block.original).replaceWith(container);
+    block.container = container;
+    block.figure = figure;
+    block.painted = true;
+    if (block.imageFallback) block.imageFallback.hidden = true;
+    
+    requestAnimationFrame(() => fit());
+    if (focusedAction) toolbar.querySelector(`[data-diagram-action="${focusedAction}"]`)?.focus({ preventScroll: true });
+  }
+  
+  
+  const nearViewport = new WeakSet();
+  const proximity = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    let due = false;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      nearViewport.add(entry.target);
+      proximity.unobserve(entry.target);
+      due = true;
+    }
+    if (due) void paintDiagrams();
+  }, { rootMargin: '150% 0px' }) : null;
+  function blockReady(block) {
+    if (block.lazyHost && block.lazyHost.open !== true) return false;
+    if (!proximity) return true;
+    
+    if (block.container) return true;
+    if (nearViewport.has(block.original)) return true;
+    proximity.observe(block.original);
+    return false;
+  }
+  
+  
+  const umlBlocks = [...document.querySelectorAll('[data-uml-svg]')].map(host => ({
+    original: host, src: host.dataset.umlSvg, name: host.dataset.umlName || 'uml.svg',
+    lazyHost: host.closest('details'), container: null, zoom: null, painted: false, loading: false,
+  }));
+  let umlCount = 0;
+  async function paintUml() {
+    for (const block of umlBlocks) {
+      if (block.painted || block.loading || (block.lazyHost && !block.lazyHost.open)) continue;
+      block.loading = true;
+      try {
+        const response = await fetch(block.src);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const parsed = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+        const svg = parsed.documentElement;
+        if (svg.nodeName !== 'svg') throw new Error('Not an SVG document');
+        svg.querySelectorAll('script, foreignObject').forEach(node => node.remove());
+        const prefix = `uml${++umlCount}-`;
+        for (const element of [svg, ...svg.querySelectorAll('*')]) {
+          for (const attribute of [...element.attributes]) {
+            if (/^on/i.test(attribute.name)) element.removeAttribute(attribute.name);
+            else if (attribute.name === 'id') element.id = prefix + attribute.value;
+            else if (/href$/i.test(attribute.name) && attribute.value.startsWith('#')) element.setAttribute(attribute.name, '#' + prefix + attribute.value.slice(1));
+            else if (attribute.value.includes('url(#')) element.setAttribute(attribute.name, attribute.value.replaceAll('url(#', `url(#${prefix}`));
+          }
+        }
+        
+        const natural = svg.viewBox?.baseVal?.width || parseFloat(svg.getAttribute('width')) || 800;
+        for (const name of ['style', 'width', 'height']) svg.removeAttribute(name);
+        svg.style.width = '100%';
+        
+        svg.style.setProperty('max-width', natural + 'px', 'important');
+        svg.style.height = 'auto';
+        const figure = document.createElement('figure');
+        figure.append(document.importNode(svg, true));
+        makeInteractive(block, figure, block.name);
+        figure.classList.add('uml-diagram');
+      } catch (error) {
+        console.warn('UML image remains available:', error);
+      } finally {
+        block.loading = false;
+      }
+    }
+  }
+  umlBlocks.forEach(block => block.lazyHost?.addEventListener('toggle', () => { if (block.lazyHost.open) void paintUml(); }));
+  void paintUml();
+  let paintDiagrams = async () => {};
+  try {
+    let mermaidMod = null;
+    let rendering = false;
+    let pending = false;
+    let revision = 0;
+    async function ensureMermaid() {
+      if (mermaidMod) return mermaidMod;
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.esm.min.mjs');
+      mermaidMod = mermaid;
+      return mermaid;
+    }
+    paintDiagrams = async function paintDiagramsNow() {
+      const due = blocks.filter(blockReady);
+      if (!due.length) return;
+      pending = true;
+      if (rendering) return;
+      rendering = true;
+      try {
+        const mermaid = await ensureMermaid();
+        while (pending) {
+          pending = false;
+          const dark = document.documentElement.classList.contains('dark');
+          mermaid.initialize({
+            startOnLoad: false,
+            securityLevel: 'strict',
+            theme: 'base',
+            htmlLabels: false,
+            themeVariables: {
+              darkMode: dark,
+              fontFamily: 'system-ui, Segoe UI, sans-serif',
+              fontSize: '14px',
+              primaryColor: dark ? '#172637' : '#e9f3f4',
+              primaryTextColor: dark ? '#edf4fb' : '#192a3c',
+              primaryBorderColor: dark ? '#6fdbd0' : '#006a62',
+              lineColor: dark ? '#b5c4d2' : '#4e6070',
+              secondaryColor: dark ? '#111c2a' : '#f0f5fa',
+              tertiaryColor: dark ? '#1b3040' : '#eef5f8',
+              background: dark ? '#111c2a' : '#ffffff',
+              clusterBkg: dark ? '#0f1a26' : '#f4f8fb',
+              clusterBorder: dark ? '#3a4d63' : '#b0c2d3',
+              edgeLabelBackground: dark ? '#111c2a' : '#ffffff',
+              textColor: dark ? '#edf4fb' : '#192a3c',
+            },
+          });
+          revision += 1;
+          for (const [index, block] of blocks.entries()) {
+            if (!blockReady(block)) continue;
+            try {
+              const { svg } = await mermaid.render(`post-diagram-${revision}-${index}`, block.source);
+              const figure = document.createElement('figure');
+              figure.innerHTML = svg;
+              makeInteractive(block, figure, `diagram-${index + 1}.svg`);
+            } catch (error) { console.warn('Diagram source remains available:', error); }
+          }
+        }
+      } catch (error) {
+        document.querySelectorAll('.article-diagram-loading > summary').forEach(summary => {
+          summary.parentElement.classList.add('is-unavailable');
+          summary.textContent = frPage ? 'Diagramme indisponible · Voir la source' : 'Diagram unavailable · View source';
+        });
+        console.warn('Diagram renderer unavailable:', error);
+      } finally { rendering = false; }
+    };
+    document.querySelectorAll('[data-mermaid-lazy]').forEach((host) => {
+      host.addEventListener('toggle', () => { if (host.open) void paintDiagrams(); });
+    });
+    await paintDiagrams();
+    let dark = document.documentElement.classList.contains('dark');
+    new MutationObserver(() => {
+      const next = document.documentElement.classList.contains('dark');
+      if (next !== dark) {
+        dark = next;
+        for (const block of blocks) block.painted = false;
+        void paintDiagrams();
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  } catch (error) { console.warn('Diagram renderer unavailable; showing source.', error); }
+</script><script defer src=/CV/blog/project.min.fce9b21083fa1e25365b5a0d872372b28f82eace325dbe4de1f59e7f345564a5.js integrity="sha256-/OmyEIP6HiU2W1oNhyNyso+C6s4yXb5N4fWefzRVZKU="></script></article></main><footer class=site-footer aria-label="Site footer"><div class=site-footer-grid><div class=site-footer-brand><a class=site-footer-name href=https://antoineboucher.info/CV/blog/>Antoine Boucher</a><p>Software engineer, full stack, DevOps and graphics. Projects, research and engineering notes.</p><p class=site-footer-copy>&copy; 2026 Antoine Boucher · Montréal</p></div><nav class=site-footer-col aria-label=Sections><p class=site-footer-label>Explore</p><a href=/CV/blog/posts/>Posts</a>
+<a href=/CV/blog/projects/>Projects</a>
+<a href=/CV/blog/tags/conference/>Conference</a>
+<a href=/CV/blog/recipes/>Recipes</a>
+<a href=/CV/blog/search/>Search</a>
+<a href=https://antoineboucher.info/CV/index-en.html>CV</a></nav><nav class=site-footer-col aria-label=Profiles><p class=site-footer-label>Profiles</p><a href=https://github.com/antoinebou12 rel="me noopener" target=_blank>GitHub</a><a href=https://linkedin.com/in/antoineboucher12 rel="me noopener" target=_blank>LinkedIn</a>
+<a href=https://antoineboucher.info/CV/blog/index.xml rel=alternate type=application/rss+xml>RSS</a>
+<a href=https://cal.com/antoine-boucher-dev/30min rel=noopener target=_blank>Book a call</a></nav><nav class=site-footer-col aria-label="For agents"><p class=site-footer-label>Raw reading</p><a href=https://antoineboucher.info/CV/blog/projects/notes/film-suggestions/index.md type=text/markdown>This page as Markdown</a>
+<a href=/CV/blog/llms.txt>llms.txt</a>
+<a href=/CV/blog/sitemap.xml>Sitemap</a></nav></div></footer></body></html>

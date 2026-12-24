@@ -1,100 +1,99 @@
 ---
 post_kind: article
-title: "Mon parcours en génie logiciel"
-date: 2023-12-30T10:00:00-04:00
-lastmod: 2026-05-22T22:30:00-04:00
-description: "Des jeux Flash et démos Unity à Algolux, aux projets à l’ÉTS, aux stages et au backend/plateforme/DevSecOps d’aujourd’hui — chronologie personnelle avec liens vers les projets."
+title: "Des jeux Flash à l'infonuagique et à la recherche en infographie"
+date: 2023-12-30T10:00:00-05:00
+lastmod: 2026-12-24T09:00:00-05:00
+description: "Des jeux Flash et d'un makerspace aux plateformes infonuagiques, à l'enseignement du DevSecOps et à un mémoire en infographie."
 translationKey: software-engineering-journey
+topic: career
+aliases:
+  - /posts/polytechnique-teaching-start/
+  - /posts/joining-la-caisse/
 tags:
   - Software Engineering
   - Career
-  - Learning
-  - Backend
+  - Enseignement
   - DevSecOps
-  - Platform Engineering
+  - Computer Graphics
 images:
-  - images/featured.png
+  - images/devsecops-cohort.png
+image_alt: "Un groupe du cours de DevSecOps réuni dans un hall rouge de Polytechnique Montréal"
+image_caption: "Un des groupes du cours de DevSecOps à Polytechnique Montréal, où j'étais chargé de travaux pratiques."
 ---
 
-Je n’ai pas commencé dans Kubernetes. J’ai commencé dans des onglets de navigateur, des boucles de jeu et un makerspace qui sentait le PLA chaud. Cet article raconte ce chemin — **backend**, **plateforme** et **DevSecOps** sont où j’atterris, mais les étapes comptent.
+Les premiers programmes auxquels j'ai vraiment tenu étaient de petits jeux Flash, écrits au secondaire vers 2010. En août 2026, j'ai soutenu un mémoire de maîtrise sur l'usure de surface en infographie temps réel et, le même mois, j'ai commencé un stage à La Caisse, où je participe au passage d'applications vers des conteneurs sur AWS. Voici la route entre les deux, y compris les arrêts qui ressemblaient à des détours : un makerspace, un hydroglisseur, un laboratoire d'imagerie et un club de trading.
 
 <!--more-->
 
-## L’arc (en un coup d’œil)
+Les étapes se chevauchent, alors les voici dans l'ordre avant les histoires.
 
-Schéma du parcours ([source Mermaid](./images/career-journey-flow.mmd)) :
+| Quand | Où | Ce que j'y ai fait |
+| --- | --- | --- |
+| Vers 2010 | Au secondaire | Des jeux Flash |
+| 2017 et 2018 | Un makerspace, puis Algolux | Des imprimantes 3D, puis des tests de caméra automatisés |
+| 2017 à 2023 | ÉTS et stages | Un hydroglisseur, un baccalauréat, des systèmes à relier |
+| 2023 à 2025 | AlgoÉTS | Président du club de trading |
+| Dès août 2023 | ÉTS | Maîtrise en infographie, soutenue en août 2026 |
+| Dès février 2024 | ÉTS, puis Polytechnique Montréal | Chargé de travaux pratiques |
+| Mars 2025 à janvier 2026 | IMC2 | Pipelines et infrastructure infonuagique |
+| Août 2026 à janvier 2027 | La Caisse | Passage d'applications vers des conteneurs AWS |
 
-![Parcours — des jeux Flash et du makerspace au collège jusqu’au backend et à la plateforme aujourd’hui](./images/career-journey-flow.svg)
+## Les jeux d'abord, puis un makerspace
 
-*Couleurs :* vert personnel · bleu école · violet club · gris coop · ardoise emploi temps plein · orange contrat · rose enseignement · ambre aujourd’hui.
+Flash était un bel endroit pour commencer. Une boucle tournait, un score montait, et un ami pouvait cliquer sur le résultat. J'ai appris le HTML et le JavaScript en chemin, puis je suis passé vers 2015 à des moteurs plus lourds. J'y ai refait de vieux favoris avec Unity, CryEngine et Unreal, où un seul élément de décor pouvait demander une semaine avant d'avoir l'air correct.
 
-## ~2010 — Jeux Flash et le web
+Je n'ai jamais tout à fait quitté cette période. Ma [page FlashGames](https://antoinebou12.github.io/FlashGames/) fait de nouveau tourner Flash dans le navigateur, et [retroarch-web-games]({{< ref "/projects/notes/retroarch-web-games/index.fr.md" >}}), une image Docker qui sert des consoles classiques depuis une page web, comptait 15 588 téléchargements sur Docker Hub en décembre 2026.
 
-Au secondaire, je faisais déjà de petits **jeux navigateur en Flash** et j’apprenais **HTML et JavaScript**. Le progrès, c’était quelque chose de cliquable : une boucle qui tourne, un score qui bouge, une page qui ne te ridiculise pas devant tes amis.
+Vers 2017, je gérais le makerspace du Collégial International Sainte-Anne : des imprimantes 3D, des casques de réalité virtuelle et des étudiants coincés dans leur câblage un vendredi en fin de journée. J'y ai aussi construit une voiture téléguidée par Wi-Fi. Quand elle ne tournait qu'à gauche, la cause pouvait être le micrologiciel ou une pièce qui avait du jeu, et il fallait vérifier les deux. C'est l'année où je me suis mis sérieusement au développement web, et celle où j'ai commencé à créer des [lentilles Snapchat]({{< ref "/posts/snapchat-lens-creator/index.fr.md" >}}).
 
-Cette habitude — livrer quelque chose de jouable, puis corriger ce qui gêne — n’a jamais vraiment disparu. Plus tard, j’ai emballé une partie de cette nostalgie dans [FlashGames](https://antoinebou12.github.io/FlashGames/) (Ruffle) et un conteneur {{< ref "/projects/retroarch-web-games" >}} pour les consoles classiques.
+## Deux étés dans un laboratoire d'imagerie
 
-## ~2015 — Portfolio de jeux, moteurs plus lourds
+Algolux, une entreprise montréalaise de photographie computationnelle, m'a pris comme stagiaire en ingénierie pendant deux étés, de mai à août 2017, puis de nouveau en 2018. Une caméra fait beaucoup de travail entre le capteur et l'image qu'on voit, et quelqu'un doit vérifier ce travail. J'ai automatisé une partie de la vérification : des scripts Ansible pour préparer les machines, de petits services Flask pour déclencher une capture ou afficher une image de test à distance, et des outils Python pour examiner les couleurs brutes.
 
-Au cégep, je montais un **portfolio de projets jeu** et je refaisais des favoris dans **Unity**, **CryEngine** et **Unreal**. Même motivation, outils plus lourds : lumière, physique, assets qui prennent une semaine pour être « corrects ».
+J'ai aussi participé à la création d'un jeu de données d'environ 12 000 images prises à l'extérieur. Un jeu est réussi quand il donne la bonne impression. Ici, le logiciel devait s'accorder avec une mesure, et j'en ai gardé l'habitude.
 
-Ça m’a appris le **périmètre** : un jam et un projet de session n’ont pas la même barre — mais les deux méritent des vrais tests de jeu.
+![Affiche de recherche en français sur l'optimisation de la qualité d'image par l'intelligence artificielle, avec les logos d'Algolux et du Collégial International Sainte-Anne](./images/algolux-research-poster.png "L'affiche que j'ai préparée au Collégial International Sainte-Anne sur le travail fait chez Algolux.")
 
-## ~2017 — Makerspace, voiture RC WiFi, le web pour de vrai
+## Un hydroglisseur avant les microservices
 
-Au **Collégial International Sainte-Anne**, je gérais le **makerspace** : imprimantes 3D, VR, étudiants bloqués sur le câblage un vendredi à 16 h. J’ai aussi construit une **voiture télécommandée en WiFi** — le genre de projet où firmware, jeu mécanique et « pourquoi elle ne tourne qu’à gauche ? » partagent le même après-midi.
+Je suis arrivé à l'École de technologie supérieure (ÉTS) par le cheminement technologique, en 2017–2018, et ce que j'en retiens est un hydroglisseur. Il avait un plateau de bois, une jupe de plastique bleu, un ventilateur de sustentation jaune, de la mousse autour de l'hélice et beaucoup de ruban adhésif rouge. C'était une leçon d'intégration : la sustentation, la poussée et l'électronique devaient fonctionner en même temps dans le même petit espace.
 
-Cette année-là, je me suis vraiment orienté vers le **développement web** : moins « scène dans un moteur », plus « produit qu’on ouvre chaque semaine ».
+![Petit prototype d'hydroglisseur sur un plancher de gymnase, avec une jupe bleue, un ventilateur jaune et un anneau de mousse bleue autour de l'hélice arrière](./images/ets-hydroglisseur-prototype.png "L'hydroglisseur de l'ÉTS : la sustentation au centre, l'électronique dans la boîte, du ruban partout ailleurs.")
 
-## 2018 — Stage Algolux (imagerie computationnelle)
+J'ai retrouvé le même problème en logiciel depuis. Pendant le baccalauréat (2018 à 2023), mes stages consistaient surtout à relier des systèmes qui n'avaient pas été conçus ensemble. Chez Wandrian, c'étaient les paiements et une nouvelle interface de réservation pour des billets de train italiens, avec les tests Selenium qui en repéraient les régressions. Chez Power Go, un analyseur pour des catalogues de fournisseurs reçus en XML, JSON, CSV ou Excel. Chez Intact, en 2022, un parcours d'inscription en six étapes et des services de connexion en Kotlin, sur des microservices comptant plus de 10 000 utilisateurs actifs.
 
-Mon **stage Algolux** : cinq semaines en photographie computationnelle — outils Python, analyse couleur RAW, flux de capture, piles Ansible pour valider l’ISP. J’ai encore l’affiche de recherche de cette période ; c’est le pont entre « j’aime le code » et « j’aime les systèmes qui touchent le monde physique ».
+Les catalogues de fournisseurs montrent bien ce que relier veut dire. Un fournisseur envoie son prix dans une colonne Excel, un autre dans une balise XML, un troisième dans un champ JSON. L'analyseur lit chaque format à sa façon et remet au reste du programme une seule sorte de produit. Ensuite, plus personne n'a besoin de savoir d'où il venait.
 
-![Affiche de recherche — optimisation de la qualité d’image par l’IA, stage Algolux, Collégial Sainte-Anne](./images/algolux-research-poster.png)
+À l'été 2023, j'ai rejoint IONODES comme développeur infonuagique sur une plateforme de vidéo et d'objets connectés. J'y ai conçu un modèle d'abonnement à trois niveaux avec Auth0 et relié les journaux C# à Sentry, une combinaison sur laquelle je travaille encore sous forme de [paquet .NET à code source ouvert]({{< ref "/posts/serilog-sentrysdk-structured-errors/index.fr.md" >}}).
 
-Trace concrète sur le site : {{< ref "/projects/RawAnalyser" >}} (clipping et calibration RAW, lignée Algolux). Le labo, c’était tableurs, caméras et scripts — pas une page produit brillante — mais la même boucle qu’aujourd’hui : **mesurer, automatiser, documenter**.
+Pendant ce temps, je m'occupais d'un club étudiant. J'ai présidé AlgoÉTS, le club de trading algorithmique, de janvier 2023 à janvier 2025. Nous donnions des ateliers Python, nous exploitions notre propre infrastructure et nous avons tenu une [compétition de trading simulé]({{< ref "/posts/algoets-markets-first-competition/index.fr.md" >}}) qui a réuni plus de 170 participants et 4 154 ordres.
 
-## ÉTS — Hydroglisseur, AlgoÉTS, pile web
+![Écran d'une salle de classe affichant le logo d'AlgoÉTS et le titre Python 101, Science des données](./images/algoets-python-101.png "Avant Python 101, un des ateliers du club.")
 
-L’**École de technologie supérieure (ÉTS)** est l’endroit où les projets scolaires se sont empilés en parcours.
+## Vingt équipes sur un même GitLab
 
-**Cheminement technologique (2017–2018)** — projet final **hydroglisseur** : jupe bleue, ventilateur de sustentation, pièces imprimées en 3D, bois, mousse et débogage tenace. Le genre de montage qui enseigne l’intégration avant les microservices.
+J'ai commencé à enseigner en février 2024, comme chargé de travaux pratiques à l'ÉTS, en développement mobile, en projet intégrateur et en bases de données. En septembre, j'ai pris un deuxième poste à Polytechnique Montréal, dans le cours de DevSecOps (LOG 8100).
 
-![Prototype hydroglisseur à l’ÉTS — ventilateur, plateau en bois et jupe gonflable bleue dans l’atelier](./images/ets-hydroglisseur-prototype.png)
+À Polytechnique, le travail tenait autant de la salle de classe que de l'exploitation. Une vingtaine d'équipes travaillaient en même temps dans un espace GitLab que j'avais monté et que je maintenais : les dépôts, les gabarits CI/CD et les exécuteurs qui les font tourner. Une erreur dans un gabarit se retrouve dans vingt projets d'un coup. Les exécuteurs doivent tenir pendant la semaine de remise, et un laboratoire qui ne marche que sur mon portable n'est pas un laboratoire. En classe, j'aidais à déboguer Docker et Kubernetes, et nous travaillions des scénarios de sécurité fondés sur les risques courants décrits par l'OWASP.
 
-**Baccalauréat (2018–2023)** — cours et clubs. J’ai aidé à faire vivre **[AlgoÉTS](https://algoets.etsmtl.ca/)** (trading algorithmique) ; nous animions des ateliers comme **Python 101 — science des données** pour les membres qui voulaient passer de « j’utilise Python » à « je fais confiance à mon pandas ».
+CI/CD veut dire qu'une machine construit, vérifie et livre le code chaque fois que quelqu'un le modifie. La liste des étapes est écrite dans un fichier, et un exécuteur est le programme qui les accomplit. La plupart de ces étapes sont les mêmes pour toutes les équipes. Elles vivent donc dans un seul gabarit, que chaque projet emprunte.
 
-![AlgoÉTS Python 101 — atelier science des données sur l’écran d’une salle de classe](./images/algoets-python-101.png)
+{{< diagram "article-template" "Un seul fichier alimente tous les projets. Une correction les atteint tous d'un coup, une erreur aussi." >}}
 
-Ce club se relie à l’open source que je maintiens encore : la bibliothèque {{< ref "/projects/MarketWatch" >}} pour le jeu boursier sur MarketWatch. Même réflexe — **automatiser la partie ennuyeuse pour laisser les décisions aux humains**.
+![Des étudiants et une personne invitée devant un écran où on lit Les assistants AI et la sécurité, pendant une séance avec Arctiq à Polytechnique Montréal](./images/arctiq-guest-session.png "Une séance avec Arctiq sur les assistants d'IA et la sécurité, dans le cours de DevSecOps.")
 
-**Stages (2019–2022)** — Wandrian, Power Go, Intact : parseurs, API, tableaux de bord ELK, backend — les titres collaient enfin au travail quotidien.
+De mars 2025 à janvier 2026, j'ai fait le même genre de travail pour l'IMC2, un institut de recherche en cybersécurité. J'ai scindé un monolithe en un dépôt par service, fait tourner cinq pipelines GitLab sur deux grappes Kubernetes dans Google Cloud, et décrit le réseau et la surveillance en Terraform pour qu'une mise en production puisse être répétée. Pendant presque toute cette année-là, j'expliquais des pipelines à des étudiants tout en dépendant des miens.
 
-**Temps plein (2023)** — [IONODES](https://ionodes.com/) : développeur infonuagique sur une plateforme IoT — paliers Auth0, Sentry, ONVIF/WebRTC, Azure DevOps.
+Un monolithe est un seul gros programme où tout est livré ensemble. Une fois découpé en services, chaque partie peut changer et sortir sans attendre les autres. En échange, il y a maintenant un réseau entre elles, et quelqu'un doit écrire comment il est monté. Terraform, c'est cette description écrite : on indique les machines et les règles voulues, et il crée ce qui manque.
 
-**Maîtrise (2023–2026)** — ÉTS : **rendu en temps réel**, **physique interactive** et **usure de surface en temps réel**, avec frottement dynamique et textures — le fil qui rattache l’infographie au parcours.
+## Retour à l'infographie, avec un mémoire
 
-## Années 2020 — Plateforme, sécurité, enseignement
+La maîtrise à l'ÉTS, commencée en août 2023, m'a ramené à ce qui me plaisait dans les jeux : quelque chose à l'écran qui réagit. Mon mémoire porte sur l'usure de surface en temps réel dans des simulations physiques interactives. Quand deux objets frottent dans une simulation, le solveur calcule avec quelle force et dans quelle direction, puis s'en débarrasse en général. Je garde cette information et je m'en sers pour modifier la texture et le frottement là où le contact a eu lieu. L'[article sur le mémoire]({{< ref "/posts/thesis-wear-texture-space/index.fr.md" >}}) montre le résultat.
 
-Après le diplôme, les problèmes ont monté d’un cran :
+Une partie du travail est retournée dans du code partagé. Ma contribution, qui ajoute un frottement dépendant de la direction, a été fusionnée en avril 2026 dans [IPC Toolkit]({{< ref "/posts/ipc-toolkit-contact-library/index.fr.md" >}}), une bibliothèque C++ de simulation de contact.
 
-- **GitLab CI/CD**, **GCP**, microservices Java, tests **Playwright** (recherche IMC2).
-- Laboratoires **DevSecOps** à Polytechnique Montréal — gabarits GitLab pour ~20 équipes, Docker/Kubernetes, revues dans l’esprit OWASP.
-- **Enseignement** à l’ÉTS : bases distribuées, mobile/UX, projets intégrateurs — le matériel de cours, c’est aussi de la livraison logicielle.
-- Le [site de la conférence GraphQuon](https://graphquon.github.io/).
+## À La Caisse
 
-## Ce qui n’a pas changé
+D'août 2026 à janvier 2027, je suis stagiaire en développement logiciel à La Caisse, aux Solutions numériques et analytiques. J'y modernise le déploiement d'applications sur AWS, avec une infrastructure écrite en AWS CDK et des services livrés en conteneurs. J'ai aussi construit un système de documentation assisté par IA qui cartographie les technologies et les données de l'entreprise, et je travaille à l'automatisation de processus en TypeScript et en C#. Les bureaux montrent beaucoup d'art québécois, ce qui donne au lieu une identité à part.
 
-Au début, je mesurais le progrès en **features livrées**. Aujourd’hui, je regarde si le système reste compréhensible quand on n’est plus dans la pièce :
-
-- **Backend** — frontières, modes de panne, API qui ne surprennent pas l’équipe suivante.
-- **Plateforme** — CI, logs, dev local sans README héroïque.
-- **DevSecOps** — secrets, dépendances, chemins de déploiement volontairement ennuyeux.
-
-La fiabilité, c’est la confiance. La sécurité n’est pas une barrière de fin de sprint — ce sont des habitudes dans le pipeline. J’écris encore des billets et des schémas parce qu’expliquer mal, c’est souvent la première façon de voir ce qu’on ne comprend pas.
-
-## Ce que j’optimise ensuite
-
-Des plateformes plus claires, une livraison plus sûre, des systèmes lisibles en grandissant. Si vous débutez : suivez les problèmes où vous voyez **toute la boucle** — code, déploiement, exploitation, amélioration. Moi, j’ai commencé avec Flash et un hydroglisseur ; vous commencerez peut-être ailleurs. La boucle, c’est le métier.
-
-D’autres notes concrètes sont sous [articles]({{< ref "/posts" >}}) et [projets]({{< ref "/projects" >}}) — dont {{< ref "/posts/rhino-lidar-apartment-scan" >}} et {{< ref "/posts/professional-resume-json-resume" >}} pour des chapitres plus récents.
+Pour la suite, je cherche un travail qui garde les deux moitiés ensemble : des plateformes sur lesquelles d'autres peuvent construire, et du code graphique où l'on voit tout de suite si on a visé juste.

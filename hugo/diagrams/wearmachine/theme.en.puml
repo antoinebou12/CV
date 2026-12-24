@@ -1,0 +1,8 @@
+left to right direction
+rectangle "WearMachine\nrub and scan real samples" as M
+rectangle "WearSurfacesDatasets\nmeasured maps and viewer" as D
+rectangle "WearTrailsExperiments\nsimulate contact in a browser" as T
+rectangle "WearBlender\nfake the look by hand" as B
+M --> D : scans
+D ..> T : reference to compare
+T ..> B : other way to get wear

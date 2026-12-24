@@ -1,36 +1,68 @@
 {
-  "title": "A playground for text diagrams",
+  "title": "The picture that follows your typing",
   "lines": [
     {
       "speaker": "A",
-      "text": "Type a few lines of text, and a diagram appears. That's the whole pitch of kroki-playground."
+      "text": "Type a letter. The drawing changes. Type another. It changes again. Now, what happens if the first answer comes back after the second?"
     },
     {
       "speaker": "B",
-      "text": "Who draws it?"
+      "text": "The picture would jump backwards."
     },
     {
       "speaker": "A",
-      "text": "Kroki does, a service that renders diagrams from text. Antoine built a Next.js interface around it: an editor on one side, a live preview on the other."
+      "text": "That's the little puzzle inside Kroki playground, an editor Antoine built for diagrams written as text."
     },
     {
       "speaker": "B",
-      "text": "So what's in the middle?"
+      "text": "Remind me what Kroki is."
     },
     {
       "speaker": "A",
-      "text": "A server route. It checks the diagram type and the output format you asked for, encodes your source, and fetches the rendered image from Kroki."
+      "text": "A web service that draws diagrams from text, in many notations. The catch is that your text has to be compressed into a web address, and nobody does that by hand. So here you pick a type, write on top, and look below."
     },
     {
       "speaker": "B",
-      "text": "So it's both a page and a small API."
+      "text": "How many types are there?"
     },
     {
       "speaker": "A",
-      "text": "Exactly. It's written in TypeScript, runs serverless on Vercel, and previews instantly. The full write-up shows how the pieces fit."
+      "text": "Twenty-seven, PlantUML and Mermaid among them."
+    },
+    {
+      "speaker": "B",
+      "text": "And the answers that arrive late?"
+    },
+    {
+      "speaker": "A",
+      "text": "Each version of your text carries its own flag. The moment you type something new, the old flag flips to \"cancelled\". When a slow answer finally shows up, the page checks the flag and ignores it."
+    },
+    {
+      "speaker": "B",
+      "text": "Like a waiter bringing a dish you already cancelled."
+    },
+    {
+      "speaker": "A",
+      "text": "And being sent back to the kitchen, yes. Sharing is neat too. Your diagram lives in the address bar, so you copy the link, and the other person opens the same drawing."
+    },
+    {
+      "speaker": "B",
+      "text": "So the whole diagram is inside the link?"
+    },
+    {
+      "speaker": "A",
+      "text": "All of it, compressed, but not encrypted. The text also goes to the Kroki server to be drawn, so keep anything confidential out of it, or point the app at a server you trust."
+    },
+    {
+      "speaker": "B",
+      "text": "Can a program use it too?"
+    },
+    {
+      "speaker": "A",
+      "text": "Yes, there's a small rendering service for that. The written page shows how the two doors fit together."
     }
   ],
-  "audio_hash": "9f6c73ec2fa3b10a",
-  "duration_seconds": 42,
-  "source_hash": "4bfb1c16785d3184"
+  "audio_hash": "524ce5fdd1c33553",
+  "duration_seconds": 89,
+  "source_hash": "7c554fb4ea3412b0"
 }

@@ -1,0 +1,15 @@
+left to right direction
+file "set_list.txt" as list
+component "brickeconomy.py\nPlaywright" as scr
+cloud "BrickEconomy" as web
+file "History and\nset CSV files" as csv
+file "Rebrickable\ncatalog CSV" as cat
+component "analyse.ipynb\nprice models" as an
+component "general.ipynb\ncatalog charts" as gen
+component "price.ipynb\ncollection" as pr
+list --> scr
+scr --> web
+scr --> csv
+csv --> an
+cat --> gen
+pr --> web

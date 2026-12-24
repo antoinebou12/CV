@@ -1,0 +1,13 @@
+left to right direction
+component "Écran tactile,\nJoy-Con, souris" as in
+component "Boucle du jeu" as app
+database "Textures de grille\n(paire ping-pong)" as grid
+component "Nuanceurs de règles\npasses de Margolus" as sim
+component "Rendu\npalette et halo" as draw
+artifact "Sauvegardes\nJSON" as save
+in --> app
+app --> grid : peindre
+app --> sim
+sim <--> grid
+grid --> draw
+grid <--> save

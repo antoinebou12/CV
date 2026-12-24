@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 4eab8d919bfdab3d
+
+00:00:00.500 --> 00:00:02.805
+Contact et frottement pour simulateurs physiques
+
+00:00:04.075 --> 00:00:10.317
+Dans une simulation, un tissu tombe sur une balle, le pas de temps est un peu trop long, et le tissu se retrouve dedans.
+
+00:00:10.637 --> 00:00:15.460
+Cette bibliothèque empêche les surfaces de se traverser, et elle se branche à votre simulateur.
+
+00:00:16.730 --> 00:00:22.174
+Votre simulateur lui confie ses surfaces sous forme de maillage, et elle repère les endroits qui se rapprochent.
+
+00:00:22.494 --> 00:00:26.331
+Elle renvoie une barrière qui les repousse, et une taille de pas qui ne laisse rien passer.
+
+00:00:27.601 --> 00:00:31.214
+Donnez le contact à votre solveur sans écrire la géométrie des collisions.
+
+00:00:31.534 --> 00:00:35.475
+Faites accrocher une surface plus dans un sens que dans l'autre, comme le grain du bois.
+
+00:00:35.795 --> 00:00:39.771
+Installez la version Python et testez une idée avant d'écrire du C++.
+
+00:00:41.041 --> 00:00:47.299
+C'est un fork, et la bibliothèque appartient au projet d'origine. Cinq contributions y ont été fusionnées.

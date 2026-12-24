@@ -1,67 +1,60 @@
 {
-  "title": "LegosTracker : les sets LEGO comme un marché",
+  "title": "Les chiffres cachés derrière un graphique",
   "lines": [
     {
       "speaker": "A",
-      "text": "Un set LEGO de 1965 aurait-il été un bon placement ? LegosTracker regarde les ensembles LEGO comme on regarde un marché, justement pour le savoir."
+      "text": "Une boîte de briques sortie en 1965. En juin 2016, son historique indique soixante-sept dollars et demi, en dollars canadiens. En mars 2018, cent huit."
     },
     {
       "speaker": "B",
-      "text": "Ha, j’aime ça. D’où viennent les données ?"
+      "text": "Soixante pour cent de plus en moins de deux ans !"
     },
     {
       "speaker": "A",
-      "text": "De deux endroits. Le catalogue Rebrickable dit quels sets, pièces et thèmes existent, et un collecteur ajoute les prix atteints par ces sets au fil du temps, depuis BrickEconomy. C’est un projet de données d’AlgoÉTS, entièrement en Python et en carnets Jupyter."
+      "text": "C'est ce genre d'histoire que LegosTracker garde en mémoire. C'est un projet de données d'AlgoÉTS, le club étudiant de trading algorithmique de l'ÉTS qu'Antoine a dirigé. Il s'adresse aux collectionneurs et à ceux qui apprennent la science des données avec un sujet sympathique."
     },
     {
       "speaker": "B",
-      "text": "Comment fonctionne le collecteur ?"
+      "text": "Les prix viennent d'où ?"
     },
     {
       "speaker": "A",
-      "text": "Il lit une liste de numéros de sets et pilote une fenêtre Chromium visible avec Playwright. Pour chaque set, il cherche sur BrickEconomy, ouvre la bonne page et en extrait les données de graphique cachées dans le script de la page."
+      "text": "Du site BrickEconomy. La liste des ensembles, elle, vient du catalogue Rebrickable. Les deux se rejoignent dans des carnets."
     },
     {
       "speaker": "B",
-      "text": "Et il enregistre quoi ?"
+      "text": "Mais sur le site, le prix, c'est un graphique. On fait comment pour le lire ?"
     },
     {
       "speaker": "A",
-      "text": "L’historique de valeur va dans un fichier par set, et s’il existe une série à quatre bandes de prix, elle a aussi son fichier. Ensuite, il lit les panneaux de détails, de prix, d’achat rapide, de prédictions et de faits dans des modèles structurés, et ajoute le tout à un grand tableau."
+      "text": "On ne regarde pas le dessin. La page le trace avec un script, et les nombres sont écrits dedans, en texte. Le collecteur ouvre la page dans un navigateur, repère ce bloc et le lit ligne par ligne."
     },
     {
       "speaker": "B",
-      "text": "Ça, c’est la collecte. Et l’analyse ?"
+      "text": "Il doit bien y avoir un piège."
     },
     {
       "speaker": "A",
-      "text": "Un carnet explore les tables de Rebrickable, couleurs, pièces, sets et thèmes, et trace des décomptes. Un autre nettoie les prix collectés et se concentre sur le set zéro zéro un tiret un, celui de 1965. Il ajuste un modèle linéaire et un modèle de gradient boosting sur son historique de prix, puis projette les deux jusqu’en 2030."
+      "text": "Un beau. Dans ce script, les mois commencent à zéro. Janvier, c'est le mois zéro. Si on oublie d'ajouter un, tous les prix tombent un mois trop tôt."
     },
     {
       "speaker": "B",
-      "text": "C’est la seule prévision ?"
+      "text": "Et une fois les prix récoltés ?"
     },
     {
       "speaker": "A",
-      "text": "Il y a aussi une simulation Monte Carlo sur les rendements logarithmiques, et des graphiques des gains annuels et des quatre bandes de prix. C’est une belle petite visite de différentes façons de penser une même courbe de prix."
+      "text": "Les carnets essaient trois façons de tracer une courbe : une droite, une foule de petits arbres de décision et des trajectoires au hasard. On voit comment chaque méthode réagit au même passé."
     },
     {
       "speaker": "B",
-      "text": "Et ça marche pour ses propres briques ?"
+      "text": "Alors, j'achète la boîte de 1965 ?"
     },
     {
       "speaker": "A",
-      "text": "Oui. Un troisième carnet part d’un fichier de collection personnelle, cherche le prix de détail et la valeur actuelle de chaque set sur BrickEconomy, puis écrit un fichier mis à jour."
-    },
-    {
-      "speaker": "B",
-      "text": "Donc collectionneurs et curieux de données y trouvent leur compte."
-    },
-    {
-      "speaker": "A",
-      "text": "C’est l’idée. L’article du blog raconte la démarche avec des graphiques, et la page du projet liste chaque carnet."
+      "text": "Le projet ne vous le dira pas. Il couvre neuf ensembles, et les modèles en regardent un seul. C'est un exercice. L'article associé raconte la suite avec des graphiques."
     }
   ],
-  "audio_hash": "929891cf2cb52047",
-  "duration_seconds": 131
+  "audio_hash": "1eca7186c12064b5",
+  "duration_seconds": 107,
+  "source_hash": "5ddb6f44014f30a0"
 }

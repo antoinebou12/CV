@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: One trading rule, replayed on hundreds of stocks
+  goal:
+    - A trading rule that looks brilliant on one stock may simply have been lucky.
+    - BatchBacktesting, a set of notebooks from the AlgoÉTS club, replays the same rule across the S&P 500.
+  parts: [List of symbols, Price history, Parallel backtests, CSV and charts]
+  how:
+    - It starts from a list of symbols, then downloads the daily price history of each one.
+    - The backtests run in parallel, and every result lands in a CSV file, with a chart if you want one.
+  uses:
+    - { label: Compare many stocks, say: "Run one strategy across the index and rank the simulated returns." }
+    - { label: Compare strategies, say: "Pick a single stock and run all twenty-three strategies on it." }
+    - { label: Check the baseline, say: "Put the top results beside plain buy and hold over the same period." }
+  close: Every number here is a backtest, computed on the past with fixed assumptions. The rows that lose money deserve a look as well.
+fr:
+  tagline: Une règle de trading testée sur un indice
+  goal:
+    - Une règle de trading qui a l'air géniale sur une action a peut-être seulement eu de la chance.
+    - BatchBacktesting, des carnets du club AlgoÉTS, rejoue la même règle sur tout le S&P 500.
+  parts: [Liste de symboles, Historique des prix, Backtests en parallèle, CSV et graphiques]
+  how:
+    - On part d'une liste de symboles, puis le programme télécharge l'historique des prix quotidiens de chacun.
+    - Les backtests roulent en parallèle, et chaque résultat aboutit dans un fichier CSV, avec un graphique au besoin.
+  uses:
+    - { label: Comparer des actions, say: "Testez une stratégie sur tout l'indice et classez les rendements simulés." }
+    - { label: Comparer des stratégies, say: "Choisissez une seule action et passez-la dans les vingt-trois stratégies." }
+    - { label: Garder un repère, say: "Placez les meilleurs résultats à côté d'un simple achat conservé sur la même période." }
+  close: Tous ces chiffres sont des backtests, calculés sur le passé avec des hypothèses fixes. Les lignes perdantes méritent aussi un coup d'œil.

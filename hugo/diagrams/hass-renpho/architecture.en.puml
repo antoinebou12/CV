@@ -1,0 +1,15 @@
+left to right direction
+cloud "Renpho cloud\nrenpho.qnclouds.com" as cloud
+rectangle "Home Assistant" {
+  component "Config flow\nsetup screen" as flow
+  component "RenphoWeight\nAPI client" as api
+  component "Coordinator\ntimer" as coord
+  component "78 sensors" as sensors
+}
+component "API explorer\nFastAPI, separate" as web
+flow --> api : checks sign-in
+coord --> api : refresh
+sensors --> coord : listen
+sensors --> api : read values
+api --> cloud : HTTPS
+web --> cloud : its own client

@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script b33cf1b5e13ab7c9
+
+00:00:00.500 --> 00:00:03.286
+A thousand simulated paths for one stock
+
+00:00:04.556 --> 00:00:09.694
+Nobody can show you next year's stock price, but a computer can draw a thousand ways it might wander.
+
+00:00:10.014 --> 00:00:15.179
+These AlgoÉTS notebooks do that for Apple, then test a strategy built on the simulations.
+
+00:00:16.449 --> 00:00:22.751
+Apple's price history before 2023 feeds a Monte Carlo model, which draws random paths.
+
+00:00:23.071 --> 00:00:30.245
+A Markov chain takes another route, jumping between price ranges, and a backtest runs the strategy beside buy and hold.
+
+00:00:31.515 --> 00:00:36.898
+Plot the paths over 364 days and watch how wide the fan becomes.
+
+00:00:37.218 --> 00:00:42.113
+Count how often one price range follows another, and turn the counts into probabilities.
+
+00:00:42.433 --> 00:00:46.912
+Run the strategy before 2023, then on the period that was held back.
+
+00:00:48.182 --> 00:00:54.409
+All of this is simulation and backtest. A model fed on the past knows a lot about the past.

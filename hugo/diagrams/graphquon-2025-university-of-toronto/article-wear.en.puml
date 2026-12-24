@@ -1,0 +1,11 @@
+start
+:Two bodies touch;
+:Compare their hardness;
+if (Is this one the softer?) then (yes)
+  :Find the exact zone of contact;
+  :Work out the sliding speed\nand the pull of friction;
+  :Add the wear to its texture;
+else (no)
+  :Leave its texture alone;
+endif
+stop

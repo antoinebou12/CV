@@ -41,5 +41,5 @@ test('unsupported browsers retain normal page behavior', async ({ page }) => {
   await page.addInitScript(() => Object.defineProperty(document, 'modelContext', { value: undefined }));
   await page.goto(`${prefix}/index-en.html`);
   await expect(page.locator('html')).toHaveAttribute('data-webmcp', 'unsupported');
-  await expect(page.locator('#photo-header')).toBeVisible();
+  await expect(page.locator('h1')).toBeVisible();
 });

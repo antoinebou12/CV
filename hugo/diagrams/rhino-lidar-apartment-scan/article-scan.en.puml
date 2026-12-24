@@ -1,0 +1,14 @@
+start
+:Walk through each room;
+:LiDAR measures distances,
+the camera sees the room;
+:RoomPlan recognizes walls, doors,
+windows and furniture;
+:iRhino shows simple shapes
+with approximate lengths;
+if (Must something fit exactly?) then (yes)
+  :Measure again with a tape;
+else (no)
+  :Decide from the model;
+endif
+stop

@@ -1,0 +1,13 @@
+component "Desktop window" as d
+component "Web page" as w
+component "Command" as c
+rectangle "Shared code" {
+  component "Reads ICS and CSV" as r
+  component "Weekly grid\n7 days x 48 half hours" as g
+  component "Free for both" as m
+}
+d -down-> r
+w -down-> r
+c -down-> r
+r -right-> g
+g -right-> m

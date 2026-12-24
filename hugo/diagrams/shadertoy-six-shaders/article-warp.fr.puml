@@ -1,0 +1,9 @@
+rectangle "Le point du pixel : st" as st
+rectangle "q : bruit lu à st" as q
+rectangle "r : bruit lu à st,\ndéplacé par q" as r
+rectangle "f : bruit lu à st,\ndéplacé par r" as f
+rectangle "La couleur du pixel" as c
+st -down-> q
+q -down-> r : première poussée
+r -down-> f : deuxième poussée
+f -down-> c

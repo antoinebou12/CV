@@ -1,0 +1,8 @@
+left to right direction
+rectangle "WearMachine\nuser et numériser de vrais échantillons" as M
+rectangle "WearSurfacesDatasets\ncartes mesurées et visionneuse" as D
+rectangle "WearTrailsExperiments\nsimuler le contact dans le navigateur" as T
+rectangle "WearBlender\nimiter l'aspect à la main" as B
+M --> D : numérisations
+D ..> T : référence pour comparer
+T ..> B : autre façon d'obtenir l'usure

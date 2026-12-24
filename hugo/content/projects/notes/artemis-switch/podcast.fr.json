@@ -1,40 +1,60 @@
 {
-  "title": "Artemis-Switch : un jeu diffusé jusqu'à l'écran",
+  "title": "L'autobus qui ne partait jamais",
   "lines": [
     {
       "speaker": "A",
-      "text": "Le jeu tourne sur un gros PC dans une autre pièce, et l'image arrive sur une console portable, fluide comme en local. Comment ça marche ?"
+      "text": "Tu attends l'autobus. Chaque fois qu'un passager arrive, le chauffeur décide d'attendre cinq minutes de plus."
     },
     {
       "speaker": "B",
-      "text": "C'est Artemis-Switch, un fork de la famille Moonlight. Antoine y travaille surtout la partie graphique."
+      "text": "S'il y a du monde, on ne part jamais."
     },
     {
       "speaker": "A",
-      "text": "Donc le PC fait le gros du travail ?"
+      "text": "Il y a déjà eu un autobus comme ça dans le code d'Artemis Switch. Les passagers, c'étaient des images vidéo. Et l'écran attendait."
     },
     {
       "speaker": "B",
-      "text": "Oui. L'hôte exécute le jeu. Le client reçoit la vidéo et l'audio compressés, affiche les images et renvoie les commandes de la manette."
+      "text": "Artemis Switch, c'est quoi au juste ?"
     },
     {
       "speaker": "A",
-      "text": "Et l'intérêt de ce fork ?"
+      "text": "Un programme pour jouer à ses jeux PC sur une Nintendo Switch. Le PC exécute le jeu et envoie la vidéo. La console l'affiche et renvoie tes boutons, un peu comme dans un appel vidéo."
     },
     {
       "speaker": "B",
-      "text": "C'est un client GameStream et Moonlight en C plus plus, accéléré par le matériel, avec un calage d'images sur mesure pour l'écran de la Switch. Résultat : une vidéo fluide, sans saccade. Antoine cite le projet amont, et le code est ouvert sous licence GPL."
+      "text": "Et le chauffeur trop patient ?"
     },
     {
       "speaker": "A",
-      "text": "Donc l'astuce, c'est le moment où chaque image apparaît, pas seulement la vitesse d'arrivée."
+      "text": "Les images font la file avant d'être montrées. L'ancien code jetait les plus vieilles, puis regardait à quelle heure la plus récente devait passer. Chaque nouvelle arrivée repoussait le départ."
     },
     {
       "speaker": "B",
-      "text": "Exactement. Un rythme régulier vaut mieux que de la vitesse brute. L'article complet détaille le trajet du flux."
+      "text": "L'écran bloquait parce qu'il recevait trop de nouveau. C'est quand même ironique."
+    },
+    {
+      "speaker": "A",
+      "text": "La correction : regarder d'abord l'heure de la plus vieille image. Dès qu'elle est due, on saute à la plus récente. En direct, une image fraîche vaut mieux qu'une image en retard."
+    },
+    {
+      "speaker": "B",
+      "text": "C'est Antoine qui a tout écrit ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Non, c'est un fork de Moonlight Switch, le projet de XITRIX, qui apporte le cœur difficile. Antoine s'occupe du dernier bout du trajet, jusqu'à l'écran : les filtres d'image, les profils, une page de performance. La communauté a aussi contribué."
+    },
+    {
+      "speaker": "B",
+      "text": "Donc c'est plus rapide ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Prudence. Cette option est désactivée par défaut, et son gain n'a pas encore été mesuré. Le projet dit clairement ce qui reste à vérifier sur une vraie console."
     }
   ],
-  "audio_hash": "bd229019ef19b6a2",
-  "duration_seconds": 64,
-  "source_hash": "d82e222c76d93303"
+  "audio_hash": "39c7808784472cd9",
+  "duration_seconds": 101,
+  "source_hash": "711353479bd20035"
 }

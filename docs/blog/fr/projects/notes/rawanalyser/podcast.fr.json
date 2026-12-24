@@ -1,32 +1,60 @@
 {
-  "title": "RawAnalyser : lire les données d'un capteur",
+  "title": "Goûter les ingrédients avant la photo",
   "lines": [
     {
       "speaker": "A",
-      "text": "Qu'enregistre vraiment un capteur d'appareil photo, avant que la moindre retouche n'y touche ?"
+      "text": "Rouge, vert, vert, bleu. Dans un capteur de caméra, le vert compte double."
     },
     {
       "speaker": "B",
-      "text": "RawAnalyser est l'outil Python d'Antoine pour observer exactement ça, sur des fichiers RAW."
+      "text": "Pourquoi le vert ?"
     },
     {
       "speaker": "A",
-      "text": "Qu'est-ce qu'il mesure ?"
+      "text": "Parce que l'œil y est surtout sensible. Chaque pixel est placé sous un minuscule filtre d'une seule couleur, par carrés de quatre. Le capteur, lui, ne fait que mesurer la lumière. Un nombre par pixel, c'est tout."
     },
     {
       "speaker": "B",
-      "text": "L'écrêtage, les valeurs par canal, le gamma et le vignettage. Il calcule des histogrammes d'écrêtage et la plage dynamique, puis produit des graphiques de diagnostic."
+      "text": "Donc, au départ, il n'y a pas de photo."
     },
     {
       "speaker": "A",
-      "text": "Et comment lui dire où regarder ?"
+      "text": "Seulement une grille de nombres. L'appareil la cuisine ensuite pour en faire des couleurs et du contraste. Si les ingrédients sont mauvais, la recette ne rattrape pas tout."
     },
     {
       "speaker": "B",
-      "text": "On choisit les régions de l'image dans un fichier JSON, ce qui cible l'analyse sur les zones utiles. C'est une façon concrète de comprendre les données d'un capteur. L'article présente les graphiques."
+      "text": "Et RawAnalyser goûte les ingrédients ?"
+    },
+    {
+      "speaker": "A",
+      "text": "C'est ça. Ce sont des scripts Python qu'Antoine a commencés en 2017, pour les gens qui règlent des caméras. On dépose une capture dans un dossier, le script la remarque et sort un rapport."
+    },
+    {
+      "speaker": "B",
+      "text": "Il cherche quoi ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Des ombres écrasées, des coins plus sombres que le centre, des gris qui ne montent pas comme prévu sur une mire. Et des lumières qui touchent le plafond."
+    },
+    {
+      "speaker": "B",
+      "text": "Le plafond ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Sur ce capteur, un pixel compte de zéro à mille vingt-trois. Au-delà, on peut ajouter de la lumière, le nombre ne bouge plus. Le détail est perdu."
+    },
+    {
+      "speaker": "B",
+      "text": "Comme une balance de cuisine au maximum."
+    },
+    {
+      "speaker": "A",
+      "text": "Bonne image. La première tâche, c'est de trier les nombres par couleur, et la page le montre étape par étape. L'outil demande une vieille version de Python. Prenez-le comme une vérification rapide sur un banc d'essai, sans valeur de mesure certifiée."
     }
   ],
-  "audio_hash": "5b213c71990cc1f9",
-  "duration_seconds": 42,
-  "source_hash": "424f10fd236b01e3"
+  "audio_hash": "d6f8672782035e2d",
+  "duration_seconds": 98,
+  "source_hash": "7152bd2dc22101e1"
 }

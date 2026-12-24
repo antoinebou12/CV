@@ -1,0 +1,22 @@
+left to right direction
+cloud "Financial Modeling Prep\nAAPL daily prices" as fmp
+rectangle "Split at 2023-01-01" {
+  component "Before" as train
+  component "After" as test
+}
+component "Monte Carlo\ndrift and volatility" as mc
+component "Markov chain\n10 dollar bins" as mk
+component "MCMCStrategy" as strat
+component "Buy and hold\nbaseline" as hold
+file "Charts and\nstatistics" as out
+fmp --> train
+fmp --> test
+train --> mc
+train --> mk
+mc --> strat
+mk --> strat
+train --> hold
+test --> strat
+test --> hold
+strat --> out
+hold --> out

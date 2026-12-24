@@ -1,0 +1,6 @@
+{{- /* A small demo rebuilt for the page. The code is in assets/pens.js; the original stays on CodePen. */ -}}
+{{- $fr := eq .Page.Lang "fr" -}}
+<div class="pen not-prose" data-pen="{{ .Get "name" }}">
+  {{ with .Get "id" }}<p class="pen-orig"><a href="https://codepen.io/antoinebou13/pen/{{ . }}">{{ if $fr }}Original sur CodePen{{ else }}Original on CodePen{{ end }}</a></p>{{ end }}
+</div>
+{{- if not (.Page.Scratch.Get "pens-js") -}}{{- .Page.Scratch.Set "pens-js" true -}}{{- $js := resources.Get "pens.js" | minify | fingerprint }}<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>{{- end -}}

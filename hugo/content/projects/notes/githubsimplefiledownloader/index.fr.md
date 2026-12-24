@@ -1,10 +1,102 @@
 ---
-title: "GithubSimpleFileDownloader : Une extension liée à la structure des pages"
+title: "GithubSimpleFileDownloader : un seul fichier d'un dépôt"
 date: 2026-10-23T12:00:00-04:00
-description: "Cette extension archivée tentait d’ajouter des boutons de téléchargement aux explorateurs de dépôts. Son implémentation GitHub montre la fragilité d’une…"
+lastmod: 2026-12-23
+description: "Une extension de navigateur de 2019 qui ajoutait un bouton de téléchargement et la taille des fichiers aux listes de GitHub, GitLab et Bitbucket."
 translationKey: repository-note-githubsimplefiledownloader
 repository_note: "GithubSimpleFileDownloader"
+docs: true
 mermaid: true
 ---
 
-{{< repository-note >}}
+## Le problème réglé
+
+On veut un seul fichier d'un projet, et le site propose tout le dépôt en ZIP, ou quelques clics jusqu'à la vue brute. Cette extension Chrome plaçait une petite icône à côté de chaque nom dans la liste des fichiers. Sur un fichier, un clic le télécharge ; sur un dossier, il l'ouvre.
+
+Elle ne fonctionne plus. Le README le dit, et le dépôt est archivé. Elle reste ici comme une courte leçon sur ce qu'une extension de navigateur peut faire, et pourquoi elle peut cesser de le faire.
+
+{{< usecases >}}
+
+![Une liste de fichiers GitHub avec une icône de téléchargement et la taille à côté de chaque fichier](https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/dfdd7966db41841e272eddfeefe80332feab161d/images/githubviewsmall.png)
+
+## Ce qui se passe sur une page
+
+Un **script de contenu** est du JavaScript que le navigateur exécute dans une page Web que vous visitez. Il peut lire et changer ce que vous voyez, un peu comme des notes dans la marge du livre de quelqu'un d'autre.
+
+{{< sequence title="Ajouter les icônes de téléchargement" >}}
+actors: Vous | Extension | Page GitHub | Hôte brut
+Vous -> Page GitHub: Ouvrez un dépôt
+Extension -> Page GitHub: Attend que la page soit prête
+Extension -> Page GitHub: Ajoute une icône et une case de taille
+Extension -> Hôte brut: Va chercher chaque fichier de la liste
+Hôte brut --> Extension: Le texte du fichier
+Extension -> Page GitHub: Change l'icône en lien de téléchargement
+Extension -> Page GitHub: Lit la taille sur la page du fichier
+Vous -> Page GitHub: Cliquez sur l'icône
+{{< /sequence >}}
+
+{{< diagram "architecture" "Un script par site, parce que chaque site dessine sa liste autrement." >}}
+
+## Faire d'un lien un téléchargement
+
+{{< walk lang="javascript" file="src/inject/inject_github.js" url="https://github.com/antoinebou12/GithubSimpleFileDownloader/blob/dfdd7966db41841e272eddfeefe80332feab161d/src/inject/inject_github.js#L65-L92" >}}
+  async function fetchDownloadLink(id){
+	return await fetch(getRawLink(id)[0])
+		.then(function(response) {
+			response.text().then(function(text) {
+				// get link element
+				tdContainer_linkId = document.querySelectorAll('td.content')[id]
+				newLinkElement = tdContainer_linkId.childNodes[3]
+
+				if(getRawLink(id)[1] == false){
+					let dataFile = new Blob([text], {type: 'text/plain'});
+					newDownloadUrl = window.URL.createObjectURL(dataFile);
+
+					newLinkElement.setAttribute("href", newDownloadUrl)
+					newLinkElement.setAttribute("download", /[^/]*$/.exec(getRawLink(id)[0])[0])
+					getFileURLDocument(id).then(function(result) {
+						changeFileSize(id, result);
+					});
+				}else{
+
+					newLinkElement.setAttribute("href", getRawLink(id)[0])
+				}
+
+			})
+		.catch(function(error){
+			console.error(id, error)
+		})
+	}) 
+  }
+===
+1-2 | Demande la version brute du fichier de la rangée `id` : la même adresse sur l'hôte brut, sans `blob/`.
+3-6 | Lit la réponse comme du texte et trouve le lien de l'icône dans la rangée.
+9-12 | Un **Blob** est un fichier gardé dans la mémoire du navigateur. `createObjectURL` lui donne une adresse temporaire, et l'attribut `download` fait qu'un clic l'enregistre sous son nom.
+13-15 | Puis va chercher la page normale du fichier pour lire sa taille.
+16-19 | Un dossier garde un lien ordinaire.
+{{< /walk >}}
+
+Deux choix sont à remarquer. Chaque fichier de la liste est téléchargé dès le chargement de la page, même sans aucun clic, ce qui gaspille sur un gros dossier. Et le fichier est lu comme du texte : une image ou un programme en ressortirait probablement abîmé.
+
+## Pourquoi elle a cessé
+
+Les scripts trouvent les rangées grâce aux noms de classes internes de la page, comme `td.content`. Les sites refont leur apparence, ces noms changent, et le script ne trouve plus rien. La leçon probable : plus on dépend de la mise en page des autres, plus vite on casse. Chrome a aussi depuis abandonné la version 2 du format d'extension, celle que ce fichier déclare.
+
+Un dossier est reconnu à son absence d'extension : des fichiers comme `LICENSE` étaient donc traités comme des dossiers.
+
+## La regarder aujourd'hui
+
+Pour lire le code ou le réparer, chargez le dossier comme extension non empaquetée. Le README ne donne pas ces étapes ; ce sont les étapes habituelles de Chrome pour les développeurs, et un Chrome actuel refusera l'ancien format tant que `manifest.json` n'est pas porté à la version 3.
+
+```bash
+git clone https://github.com/antoinebou12/GithubSimpleFileDownloader.git
+# then: chrome://extensions, Developer mode, "Load unpacked"
+```
+
+## Les accès nécessaires
+
+| Elle demande | Pour | À savoir |
+| --- | --- | --- |
+| Les pages de github.com, gitlab.com et bitbucket.org | Ajouter les icônes | Elle s'exécute sur toutes les pages de ces sites |
+| La permission `contentSettings` | Déclarée dans le manifeste | Je n'ai trouvé aucun code qui l'utilise |
+| Le réseau | Aller chercher les fichiers et leurs pages | Avec votre session ouverte sur le même site |

@@ -1,98 +1,91 @@
 ---
-image_alt: "CodePen demos collection — editor panes and a Three.js-style wave grid (featured art for this post)"
+image_alt: "Grid of green cubes shaped into a wave, next to code editor panes"
 post_kind: article
-title: "CodePen demos (collection)"
+title: "Rebuilding my 2017 CodePens without jQuery"
 date: 2017-01-10T10:00:00-04:00
-lastmod: 2026-05-23T01:00:00-04:00
-description: Live CodePen embeds from the mid-2010s front-end era—forms, jQuery widgets, getDisplayMedia, Canvas blackboard, and a Three.js wave—in one bookmark.
+lastmod: 2026-12-24T09:00:00-05:00
+description: "Around 2017 I learned front-end by making small pens: a blackboard, a wave of cubes, a countdown. I rebuilt six of them for this page, and most of the libraries turned out to be unnecessary."
 translationKey: codepen-demos-antoinebou13
 aliases:
   - /posts/codepen-blackboard-canvas-tutorial/
-  - /fr/posts/codepen-blackboard-canvas-tutorial/
   - /posts/codepen-threejs-wave-tutorial/
-  - /fr/posts/codepen-threejs-wave-tutorial/
   - /posts/tutorial-jquery-step-progress-bar/
-  - /fr/posts/tutorial-jquery-step-progress-bar/
   - /posts/tutorial-webrtc-screen-capture/
-  - /fr/posts/tutorial-webrtc-screen-capture/
   - /posts/tutorial-custom-countdown-timer/
-  - /fr/posts/tutorial-custom-countdown-timer/
   - /posts/tutorial-date-range-picker-component/
-  - /fr/posts/tutorial-date-range-picker-component/
   - /posts/tutorial-jquery-messenger-image-bubbles/
-  - /fr/posts/tutorial-jquery-messenger-image-bubbles/
-tags:
-  - CodePen
-  - Frontend
-  - JavaScript
-  - CSS
-  - Canvas
-  - Three.js
-  - WebGL
-  - jQuery
-  - HTML
-  - WebRTC
-images:
-  - images/featured.jpeg
+tags: ["CodePen", "Frontend", "JavaScript", "Canvas", "HTML"]
+images: ["images/featured.jpeg"]
 ---
 
-CodePen was my **public lab notebook** before this Hugo blog existed — instant preview, comments, and forks without deploying. These are **live CodePen embeds** I kept from the jQuery-and-vanilla-JS years (~2016–2017): small UI labs, then two bigger demos (Canvas and Three.js). Each card uses the **pen title from CodePen** so you know what you are opening—not just the slug in the URL. Fork anything directly on CodePen if you want to adapt it.
+Before I had a website, I had [CodePen](https://codepen.io/antoinebou13). You type on the left, something moves on the right, and nobody asks you about deployment. Around 2016 and 2017 that is how I learned front-end, one small idea at a time.
+
+I wanted those pens to live here too. Instead of embedding them, I wrote six of them again to see how much of the old code is still needed.
 
 <!--more-->
 
+## A wave of cubes
 
+{{< pen name="wave" id="rNoqVOj" >}}
 
-## UI and form experiments
+This was the ambitious one. The original used Three.js, with mouse, keyboard and even gamepad controls. A grid of cubes goes up and down with the sine of its distance from the centre.
 
-{{< codepen_grid >}}
-{{< codepen_card user="antoinebou13" slug="BMdzwx" height="400" title="Sign-up form (Log in Page Style)" caption="Bootstrap-style signup layout: email, password, checkboxes, radio group, select, and textarea—mostly HTML/CSS practice." >}}
-{{< codepen_card user="antoinebou13" slug="JxrqQx" height="400" title="Terminal-style console (Simple Console style)" caption="Three faux terminal rows with a blinking cursor; keystrokes from one input mirror into the prompt text." >}}
-{{< codepen_card user="antoinebou13" slug="ZEENwWB" height="400" title="Sticky header with jump links" caption="Long placeholder page, black nav bar that sticks after the hero image, and anchor links that scroll to sections." >}}
-{{< /codepen_grid >}}
+The new one draws on a plain 2D canvas. It turns each corner with two rotations, sorts the cubes from back to front, and paints them in that order. For 484 cubes, that is enough. For a real scene I would go back to Three.js without hesitating.
 
-## jQuery-era widgets
+A 2D canvas knows nothing about depth. It is a sheet of paper, and whatever is painted last covers the rest. So the order matters: paint a far cube after a near one and it shows through. This is known as the painter's algorithm, because a painter does the same thing, sky first and the tree on top.
 
-{{< codepen_grid >}}
-{{< codepen_card user="antoinebou13" slug="byVQKJ" height="400" title="Step progress bar" caption="Four-step horizontal indicator with numbered nodes; jQuery marks completed steps and shortens the first label on narrow viewports (PASSENGER vs PASSENGER DETAILS)." >}}
-{{< codepen_card user="antoinebou13" slug="jjzxER" height="400" title="Date range picker (double input)" caption="Custom element daterangepicker-two-input wrapping Moment.js and the Date Range Picker plugin—departure/return fields and night count." >}}
-{{< codepen_card user="antoinebou13" slug="xMXNyy" height="400" title="Countdown timer (Bootstrap)" caption="Enter minutes, start with Enter, live min/sec display, reset button, and a short audio clip when the timer hits zero." >}}
-{{< /codepen_grid >}}
+{{< diagram "article-wave" "All of this happens again for each picture. The sort is what makes a flat canvas look deep." >}}
 
-## Browser APIs
+## A blackboard
 
-{{< codepen_grid >}}
-{{< codepen_card user="antoinebou13" slug="qzQpYg" height="420" title="Screen capture (ScreenShare)" caption="getDisplayMedia demo: start/stop capture, live video preview, red recording border, and a log panel for track settings and errors." >}}
-{{< /codepen_grid >}}
+{{< pen name="board" id="MLEdxr" >}}
 
-## Larger demos
+Pick a chalk, draw, drop a picture on it, save the result. Mouse, finger and stylus used to need three sets of events. Pointer events now cover all three, and a stylus also sends its pressure.
 
-{{< codepen_grid >}}
-{{< codepen_card user="antoinebou13" slug="MLEdxr" height="440" title="HTML5 Canvas blackboard (Blackboard Interactive)" caption="Full-screen drawing surface: pen color and size, drag imported images, save PNG, erase all paths and images." >}}
-{{< codepen_card user="antoinebou13" slug="rNoqVOj" height="480" title="Three.js wave (3D Animation)" caption="Grid of green cubes animated with a sine-based wave; mouse drag, keyboard, scroll zoom, and optional gamepad camera nudges." >}}
-{{< /codepen_grid >}}
+## A countdown
 
-## All pens (quick links)
+{{< pen name="countdown" id="xMXNyy" >}}
 
-| Pen | CodePen |
-|-----|---------|
-| Sign-up form | [BMdzwx](https://codepen.io/antoinebou13/pen/BMdzwx) |
-| Terminal console | [JxrqQx](https://codepen.io/antoinebou13/pen/JxrqQx) |
-| Sticky header + anchors | [ZEENwWB](https://codepen.io/antoinebou13/pen/ZEENwWB) |
-| Step progress bar | [byVQKJ](https://codepen.io/antoinebou13/pen/byVQKJ) |
-| Date range picker | [jjzxER](https://codepen.io/antoinebou13/pen/jjzxER) |
-| Countdown timer | [xMXNyy](https://codepen.io/antoinebou13/pen/xMXNyy) |
-| Screen capture | [qzQpYg](https://codepen.io/antoinebou13/pen/qzQpYg) |
-| Canvas blackboard | [MLEdxr](https://codepen.io/antoinebou13/pen/MLEdxr) |
-| Three.js wave | [rNoqVOj](https://codepen.io/antoinebou13/pen/rNoqVOj) |
+The first version removed one second at every tick. Browsers slow down timers in background tabs, so it drifted. This one stores the end time and computes what is left, which stays right even if the tab sleeps.
 
-## Why I still link these
+Take a five-minute countdown, and suppose the browser lets only 20 ticks through in a minute once the tab is hidden:
 
-CodePen was where I learned **feedback loops under 400 lines** — before this Hugo blog existed. The blackboard and Three.js pens are the ones I reopen when someone asks “can you prototype UI fast?” Everything else is historical context for how form-heavy web felt before component frameworks ate the world.
+| Moment | Counting ticks | Reading the clock |
+| --- | --- | --- |
+| Start | 5:00 | 5:00 |
+| After one minute in front of you | 4:00 | 4:00 |
+| After one more minute, tab hidden | 3:40 | 3:00 |
 
-Older long-form write-ups for some of these ideas were merged here; the aliases in the site config still point to this page.
+The first timer is now 40 seconds late and will never catch up. The second one can miss any number of ticks. At the next one it looks at the clock and shows the right time.
 
-## Related posts
+## A tiny terminal
 
-- [Software engineering journey]({{< ref "/posts/software-engineering-journey/index.md" >}}) — from Flash and web demos to platform work
-- [Portfolio Hugo week 1]({{< ref "/posts/portfolio-hugo-week-1/index.md" >}}) — where demos became a real site
-- [Kinectron + p5.js]({{< ref "/posts/kinectron-p5-sketch-gif/index.md" >}}) — another creative-coding thread
+{{< pen name="terminal" id="JxrqQx" >}}
+
+The old pen only copied your typing into a fake prompt. Now it answers a little. Type `help`.
+
+## Steps in a form
+
+{{< pen name="steps" id="byVQKJ" >}}
+
+jQuery moved the coloured line from one step to the next. CSS counters draw the numbers now, and one attribute, `aria-current`, tells both the style and a screen reader where you are.
+
+`aria-current="step"` is a small note in the page that means *you are here*. A screen reader, the software that reads a page aloud for people who cannot see it, says it when it reaches that step.
+
+## Showing your screen
+
+{{< pen name="capture" id="qzQpYg" >}}
+
+Sharing a screen used to need an extension. `getDisplayMedia` made it one call, and the browser asks you which window to show. The preview stays on your device.
+
+## The ones I left on CodePen
+
+- [A date range picker](https://codepen.io/antoinebou13/pen/jjzxER) with departure, return and number of nights
+- [A sign-up form](https://codepen.io/antoinebou13/pen/BMdzwx), from my Bootstrap days
+- [A sticky header](https://codepen.io/antoinebou13/pen/ZEENwWB) with links that jump to each section
+
+## What changed since
+
+All six demos fit in one script with no library. That says more about browsers than about me: they absorbed what jQuery and its plugins used to do.
+
+What I miss is the speed of it. An idea after supper, something on screen ten minutes later. I still try to work that way, and the [longer story of how I got from there to here]({{< ref "/posts/software-engineering-journey" >}}) starts with the same habit.

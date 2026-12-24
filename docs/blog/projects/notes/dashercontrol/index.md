@@ -1,143 +1,168 @@
-# DasherControl: A workspace dashboard across three boundaries
+# DasherControl: a home lab dashboard in Rust and Vue
 
-> DasherControl brings homelab links and embedded applications into saved workspaces. Vue handles the interface, Rust and Rocket expose the API, and…
+> A self-hosted dashboard where you arrange web apps, shortcuts and a small Docker panel on a grid, for people who run a few services at home.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/dashercontrol/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/dashercontrol/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/DasherControl
-- License: MIT
-- Inspected revision: d5e4b5af44ce8a19025fd41569978f9a3b1b910d
+- Created: 2021-03-10. Last activity: 2026-05-22
+- Commits: 131. Stars: 8. License: MIT
+- Languages: Rust 47%, Vue 44%, JavaScript 4%, Shell 3%, Dockerfile 2%
 
-## Summary
 
-DasherControl brings homelab links and embedded applications into saved workspaces. Vue handles the interface, Rust and Rocket expose the API, and Diesel persists the layout in PostgreSQL. Docker control follows a separate path.
 
-**Why it exists:** Decoupled homelab architecture: Rust/Rocket backend managing Docker daemon via Shiplift, paired with a reactive Vue workspace frontend.
+## Ten tabs, one page
 
-**Best fit:** Centralized command dashboard for homelab containerized services, bookmarks, and layout management.
+A home server collects web apps quickly: a media server, a download manager, a container manager. Each one is another tab. The README puts the goal plainly: see them on one dashboard instead of opening ten tabs, and keep the daily chores one click away.
 
-## Use cases
+DasherControl is a page made of tiles, a bit like the desktop gadgets of Windows Vista. Each tile, called an applet, can be moved and resized, and the whole arrangement is saved in a database under your account.
 
-Rust (Rocket) and Vue dashboard for a home lab: grid workspaces of applets plus basic Docker container control.
+![The DasherControl dashboard with tiles arranged on a grid](https://raw.githubusercontent.com/antoinebou12/DasherControl/main/images/DasherControl.png)
 
-- **Sign in to the dashboard** (Homelab admin, PostgreSQL): cargo run --bin create_admin creates the first account; POST /tenants/api/login checks the bcrypt hash and returns a JWT used by the protected routes.
-- **Arrange applets in a grid** (Homelab admin): GridLayoutMain.vue places applets such as IFrame, Shortcut, Editor, Canvas, Terminal and DockerManager on a resizable grid.
-- **Save and switch workspaces** (Homelab admin, PostgreSQL): The /workspaces/api routes create, update, list and delete workspaces and their applets, stored in PostgreSQL through Diesel.
-- **Stop or restart containers** (Homelab admin, Docker Engine): /containers/api/docker_list lists containers through shiplift, and /containers/api/stop/<id> and restart/<id> act on one container when a valid token is sent.
-- **Open a web SSH terminal** (Homelab admin): src/bin/start_websocket.rs bridges a WebSocket to an ssh2 session for the Terminal applet; the README lists the web terminal as in progress.
+## What the tiles can do
 
-### Scenario: Set up the dashboard on an Ubuntu server
+| Applet | State in the code |
+| --- | --- |
+| IFrame | Shows another web app inside a tile. Some sites refuse to be framed, so their login fails |
+| Shortcut | A card that links to a service |
+| Editor | A text editing tile |
+| DockerManager | Lists containers, refreshed every second, with stop and start buttons |
+| Terminal | Unfinished. The server only echoes what you type, and the browser side points at a fixed home network address |
+| Canvas | A file exists, but you cannot add it from the menu |
 
-1. Build the frontend with cd frontend && npm install && npm run build.
-2. Set DATABASE_URL in Rocket.toml and .env, then run diesel migration run.
-3. Run cargo run --bin create_admin, then cargo run to start the Rocket server.
-4. Sign in, add IFrame applets for services such as Sonarr or Jellyfin and save the workspace.
-5. Open the DockerManager applet to list containers and restart one.
+Saving, loading and switching workspaces work in the code, along with accounts and login. The README marks themes, logging, the canvas, the web terminal and tests as in progress.
 
-## Languages (GitHub Linguist bytes)
+## Opening a saved workspace
 
-| Language | % |
-| --- | ---: |
-| Rust | 46.84 |
-| Vue | 43.67 |
-| JavaScript | 4 |
-| Shell | 2.55 |
-| Dockerfile | 2.05 |
-| PLpgSQL | 0.89 |
+A workspace is a named layout. When you pick one, the browser asks the server for its tiles and rebuilds the grid from their positions and sizes.
 
-## Verified technologies
+**Log in, then open a workspace**
 
-- Rust (Rocket) — Rocket web framework in Cargo.toml
-- Vue 3 — Frontend SPA in package.json
-- PostgreSQL — Diesel ORM migrations with PostgreSQL
-- Docker Compose — Multi-stage Dockerfile and docker-compose.yml
+```text
+actors: You | Vue app | Rocket server | PostgreSQL
+You -> Vue app: Email and password
+Vue app -> Rocket server: `POST /tenants/api/login`
+Rocket server -> PostgreSQL: Find account, check bcrypt hash
+Rocket server -> PostgreSQL: Store a new session id
+Rocket server --> Vue app: Token kept in an encrypted cookie
+You -> Vue app: Pick a workspace
+Vue app -> Rocket server: Its number, with the token
+Rocket server -> PostgreSQL: Who owns it? Which tiles?
+Rocket server --> Vue app: Position, size and settings of each
+```
 
-## Getting started (repository commands, not run here)
+## The pieces
 
-### README.md · Install (Tested only on Ubuntu 20.04)
+*Diagram: Container actions go from the web server straight to the Docker daemon of the machine. Dotted lines are things the browser reaches on its own.*
+
+The browser side is Vue with a grid layout library. The server is Rust with the Rocket framework, Diesel to talk to PostgreSQL and Shiplift to talk to Docker.
+
+*Diagram: A tile is only a rectangle plus a text description, which is why a new applet type needs no new table.*
+
+## Checking who you are
+
+The server gives you a JSON Web Token: a signed note saying who you are and what your role is. Rocket has a neat tool for checking it, the request guard. A route that lists `Claims` among its parameters can read them only if this function accepts the request.
+
+[src/tenants/token.rs](https://github.com/antoinebou12/DasherControl/blob/d5e4b5af44ce8a19025fd41569978f9a3b1b910d/src/tenants/token.rs#L130-L148)
+
+```rust
+    if let Some(auth_header) = request.headers().get_one("Authorization") {
+        let auth_str = auth_header.to_string();
+        if auth_str.starts_with("Bearer") {
+            let token = auth_str[6..auth_str.len()].trim();
+            if let Ok(token_data) = decode_token(token) {
+                if !token_data.is_expired() {
+                    if Tenant::is_valid_login_session(&token_data, &conn) {
+                        return Outcome::Success(token_data);
+                    }
+                }
+            }
+        }
+    }
+
+    Outcome::Failure((
+        Status::Unauthorized,
+        Status::Unauthorized,
+    ))
+}
+```
+
+- Lines 1-4: Looks for the `Authorization: Bearer` header and cuts off the word `Bearer`.
+- Lines 5: Verifies the signature and reads the content.
+- Lines 6: Tokens last 24 hours.
+- Lines 7-9: The session id inside the token must match the one in the database. A new login replaces it, so older tokens stop working.
+- Lines 15-18: Anything else ends as "unauthorized".
+
+## Checking what is yours
+
+Knowing who asks is half of the job. The other half is checking that the thing asked for belongs to them.
+
+[src/workspaces/handler.rs](https://github.com/antoinebou12/DasherControl/blob/d5e4b5af44ce8a19025fd41569978f9a3b1b910d/src/workspaces/handler.rs#L10-L27)
+
+```rust
+#[get("/api/<workspace_id>")]
+pub fn get_applets_in_workspace(conn: DbConn, workspace_id: i32, token: Result<Claims, Status>) -> Result<Json<Vec<Applet>>, Status> {
+    let token = match token {
+        Ok(token) => token,
+        Err(e) => return Err(e)
+    };
+    let workspace = match Workspace::get(&conn, &workspace_id) {
+        Ok(workspace) => workspace,
+        Err(_) => return Err(Status::Conflict)
+    };
+    return if &token.sub == &workspace.tenant_id {
+        Applet::all_applets_by_workspace(&conn, workspace_id)
+            .map_err(|error| error_status(error))
+            .map(|applets| Json(applets))
+    } else {
+        Err(Status::Conflict)
+    }
+}
+```
+
+- Lines 1: The address carries the workspace number.
+- Lines 3-6: No valid token, no answer.
+- Lines 7-10: Loads the workspace to learn who owns it.
+- Lines 11-14: Sends the tiles only when the owner matches the caller.
+- Lines 15-17: Otherwise the request is refused.
+
+This is the pattern to copy, and not every route does. Deleting a workspace asks for a token but never compares the owner, and updating one has the same gap.
+
+## Run it
+
+The README was tested on Ubuntu 20.04. You need nightly Rust from that period, Node.js, PostgreSQL and the Diesel command line tool.
 
 ```bash
-// bash scripts/rust-setup-dev.sh
-// bash scripts/js-dev-setup.sh
 cd frontend && npm install && npm run build && cd ..
 cargo install diesel_cli --no-default-features --features postgres
-// go in Rocket.toml and .env and change DATABASE_URL to your postgresql server
+# set DATABASE_URL in .env
 diesel migration run
-// create admin user
-cargo run --bin create_admin
-// run web app
+cargo run --bin create_admin -- you@example.com admin 'choose-a-long-password'
 cargo run
 ```
 
-### README.md · Docker
+These commands come from the README and the source; I did not run them for this page. A Dockerfile and a Compose file are included, but from a fresh clone I expect the image build to stop: it copies a `Cargo.lock` that is not in the repository. It also pins a 2020 nightly image, and the code uses a language feature that newer Rust has removed. The Compose file does not give the container the Docker socket either, so the container list would stay empty there.
 
-```bash
-DOCKER_BUILDKIT=1 docker build -t antoinebou13/dashercontrol .
-```
+## Before you let anyone near it
 
-### README.md · Docker-compose
+Treat this as a learning project for a machine only you can reach.
 
-```bash
-DOCKER_BUILDKIT=1 docker-compose up -d --build && docker-compose logs
-```
+| Access | Why | Risk |
+| --- | --- | --- |
+| Docker socket of the host | Listing, stopping and starting containers | Whoever controls the Docker daemon can usually take over the whole machine |
+| Port 8080, on every network interface | The dashboard. Production settings turn on HTTPS | Reachable by anyone on your network |
+| Port 9000 | The unfinished terminal server | No login at all |
+| PostgreSQL account | Users, layouts, login history | The Compose file sets a trivial password |
 
+The repository ships sample keys and a sample `.env` file. Generate your own before any use, and keep the dashboard on a network you trust: sign-up is open, and some routes still need an access check.
 
-### Docker
+## What the README plans next
 
-```bash
-DOCKER_BUILDKIT=1 docker build -t antoinebou13/dashercontrol .
-DOCKER_BUILDKIT=1 docker-compose up -d --build && docker-compose logs -f
-```
-
-## Features and components
-
-- **Workspace ownership** — Workspace list handlers derive a tenant identifier from a token. The applet retrieval handler checks the workspace’s tenant before returning its contents. A workspace and its applets therefore form a persisted user-owned layout.
-- **Container operations** — src/containers/docker.rs wraps Shiplift operations for Docker. These calls manage containers and images rather than layout records. Their failure handling matters: a failed list request prints an error and returns an empty vector.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- Vue workspace UI → Rocket handlers
-- Rocket handlers → Diesel and PostgreSQL
-- Rocket handlers → Shiplift adapter
-- Shiplift adapter → Docker daemon
-
-```mermaid
-flowchart LR
-  n0["Vue workspace UI"]
-  n1["Rocket handlers"]
-  n2["Diesel and PostgreSQL"]
-  n3["Shiplift adapter"]
-  n4["Docker daemon"]
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n3 --> n4
-```
-
-**One path through the code:** Loading a workspace reaches the tenant-aware handlers and then its applet records. Restarting a container goes through the Docker adapter instead. The UI should distinguish an empty workspace, an unavailable Docker service and an iframe blocked by the embedded application.
-
-## Compose services
-
-| Service | Runtime | Ports | Depends on |
-| --- | --- | --- | --- |
-| dashercontrol | Build from multi-stage Dockerfile | 8000:8000 | postgres, startup healthcheck |
-| postgres | postgres:14-alpine | 5432:5432 |  |
-
-## Constraints and checks
-
-Older create and delete routes use different authorization checks. This prototype needs an operation-by-operation authorization review before shared deployment.
-
-## Files to read
-
-- [src/workspaces/handler.rs](https://github.com/antoinebou12/DasherControl/blob/main/src/workspaces/handler.rs)
-- [src/containers/docker.rs](https://github.com/antoinebou12/DasherControl/blob/main/src/containers/docker.rs)
-- [Cargo.toml](https://github.com/antoinebou12/DasherControl/blob/main/Cargo.toml)
+Login through GitHub, saving Compose information in the database, a generator for Caddy reverse proxy settings, export and import of workspaces, floating windows and documentation.
 
 

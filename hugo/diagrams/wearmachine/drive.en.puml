@@ -1,0 +1,12 @@
+left to right direction
+rectangle "PC\nSerial Monitor" as PC
+rectangle "Arduino" as A
+rectangle "STEP/DIR driver" as DR
+rectangle "NEMA 17 motor\nand T8 screw" as MO
+rectangle "Weighted carriage\non sandpaper" as C
+rectangle "Power supply" as P
+PC --> A : commands, USB
+A --> DR : STEP (D3), DIR (D2)
+P --> DR : motor power
+DR --> MO : coils
+MO --> C : moves

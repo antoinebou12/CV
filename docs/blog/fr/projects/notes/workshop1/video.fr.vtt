@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 2572c9d5c2c5f4c9
+
+00:00:00.500 --> 00:00:02.755
+Apprendre Python en traçant une vraie action
+
+00:00:04.025 --> 00:00:07.411
+On peut savoir ce qu'est une boucle et se demander encore à quoi sert Python.
+
+00:00:07.731 --> 00:00:14.133
+Cet atelier du club AlgoÉTS, pour débutants, vous mène d'une première variable à un graphique du cours d'Apple.
+
+00:00:15.403 --> 00:00:19.702
+Vous commencez par les bases, puis vous apprenez à demander de vrais cours à un service web.
+
+00:00:20.022 --> 00:00:25.301
+La réponse devient un tableau dans pandas, et le tableau devient un graphique avec une moyenne lissée par-dessus.
+
+00:00:26.571 --> 00:00:30.755
+Ouvrez le premier carnet dans Google Colab, directement dans votre navigateur.
+
+00:00:31.075 --> 00:00:34.378
+Exercez-vous à filtrer un tableau et à traiter les valeurs manquantes.
+
+00:00:34.698 --> 00:00:38.808
+Calculez vous-même une moyenne mobile et voyez-la suivre le cours avec un peu de retard.
+
+00:00:40.078 --> 00:00:46.769
+Il vous faudra votre propre clé pour le service de cours. Le graphique ne dira pas quoi acheter, mais vous saurez le faire.

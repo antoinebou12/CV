@@ -1,40 +1,64 @@
 {
-  "title": "One menu for a whole homelab",
+  "title": "A server from a list of check boxes",
   "lines": [
     {
       "speaker": "A",
-      "text": "You get a fresh server, and the list of things to install is long. What if you could just pick them from a menu?"
+      "text": "Antoine had just bought a small virtual server. The plan was simple: host TeamSpeak and Minecraft."
     },
     {
       "speaker": "B",
-      "text": "That's another-install-script. It's an interactive shell installer that sets up system configuration and deploys Docker containers from a text menu."
+      "text": "I sense the plan did not stay simple."
     },
     {
       "speaker": "A",
-      "text": "So it's a menu on top of a pile of install commands?"
+      "text": "He started browsing the self-hosting community and found a long list of other things to install. Each one came with its own set of commands to type."
     },
     {
       "speaker": "B",
-      "text": "Yes, and the neat part is the structure. Antoine kept the menu apart from the service definitions, so adding a new service doesn't mean stuffing more commands into the main setup script."
+      "text": "So he wrote a script to do the typing."
     },
     {
       "speaker": "A",
-      "text": "That keeps the entry point readable. Is it all shell?"
+      "text": "He wrote a menu. It's called another-install-script, and that name is honest. You connect to your server, a text window opens, and you tick the services you want. Notes, a password manager, media players, monitoring and so on."
     },
     {
       "speaker": "B",
-      "text": "Almost all of it. It's a shell project with a few Docker pieces and a little Python on the side, under the GPL license."
+      "text": "How does the menu know how to install all of that?"
     },
     {
       "speaker": "A",
-      "text": "So the takeaway is a homelab you can rebuild by choosing from a list instead of remembering commands."
+      "text": "It doesn't, and that's the clever bit. Each service has its own folder, with a short script inside. The menu takes the name you ticked, opens the folder with that name and runs its install function."
     },
     {
       "speaker": "B",
-      "text": "Exactly. The full write-up on the page shows the components and the instructions."
+      "text": "Like finding your coat by the label on the hook."
+    },
+    {
+      "speaker": "A",
+      "text": "That's the picture he uses. So adding a new service means adding a folder. The menu itself stays the same."
+    },
+    {
+      "speaker": "B",
+      "text": "Who should try it?"
+    },
+    {
+      "speaker": "A",
+      "text": "A Linux user who wants to explore a few services, on a machine they can afford to wipe. The script needs administrator rights, so read the folders you plan to use first."
+    },
+    {
+      "speaker": "B",
+      "text": "Is it still current?"
+    },
+    {
+      "speaker": "A",
+      "text": "It was tested only on Ubuntu eighteen oh four, which is old now, and the project calls itself a work in progress. Antoine names DasherControl as the successor."
+    },
+    {
+      "speaker": "B",
+      "text": "And the folder idea outlives the Ubuntu version."
     }
   ],
-  "audio_hash": "c8b5cc2497125802",
-  "duration_seconds": 51,
-  "source_hash": "5c50043e3087cb01"
+  "audio_hash": "bb4e443663b550f2",
+  "duration_seconds": 87,
+  "source_hash": "ea1b7342501daced"
 }

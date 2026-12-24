@@ -1,179 +1,84 @@
 ---
-post_kind: article
-title: "Make figurines with AI for 3D printing"
+title: "From a photo to a resin figurine with AI tools"
 date: 2026-05-22T10:00:00-04:00
-lastmod: 2026-10-27T12:00:00-04:00
-description: Chibi vinyl figures, ComfyUI with OmniGen2 and Hunyuan3D v2, and resin printing notes with GLB examples.
+lastmod: 2026-12-24T09:00:00-05:00
+description: "How I turn a photo into a small printed toy: a toy-style image first, then an AI mesh, then a resin print that costs about a dollar."
 translationKey: ai-figurines-3d-printing
+topic: maker
+post_kind: article
 tags:
   - 3D Printing
   - AI
   - Hunyuan3D
   - ComfyUI
-  - Chibi
 images:
-  - images/featured.jpeg
+  - images/printed-pair-closeup.jpg
+image_alt: "Close-up of two smiling grey resin figurines in suits, held between fingers"
+image_caption: "The end of the process: two cartoon characters, printed in resin and small enough to hold between two fingers."
 ---
 
-A clear 2D toy image gives the image-to-3D model a useful starting point. Follow the steps with the [slide deck](./make-figurines-using-ai-for-3d-printing.pptx) and [ComfyUI workflow](./workflows/image_omnigen2_image_edit.json).
+I wanted to turn a photo into a figurine without learning to sculpt. A photo, a toy-style image and a resin printer are enough, as long as you do one step that sounds like a detour: turn the photo into a toy before asking for anything in 3D.
 
 <!--more-->
 
-## Pipeline (in order)
+I put the process into a slide deck in June 2025, and the slides are at the end. The tools change every few months. The order of the steps has held up.
 
-1. **Reference photo** — clear side or front view.
-2. **Chibi vinyl render** — ChatGPT, Midjourney, or ComfyUI (OmniGen2).
-3. **Mesh** — Hunyuan3D v2 (local ComfyUI or hosted tools).
-4. **Print** — orient, supports, resin slice; fix islands with **[UVtools](https://github.com/sn4k3/UVtools)** if needed.
+{{< diagram "article-steps" "The whole route. The loop is at the top on purpose: starting over there takes seconds." >}}
 
-![Photo to Object — photo, AI toy image, 3D model, resin print](./images/photo-to-object-pipeline.png)
+## Make it a toy first
 
-Pipeline sequence ([Mermaid source](./images/figurine-pipeline-sequence.mmd)):
+Tools that build a 3D model from a single image have to guess everything the camera did not see. Loose hair, wrinkled fabric and a busy background give them a lot of ways to guess wrong. A vinyl toy has a big head, smooth surfaces and a clear outline, so there is much less to invent.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User
-    participant Photo as Reference photo
-    participant ComfyUI
-    participant OmniGen2 as OmniGen2 stage
-    participant Hunyuan3D as Hunyuan3D v2 stage
-    participant Slicer as Resin slicer
-    participant Printer
-
-    User->>Photo: Side or front reference
-    User->>ComfyUI: Load chibi workflow + reference-photo.jpg
-    ComfyUI->>OmniGen2: ReferenceLatent + chibi vinyl prompt
-    OmniGen2-->>ComfyUI: PNG (white background)
-    ComfyUI->>Hunyuan3D: CLIPVision + image-to-mesh
-    Hunyuan3D-->>ComfyUI: GLB (VoxelToMesh 0.7 / 0.6)
-    ComfyUI-->>User: mesh/ComfyUI*.glb
-    User->>Slicer: Orient, supports, hollow
-    Slicer-->>User: Sliced job
-    User->>Printer: Resin print
-    Printer-->>User: Chibi figurine
-```
-
-**Deck** (~17 MB) — screenshots and tool URLs from the talk:
-
-{{< deck src="make-figurines-using-ai-for-3d-printing.pptx" title="Make figurines using AI for 3D printing" label="Download slide deck (.pptx)" size="~17 MB" >}}
-
-## Step 1 — 2D toy / chibi
-
-**Deck prompt:**
+I start with a sharp, well-lit photo, taken from the front, and ask ChatGPT's image generator for this:
 
 > Convert this image into a toy-style plastic figure. Keep features but simplify and smoothen as if molded in plastic.
 
-![Before / after](./images/slide03-upload-before.png) ![Toy result](./images/slide03-upload-after.png)
+![Cartoon of two men in dark suits shaking hands, with rounded toy-like shapes on a plain yellow background](images/toy-pair-handshake.webp "The toy version of a handshake. This is the picture the 3D tool receives.")
 
-**Chibi prompt** (same idea, bigger head):
+Asking for a "chibi" style, a plain background and a pose that can stand on its own feet helps even more. It works just as well for things that are not people.
 
-> Vinyl chibi figurine, smooth plastic, white background, one character, pose that can stand on a base.
+![A brown cartoon spider with large friendly eyes and eight thick legs](images/toy-spider.webp "Thick legs are easier to rebuild in 3D, and much easier to print.")
 
-Gallery (ChatGPT):
+## Let a model guess the back
 
-![Bernese puppy](./images/gallery/chibi-bernese-puppy-snow.png) ![Golden retriever](./images/gallery/chibi-golden-retriever-puppy.png) ![Cowboy](./images/gallery/chibi-cowboy-no-name.png) ![Pool](./images/gallery/chibi-pool-tube-cigar.png) ![Spider](./images/gallery/chibi-spider-toy.png)
+Next comes the mesh. I mostly used [Hunyuan3D 2](https://github.com/Tencent-Hunyuan/Hunyuan3D-2), which Tencent publishes with open weights. You drop the picture in, press a button, and a grey sculpture appears.
 
-## Step 2 — ComfyUI (one graph)
+A mesh is the skin of a 3D object, made of many small flat triangles joined edge to edge. The printing software fills that skin and cuts it into layers, so a hole or a crumpled spot in it can end up in the print.
 
-**Download:** [image_omnigen2_image_edit.json](./workflows/image_omnigen2_image_edit.json) — *Load* in ComfyUI (OmniGen2 chibi edit + Hunyuan3D v2 mesh). Put your photo in `input/` as **`reference-photo.jpg`** (or edit the `LoadImage` node).
+![The Hunyuan3D-2 interface: a cartoon man in a swimming ring on the left, the same figure as a grey 3D model on the right](images/hunyuan3d-shape-settings.webp "Hunyuan3D 2, with the source image on the left and the generated shape on the right.")
 
-| Stage | What it does |
-|-------|----------------|
-| **A** | OmniGen2 + `ReferenceLatent` → chibi PNG (`heun`, 45 steps) |
-| **B** | Hunyuan3D v2 → two GLBs (`mesh/ComfyUI*.glb`, thresholds 0.7 and 0.6) |
+I also looked at hosted services such as [Hyper3D Rodin](https://hyper3d.ai/), [Tripo](https://studio.tripo3d.ai/) and [Meshy](https://www.meshy.ai/), and at two research projects, [Sparc3D](https://lizhihao6.github.io/Sparc3D/) and [Hi3DGen](https://arxiv.org/abs/2503.22236). The second one has an idea I like: it first estimates which way every point of the surface faces, then builds the shape from that. With all of them, a clean toy image mattered more than the choice of tool.
 
-Full positive/negative prompts and seeds are in the JSON. Needs OmniGen2 + Hunyuan3D-2 custom nodes ([Hunyuan3D-2](https://github.com/Tencent-Hunyuan/Hunyuan3D-2)). On 8–12 GB VRAM, lower `octree_resolution` or `num_chunks`.
+![The two toy characters shaking hands, rotating as a 3D model](images/slide10-settings.gif "The same handshake as a 3D model. Turn it around before printing: the back is where the guesses are.")
 
-## Step 3 — Image to 3D (hosted)
+## The same steps on my own GPU
 
-![Convert to 3D with Hunyuan3D and Rodin](./images/slide05-hunyuan-rodin.png)
+For several figurines, clicking through websites gets old. I built one ComfyUI graph that does both steps locally: OmniGen2 redraws the photo as a vinyl toy, then Hunyuan3D 2 turns the result into a mesh. It saves two GLB files, made with slightly different thresholds, and you keep the better one.
 
-Single-image mesh tools — clarity of the toy PNG matters more than the brand.
+The threshold needs a word of explanation. Before drawing any triangle, the tool lays a fine 3D grid over the space and gives each point a score for being part of the object. The threshold is the score a point must pass to count as solid. My two files use 0.7 and 0.6. The lower one accepts more points, so the shape comes out a little fuller, and which one looks right depends on the figurine.
 
-| Tool | Link | Notes |
-|------|------|--------|
-| **Hunyuan3D-2** | [GitHub](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) | Open weights / local or hosted runs; strong general image-to-3D. |
-| **RodinHD** | [WebGL demo](https://rodinhd.github.io/) | High-detail avatars and figurines from images. |
-| **Hi3DGen** | [Hugging Face demo](https://huggingface.co/spaces/Stable-X/Hi3DGen) | 2D diffusion prior + geometry consistency ([CHI 2024 paper](https://doi.org/10.1145/3641520.3665304), [white paper PDF](https://stable-x.github.io/Hi3DGen/hi3dgen_paper.pdf)). |
-| **Hyper3D** | [hyper3d.ai](https://hyper3d.ai/) | Fast commercial image-to-3D. |
-| **Meshy** | [meshy.ai](https://www.meshy.ai/) | Text/image to 3D with editing and remeshing. |
-| **Tripo3D** | [studio.tripo3d.ai](https://studio.tripo3d.ai/) | Browser studio workflow. |
-| **Sparc3D** | [lizhihao6.github.io/Sparc3D](https://lizhihao6.github.io/Sparc3D/) | Structured sparse-view reconstruction. |
+You can [download the workflow](./workflows/image_omnigen2_image_edit.json) and load it in ComfyUI. Put your picture in the `input` folder as `reference-photo.jpg`. With 8 to 12 GB of video memory, lower `octree_resolution` or `num_chunks`.
 
-![Tripo3D studio](./images/slide06-tripo3d.png)
+The first setting is how fine that grid is, 512 in my file. A lower number needs much less memory and loses small details. The second is how many points are computed at a time, so a lower number is gentler on the graphics card and slower.
 
-![Hyper3D](./images/slide07-hyper3d.png)
+## Islands, and other ways to waste resin
 
-![Sparc3D](./images/slide08-sparc3d.png)
+A resin printer builds the figurine upside down, one thin layer at a time. The model is tilted so that no layer changes size too suddenly, and thin supports hold everything that would otherwise hang in the air.
 
-![Meshy AI](./images/slide09-meshy.png)
+![A blue 3D model of a toy character lying tilted on a build plate, held by many thin supports](images/slicer-supports.webp "Tilted and supported in the slicer. The estimate for this one: 36 ml of resin, 1 h 46 min and $1.20 on an Elegoo Saturn 4 Ultra 16K.")
 
-**Hi3DGen** ([CHI 2024](https://doi.org/10.1145/3641520.3665304), [demo](https://huggingface.co/spaces/Stable-X/Hi3DGen)) — strong when the 2D silhouette is already clean.
+The trap is called an island: a spot that starts in the middle of a layer with nothing underneath. On screen it is a small white dot. In the printer it is a bit of cured resin floating in the tank. Chins, fingers and locks of hair are the usual places.
 
-## Mesh preview
+![Left: the model cut at one layer. Right: that layer in black and white, with several small white dots away from the main shape](images/slicer-islands.webp "One layer of the print. The isolated white dots at right are islands and need a support.")
 
-Sample **GLB** files from Hunyuan3D, RodinHD, Hyper3D, and Hi3DGen are not stored in this repo (each was 20–75 MB). Use the generator previews in the tool UIs, or export from your own ComfyUI run (`mesh/ComfyUI*.glb`).
+I scan the layers before printing, and [UVtools](https://github.com/sn4k3/UVtools) can find islands and repair them in the sliced file.
 
-![Mesh preview in generator UI](./images/slide11-preview.gif)
+![Two grey resin figurines in suits shaking hands, held between a thumb and fingers](images/printed-pair-in-hand.jpg "The handshake, printed.")
 
-## Step 4 — Mesh settings
+## What I would keep
 
-![Generator settings (animated)](./images/slide10-settings.gif)
+If I had to cut the process down to one rule, it would be to spend the time on the first image. Every tool after that copies its mistakes, and a new image takes seconds while a failed print takes hours. For parts that need exact dimensions, I would go back to CAD, as I did for my [skate rack]({{< ref "/posts/skate-rack-cad-to-object/index.md" >}}).
 
-![Mesh preview (animated)](./images/slide11-preview.gif)
+The slides show each tool's screen as it looked in June 2025.
 
-![Settings detail](./images/slide12-settings-detail.png)
-
-![Settings panel](./images/slide12-settings-panel.png)
-
-Tune **face count**, **symmetry**, and **remesh** in the generator UI before export.
-
-## Step 5 — Resin print
-
-![Resin print setup](./images/slide13-print-1.png)
-
-![Printed figurine on build plate](./images/slide13-print-2.png)
-
-Resin for small parts. Tilt overhangs toward the plate; light supports on hair and capes.
-
-![Islands in slicer](./images/slide14-islands.png)
-
-Check floating islands with the slicer or **[UVtools](https://github.com/sn4k3/UVtools)** before printing.
-
-## Printed results
-
-![Finished figurine 1](./images/slide15-result-1.jpeg)
-
-![Finished figurine 2](./images/slide15-result-2.jpeg)
-
-## When to use this pipeline
-
-| Goal | Start here |
-|------|------------|
-| Gift figurine from a pet photo | ChatGPT/Midjourney chibi → hosted mesh |
-| Repeatable local batch | ComfyUI JSON in this bundle |
-| Teaching a class | Slide deck and pipeline diagram |
-| Production CAD interchange | Expect cleanup in Blender after GLB |
-
-## Pitfalls
-
-- **Skipping 2D quality** — mesh tools amplify bad silhouettes.
-- **Committing 50 MB GLBs** — export locally; link tools instead.
-- **Zero island check** — resin failures mid-print waste hours.
-
-## Related posts
-
-- [Skate rack — CAD to object]({{< ref "/posts/skate-rack-cad-to-object/index.md" >}})
-- [Rhino LiDAR apartment scan]({{< ref "/posts/rhino-lidar-apartment-scan/index.md" >}})
-
-## References
-
-- Gao, Y., He, J., Liu, Z., Xie, Y., Zhang, J., Deng, Z., … & Li, Y. (2024). *Hi3DGen: High-quality text-to-3D generation with 2D diffusion prior and geometry consistency.* Proceedings of the 2024 CHI Conference on Human Factors in Computing Systems. https://doi.org/10.1145/3641520.3665304
-- Stable-X. (2024). *Hi3DGen: High-quality text-to-3D generation with 2D diffusion prior and geometry consistency* [White paper]. https://stable-x.github.io/Hi3DGen/hi3dgen_paper.pdf
-- Tencent Hunyuan. (2024). *Hunyuan3D-2* [Computer software]. GitHub. https://github.com/Tencent-Hunyuan/Hunyuan3D-2
-- Stable-X. (2026, November 5). *Hi3DGen demo* [Interactive tool]. Hugging Face Spaces. https://huggingface.co/spaces/Stable-X/Hi3DGen
-- Hyper3D. (2026, November 5). *Hyper3D* [Website]. https://hyper3d.ai/
-- RodinHD. (2026, November 5). *RodinHD demo* [WebGL demo]. https://rodinhd.github.io/
-- Meshy. (2026, November 5). *Meshy AI* [3D content creation platform]. https://www.meshy.ai/
-- YouTube. (2024, March). *Hi3DGen: High-quality text-to-3D generation (demo video)* [Video]. https://www.youtube.com/watch?v=243Dpi8DKVM
+{{< deck src="make-figurines-using-ai-for-3d-printing.pptx" title="Make figurines using AI for 3D printing" label="Download the slides (.pptx)" size="~17 MB" >}}

@@ -1,0 +1,21 @@
+start
+:GET or POST;
+if (Diagram type given and known?) then (no)
+  :400;
+  stop
+endif
+if (Source over 512,000 characters?) then (yes)
+  :400;
+  stop
+endif
+if (Format allowed for this type?) then (no)
+  :400;
+  stop
+endif
+:Encode and fetch from Kroki;
+if (Kroki answered OK?) then (yes)
+  :JSON with base64 data;
+else (no)
+  :502;
+endif
+stop

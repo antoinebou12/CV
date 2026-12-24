@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Real surfaces, scanned as they wear out"
+  goal:
+    - "Does your simulated wear look right? It is hard to tell without a real worn surface beside it."
+    - "This public dataset follows cardboard, foam, wood and plastic as they are rubbed, scan after scan."
+  parts: ["Rubbed samples", "Surface scans", "Dataset files", "Browser viewer"]
+  how:
+    - "Samples are rubbed under a known load, and a sensor records their relief at each step."
+    - "Those scans become height and normal maps, stored by material, grit, load and distance, and a viewer opens them in your browser."
+  uses:
+    - { label: "Scrub through the wear", say: "Drag a slider and watch cardboard change over 2400 millimetres of rubbing." }
+    - { label: "Check a simulation", say: "Compare the wear you calculated with the wear that was measured." }
+    - { label: "Line up the scans", say: "Align a whole sequence, so each point stays in place from one scan to the next." }
+  close: "Yes, someone sanded cardboard very methodically so you would not have to."
+fr:
+  tagline: "De vraies surfaces, numérisées pendant leur usure"
+  goal:
+    - "Votre usure simulée est-elle réaliste ? Difficile à dire sans une vraie surface usée à côté."
+    - "Ce jeu de données public suit du carton, de la mousse, du bois et du plastique qu'on frotte, numérisation après numérisation."
+  parts: ["Échantillons frottés", "Relief numérisé", "Fichiers de données", "Visionneuse web"]
+  how:
+    - "On frotte les échantillons sous une charge connue, et un capteur enregistre leur relief à chaque étape."
+    - "Les mesures deviennent des cartes de hauteur et de normales, classées par matériau, grain, charge et distance, qu'une visionneuse ouvre dans le navigateur."
+  uses:
+    - { label: "Parcourir l'usure", say: "Déplacez un curseur et voyez le carton changer sur 2400 millimètres de frottement." }
+    - { label: "Vérifier une simulation", say: "Comparez l'usure que vous avez calculée avec celle qui a été mesurée." }
+    - { label: "Aligner les images", say: "Alignez toute une séquence, pour que chaque point reste à sa place d'une mesure à l'autre." }
+  close: "Oui, quelqu'un a sablé du carton très méthodiquement, pour vous éviter de le faire."

@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script d98a2e3a2820b494
+
+00:00:00.500 --> 00:00:02.844
+A home lab, drawn before it is forgotten
+
+00:00:04.114 --> 00:00:09.485
+A home lab grows one machine at a time, and six months later nobody remembers what talks to what.
+
+00:00:09.805 --> 00:00:15.827
+This archived repository holds the map of mine, as it was in 2022 and 2023.
+
+00:00:17.097 --> 00:00:22.197
+On the map, a visitor goes through Cloudflare, then through a small rented server.
+
+00:00:22.517 --> 00:00:27.048
+A private tunnel carries the request home, and the answer comes back the same way.
+
+00:00:28.318 --> 00:00:33.422
+See a full example of C4, a way to draw systems at several zoom levels.
+
+00:00:33.742 --> 00:00:39.796
+The same lab exists as text, in PlantUML, and as a drawing, in draw.io.
+
+00:00:40.116 --> 00:00:42.424
+Borrow the structure to describe your own machines.
+
+00:00:43.694 --> 00:00:46.767
+Draw the map before you unplug something. After is a bit late.

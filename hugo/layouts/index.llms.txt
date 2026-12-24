@@ -2,29 +2,33 @@
        same content and data as the pages, so it never drifts from them. */ -}}
 {{- $fr := eq .Lang "fr" -}}
 {{- $i := cond $fr 1 0 -}}
-{{- $cv := cond $fr "https://antoineboucher.info/CV/index-fr.html" "https://antoineboucher.info/CV/index-en.html" -}}
+{{- $cv := cond $fr "https://antoineboucher.info/CV/index-fr.html" "https://antoineboucher.info/CV/index.html" -}}
 # Antoine Boucher
 
-> {{ if $fr }}Ingénieur logiciel à Montréal : plateforme (Kubernetes, GitLab CI/CD, Terraform), infographie interactive (C++/OpenGL, Blender, Rust/wgpu), outillage MCP (uml-mcp) et enseignement DevSecOps. Ce fichier indexe le CV, les articles et une fiche de documentation par dépôt public ; chaque page du blog existe aussi en Markdown en ajoutant `index.md` à son adresse.{{ else }}Software engineer in Montréal: platform work (Kubernetes, GitLab CI/CD, Terraform), interactive graphics (C++/OpenGL, Blender, Rust/wgpu), MCP tooling (uml-mcp) and DevSecOps teaching. This file indexes the CV, the articles and one documentation page per public repository; every blog page also exists as Markdown by appending `index.md` to its URL.{{ end }}
+> {{ if $fr }}Ingénieur logiciel à Montréal, en développement full stack, DevOps et infographie. Projets open source (uml-mcp, Serilog.Sinks.SentrySDK, Artemis-Switch), maîtrise à l’ÉTS sur l’usure de surface en temps réel, enseignement DevSecOps. Ce fichier liste le CV, les projets, les démos et les articles ; ajoutez `index.md` à l’adresse d’une page du blog pour l’obtenir en Markdown.{{ else }}Software engineer in Montréal working across full-stack development, DevOps and graphics. Open-source projects (uml-mcp, Serilog.Sinks.SentrySDK, Artemis-Switch), an M.Sc. at ÉTS on real-time surface wear, and DevSecOps teaching. This file lists the CV, projects, demos and articles; add `index.md` to any blog address for its Markdown version.{{ end }}
 
-{{ if $fr }}Langue de ce fichier : français. Version anglaise : {{ (site.GetPage "/").Translations | len | print "" }}https://antoineboucher.info/CV/llms.txt{{ else }}Language of this file: English. French version: {{ with .Translations }}{{ (index . 0).Permalink }}llms.txt{{ end }}{{ end }}
+{{ if $fr }}Langue de ce fichier : français. Version anglaise : https://antoineboucher.info/CV/llms.txt{{ else }}Language of this file: English. French version: {{ with .Translations }}{{ (index . 0).Permalink }}llms.txt{{ end }}{{ end }}
 {{ if $fr }}Dernière génération{{ else }}Generated{{ end }}: {{ now.Format "2006-01-02" }}
 
 ## {{ if $fr }}Identité et CV{{ else }}Identity and CV{{ end }}
 
 - [{{ if $fr }}CV (HTML, français){{ else }}CV (HTML, English, default){{ end }}]({{ $cv }}): {{ if $fr }}expérience, projets, compétences, certifications{{ else }}experience, projects, skills, certifications{{ end }}
-- [{{ if $fr }}CV (HTML, anglais){{ else }}CV (HTML, French){{ end }}]({{ cond $fr "https://antoineboucher.info/CV/index-en.html" "https://antoineboucher.info/CV/index-fr.html" }})
+- [{{ if $fr }}CV (HTML, anglais){{ else }}CV (HTML, French){{ end }}]({{ cond $fr "https://antoineboucher.info/CV/index.html" "https://antoineboucher.info/CV/index-fr.html" }})
 - [{{ if $fr }}CV en Markdown{{ else }}Résumé as Markdown{{ end }}](https://antoineboucher.info/CV/{{ if $fr }}resume-fr.md{{ else }}resume.md{{ end }})
 - [JSON Resume](https://antoineboucher.info/CV/{{ if $fr }}resume-fr.json{{ else }}resume.json{{ end }}): {{ if $fr }}schéma jsonresume.org{{ else }}jsonresume.org schema{{ end }}
 - [PDF](https://antoineboucher.info/CV/{{ if $fr }}cv-fr{{ else }}cv-en{{ end }}/resume.pdf)
 - [GitHub](https://github.com/{{ site.Params.github }}) · [LinkedIn](https://www.linkedin.com/in/{{ site.Params.linkedin }}) · [{{ if $fr }}Prendre rendez-vous{{ else }}Book a call{{ end }}](https://cal.com/antoine-boucher-dev/30min)
 
-## {{ if $fr }}Projets documentés depuis la source{{ else }}Projects documented from the source{{ end }}
+## {{ if $fr }}Projets{{ else }}Projects{{ end }}
 
-{{ with site.GetPage "/projects" }}[{{ if $fr }}Catalogue{{ else }}Catalog{{ end }}]({{ .Permalink }}) · [{{ if $fr }}Catalogue en Markdown{{ else }}Catalog as Markdown{{ end }}]({{ .Permalink }}index.md). {{ end }}{{ if $fr }}Chaque fiche : langages (octets GitHub Linguist), commandes de démarrage du README, composants, arêtes d’architecture, API et fichiers à lire.{{ else }}Each brief: languages (GitHub Linguist bytes), README start commands, components, architecture edges, API routes and files to read.{{ end }}
+{{ with site.GetPage "/projects" }}[{{ if $fr }}Catalogue{{ else }}Catalog{{ end }}]({{ .Permalink }}) · [{{ if $fr }}Catalogue en Markdown{{ else }}Catalog as Markdown{{ end }}]({{ .Permalink }}index.md). {{ end }}{{ if $fr }}Chaque fiche dit à quoi sert le projet, comment le lancer et comment il est construit, avec une courte vidéo.{{ else }}Each page says what the project is for, how to run it and how it is built, with a short video.{{ end }}
 
-{{ range sort (where site.RegularPages "Params.repository_note" "!=" nil) "Params.repository_note" }}- [{{ .Params.repository_note }}]({{ .Permalink }}index.md): {{ with index (where (hugo.Data.repository_notes.notes | default slice) "repo" .Params.repository_note) 0 }}{{ index .intro $i }}{{ else }}{{ .Description | plainify }}{{ end }}
+{{ range sort (where site.RegularPages "Params.repository_note" "!=" nil) "Params.repository_note" }}- [{{ .Params.repository_note }}]({{ .Permalink }}index.md): {{ with (index hugo.Data.project_use_cases.repositories .Params.repository_note | default dict).summary }}{{ index . $i }}{{ else }}{{ .Description | plainify }}{{ end }}
 {{ end }}
+## {{ if $fr }}Démos interactives{{ else }}Interactive demos{{ end }}
+
+{{ range slice "/projects/philosophy-links" "/projects/prime-spiral" "/projects/ray-tracer" "/posts/shadertoy-six-shaders" "/posts/codepen-demos-antoinebou13" }}{{ with site.GetPage . }}- [{{ .Title | plainify }}]({{ .Permalink }}): {{ .Description | plainify }}
+{{ end }}{{ end }}
 ## {{ if $fr }}Articles{{ else }}Articles{{ end }}
 
 {{ with site.GetPage "/posts" }}[{{ if $fr }}Tous les articles{{ else }}All articles{{ end }}]({{ .Permalink }}) · [Markdown]({{ .Permalink }}index.md){{ end }}
@@ -34,8 +38,7 @@
 ## {{ if $fr }}Autres sections{{ else }}Other sections{{ end }}
 
 {{ with site.GetPage "/recipes" }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description | plainify }}
-{{ end }}{{ with site.GetPage "/stars" }}{{ if hugo.Data.github_stars }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description | plainify }}
-{{ end }}{{ end }}{{ with site.GetPage "/search" }}- [{{ .Title }}]({{ .Permalink }}): {{ if $fr }}recherche et navigation par étiquette{{ else }}search and tag browsing{{ end }}
+{{ end }}{{ with site.GetPage "/search" }}- [{{ .Title }}]({{ .Permalink }}): {{ if $fr }}recherche et navigation par étiquette{{ else }}search and tag browsing{{ end }}
 {{ end }}- [{{ if $fr }}Flux RSS{{ else }}RSS feed{{ end }}]({{ "index.xml" | absURL }})
 - [{{ if $fr }}Index de recherche (JSON){{ else }}Search index (JSON){{ end }}]({{ "index.json" | absURL }})
 

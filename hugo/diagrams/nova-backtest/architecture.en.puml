@@ -1,0 +1,14 @@
+left to right direction
+component "Your strategy\nsubclass" as me
+component "BackTest\nbacktest.py" as bt
+component "Exchange\nclients" as cl
+cloud "Exchange APIs" as api
+database "CSV candle\ncache" as db
+component "Portfolio cap\nand statistics" as st
+file "CSV and JSON\nresults" as out
+me --> bt : 3 methods
+bt --> cl
+cl --> api
+bt --> db
+bt --> st
+st --> out

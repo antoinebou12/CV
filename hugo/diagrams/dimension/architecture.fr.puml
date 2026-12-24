@@ -1,0 +1,10 @@
+left to right direction
+[render] --> [mathlib]
+[render] --> [collision]
+[collision] --> [mathlib]
+[physics] --> [mathlib]
+[physics] --> [collision]
+[geometry] --> [mathlib]
+[geometry] --> [collision]
+[kinematics] --> [mathlib]
+[parse] --> [mathlib]

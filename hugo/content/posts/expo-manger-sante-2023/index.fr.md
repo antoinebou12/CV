@@ -1,73 +1,51 @@
 ---
 post_kind: conference
-title: "Expo Manger Santé 2023 — olives, kiosques et découvertes"
-date: 2022-09-06T10:00:00-04:00
-lastmod: 2026-05-22T16:00:00-04:00
-description: "Deux jours à l’expo alimentation santé — kiosque olives, notes fournisseurs, crédits photo, produits à racheter."
+title: "Deux jours à vendre des olives à l'Expo Manger Santé 2023"
+date: 2023-03-18T12:00:00-04:00
+lastmod: 2026-12-24T09:00:00-05:00
+description: "Deux jours derrière un kiosque d'olives au salon montréalais de l'alimentation santé, en mars 2023 : 300 $ de ventes et un nouveau déjeuner."
 translationKey: expo-manger-sante-2023
+topic: maker
 tags:
   - Expo Manger Santé
   - Montreal
   - Conference
   - Food
-  - Photography
 images:
-  - images/featured.jpeg
+  - images/olive-kiosk.jpg
+image_alt: "Antoine Boucher, souriant, les bras croisés, à un kiosque d'olives, avec des étagères de sachets derrière lui"
+image_caption: "Au kiosque. Photo : OS7Media."
 ---
 
-Deux jours à **Expo Manger Santé 2023** au **Palais des congrès** — un pied au **kiosque olives**, l’autre dans les allées avec un carnet et l’estomac vide. Photos événement : **OS7Media** (os7mediamatrix@gmail.com).
+En mars 2023, j'ai laissé le clavier à la maison et j'ai vendu des olives. L'Expo Manger Santé et Vivre Vert est le grand salon montréalais de l'alimentation santé et des produits écologiques. Il se tenait cette année-là du 17 au 19 mars au Palais des congrès, et j'y ai travaillé deux jours derrière un kiosque.
 
 <!--more-->
 
-## Pourquoi y aller
+## Derrière le kiosque
 
-Les salons épuisent mais servent à **goûter le réel** : packaging en situation, pitches crédibles ou non, stands vides malgré le bruit. Je voulais la vue **vendeur** (kiosque) et **visiteur** (ce que je commanderais vraiment).
+J'aimais déjà les olives, ce qui aide, parce que le travail consiste à en parler : leur goût riche et salé, et leurs bienfaits pour la santé. Le meilleur, c'étaient les histoires qui revenaient de l'autre côté de la table, racontées par des gens qui les aiment autant que moi.
 
-![Sur le plancher — jour 1](./images/antoine1.jpeg)
+Au bout de deux jours, le total était de 300 $. Pas de quoi changer de carrière, mais une belle pause de mes conversations avec des ordinateurs.
 
-![Jour 2 — entre deux affluences](./images/antoine2.jpeg)
+## Les voisins
 
-## Économie du kiosque olives
+Mate Libre tenait le kiosque d'à côté, un coup de chance pour quelqu'un qui boit déjà du maté. Leur matéina a été ma plus belle découverte du salon.
 
-Environ **300 $** de ventes sur deux jours d’échantillons et de discussion.
+Si vous ne connaissez pas le maté, c'est une infusion, comme le thé, faite avec les feuilles d'une plante d'Amérique du Sud, la yerba maté. Elle contient naturellement de la caféine, ce qui en fait une bonne voisine le deuxième jour.
 
-| Ce qui a marché | Ce qui a moins marché |
-|-----------------|------------------------|
-| Dégustation courte + histoire (origine, saumure) | Guerre des prix avec voisins bruyants |
-| Visiteurs jour 2 | Vente bulk sans sachets prêts |
-| « Essaie celui-ci si tu aimes X » | Script générique « snack santé » |
+J'ai aussi goûté à beaucoup de fruits et de légumes. Les laitues Gen V étaient assez croquantes pour qu'on s'en souvienne, ce qui est une drôle de chose à dire d'une laitue. Les produits BKind se démarquaient par leur qualité, avec des prix assortis.
 
-Le chiffre est modeste ; l’intérêt = gens qui **s’arrêtent volontairement**.
+## Un nouveau déjeuner
 
-## À goûter
+La découverte que je comptais garder, c'est le mélange à smoothie Wise, en vert et en rouge. Un matin pressé, quelque chose de rapide et de nourrissant, je n'en demande pas plus à un déjeuner.
 
-Laitues **Gen V** : croquantes après une journée de craquelins — la produce gagne encore dans une hall de produits transformés.
+Pour qui n'habite pas au Québec, voici à quoi correspondent ces noms.
 
-![Fruits et légumes — Gen V](./images/genV.jpg)
+| Nom | Ce qu'on y fait |
+| --- | --- |
+| Mate Libre | Des boissons pétillantes à base de yerba maté, de Montréal |
+| Gen V | Des laitues et d'autres légumes de serre. La marque avait [deux semaines](https://canadiangrocer.com/produce-brands-mirabel-and-vog-unite-under-new-name-gen-v) au moment du salon |
+| BKind | Des soins véganes pour la peau et le corps, aussi de Montréal |
+| Wise | Des mélanges de fruits lyophilisés pour smoothies, faits au Québec |
 
-## Stands
-
-**BKind** — beau stand, prix premium, pas mon panier ce jour-là ; photo pour la mise en scène.
-
-![Produits BKind](./images/bkind-products.jpg)
-
-**Mate Libre** voisin : meilleure partie de la rangée ; ligne **matéina** = trouvaille partagée aux amis.
-
-![Kiosque Mate Libre](./images/matelibre.jpeg)
-
-**Wise** (vert / rouge) pour matins pressés — liquide, mixer, partir.
-
-![Mélanges Wise](./images/wise-smoothies.jpg)
-
-## Crédits photo
-
-Photos de hall **OS7Media** — demander avant usage commercial. Mes photos kiosque = les miennes.
-
-## Après coup
-
-Entre salon pro et dégustation géante. Content d’y être allé — prochaine fois : meilleur stock kiosque et plus d’eau.
-
-## Articles liés
-
-- [Snowflake Data-for-Breakfast]({{< ref "/posts/snowflake-data-for-breakfast/index.fr.md" >}})
-- [Support à planches — CAO au contreplaqué]({{< ref "/posts/skate-rack-cad-to-object/index.fr.md" >}})
+Je referais volontiers une édition, d'un côté ou de l'autre de la table.

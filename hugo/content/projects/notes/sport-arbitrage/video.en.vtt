@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 2f5952f50548e6b4
+
+00:00:00.500 --> 00:00:03.206
+The math behind two disagreeing bookmakers
+
+00:00:04.476 --> 00:00:09.929
+Two betting sites rarely see a match the same way, and sometimes their odds leave a small gap.
+
+00:00:10.249 --> 00:00:15.310
+This calculator from the AlgoÉTS club checks whether the gap exists, and shows the arithmetic.
+
+00:00:16.580 --> 00:00:20.792
+You type the odds from two sites, and the page adds up the inverse of each one.
+
+00:00:21.112 --> 00:00:27.509
+When that sum falls below one, it shows a result card with a stake split that pays the same on either side.
+
+00:00:28.779 --> 00:00:31.462
+See whether two sets of odds leave a gap or not.
+
+00:00:31.782 --> 00:00:34.402
+Switch to three outcomes when a match can end level.
+
+00:00:34.722 --> 00:00:38.019
+Follow the same formulas in a Python notebook with sample odds.
+
+00:00:39.289 --> 00:00:47.167
+The page calls the profit guaranteed, and that is only true on paper. It knows nothing about odds that move or bets that get refused.

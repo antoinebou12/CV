@@ -1,0 +1,14 @@
+start
+:Vous décrivez le diagramme;
+repeat
+  :L'assistant écrit la source;
+  :uml-mcp vérifie la syntaxe;
+repeat while (Valide ?) is (non, voici l'erreur) not (oui)
+:Dessiner, puis renvoyer l'image
+et un lien modifiable;
+if (Les flèches disent-elles vrai ?) then (oui)
+  :Le garder avec le code;
+else (non)
+  :Corriger la source;
+endif
+stop

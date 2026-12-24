@@ -1,67 +1,60 @@
 {
-  "title": "MistubaVideo : de la simulation au film",
+  "title": "D'un dossier de chiffres à un film",
   "lines": [
     {
       "speaker": "A",
-      "text": "Une simulation calcule où les corps ont bougé et comment une surface a changé. Mais des chiffres, ça ne fait pas une bonne présentation. Comment en faire un film ?"
+      "text": "Personne n'a jamais applaudi un dossier de fichiers numérotés."
     },
     {
       "speaker": "B",
-      "text": "Je devine que c’est là que MistubaVideo entre en scène."
+      "text": "Ça dépend. Il y avait quoi dedans ?"
     },
     {
       "speaker": "A",
-      "text": "Exactement. C’est un dépôt du projet ETSim qui fait le rendu de sorties de simulation avec Mitsuba 3, un moteur de lancer de chemins. Il y a une commande par lots pour des séquences de maillages OBJ, et un module, mitsuba-video, pour les enregistrements plus riches."
+      "text": "Des heures de simulation. Où était chaque objet, comment sa surface a changé. Tout est là, mais on ne peut rien regarder. MistubaVideo en fait des images et une vidéo, avec Mitsuba 3, un moteur de rendu qui suit la lumière dans la scène."
     },
     {
       "speaker": "B",
-      "text": "Qu’est-ce que ce module lit ?"
+      "text": "Un instant. Mistuba ou Mitsuba ?"
     },
     {
       "speaker": "A",
-      "text": "Des poses de corps et des champs de surface enregistrés, grâce à ce qu’il appelle des adaptateurs de source. L’un lit un manifeste versionné qui liste les corps, les maillages, les matériaux, les poses et les images de champ. L’autre lit un enregistrement de l’outil TextureFriction."
+      "text": "Deux lettres ont changé de place dans le nom, et la page le reconnaît. L'intérêt, c'est que le rendu est séparé de la simulation. Si l'éclairage ne vous plaît pas, vous le changez et vous recommencez, sans refaire la physique."
     },
     {
       "speaker": "B",
-      "text": "Et si j’utilise un autre simulateur ?"
+      "text": "On peut montrer autre chose que des objets qui bougent ?"
     },
     {
       "speaker": "A",
-      "text": "Une petite classe d’écriture permet à un autre simulateur d’exporter ce même format de manifeste. Le moteur de rendu n’est donc pas lié à une seule source."
+      "text": "Des valeurs sur une surface, comme la température ou les dommages. Pensez à une carte météo peinte sur l'objet. Ces valeurs peuvent aussi faire passer un métal propre à un métal rayé."
     },
     {
       "speaker": "B",
-      "text": "Que se passe-t-il une fois les données chargées ?"
+      "text": "Recalculer ça à chaque image, c'est long, non ?"
     },
     {
       "speaker": "A",
-      "text": "Il applique les poses enregistrées, puis mélange un matériau de base et un matériau affecté selon le champ de surface : on voit littéralement l’usure apparaître. Mitsuba 3 trace la lumière, et on peut ajouter une carte de chaleur, un panneau d’atlas UV à plat et une courbe de la surface couverte."
+      "text": "L'outil a une astuce. D'une image à l'autre, il n'y a parfois que quelques rayures de plus. La surface est découpée en tuiles, et il refait seulement celles qui ont changé, avec une petite marge pour que les bords restent propres."
     },
     {
       "speaker": "B",
-      "text": "Pourquoi rendre après coup plutôt que pendant la simulation ?"
+      "text": "On change la tuile, pas toute la salle de bain."
     },
     {
       "speaker": "A",
-      "text": "Parce qu’on peut changer la caméra ou l’éclairage sans refaire la simulation. C’est tout l’attrait."
+      "text": "Et si un long rendu s'arrête, il garde les images terminées et reprend."
     },
     {
       "speaker": "B",
-      "text": "Et on le pilote comment ?"
+      "text": "Il me faut une simulation pour l'essayer ?"
     },
     {
       "speaker": "A",
-      "text": "Avec quelques commandes. Inspect vérifie les données d’entrée, preview vérifie la caméra et le cadrage, render produit les images avec des préréglages de qualité nommés preview, draft et paper. Ensuite, FFmpeg encode les images en MP4."
-    },
-    {
-      "speaker": "B",
-      "text": "Donc des images, des cartes de chaleur et de la vidéo pour des rapports et des présentations."
-    },
-    {
-      "speaker": "A",
-      "text": "Voilà. La page écrite contient le schéma du pipeline."
+      "text": "Même pas, il peut générer un lancer de cube. Pour la vitesse, la page ne promet rien : tout dépend de la scène et de l'ordinateur."
     }
   ],
-  "audio_hash": "03c9b6ebbf7078e7",
-  "duration_seconds": 124
+  "audio_hash": "9daa66ddc9991a5c",
+  "duration_seconds": 96,
+  "source_hash": "5017584f4cadc22d"
 }

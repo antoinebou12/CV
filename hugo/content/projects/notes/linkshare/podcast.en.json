@@ -1,67 +1,60 @@
 {
-  "title": "linkshare: a small social network for links",
+  "title": "A bulletin board from the summer of 2015",
   "lines": [
     {
       "speaker": "A",
-      "text": "Picture a feed where friends drop the articles they're reading. You hover over a title, and a preview card pops up with the page, the votes and the comments. That's linkshare."
+      "text": "July 2015. Antoine is building a website one piece at a time. First accounts, then comments, votes, search, a list of who's online, and finally file upload."
     },
     {
       "speaker": "B",
-      "text": "And who built it?"
+      "text": "You can see all that in the history?"
     },
     {
       "speaker": "A",
-      "text": "Antoine. It's a Ruby on Rails app, version 4.1. He started from an online tutorial, then added his own pieces: a link previewer, an admin page and more ways for members to interact."
+      "text": "Step by step. The result is linkshare, a small social network for links. You post a page you like with a title and a description. The others get a preview card, give it a thumb up or down, and leave a comment."
     },
     {
       "speaker": "B",
-      "text": "So what can a member actually do?"
+      "text": "Did he invent it from scratch?"
     },
     {
       "speaker": "A",
-      "text": "Sign up with a name and an avatar picture, then post a link with a title and a description. The same form can carry a file instead of a link, so people can share documents too."
+      "text": "His notes say it was inspired by an online tutorial. He added the link previews, an admin page and more interaction. It's written with Ruby on Rails, and libraries handle a lot, such as accounts and votes."
     },
     {
       "speaker": "B",
-      "text": "And the preview card, where does that come from?"
+      "text": "So what's worth learning from it now?"
     },
     {
       "speaker": "A",
-      "text": "From a service called Embedly. The feed marks each link as an Embedly card, and a small script in the browser asks Embedly to draw the preview. The app doesn't have to fetch and parse the page itself."
+      "text": "One rule: only the author can edit or delete a link. How would you do that?"
     },
     {
       "speaker": "B",
-      "text": "Clever. What about the social part, the votes and comments?"
+      "text": "I'd hide the edit button from everyone else."
     },
     {
       "speaker": "A",
-      "text": "Every link has a like and a dislike button, handled by a Rails voting library. Comments hang off each link, so the discussion stays next to the thing being discussed."
+      "text": "Except anyone can type the address of the edit page. The check has to happen on the server, and the way it's done is elegant. The app doesn't look for the link among all links. It looks only among the ones that belong to you."
     },
     {
       "speaker": "B",
-      "text": "And when the feed gets long?"
+      "text": "So if it's someone else's..."
     },
     {
       "speaker": "A",
-      "text": "It shows five links per page, and there's a search that matches link titles or member names. Member cards even show a little online indicator."
+      "text": "It simply isn't found, and you're sent back to the list. It's a search in the right drawer, nothing more."
     },
     {
       "speaker": "B",
-      "text": "Someone has to keep it tidy, though."
+      "text": "Could I run it for my friends?"
     },
     {
       "speaker": "A",
-      "text": "That's the admin side. Accounts have an admin flag, and a ready-made admin panel lives under slash admin, where an administrator can manage links, comments and users."
-    },
-    {
-      "speaker": "B",
-      "text": "So in one small project you get accounts, uploads, previews, voting, comments, search and moderation."
-    },
-    {
-      "speaker": "A",
-      "text": "Exactly, a full tour of a classic server-rendered Rails app. The written page walks through the routes, the data model and the steps to run it."
+      "text": "Better to read it than to host it. It's an archive of 2015 tools that stopped getting security fixes long ago. As a compact example of how a social site is assembled, it still reads well."
     }
   ],
-  "audio_hash": "b008f675a95bd906",
-  "duration_seconds": 107
+  "audio_hash": "b7b4512eedc2c76d",
+  "duration_seconds": 87,
+  "source_hash": "a2756b29476f50fa"
 }

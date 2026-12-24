@@ -1,60 +1,76 @@
 {
-  "title": "D'une balance de salle de bain à une prévision de poids",
+  "title": "La balance qui a rejoint la maison connectée",
   "lines": [
     {
       "speaker": "A",
-      "text": "Une balance connectée mesure bien plus que le poids. Gras corporel, muscle, eau, et même la résistance de chaque membre. Le hic, c'est que tout ça reste d'habitude enfermé dans une seule appli de téléphone."
+      "text": "Vous montez sur votre pèse-personne. Il connaît votre poids, votre masse grasse, vos muscles. Puis il enferme tout ça dans une application mobile."
     },
     {
       "speaker": "B",
-      "text": "Et Antoine voulait le voir à côté du reste de sa maison."
+      "text": "Et on voudrait bien l'en sortir."
     },
     {
       "speaker": "A",
-      "text": "Exactement. Il voulait les mesures de la balance dans Home Assistant, avec les autres automatisations de son appartement. Il a donc fait un fork de hass_renpho, une intégration communautaire qui récupère les données du nuage Renpho, et il l'a fait avancer."
+      "text": "C'est ce qu'Antoine a voulu faire. Il utilise Home Assistant, un système qui réunit tout son appartement sur un écran, et il voulait y voir sa balance. Sauf que Renpho, le fabricant, ne publie aucun mode d'emploi pour ça."
     },
     {
       "speaker": "B",
-      "text": "Ça marche comment ?"
+      "text": "Alors on commence par où ?"
     },
     {
       "speaker": "A",
-      "text": "L'intégration se connecte au nuage Renpho avec le même compte que l'appli, puis interroge à intervalle régulier, six cents secondes dans sa configuration. Elle expose ensuite des capteurs : poids, composition, estimations métaboliques, infos sur l'appareil. Si la connexion de la maison est bloquée, il y a un réglage de proxy optionnel."
+      "text": "Par le bon travail de quelqu'un d'autre. Un développeur, Neil Allen, avait déjà compris comment l'application se connecte, et l'avait partagé. En septembre 2023, le projet s'était endormi. Antoine l'a repris et a ajouté la plupart des mesures manquantes en une dizaine de jours."
     },
     {
       "speaker": "B",
-      "text": "Comment a-t-il trouvé les champs de données ?"
+      "text": "Mais comment trouver des mesures que personne n'a documentées ?"
     },
     {
       "speaker": "A",
-      "text": "Par rétro-ingénierie. Il a passé l'outil APKLeaks sur l'appli Android, qui parcourt le paquet pour sortir les hôtes, les chemins et les noms de paramètres, un peu comme lire l'étiquette de chaque tiroir d'une armoire. Il a ensuite fait correspondre ces noms aux champs déjà connus de l'intégration et comblé les trous."
+      "text": "En regardant l'application elle-même. Il a pris un outil qui cherche les adresses web dans une application Android, un peu comme feuilleter le carnet d'adresses de quelqu'un pour savoir qui il appelle."
     },
     {
       "speaker": "B",
-      "text": "Et au bout du compte, on obtient quoi ?"
+      "text": "Et il a trouvé quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Des tableaux de bord Lovelace dans Home Assistant : un historique du poids avec des jauges de composition, et une seconde vue pour les tours de taille et les objectifs. Antoine l'ouvre quand l'entraînement ou le sommeil change."
+      "text": "Plus que prévu. Une seule pesée contient des estimations pour chaque bras, chaque jambe et le tronc. Il a transformé les plus utiles en capteurs, avec un graphique dans Home Assistant."
     },
     {
       "speaker": "B",
-      "text": "Le titre parle d'une prévision."
+      "text": "Moi, je regarderais ce graphique toutes les heures."
     },
     {
       "speaker": "A",
-      "text": "Oui. Une fois l'historique sorti de l'appli, il a monté un notebook avec pandas et Keras. D'abord une droite de tendance prolongée de trente jours, puis une forêt aléatoire, puis un réseau LSTM qui lit une fenêtre glissante de mesures passées pour prédire la suivante. Un outil de réglage a exploré le nombre d'unités et le taux d'apprentissage, et le meilleur essai utilisait cinquante-deux unités."
+      "text": "Il vous dirait que non. Les vêtements seuls déplacent le chiffre d'environ un kilo. Il se pèse donc à la même heure et regarde la pente sur plusieurs semaines."
     },
     {
       "speaker": "B",
-      "text": "Des habitudes qui rendent les données plus utiles ?"
+      "text": "C'est presque apaisant."
     },
     {
       "speaker": "A",
-      "text": "Trois, toutes simples. Se peser à la même heure, garder les mêmes vêtements, et suivre les tendances sur des semaines plutôt qu'un seul matin. C'est ce qui garde la courbe parlante. L'article complet a les tableaux de bord, la liste des capteurs et le détail du notebook."
+      "text": "Ensuite, la curiosité a pris le dessus. Avec tout cet historique, il a construit des modèles pour prévoir son poids, d'une simple droite jusqu'à un petit réseau de neurones qui regardait un an en avant."
+    },
+    {
+      "speaker": "B",
+      "text": "Un an ! Et il y croyait ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Il a surtout pris le temps de démonter son modèle. Sa conclusion : la droite toute simple, sur des valeurs quotidiennes, et jamais plus loin qu'un mois."
+    },
+    {
+      "speaker": "B",
+      "text": "L'option la plus simple gagne."
+    },
+    {
+      "speaker": "A",
+      "text": "Tant que rien ne la bat. L'article montre le tableau de bord, et la ligne de code qui explique bien des choses sur ce réseau de neurones."
     }
   ],
-  "source_hash": "36644c8f9361cab5",
-  "audio_hash": "9531e028f7b30bda",
-  "duration_seconds": 141
+  "audio_hash": "500d6a7f0a924a3e",
+  "duration_seconds": 130,
+  "source_hash": "d5699415dd6715ea"
 }

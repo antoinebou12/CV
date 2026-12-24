@@ -1,0 +1,6 @@
+{{- /* Articles that tell a project's story, as page paths. Expects repo and lang. */ -}}
+{{- $lang := .lang -}}{{- $out := slice -}}
+{{- range index hugo.Data.repository_article_index.repositories .repo -}}
+  {{- if and (eq .lang $lang) (strings.HasPrefix .path "posts/") (not (in .path "thesis-wear")) -}}{{- $out = $out | append (printf "/%s" (path.Dir .path)) -}}{{- end -}}
+{{- end -}}
+{{- return (uniq $out) -}}

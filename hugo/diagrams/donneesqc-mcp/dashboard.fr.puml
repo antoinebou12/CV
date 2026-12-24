@@ -1,0 +1,15 @@
+start
+:Adresse, rayon, vue;
+if (Entrées dans les limites ?) then (non)
+  :Refuser avec un message;
+  stop
+endif
+:Situer le point sur la carte;
+if (Dans la région de Montréal ?) then (non)
+  :Refuser avec un message;
+  stop
+endif
+:Interroger 15 sources en même temps;
+:Garder chaque réponse ou son erreur;
+:Renvoyer des cartes avec les sources;
+stop

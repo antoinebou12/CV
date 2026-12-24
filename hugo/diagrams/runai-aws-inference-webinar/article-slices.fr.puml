@@ -1,0 +1,13 @@
+rectangle "Première machine, un GPU" as m1 {
+  component "Serveur de modèle\n0,4" as a
+  component "Serveur de modèle\n0,4" as b
+  rectangle "Libre\n0,2" as f
+}
+rectangle "Deuxième machine, un GPU" as m2 {
+  component "Serveur de modèle\n0,4" as c
+  rectangle "Libre\n0,6" as g
+}
+a -[hidden]right-> b
+b -[hidden]right-> f
+c -[hidden]right-> g
+b -[hidden]down-> c

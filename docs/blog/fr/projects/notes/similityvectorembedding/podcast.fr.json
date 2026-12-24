@@ -1,67 +1,68 @@
 {
-  "title": "Trouver des films qui se ressemblent",
+  "title": "Mesurer l’angle entre deux films",
   "lines": [
     {
       "speaker": "A",
-      "text": "Tu viens de voir The Matrix et tu veux quelque chose qui y ressemble. Pas juste la même étiquette de genre, la même impression. Comment un ordinateur peut-il trouver ça ?"
+      "text": "« Un film dans le genre de The Matrix. » N’importe quel ami comprend. Une base de données, non."
     },
     {
       "speaker": "B",
-      "text": "Je dirais en comparant des mots-clés. C’est ça ?"
+      "text": "Elle connaît pourtant le titre et le genre."
     },
     {
       "speaker": "A",
-      "text": "C’est une façon de faire, et le projet l’essaie aussi. Mais l’idée centrale est autre. SimilityVectorEmbedding, ce sont des carnets Jupyter d’AlgoÉTS qui transforment un catalogue de films en vecteurs, c’est-à-dire des listes de nombres où les films semblables se retrouvent proches."
+      "text": "Oui, mais elle ne sait pas que deux résumés racontent le même type d’histoire. Ces carnets essaient donc autre chose : transformer chaque film en une liste de nombres."
     },
     {
       "speaker": "B",
-      "text": "Comment on réduit un film à des nombres ?"
+      "text": "Ça enlève un peu de magie au cinéma."
     },
     {
       "speaker": "A",
-      "text": "D’abord, on compose un texte par film : titre, année, genres, acteurs, réalisateur, résumé, pays, langue et scénaristes. Dans l’exécution enregistrée, il y a 631 films. Un petit modèle appelé MiniLM lit ce texte et produit un vecteur de 384 nombres."
+      "text": "Attends, c’est joli. Un modèle de texte lit le titre, le résumé, les acteurs, et rend 384 nombres. Vois ça comme une flèche. Deux films aux descriptions voisines ont des flèches qui pointent presque dans la même direction."
     },
     {
       "speaker": "B",
-      "text": "Et ces vecteurs vont dans une base de données ?"
+      "text": "Alors on mesure l’angle entre les flèches."
     },
     {
       "speaker": "A",
-      "text": "Oui, dans PostgreSQL avec l’extension pgvector. Quand tu tapes un titre, même approximatif, le système retrouve le titre réel le plus proche en comparant des morceaux de trois lettres. Ensuite, il classe tous les autres films par similarité cosinus, qui mesure en gros à quel point deux vecteurs pointent dans la même direction."
+      "text": "Exactement. Avec un catalogue de 631 films, la recherche pour The Matrix met ses deux suites en tête."
     },
     {
       "speaker": "B",
-      "text": "Qu’est-ce que ça donne pour The Matrix ?"
+      "text": "Ouf. Et ensuite ?"
     },
     {
       "speaker": "A",
-      "text": "Les deux suites arrivent en tête, à environ 75 et 73 pour cent. Puis viennent The Mummy, Speed et Con Air, au milieu de la cinquantaine."
+      "text": "The Mummy, Speed et Con Air, avec des scores plus bas."
     },
     {
       "speaker": "B",
-      "text": "On peut chercher avec plus d’un film ?"
+      "text": "J’ai ma fin de semaine."
     },
     {
       "speaker": "A",
-      "text": "Oui. Avec plusieurs titres, le système fait la moyenne de leurs vecteurs : une trilogie oriente donc la recherche vers ce que les trois films ont en commun. Tu peux aussi noter les titres, et les notes pondèrent le mélange. Avec The Matrix et Toy Story 2 bien notés et The Lion King noté un, la requête vient surtout des deux premiers."
+      "text": "Tu peux aussi donner des notes à plusieurs films. La recherche mélange leurs flèches. Avec The Matrix et Toy Story 2 très bien notés, Toy Story apparaît à côté des suites de The Matrix."
     },
     {
       "speaker": "B",
-      "text": "Tout se passe dans PostgreSQL, ou le projet explore d’autres outils ?"
+      "text": "C’est un projet d’Antoine tout seul ?"
     },
     {
       "speaker": "A",
-      "text": "Il en compare plusieurs. La même idée tourne sur Qdrant, il y a une version par mots-clés avec BM25, et un graphe Neo4j qui relie les films par leurs genres et leurs personnes en commun. On peut aussi poser des questions en mots simples à un modèle de langage local, et une page Gradio affiche les affiches et les scores."
+      "text": "C’est un projet d’AlgoÉTS, le club étudiant de trading algorithmique qu’il a dirigé. Il s’adresse aux gens qui découvrent la recherche vectorielle, et il la compare aux mots-clés et à un graphe."
     },
     {
       "speaker": "B",
-      "text": "C’est donc une visite guidée de la recherche par similarité."
+      "text": "Et avec des millions de films ?"
     },
     {
       "speaker": "A",
-      "text": "Exactement. L’article d’accompagnement raconte le tout comme une histoire, avec les animations de démonstration d’origine."
+      "text": "Il faudrait s’y prendre autrement, parce qu’ici chaque film est comparé un par un. La page refait le calcul avec trois nombres seulement. Commence par là."
     }
   ],
-  "audio_hash": "672964156ebb3dbd",
-  "duration_seconds": 149
+  "audio_hash": "fd01915f03148db6",
+  "duration_seconds": 100,
+  "source_hash": "f8e09b75816ac832"
 }

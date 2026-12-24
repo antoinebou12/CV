@@ -1,44 +1,60 @@
 {
-  "title": "Du fond vert aux images transparentes",
+  "title": "Le chien danse, le drap disparaît",
   "lines": [
     {
       "speaker": "A",
-      "text": "Tu as filmé quelque chose devant un fond vert. Maintenant, tu le veux sur fond transparent. Comment faire ?"
+      "text": "Un chien danse devant un drap vert. Tu voudrais le voir danser dans ton salon, à travers ton téléphone. Mais sans le drap."
     },
     {
       "speaker": "B",
-      "text": "Une incrustation chroma, j'imagine ?"
+      "text": "Il me faudrait des ciseaux, et beaucoup de patience."
     },
     {
       "speaker": "A",
-      "text": "Oui, et c'est ce que fait le pipeline d'Antoine avec OpenCV. Il lit la vidéo fond vert, extrait les images et supprime le vert."
+      "text": "Une découpe par image de la vidéo, bonne chance. Antoine a écrit un programme pour ça. On lui donne la vidéo, et il rend une pile d'images où le vert est devenu transparent."
     },
     {
       "speaker": "B",
-      "text": "Et à la sortie ?"
+      "text": "Mon drap a des plis et des ombres, par contre."
     },
     {
       "speaker": "A",
-      "text": "Une séquence d'images PNG avec canal alpha, donc un fond vraiment transparent."
+      "text": "C'est prévu. Le programme met la luminosité de côté. Une ombre est plus foncée, mais elle reste verte. Il compare donc seulement la teinte, en prenant le coin en haut à gauche comme référence."
     },
     {
       "speaker": "B",
-      "text": "Pourquoi s'arrêter aux PNG ?"
+      "text": "Et c'est vert ou pas vert, un point c'est tout ?"
     },
     {
       "speaker": "A",
-      "text": "Parce que c'est une étape intermédiaire souple. À partir de ces images, on fabrique un GIF ou on alimente un codec vidéo qui gère l'alpha. La capture, la suppression du fond et l'encodage final restent séparés."
+      "text": "Non, il y a un entre-deux. Tout près de la référence, le pixel s'efface. Loin, il reste. Au milieu, il devient à moitié transparent. C'est ce qui évite que le poil ait l'air coupé aux ciseaux."
     },
     {
       "speaker": "B",
-      "text": "Une séparation propre."
+      "text": "Il doit rester un petit halo vert autour du chien."
     },
     {
       "speaker": "A",
-      "text": "La page écrite donne le détail."
+      "text": "Il en resterait un, oui. Une deuxième étape retire donc un peu de vert, surtout là où le pixel est le plus transparent."
+    },
+    {
+      "speaker": "B",
+      "text": "Ensuite, je publie mon chien."
+    },
+    {
+      "speaker": "A",
+      "text": "D'abord, les images restent sur ton disque. Tu peux en jeter une ratée ou la retoucher. Puis tu en fais un GIF ou une vidéo."
+    },
+    {
+      "speaker": "B",
+      "text": "C'est fait pour qui ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Pour ceux qui créent des effets de réalité augmentée, dans Lens Studio de Snapchat par exemple, ou qui font du montage. Une seule consigne : pas de chien dans le coin en haut à gauche."
     }
   ],
-  "audio_hash": "6015b570ecbd30cf",
-  "duration_seconds": 50,
-  "source_hash": "11f637d87c596f83"
+  "audio_hash": "6b2a0c3f99ae3f84",
+  "duration_seconds": 96,
+  "source_hash": "2cbffa616e366080"
 }

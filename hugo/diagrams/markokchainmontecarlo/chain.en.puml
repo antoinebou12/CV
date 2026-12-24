@@ -1,0 +1,7 @@
+left to right direction
+state "Low\n140 to 150" as L
+state "High\n150 to 160" as H
+[*] --> L
+L --> H : 1.00
+H --> H : 0.67
+H --> L : 0.33

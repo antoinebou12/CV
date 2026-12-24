@@ -1,169 +1,129 @@
-# Installer des paquets Python pour les add-ons Blender (Windows, Blender 4.2+)
+# Installer des paquets Python pour Blender sans figer l'interface
 
-> pip dans le Python embarqué de Blender — dossier modules utilisateur, thread d’arrière-plan, popups.
+> Un court script qui installe des paquets pip dans le Python de Blender sans bloquer l'interface, et les cas où il vaut mieux livrer des wheels.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/posts/blender-python-packages/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/blender-python-packages/index.md
 - Publié: 2025-02-08
-- Mis à jour: 2026-11-05
-- Tags: Blender, Python, Pip, Addons, Plugins
-- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)Les add-ons Blender qui ont besoin de **NumPy**, **meshio** ou **requests** butent tous sur le même mur : Blender embarque **son propre Python**, donc le `pip` du système ne sert à rien. J’ai écrit un petit installateur qui cible le `sys.executable` de Blender, dépose les paquets dans `scripts/modules` et tourne dans un **thread d’arrière-plan** pour que l’interface reste réactive (Blender 4.2+, Windows).
+- Mis à jour: 2026-12-24
+- Tags: Blender, Python, Pip, Addons
+- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-## Le problème en une phrase
 
-Un `pip install` global ne rend pas `import meshio` disponible dans Blender : l’interpréteur est celui fourni avec Blender.
 
-## La stratégie
+Vous écrivez une extension Blender, elle a besoin de `meshio`, vous lancez `pip install meshio`, et Blender répète que le module n'existe pas. Le paquet est allé dans le mauvais Python. Voici un court script qui le place dans le bon pendant que l'interface reste utilisable, et la raison d'être de chaque partie.
 
-| Élément | Rôle |
-|---------|------|
-| `sys.executable` | Lancer **pip avec le Python de Blender** |
-| `bpy.utils.user_resource("SCRIPTS", path="modules")` | Dossier d’installation accessible en écriture, par utilisateur et par version |
-| `site.addsitedir` | Rendre les imports résolubles |
-| Thread d’arrière-plan + `bpy.app.timers` | Ne pas figer l’interface ; afficher une fenêtre à la fin |
+## Deux Python sur un même ordinateur
 
-## Le script d’installation
+Blender est livré avec son propre interpréteur Python. Celui de votre terminal est un autre programme, avec un autre dossier de paquets, souvent une autre version, et aucun des deux ne regarde dans le dossier de l'autre.
+
+*pip* est l'outil qui télécharge les paquets Python et les range dans un dossier. Il travaille pour le Python qui l'a lancé. Dans un terminal, c'est celui de l'ordinateur : l'installation réussit, et Blender ne trouve toujours rien.
+
+*Schéma : Les deux installations réussissent. Seule celle du script arrive là où Blender regarde.*
+
+Deux éléments règlent le problème. Dans Blender, `sys.executable` désigne le Python de Blender : on peut donc s'en servir pour lancer pip. Et chaque utilisateur a un dossier `scripts/modules` que Blender ajoute à son chemin d'importation. On peut y écrire sans droits d'administrateur, contrairement au dossier du programme sous Windows.
+
+Je suis tombé sur ce problème en ajoutant des paquets à [bloc, mon extension de stockage infonuagique](https://antoineboucher.info/CV/blog/fr/posts/bloc-blender-cloud-storage/), qui utilise la même astuce.
+
+![Blender 4.3 avec la première version de l'installateur dans l'éditeur de texte, la console à gauche et le cube par défaut au-dessus](https://antoineboucher.info/CV/blog/posts/blender-python-packages/images/blender-scripting-installer.webp "La première version de l'installateur dans l'espace Scripting de Blender.")
+
+## Le script
 
 ```python
-import bpy
-import sys
+import importlib.util
 import site
-import logging
 import subprocess
-import threading
+import sys
 
-# Set up logging
-logger = logging.getLogger(__name__)
-logging.basicConfig(level=logging.INFO)
+import bpy
 
-# List of packages required by the add-on/plugin
-REQUIRED_PACKAGES = {
-    "fileseq": "fileseq==1.15.2",
+REQUIRED = {
     "meshio": "meshio==5.3.4",
-    "rich": "rich==13.7.0",
-    "requests": "requests==2.31.0"
+    "fileseq": "fileseq==1.15.2",
 }
 
-def get_blender_python_path():
-    """Returns the path of Blender's embedded Python interpreter."""
-    return sys.executable
+def modules_dir():
+    path = bpy.utils.user_resource("SCRIPTS", path="modules", create=True)
+    site.addsitedir(path)
+    return path
 
-def get_modules_path():
-    """Return a writable directory for installing Python packages."""
-    return bpy.utils.user_resource("SCRIPTS", path="modules", create=True)
-
-def append_modules_to_sys_path(modules_path):
-    """Ensure Blender can find installed packages."""
-    if modules_path not in sys.path:
-        sys.path.append(modules_path)
-    site.addsitedir(modules_path)
-
-def display_message(message, title="Notification", icon='INFO'):
-    """Show a popup message in Blender."""
-    def draw(self, context):
+def popup(message, icon="INFO"):
+    def draw(self, _context):
         self.layout.label(text=message)
-    def show_popup():
-        bpy.context.window_manager.popup_menu(draw, title=title, icon=icon)
-        return None  # Stops timer
-    bpy.app.timers.register(show_popup)
 
-def install_package(package, modules_path):
-    """Install a single package using Blender's Python."""
-    try:
-        logger.info(f"Installing {package}...")
-        subprocess.check_call([
-            get_blender_python_path(),
-            "-m",
-            "pip",
-            "install",
-            "--upgrade",
-            "--target",
-            modules_path,
-            package
-        ])
-        logger.info(f"{package} installed successfully.")
-    except subprocess.CalledProcessError as e:
-        logger.error(f"Failed to install {package}. Error: {e}")
-        display_message(f"Failed to install {package}. Check console for details.", icon='ERROR')
+    bpy.context.window_manager.popup_menu(draw, title="Python packages", icon=icon)
 
-def background_install_packages(packages, modules_path):
-    """Install missing packages in a background thread."""
-    def install_packages():
-        wm = bpy.context.window_manager
-        wm.progress_begin(0, len(packages))
-        for i, (module_name, pip_spec) in enumerate(packages.items()):
-            try:
-                __import__(module_name)
-                logger.info(f"'{module_name}' is already installed.")
-            except ImportError:
-                install_package(pip_spec, modules_path)
-            wm.progress_update(i + 1)
-        wm.progress_end()
-        display_message("All required packages installed successfully.")
-    threading.Thread(target=install_packages, daemon=True).start()
+def install_missing():
+    target = modules_dir()
+    missing = [
+        spec for name, spec in REQUIRED.items()
+        if importlib.util.find_spec(name) is None
+    ]
+    if not missing:
+        return
 
-# Setup
-modules_path = get_modules_path()
-append_modules_to_sys_path(modules_path)
+    process = subprocess.Popen(
+        [sys.executable, "-m", "pip", "install", "--target", target, *missing]
+    )
 
-# Start package installation
-background_install_packages(REQUIRED_PACKAGES, modules_path)
+    def check():
+        code = process.poll()
+        if code is None:
+            return 1.0  # still installing, look again in one second
+        importlib.invalidate_caches()
+        if code == 0:
+            popup("Packages installed. Restart Blender if an import still fails.")
+        else:
+            popup("pip failed. Open the system console for details.", icon="ERROR")
+        return None  # stop the timer
+
+    bpy.app.timers.register(check, first_interval=1.0)
+
+install_missing()
 ```
 
-Quatre détails font tout le travail :
+Pour l'essayer, ouvrez l'espace Scripting, collez-le dans l'éditeur de texte et appuyez sur Run Script. Sous Windows, `Window > Toggle System Console` montre ce que fait pip.
 
-- Dans Blender, `sys.executable` est l’interpréteur de Blender : `pip` installe donc pour le Python qui fera l’import.
-- `--target` écrit dans le dossier utilisateur `scripts/modules`, accessible sans droits administrateur et conservé quand l’add-on est rechargé.
-- La vérification `__import__` saute les paquets déjà importables ; une deuxième exécution est rapide.
-- Les fenêtres passent par `bpy.app.timers`, car seule la boucle principale peut toucher l’interface, pas le thread d’installation.
+Dans une extension, gardez les fonctions et appelez `install_missing()` depuis `register()`. Importez les paquets dans les opérateurs qui s'en servent. Un import en haut du fichier s'exécute avant l'installation et empêche l'extension de se charger.
 
-## Comment l’exécuter
+`REQUIRED` associe le nom qu'on importe au nom qu'on installe, parce qu'ils peuvent différer : on installe `Pillow` et on importe `PIL`.
 
-**Option A — espace Scripting :** coller le script dans l’éditeur de texte → Run Script → attendre la fenêtre de confirmation.
+Lu de haut en bas, le script fait ceci :
 
-![Espace Scripting de Blender avec l’installateur dans l’éditeur de texte](https://antoineboucher.info/CV/blog/posts/blender-python-packages/images/img-001.png)
+*Schéma : La boucle garde Blender utilisable. Elle pose une courte question chaque seconde et n'attend jamais la réponse.*
 
-**Option B — dans le `register()` d’un add-on :**
+## Pourquoi il n'y a pas de fil d'exécution
 
-```python
-def register():
-    modules_path = get_modules_path()
-    append_modules_to_sys_path(modules_path)
-    background_install_packages(REQUIRED_PACKAGES, modules_path)
+Ma première version lançait pip dans un fil d'arrière-plan et mettait à jour la barre de progression de Blender à partir de là. C'est justement ce que la documentation de Blender [déconseille](https://docs.blender.org/api/current/info_gotchas_threading.html) : son interface Python n'est pas prévue pour plusieurs fils, et y toucher depuis un autre fil peut faire planter le programme d'une manière difficile à retracer.
+
+Pip n'a pas besoin de fil, puisqu'il s'exécute déjà dans un processus séparé. `Popen` le démarre et rend la main tout de suite. Une minuterie s'exécute ensuite chaque seconde sur le fil principal de Blender et demande si le processus a terminé. Elle seule touche à l'interface.
+
+La première version annonçait aussi un succès même quand un paquet avait échoué. Celle-ci lit le code de sortie de pip.
+
+Un *code de sortie* est le nombre que chaque programme laisse en se terminant. Zéro veut dire que tout s'est bien passé, et toute autre valeur que quelque chose a échoué.
+
+Cette version a été vérifiée dans Blender 5.0.1 sous Windows, en mode sans interface, en installant un petit paquet local dans un profil vide.
+
+## Quand un paquet amène ses amis
+
+Avec `--target`, pip ignore ce que Blender possède déjà. `meshio` dépend de NumPy, alors pip télécharge un autre NumPy à côté de celui de Blender. Si les versions diffèrent, d'autres extensions peuvent cesser de fonctionner de façon déroutante.
+
+Vérifiez la version de Blender dans sa console Python avec `import numpy; numpy.__version__`, puis fixez cette même version dans `REQUIRED`, ou installez avec `--no-deps` et dressez vous-même la liste de ce qu'il faut. Fixez aussi tout le reste. Une nouvelle version de Blender peut passer à un Python plus récent, et un paquet compilé pour l'un ne se chargera pas dans l'autre.
+
+## Si vous comptez la publier
+
+Télécharger du code au premier lancement convient à vos propres outils ou à une petite équipe. Pour ce que vous distribuez, Blender 4.2 a apporté une meilleure solution : des extensions qui transportent leurs paquets. On télécharge les fichiers wheel, on les place dans un dossier `wheels` et on les énumère dans `blender_manifest.toml` :
+
+Un *wheel* est un paquet déjà prêt à installer, dans un seul fichier. Son nom dit à quoi il convient. Dans l'exemple donné ici, `py3-none-any` signifie n'importe quel Python 3, sur n'importe quel système.
+
+```toml
+wheels = [
+  "./wheels/fileseq-1.15.2-py3-none-any.whl",
+]
 ```
 
-Livrez les dépendances avec l’add-on : les utilisateurs n’ont plus à deviner quel Python utiliser.
+Blender les installe avec l'extension, hors ligne, et il n'y a plus d'étape de premier lancement à expliquer. La [page du manuel sur les wheels](https://docs.blender.org/manual/en/latest/advanced/extensions/python_wheels.html) traite des paquets qui contiennent du code compilé, pour lesquels il faut un fichier par plateforme.
 
-## Dépannage
+Je commencerais par là aujourd'hui, et je garderais le script pour les expériences qui ne quittent jamais mon ordinateur. Une version antérieure de cet article a paru sur [Medium](https://medium.com/@antoine.boucher012/a-method-to-install-python-packages-for-add-ons-plugins-in-blender-windows-blender-4-2-98bcbe10fa81).
 
-- Redémarrer Blender après la première installation.
-- `print(sys.path)` si un import échoue, pour vérifier que `modules` figure dans la liste.
-- Épingler les versions : le Python de Blender n’est pas le 3.12 de votre système.
-
-## Quand ne pas utiliser ce modèle
-
-| Cas | Pourquoi |
-|-----|----------|
-| L’add-on vise beaucoup de versions de Blender | Épingler et tester par version mineure |
-| Piles CUDA lourdes | Peuvent dépasser la configuration GPU et pilotes de l’utilisateur |
-| Postes d’entreprise verrouillés | pip peut être bloqué ; fournir les wheels à la main |
-
-## À retenir
-
-Automatisez l’installation des dépendances dans le bac à sable de Blender. Les utilisateurs arrêtent de demander « quel Python ? », et c’est vous qui maîtrisez la liste dans `REQUIRED_PACKAGES`.
-
-## Articles liés
-
-- [Support à planches : de la CAO au contreplaqué](https://antoineboucher.info/CV/blog/fr/posts/skate-rack-cad-to-object/) : chaîne de fabrication physique
-- [Figurines IA et impression 3D](https://antoineboucher.info/CV/blog/fr/posts/ai-figurines-3d-printing/) : outils de maillage dans un autre écosystème
-
-## Références
-
-- [API Blender](https://docs.blender.org/api/current/)
-- [Gérer Python dans Blender](https://wiki.blender.org/wiki/Building_Blender/Python)
-- [Guide d’empaquetage Python](https://packaging.python.org/)
-
----
-
-*Publié à l’origine sur [Medium](https://medium.com/@antoine.boucher012/a-method-to-install-python-packages-for-add-ons-plugins-in-blender-windows-blender-4-2-98bcbe10fa81) (en anglais).*

@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Green-screen video in, transparent frames out"
+  goal:
+    - "You filmed someone in front of a green sheet, and now you only want the person."
+    - "This command-line tool removes the green and gives you images with a truly transparent background."
+  parts: ["Clip or YouTube link", "Numbered frames", "Green removed", "PNG, GIF or video"]
+  how:
+    - "Give it a file or a YouTube link, and it cuts the video into numbered frames."
+    - "It then checks how close each pixel is to the green, erases the matches, and saves pictures, a GIF or a video."
+  uses:
+    - { label: "Animate an AR lens", say: "Load the transparent frames in Lens Studio and they become a 2D animation for your lens." }
+    - { label: "Make a transparent GIF", say: "Turn the same frames into a GIF that sits on any background." }
+    - { label: "Keep one video file", say: "Or pack them into a single video that keeps its transparency." }
+  close: "By default, it takes its green from a pixel in the corner of the image. Keep your lamp out of that corner."
+fr:
+  tagline: "Du fond vert aux images transparentes"
+  goal:
+    - "Vous avez filmé quelqu'un devant un drap vert, et vous voulez garder seulement la personne."
+    - "Cet outil en ligne de commande enlève le vert et vous remet des images au fond vraiment transparent."
+  parts: ["Vidéo ou lien YouTube", "Images numérotées", "Vert retiré", "PNG, GIF ou vidéo"]
+  how:
+    - "Donnez-lui un fichier ou un lien YouTube, et il découpe la vidéo en images numérotées."
+    - "Il regarde ensuite si chaque pixel est proche du vert, efface ceux qui le sont, puis enregistre des images, un GIF ou une vidéo."
+  uses:
+    - { label: "Animer un filtre AR", say: "Chargez les images transparentes dans Lens Studio pour en faire l'animation 2D d'un filtre." }
+    - { label: "Créer un GIF transparent", say: "Avec les mêmes images, faites un GIF qui se pose sur n'importe quel fond." }
+    - { label: "Garder une seule vidéo", say: "Ou rassemblez-les dans une vidéo qui conserve sa transparence." }
+  close: "Par défaut, il prend son vert sur un pixel dans le coin de l'image. Évitez d'y laisser traîner une lampe."

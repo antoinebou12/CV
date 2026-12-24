@@ -1,67 +1,72 @@
 {
-  "title": "Following a frame from the network to the screen",
+  "title": "Where a streamed frame waits on a Nintendo Switch",
   "lines": [
     {
       "speaker": "A",
-      "text": "Picture a video stream with a perfectly healthy bitrate that still feels late. The numbers look fine, and your thumbs disagree. So where did the time go?"
+      "text": "Picture a PC game playing on a Nintendo Switch, over Wi-Fi. The console receives a frame in about one millisecond and decodes it in about one more. And then rendering takes more than fifteen."
     },
     {
       "speaker": "B",
-      "text": "That's a sneaky one. If the speed looks fine, where do you even start looking?"
+      "text": "At sixty frames a second you only have about sixteen and a half. So that's pretty much the whole budget."
     },
     {
       "speaker": "A",
-      "text": "That's the question behind Artemis Switch, Antoine's fork of Moonlight-Switch, a game streaming client for the Nintendo Switch. He focuses on the short trip between receiving a frame and putting it on screen, and asks where each frame waited."
+      "text": "Right, and the numbers on screen couldn't say where a frame had been waiting. So he followed one, from the network all the way to the display."
     },
     {
       "speaker": "B",
-      "text": "So the PC does the heavy lifting, and the Switch just shows the result?"
+      "text": "And he's not starting from zero here. The base is Moonlight-Switch, an open-source project by somebody else."
     },
     {
       "speaker": "A",
-      "text": "Exactly. A PC running Sunshine or Apollo sends the game over the Moonlight protocol. On the Switch, the video is decoded with FFmpeg and NVDEC, lands in a small queue, and a graphics layer called deko3d presents it. The client owns everything from that queue onward, so it's easy to tell whose job a hiccup is."
+      "text": "Exactly. The streaming, the hardware decoding, the interface, all of that was there. He sent them a small fix so it would build with the current tools, they merged it in two days, and later he started his own version, Artemis-Switch."
     },
     {
       "speaker": "B",
-      "text": "Like a restaurant kitchen. Plates come out, wait at the pass, then a server carries them to the table."
+      "text": "So how do you follow a frame?"
     },
     {
       "speaker": "A",
-      "text": "Great picture, and the pass is where Antoine's clever part lives. When frames pile up, the client decides which to keep. It checks the deadline of the oldest frame first, and once the queue is ready, it drops older frames and shows the freshest."
+      "text": "You stamp it four times. When it arrives, when it's decoded, when it's picked, and when it's drawn. The gap between decoded and picked is time spent in a queue, and nobody could see it before."
     },
     {
       "speaker": "B",
-      "text": "Why the oldest frame instead of just the newest?"
+      "text": "Then he adds two rules. Always show the newest frame, and wait for the right moment to show it. Sounds sensible to me."
     },
     {
       "speaker": "A",
-      "text": "If the gate chased the newest arrival, its deadline would keep sliding forward. Frames would keep coming in, but nothing would be shown. Anchoring on the oldest deadline keeps the screen moving, and a backlog can skip the usual wait so a slow renderer catches up."
+      "text": "It is, but the order matters. If you throw away the old frame first and then check the clock, the new one is never quite due. Another arrives, and you start waiting again. Swap the two steps, and the picture flows."
     },
     {
       "speaker": "B",
-      "text": "And how do you know it's working?"
+      "text": "So let the oldest frame decide when, then jump to the newest. That's neat, it's basically how a good queue should work anywhere."
     },
     {
       "speaker": "A",
-      "text": "A small telemetry piece times each stage separately: decode, queue wait, render, GPU submission, the real video bitrate, and milestones like first packet and first presented frame. It uses a monotonic clock, so timings stay steady."
+      "text": "And now there's a test that plays that exact situation with a pretend clock. It doesn't need a console, or a network."
     },
     {
       "speaker": "B",
-      "text": "So instead of one vague latency number, you get a timeline for each frame."
+      "text": "Then he takes the same idea to a New 3DS. The top screen there is four hundred by two hundred and forty pixels."
     },
     {
       "speaker": "A",
-      "text": "Yes. The app also offers Fit, Fill and Stretch modes, FSR-style upscaling with sharpening, named stream profiles and a performance overlay. Keep the host, scene and network fixed, change one option at a time, and compare queue wait and present intervals, handheld and docked separately."
+      "text": "So you ask the PC for exactly that size, and you give the picture the whole top screen. Gamepad, keyboard, statistics, everything else goes downstairs to the touch screen."
     },
     {
       "speaker": "B",
-      "text": "A neat habit for any pipeline."
+      "text": "And the last step is leaving the PC out completely."
     },
     {
       "speaker": "A",
-      "text": "Exactly: don't ask how fast the decoder is, ask where each frame waited. The full write-up has the pipeline diagram and the source links."
+      "text": "Yeah, a co-op version of Super Mario 64, again on top of another team's engine. On a real 3DS it wouldn't start, and every emulator said it was fine. It turned out the package was asking for the old console's memory, 64 megabytes, and the game alone needed almost all of it."
+    },
+    {
+      "speaker": "B",
+      "text": "One setting, and only real hardware could tell you. Let the oldest frame set the clock, and always try the real console. The article has the code, and the screenshot where it all started."
     }
   ],
-  "audio_hash": "a49adc71e195ecb3",
-  "duration_seconds": 140
+  "audio_hash": "53a246da19933822",
+  "duration_seconds": 149,
+  "source_hash": "1f3021c47950363e"
 }

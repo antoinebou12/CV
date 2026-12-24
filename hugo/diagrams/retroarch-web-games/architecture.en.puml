@@ -1,0 +1,15 @@
+cloud "libretro buildbot" as bot
+node "Docker container" {
+  component "Setup script\n(at build time)" as setup
+  component "Web folder\nplayer, cores, listings" as web
+  component "nginx" as nginx
+}
+node "Your browser" {
+  component "RetroArch\nin WebAssembly" as ra
+  database "IndexedDB\nsaves and your files" as db
+}
+bot --> setup
+setup -> web
+web -> nginx
+nginx --> ra : HTTP 8080
+ra <-> db

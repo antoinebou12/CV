@@ -200,8 +200,10 @@ def main() -> int:
         else:
             add_url(urlset, loc, args.lastmod, existing)
 
-    # Static HTML reports published with the CV (papers/**.html).
+    # Static HTML pages published with the CV (papers/**.html), except redirects.
     for page in sorted((blog_dir.parent / "papers").rglob("*.html")):
+        if 'http-equiv="refresh"' in page.read_text(encoding="utf-8", errors="ignore")[:6000]:
+            continue
         add_url(urlset, f"{site_root}/{page.relative_to(blog_dir.parent).as_posix()}", args.lastmod, existing)
 
     out_tree = ET.ElementTree(urlset)

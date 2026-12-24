@@ -1,10 +1,134 @@
 ---
-title: "ESP32-7SEG: An embedded clock with network setup"
+title: "ESP32-7SEG: a Wi-Fi countdown on four digits"
 date: 2026-10-23T12:00:00-04:00
-description: "ESP32-7SEG connects an ESP32 clock display to network configuration and an HTTP interface. The firmware startup decides whether saved Wi-Fi settings can…"
+lastmod: 2026-12-23
+description: "Firmware and an Android app that turn an ESP32 board and a four-digit display into a countdown timer and stopwatch you control over Wi-Fi."
 translationKey: repository-note-esp32-7seg
 repository_note: "ESP32-7SEG"
+docs: true
 mermaid: true
+aliases:
+  - /projects/esp32-7seg/
 ---
 
-{{< repository-note >}}
+## A timer you set from across the room
+
+A kitchen timer makes you walk to it. This one sits where everyone can read it, and you start it from your phone. An ESP32, a small and cheap board with Wi-Fi built in, drives a four-digit display like the ones on an alarm clock, showing minutes and seconds.
+
+The board is its own website. There is no cloud service and no account.
+
+![The web page served by the board, with stopwatch, countdown and preset buttons](images/featured.png)
+
+{{< usecases >}}
+
+## What it does, and what is shaky
+
+| Feature | State in the code |
+| --- | --- |
+| First-time Wi-Fi setup from a browser | The board opens its own network and lists nearby ones |
+| Countdown and stopwatch | Run in a background task, up to 99 minutes 59 seconds on the display |
+| Live updates | Sent to browsers and apps over a WebSocket |
+| Android app | Native controls, presets and a notification |
+| Pause | Suspends the timer; pressing start begins again from the values sent, it does not resume |
+| Bluetooth | A scanning function exists but nothing calls it |
+
+One honest warning: in the current source, the pause handler in `web_server.cpp` uses a variable it never declares, so I expect the build to fail there until it is added. A compiled `firmware.bin` from February 2024 is in `firmware/v0.0.1.zip`.
+
+## Starting a countdown
+
+{{< sequence title="Five minutes, from the phone" >}}
+actors: You | Phone or browser | ESP32 | Display
+You -> Phone or browser: Pick 5 minutes, press start
+Phone or browser -> ESP32: `POST /timer-action`
+ESP32 -> ESP32: Creates the timer task
+ESP32 --> Phone or browser: "Timer started" on the WebSocket
+ESP32 -> Display: Shows 05:00
+ESP32 -> Display: One update per second
+ESP32 --> Phone or browser: Remaining time on each tick
+{{< /sequence >}}
+
+## The parts
+
+{{< diagram "architecture" "The web page and the Android app use the same HTTP addresses, so the board has one interface to maintain." >}}
+
+{{< diagram "states" "The intended life of the timer. Stop always brings it home." >}}
+
+## Counting without drifting
+
+The ESP32 runs FreeRTOS, which lets several tasks take turns. The timer gets its own task, so the web server stays responsive while it counts.
+
+{{< walk lang="cpp" file="src/display.cpp" url="https://github.com/antoinebou12/ESP32-7SEG/blob/6cac20eed8dc6293d011a0c8a8341654e0870b80/src/display.cpp#L77-L92" >}}
+unsigned long now = millis();
+int elapsedTime = (now - startTime) / 1000;
+
+switch (currentMode)
+{
+    case COUNTDOWN:
+    {
+        int remainingTime = max(setTimeSeconds - elapsedTime, 0);
+        int remainingMinutes = remainingTime / 60;
+        int remainingSeconds = remainingTime % 60;
+        updateDisplay(remainingMinutes, remainingSeconds, callbacks->displayCallback);
+        if (remainingTime <= 0)
+        {
+            stopTimeTask(callbacks->timerCallback);
+        }
+        break;
+===
+1-2 | `millis()` is the time since power-up. Elapsed time is computed from the start, so a late tick does not add up.
+4-5 | What happens depends on the mode.
+8-10 | Countdown: what is left, never below zero, split into minutes and seconds.
+11 | Writes the digits and tells the listeners.
+12-15 | At zero the task stops itself.
+{{< /walk >}}
+
+There is a subtlety here. Stopping "itself" deletes the running task immediately, so the lines that clear the display and set the mode back to stopped are not reached when a countdown ends. The digits stay at zero.
+
+## Finding the network
+
+{{< walk lang="cpp" file="src/main.cpp" url="https://github.com/antoinebou12/ESP32-7SEG/blob/6cac20eed8dc6293d011a0c8a8341654e0870b80/src/main.cpp#L17-L30" >}}
+// Attempt to load saved WiFi credentials
+String ssid, password;
+if (loadWiFiCredentials(ssid, password)) {
+    if (!connectToWiFi(ssid.c_str(), password.c_str())) {
+        Serial.println("Failed to connect with saved credentials. Switching to AP mode.");
+        setupWiFi();
+    }
+} else {
+    Serial.println("No stored WiFi credentials found. Setting up as AP.");
+    setupWiFi();
+}
+
+startClockDisplay();
+setupWebServer();
+===
+3 | Reads the network name and password saved in NVS, the board's small permanent memory.
+4-7 | Tries them. If they fail, for instance after moving house, the board opens its own network instead.
+8-10 | Nothing saved: first run, same fallback.
+13-14 | Only then does it start the display and the web server.
+{{< /walk >}}
+
+## Build it
+
+You need an ESP32 board (the README uses a FireBeetle), an Adafruit 7-segment display with I2C backpack, wires, and PlatformIO.
+
+```bash
+git clone https://github.com/antoinebou12/ESP32-7SEG.git
+cd ESP32-7SEG
+pio run --target upload
+pio device monitor
+```
+
+These are PlatformIO's usual commands applied to the project's `platformio.ini`; I did not run them. On first boot, join the `ESPTimer` network and open the address shown in the serial monitor. Choose your Wi-Fi, then use `http://esptimer.local`, the name the board announces on your network. The `android` folder opens in Android Studio.
+
+## Access and safety
+
+| What | Detail |
+| --- | --- |
+| Open setup network | `ESPTimer` has no password. Anyone nearby can join while it is up |
+| Web server on port 80 | Plain HTTP, no login. Anyone on the network can run the timer or reset the Wi-Fi settings |
+| Any web origin allowed | Other web pages open in your browser can call the board |
+| Stored Wi-Fi password | Kept in NVS, not encrypted by this code |
+| Android permissions | Location and Wi-Fi (Android requires location to scan networks), internet and notifications |
+
+Keep it on a home network you trust and never forward its port from your router. A guest or separate network for gadgets is a good place for it.

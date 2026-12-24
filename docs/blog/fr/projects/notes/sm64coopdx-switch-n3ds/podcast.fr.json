@@ -1,32 +1,60 @@
 {
-  "title": "Porter un jeu sur Switch et New 3DS",
+  "title": "Refaire la plomberie pour la Switch",
   "lines": [
     {
       "speaker": "A",
-      "text": "Comment faire tourner le même jeu sur une Switch et une New 3DS ?"
+      "text": "Un logiciel de PC tient beaucoup de choses pour acquises : un clavier, des fenêtres, beaucoup de mémoire. Une console n’a rien de tout ça sous la même forme."
     },
     {
       "speaker": "B",
-      "text": "C'est la question derrière ce fork de sm64coopdx, la version coopérative de Super Mario 64. Antoine explore les deux consoles comme cibles."
+      "text": "Et si on veut quand même l’amener sur la console ?"
     },
     {
       "speaker": "A",
-      "text": "On réécrit tout le jeu pour chacune ?"
+      "text": "Alors on fait un portage. Antoine compare ça au déménagement d’une maison. Les pièces restent pareilles, mais il faut rebrancher tous les tuyaux."
     },
     {
       "speaker": "B",
-      "text": "Non. Le code commun du jeu et de la coopération reste au-dessus, et le graphisme, l'audio et les commandes passent par des couches propres à chaque plateforme. Chaque console n'a qu'à remplir ces couches."
+      "text": "Et c’est quoi, la maison ?"
     },
     {
       "speaker": "A",
-      "text": "Propre. Et pour tester le matériel ?"
+      "text": "S M 64 Coop D X, un projet de la Coop Deluxe Team qui permet de jouer à plusieurs à la version PC de Super Mario 64. Le jeu, le multijoueur et les mods, c’est leur travail. Antoine a fait un fork pour la Switch et s’occupe du reste : les commandes, le son, le sans-fil local, la saisie de texte."
     },
     {
       "speaker": "B",
-      "text": "Il y a une petite sonde de plateforme, un exécutable plus léger que le jeu complet, pour essayer les choses sur l'appareil. Le travail est surtout du C bas niveau, orienté réseau et mémoire pour consoles portables, avec le projet amont crédité. L'article montre la structure."
+      "text": "L’équipe d’origine continue de changer des choses. Il doit tout refaire ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Non. L’outil copie quelques fichiers et y fait des modifications très précises. Si le texte attendu a changé, tout s’arrête. C’est l’épingle du couturier qui refuse d’entrer parce que le tissu a bougé."
+    },
+    {
+      "speaker": "B",
+      "text": "Mieux vaut une épingle têtue qu’un pantalon de travers."
+    },
+    {
+      "speaker": "A",
+      "text": "Exactement. Sur une Switch qui exécute déjà du homebrew, il y a des versions publiées, avec des salons en ligne et le jeu à proximité. Pour la New 3DS, c’est commencé, mais les notes disent de ne pas encore la qualifier de jouable."
+    },
+    {
+      "speaker": "B",
+      "text": "Et le jeu vient avec ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Non. C’est non officiel et sans aucune donnée du jeu. Tu fournis ta propre copie nord-américaine, obtenue légalement."
+    },
+    {
+      "speaker": "B",
+      "text": "Donc j’apporte mes meubles."
+    },
+    {
+      "speaker": "A",
+      "text": "C’est ça. La page explique comment rejoindre des amis depuis le divan."
     }
   ],
-  "audio_hash": "c15b58f2d75ef41b",
-  "duration_seconds": 53,
-  "source_hash": "e57683374e5068ed"
+  "audio_hash": "6089e337ed354ed5",
+  "duration_seconds": 104,
+  "source_hash": "52c9d34b59e1d40b"
 }

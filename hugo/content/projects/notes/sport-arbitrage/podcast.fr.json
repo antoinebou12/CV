@@ -1,67 +1,64 @@
 {
-  "title": "Sport-Arbitrage : quand les cotes s’additionnent",
+  "title": "Une addition qui devrait dépasser un",
   "lines": [
     {
+      "speaker": "B",
+      "text": "Attends, c’est un épisode sur les paris sportifs ?"
+    },
+    {
       "speaker": "A",
-      "text": "Deux sites de paris, un seul match, et des avis un peu différents sur le vainqueur. Y a-t-il moyen de miser des deux côtés et de s’en tirer gagnant, peu importe le résultat ?"
+      "text": "Sur les fractions. Les paris servent de décor."
     },
     {
       "speaker": "B",
-      "text": "Ça paraît trop beau pour être vrai. Ça l’est ?"
+      "text": "Tu me vends du rêve."
     },
     {
       "speaker": "A",
-      "text": "Parfois, le calcul tombe juste, et c’est ce que vérifie Sport-Arbitrage. C’est une petite calculatrice d’AlgoÉTS. Tu saisis les cotes que deux sites offrent pour le même match, et elle t’indique si parier sur des issues opposées aux deux endroits assure un gain, et comment répartir ta mise."
+      "text": "Écoute bien. Une cote de 2,10 veut dire qu’un pari gagnant rend 2,10 fois la mise. Divise un par la cote, et tu obtiens la chance à laquelle le pari ne ferait que s’équilibrer. Fais-le pour chaque résultat possible, puis additionne."
     },
     {
       "speaker": "B",
-      "text": "Comment elle le sait ?"
+      "text": "Ça devrait donner un."
     },
     {
       "speaker": "A",
-      "text": "Avec une idée simple. Une cote décimale de deux veut dire qu’un pari gagnant rapporte le double : il est donc rentable à une chance sur deux. C’est la probabilité implicite, un divisé par la cote. Sur un seul site, ces probabilités totalisent plus de un, et l’excédent, c’est la marge du site."
+      "text": "Sur un même site, ça donne un peu plus. Le surplus, c’est la marge du site. Mais avec la victoire sur un site et la défaite sur un autre, le total peut passer sous un. C’est ce qu’on appelle un arbitrage."
     },
     {
       "speaker": "B",
-      "text": "Et avec deux sites ?"
+      "text": "Et le projet cherche ces cas-là ?"
     },
     {
       "speaker": "A",
-      "text": "Si tu prends la meilleure cote de chaque issue sur des sites différents, le total peut passer sous un. C’est la condition d’arbitrage. Ensuite, tu calcules chaque mise proportionnellement à sa probabilité implicite, pour que chaque issue rapporte le même montant."
+      "text": "Non, il fait seulement le calcul. C’est une page web d’AlgoÉTS, le club étudiant de trading algorithmique qu’Antoine a dirigé. Tu tapes les cotes et un montant, et elle le répartit pour que chaque résultat rende la même chose."
     },
     {
       "speaker": "B",
-      "text": "Tu as un exemple concret ?"
+      "text": "Un exemple ?"
     },
     {
       "speaker": "A",
-      "text": "La page en déroule un. Le premier site offre 2,10 sur une victoire, le second 2,05 sur une défaite. Ensemble, leurs inverses totalisent 0,964. Avec mille dollars, tu mises environ 494 sur la victoire et 506 sur la défaite."
+      "text": "2,10 d’un côté, 2,05 de l’autre : la somme fait environ 0,96. Remplace 2,05 par 1,90, et l’écart disparaît."
     },
     {
       "speaker": "B",
-      "text": "Et ça rapporte quoi ?"
+      "text": "Ça tient à un cheveu."
     },
     {
       "speaker": "A",
-      "text": "Environ 1 037 dollars de chaque côté, donc un profit garanti d’à peu près 37 dollars, soit 3,73 % de la mise."
+      "text": "Voilà la leçon. Le calcul est juste, mais il ignore les frais, les plafonds et les cotes qui changent. Ce n’est pas un conseil de pari, et le jeu comporte un risque de perte et de dépendance."
     },
     {
       "speaker": "B",
-      "text": "Et les matchs nuls ?"
+      "text": "Donc, on reste du côté des mathématiques."
     },
     {
       "speaker": "A",
-      "text": "Il y a un mode à trois issues, victoire, défaite et nul, avec les mêmes formules. Le résultat s’affiche sous forme d’une carte pour chaque occasion trouvée."
-    },
-    {
-      "speaker": "B",
-      "text": "Il y a quelque chose à installer ?"
-    },
-    {
-      "speaker": "A",
-      "text": "Non. C’est une seule page HTML avec un peu de JavaScript : tu l’ouvres dans un navigateur et c’est parti. Il y a aussi un carnet Python qui refait le même calcul pour vérifier. L’article complet a l’organigramme et le tableau détaillé."
+      "text": "La page ne parle à aucun site de paris et ne mise rien. Tout le calcul y est fait à la main, même avec un match nul."
     }
   ],
-  "audio_hash": "2c3447e4b786d552",
-  "duration_seconds": 135
+  "audio_hash": "411bfcfd3ddd6674",
+  "duration_seconds": 100,
+  "source_hash": "69c88025335e53ea"
 }

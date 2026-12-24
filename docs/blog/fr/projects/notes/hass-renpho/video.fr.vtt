@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 77d35b67d8fa0767
+
+00:00:00.500 --> 00:00:02.367
+Votre pèse-personne dans Home Assistant
+
+00:00:03.637 --> 00:00:08.775
+Vous montez sur la balance le matin, et le chiffre reste dans une application que vous n'ouvrez presque jamais.
+
+00:00:09.095 --> 00:00:12.675
+Cette intégration l'amène dans Home Assistant, avec le reste de la maison.
+
+00:00:13.945 --> 00:00:17.898
+La pesée passe de la balance à l'application Renpho, puis au nuage de Renpho.
+
+00:00:18.218 --> 00:00:24.215
+À l'intervalle que vous choisissez, Home Assistant s'y connecte, prend les nouveautés et fait de chaque mesure un capteur.
+
+00:00:25.485 --> 00:00:29.397
+Affichez votre poids en kilos ou en livres, avec la masse grasse juste à côté.
+
+00:00:29.717 --> 00:00:32.917
+Choisissez la bonne personne quand plusieurs se servent du même compte.
+
+00:00:33.237 --> 00:00:36.456
+Prenez un autre chemin si le serveur de Renpho bloque votre adresse.
+
+00:00:37.726 --> 00:00:46.262
+Tout repose sur l'ancienne application de Renpho et son nuage, alors ça durera tant qu'ils dureront. Et c'est une version dérivée du projet de quelqu'un d'autre.

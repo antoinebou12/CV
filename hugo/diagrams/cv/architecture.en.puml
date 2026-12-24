@@ -1,0 +1,22 @@
+left to right direction
+rectangle "Sources" {
+  file "Data\nYAML and JSON" as data
+  file "LaTeX files" as tex
+  file "Blog content" as md
+}
+rectangle "Generators" {
+  component "Python scripts" as py
+  component "XeLaTeX\nin Docker" as latex
+  component "Hugo" as hugo
+}
+component "Build and verify" as build
+folder "docs/\nGitHub Pages" as docs
+data --> py
+py --> tex
+py --> build : CV pages
+tex --> latex
+md --> hugo
+latex --> build
+hugo --> build
+data --> build
+build --> docs

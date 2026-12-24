@@ -1,176 +1,133 @@
 {{ define "main" }}
-{{ $fr := eq .Lang "fr" }}
-{{ $i := cond $fr 1 0 }}
-{{ $snapshot := hugo.Data.github_inventory }}
-{{/* Organisation repositories (AlgoETS, ETSim) with hand-written notes sit beside the account inventory. */}}
-{{ $allRepos := $snapshot.repositories | append (hugo.Data.project_org_repositories.repositories | default slice) }}
-{{ $stylesData := hugo.Data.repository_styles }}
-{{ $domainsData := hugo.Data.competence_domains }}
-<article class="repo-directory not-prose">
-  <header class="repo-directory-header journal-intro">
-    <p class="journal-eyebrow">{{ if $fr }}Carnet de projets{{ else }}Project notebook{{ end }}</p>
+{{- $fr := eq .Lang "fr" -}}{{- $i := cond $fr 1 0 -}}
+{{- $cat := hugo.Data.project_catalog -}}{{- $facts := hugo.Data.project_facts -}}
+{{- $by := dict -}}
+{{- range $name, $r := $facts.repositories -}}
+  {{- $slug := lower (replaceRE `[_.]` "-" (strings.TrimPrefix "." $name)) -}}
+  {{- $by = merge $by (dict $slug (merge $r (dict "name" $name))) -}}
+{{- end -}}
+{{- $listed := slice -}}{{- range $cat.groups }}{{ $listed = $listed | append .repos }}{{ end -}}
+{{- range where site.RegularPages "Params.repository_note" "!=" nil -}}
+  {{- $s := path.Base .File.Dir -}}
+  {{- if not (in $listed $s) }}{{ errorf "project %s is missing from data/project_catalog.yaml" $s }}{{ end -}}
+{{- end -}}
+{{- $labs := where (where site.RegularPages "Section" "projects") "Params.lab" "!=" nil -}}
+{{- $star := `<svg class="star" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="m8 1.2 2 4.2 4.6.6-3.4 3.2.9 4.6L8 11.5l-4.1 2.3.9-4.6L1.4 6 6 5.4Z"/></svg>` | safeHTML -}}
+<article class="catalog not-prose" data-catalog>
+  <div class="catalog-top">
+  <header>
     <h1>{{ .Title }}</h1>
-    <p class="repo-directory-lead">{{ if $fr }}Code et documentation de mes projets en infographie, développement et infrastructure personnelle.{{ else }}Code and documentation for my graphics, developer-tool, and homelab projects.{{ end }}</p>
-    <p class="repo-directory-count">{{ len $allRepos }} {{ if $fr }}dépôts publics · Page modifiée le{{ else }}public repositories · Page updated{{ end }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006-01-02" }}</time></p>
+    <p class="catalog-lead">{{ .Description }}</p>
   </header>
-  {{ $other := cond $fr "Autre" "Other" }}
-  {{/* Faceted finder: each row only offers what the rows above it leave available (see repo-explorer-script.html). */}}
-  <section class="repo-finder" data-repo-explorer aria-labelledby="repo-explorer-heading">
-    <div class="repo-finder-head">
-      <div class="repo-finder-title">
-        <h2 id="repo-explorer-heading">{{ if $fr }}Explorer les projets{{ else }}Explore projects{{ end }}</h2>
-        <p class="repo-finder-hint">{{ if $fr }}Chaque choix affine le suivant : type de dépôt, puis type de projet, puis domaine.{{ else }}Each choice narrows the next: repository type, then project type, then domain.{{ end }}</p>
-      </div>
-      <div class="repo-finder-status">
-        <button type="button" class="repo-finder-clear" data-repo-reset hidden>{{ if $fr }}Effacer les filtres{{ else }}Clear filters{{ end }}</button>
-        <p class="repo-finder-count" data-repo-live aria-live="polite"><span class="repo-finder-num" data-repo-count>{{ len $allRepos }}</span><span class="repo-finder-of">/{{ len $allRepos }}</span> {{ if $fr }}projets{{ else }}projects{{ end }}</p>
-      </div>
+
+  <section class="globe" aria-label="{{ if $fr }}Globe des projets{{ else }}Globe of projects{{ end }}">
+    <div class="globe-stage"><canvas aria-hidden="true"></canvas><ul></ul></div>
+    <div class="globe-now" aria-live="off">
+      <p class="globe-name"></p><p class="globe-text"></p><p class="globe-hint">{{ if $fr }}Faites glisser pour tourner. Les plus grandes tuiles ont le plus d’étoiles.{{ else }}Drag to turn it. Bigger tiles have more stars.{{ end }}</p>
     </div>
-    <div class="repo-finder-bar">
-      <div class="repo-finder-search" role="search">
-        <label class="repo-sr" for="repo-search">{{ if $fr }}Rechercher{{ else }}Search{{ end }}</label>
-        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg>
-        <input id="repo-search" type="search" data-repo-search placeholder="{{ if $fr }}Chercher un nom, un langage, un sujet…{{ else }}Search a name, a language, a topic…{{ end }}" autocomplete="off" enterkeyhint="search">
-      </div>
-      <label class="repo-finder-sort">{{ if $fr }}Trier par{{ else }}Sort by{{ end }}
-        <select data-repo-sort>
-          <option value="stars">{{ if $fr }}étoiles{{ else }}stars{{ end }}</option>
-          <option value="activity">{{ if $fr }}activité récente{{ else }}recent activity{{ end }}</option>
-          <option value="name">{{ if $fr }}nom{{ else }}name{{ end }}</option>
-        </select>
-      </label>
-    </div>
-    <div class="repo-facet" data-facet="origin">
-      <p class="repo-facet-label" id="repo-origin-label">{{ if $fr }}Type de dépôt{{ else }}Repository type{{ end }}</p>
-      <div class="repo-facet-options" role="group" aria-labelledby="repo-origin-label">
-        <button type="button" data-repo-origin="" aria-pressed="true">{{ if $fr }}Tous{{ else }}All{{ end }}<span class="repo-facet-n" data-facet-count></span></button>
-        <button type="button" data-repo-origin="original" aria-pressed="false">{{ if $fr }}Mes dépôts{{ else }}My repositories{{ end }}<span class="repo-facet-n" data-facet-count></span></button>
-        <button type="button" data-repo-origin="fork" aria-pressed="false">Forks<span class="repo-facet-n" data-facet-count></span></button>
-      </div>
-    </div>
-    <div class="repo-facet" data-facet="style">
-      <p class="repo-facet-label" id="repo-style-label">{{ if $fr }}Type de projet{{ else }}Project type{{ end }}</p>
-      <div class="repo-facet-options" role="group" aria-labelledby="repo-style-label">
-        <button type="button" data-repo-style="" aria-pressed="true">{{ if $fr }}Tous{{ else }}All{{ end }}<span class="repo-facet-n" data-facet-count></span></button>
-        {{ range $stylesData.styles }}
-        <button type="button" data-repo-style="{{ .id }}" aria-pressed="false">{{ index .label $i }}<span class="repo-facet-n" data-facet-count></span></button>
-        {{ end }}
-      </div>
-    </div>
-    <div class="repo-facet" data-facet="domain">
-      <p class="repo-facet-label" id="repo-domain-label">{{ if $fr }}Domaine de compétence{{ else }}Competence domain{{ end }}</p>
-      <div class="repo-facet-options" role="group" aria-labelledby="repo-domain-label">
-        <button type="button" data-repo-domain="" aria-pressed="true">{{ if $fr }}Tous{{ else }}All{{ end }}<span class="repo-facet-n" data-facet-count></span></button>
-        {{ range $domainsData.majors }}
-        <button type="button" data-repo-domain="{{ .id }}" aria-pressed="false">{{ index .label $i }}<span class="repo-facet-n" data-facet-count></span></button>
-        {{ end }}
-      </div>
-    </div>
-    <p class="repo-finder-empty" data-repo-empty hidden>{{ if $fr }}Aucun projet ne correspond à cette recherche. Essayez un autre mot ou effacez les filtres.{{ else }}No project matches this search. Try another word or clear the filters.{{ end }}</p>
   </section>
-  <div data-repo-groups>
-  {{- $postRepos := newScratch -}}
-  {{- range $repoName, $articles := hugo.Data.repository_article_index.repositories -}}{{- range $articles -}}{{- $postRepos.Add .path 1 -}}{{- end -}}{{- end -}}
-  {{ range $group := $stylesData.styles }}
-    {{ $repos := slice }}
-    {{ range $allRepos }}
-      {{ $types := index $stylesData.repositories .name | default (slice "scripts") }}
-      {{ if eq (index $types 0) $group.id }}{{ $repos = $repos | append . }}{{ end }}
-    {{ end }}
-    {{ if $repos }}
-    <details class="repo-directory-group" data-project-type="{{ $group.id }}" open>
-      <summary><h2>{{ index $group.label $i }} <span class="repo-group-count">{{ len $repos }}</span></h2><span class="repo-group-secondary">{{ if $fr }}Correspondances secondaires{{ else }}Secondary matches{{ end }}</span><svg class="repo-group-chevron" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg></summary>
-      <ul class="repo-directory-grid" role="list">
-        {{ range sort $repos "stars" "desc" }}
-        {{ $lang := .language | default $other }}
-        {{ $repo := . }}
-        {{ $note := dict }}
-        {{ range first 1 (where hugo.Data.repository_notes.notes "repo" .name) }}{{ $note = . }}{{ end }}
-        {{ if not $note.slug }}{{ with site.GetPage (printf "/projects/notes/%s" $repo.slug) }}{{ $note = dict "slug" $repo.slug "intro" (slice .Description .Description) }}{{ end }}{{ end }}
-        {{ $article := site.GetPage (printf "/projects/notes/%s" $note.slug) }}
-        {{ if not $article }}{{ errorf "Missing project article for %s (%s)" .name $.Lang }}{{ end }}
-        {{ $analysis := index (hugo.Data.repository_analysis.repositories | default dict) .name }}
-        {{ $repoStyles := index ($stylesData.repositories | default dict) .name | default (slice "scripts") }}
-        {{ $repoDomains := index ($domainsData.repositories | default dict) .name | default (slice "application") }}
-        {{ $bits := newScratch }}
-        {{ $bits.Set "q" (slice .name $lang (.description | default "") (index $note.intro 0) (index $note.intro 1)) }}
-        {{ range (index $stylesData.technology_badges .name | default slice) }}{{ $bits.Add "q" . }}{{ end }}
-        {{ range $repoStyles }}{{ $bits.Add "q" . }}{{ end }}
-        {{ range $stylesData.styles }}{{ if in $repoStyles .id }}{{ $bits.Add "q" (index .label 0) }}{{ $bits.Add "q" (index .label 1) }}{{ end }}{{ end }}
-        {{ range $repoDomains }}{{ $bits.Add "q" . }}{{ end }}
-        {{ range $domainsData.majors }}{{ if in $repoDomains .id }}{{ $bits.Add "q" (index .label 0) }}{{ $bits.Add "q" (index .label 1) }}{{ end }}{{ end }}
-        {{ with $analysis }}{{ range .languages }}{{ $bits.Add "q" .name }}{{ end }}{{ range first 6 .installation }}{{ $bits.Add "q" .heading }}{{ end }}{{ end }}
-        {{ $search := replace (delimit ($bits.Get "q") " ") "\"" "" }}
-        {{ $docker := newScratch }}
-        {{ $docker.Set "yes" false }}
-        {{ with $analysis }}{{ range .installation }}{{ $blob := lower (printf "%s %s" .heading .commands) }}{{ if or (in $blob "docker") (in $blob "compose") }}{{ $docker.Set "yes" true }}{{ end }}{{ end }}{{ end }}
-        {{ if index (hugo.Data.repository_profiles.repositories | default dict) .name }}{{ $docker.Set "yes" true }}{{ end }}
-        {{ $posts := slice }}
-        {{ range (index (hugo.Data.repository_article_index.repositories | default dict) .name | default slice) }}
-          {{ if and (eq .lang $.Lang) (strings.HasPrefix .path "posts/") }}
-            {{ $dir := strings.TrimSuffix "/index.fr.md" (strings.TrimSuffix "/index.md" .path) }}
-            {{ with site.GetPage $dir }}{{ $posts = $posts | append . }}{{ end }}
-          {{ end }}
-        {{ end }}
-        {{ $image := index (hugo.Data.repository_diagram_images.repositories | default dict) .name | default dict }}
-        {{ $thumb := index $image (cond $fr "overview_fr" "overview_en") }}
-        {{ $postImage := false }}
-        {{/* A card photo must show this repository: take it from an article dedicated to it
-             (project_docs names this note, or no other repository lists the article), never from a
-             roundup whose cover belongs to a sibling project. Otherwise the overview diagram is used. */}}
-        {{ $dedicated := slice }}
-        {{ range $posts }}{{ if eq .Params.project_docs $note.slug }}{{ $dedicated = $dedicated | append . }}{{ end }}{{ end }}
-        {{ range $posts }}{{ if and (ne .Params.project_docs $note.slug) (eq ($postRepos.Get (replace .File.Path "\\" "/")) 1) }}{{ $dedicated = $dedicated | append . }}{{ end }}{{ end }}
-        {{ range $dedicated }}{{ if not $postImage }}{{ with partial "featured-image-resource.html" . }}{{ if and (not (in (slice "gif" "svg" "svg+xml") .MediaType.SubType)) (ge .Width 480) }}{{ $postImage = .Fit "720x405 webp q82" }}{{ end }}{{ end }}{{ end }}{{ end }}
-        <li class="repo-directory-card" data-origin="{{ if .fork }}fork{{ else }}original{{ end }}" data-language="{{ $lang }}" data-styles="{{ delimit $repoStyles " " }}" data-domains="{{ delimit $repoDomains " " }}" data-name="{{ .name }}" data-stars="{{ .stars }}" data-pushed="{{ .pushed }}" data-search="{{ $search | lower }}">
-          {{ if $postImage }}
-          <a class="repo-card-media repo-card-media--photo" href="{{ $article.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ $postImage.RelPermalink }}" width="{{ $postImage.Width }}" height="{{ $postImage.Height }}" alt="" loading="lazy" decoding="async"></a>
-          {{ else if $thumb }}
-          <a class="repo-card-media repo-card-media--diagram" href="{{ $article.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ $thumb.path | relURL }}"{{ with $thumb.width }} width="{{ . }}"{{ end }}{{ with $thumb.height }} height="{{ . }}"{{ end }} alt="" loading="lazy" decoding="async"></a>
-          {{ end }}
-          <div class="repo-card-heading">
-            {{ partial "repo-mark.html" (dict "name" .name "language" $lang) }}
-            <h3><a href="{{ $article.RelPermalink }}">{{ .name }}</a></h3>
-            <a class="repo-stars" href="{{ .url }}/stargazers" aria-label="{{ .stars }} {{ if $fr }}étoiles sur GitHub{{ else }}GitHub stars{{ end }}">
-              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="m10 2 2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4-3.9-3.8 5.4-.8Z"/></svg>
-              <span>{{ .stars }}</span>
-            </a>
-          </div>
-          <div class="repo-card-tags">
-            <span class="repo-language-badge">{{ $lang }}</span>
-            {{ range (index $stylesData.technology_badges .name | default slice) }}<span class="repo-technology-badge">{{ . }}</span>{{ end }}
-            {{ range first 1 $repoStyles }}
-              {{ $sid := . }}
-              {{ range $stylesData.styles }}{{ if eq .id $sid }}<span class="repo-style-tag" data-style="{{ .id }}">{{ index .label $i }}</span>{{ end }}{{ end }}
-            {{ end }}
-            {{ range first 1 $repoDomains }}
-              {{ $did := . }}
-              {{ range $domainsData.majors }}{{ if eq .id $did }}<span class="repo-domain-tag" data-domain="{{ .id }}">{{ index .label $i }}</span>{{ end }}{{ end }}
-            {{ end }}
-          </div>
-          {{ $description := index $note.intro (cond $fr 1 0) }}
-          {{ with index (hugo.Data.project_use_cases.repositories | default dict) .name }}{{ $description = index .summary (cond $fr 1 0) }}{{ end }}
-          {{ with $description }}<p>{{ . }}</p>{{ end }}
-          <div class="repo-card-actions"><a class="repo-read-note" href="{{ $article.RelPermalink }}" aria-label="{{ if $fr }}Documentation de{{ else }}Documentation for{{ end }} {{ .name }}">Documentation <span aria-hidden="true">→</span></a><a class="repo-source" href="{{ .url }}" aria-label="{{ .name }} {{ if $fr }}sur{{ else }}on{{ end }} GitHub"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 .1 1.75 2.01 3.29 1.11.1-.73.39-1.22.71-1.5-2.5-.29-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.69.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.04.76 2.1v3.11c0 .3.2.65.78.54A11.25 11.25 0 0 0 12 .75Z"/></svg><span>GitHub</span></a></div>
-          {{ with $posts }}
-          <div class="repo-card-posts">
-            <p class="repo-card-posts-label">{{ if $fr }}Sur le blog{{ else }}On the blog{{ end }}</p>
-            <ul class="repo-card-post-list" role="list" aria-label="{{ if $fr }}Articles liés{{ else }}Related posts{{ end }}">
-              {{ range first 2 . }}
-              <li><a href="{{ .RelPermalink }}"><span>{{ .Title }}</span><span aria-hidden="true">→</span></a></li>
-              {{ end }}
-            </ul>
-          </div>
-          {{ end }}
-          <div class="repo-directory-meta"><time datetime="{{ $article.Lastmod.Format "2006-01-02" }}">{{ if $fr }}Modifié le{{ else }}Updated{{ end }} {{ $article.Lastmod.Format "2006-01-02" }}</time>{{ if .fork }}<span class="repo-kind repo-kind--fork"><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="5" cy="4" r="2"/><circle cx="15" cy="4" r="2"/><circle cx="5" cy="16" r="2"/><path d="M5 6v8m10-8v2a3 3 0 0 1-3 3H5"/></svg>Fork</span>{{ end }}{{ if .archived }}<span class="repo-kind repo-kind--archived"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 5.5h14v11H3zM2.5 2.5h15v3h-15zM8 9h4"/></svg>{{ if $fr }}Archivé{{ else }}Archived{{ end }}</span>{{ end }}</div>
+
+  <div class="catalog-find" hidden>
+    <label for="catalog-q">{{ if $fr }}Chercher un nom, un langage ou un sujet{{ else }}Search a name, a language or a topic{{ end }}</label>
+    <input id="catalog-q" type="search" autocomplete="off" enterkeyhint="search">
+    <div class="catalog-buttons" role="group" aria-label="{{ if $fr }}Choisir un sujet{{ else }}Choose a topic{{ end }}">
+      <button type="button" data-group="" aria-pressed="true">{{ if $fr }}Tous{{ else }}All{{ end }} <span>{{ len $listed }}</span></button>
+      {{ range $cat.groups }}<button type="button" data-group="{{ .id }}" aria-pressed="false">{{ index .label $i }} <span>{{ len .repos }}</span></button>
+      {{ end }}
+    </div>
+  </div>
+
+  </div>
+
+  {{ with $labs }}
+  <section aria-labelledby="labs">
+    <h2 id="labs">{{ if $fr }}À essayer dans la page{{ else }}Try it in the page{{ end }}</h2>
+    <ul class="catalog-labs">
+      {{ range .ByWeight }}
+      <li data-tilt>
+        <a href="{{ .RelPermalink }}">{{ with .Resources.GetMatch "cover.*" }}{{ with .Fill "720x450 webp q82" }}<img src="{{ .RelPermalink }}" width="720" height="450" alt="" loading="lazy" decoding="async">{{ end }}{{ end }}<h3>{{ .Title }}</h3></a>
+        <p>{{ .Description }}</p>
+      </li>
+      {{ end }}
+      {{- range $cat.playable }}{{ $p := site.GetPage (printf "/projects/notes/%s" .slug) }}
+      <li data-tilt>
+        <a href="{{ $p.RelPermalink }}#{{ index .anchor $i }}">{{ $c := imageConfig (printf "static/%s" .img) }}<img src="{{ .img | relURL }}" width="{{ $c.Width }}" height="{{ $c.Height }}" alt="" loading="lazy" decoding="async"><h3>{{ index .title $i }}</h3></a>
+        <p>{{ index .text $i }}</p>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  <section aria-labelledby="everything">
+    <h2 id="everything">{{ if $fr }}Tous les projets{{ else }}All projects{{ end }}</h2>
+    <div class="catalog-bar">
+      <p class="catalog-status" role="status" data-none="{{ if $fr }}Aucun projet trouvé. Essayez un autre mot.{{ else }}No project found. Try another word.{{ end }}" data-one="{{ if $fr }}1 projet{{ else }}1 project{{ end }}" data-many="{{ if $fr }}% projets{{ else }}% projects{{ end }}">{{ len $listed }} {{ if $fr }}projets{{ else }}projects{{ end }}</p>
+      <div class="catalog-tools" hidden>
+        <label>{{ if $fr }}Afficher{{ else }}Show{{ end }}
+          <select data-kind>
+            <option value="">{{ if $fr }}Tout{{ else }}Everything{{ end }}</option>
+            <option value="mine">{{ if $fr }}Mes dépôts{{ else }}My repositories{{ end }}</option>
+            <option value="fork">Forks</option>
+            <option value="active">{{ if $fr }}Actifs cette année{{ else }}Active this year{{ end }}</option>
+            <option value="archived">{{ if $fr }}Archivés{{ else }}Archived{{ end }}</option>
+          </select>
+        </label>
+        <label>{{ if $fr }}Trier par{{ else }}Sort by{{ end }}
+          <select data-sort>
+            <option value="">{{ if $fr }}Mon choix{{ else }}My pick{{ end }}</option>
+            <option value="stars">{{ if $fr }}Étoiles{{ else }}Stars{{ end }}</option>
+            <option value="pushed">{{ if $fr }}Activité récente{{ else }}Recent activity{{ end }}</option>
+            <option value="name">{{ if $fr }}Nom{{ else }}Name{{ end }}</option>
+          </select>
+        </label>
+        <div class="catalog-view" role="group" aria-label="{{ if $fr }}Présentation{{ else }}Layout{{ end }}">
+          <button type="button" data-view="cards" aria-pressed="true">{{ if $fr }}Images{{ else }}Pictures{{ end }}</button><button type="button" data-view="rows" aria-pressed="false">{{ if $fr }}Liste{{ else }}List{{ end }}</button>
+        </div>
+      </div>
+    </div>
+    {{ range $cat.groups }}
+    <details class="catalog-group" data-group="{{ .id }}" open>
+      <summary><h3>{{ index .label $i }}</h3> <span data-count>{{ len .repos }}</span></summary>
+      <ul class="cards">
+        {{- range .repos }}
+        {{- $slug := . -}}{{- $r := index $by . -}}{{- $p := site.GetPage (printf "/projects/notes/%s" .) -}}
+        {{- if or (not $r) (not $p) }}{{ errorf "unknown project %s in project_catalog.yaml" . }}{{ end }}
+        {{- $tech := index hugo.Data.repository_styles.technology_badges $r.name | default slice }}
+        {{- $lang := "" }}{{ with $r.languages }}{{ $lang = index . 0 0 }}{{ end }}
+        {{- $kinds := slice (cond (not $r.fork_of) "mine" "fork") }}{{ if $r.archived }}{{ $kinds = $kinds | append "archived" }}{{ end }}{{ if ge $r.pushed (printf "%s-01-01" (substr $facts.checked 0 4)) }}{{ $kinds = $kinds | append "active" }}{{ end }}
+        <li data-find="{{ lower (printf "%s %s %s %s" $r.name (delimit (apply $r.languages "index" "." 0) " ") $p.Description (delimit $tech " ")) }}" data-stars="{{ $r.stars }}" data-pushed="{{ $r.pushed }}" data-kinds="{{ delimit $kinds " " }}">
+          {{ partial "project-picture.html" (dict "slug" $slug "page" $p "pics" $cat.pictures "lang" $.Lang) }}
+          <span class="catalog-icon" aria-hidden="true">{{ with resources.Get (printf "project-icons/%s.svg" $slug) }}{{ .Content | safeHTML }}{{ end }}</span>
+          <a class="card-name" href="{{ $p.RelPermalink }}">{{ $r.name }}</a>
+          <p>{{ $p.Description }}</p>
+          <span class="catalog-meta">{{ with $lang }}<span>{{ . }}</span>{{ end }}{{ if gt $r.stars 1 }}<span>{{ $star }}<span class="sr-only">{{ if $fr }}Étoiles GitHub :{{ else }}GitHub stars:{{ end }} </span>{{ $r.stars }}</span>{{ end }}{{ with index ($cat.downloads | default dict) $slug }}<span>{{ index . $i }}</span>{{ end }}{{ if $r.fork_of }}<span>Fork</span>{{ end }}{{ if $r.archived }}<span>{{ if $fr }}Archivé{{ else }}Archived{{ end }}</span>{{ end }}<span class="card-date">{{ if $fr }}Actif en{{ else }}Active in{{ end }} <time datetime="{{ $r.pushed }}">{{ $r.pushed | time.Format "January 2006" }}</time></span></span>
+          <span class="card-links"><a href="{{ $r.url }}" aria-label="{{ $r.name }}, {{ if $fr }}code sur GitHub{{ else }}code on GitHub{{ end }}">GitHub</a>
+          {{- range (partial "project-articles.html" (dict "repo" $r.name "lang" $.Lang)) }}{{ with site.GetPage . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}</span>
         </li>
-        {{ end }}
+        {{- end }}
       </ul>
     </details>
     {{ end }}
+  </section>
+
+  <section class="catalog-group" aria-labelledby="upstream">
+    <h2 id="upstream">{{ if $fr }}Contributions acceptées ailleurs{{ else }}Merged into other projects{{ end }}</h2>
+    <ul class="catalog-plain">
+      {{ range $cat.upstream }}{{ $u := .url }}
+      <li><a href="{{ $u }}">{{ .repo }}</a><p>{{ index .what $i }}</p><span class="catalog-meta">{{ range .prs }}<a href="{{ $u }}/pull/{{ . }}" aria-label="{{ if $fr }}Contribution{{ else }}Pull request{{ end }} {{ . }}">#{{ . }}</a>{{ end }}</span></li>
+      {{ end }}
+    </ul>
+  </section>
+
+  {{ with $cat.private }}
+  <section class="catalog-group" aria-labelledby="private">
+    <h2 id="private">{{ if $fr }}Projets privés{{ else }}Private projects{{ end }}</h2>
+    <p class="catalog-intro">{{ if $fr }}Le code de ceux-ci n’est pas public. Chaque page explique l’idée et le fonctionnement.{{ else }}The code of these is not public. Each page explains the idea and how it works.{{ end }}</p>
+    <ul class="catalog-plain">{{ range . }}{{ $p := site.GetPage (printf "/projects/notes/%s" .page) }}<li><a href="{{ $p.RelPermalink }}">{{ index .name $i }}</a><p>{{ index .text $i }}</p></li>{{ end }}</ul>
+  </section>
   {{ end }}
-  </div>
-  <p class="repo-directory-footnote">{{ if $fr }}Chaque dépôt apparaît sous son type de projet principal. Les filtres incluent aussi ses types secondaires. Les forks conservent le crédit du projet d’origine.{{ else }}Each repository appears under its primary project type. Filters also include secondary types. Forks retain credit to their upstream projects.{{ end }}</p>
+  <p class="catalog-note">{{ if $fr }}Chiffres relevés le{{ else }}Numbers checked on{{ end }} <time datetime="{{ $facts.checked }}">{{ $facts.checked | time.Format ":date_long" }}</time>.</p>
 </article>
-{{ partial "repo-explorer-script.html" . }}
+{{ $js := resources.Get "catalog.js" | minify | fingerprint }}<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
 {{ end }}

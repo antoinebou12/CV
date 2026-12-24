@@ -1,60 +1,76 @@
 {
-  "title": "Parcourir le cloud depuis Blender",
+  "title": "Un entrepôt dans le panneau latéral",
   "lines": [
     {
       "speaker": "A",
-      "text": "Vous modélisez dans Blender, et toute votre bibliothèque de ressources dort dans un bucket cloud. Et si vous pouviez la parcourir comme un dossier, sans quitter le logiciel ?"
+      "text": "Tu construis une pièce dans Blender et il te faut un tabouret. Tu sais que tu en as un. Il est dans le nuage, derrière une page web, un dossier de téléchargements et un menu d'importation."
     },
     {
       "speaker": "B",
-      "text": "Ça serait pratique. C'est ce qu'Antoine a fait ?"
+      "text": "Rendu là, j'ai oublié à quoi servait le tabouret."
     },
     {
       "speaker": "A",
-      "text": "Il est parti d'une extension existante, en gardant le crédit de l'auteur d'origine, et il l'a explorée dans son fork nommé bloc. Elle ajoute un panneau dans Blender pour parcourir des fichiers sur Amazon S3 ou sur MinIO, l'équivalent auto-hébergé."
+      "text": "Imagine plutôt un panneau sur le côté de la fenêtre. Tu déplies un dossier, tu vois le tabouret, tu cliques, et il est dans ta scène."
     },
     {
       "speaker": "B",
-      "text": "Mais le stockage cloud n'a pas vraiment de dossiers, non ?"
+      "text": "C'est ce qu'Antoine a fait?"
     },
     {
       "speaker": "A",
-      "text": "Non, il n'a que de longs noms, qu'on appelle des clés. Pensez à un nom comme modèles barre chaises barre chêne point O B J. L'extension coupe ce nom sur les barres et construit une arborescence, et le panneau montre des dossiers qu'on ouvre et qu'on ferme."
+      "text": "Il en a fait sa version. MrKuros avait déjà écrit une extension qui montre le stockage d'Amazon dans Blender. En janvier 2025, Antoine en a tiré sa propre copie, il a gardé le crédit, et il l'a enrichie en trois jours."
     },
     {
       "speaker": "B",
-      "text": "Astucieux. Et comment on choisit à quel cloud se connecter ?"
+      "text": "Enrichie comment?"
     },
     {
       "speaker": "A",
-      "text": "Un objet de connexion contient le fournisseur, le point d'accès, le bucket et la région. On peut enregistrer plusieurs connexions dans les préférences et changer l'active. L'artiste reste dans Blender, et l'extension traduit chaque clic en requête de stockage."
+      "text": "Il a ajouté MinIO, un logiciel de stockage qu'on peut héberger sur sa propre machine et qui parle le même langage que celui d'Amazon. Ta bibliothèque peut donc vivre dans un grand centre de données ou sur une boîte dans le garde-robe. Blender s'en accommode. Tu peux enregistrer plusieurs connexions et choisir dans un menu."
     },
     {
       "speaker": "B",
-      "text": "Et pour retrouver un fichier dans une grosse bibliothèque ?"
+      "text": "Vu de l'intérieur, un stockage infonuagique, c'est juste des dossiers?"
     },
     {
       "speaker": "A",
-      "text": "Il y a une recherche approximative. Elle compare les noms et les morceaux de chemin, met les correspondances directes en premier, et offre des filtres pour les scènes, maillages, images et matériaux. Même avec une faute de frappe, on retrouve son fichier."
+      "text": "Eh bien, non, et c'est le plus surprenant : il n'y a aucun dossier. Le tabouret porte un seul long nom, avec des barres obliques dedans. L'extension coupe le nom à chaque barre et dessine elle-même les dossiers, parce que c'est ce qu'on s'attend à voir."
     },
     {
       "speaker": "B",
-      "text": "Et quand on clique sur une ressource ?"
+      "text": "Les dossiers sont une illusion polie."
     },
     {
       "speaker": "A",
-      "text": "Elle est téléchargée dans un emplacement temporaire, puis l'importeur de Blender l'ouvre. Les formats S T L, O B J, P L Y et U S D sont pris en charge. On peut aussi renvoyer le fichier blend courant vers le bucket."
+      "text": "Et utile. Ensuite, il y a l'attente. Si on demande une liste à un serveur éloigné et qu'on reste planté là, toute la fenêtre de Blender fige. La demande se fait donc en arrière-plan, et quand la liste arrive, elle est remise au programme principal, qui met le panneau à jour."
     },
     {
       "speaker": "B",
-      "text": "Un pont entre un outil graphique et un service de plateforme."
+      "text": "Comme envoyer quelqu'un à l'entrepôt pendant qu'on continue de servir les clients."
     },
     {
       "speaker": "A",
-      "text": "Exactement le mélange qu'Antoine aime. L'article complet a le schéma des chemins de navigation et d'import."
+      "text": "Exactement. Et ça marche dans les deux sens : un bouton renvoie le fichier sur lequel tu travailles vers le stockage."
+    },
+    {
+      "speaker": "B",
+      "text": "Quels modèles peut-on faire entrer?"
+    },
+    {
+      "speaker": "A",
+      "text": "Les formats courants, y compris ceux de l'impression 3D. L'extension regarde le type de fichier et appelle le bon importateur."
+    },
+    {
+      "speaker": "B",
+      "text": "Je m'y habituerais vite."
+    },
+    {
+      "speaker": "A",
+      "text": "Son conseil porte sur les clés : lui en donner une qui ouvre un seul espace de stockage, et rien d'autre. L'article explique le fonctionnement du panneau et pointe vers le projet d'origine, qui continue lui aussi de grandir."
     }
   ],
-  "source_hash": "c8476e2e93279549",
-  "audio_hash": "66a1be9a57a01591",
-  "duration_seconds": 118
+  "audio_hash": "6ab57d4891e69727",
+  "duration_seconds": 145,
+  "source_hash": "f11b4c9de6176fff"
 }

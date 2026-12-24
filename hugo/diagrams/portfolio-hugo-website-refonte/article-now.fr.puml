@@ -1,0 +1,16 @@
+file "Données du CV\nun fichier, deux langues" as data
+file "Articles et\npages de projets" as text
+component "Scripts du CV" as scripts
+component "Hugo" as hugo
+artifact "CV web\net texte simple" as web
+artifact "CV en PDF" as pdf
+artifact "Blogue" as blog
+folder "Un seul site web" as site
+data --> scripts
+text --> hugo
+scripts --> web
+scripts --> pdf
+hugo --> blog
+web --> site
+pdf --> site
+blog --> site

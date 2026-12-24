@@ -1,132 +1,85 @@
 ---
-post_kind: conference
-title: "Run:ai on AWS — webinar notes (inference & autoscaling)"
-date: 2022-09-06T10:00:00-04:00
-lastmod: 2026-05-22T12:00:00-04:00
-description: "Sketches from a Run:ai webinar — GPU inference on AWS, dashboards, CLI, and scaling models in shared clusters."
+title: "Field notes from three tech events in 2023"
+date: 2023-09-28T20:47:00-04:00
+lastmod: 2026-12-24T09:00:00-05:00
+description: "What a Run:ai webinar, a Snowflake breakfast and a GitHub Copilot evening changed in how I think about GPUs, data and AI pair programming."
 translationKey: runai-aws-inference-webinar
+post_kind: conference
+topic: platform
+images: ["images/snowflake-governed.jpeg"]
+image_alt: "Conference room in Montréal seen from the back tables, a speaker on stage between two screens reading Governed, data security, data privacy"
+aliases:
+  - /posts/snowflake-data-for-breakfast/
+  - /posts/github-copilot-cedille-session/
 tags:
-  - "Run:ai"
-  - AWS
-  - Machine Learning
-  - Inference
-  - Kubernetes
   - Conference
-images:
-  - images/featured.jpeg
+  - "Run:ai"
+  - Snowflake
+  - GitHub Copilot
+  - Kubernetes
 ---
 
-I joined a **Run:ai** webinar (Americas) about running and **autoscaling ML inference on AWS**. At the time I was deep in coursework and side projects that touched GPUs and containers, but production inference was still mostly “someone SSH’d to a box.” The session was useful because it framed inference as a **scheduling and capacity** problem—not only a model-export problem.
+In 2023 I sat through a webinar about GPUs, a breakfast about data warehouses and an evening about Copilot. They had little in common on paper. Each one took something I thought of as a tool problem and showed me the question of sharing or responsibility behind it.
 
 <!--more-->
 
-## Why I watched
+## Run:ai: one GPU is too much for one model
 
-Training gets the glamour; **inference** pays the bills every hour the endpoint stays up. On AWS that usually means EKS (or similar), GPU node groups, HPA/KEDA-style scaling, and a finance team asking why utilization is 12% while latency spikes. **Run:ai** pitches itself as the control plane on top of Kubernetes for **shared GPU clusters**: fair queues, visibility into who consumed what, and policies so inference workloads do not get starved by batch training jobs—or the reverse.
+The webinar came from Run:ai and dealt with serving models on AWS, on a demo cluster set up that March. I was working on course and side projects that touched GPUs and containers, and to me production inference still meant a model on a machine someone had logged into.
 
-I did not implement Run:ai afterward; these notes are what I kept for later platform work (quotas, observability, chargeback language). If you are comparing stacks today, also see [vector search / RAG notes]({{< ref "/posts/vector-databases-similar-movies/index.md" >}}) for the application side and [Snowflake Data-for-Breakfast]({{< ref "/posts/snowflake-data-for-breakfast/index.md" >}}) for another 2022 conference snapshot.
+*Inference* is the everyday use of a model: a request comes in, the trained model answers. It often arrives in small bursts, so the card spends a good part of its day waiting.
 
-## What Run:ai is optimizing (one paragraph)
+The presenters started from waste. A company ends up with many models, each deployed on its own card, and most of the compute and memory sits idle. Their answer was to cut the GPU into fractions and let Kubernetes schedule containers onto the slices.
 
-The recurring theme: teams buy expensive GPUs, then run Kubernetes like generic CPU clusters and wonder why **inference latency jitters** or **nodes sit idle**. Run:ai adds a layer for **workload placement, prioritization, and reporting** on GPU-backed jobs—training, fine-tuning, and **inference services** in the same fleet. On AWS, that implies integration with how you already provision nodes (instance types, autoscaling groups, spot vs on-demand) and how you expose models (containers, possibly multi-replica deployments).
+![Run:ai slide showing four containers, each assigned to one slice of a single GPU](images/runai-fractional-gpus.jpeg "Fractional GPUs: several containers share one card, each with its own slice.")
 
-## Dashboard — jobs and utilization
+The demo made it concrete. On an EKS cluster, each inference server asked for 0.4 of a GPU. With one of them running, the dashboard showed one node and 0.4 GPU allocated. Later it showed 1.2 GPUs allocated, three such slices, on two nodes: a third slice no longer fits on one card, so the cluster had grown.
 
-The UI slides were the “ops brain”: what is running, what is queued, and whether GPUs are actually busy or just **reserved**.
+{{< diagram "article-slices" "Two slices of 0.4 leave 0.2 free on the first card. The next server needs 0.4, so it gets a second machine." >}}
 
-- **Job list / status** — inference replicas vs batch jobs show up as first-class objects, not only anonymous pods.
-- **Utilization** — the gap between *allocated* and *used* GPU time is where cost leaks; the dashboard is meant to make that visible to platform owners, not only to the ML engineer who submitted the job.
-- **Second view** — alternate layout emphasized **cluster-level** vs **project/team-level** slices (useful when arguing for quotas).
+![Run:ai dashboard showing two GPU nodes, 1.2 GPUs allocated, two running inference workloads and 46.5 percent GPU compute utilization](images/runai-dashboard-two-gpus.jpeg "Two GPUs in the cluster, 1.2 allocated, 46.5% of the compute in use.")
 
-![Run:ai dashboard — jobs and resources](./images/dashboard.jpeg)
+This one screen holds three different numbers. There are 2 cards in the cluster. Of those, 1.2 are reserved, or 60%. And the compute gauge reads 46.5%. The first number is what you pay for, the second is what has been promised to somebody, and the third is what is working at that moment.
 
-![Run:ai dashboard — alternate view](./images/dashboard1.jpeg)
+I never deployed Run:ai, but I kept that gap between what is allocated and what is used. If I cannot say who holds a GPU and how busy it is, I have a shared server and no platform. I would also agree on a latency target before choosing what triggers scaling.
 
-**Takeaway for me:** if I cannot answer “who is holding the GPU right now?” in under a minute, I do not have a production inference platform—I have a shared SSH host with extra steps.
+Latency is the time between a request and its answer. The order matters, because a card can be busy and still answer fast, or look calm while people wait. If the target is an answer within a set time, that waiting is the signal to add a machine.
 
-## CLI — automation and GitOps-shaped workflows
+## Snowflake: sharing without copying
 
-The CLI section mirrored the UI objects: submit workloads, inspect queues, integrate with pipelines. That matters because **inference autoscaling** is rarely only horizontal pod autoscaler math; you also want versioned deploys, canary replicas, and teardown when a model is retired.
+On March 29, Snowflake held its Data for Breakfast at the Four Seasons in Montréal. I knew enough SQL to be dangerous and came for production stories. The opening talk put governance, security and privacy up front, and the customers then showed why.
 
-Typical patterns the slides pointed at:
+Sharethrough showed its real architecture: events arriving through AWS, Airflow and Fivetran feeding Snowflake, and tables going out to Looker and to exports on three clouds.
 
-- CI builds a container → CLI (or API) registers an **inference workload** with CPU/GPU/memory bounds.
-- Autoscaling rules tie to **queue depth**, **latency SLOs**, or schedule (scale down nights/weekends).
-- Platform team keeps **cluster policies** in repo; researchers keep model artifacts in their own repos.
+![Slide of Sharethrough's data architecture, from AWS and Airflow through Snowflake to exports, Looker and SignalFx](images/snowflake-sharethrough.jpeg "Sharethrough's architecture slide, with the warehouse in the middle.")
 
-![Run:ai CLI](./images/cli.jpeg)
+Infostrux, a consulting partner, followed with problems it sees at its customers: data copied from place to place by scripts, logic scattered over several systems, and pipelines limited by the weakest one. Some of the stories stayed with me. A healthcare customer shared data with partners across three continents. A tax-sector team loaded very large datasets before knowing which questions it would ask. In clean rooms, two companies compare overlapping data while neither hands over its raw tables.
 
-## Models — packaging and multi-instance scaling
+A clean room is easier to picture as a conversation. Say two companies want to know how many customers they have in common:
 
-**Model-centric** UI: one logical service, N replicas behind it. For inference, that is the difference between “one pod on a g5” and “a service that survives node loss.”
+{{< sequence title="Counting shared customers in a clean room" >}}
+actors: Company A | Clean room | Company B
+Company A -> Clean room: Connects its customer table
+Company B -> Clean room: Connects its customer table
+Company A -> Clean room: How many customers do we share?
+Clean room -> Clean room: Checks that this question is allowed
+Clean room --> Company A: One total, without any names
+{{< /sequence >}}
 
-The **multi-instance** slide was about **horizontal scale** when request rate grows—duplicate inference workers, spread across nodes, keep scheduling aware of GPU memory headroom (large LLM weights vs smaller CV models).
+I had thought of sharing data as sending a file. That morning it became granting access to one governed copy, with rules on who sees which rows. A warehouse earns its cost when several teams or partners need the same data, and it still needs someone watching the compute left running.
 
-![Model view](./images/model.jpeg)
+| | Sending a file | Granting access |
+| --- | --- | --- |
+| Number of copies | One more each time | Still one |
+| When a row is corrected | The old file stays wrong | Everybody sees the correction |
+| When a partner leaves | The file is still on their disk | The access is removed |
 
-![Multi-instance scaling](./images/multi.jpeg)
+## Copilot: a draft that someone has to own
 
-Questions I wrote in the margin:
+The last one was closer to home. On September 28, Cédille, a student club at ÉTS, invited GitHub and Arctiq to show what was new in Copilot. About a dozen of us sat in a classroom, with part of the presentation coming in by video.
 
-- Cold start when a new replica mounts weights from S3/EFS?
-- Max replicas capped by **GPU fragmenting** (many small jobs vs one fat job)?
-- Whether scale-down waits for **in-flight requests** or hard-kills (SLO vs cost).
+![Classroom at ÉTS during the Copilot session, students with laptops facing a projected code editor and a video call](images/copilot-cedille-room.jpeg "September 28, 2023, room A-1302 at ÉTS.")
 
-## Workloads — queues, caps, and fairness
+Copilot Chat was the main subject: explaining and refactoring code inside the editor, beyond completing the current line. The demo that got a reaction was `/createNotebook`, which drafts a Jupyter notebook from code already in the repository. The questions were practical. People wanted to know what leaves their machine, who answers for the licence of generated code, and whether they could use it on assignments or during an internship.
 
-**Managing workloads** covered policies: per-team caps, priorities, preemption rules, and possibly time windows. That is the social contract when **10 teams share 8 GPUs**.
-
-- Inference often wants **steady baseline + burst**; training wants **long blocks**. Without policy, training wins on duration and inference wins on escalation to leadership.
-- Good platforms expose **queue position** and estimated start—not only failure after six hours pending.
-
-![Managing workloads](./images/managing.jpeg)
-
-## Infrastructure — servers and what you pay for
-
-**Servers / cluster** view mapped Kubernetes nodes to **instance types**, GPU counts, and health. On AWS this is where you reconcile:
-
-- **Node group design** (g5.xlarge vs larger cards, mixed instance types).
-- **Cluster autoscaler** adding nodes vs Run:ai **scheduling** filling existing capacity first.
-- **Spot** for fault-tolerant batch vs **on-demand** for latency-sensitive inference.
-
-![Server / cluster view](./images/servers.jpeg)
-
-## Demo and challenges (the honest slide)
-
-The **demo** tied the story together: deploy or scale an inference workload, watch the dashboard move, show CLI parity. The **challenges** slide was the part worth keeping:
-
-| Challenge | Why it hurts |
-|-----------|----------------|
-| **Low GPU utilization** | Paying for idle cards while teams queue |
-| **Noisy neighbors** | Training spikes starve inference SLOs |
-| **Observability gap** | Prometheus shows pods, not “model v3 latency” |
-| **Autoscaling lag** | New GPU nodes slow; replicas help only if schedulable |
-| **Cost attribution** | Finance asks per product; labels and quotas must exist early |
-| **MLOps glue** | Model registry, monitoring, and scheduler are three different tools |
-
-![Demo](./images/demo.jpeg)
-
-![Challenges](./images/challenges.jpeg)
-
-## What I would do differently after this session
-
-1. **Separate inference node pools** (or taints) before mixing with training—cheaper than heroic scheduling later.
-2. **Define SLOs first** (p95 latency, max queue time), then pick autoscaler signals—not the other way around.
-3. **Chargeback labels** on day one (`team`, `model`, `env`) so the dashboard conversation with finance is possible.
-4. Treat **GPU sharing** as a product decision: some teams need dedicated cards; others can share with quotas.
-
-## Related posts
-
-- [Snowflake Data-for-Breakfast]({{< ref "/posts/snowflake-data-for-breakfast/index.md" >}}) — another 2022 data/infra morning session
-- [AWS Cloud Practitioner journey]({{< ref "/posts/aws-certified-cloud-practitioner/index.md" >}}) — vocabulary for the AWS side
-- [Vector databases / movie embeddings]({{< ref "/posts/vector-databases-similar-movies/index.md" >}}) — ML systems teaching thread
-
-## References
-
-- [Run:ai documentation](https://docs.run.ai/) (product evolves; check current NVIDIA integration notes)
-- [AWS Marketplace — Run:ai](https://aws.amazon.com/marketplace) (search “Run:ai” for listing region and install path)
-- Kubernetes [GPU scheduling](https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/) basics — useful contrast with a dedicated scheduler layer
-
----
-
-*Conference notes from September 2022; product names and AWS paths may have changed since.*
+Thanks to Thierry Madkaud and Eldrick Wega for presenting. I left thinking of Copilot as a fast first draft. It is good at explaining unfamiliar code and at setting up tests, and whoever commits the result has to understand every line. That spring I had already started [getting ChatGPT to draw diagrams]({{< ref "/posts/uml-mcp/index.md" >}}), where the same rule applies to every arrow.

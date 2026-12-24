@@ -1,0 +1,12 @@
+start
+:Ouvrir un article;
+repeat
+  :Trouver le premier lien du texte;
+  :L’ouvrir et compter un clic;
+repeat while (Philosophie, ou page déjà vue ?) is (non) not (oui)
+if (Philosophie ?) then (oui)
+  :Garder le nombre de clics;
+else (un cercle)
+  :Noter qu’il n’arrive jamais;
+endif
+stop

@@ -1,10 +1,116 @@
 ---
-title: "GreenScreenVideotoAlphaPNGs: A transparent-frame production pipeline"
+title: "GreenScreenVideotoAlphaPNGs: cut a green screen out of a video"
 date: 2026-10-23T12:00:00-04:00
-description: "GreenScreenVideotoAlphaPNGs separates video acquisition, frame extraction and chroma keying from final encoding. RGBA PNG frames are an intermediate…"
+lastmod: 2026-12-23
+description: "A Python command line that turns green screen footage into transparent PNG frames, then into a GIF or a video, for AR lenses and editing."
 translationKey: repository-note-greenscreenvideotoalphapngs
 repository_note: "GreenScreenVideotoAlphaPNGs"
+docs: true
 mermaid: true
 ---
 
-{{< repository-note >}}
+## Why it exists
+
+Someone films a dancing dog in front of a green sheet and wants the dog alone, floating over a live camera view. Tools for augmented reality, such as Snapchat's Lens Studio, can play an animation made of images, as long as the background of each image is transparent.
+
+This project does that conversion. A *PNG* image can carry a fourth value for every pixel, called alpha, that says how opaque it is. Red, green, blue and alpha give *RGBA*.
+
+{{< usecases >}}
+
+## Three commands
+
+{{< sequence title="From a video to a transparent animation" >}}
+actors: You | greenscreen | yt-dlp | ffmpeg
+You -> greenscreen: `convert` a link or a video file
+greenscreen -> yt-dlp: Download it, if it is a link
+greenscreen -> ffmpeg: Cut it into numbered PNG frames
+greenscreen -> greenscreen: Makes the green transparent
+greenscreen --> You: A folder ending in `_alpha`
+You -> greenscreen: `gif` or `video` on that folder
+greenscreen -> ffmpeg: Encode
+greenscreen --> You: A GIF or a `.mov`
+{{< /sequence >}}
+
+The frames stay on disk between steps. You can open them, delete a bad one or retouch it, then encode again without repeating the rest.
+
+{{< diagram "pipeline" "Every output starts from the same folder of transparent frames." >}}
+
+## How a pixel is judged green
+
+The program converts each frame to YCbCr. This splits a colour into brightness (Y) and two colour values (Cb and Cr). Ignoring Y means a shadow on the green sheet, darker but still green, is judged like the rest.
+
+It takes the pixel near the top left corner as the reference green, then measures how far each pixel's colour is from it. Below 50 the pixel is fully removed, from 130 up it is fully kept, and in between it is partly transparent. A pixel at distance 90 is halfway, so half opaque. That band is what keeps edges such as hair from looking cut with scissors.
+
+{{< walk lang="python" file="src/greenscreen/chroma.py" url="https://github.com/antoinebou12/GreenScreenVideotoAlphaPNGs/blob/b487e51f3c702aee2b21f0149727c3cb2708f09a/src/greenscreen/chroma.py#L12-L26" >}}
+def _alpha_from_cb_cr(
+    cb: np.ndarray,
+    cr: np.ndarray,
+    cb_key: float,
+    cr_key: float,
+    tola: float,
+    tolb: float,
+) -> np.ndarray:
+    """Return uint8 alpha 0–255: 0 = keyed (transparent), 255 = opaque."""
+    temp = np.sqrt(((cb_key - cb) ** 2 + (cr_key - cr) ** 2).astype(np.float64))
+    z = np.zeros_like(temp, dtype=np.float64)
+    z[temp >= tolb] = 1.0
+    mid = (temp >= tola) & (temp < tolb)
+    z[mid] = (temp[mid] - tola) / (tolb - tola)
+    return (255.0 * z).astype(np.uint8)
+===
+1-7 | The colour values of every pixel, those of the key colour, and two limits: start and end of the soft band.
+10 | The distance between two colours, computed for the whole picture at once with NumPy.
+11-12 | Start fully transparent, then make far colours fully opaque.
+13-14 | In the band, the opacity grows in a straight line.
+15 | Scale to the 0 to 255 range of an image.
+{{< /walk >}}
+
+Transparency alone would leave a green fringe around the subject. The second step also subtracts some of the key colour, more where the pixel is more transparent.
+
+{{< walk lang="python" file="src/greenscreen/chroma.py" url="https://github.com/antoinebou12/GreenScreenVideotoAlphaPNGs/blob/b487e51f3c702aee2b21f0149727c3cb2708f09a/src/greenscreen/chroma.py#L52-L62" >}}
+alpha_mask = _alpha_from_cb_cr(cb, cr, float(cb_key), float(cr_key), tola, tolb)
+invert_mask = Image.fromarray(np.uint8(255 - alpha_mask), mode="L")
+
+color_mask = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+all_green = Image.new("YCbCr", (w, h), tuple(key_color))
+color_mask.paste(all_green, invert_mask)
+
+rgba = in_data.convert("RGBA")
+cleaned = ImageChops.subtract(rgba, color_mask)
+out_path.parent.mkdir(parents=True, exist_ok=True)
+cleaned.save(out_path, "PNG")
+===
+1-2 | Build the mask, then flip it: high where the background shows.
+4-6 | A layer of pure key colour, present only through that mask.
+8-9 | Subtracting it removes the green tint, and lowers alpha by the same mask.
+10-11 | Save the frame as a PNG with transparency.
+{{< /walk >}}
+
+## Install and run
+
+You need Python 3.12 or newer, and `ffmpeg` is strongly advised. From the README, with [uv](https://docs.astral.sh/uv/):
+
+```bash
+bash install.sh                 # Windows: .\install.ps1
+uv run greenscreen convert clip.mp4
+uv run greenscreen gif --fast-ffmpeg <folder>_alpha
+uv run greenscreen video <folder>_alpha --fps 30
+```
+
+I did not run these for this page. The default GIF method uses APNGLib, a small C++ extension that needs libpng and zlib to compile. The install script skips it, so use `--fast-ffmpeg` unless you built it. The old script names, such as `GreenVideotoAlphaPNGs.py`, still work and call the same commands.
+
+The video uses the QuickTime Animation codec, which keeps transparency, at the price of large files.
+
+## What it needs
+
+It reads your video and writes folders in the current directory; `convert` also moves files whose names start with the video's name into a `project_` folder, so run it in an empty directory. It needs the network only for links. There is no account and nothing to host. Download only videos you have the right to use.
+
+## Limits
+
+- The top left corner must show the green background.
+- The two distances are fixed in the command line.
+- Green clothing disappears with the sheet, and uneven lighting can leave patches.
+- With a link, the sound is saved beside the frames as an MP3; the video output has no audio track.
+- A GIF knows only fully transparent or fully opaque pixels, so soft edges are lost there.
+
+The repository also keeps a Lens Studio project template for placing the result in a lens.

@@ -1,40 +1,60 @@
 {
-  "title": "ChitUI: a browser dashboard for resin printers",
+  "title": "Upstairs file, downstairs printer",
   "lines": [
     {
       "speaker": "A",
-      "text": "You have a resin 3D printer on your network, and you'd love to run it from a browser tab. ChitUI does exactly that."
+      "text": "The file is on the computer upstairs. The printer is downstairs. And the USB stick is, of course, in neither place."
     },
     {
       "speaker": "B",
-      "text": "So no vendor app, just a web page?"
+      "text": "I know that staircase well."
     },
     {
       "speaker": "A",
-      "text": "Right. It's a web control interface for Chitubox resin printers that speak the SDCP three point zero protocol. A small Python process serves the web pages and finds printers on the local network by itself."
+      "text": "Newer resin printers are on the network, so the stairs are optional. ChitUI is a small program for a computer at home. You open its page, pick a printer, send a file and press print."
     },
     {
       "speaker": "B",
-      "text": "And when I click a button in the browser?"
+      "text": "How does it even find the printer?"
     },
     {
       "speaker": "A",
-      "text": "The Python side translates that action into the printer's own language and sends it over the network. The browser never talks to the machine directly."
+      "text": "It shouts \"who's there?\" on the home network. Each printer that understands answers with its name, its model and its address."
     },
     {
       "speaker": "B",
-      "text": "Handy. Anything to make it easy to run?"
+      "text": "And then my browser talks to the printer?"
     },
     {
       "speaker": "A",
-      "text": "There's a Docker option, and it's a fork with the upstream work credited. Most of the code is JavaScript for the interface, with Python as the bridge."
+      "text": "Never directly. ChitUI stands in the middle. The browser talks to ChitUI, and ChitUI talks to the printer."
     },
     {
       "speaker": "B",
-      "text": "The full write-up covers the components if you want the layout."
+      "text": "Did Antoine write it?"
+    },
+    {
+      "speaker": "A",
+      "text": "Let me split the credit. ChitUI is Jan Grewe's project, and this repository is a fork. The main branch is the original code, unchanged. On a separate branch, Antoine rebuilt it around user accounts, with pause, resume, stop and a queue of files. He has proposed it to the original project."
+    },
+    {
+      "speaker": "B",
+      "text": "A queue sounds handy. Print all night?"
+    },
+    {
+      "speaker": "A",
+      "text": "Careful there. With resin, a person has to remove the part and check the tank between two jobs. Antoine says he wouldn't queue anything without standing next to the machine."
+    },
+    {
+      "speaker": "B",
+      "text": "Fair. How finished is his branch?"
+    },
+    {
+      "speaker": "A",
+      "text": "It was one weekend of fast work, and he hasn't tested it with a printer for the page, so expect rough edges. And keep it on your home network, off the open internet."
     }
   ],
-  "audio_hash": "4e4ef9528cdf4690",
-  "duration_seconds": 50,
-  "source_hash": "50c5570a720f1d00"
+  "audio_hash": "1bc1da7e8a94bf57",
+  "duration_seconds": 90,
+  "source_hash": "d2b062e139700d49"
 }

@@ -1,10 +1,144 @@
 ---
-title: "kroki-playground: An editor, an API and a renderer"
+title: "kroki-playground: write a diagram and see it live"
 date: 2026-10-23T12:00:00-04:00
-description: "kroki-playground is a Next.js interface for editing text diagrams and previewing their output. Its server route validates the requested diagram type and…"
+lastmod: 2026-12-23
+description: "A Next.js editor that previews Kroki diagrams as you type, shares them through the address bar and offers a small rendering API."
 translationKey: repository-note-kroki-playground
 repository_note: "kroki-playground"
+docs: true
 mermaid: true
+aliases:
+  - /projects/kroki-playground/
 ---
 
-{{< repository-note >}}
+## Why it exists
+
+[Kroki](https://kroki.io) is a web service that draws diagrams from text in many notations. To try one, you have to put your source into a URL in a special compressed form, which nobody does by hand.
+
+This playground is the missing front end: choose a diagram type, type on top, look below. The picture follows your typing, and the address bar keeps a copy of your work that you can send to someone.
+
+{{< usecases >}}
+
+## What works, and what to expect
+
+- 27 diagram types in the picker, from PlantUML and Mermaid to Vega-Lite and WireViz.
+- A live SVG preview, with buttons to download the SVG or copy the Kroki link.
+- A shared link (`?type=...&source=...`) that reopens the same diagram.
+- An HTTP endpoint that returns the picture as base64 in JSON.
+
+The preview and download are SVG only. The API can ask for PNG, PDF and other formats when the type supports them.
+
+## What happens while you type
+
+{{< sequence title="One keystroke in the editor" >}}
+actors: You | Editor page | Address bar | Kroki
+You -> Editor page: Type a character
+Editor page -> Editor page: Compresses the whole source
+Editor page -> Address bar: Writes `type` and `source`
+Editor page -> Kroki: `GET /type/svg/source`
+Kroki --> Editor page: SVG, or an error
+Editor page -> Editor page: Ignores answers that arrive too late
+Editor page --> You: New picture
+== Someone opens the link
+You -> Editor page: Visit with `source=`
+Editor page -> Editor page: Decompresses it into the editor
+{{< /sequence >}}
+
+## Where the pieces are
+
+{{< diagram "architecture" "The page talks to Kroki directly from your browser. The API route is a second, separate door for programs." >}}
+
+`components/DiagramGenerator.tsx` is the whole page. `lib/kroki` holds the list of types, their formats, the encoder and the input checks, each with tests. The API route and the page share the encoder, so both build the same URL for the same source.
+
+## Answers that arrive out of order
+
+Each keystroke starts a request, and a slow old one can finish after a newer one. Without care, the picture would jump back to an earlier version. This effect guards against that.
+
+{{< walk lang="typescript" file="components/DiagramGenerator.tsx" url="https://github.com/antoinebou12/kroki-playground/blob/8def712a64de0f9badb65f2e1a3bb855aeb25523/components/DiagramGenerator.tsx#L91-L124" >}}
+let cancelled = false;
+void (async () => {
+  try {
+    const encoded = encodeDiagramPayload(diagramSource);
+    const url = `${getKrokiBaseUrl()}/${selectedDiagram}/svg/${encoded}`;
+
+    const response = await fetch(url);
+    if (cancelled) {
+      return;
+    }
+    if (response.ok) {
+      const svgContent = await response.text();
+      if (cancelled) {
+        return;
+      }
+      startTransition(() => {
+        setDiagramSvg(svgContent);
+        setDiagramUrl(url);
+        setError("");
+      });
+    } else {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+  } catch (err) {
+    console.error(err);
+    if (cancelled) {
+      return;
+    }
+    startTransition(() => {
+      setError("Failed to fetch the diagram");
+      setDiagramSvg("");
+    });
+  }
+})();
+===
+1 | A flag that belongs to this one version of the text.
+4-5 | Compress the source and build the address Kroki expects.
+7-10 | Ask Kroki, and stop at once if the text has changed since.
+11-20 | A good answer updates the picture and the link together, so they always match.
+24-33 | A failure shows a message and clears the old picture, unless a newer request is already running.
+{{< /walk >}}
+
+React runs the cleanup just after this excerpt: it sets the flag to `true` as soon as the text or type changes.
+
+## Checking what a program sends
+
+The API accepts strangers' input, so it checks before it calls Kroki.
+
+{{< diagram "checks" "Every refusal is a 400 with a code that says which field is wrong. A failure from Kroki is a 502." >}}
+
+## Run it and deploy it
+
+You need Node.js 22. These commands are the README's; I did not run them for this page.
+
+```bash
+git clone https://github.com/antoinebou12/kroki-playground.git
+cd kroki-playground
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`; `npm test` runs the Vitest tests. `vercel.json` sets the project up for Vercel. To call the API:
+
+```bash
+curl -X POST http://localhost:3000/api/generate-diagram \
+  -H 'Content-Type: application/json' \
+  -d '{"selectedDiagram":"graphviz","diagramSource":"digraph{a->b}"}'
+```
+
+## What it needs, and what to watch
+
+| Setting or access | Default | Note |
+| --- | --- | --- |
+| `NEXT_PUBLIC_KROKI_BASE_URL` | `https://kroki.io` | Used by the browser preview |
+| `KROKI_BASE_URL` | `https://kroki.io` | Used by the API route |
+| Account or key | None | Anyone who can reach the app can use the API |
+| Local storage | Type and source | Stays in your browser |
+
+Your source goes to the Kroki server, and a shared link contains all of it: compression is not encryption. The preview inserts the SVG that Kroki returns directly into the page, so use a Kroki server you trust.
+
+## Limits
+
+These come from reading the code.
+
+- The documented API path is `/api/generateDiagram`, in the README and the OpenAPI file, but the route folder is `generate-diagram`. Use the second one.
+- Every keystroke sends a request and adds a browser history entry, so the Back button steps through your typing without changing the editor.
+- The saved copy in local storage is read when you return to the tab, not when the page loads.

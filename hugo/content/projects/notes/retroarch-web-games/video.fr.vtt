@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script eed29cc092315762
+
+00:00:00.500 --> 00:00:02.908
+Un lecteur de jeux rétro dans votre navigateur
+
+00:00:04.178 --> 00:00:09.463
+Installer un émulateur rétro sur un ordinateur, ça va, jusqu'à ce que toute la maison veuille le sien.
+
+00:00:09.783 --> 00:00:15.553
+Cette image Docker place la version web de RetroArch sur une seule machine, et un navigateur suffit aux autres.
+
+00:00:16.823 --> 00:00:22.552
+Des scripts vont chercher le lecteur web de RetroArch et des dossiers de jeux, puis rangent le tout dans une image Docker.
+
+00:00:22.872 --> 00:00:29.201
+Au démarrage, le conteneur dresse la liste de ses fichiers, et un petit serveur web envoie le lecteur à votre navigateur.
+
+00:00:30.471 --> 00:00:34.082
+Ouvrez la page, choisissez un système, chargez un jeu et jouez.
+
+00:00:34.402 --> 00:00:37.280
+Hébergez-le une fois, pour tous les ordinateurs de la maison.
+
+00:00:37.600 --> 00:00:40.709
+Faites-le tourner sur une machine ARM aussi bien que sur un PC.
+
+00:00:41.979 --> 00:00:49.809
+Deux avertissements. L'image pèse environ 10 gigaoctets, et le projet est archivé : prenez-le comme un exemple qui n'est plus mis à jour.

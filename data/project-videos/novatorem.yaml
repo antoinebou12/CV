@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "The song I am playing, as a picture"
+  goal:
+    - "A GitHub profile is a still page. It runs no code, but it can show an image."
+    - "This small service draws a new image each time, with the song I am listening to right now."
+  parts: ["Profile page", "Small server", "Spotify", "Drawn card"]
+  how:
+    - "The profile asks for a picture, and the server asks Spotify what is playing."
+    - "Then it draws a card with the cover, the title and little moving bars, using colours from the album."
+  uses:
+    - { label: "Liven up a profile", say: "Show your music with one line of text." }
+    - { label: "Stay up", say: "If Spotify refuses the sign-in, the card can use Last.fm instead." }
+    - { label: "Learn the trick", say: "See how an image can move with no video at all." }
+  close: "The idea and the card are by Andrew Novac and contributors. The questionable songs are mine."
+fr:
+  tagline: "La chanson que j'écoute, en image"
+  goal:
+    - "Un profil GitHub est une page figée. Il n'exécute aucun code, mais il peut afficher une image."
+    - "Ce petit service en dessine une nouvelle à chaque demande, avec la chanson que j'écoute en ce moment."
+  parts: ["Page de profil", "Petit serveur", "Spotify", "Carte dessinée"]
+  how:
+    - "Le profil demande une image, et le serveur demande à Spotify ce qui joue."
+    - "Il dessine ensuite une carte avec la pochette, le titre et de petites barres qui bougent, aux couleurs de l'album."
+  uses:
+    - { label: "Animer un profil", say: "Montrez votre musique avec une seule ligne de texte." }
+    - { label: "Rester en marche", say: "Si Spotify refuse la connexion, la carte peut passer par Last.fm." }
+    - { label: "Apprendre l'astuce", say: "Voyez comment une image peut bouger sans aucune vidéo." }
+  close: "L'idée et la carte sont d'Andrew Novac et de ses contributeurs. Les chansons douteuses sont de moi."

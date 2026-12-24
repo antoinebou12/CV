@@ -35,7 +35,8 @@ FR_STATIC = (
     "index-fr.html",
 )
 
-EN_DIRS = ("cv-en/latex", "letters/en", "docs", "scripts")
+# docs/ also holds the published site: only its hand-written folders are read.
+EN_DIRS = ("cv-en/latex", "letters/en", "docs/development", "docs/deployment", "docs/infrastructure", "docs/setup", "scripts")
 FR_DIRS = ("cv-fr/latex", "letters/fr")
 
 EN_DATA = ("data/resume.en.json",)

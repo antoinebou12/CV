@@ -1,0 +1,11 @@
+{{- /* Card picture: the screenshot named in project_catalog.yaml (in the page bundle, or under static/), else the first diagram of the page. */ -}}
+{{- $slug := .slug -}}{{- $page := .page -}}
+{{- $pic := index (.pics | default dict) $slug -}}
+{{- if $pic -}}
+  {{- with $page.Resources.GetMatch $pic -}}{{ with .Fill "640x400 top webp q80" }}<img class="card-pic" src="{{ .RelPermalink }}" width="640" height="400" alt="" loading="lazy" decoding="async">{{ end }}
+  {{- else -}}<img class="card-pic" src="{{ $pic | relURL }}" width="640" height="400" alt="" loading="lazy" decoding="async">{{- end -}}
+{{- else -}}
+  {{- $all := resources.Match (printf "project-diagrams/%s/*.%s.svg" $slug .lang) -}}
+  {{- $svg := false -}}{{- range $all }}{{ if or (not $svg) (in .Name "/architecture.") }}{{ $svg = . }}{{ end }}{{ end -}}
+  {{- with $svg }}<img class="card-pic card-pic--drawn" src="{{ .RelPermalink }}" width="640" height="400" alt="" loading="lazy" decoding="async">{{ end -}}
+{{- end -}}

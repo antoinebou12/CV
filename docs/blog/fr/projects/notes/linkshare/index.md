@@ -1,100 +1,116 @@
-# linkshare : Une application Rails de partage de liens
+# linkshare : un petit réseau social de liens
 
-> linkshare est un projet Rails archivé pour publier des liens, commenter et voter. Ses routes décrivent une application web classique avec gestion des…
+> Une application Ruby on Rails de 2015 où les membres partagent des liens et des fichiers, les prévisualisent, votent et commentent.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/linkshare/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/linkshare/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/linkshare
-- Révision inspectée: 2e223f99a50c07f3e60377f6c3252051b815c468
+- Créé: 2017-04-30. Dernière activité: 2022-09-29 (archivé)
+- Commits : 20. Étoiles : 2. Licence : -
+- Langages : Ruby 55%, HTML 20%, CSS 13%, JavaScript 12%
 
-## Résumé
 
-linkshare est un projet Rails archivé pour partager des liens, commenter et voter. Les pages sont rendues sur le serveur, avec une gestion des comptes et une interface administrative.
 
-**Pourquoi il existe:** Site social Ruby on Rails où les membres partagent des liens ou des fichiers, votent, commentent et voient des cartes d’aperçu Embedly.
+## À quoi elle sert
 
-**Cas d’usage:** Partage social et organisation de liens avec prévisualisation riche.
+Un groupe veut un seul endroit pour déposer des pages intéressantes et voir ce que les autres en pensent. linkshare est ce babillard : on publie un lien avec un titre et une description, les autres voient une carte d'aperçu, votent pour ou contre et laissent un commentaire.
 
-## Cas d’utilisation
+L'historique montre une construction en juillet 2015, étape par étape : comptes, commentaires, votes, recherche, liste des membres en ligne, puis envoi de fichiers. Le README dit qu'elle s'inspire d'un tutoriel en ligne, avec en plus un aperçu des liens, une page d'administration et davantage d'interaction.
 
-Un site social Ruby on Rails 4.1 où les membres partagent liens ou fichiers, votent, commentent et prévisualisent les pages.
+![Le fil de linkshare, avec une carte d'aperçu ouverte sur un lien](https://raw.githubusercontent.com/antoinebou12/linkshare/master/linkshare-feed.png)
 
-- **Partager un lien ou un fichier** (Membre): LinksController#create enregistre un Link avec titre, URL et description ; le modèle Link monte aussi un FileUploader CarrierWave, et /files/new réutilise le même formulaire.
-- **Prévisualiser une page** (Membre, Embedly): Le fil et la page du lien ajoutent des ancres embedly-card, et application.js appelle embedly('card', …) pour afficher une carte ou une infobulle d’aperçu.
-- **Voter et commenter** (Membre): PUT /links/:id/like et /dislike s’appuient sur acts_as_votable, et les routes imbriquées /links/:link_id/comments rattachent les commentaires au lien.
-- **Chercher liens et membres** (Membre): Link.search et User.search filtrent par titre ou nom avec LIKE ; le fil est paginé à cinq liens par page avec will_paginate, et les fiches membres affichent un témoin de présence.
-- **Gérer le contenu dans /admin** (Administrateur): config/routes.rb monte RailsAdmin sur /admin, et la table users comporte un indicateur admin.
+## Publier et lire un lien
 
-### Scénario : Publier un article et recueillir des réactions
+**Partager un lien**
 
-1. Démarrer l’application comme dans le README : rails server -p 8080 -b 0.0.0.0, avec redis-server en marche.
-2. S’inscrire sur /users/sign_up avec un nom et l’avatar obligatoire.
-3. Ouvrir /links/new, coller l’URL de l’article avec un titre et une description, puis valider.
-4. Sur le fil d’accueil, survoler le titre pour voir l’aperçu Embedly avec les votes et commentaires.
-5. D’autres membres aiment le lien avec PUT /links/:id/like et répondent sous /links/:id/comments.
+```text
+actors: Membre | Application Rails | SQLite | Embedly
+Membre -> Application Rails: Envoie titre, adresse et description
+Application Rails -> Application Rails: Cette personne est-elle connectée ?
+Application Rails -> SQLite: Enregistre le lien pour ce membre
+Application Rails --> Membre: La page du nouveau lien
+Membre -> Embedly: Le navigateur demande un aperçu
+Embedly --> Membre: Une carte avec l'image et le texte de la page
+Membre -> Application Rails: Un pouce en haut ou un commentaire
+Application Rails -> SQLite: Note le vote ou le commentaire
+```
 
-## Langages (octets GitHub Linguist)
+## Ce qui est enregistré
 
-| Langage | % |
-| --- | ---: |
-| Ruby | 55.29 |
-| HTML | 19.55 |
-| CSS | 13.28 |
-| JavaScript | 11.56 |
-| CoffeeScript | 0.32 |
+Rails suit le modèle MVC : les modèles portent les données, les contrôleurs décident de ce qui se passe, les vues dessinent la page. Les modèles sont petits ici, et des bibliothèques font beaucoup du travail : Devise pour les comptes, `acts_as_votable` pour les votes, CarrierWave pour les fichiers, `impressionist` pour compter les vues.
 
-## Démarrage (commandes du dépôt, non exécutées ici)
+*Schéma : Un lien appartient à un membre et accumule commentaires, votes et vues.*
 
-### README.md · Testing
+## Qui peut modifier un lien
+
+La règle intéressante : seul l'auteur peut modifier ou supprimer un lien. Cacher les boutons ne suffit pas, puisque n'importe qui peut taper l'adresse. La vérification doit se faire sur le serveur.
+
+[app/controllers/links_controller.rb](https://github.com/antoinebou12/linkshare/blob/2e223f99a50c07f3e60377f6c3252051b815c468/app/controllers/links_controller.rb#L1-L22)
+
+```ruby
+class LinksController < ApplicationController
+  before_action :set_link, only: [:show, :edit, :update, :destroy]
+  before_action :authorized_user, only: [:edit, :update, :destroy]
+  before_filter :authenticate_user!, :except => [:index, :show]
+  impressionist actions: [:show], unique: [:session_hash]
+  # GET /links
+  # GET /links.json
+  def index
+    if params[:search]
+    @links = Link.search(params[:search]).paginate(:page => params[:page], :per_page => 5)
+    else
+    @links = Link.paginate(:page => params[:page], :per_page => 5)
+    end
+  end
+
+  # GET /links/1
+  # GET /links/1.json
+  def authorized_user
+  @link = current_user.links.find_by(id: params[:id])
+  redirect_to links_path, notice: "Not authorized to edit this link" if @link.nil?
+  end
+
+```
+
+- Lignes 2 : Charge le lien pour les pages qui en ont besoin.
+- Lignes 3 : Avant de modifier ou de supprimer, lance la vérification de propriété.
+- Lignes 4 : Tout sauf la lecture exige un compte.
+- Lignes 5 : Compte une vue une seule fois par session de visiteur.
+- Lignes 18-20 : L'idée clé : chercher seulement parmi les liens du membre courant. Le lien d'une autre personne est introuvable, donc la demande est refusée.
+
+L'ordre des lignes 3 et 4 compte. La vérification de propriété passe en premier : un visiteur non connecté qui ouvre une adresse de modification reçoit une page d'erreur au lieu du formulaire de connexion. Le contrôleur des commentaires, lui, ne vérifie aucune propriété : tout membre connecté peut supprimer n'importe quel commentaire.
+
+## La lancer aujourd'hui
+
+C'est une archive d'outils de 2015 : Ruby 2.2.1, Rails 4.1.5, SQLite et un serveur Redis pour l'indicateur de présence. Il faudra un vieux Ruby dans un conteneur ou un gestionnaire de versions. Je n'ai pas exécuté ces commandes.
 
 ```bash
-bash --login -c rvm use 2.2>/dev/null 2>&1; rails server -p 8080 -b 0.0.0.0
-redis-server
+redis-server &
+bundle install
+bundle exec rake db:migrate
+bundle exec rails server -p 8080 -b 0.0.0.0
 ```
 
+L'administration se trouve à `/admin` et s'ouvre aux membres dont le champ `admin` est activé dans la base. En production, l'application attend les variables d'environnement `SECRET_KEY_BASE` et `REDISTOGO_URL`, selon une forme d'hébergement répandue à l'époque.
 
-## Fonctions et composants
+## Les accès nécessaires
 
-- **Ressources et actions** — config/routes.rb associe les liens aux actions de ressources et y imbrique les commentaires. Les routes like et dislike appellent upvote et downvote. La page racine utilise links#index.
-- **Comptes et administration** — Devise fournit les routes de compte et RailsAdmin est monté sous /admin. Les contrôleurs et modèles sont distincts des routes; déclarer une route ne décrit pas toutes ses autorisations ou sa persistance.
+| Elle utilise | Pour | À savoir |
+| --- | --- | --- |
+| Port 8080 | L'application Web | Celui du README |
+| Redis, port 6379 | Savoir qui est en ligne | Local en développement |
+| Le disque, `public/uploads` | Avatars et fichiers partagés | Servis publiquement, aucun type de fichier refusé |
+| Embedly | Aperçus des liens | Le navigateur du visiteur contacte un tiers |
 
-## Architecture
+Ne la mettez pas telle quelle sur Internet. Ces versions de bibliothèques ne reçoivent plus de correctifs de sécurité depuis longtemps.
 
-Composants et connexions vérifiés dans le dépôt.
+## Ce qu'elle enseigne
 
-- Requête du navigateur → Routeur Rails
-- Routeur Rails → Contrôleurs liens et commentaires
-- Contrôleurs liens et commentaires → Modèles et persistance
-- Contrôleurs liens et commentaires → Réponse affichée
-
-```mermaid
-flowchart LR
-  n0["Requête du navigateur"]
-  n1["Routeur Rails"]
-  n2["Contrôleurs liens et commentaires"]
-  n3["Modèles et persistance"]
-  n4["Réponse affichée"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
-```
-
-**Un parcours dans le code:** Suivez PUT /links/:id/like jusqu’à upvote, puis à l’opération du modèle. Cela distingue l’action HTTP, l’identité et le vote conservé.
-
-## Limites et points à vérifier
-
-Les dépendances archivées et l’administration exposée demandent une revue avant redéploiement. Les routes seules ne prouvent pas la justesse des autorisations.
-
-## Fichiers à lire
-
-- [config/routes.rb](https://github.com/antoinebou12/linkshare/blob/master/config/routes.rb)
-- [Gemfile](https://github.com/antoinebou12/linkshare/blob/master/Gemfile)
-- [README.md](https://github.com/antoinebou12/linkshare/blob/master/README.md)
+C'est un exemple compact de la façon dont une fonction sociale s'assemble : une relation entre deux modèles donne la propriété, une bibliothèque ajoute les votes, un script d'une autre entreprise dessine les aperçus. Les tests sont surtout ceux, vides, que Rails génère.
 
 

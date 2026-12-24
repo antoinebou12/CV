@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 609201dcb94f323b
+
+00:00:00.500 --> 00:00:02.507
+Type on top, see the diagram below
+
+00:00:03.777 --> 00:00:09.527
+Kroki can draw a diagram from a few lines of text, but you have to squeeze that text into a web address first.
+
+00:00:09.847 --> 00:00:13.541
+This playground does the squeezing, and redraws the picture while you type.
+
+00:00:14.811 --> 00:00:18.899
+Each change is compressed, written in the address bar and sent to Kroki.
+
+00:00:19.219 --> 00:00:24.583
+If an old answer arrives late, the page ignores it, so the picture never jumps backwards.
+
+00:00:25.853 --> 00:00:28.851
+Pick one of 27 diagram types and start typing.
+
+00:00:29.171 --> 00:00:32.680
+Send the address, and the other person opens the same diagram.
+
+00:00:33.000 --> 00:00:35.658
+Request the picture through a small web interface.
+
+00:00:36.928 --> 00:00:40.691
+Your whole diagram fits in the link. Just don't try to read it aloud.

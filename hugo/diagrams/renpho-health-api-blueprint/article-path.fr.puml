@@ -1,0 +1,11 @@
+node "À la maison" {
+  component "Balance" as scale
+  component "Application\ndu téléphone" as phone
+  component "hass_renpho\nl'intégration" as integ
+  component "Home Assistant\ngraphiques et historique" as ha
+}
+cloud "Serveurs de Renpho" as cloud
+scale --> phone : pesée
+phone --> cloud : envoyée et stockée
+integ --> cloud : demande toutes\nles 10 minutes
+integ --> ha : capteurs

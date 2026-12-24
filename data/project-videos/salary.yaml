@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: What jobs pay across Canada
+  goal:
+    - You want to know what your job pays in another province, and the answer is buried in a PDF guide.
+    - Salary, a data project from the AlgoÉTS club, pulls those tables out so you can put them side by side.
+  parts: [PDF salary guides, Python extraction, Data tables, Notebooks and API]
+  how:
+    - Python scripts read the salary guides line by line, keeping track of the province and the region.
+    - The result becomes data tables, which notebooks compare and a small API can hand to other programs.
+  uses:
+    - { label: Compare regions, say: "Take cloud architect and rank the regions of Québec by mid-level pay." }
+    - { label: Look back, say: "Follow the federal wage tables from 2012 to 2022." }
+    - { label: Spot the gaps, say: "Find the jobs whose pay changes most from one region to the next." }
+  close: These figures come from published guides, so use them as a landmark. No table knows what is in your next offer.
+fr:
+  tagline: Combien paient les métiers au Canada
+  goal:
+    - Vous voulez savoir combien paie votre métier dans une autre province, et la réponse dort au fond d'un guide en PDF.
+    - Salary, un projet de données du club AlgoÉTS, sort ces tableaux de là pour les mettre côte à côte.
+  parts: [Guides salariaux PDF, Extraction en Python, Tableaux de données, Carnets et API]
+  how:
+    - Des scripts Python lisent les guides ligne par ligne, en retenant la province et la région.
+    - Il en sort des tableaux de données, que des carnets comparent et qu'une petite API peut fournir ailleurs.
+  uses:
+    - { label: Comparer les régions, say: "Prenez architecte infonuagique et classez les régions du Québec selon le salaire intermédiaire." }
+    - { label: Regarder en arrière, say: "Suivez les tableaux de salaires fédéraux de 2012 à 2022." }
+    - { label: Repérer les écarts, say: "Trouvez les métiers dont la paie change le plus d'une région à l'autre." }
+  close: Ces chiffres viennent de guides publiés, alors prenez-les comme un repère. Aucun tableau ne connaît votre prochaine offre.

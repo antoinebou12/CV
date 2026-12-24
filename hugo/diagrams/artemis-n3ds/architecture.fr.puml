@@ -1,0 +1,18 @@
+left to right direction
+node "Nintendo 3DS" {
+  component "Menus et recherche\ndes hôtes" as ui
+  component "Client de diffusion\nmoonlight-common-c" as client
+  component "Décodeur\nmatériel ou logiciel" as dec
+  component "Écran du haut" as top
+  component "Écran du bas\nmodes tactiles" as bottom
+  database "Carte SD\nclés, hôtes, profils" as sd
+}
+node "Votre PC" {
+  component "Sunshine" as host
+}
+ui --> client
+ui <--> sd
+client <--> host
+client --> dec
+dec --> top
+bottom --> client

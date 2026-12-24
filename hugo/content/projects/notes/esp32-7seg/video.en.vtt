@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script db5a7448d3a9313f
+
+00:00:00.500 --> 00:00:03.015
+A countdown timer you control over Wi-Fi
+
+00:00:04.285 --> 00:00:09.341
+You're timing a talk, and the phone on the table goes dark just when everyone wants to know the time left.
+
+00:00:09.661 --> 00:00:15.009
+This project puts the countdown on a seven-segment display and keeps the controls in your hand.
+
+00:00:16.279 --> 00:00:21.169
+You press start in a web page or in the Android app, and the request travels over your Wi-Fi.
+
+00:00:21.489 --> 00:00:26.474
+A small ESP32 board receives it, runs the timer and lights up the digits.
+
+00:00:27.744 --> 00:00:31.756
+Set five minutes, press start, and pause when someone asks a question.
+
+00:00:32.076 --> 00:00:35.721
+Count up instead, to find out how long something really takes.
+
+00:00:36.041 --> 00:00:40.133
+Send any minutes and seconds, and the display shows them right away.
+
+00:00:41.403 --> 00:00:48.591
+The wiring is up to you. For the Wi-Fi password, the board opens its own little network the first time and asks you.

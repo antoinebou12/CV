@@ -4,19 +4,19 @@
     "name": "Antoine Boucher",
     "children": [
       {
-        "name": "Languages",
+        "name": "Full stack",
         "children": [
-          {
-            "name": "Python",
-            "url": "https://www.python.org/"
-          },
-          {
-            "name": "C++",
-            "url": "https://isocpp.org/"
-          },
           {
             "name": "TypeScript",
             "url": "https://www.typescriptlang.org/"
+          },
+          {
+            "name": "JavaScript",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+          },
+          {
+            "name": "Python",
+            "url": "https://www.python.org/"
           },
           {
             "name": "Java",
@@ -25,15 +25,13 @@
           {
             "name": "Kotlin",
             "url": "https://kotlinlang.org/"
-          }
-        ]
-      },
-      {
-        "name": "Application",
-        "children": [
+          },
           {
             "name": "Spring Boot",
             "url": "https://spring.io/projects/spring-boot"
+          },
+          {
+            "name": "FastAPI"
           },
           {
             "name": "Angular",
@@ -44,41 +42,38 @@
             "url": "https://react.dev/"
           },
           {
+            "name": "C#",
+            "url": "https://learn.microsoft.com/dotnet/csharp/",
+            "level": "intermediate"
+          },
+          {
             "name": ".NET",
             "url": "https://dotnet.microsoft.com/",
             "level": "intermediate"
-          }
-        ]
-      },
-      {
-        "name": "Graphics / 3D",
-        "children": [
-          {
-            "name": "OpenGL",
-            "url": "https://www.opengl.org/"
           },
           {
-            "name": "GLSL",
-            "url": "https://www.khronos.org/opengl/wiki/OpenGL_Shading_Language"
-          },
-          {
-            "name": "C++",
-            "url": "https://isocpp.org/"
-          },
-          {
-            "name": "Blender",
-            "url": "https://www.blender.org/",
+            "name": "Django",
+            "url": "https://www.djangoproject.com/",
             "level": "intermediate"
           },
           {
-            "name": "CUDA",
-            "url": "https://developer.nvidia.com/cuda-toolkit",
+            "name": "Vue.js",
+            "level": "intermediate"
+          },
+          {
+            "name": "GraphQL",
+            "url": "https://graphql.org/",
+            "level": "intermediate"
+          },
+          {
+            "name": "Android",
+            "url": "https://developer.android.com/",
             "level": "intermediate"
           }
         ]
       },
       {
-        "name": "Platform & DevOps",
+        "name": "DevOps and cloud",
         "children": [
           {
             "name": "Docker",
@@ -107,6 +102,24 @@
           {
             "name": "Azure",
             "url": "https://azure.microsoft.com/"
+          },
+          {
+            "name": "Linux",
+            "url": "https://www.kernel.org/"
+          },
+          {
+            "name": "Ansible",
+            "url": "https://www.ansible.com/"
+          },
+          {
+            "name": "Terraform",
+            "url": "https://www.terraform.io/",
+            "level": "intermediate"
+          },
+          {
+            "name": "Azure DevOps",
+            "url": "https://azure.microsoft.com/products/devops",
+            "level": "intermediate"
           }
         ]
       },
@@ -114,12 +127,20 @@
         "name": "Data",
         "children": [
           {
+            "name": "PostgreSQL",
+            "url": "https://www.postgresql.org/"
+          },
+          {
             "name": "SQL",
             "url": "https://www.iso.org/standard/76583.html"
           },
           {
-            "name": "PostgreSQL",
-            "url": "https://www.postgresql.org/"
+            "name": "MongoDB",
+            "url": "https://www.mongodb.com/"
+          },
+          {
+            "name": "Redis",
+            "url": "https://redis.io/"
           },
           {
             "name": "Kafka",
@@ -135,12 +156,64 @@
             "url": "https://playwright.dev/"
           },
           {
+            "name": "JUnit",
+            "url": "https://junit.org/junit5/"
+          },
+          {
+            "name": "Selenium",
+            "url": "https://www.selenium.dev/"
+          },
+          {
             "name": "Grafana",
             "url": "https://grafana.com/"
           },
           {
             "name": "Prometheus",
             "url": "https://prometheus.io/"
+          },
+          {
+            "name": "ELK",
+            "url": "https://www.elastic.co/elastic-stack"
+          },
+          {
+            "name": "OWASP",
+            "url": "https://owasp.org/"
+          }
+        ]
+      },
+      {
+        "name": "Graphics",
+        "children": [
+          {
+            "name": "C++",
+            "url": "https://isocpp.org/"
+          },
+          {
+            "name": "OpenGL",
+            "url": "https://www.opengl.org/"
+          },
+          {
+            "name": "GLSL",
+            "url": "https://www.khronos.org/opengl/wiki/OpenGL_Shading_Language"
+          },
+          {
+            "name": "Blender",
+            "url": "https://www.blender.org/",
+            "level": "intermediate"
+          },
+          {
+            "name": "CUDA",
+            "url": "https://developer.nvidia.com/cuda-toolkit",
+            "level": "intermediate"
+          },
+          {
+            "name": "OpenCV",
+            "url": "https://opencv.org/",
+            "level": "intermediate"
+          },
+          {
+            "name": "Rust",
+            "level": "intermediate"
           }
         ]
       },
@@ -187,19 +260,19 @@
     "name": "Antoine Boucher",
     "children": [
       {
-        "name": "Langages",
+        "name": "Full stack",
         "children": [
-          {
-            "name": "Python",
-            "url": "https://www.python.org/"
-          },
-          {
-            "name": "C++",
-            "url": "https://isocpp.org/"
-          },
           {
             "name": "TypeScript",
             "url": "https://www.typescriptlang.org/"
+          },
+          {
+            "name": "JavaScript",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+          },
+          {
+            "name": "Python",
+            "url": "https://www.python.org/"
           },
           {
             "name": "Java",
@@ -208,15 +281,13 @@
           {
             "name": "Kotlin",
             "url": "https://kotlinlang.org/"
-          }
-        ]
-      },
-      {
-        "name": "Applicatif",
-        "children": [
+          },
           {
             "name": "Spring Boot",
             "url": "https://spring.io/projects/spring-boot"
+          },
+          {
+            "name": "FastAPI"
           },
           {
             "name": "Angular",
@@ -227,41 +298,38 @@
             "url": "https://react.dev/"
           },
           {
+            "name": "C#",
+            "url": "https://learn.microsoft.com/dotnet/csharp/",
+            "level": "intermediate"
+          },
+          {
             "name": ".NET",
             "url": "https://dotnet.microsoft.com/",
             "level": "intermediate"
-          }
-        ]
-      },
-      {
-        "name": "Graphismes / 3D",
-        "children": [
-          {
-            "name": "OpenGL",
-            "url": "https://www.opengl.org/"
           },
           {
-            "name": "GLSL",
-            "url": "https://www.khronos.org/opengl/wiki/OpenGL_Shading_Language"
-          },
-          {
-            "name": "C++",
-            "url": "https://isocpp.org/"
-          },
-          {
-            "name": "Blender",
-            "url": "https://www.blender.org/",
+            "name": "Django",
+            "url": "https://www.djangoproject.com/",
             "level": "intermediate"
           },
           {
-            "name": "CUDA",
-            "url": "https://developer.nvidia.com/cuda-toolkit",
+            "name": "Vue.js",
+            "level": "intermediate"
+          },
+          {
+            "name": "GraphQL",
+            "url": "https://graphql.org/",
+            "level": "intermediate"
+          },
+          {
+            "name": "Android",
+            "url": "https://developer.android.com/",
             "level": "intermediate"
           }
         ]
       },
       {
-        "name": "Plateforme et DevOps",
+        "name": "DevOps et cloud",
         "children": [
           {
             "name": "Docker",
@@ -290,6 +358,24 @@
           {
             "name": "Azure",
             "url": "https://azure.microsoft.com/"
+          },
+          {
+            "name": "Linux",
+            "url": "https://www.kernel.org/"
+          },
+          {
+            "name": "Ansible",
+            "url": "https://www.ansible.com/"
+          },
+          {
+            "name": "Terraform",
+            "url": "https://www.terraform.io/",
+            "level": "intermediate"
+          },
+          {
+            "name": "Azure DevOps",
+            "url": "https://azure.microsoft.com/products/devops",
+            "level": "intermediate"
           }
         ]
       },
@@ -297,12 +383,20 @@
         "name": "Données",
         "children": [
           {
+            "name": "PostgreSQL",
+            "url": "https://www.postgresql.org/"
+          },
+          {
             "name": "SQL",
             "url": "https://www.iso.org/standard/76583.html"
           },
           {
-            "name": "PostgreSQL",
-            "url": "https://www.postgresql.org/"
+            "name": "MongoDB",
+            "url": "https://www.mongodb.com/"
+          },
+          {
+            "name": "Redis",
+            "url": "https://redis.io/"
           },
           {
             "name": "Kafka",
@@ -318,12 +412,64 @@
             "url": "https://playwright.dev/"
           },
           {
+            "name": "JUnit",
+            "url": "https://junit.org/junit5/"
+          },
+          {
+            "name": "Selenium",
+            "url": "https://www.selenium.dev/"
+          },
+          {
             "name": "Grafana",
             "url": "https://grafana.com/"
           },
           {
             "name": "Prometheus",
             "url": "https://prometheus.io/"
+          },
+          {
+            "name": "ELK",
+            "url": "https://www.elastic.co/elastic-stack"
+          },
+          {
+            "name": "OWASP",
+            "url": "https://owasp.org/"
+          }
+        ]
+      },
+      {
+        "name": "Infographie",
+        "children": [
+          {
+            "name": "C++",
+            "url": "https://isocpp.org/"
+          },
+          {
+            "name": "OpenGL",
+            "url": "https://www.opengl.org/"
+          },
+          {
+            "name": "GLSL",
+            "url": "https://www.khronos.org/opengl/wiki/OpenGL_Shading_Language"
+          },
+          {
+            "name": "Blender",
+            "url": "https://www.blender.org/",
+            "level": "intermediate"
+          },
+          {
+            "name": "CUDA",
+            "url": "https://developer.nvidia.com/cuda-toolkit",
+            "level": "intermediate"
+          },
+          {
+            "name": "OpenCV",
+            "url": "https://opencv.org/",
+            "level": "intermediate"
+          },
+          {
+            "name": "Rust",
+            "level": "intermediate"
           }
         ]
       },

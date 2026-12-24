@@ -5,11 +5,11 @@
   Posts and recipes: BlogPosting / Article; project notes: TechArticle about a SoftwareSourceCode.
   The Person node reuses the @id published by the static CV so both surfaces describe one entity.
 */ -}}
-{{- $personId := "https://antoineboucher.info/CV/index-en.html#person" -}}
+{{- $personId := "https://antoineboucher.info/CV/#person" -}}
 {{- $same := slice -}}
 {{- with site.Params.github }}{{ $same = $same | append (printf "https://github.com/%s" .) }}{{ end -}}
 {{- with site.Params.linkedin }}{{ $same = $same | append (printf "https://www.linkedin.com/in/%s" .) }}{{ end -}}
-{{- $person := dict "@type" "Person" "@id" $personId "name" (site.Params.name | default site.Title) "url" "https://antoineboucher.info/CV/index-en.html" -}}
+{{- $person := dict "@type" "Person" "@id" $personId "name" (site.Params.name | default site.Title) "url" "https://antoineboucher.info/CV/" -}}
 {{- if gt (len $same) 0 }}{{ $person = merge $person (dict "sameAs" $same) }}{{ end -}}
 {{- if .IsHome -}}
   {{- $org := dict "@context" "https://schema.org" "@type" "Organization" "name" site.Title "url" site.Home.Permalink -}}
@@ -73,7 +73,7 @@
     {{- end -}}
     {{- with .WordCount }}{{ $node = merge $node (dict "wordCount" .) }}{{ end -}}
     {{- $images := slice -}}
-    {{- with partial "_funcs/get-page-images" . -}}
+    {{- with partial "share-images.html" . -}}
       {{- range first 3 . }}{{ $images = $images | append .Permalink }}{{ end -}}
     {{- end -}}
     {{- if gt (len $images) 0 }}{{ $node = merge $node (dict "image" $images) }}{{ end -}}
@@ -101,6 +101,19 @@
       {{- with $guide.license }}{{ $code = merge $code (dict "license" .) }}{{ end -}}
       {{- with $analysis.commit }}{{ $code = merge $code (dict "version" (substr . 0 12)) }}{{ end -}}
       {{- $node = merge $node (dict "about" $code) -}}
+    {{- end -}}
+    {{- $page := . -}}
+    {{- with .Resources.GetMatch (printf "video.%s.mp4" .Lang) -}}
+      {{- $video := dict "@type" "VideoObject" "name" ($page.Params.repository_note | default $page.Title) "description" ($seoDesc | default $page.Title) "contentUrl" .Permalink "uploadDate" ($page.Lastmod.Format "2006-01-02T15:04:05-07:00") "inLanguage" $page.Lang -}}
+      {{- with $page.Resources.GetMatch (printf "video.%s.webp" $page.Lang) }}{{ $video = merge $video (dict "thumbnailUrl" .Permalink) }}{{ end -}}
+      {{- with $page.Resources.GetMatch (printf "video.%s.vtt" $page.Lang) -}}
+        {{- $lines := slice -}}
+        {{- range split .Content "\n" }}{{ if not (or (eq (trim . " \r") "") (hasPrefix . "WEBVTT") (hasPrefix . "NOTE") (strings.Contains . "-->")) }}{{ $lines = $lines | append . }}{{ end }}{{ end -}}
+        {{- $video = merge $video (dict "transcript" (delimit $lines " ")) -}}
+        {{- $times := findRE `--> \d\d:\d\d:\d\d` .Content -}}
+        {{- with $times }}{{ $end := index (last 1 .) 0 }}{{ $video = merge $video (dict "duration" (replaceRE `^--> \d\d:0?(\d+):0?(\d+)$` "PT${1}M${2}S" $end)) }}{{ end -}}
+      {{- end -}}
+      {{- $node = merge $node (dict "video" $video) -}}
     {{- end -}}
     {{- if eq .Section "recipes" -}}
       {{- $node = merge $node (dict "@type" "Article" "articleSection" "Recipes") -}}

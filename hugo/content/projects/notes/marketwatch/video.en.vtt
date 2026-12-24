@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 9ecf9681b0001f4e
+
+00:00:00.500 --> 00:00:02.531
+A stock market game, played from Python
+
+00:00:03.801 --> 00:00:09.802
+Trading with pretend money is a good way to make your mistakes early, and MarketWatch runs a stock game for that.
+
+00:00:10.122 --> 00:00:13.016
+This Python library was written to play it from a script.
+
+00:00:14.286 --> 00:00:19.161
+Your script calls the client, which loads pages from the MarketWatch site and reads the numbers on them.
+
+00:00:19.481 --> 00:00:24.577
+In the other direction, it was built to send simulated orders to your game portfolio.
+
+00:00:25.847 --> 00:00:30.306
+Ask for a stock price, which its documentation lists as working without a login.
+
+00:00:30.626 --> 00:00:34.511
+See how ordinary web pages can be turned into clean Python calls.
+
+00:00:34.831 --> 00:00:39.596
+Look at the sample robot, which trades in the game when two moving averages cross.
+
+00:00:40.866 --> 00:00:46.887
+A captcha now blocks the login, so the game side is stuck and the project is archived. It had a good run.

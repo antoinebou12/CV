@@ -1,0 +1,68 @@
+{
+  "title": "Une carte où les films ont des voisins",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Disons qu’une amie adore les mêmes films que toi, et déteste les mêmes aussi. Un jour, elle te parle d’un film que tu ne connais pas. Tu le regardes ?"
+    },
+    {
+      "speaker": "B",
+      "text": "C’est sûr. Elle a gagné ma confiance."
+    },
+    {
+      "speaker": "A",
+      "text": "Ça, c’est la moitié du projet. Antoine a fait une petite application web qui te trouve ces amis-là, sauf que ce sont des inconnus dans un jeu public de notes de films."
+    },
+    {
+      "speaker": "B",
+      "text": "Et comment elle sait qui me ressemble ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Elle place tout le monde sur une carte. Tes notes décident où tu te tiens, et les gens qui ont tes goûts se retrouvent près de toi. L’application prend tes 20 plus proches voisins et regarde ce qu’ils ont aimé et que tu n’as pas encore noté."
+    },
+    {
+      "speaker": "B",
+      "text": "Et s’ils ont détesté un film ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Ça compte contre lui. Un cinq devient plus un, un trois ne vaut rien, et un un devient moins un. Une mauvaise note tire donc vraiment le film vers le bas."
+    },
+    {
+      "speaker": "B",
+      "text": "Personne n’a besoin de dire de quoi parlent les films."
+    },
+    {
+      "speaker": "A",
+      "text": "Personne, et c’est ce que j’aime. Mais il y a une deuxième entrée. Tu tapes un titre, ou juste quelques mots, et un modèle de langage les transforme en 384 nombres."
+    },
+    {
+      "speaker": "B",
+      "text": "384 nombres pour un titre ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Vois ça comme une adresse. Les textes qui veulent dire la même chose habitent la même rue, même s’ils n’ont pas un seul mot en commun. L’application regarde autour de chez toi et te donne les cinq films les plus proches."
+    },
+    {
+      "speaker": "B",
+      "text": "Donc une carte des gens, et une carte du sens."
+    },
+    {
+      "speaker": "A",
+      "text": "C’est tout le projet. Il l’a fait en quelques jours, en mai 2024, pour comprendre la technique derrière toutes les listes « vous aimerez aussi »."
+    },
+    {
+      "speaker": "B",
+      "text": "Les films, c’est une belle façon d’apprendre ça."
+    },
+    {
+      "speaker": "A",
+      "text": "Oui, parce que tu peux juger la réponse toi-même. Tu sais tout de suite si une suggestion a du sens. La page a un petit exemple avec trois personnes et trois films, et on peut tout suivre à la main."
+    }
+  ],
+  "source_hash": "2e7daca61dc7d8c9",
+  "audio_hash": "fcba66fc7a0c5c13",
+  "duration_seconds": 115
+}

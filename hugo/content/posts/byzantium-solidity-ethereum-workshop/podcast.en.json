@@ -1,76 +1,68 @@
 {
-  "title": "Your first token on Ethereum, built in one evening",
+  "title": "Making a coin in one evening",
   "lines": [
     {
       "speaker": "A",
-      "text": "On March 11, 2024, a classroom at ÉTS turned into a tiny economy. Everyone in the room had created their own token, and they were sending it to each other."
+      "text": "A classroom in Montréal, an evening in March 2024. Laptops open, code on the big screen. By the end, people in the room are sending each other coins that didn't exist when they sat down."
     },
     {
       "speaker": "B",
-      "text": "Wait, a whole room of beginners deployed a token in one night?"
+      "text": "Real money?"
     },
     {
       "speaker": "A",
-      "text": "That was Byzantium's first Ethereum workshop, led by Khalil Anis Zabat, and Antoine was there to recap it. Beginners and more advanced people all went home having deployed something real."
+      "text": "Real technology, pretend money. This was the first Ethereum workshop held by Byzantium, the blockchain club at ÉTS. Khalil Anis Zabat led it, and Antoine Boucher was there, following along."
     },
     {
       "speaker": "B",
-      "text": "How do you even start? Ethereum sounds like a lot of setup."
+      "text": "How do you make a coin without spending the night installing things?"
     },
     {
       "speaker": "A",
-      "text": "That's why it began in Remix, which runs in the browser. You compile and deploy a contract without installing anything, so you can redo it at home. Then came a local setup with an editor and node tooling, the way professionals repeat the process."
+      "text": "You start in the browser. They used Remix, an editor where you write a contract, press a button, and it runs. Only later did they move the same contract into a more professional setup."
     },
     {
       "speaker": "B",
-      "text": "And where does the token live? You don't want to spend real money in a classroom."
+      "text": "And a contract here is a program, right?"
     },
     {
       "speaker": "A",
-      "text": "Right, they used Sepolia, a test network. You grab free test ETH from a faucet, use MetaMask as your wallet, and an Infura-style service as the bridge to the network."
+      "text": "A small program that lives on a shared public ledger. Theirs was about ten lines. You pick a name, a symbol, and how many tokens to create, in this case a million. The rest is borrowed from OpenZeppelin, a library of ready-made parts that many people have already checked."
     },
     {
       "speaker": "B",
-      "text": "What does the code look like? Is it intimidating?"
+      "text": "So it's like baking with a good ready-made crust. You choose the filling."
     },
     {
       "speaker": "A",
-      "text": "It's tiny. The trick is OpenZeppelin, a shared library of standards. Instead of rewriting how transfers work, the contract inherits a proven ERC-20 token. You just choose a name, a symbol, the decimals, and an initial supply minted to whoever deploys it."
+      "text": "That works nicely. And they baked it on Sepolia, a practice version of Ethereum. It behaves like the real one, but the currency is worth nothing, so you can try things freely."
     },
     {
       "speaker": "B",
-      "text": "So it's like ordering a car from a catalog and picking the color, rather than building the engine."
+      "text": "When does it stop being abstract?"
     },
     {
       "speaker": "A",
-      "text": "That's a good way to see it. Then the fun part: people copied each other's contract addresses and sent tokens around until the room felt like a mini economy."
+      "text": "When you send a token to the person beside you and look it up on a public explorer. There it is, with a sender, a receiver, a fee and a block number. Antoine says that's when it clicked. His own token is still linked from the article."
     },
     {
       "speaker": "B",
-      "text": "And when you look up a transaction afterward?"
+      "text": "Did people have questions?"
     },
     {
       "speaker": "A",
-      "text": "You open a block explorer and every transaction is a row: who sent what, to whom, how much gas, which block. Until you see that line, Solidity is just syntax. Afterward, it's a public ledger with your address on it."
+      "text": "Good ones. Like where you'd keep an image. Usually somewhere else, with only its address on the chain, because space there is expensive."
     },
     {
       "speaker": "B",
-      "text": "Did questions come up beyond the basics?"
+      "text": "It sounds like an evening worth copying."
     },
     {
       "speaker": "A",
-      "text": "A few good ones. Gas keeps contracts from looping forever. The ABI tells apps which functions a contract offers. And big data usually stays off-chain, with just a hash or link stored on the chain."
-    },
-    {
-      "speaker": "B",
-      "text": "Anything planned next?"
-    },
-    {
-      "speaker": "A",
-      "text": "Byzantium plans follow-ups on other token types and deeper Solidity. This evening was the on-ramp. The full write-up has the contract code and photos from the room."
+      "text": "He'd keep the same recipe: a working result first, the full setup second. It's a good order for teaching almost anything. The written article has the ten lines and photos from the room."
     }
   ],
-  "source_hash": "85797cf7daf49a8a",
-  "audio_hash": "66ab1e22846dcf7e",
-  "duration_seconds": 140
+  "audio_hash": "71e1784c7586d262",
+  "duration_seconds": 119,
+  "source_hash": "dd01024e58255b81"
 }

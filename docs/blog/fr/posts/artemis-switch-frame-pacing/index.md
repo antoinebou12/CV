@@ -1,61 +1,92 @@
-# Artemis Switch : suivre une image du réseau à l’écran
+# Où attend une image diffusée vers une Nintendo Switch
 
-> Dans Artemis Switch : transport Moonlight, NVDEC, deko3d, cadence des images et télémétrie pour comprendre les délais du streaming.
+> Suivre une image de mon PC à une Nintendo Switch, le bogue de cadence que j'ai écrit moi-même, et ce que l'écran 400x240 d'une New 3DS oblige à sacrifier.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/posts/artemis-switch-frame-pacing/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/artemis-switch-frame-pacing/index.md
 - Publié: 2026-10-20
-- Mis à jour: 2026-10-20
-- Tags: Nintendo Switch, C++, Graphics, Homebrew
-- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)Un stream peut afficher un bon débit tout en donnant une impression de retard. **Artemis Switch** est mon fork de Moonlight-Switch pour Nintendo Switch. Je m’intéresse surtout au trajet entre la réception d’une image et son affichage : où cette image a-t-elle attendu ?
+- Mis à jour: 2026-12-24
+- Tags: Nintendo Switch, Nintendo 3DS, C++, Graphics, Homebrew
+- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-## Bien séparer le client du serveur
 
-Artemis conserve les bases de **XITRIX/Moonlight-Switch** : interface Borealis, transport Moonlight/GameStream, décodage FFmpeg/NVDEC et rendu deko3d. Sunshine et Apollo restent des serveurs sur le PC. Leur administration passe par leurs propres interfaces.
 
-Un mauvais mode d’écran virtuel relève donc du serveur. Une file d’images décodées qui grossit relève du client. La documentation des intégrations ne signifie pas que toutes les combinaisons ont été validées sur console.
+Le 10 août 2026, deux jours après avoir créé mon fork de Moonlight-Switch, je diffusais mon PC vers une Nintendo Switch et j'ai ouvert le panneau de performance. Recevoir une image prenait 1,07 ms et la décoder, 1,02 ms. Le rendu en prenait 15,54, presque toute la durée d'une image à 60 images par seconde (16,7 ms). Le panneau ne pouvait pas dire où une image avait attendu. J'en ai donc suivi une du réseau jusqu'à l'écran, puis j'ai tenté le même trajet sur une console beaucoup plus petite.
 
-## Le trajet d’une image
+![Panneau de performance d'Artemis-Switch : débit 12,0 Mbps, signal Wi-Fi complet, réception 1,07 ms, décodage 1,02 ms, rendu 15,54 ms](https://antoineboucher.info/CV/blog/posts/artemis-switch-frame-pacing/images/artemis-performance.png "Le panneau le 10 août 2026, en pleine diffusion.")
 
-```mermaid
-flowchart TD
-  H["PC : Sunshine ou Apollo"] --> N["Transport Moonlight / GameStream"]
-  N --> D["Décodage FFmpeg / NVDEC"]
-  D --> Q["File des images décodées"]
-  Q --> S["Échéance et sélection de l’image récente"]
-  S --> R["Présentation deko3d"]
-  R --> P["Écran de la Switch"]
-  T["FramePipelineTelemetry"] -. mesure .-> D
-  T -. mesure .-> Q
-  T -. mesure .-> R
+## Ce qui existait déjà
+
+L'essentiel de la machine n'est pas de moi. [Moonlight-Switch](https://github.com/XITRIX/Moonlight-Switch), de XITRIX, avait déjà l'interface, le protocole de diffusion Moonlight, le décodage vidéo matériel et un moteur de rendu. Du côté du PC, c'est Sunshine ou Apollo qui capture le bureau et l'envoie en vidéo compressée.
+
+Ma première contribution à ce projet était petite. En mars 2026, il ne compilait plus avec la chaîne d'outils Switch du moment, et la [demande de fusion #286](https://github.com/XITRIX/Moonlight-Switch/pull/286) l'a corrigé dans quatre fichiers : de l'arithmétique sur des pointeurs sans type, un appel à FFmpeg déconseillé, et un `#elif` sans condition qui aurait dû être un `#else`. Elle a été fusionnée deux jours plus tard.
+
+[Artemis-Switch](https://antoineboucher.info/CV/blog/fr/projects/notes/artemis-switch/), mon fork, a commencé en août. Il ajoute une mise à l'échelle et une netteté adaptées à l'écran de la Switch, des profils de diffusion enregistrés et un menu qui s'ouvre par-dessus l'image pour envoyer des raccourcis clavier au PC. Il comptait 46 étoiles sur GitHub en décembre 2026.
+
+![Menu rapide d'Artemis-Switch : clavier, raccourcis de fenêtre, raccourcis de l'hôte, commandes du serveur et souris](https://antoineboucher.info/CV/blog/posts/artemis-switch-frame-pacing/images/artemis-quick-menu.png "Le menu par-dessus l'image : déplacer une fenêtre du PC sans quitter le divan.")
+
+## Quatre repères par image
+
+Une image décodée ne va pas directement à l'écran. Elle entre dans une courte file, et le moteur de rendu en choisit une quand il est prêt à dessiner. Le panneau mesurait les deux côtés de cette file et rien de ce qui se passait dedans.
+
+Pourquoi une file ? Le Wi-Fi livre les images de façon irrégulière, alors que l'écran en veut une à un rythme constant. Une courte attente cache la différence, et c'est aussi un délai entre le pouce et l'image. Décider combien de temps retenir chaque image, c'est ce qu'on appelle la cadence.
+
+Deux jours après cette capture, j'ai fusionné une télémétrie qui marque chaque image quatre fois : quand ses données sont arrivées, quand elle est décodée, quand elle est choisie et quand elle est dessinée. Le temps entre « décodée » et « choisie » est l'attente que je ne voyais pas. Le panneau l'affiche maintenant à côté des autres, avec le total de l'arrivée au dessin. Ce total ne couvre que la Switch. L'encodage sur le PC, le trajet en Wi-Fi et l'écran lui-même s'ajoutent.
+
+*Schéma : Les quatre repères et le temps qui les sépare. L'attente dans la file est la partie que personne ne voyait avant.*
+
+Le même changement a rebâti le mode à faible latence autour de deux règles. N'afficher que l'image la plus récente, et la retenir jusqu'à une échéance calculée d'après la durée récente du dessin.
+
+## L'image la plus récente, qui n'arrivait jamais
+
+Chaque règle était raisonnable. Ensemble, dans l'ordre où je les avais écrites, elles pouvaient figer l'écran.
+
+Le code commençait par jeter tout sauf l'image la plus récente, puis vérifiait si l'échéance de celle-ci était venue. Supposons qu'une image attende et soit presque due. Une autre arrive. Celle qui attendait est jetée, et la nouvelle a une échéance plus tardive : on n'affiche donc rien encore. Puis une autre arrive. Les images continuent d'entrer et l'écran continue de montrer une vieille image.
+
+La [correction](https://github.com/antoinebou12/Artemis-Switch/blob/main/app/src/streaming/LowLatencyFrameSelection.hpp), le 16 septembre, inverse les deux étapes. C'est l'échéance de la plus ancienne image qui décide quand on peut afficher, et la file ne saute à la plus récente qu'ensuite :
+
+```cpp
+// Commentaires abrégés
+const bool backlogged = queue.size() - 1 > targetBufferedFrames;
+if (!backlogged && now < queue.front().timeEstimate - lead) {
+    return false;            // pas encore : on garde tout
+}
+while (queue.size() > 1) {   // c'est l'heure : sauter à la plus récente
+    dropFrame(queue.front());
+    queue.pop_front();
+}
+return true;
 ```
 
-Ce schéma simplifie le code du client. Il ne représente pas une mesure complète de la latence entre la manette et l’écran.
+Voici les deux ordres côte à côte, avec des nombres ronds inventés : une image arrive toutes les 17 ms et doit s'afficher 20 ms après son arrivée.
 
-## Quand abandonner les anciennes images ?
+| Temps | Ce qui se passe | Jeter, puis vérifier | Vérifier, puis jeter |
+| --- | --- | --- | --- |
+| 0 ms | L'image A arrive, due à 20 | Attend 20 | Attend 20 |
+| 17 ms | L'image B arrive, due à 37 | Jette A, attend 37 | Garde A et B |
+| 20 ms | A est due | Rien à montrer, A n'est plus là | Montre B, la plus récente |
+| 34 ms | L'image C arrive, due à 54 | Jette B, attend 54 | Garde C |
+| 51 ms | L'image D arrive, due à 71 | Jette C, attend 71 | Garde C et D |
+| 54 ms | C est due | Rien à montrer, C n'est plus là | Montre D, la plus récente |
 
-Dans [`LowLatencyFrameSelection.hpp`](https://github.com/antoinebou12/Artemis-Switch/blob/main/app/src/streaming/LowLatencyFrameSelection.hpp), la sélection vérifie **l’échéance de la plus ancienne image avant de passer à la plus récente**. Une fois l’affichage autorisé, elle libère les images anciennes. Un retard accumulé permet aussi de contourner cette attente.
+Avec le premier ordre, l'écran est toujours à 20 ms de montrer quelque chose.
 
-Si l’échéance suivait toujours la dernière arrivée, elle pourrait reculer sans cesse. La file recevrait des images sans jamais en présenter. Cette règle précise explique mieux le travail réalisé qu’une simple promesse de faible latence.
+Si trop d'images s'accumulent, l'échéance est ignorée pour qu'un rendu bloqué puisse se rattraper. Un test rejoue maintenant cette séquence exacte à 60 et à 30 images par seconde, avec une horloge simulée. J'aurais dû l'écrire avant la fonction, puisqu'il ne demande ni console ni réseau. Ce qui me manque encore, c'est une mesure de latence avant et après, prise sur une vraie Switch.
 
-## Mesurer chaque étape
+## La même diffusion sur un écran de 400x240
 
-[`FramePipelineTelemetry.hpp`](https://github.com/antoinebou12/Artemis-Switch/blob/main/app/src/streaming/FramePipelineTelemetry.hpp) suit le décodage, l’attente en file, le pipeline client, le rendu, la soumission GPU, le débit réel et le temps jusqu’aux premières étapes du stream. Une horloge monotone et un mutex encadrent ces mesures.
+C'est avec la New Nintendo 3DS que les choses se corsent. [Artemis-N3DS](https://antoineboucher.info/CV/blog/fr/projects/notes/artemis-n3ds/) est mon fork de [moonlight-N3DS, de zoeyjodon](https://github.com/zoeyjodon/moonlight-N3DS), la version que la plupart des gens devraient regarder en premier. La New 3DS a un décodeur H.264 matériel. La 3DS d'origine doit décoder en logiciel et y perd des images.
 
-Le pipeline client commence ici après la réception réseau complète. Il ne couvre pas à lui seul l’encodage du PC, tout le réseau, le balayage de l’écran et les commandes.
+L'écran du haut fait 400 pixels sur 240. Le profil à faible latence demande donc exactement cette taille au PC, à 60 images par seconde et 1 Mbps. La capture de la Switch plus haut tournait à 12. Un menu dessiné par-dessus l'image en cacherait presque tout : la vidéo garde l'écran du haut et le reste descend sur celui du bas, soit la manette, la souris, le clavier, le zoom et les statistiques. Cet écran a aussi un coût. Redessiner du texte prend du temps à la vidéo, alors il est rafraîchi bien moins souvent que l'image. Quand la console prend du retard, les images périmées sont sautées, le même choix que sur la Switch.
 
-Le README décrit aussi les modes Fit/Fill/Stretch, l’agrandissement de type FSR, RCAS, les profils nommés et les panneaux de diagnostic. Ce sont des outils pour comparer des compromis, pas une garantie de fréquence d’images.
+## Quand le jeu tourne sur la console
 
-## Comparer sur console
+L'étape suivante était de se passer du PC. [sm64coopdx](https://github.com/coop-deluxe/sm64coopdx), de la Coop Deluxe Team, est une version coopérative en ligne du portage PC de Super Mario 64. Le moteur multijoueur et ses mods Lua sont leur travail. [Mon fork](https://antoineboucher.info/CV/blog/fr/projects/notes/sm64coopdx-switch-n3ds/) ajoute la couche qui parle à la console, pour la Switch puis la New 3DS : l'affichage, les commandes, le son et les fils d'exécution. Il ne contient aucune donnée du jeu : il faut votre propre copie légale de la ROM nord-américaine.
 
-Je garderais le même serveur, la même scène, la résolution et le réseau. Ensuite, je changerais une option de cadence à la fois en observant l’attente et les intervalles de présentation. Les modes portable et docké méritent des essais distincts.
+Le plus beau bogue du projet était sur la 3DS. La version installée mourait au démarrage avec « Citro3D could not start », Citro3D étant la bibliothèque graphique. Les émulateurs la faisaient tourner. Le même programme lancé depuis le Homebrew Launcher aussi. La cause était un seul réglage du paquet, qui demandait la mémoire de la 3DS d'origine : 64 Mo, dont le jeu occupait déjà environ 63. Il ne restait rien pour le graphisme. Les émulateurs ignorent ce réglage et le lanceur fournit le sien, si bien que seule une vraie console pouvait montrer le problème. La version 0.0.3 demande la configuration de la New 3DS, 124 Mo, et un test vérifie maintenant le paquet.
 
-Le dépôt distingue les tests portables et les builds des validations sur appareil. Les [notes d’installation](https://github.com/antoinebou12/Artemis-Switch#installation) restent donc la référence avant d’assimiler compilation et expérience de jeu.
+Sur la plupart des puces graphiques, un jeu peut exécuter son propre petit programme pour colorer chaque pixel. Ce programme s'appelle un nuanceur de pixels, et beaucoup d'effets en dépendent.
 
-## Sources
+La puce graphique n'a pas de nuanceurs de pixels programmables. Le rendu traduit donc les effets courants du jeu vers les étages fixes de la puce, et compte les dessins qu'il ne peut pas reproduire au lieu de les cacher. La cible est de 30 images par seconde, stables. Mes propres notes de portage disent encore de ne pas le qualifier de jouable avant qu'il passe une liste de vérifications sur une vraie console, du son qui ne coupe jamais à une séance de 30 minutes sans que la mémoire grossisse.
 
-- [Dépôt et captures](https://github.com/antoinebou12/Artemis-Switch)
-- [Politique de sélection](https://github.com/antoinebou12/Artemis-Switch/blob/main/app/src/streaming/LowLatencyFrameSelection.hpp)
-- [Télémétrie du pipeline](https://github.com/antoinebou12/Artemis-Switch/blob/main/app/src/streaming/FramePipelineTelemetry.hpp)
-- [Vue d’ensemble des projets portables](https://antoineboucher.info/CV/blog/fr/posts/handheld-streaming-homebrew/)

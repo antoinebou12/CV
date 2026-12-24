@@ -1,0 +1,18 @@
+left to right direction
+component "Web app and\nMCP App (ui/)" as ui
+component "REST API" as api
+component "MCP server" as mcp
+component "providers.py\nimport" as imp
+component "graph.py\nfile links" as graph
+database "SQLite\nsnapshots, progress" as db
+cloud "Git host" as host
+actor "Chat agent" as a
+ui --> api
+ui --> mcp
+a --> mcp
+api --> imp
+mcp --> imp
+imp --> host
+imp --> graph
+api --> db
+mcp --> db

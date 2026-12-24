@@ -1,40 +1,60 @@
 {
-  "title": "D'une image de partition au MIDI",
+  "title": "Entendre une partition sans savoir la jouer",
   "lines": [
     {
       "speaker": "A",
-      "text": "Tu prends en photo une partition et tu obtiens un fichier qu'un ordinateur peut jouer. C'est ce que fait Maestro."
+      "text": "Une partition, c'est de la musique qui ne fait aucun bruit. Tant que personne ne la joue, elle se tait."
     },
     {
       "speaker": "B",
-      "text": "Le fork d'Antoine relie une page d'envoi React à un backend Spring et à des outils externes de conversion musicale."
+      "text": "Et moi, je joue très mal."
     },
     {
       "speaker": "A",
-      "text": "Comment une image devient-elle de la musique ?"
+      "text": "Alors il y a Maestro. On lui donne un PDF ou une image, on indique la vitesse, et il rend un fichier MIDI : la liste des notes et des durées, que les logiciels de musique savent jouer."
     },
     {
       "speaker": "B",
-      "text": "En deux temps. D'abord une reconnaissance optique lit la partition, un peu comme l'OCR pour les notes. Elle produit une représentation intermédiaire, d'où les outils génèrent le MIDI."
+      "text": "Qui l'a fait ?"
     },
     {
       "speaker": "A",
-      "text": "Donc l'application fait surtout le lien entre ces étapes."
+      "text": "C'est né d'un projet de fin d'études à l'ÉTS, par JereDacosta, Alfech, CharliePoncsak, PrimePhil et XJeanson. Antoine en a un fork, où il a travaillé sur les conteneurs, les vérifications automatiques et une partie du serveur."
     },
     {
       "speaker": "B",
-      "text": "Voilà : envoyer, reconnaître, convertir, télécharger. Java côté serveur, TypeScript pour l'interface et du Python pour la reconnaissance. Le projet d'origine est crédité."
+      "text": "Et c'est leur programme qui déchiffre les notes ?"
     },
     {
       "speaker": "A",
-      "text": "Une belle façon de faire d'un long pipeline un seul bouton."
+      "text": "Non, pour ça, ils appellent Audiveris, un moteur libre qui existait déjà. Il lit l'image et en tire la partition sous forme de données. Ensuite, une bibliothèque Python, music21, en fait du MIDI. Maestro relie tout ça dans une application web."
     },
     {
       "speaker": "B",
-      "text": "Exactement. La page complète détaille les composants."
+      "text": "Si la partition indique déjà un tempo, qui gagne ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Le compositeur. Le script ajoute votre vitesse seulement dans une mesure qui n'en a pas."
+    },
+    {
+      "speaker": "B",
+      "text": "C'est élégant."
+    },
+    {
+      "speaker": "A",
+      "text": "Et il ne se fie pas au nom du fichier. Il lit les premiers octets pour savoir ce que c'est vraiment. Renommer un fichier ne le trompe pas."
+    },
+    {
+      "speaker": "B",
+      "text": "J'essaie la version d'Antoine ?"
+    },
+    {
+      "speaker": "A",
+      "text": "La page vous envoie plutôt vers l'original de l'équipe, parce que le fork ne compile pas dans son état actuel. Et numérisez bien droit. Une page croche ou manuscrite peut donner de fausses notes."
     }
   ],
-  "audio_hash": "584a375192ab62c6",
-  "duration_seconds": 56,
-  "source_hash": "736bef29c04f7b74"
+  "audio_hash": "a406342c042b6470",
+  "duration_seconds": 96,
+  "source_hash": "a4a56f1dba7ba5e6"
 }

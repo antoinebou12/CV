@@ -1,0 +1,18 @@
+left to right direction
+component "Application web et\nMCP App (ui/)" as ui
+component "API REST" as api
+component "Serveur MCP" as mcp
+component "providers.py\nimportation" as imp
+component "graph.py\nliens entre fichiers" as graph
+database "SQLite\ninstantanés, progrès" as db
+cloud "Hébergeur Git" as host
+actor "Agent de clavardage" as a
+ui --> api
+ui --> mcp
+a --> mcp
+api --> imp
+mcp --> imp
+imp --> host
+imp --> graph
+api --> db
+mcp --> db

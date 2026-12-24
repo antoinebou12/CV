@@ -1,40 +1,60 @@
 {
-  "title": "Un thème de CV pensé pour l'impression",
+  "title": "Un seul CV, plusieurs habits",
   "lines": [
     {
       "speaker": "A",
-      "text": "Ton CV dans un fichier de données, et la page apparaît toute seule. C'est la promesse de JSON Resume."
+      "text": "Trois versions de votre CV, trois mises en page. Vous changez d'emploi, et il faut corriger les trois."
     },
     {
       "speaker": "B",
-      "text": "Ce projet est le fork d'Antoine du thème Kendall pour JSON Resume. Il transforme des données de CV structurées en page HTML propre."
+      "text": "En oublier une, c'est garanti."
     },
     {
       "speaker": "A",
-      "text": "Qu'est-ce qui distingue ce thème ?"
+      "text": "L'autre façon, c'est de séparer le contenu de l'apparence. Avec JSON Resume, vos emplois, vos études et vos compétences vont dans un seul fichier de données. Un thème, c'est le programme qui en fait une page."
     },
     {
       "speaker": "B",
-      "text": "Il est minimaliste et fait pour bien s'imprimer, avec un balisage schema.org pour que le contenu reste lisible aussi par les machines."
+      "text": "On change de thème, on garde le texte."
     },
     {
       "speaker": "A",
-      "text": "Et à l'intérieur ?"
+      "text": "Voilà. Celui-ci est le thème Kendall, de M. Adam Kendall et de plusieurs contributeurs. Antoine en garde un fork."
     },
     {
       "speaker": "B",
-      "text": "Un petit moteur prépare les champs pour l'affichage, puis les passe à un modèle Mustache avec des styles distincts pour l'écran et l'impression. L'auteur d'origine est cité."
+      "text": "Il a changé beaucoup de choses ?"
     },
     {
       "speaker": "A",
-      "text": "C'est minuscule : du JavaScript et du CSS, sous licence MIT."
+      "text": "Une ligne. Dans les études, l'année de fin passe avant l'année de début. Tout le reste vient d'eux, et il y a une bonne idée là-dedans."
     },
     {
       "speaker": "B",
-      "text": "Un bon exemple d'outil petit et ciblé. La page donne les détails."
+      "text": "Laquelle ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Le gabarit de la page est simple exprès. Il sait répéter un bloc, le montrer ou le cacher, mais pas découper une date. Le code fait donc tout le travail avant et lui remet des valeurs prêtes à placer."
+    },
+    {
+      "speaker": "B",
+      "text": "Comme en cuisine, quand tout est coupé avant le service."
+    },
+    {
+      "speaker": "A",
+      "text": "C'est ça. Un emploi sans date de fin arrive déjà avec la mention « Present ». Une section vide n'affiche même pas son titre. Si on veut seulement changer l'allure, le gabarit se lit facilement."
+    },
+    {
+      "speaker": "B",
+      "text": "Et pour envoyer un PDF ?"
+    },
+    {
+      "speaker": "A",
+      "text": "On imprime la page depuis le navigateur. Une deuxième feuille de style cache la photo et les adresses des liens. À savoir avant de l'adopter : les mois et le mot « Present » sortent seulement en anglais."
     }
   ],
-  "audio_hash": "db255551f85a0427",
-  "duration_seconds": 51,
-  "source_hash": "d0bd507c610779bb"
+  "audio_hash": "f06efff407dc2b4d",
+  "duration_seconds": 97,
+  "source_hash": "a326d4fdaf06a211"
 }

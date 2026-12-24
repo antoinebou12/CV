@@ -54,9 +54,6 @@
       {{- block "main" . -}}{{- end -}}
     </main>
 
-    {{ if and .IsPage (or (eq .Section "posts") (eq .Section "projects")) }}{{ partial "reader-tools.html" . }}{{ end }}
-    {{- partial "footer.html" . -}}
-    {{- partial "site-tag-chip-paint.html" . -}}
-    {{- partial "cloudflare-analytics.html" . -}}
+        {{- partial "footer.html" . -}}
   </body>
 </html>

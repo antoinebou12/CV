@@ -1,0 +1,19 @@
+package "Screens (Borealis)" {
+  component "Five tabs\nand graphs" as ui
+}
+package "Services" {
+  component "Network\nservice" as net
+  component "Speed test\nengine" as speed
+  component "Bluetooth\nservice" as bt
+}
+component "Core: metrics\nand history" as core
+cloud "Speed server" as server
+node "Switch system\nnetwork and Bluetooth" as os
+ui --> net
+ui --> speed
+ui --> bt
+net --> os
+bt --> os
+speed --> server : HTTPS
+net ..> core
+speed ..> core

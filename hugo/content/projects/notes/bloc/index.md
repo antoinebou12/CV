@@ -1,10 +1,146 @@
 ---
-title: "bloc: Object storage inside Blender"
+title: "bloc: cloud storage in a Blender sidebar"
 date: 2026-10-23T12:00:00-04:00
-description: "My bloc fork adds a Blender-facing workflow around S3 and MinIO storage. It preserves the upstream Blender-Cloud-Storage credit. The add-on translates…"
+lastmod: 2026-12-23
+description: "A Blender add-on to list, upload, download and import files from Amazon S3 or a MinIO server without leaving the 3D viewport."
 translationKey: repository-note-bloc
 repository_note: "bloc"
+docs: true
 mermaid: true
 ---
 
-{{< repository-note >}}
+## Why it exists
+
+Artists who share models often pass files around by hand: download from a web page, find the file, import it. *Object storage* is a simple kind of online drive. Files live in a named container, called a bucket, and programs reach them with a pair of keys. Amazon S3 is the best known service; MinIO is a server that speaks the same language and runs on your own machine.
+
+bloc puts that bucket in Blender's sidebar.
+
+{{< usecases >}}
+
+## Who wrote what
+
+The add-on started as [Blender-Cloud-Storage](https://github.com/MrKuros/Blender-Cloud-Storage) by MrKuros, for S3. My fork adds, in January 2025, MinIO beside S3, several saved connections, a folder tree with search, import of mesh files into the scene and a Blender manifest. The code still names MrKuros as author and maintainer.
+
+## What you can do from the panel
+
+The panel is in the 3D viewport sidebar, under the **Cloud** tab.
+
+| Action | What happens |
+| --- | --- |
+| Refresh File List | Lists the bucket and draws it as folders you can open |
+| Search | Keeps the names that contain what you typed |
+| Upload Current File | Sends the saved `.blend` file, under its own name |
+| Download | Saves a file to your temporary folder |
+| Load to Scene | Downloads an STL, OBJ, PLY or USD file and imports it |
+| Delete | Removes the object from the bucket |
+
+## Listing a bucket
+
+A bucket has no real folders. A name such as `props/chairs/oak.obj` is one long key, and the add-on splits it on `/` to build the tree you see.
+
+{{< sequence title="Refreshing and importing" >}}
+actors: You | Panel | Storage client | Bucket
+You -> Panel: Refresh File List
+Panel -> Storage client: List the objects (in a thread)
+Storage client -> Bucket: Request with your keys
+Bucket --> Storage client: Object names
+Storage client --> Panel: Folder tree
+You -> Panel: Load to Scene on an OBJ
+Panel -> Storage client: Download it
+Storage client -> Bucket: Get the object
+Bucket --> Panel: File saved in the temp folder
+Panel -> Panel: Imports the mesh
+{{< /sequence >}}
+
+{{< walk lang="python" file="addon.py" url="https://github.com/antoinebou12/bloc/blob/6c83c217d541b632fdb0b8acc998c37e6f910075/addon.py#L304-L326" >}}
+def execute(self, context):
+    global is_refreshing
+    is_refreshing = True
+
+    def background_update():
+        global cached_file_list, cached_tree
+        files = list_files_in_bucket()
+        cached_file_list = files
+
+        tree = {}
+        for file in files:
+            parts = file.split("/")
+            current_level = tree
+            for part in parts:
+                if part not in current_level:
+                    current_level[part] = {}
+                current_level = current_level[part]
+        cached_tree = tree
+
+        schedule_update_scene_collection(files)
+
+    threading.Thread(target=background_update, daemon=True).start()
+    return {"FINISHED"}
+===
+2-3 | Show "Refreshing..." right away.
+5-8 | The network call can be slow, so it runs apart from the interface.
+10-18 | Split each name on `/` and nest the pieces, which gives a tree of folders.
+20 | A thread must not change Blender's data, so this hands the result to a timer on the main thread.
+22-23 | Start the thread and return at once: Blender stays usable.
+{{< /walk >}}
+
+## One panel, two libraries
+
+S3 and MinIO have different Python libraries. The add-on reads the active connection and builds the matching client; the rest of the code checks the same type.
+
+{{< walk lang="python" file="addon.py" url="https://github.com/antoinebou12/bloc/blob/6c83c217d541b632fdb0b8acc998c37e6f910075/addon.py#L118-L140" >}}
+def initialize_cloud_client():
+    global s3_client, minio_client
+    conn = get_active_connection()
+    if not conn:
+        logger.error("No active cloud connection.")
+        return
+
+    if conn.cloud_type == "minio":
+        from minio import Minio
+        minio_client = Minio(
+            conn.endpoint_url.replace("http://", "").replace("https://", ""),
+            access_key=conn.access_key,
+            secret_key=conn.secret_key,
+            secure=conn.endpoint_url.startswith("https://")
+        )
+    elif conn.cloud_type == "s3":
+        import boto3
+        s3_client = boto3.client(
+            "s3",
+            aws_access_key_id=conn.access_key,
+            aws_secret_access_key=conn.secret_key,
+            region_name=conn.region_name
+        )
+===
+2-6 | Without a saved connection there is nothing to do.
+8-15 | MinIO wants a host name without `http://`; the prefix only decides whether the link is encrypted.
+16-23 | S3 wants the keys and a region, and finds the address itself.
+{{< /walk >}}
+
+{{< diagram "architecture" "The panel asks one of two clients, depending on the active connection." >}}
+
+## Install
+
+You need Blender 4.3 or later. Download `addon.py` from [my fork](https://github.com/antoinebou12/bloc) (the README's clone command still points to the original), then use **Edit > Preferences > Add-ons > Install**. In the add-on's preferences, add a connection: type, address, keys, region and bucket name. You also need an S3 bucket or a running MinIO server. I did not run these steps for this page.
+
+## What it needs, and the risks
+
+| It uses | For | Be careful |
+| --- | --- | --- |
+| Access key and secret key | Every request | They are kept in Blender's preferences; the password field only hides them on screen |
+| Network | Your storage, and `pip` | On start it installs `boto3`, `minio` and `rapidfuzz` if missing |
+| Delete permission | The Delete button | One click removes the object, with no confirmation in the code |
+| The temporary folder | Downloads | A file with the same name is overwritten |
+
+Give the key access to one bucket only, and without delete rights if you just read from it. Use an `https` address for anything beyond your own computer.
+
+## Limits
+
+- The README still lists uploading a file with its textures. The current `addon.py` sends only the `.blend` file.
+- `.blend` files can be downloaded but not loaded into the scene.
+- Upload and Delete rely on a client created earlier, so refresh the list first.
+- After switching connections, listing can keep using the earlier client until a download rebuilds it.
+- An S3 listing returns at most 1,000 names, and the code does not ask for the rest.
+- A fuzzy search class exists in the file, but the panel uses plain text matching.
+- The licence file is GPL-3.0, while `pyproject.toml` says MIT.

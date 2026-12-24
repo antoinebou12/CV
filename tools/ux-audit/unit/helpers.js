@@ -23,7 +23,3 @@ export async function script(page, path) {
 export async function fixture(page, html, lang = 'en') {
   await page.setContent(`<html lang="${lang}"><head></head><body>${html}</body></html>`);
 }
-export const nav = `<a class="skip-link" href="#main">Skip</a>
-  <nav class="cv-site-nav"><button class="cv-theme-toggle"></button><button class="cv-motion-toggle"></button>
-  <span class="cv-nav-lang"><a class="current" href="#en">EN</a><a href="#fr">FR</a></span></nav>
-  <main id="main"></main>`;

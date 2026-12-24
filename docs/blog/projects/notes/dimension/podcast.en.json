@@ -1,36 +1,64 @@
 {
-  "title": "Math to pixels, in Rust",
+  "title": "Pull the chain, move the arm",
   "lines": [
     {
       "speaker": "A",
-      "text": "How do you get from a grid of numbers to a picture on screen? Antoine's Dimension project walks that whole road in Rust."
+      "text": "Take a chain lying on a table. Grab the last link and pull it toward a ball. What does the rest do?"
     },
     {
       "speaker": "B",
-      "text": "Starting from where?"
+      "text": "It follows. Each link drags the next one."
     },
     {
       "speaker": "A",
-      "text": "From the math. A library called mathlib provides the numerical building blocks, like matrices. Then a second part, render, uses them on the CPU for transforms and cameras."
+      "text": "Now the first link has moved, but it's supposed to be bolted down. So you pull it back home, and the others follow again. Do that a few times."
     },
     {
       "speaker": "B",
-      "text": "And the drawing itself?"
+      "text": "And the chain settles, with the tip near the ball?"
     },
     {
       "speaker": "A",
-      "text": "That's handed to wgpu, the Rust graphics layer. So the workspace goes from linear algebra, to a camera looking at a scene, to a rendered result."
+      "text": "That's how a robot arm can find its pose. The method is called FABRIK, and it's one of the pieces inside Dimension, Antoine's graphics and physics project in Rust."
     },
     {
       "speaker": "B",
-      "text": "Written from scratch?"
+      "text": "Couldn't you just calculate the angles?"
     },
     {
       "speaker": "A",
-      "text": "The goal is a graphics pipeline and math engine built from first principles. It's mostly Rust, under an MIT license, and the full write-up has the structure."
+      "text": "Going from angles to the hand is easy. The other way around, there may be many answers, or none. So you search, one small pull at a time."
+    },
+    {
+      "speaker": "B",
+      "text": "What else is in the box?"
+    },
+    {
+      "speaker": "A",
+      "text": "He starts at the bottom, with how a table of numbers sits in memory. On top of that come collisions, drawing, moving arms, soft bodies that wobble. Every part rests on the same math library."
+    },
+    {
+      "speaker": "B",
+      "text": "Why write all that when libraries exist?"
+    },
+    {
+      "speaker": "A",
+      "text": "To learn. It's for a student or a Rust developer who wants to read the whole path, from numbers to pixels, and change any step. The page says plainly that established libraries have more users behind them."
+    },
+    {
+      "speaker": "B",
+      "text": "Do I have to install Rust to see it?"
+    },
+    {
+      "speaker": "A",
+      "text": "No. The project page has small demos that run his code in your browser. There are robot arms, jellies, blocks to break and a route across mountains."
+    },
+    {
+      "speaker": "B",
+      "text": "I'm going straight for the jellies."
     }
   ],
-  "audio_hash": "2cf89845b4497dda",
-  "duration_seconds": 44,
-  "source_hash": "00feaff42616cf4e"
+  "audio_hash": "ed423f887926cced",
+  "duration_seconds": 87,
+  "source_hash": "0b95fafb820b0b9c"
 }

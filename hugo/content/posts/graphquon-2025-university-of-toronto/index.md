@@ -1,98 +1,76 @@
 ---
-post_kind: conference
-title: "GraphQuon 2025 — University of Toronto"
+title: "Two years of GraphQuon, from the website to the podium"
 date: 2025-11-15T10:00:00-05:00
-lastmod: 2026-05-22T23:30:00-05:00
-description: "Presented Where to Wear? at the Quebec–Ontario pre-SIGGRAPH workshop in Toronto—frictional wear, texture updates, and slides from GraphQuon 2025."
+lastmod: 2026-12-24T09:00:00-05:00
+description: "I helped host GraphQuon 2024 at ÉTS and rebuilt its website, then presented Where to Wear? in Toronto in 2025. Slides included."
 translationKey: graphquon-2025-university-of-toronto
+topic: graphics
+post_kind: conference
+aliases:
+  - /posts/graphquon-2024-ets/
 tags:
   - Conference
   - GraphQuon
-  - University of Toronto
-  - SIGGRAPH
   - Computer Graphics
-  - Friction
   - ÉTS
 images:
-  - images/featured.png
+  - images/graphquon-2025-badge.webp
+image_alt: "GraphQuon 2025 name badge reading Antoine, École de Technologie Supérieure, with the Toronto skyline, above a scratched metal edge"
+image_caption: "My 2025 badge above a scratched metal edge. The talk was about scratches."
 ---
 
-![GraphQuon 2025 name badge — Antoine Boucher, École de technologie supérieure, Toronto skyline](./images/graphquon-name-badge.png)
-
-**GraphQuon** is the annual Quebec–Ontario pre-SIGGRAPH workshop. The **2025** edition ran **15–16 November 2025** at the **University of Toronto** ([series page](https://www.dgp.toronto.edu/graphquon/)). I **presented** there with **Sheldon Andrews** (ÉTS): **Where to Wear?** — how frictional contact leaves a readable history on surfaces, and how we can turn that into graphics and engineering feedback.
+GraphQuon is a workshop where computer graphics labs from Quebec and Ontario show each other work in progress before the SIGGRAPH deadline. In November 2024 I was on the hosting side in Montréal, looking after the website. A year later I was in Toronto, presenting.
 
 <!--more-->
 
-## What I presented
+## Montréal, 2024: hosting, one schedule at a time
 
-Talk title: **Where to Wear?** (subtitle on the opening slide: *Every surface has a biography written by frictional contact*).
+The 2024 edition ran on 9 and 10 November at ÉTS. My part was the event website, on GitHub Pages. I rewrote it in web components, moved the whole programme into one JSON file so that a late change meant editing data instead of markup, and gave it a 3D background, fitting for a graphics crowd.
 
-The story is simple to state and hard to simulate: **time**, **contact**, and **energy dissipation** change how a surface looks and behaves—from bathroom tile wear patterns at an engineering school to scratches on tools, gaming materials, and robotics grippers. The deck walks from motivation through mechanics (Archard wear, energy-based wear laws), a **graphics-oriented pipeline** (contact mask, orthographic volumes, tangential velocity and traction, texture integration), and validation ideas (**GelSight** capture, materials atlas interpolation).
+JSON is a plain text format for lists of facts. One line of the programme looks like this in [the file](https://github.com/GRAPHQUON/graphquon.github.io/blob/main/2024/schedule.json):
 
-![Opening slide — Where to Wear? Antoine Boucher and Sheldon Andrews, ÉTS](./images/slide-01.png)
+```json
+{ "time": "09:00 - 09:20", "name": "Opening" }
+```
 
-### Pipeline (one glance)
+The page reads the file and draws the schedule from it. If the opening moves by ten minutes, somebody edits the time between the quotes. Nobody has to find the right spot in the layout, or risk breaking it the night before.
 
-Wear pipeline ([Mermaid source](./images/wear-pipeline-flow.mmd)):
+Five of my pull requests were merged into [the site's repository](https://github.com/GRAPHQUON/graphquon.github.io/pulls?q=is%3Apr+author%3Aantoinebou12+is%3Amerged). Their dates tell the story of any event site: the rewrite in October, the new schedule on 2 November, sponsors on the 5th, and a small fix for phones the evening before the doors opened. The last one, on the 19th, added the awards to the schedule. The [2024 site](https://graphquon.github.io/2024/) is still online.
 
-![Wear simulation pipeline — contact, velocity, traction, texture integration, atlas](./images/wear-pipeline-flow.svg)
+![The ÉTS auditorium between sessions: orange floor, rows of white chairs, a stage and a lit lectern](images/ets-auditorium-2024.webp "The ÉTS auditorium during GraphQuon 2024.")
 
-![Pipeline slide from the deck — inputs from contact through texture wear](./images/slide-15.png)
+Between sessions I talked with Masha Shugrina from NVIDIA, one of the two keynote speakers, about [Diffusion Texture Painting](https://research.nvidia.com/labs/toronto-ai/DiffusionTexturePainting/): a brush that paints on a 3D object with a diffusion model and blends one material into the next. My own research was about how a texture should change over time, so it was the right conversation to walk into.
 
-![Example slide from the deck](./images/slide-22.png)
+## Toronto, 2025: Where to Wear?
 
-### Why it fit GraphQuon
+The next edition was at the [University of Toronto](https://www.dgp.toronto.edu/graphquon/) on 15 and 16 November 2025. I presented *Where to Wear?*, prepared with my supervisor, Sheldon Andrews.
 
-GraphQuon is where **Quebec and Ontario graphics labs** share work before SIGGRAPH season—short talks, posters, and honest feedback from people who build simulators and renderers. After helping with the **[GraphQuon 2024]({{< ref "/posts/graphquon-2024-ets" >}})** site at ÉTS, presenting in Toronto in 2025 felt like the same community on the other side of the drive.
+![Title slide: Where to Wear?, Antoine Boucher, Sheldon Andrews, ÉTS, beside a close-up of a scratched surface](images/where-to-wear-title.webp "The opening slide.")
 
-The research line connects to my **ÉTS** work on **3D fabrication and validation of frictional surfaces** ([project description](https://www.etsmtl.ca/recherche/etudes-superieures-et-recherche/projets-de-recherche-pour-etudiants/3d-fabrication-and-validation-of-frictional-su-1)).
+I opened with things people have at home. The scratches in a mixing bowl go around in circles. Those in a lasagna pan run in lines. The second slide says it in one sentence: every surface has a biography written by frictional contact.
 
-## Slides and downloads
+![The inside of a pale mixing bowl covered in fine circular scratches](images/mixing-bowl-scratches.jpg "The mixing bowl from the slides. Its scratches follow the stirring.")
 
-| Format | File | Notes |
-|--------|------|--------|
-| **PowerPoint** | [graphquon-final.pptx](./graphquon-final.pptx) | Original editable deck (~116 MB). Download below. |
+Then came the question for a room of graphics people: can a simulation write that biography by itself, while it runs? The talk walks through the steps. When two bodies touch, compare their hardness, and only the softer one wears. Find the exact zone of contact. Work out how fast it slides and how hard friction pulls. Add the result to the texture.
 
-**PowerPoint (.pptx)** — full talk with embedded assets:
+A texture here is the image wrapped around a 3D object, like paper around a gift. Writing in it changes how the object looks and leaves its shape alone.
 
-{{< deck src="graphquon-final.pptx" title="GraphQuon 2025 — Where to wear" label="Download GraphQuon deck (.pptx)" size="~116 MB" viewer="false" >}}
+{{< diagram "article-wear" "The same questions are asked for each of the two bodies, while the simulation runs." >}}
 
-## What I learned presenting
+The bowl and the pan fit this list. A spoon slides around, so the marks curve. A knife slides straight, so they run in lines. The marks record where the contact was and which way it moved.
 
-- **Name the evaluation gap early** — reviewers asked how we would validate wear on real garments, not only in simulation.
-- **Slides ≠ paper** — the talk format helped surface evaluation questions before the work became a manuscript.
-- **Community continuity** — same faces as Montréal 2024, new venue; hallway conversations mattered as much as the podium.
+![A grey cube with dark, directional scratch marks concentrated in the middle of each face](images/worn-cube-render.webp "A worn cube, from the closing slide.")
 
-## Toronto, November 2025
+## The question that came back
 
-A few photos from the trip—badge, campus-adjacent architecture, and the usual downtown walks between sessions.
+GraphQuon exists for feedback, and what I heard was about proof. How would we validate this kind of wear on real things, garments for example, instead of only in simulation?
 
-The **CN Tower night shot** is the “I made it to Toronto” postcard; I use it when I need to remember the trip was also logistics (flights, posters, HDMI), not only research.
+The slides had the start of an answer: a GelSight sensor, a bench that rubs samples against an abrasive, and an atlas of wear states to interpolate between. It deserved more room, and it got it. Measured samples are a full part of [the thesis I defended the following summer]({{< ref "/posts/thesis-wear-texture-space/index.md" >}}).
 
-The **OCAD Sharp Centre** photo is the design-school landmark — a good reminder that GraphQuon sits between engineering graphics and industrial design culture.
+![Two people in winter coats in a downtown Toronto lot at night, with the CN Tower lit in red behind them](images/toronto-cn-tower-night.webp "Downtown Toronto, November 2025.")
 
-**Yonge–Dundas** was the rainy-night walk between sessions; loud screens, wet pavement, zero regret bringing waterproof shoes.
+## The slides
 
-![Downtown Toronto at night — CN Tower and Bell Media building](./images/toronto-cn-tower-night.png)
+The deck has 28 slides and keeps its original videos, which explains the weight.
 
-![OCAD Sharp Centre for Design at night — table-top building on coloured stilts](./images/ocad-sharp-centre-night.png)
-
-![Yonge–Dundas Square at night — digital billboards and wet pavement](./images/yonge-dundas-square-night.png)
-
-![Toronto music-history mural — Yonge Street area](./images/toronto-music-mural.png)
-
-![Informal gathering with other attendees](./images/graphquon-social-gathering.png)
-
-![Ontario waterfront — houses linked by a footbridge at dusk](./images/ontario-waterfront-bridge.png)
-
-## Related posts
-
-- [GraphQuon 2024 — ÉTS]({{< ref "/posts/graphquon-2024-ets/index.md" >}}) — organizing the site vs presenting in 2025
-- [Software engineering journey]({{< ref "/posts/software-engineering-journey/index.md" >}}) — ÉTS and wear research context
-- [AI figurines / 3D pipeline]({{< ref "/posts/ai-figurines-3d-printing/index.md" >}}) — another mesh-and-texture thread
-
-## Links
-
-- [GraphQuon 2025 — DGP, University of Toronto](https://www.dgp.toronto.edu/graphquon/)
-- [GraphQuon 2024 at ÉTS (Montréal)]({{< ref "/posts/graphquon-2024-ets" >}}) · [graphquon.github.io](https://graphquon.github.io/)
-- [ÉTS — frictional surfaces research project](https://www.etsmtl.ca/recherche/etudes-superieures-et-recherche/projets-de-recherche-pour-etudiants/3d-fabrication-and-validation-of-frictional-su-1)
+{{< deck src="graphquon-final.pptx" title="GraphQuon 2025: Where to Wear?" label="Download the GraphQuon slides (.pptx)" size="~116 MB" viewer="false" >}}

@@ -1,0 +1,9 @@
+start
+repeat
+  :Poser la main sur la cible;
+  :Tirer chaque tige à la suite,\nde la main vers l'épaule;
+  :Remettre l'épaule\nà sa place;
+  :Tirer chaque tige à la suite,\nde l'épaule vers la main;
+repeat while (La main est-elle encore\ntrop loin de la cible ?) is (oui) not (non)
+:Dessiner le bras;
+stop

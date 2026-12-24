@@ -1,10 +1,107 @@
 ---
-title: "HDR-10bpp-Display-Test: Packing ten-bit channels for a Cairo surface"
+title: "HDR-10bpp-Display-Test: check that your screen shows ten bits"
 date: 2026-10-23T12:00:00-04:00
-description: "This display experiment loads image data into a GTK drawing area through Cairo. Viewer3.py makes the pixel representation explicit: channel samples are…"
+lastmod: 2026-12-23
+description: "Python scripts that draw a ten-bit gray gradient on a Linux X server, to see by eye whether an HDR monitor really receives more than 256 levels."
 translationKey: repository-note-hdr-10bpp-display-test
 repository_note: "HDR-10bpp-Display-Test"
+docs: true
 mermaid: true
+aliases:
+  - /projects/hdr-10bpp-display-test/
 ---
 
-{{< repository-note >}}
+## A staircase or a slope
+
+A screen with 8 bits per channel has 256 levels of gray. Stretch a smooth gradient from black to white across a wide window and you may see bands, like the steps of a staircase. With 10 bits there are 1024 levels, four times as many, and the steps become hard to see.
+
+Buying an HDR monitor does not mean your computer sends it those levels. The application, the graphics server, the driver, the cable and the screen all have to agree. This small test is for someone setting up Linux with such a monitor who wants to know whether they do.
+
+The repository ships two gradients, 1280 pixels wide: one file with 8 bits per channel and one with 16 bits holding values from 0 to 1022. On the first, a level stays for about five pixels. On the second, it changes almost at every pixel.
+
+## Squeezing three colours into one number
+
+At 10 bits, red, green and blue need 30 bits together. Cairo, the drawing library, has a pixel format for that called `RGB30`: one 32-bit number per pixel, with 2 bits unused.
+
+| Bits | 31-30 | 29-20 | 19-10 | 9-0 |
+| --- | --- | --- | --- | --- |
+| Content | unused | red | green | blue |
+
+Think of three three-digit numbers written side by side as one nine-digit number. To put red on the left you move it up 20 places, green moves 10, and blue stays put.
+
+{{< walk lang="python" file="Viewer.py" url="https://github.com/antoinebou12/HDR-10bpp-Display-Test/blob/9c72e072cdcae0c7d922f502049b6a155fa2daed/Viewer.py#L85-L102" >}}
+def _draw_on(self, widget, ctx):
+    """ Draw the image using cairo"""
+    if self._image.ndim > 2: 
+        h, w, d = self._image.shape
+    else:
+         h, w = self._image.shape
+
+    img = np.zeros((h, w), dtype=np.uint32)
+
+
+    img[:, :] = ((self._image[:, :, 0] & self._mask).astype(np.uint32) << (2 * self._depth)) + \
+                ((self._image[:, :, 1] & self._mask).astype(np.uint32) << self._depth) + \
+                (self._image[:, :, 2] & self._mask)
+
+    surface = cairo.ImageSurface.create_for_data(img, CAIRO_FORMAT.get(self._depth), w, h)
+
+    ctx.set_source_surface(surface, 0, 0)
+    ctx.paint()
+===
+3-6 | Reads the image size, whether or not it has a colour channel dimension.
+8 | An empty canvas of 32-bit integers, one per pixel.
+11 | Red is masked to 10 bits, widened to 32 bits, then shifted 20 places. Widening first matters: a 16-bit number has no room up there.
+12-13 | Green shifts 10 places, blue stays in place, and the three are added.
+15 | Hands the same memory to Cairo as a surface, without converting it.
+17-18 | Paints it into the window.
+{{< /walk >}}
+
+## The path of a pixel
+
+{{< diagram "pipeline" "The scripts control the top four boxes. The last step depends on your system, which is what the test is meant to probe." >}}
+
+{{< sequence title="Running the test" >}}
+actors: You | X server | Viewer.py | Monitor
+You -> X server: Restart it at depth 30
+You -> Viewer.py: `python3 Viewer.py`
+Viewer.py -> Viewer.py: Reads the gradient, packs the pixels
+Viewer.py -> X server: Paints an RGB30 surface
+X server -> Monitor: Sends the picture
+Monitor --> You: Smooth ramp, or bands
+{{< /sequence >}}
+
+## What works and what I would not trust
+
+`Viewer.py` shows the 10-bit gradient. It hides the mouse pointer and opens a 1280 by 720 window.
+
+`Viewer3.py` adds `--image-path` and `--video-path`, but two things are off. It drops the widening step shown above, so with 16-bit data NumPy keeps the shift inside 16 bits: red disappears and green is cut short. And video frames are usually 8-bit, which the 10-bit drawing does not rescale.
+
+The 8-bit file is there for comparison, but no option selects 8 bits, and current NumPy refuses the 10-bit mask on 8-bit data. To compare, open it in another viewer.
+
+This is also a test of precision, not of HDR as a whole. Brightness curves, colour space metadata and calibration are outside what these scripts touch. And your eyes are the measuring instrument.
+
+## Run it
+
+The configuration file says it was tested on Ubuntu 18.04 with an HDR10 monitor. You need an X server (not Wayland), GTK 3, Python 3 with PyGObject, Cairo, NumPy and imageio.
+
+```bash
+git clone https://github.com/antoinebou12/HDR-10bpp-Display-Test
+cd HDR-10bpp-Display-Test
+sudo systemctl stop gdm    # or lightdm
+startx -- -depth 30
+xwininfo -root | grep Depth
+python3 Viewer.py
+```
+
+The steps follow the README; I did not run them for this page. `Xdepth.sh` tries depth 30 and falls back to 24. `xorg.conf` shows the `Screen` section that makes depth 30 the default.
+
+## Access it needs
+
+| It needs | Why | Be careful |
+| --- | --- | --- |
+| `sudo` | Stopping the display manager, restarting X | It closes your desktop session. Save your work first |
+| A change in `/etc/X11` (optional) | Making depth 30 permanent | A wrong `xorg.conf` can leave you without a graphical login. Keep the old one |
+| Local image files | The gradients | No network, no account |
+
+The scripts themselves run as your normal user.

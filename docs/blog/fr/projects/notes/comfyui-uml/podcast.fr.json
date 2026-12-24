@@ -1,40 +1,68 @@
 {
-  "title": "ComfyUI-UML : des diagrammes dans un graphe de nœuds",
+  "title": "La boîte qui dessine des diagrammes",
   "lines": [
     {
       "speaker": "A",
-      "text": "Et si un diagramme n'était qu'une étape de plus dans votre workflow d'images ?"
+      "text": "As-tu remarqué que les modèles de langage ont de la misère à répondre court ? On demande un diagramme, et on reçoit une belle phrase d'introduction avec."
     },
     {
       "speaker": "B",
-      "text": "C'est ComfyUI-UML. ComfyUI est un outil à nœuds où on relie des étapes, et Antoine y a ajouté des nœuds de diagrammes."
+      "text": "C'est une question de politesse."
     },
     {
       "speaker": "A",
-      "text": "Concrètement, comment un diagramme arrive là-dedans ?"
+      "text": "Sauf que le moteur de dessin, lui, refuserait la politesse. ComfyUI UML fait donc le ménage : il repère le diagramme dans la réponse, le garde et laisse tomber le bavardage."
     },
     {
       "speaker": "B",
-      "text": "Le texte entre dans le workflow, un moteur de rendu le convertit en image, et le workflow peut garder la source et les liens du visualiseur à côté du résultat."
+      "text": "ComfyUI, c'est l'outil où on relie des boîtes ?"
     },
     {
       "speaker": "A",
-      "text": "Pratique, le diagramme reste lié à ce qui l'a produit."
+      "text": "Oui, pour fabriquer des images. Une boîte charge un modèle, une autre écrit la demande, une autre montre le résultat. Aucune ne dessinait un diagramme à partir de texte. Antoine a ajouté cinq boîtes pour ça."
     },
     {
       "speaker": "B",
-      "text": "Oui. Ça amène la génération automatique de UML dans les pipelines que les gens utilisent déjà pour l'image générative. C'est surtout du Python, avec un peu de JavaScript côté interface, et des tests."
+      "text": "Et moi, j'écris quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Un petit module, mais qui relie deux mondes."
+      "text": "Le diagramme lui-même, dans un langage comme Mermaid. Ou une phrase toute simple, du genre « montre comment se passe une connexion », et un modèle écrit le diagramme à ta place."
     },
     {
       "speaker": "B",
-      "text": "Exactement. Tous les détails sont dans l'article."
+      "text": "Puis ça sort en image."
+    },
+    {
+      "speaker": "A",
+      "text": "Une image ordinaire, que la boîte suivante peut utiliser. Tu reçois aussi le fichier enregistré et un lien."
+    },
+    {
+      "speaker": "B",
+      "text": "Qui tient le crayon ?"
+    },
+    {
+      "speaker": "A",
+      "text": "La plupart du temps, un service nommé Kroki, qui comprend beaucoup de langages de diagrammes. Ton texte part donc sur Internet. Si c'est privé, tu peux utiliser ton propre Kroki."
+    },
+    {
+      "speaker": "B",
+      "text": "Le modèle de langage aussi, il est en ligne ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Pas forcément. Avec Ollama, il tourne chez toi, et ta demande au modèle ne sort pas de l'ordinateur."
+    },
+    {
+      "speaker": "B",
+      "text": "Ça s'adresse aux gens qui utilisent déjà ComfyUI, j'imagine."
+    },
+    {
+      "speaker": "A",
+      "text": "Oui, à ceux qui veulent un schéma dans leur flux sans changer d'outil."
     }
   ],
-  "audio_hash": "b35531430e186b8a",
-  "duration_seconds": 53,
-  "source_hash": "80bf6cf5fcba2c55"
+  "audio_hash": "97eb54dc7db6ca67",
+  "duration_seconds": 102,
+  "source_hash": "a7ce3e7b521012b6"
 }

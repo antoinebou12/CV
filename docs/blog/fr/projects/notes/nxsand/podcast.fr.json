@@ -1,40 +1,52 @@
 {
-  "title": "Du sable qui tombe sur la Switch",
+  "title": "Quatre pixels qui s'entendent sans se parler",
   "lines": [
     {
       "speaker": "A",
-      "text": "Vous vous souvenez de ces jeux de sable où l'on verse des pixels et où ils s'empilent ? Voici la version Switch."
+      "text": "Peignez du sable, il s'entasse. Versez de l'eau, elle trouve son niveau. Ajoutez de la lave, et vous avez de la pierre et de la fumée."
     },
     {
       "speaker": "B",
-      "text": "C'est nxsand, une simulation de sable pour la Switch, avec une cible desktop pour faciliter le développement."
+      "text": "Je pourrais y passer un après-midi."
     },
     {
       "speaker": "A",
-      "text": "Comment le sable fonctionne ?"
+      "text": "C'est nxsand, qu'Antoine a fait pour la Nintendo Switch qui exécute du homebrew, avec une version pour ordinateur. Chaque pixel est un grain qui suit quelques règles. Et il y en a des dizaines de milliers."
     },
     {
       "speaker": "B",
-      "text": "Chaque matériau occupe une grille d'entiers. Des passes de simulation mettent cette grille à jour pas à pas, comme un automate cellulaire."
+      "text": "Ça fait beaucoup de monde à gérer."
     },
     {
       "speaker": "A",
-      "text": "Et l'image à l'écran ?"
+      "text": "Alors c'est la puce graphique qui s'en charge. Elle calcule plein de pixels à la fois. Le hic, c'est qu'ils ne peuvent pas se parler. Si deux grains visent la même case vide, l'un disparaît ou se dédouble."
     },
     {
       "speaker": "B",
-      "text": "Un parcours de rendu séparé transforme les identifiants de matériaux en image, avec le GPU. Le code est surtout du C plus plus."
+      "text": "Un tour de magie dont on se passerait."
     },
     {
       "speaker": "A",
-      "text": "La simulation et le dessin sont donc bien séparés."
+      "text": "La solution est une vieille idée, l'automate de Margolus. On découpe le monde en carrés de deux sur deux, et un grain ne bouge que dans son carré. Les quatre pixels font le même calcul, avec les mêmes nombres au hasard. Ils arrivent à la même réponse, et chacun garde son quart."
     },
     {
       "speaker": "B",
-      "text": "Oui, et c'est ce qui garde le tout rapide. L'article complet en dit plus."
+      "text": "Mais le grain reste prisonnier de son carré !"
+    },
+    {
+      "speaker": "A",
+      "text": "Il le serait si les carrés ne bougeaient pas. À chaque pas, il y a quatre passes, et les frontières se décalent. Le bord d'un carré devient le milieu d'un autre."
+    },
+    {
+      "speaker": "B",
+      "text": "Et quand plus rien ne bouge ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Avec deux des réglages, après trente images calmes, le monde s'endort jusqu'au prochain coup de pinceau. La page suit un geste du pouce, de l'écran jusqu'au sable qui tombe."
     }
   ],
-  "audio_hash": "ab0bb281b6cdfe8f",
-  "duration_seconds": 47,
-  "source_hash": "9df13cdd12b8c3f0"
+  "audio_hash": "eb2fca6754da4d95",
+  "duration_seconds": 90,
+  "source_hash": "a471ee9c4f9ef9b2"
 }

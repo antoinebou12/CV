@@ -1,40 +1,60 @@
 {
-  "title": "MediaBoxDockerCompose: a homelab in one file",
+  "title": "One folder, three names",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imagine setting up a whole home media server and its helper services with a single command."
+      "text": "One program plays your movies. Another sorts your series. A third handles subtitles, and a fourth tells you the machine is out of breath."
     },
     {
       "speaker": "B",
-      "text": "That's a lot of moving parts. How do they stay connected?"
+      "text": "And I get to install all of them. On a Sunday."
     },
     {
       "speaker": "A",
-      "text": "MediaBoxDockerCompose brings many homelab services together with Docker Compose. The service definitions, the shared folders and the network links describe how everything works together."
+      "text": "Or you write a list. Docker puts each program in its own box, with everything it needs inside. Compose is the list of boxes. Antoine's repository is that list for a home media server, and one command starts the whole set."
     },
     {
       "speaker": "B",
-      "text": "And privacy? Media stacks often want a VPN."
+      "text": "He didn't write the programs, though."
     },
     {
       "speaker": "A",
-      "text": "A WireGuard tunnel is part of the design, and the page counts more than fifteen automation services around it, including Portainer for management and a Whisper speech service."
+      "text": "No, they're ready-made images from other projects. His part is the wiring: folders, ports, users. And the wiring is where it gets interesting."
     },
     {
       "speaker": "B",
-      "text": "So the whole setup lives as configuration."
+      "text": "Go on."
     },
     {
       "speaker": "A",
-      "text": "Yes, in the GitOps spirit: the repository is the description of the stack, under an MIT license."
+      "text": "A box can't see your disk. You have to open a folder to it, and inside the box that folder can have a different name. Imagine one room with a different sign on each door."
     },
     {
       "speaker": "B",
-      "text": "The full note has the details on the volumes and networks."
+      "text": "So two programs can argue about a file that's in the same place."
+    },
+    {
+      "speaker": "A",
+      "text": "That's the classic headache. A film exists for one app and not for the next, and usually it's a folder opened wrong. Once the signs make sense, separate boxes behave like one system."
+    },
+    {
+      "speaker": "B",
+      "text": "How does a film travel through it?"
+    },
+    {
+      "speaker": "A",
+      "text": "You ask for a title in one app. Another puts it on the wanted list, a third saves it, it gets renamed and filed, and the player finds the new file. You link the apps once, in their own web pages."
+    },
+    {
+      "speaker": "B",
+      "text": "Is it still current?"
+    },
+    {
+      "speaker": "A",
+      "text": "It's a personal setup, last changed in 2023, and some of those projects have moved on. Keep it inside your home network, and use it with media you have the right to keep."
     }
   ],
-  "audio_hash": "8c2b9b6961121cea",
-  "duration_seconds": 49,
-  "source_hash": "98ae7d8df60e7df0"
+  "audio_hash": "29f45327f4716eaa",
+  "duration_seconds": 93,
+  "source_hash": "b0c88697d91a968a"
 }

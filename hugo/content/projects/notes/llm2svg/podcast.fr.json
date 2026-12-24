@@ -1,44 +1,60 @@
 {
-  "title": "LLM2SVG : bien regarder les données SVG",
+  "title": "Le portier des dessins faits par machine",
   "lines": [
     {
       "speaker": "A",
-      "text": "Demandez un dessin vectoriel à une IA et vous obtenez du code SVG. Mais ce code est-il valide, et à quoi ressemble un bon SVG ?"
+      "text": "Un cercle, ça peut s'écrire. On donne le centre, le rayon, et l'ordinateur le dessine. C'est le principe du SVG : une image faite de texte."
     },
     {
       "speaker": "B",
-      "text": "C'est ce que ce projet explore ?"
+      "text": "Donc un modèle de langage, qui écrit du texte, pourrait dessiner ?"
     },
     {
       "speaker": "A",
-      "text": "Oui. Ce fork de LLM2SVG rassemble des outils pour les données SVG et une structure orientée évaluation. C'est un endroit pour examiner des exemples et comprendre les contraintes du format."
+      "text": "En théorie. Demandez-lui une nuit étoilée au-dessus de sommets enneigés. Le fichier peut être brisé, trop lourd, ou ne ressembler à rien."
     },
     {
       "speaker": "B",
-      "text": "Et côté instructions au modèle ?"
+      "text": "Et c'est là qu'arrive LLM2SVG."
     },
     {
       "speaker": "A",
-      "text": "Le projet décrit un cadre de prompts structurés et un validateur Python, pour obtenir des illustrations SVG nettes et valides à partir des réponses d'un modèle de langage."
+      "text": "La tâche vient du projet original de pranavAL. Le fork d'Antoine y ajoute des données et des outils en Python pour étudier ces dessins avant d'entraîner quoi que ce soit."
     },
     {
       "speaker": "B",
-      "text": "Donc on vérifie d'abord, on parle ensuite."
+      "text": "Il y a de quoi comparer ?"
     },
     {
       "speaker": "A",
-      "text": "J'aime bien cette façon de le dire. Tout est en Python, une petite base de code, avec le crédit du projet amont."
+      "text": "Quinze descriptions et cinquante-deux dessins, faits avec plusieurs modèles."
     },
     {
       "speaker": "B",
-      "text": "Pratique pour comprendre des données SVG avant de construire dessus."
+      "text": "Et les outils, ils font quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Exactement. La page écrite en fait le tour."
+      "text": "Le plus intéressant joue le rôle du portier. Un fichier généré peut contenir un script, appeler une adresse web ou cacher une photo. Le portier vérifie la taille, puis examine chaque élément du dessin avec sa liste d'invités."
+    },
+    {
+      "speaker": "B",
+      "text": "Il repère les indésirables ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Même pas. Il connaît seulement ceux qui ont le droit d'entrer. Tout le reste est refusé, y compris ce que personne n'avait prévu. Et un lien ne peut mener qu'à l'intérieur du même dessin."
+    },
+    {
+      "speaker": "B",
+      "text": "C'est plus sûr que de dresser la liste de tous les dangers."
+    },
+    {
+      "speaker": "A",
+      "text": "Et ça vaut pour bien d'autres fichiers venus d'ailleurs. Gardez en tête que c'est un travail de préparation. Le modèle et la notation restent à écrire. Sur le schéma de la page, ce sont les boîtes en pointillé."
     }
   ],
-  "audio_hash": "8c6469cea332cc65",
-  "duration_seconds": 58,
-  "source_hash": "ec312a170624c4a8"
+  "audio_hash": "1c4010169b5c2770",
+  "duration_seconds": 96,
+  "source_hash": "942417002ebe97d8"
 }

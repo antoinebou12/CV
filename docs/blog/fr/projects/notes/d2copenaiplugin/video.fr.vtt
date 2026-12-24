@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script b09f5d6be2bd77a2
+
+00:00:00.500 --> 00:00:02.528
+Pour que ChatGPT montre ses diagrammes
+
+00:00:03.798 --> 00:00:09.541
+ChatGPT vous écrit le code d'un diagramme, et c'est à vous de trouver le bon site et de le coller pour voir quelque chose.
+
+00:00:09.861 --> 00:00:14.066
+Ce service de plugin prend le code directement et répond avec un lien vers le dessin.
+
+00:00:15.336 --> 00:00:20.219
+ChatGPT envoie le code à un petit service Python, avec le nom du langage de diagramme.
+
+00:00:20.539 --> 00:00:25.404
+Le service choisit le bon chemin, et PlantUML, Mermaid ou Kroki s'occupe du dessin.
+
+00:00:26.674 --> 00:00:31.013
+Demandez un diagramme de séquence et recevez l'image, avec un lien pour la retoucher.
+
+00:00:31.333 --> 00:00:35.475
+Ouvrez un diagramme Mermaid dans son éditeur en ligne, votre code déjà en place.
+
+00:00:35.795 --> 00:00:39.470
+Lancez le service sur votre machine et appelez-le depuis votre propre script.
+
+00:00:40.740 --> 00:00:48.395
+Il a été conçu pour les plugins ChatGPT, et ça trahit son âge. Le service de diagrammes, lui, tient debout tout seul.

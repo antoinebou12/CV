@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script ce11dcd26b2a5d2e
+
+00:00:00.500 --> 00:00:03.153
+The liveliest ten seconds of a film trailer
+
+00:00:04.423 --> 00:00:07.037
+Two minutes of trailer, and you only want the wild part.
+
+00:00:07.357 --> 00:00:12.231
+This tool finds it without understanding the story. It asks when the picture moves the most.
+
+00:00:13.501 --> 00:00:19.357
+It compares each picture with the one before, and scores speed, sudden bursts and changed pixels.
+
+00:00:19.677 --> 00:00:24.932
+Then it slides a ten second window along the video and keeps the place with the highest total.
+
+00:00:26.202 --> 00:00:29.770
+Give it a file or a link, and get the best moment back, with the sound.
+
+00:00:30.090 --> 00:00:34.825
+Give it nothing, and it joins the best moments of popular films in one video.
+
+00:00:35.145 --> 00:00:38.495
+Change the weights if you care more about speed than about quick cuts.
+
+00:00:39.766 --> 00:00:42.947
+It never watched the film. It only noticed when things got busy.

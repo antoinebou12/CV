@@ -1,0 +1,12 @@
+left to right direction
+rectangle "0 Installation" as A
+rectangle "1 Python" as B
+rectangle "2 API\nréponses JSON" as C
+rectangle "3 pandas\ntableaux" as D
+rectangle "4 Graphiques" as E
+rectangle "5 Projet EMA" as F
+A --> B
+B --> C
+C --> D
+D --> E
+E --> F

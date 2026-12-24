@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Physics simulation without leaving Blender"
+  goal:
+    - "A soft block meets a metal plate in your Blender scene, and you want to know how the block really deforms."
+    - "This add-on passes the scene to PolyFEM, a physics solver, and brings the result back as an animation."
+  parts: ["Blender scene", "Setup file", "PolyFEM solver", "Animated result"]
+  how:
+    - "In a Blender panel, you give the objects their materials and contact settings, and the add-on writes the setup file."
+    - "PolyFEM computes in the background, then each time step comes back into Blender."
+  uses:
+    - { label: "Pick a material", say: "Choose steel or aluminum from a list instead of hunting for stiffness values." }
+    - { label: "Skip the installation", say: "Let Docker fetch the solver, so you have nothing to compile." }
+    - { label: "Watch it deform", say: "Play the result on the Blender timeline, right where you built the scene." }
+  close: "It was written for a lab at ÉTS and it is still experimental. Expect a research tool, with a research tool's manners."
+fr:
+  tagline: "La simulation physique sans quitter Blender"
+  goal:
+    - "Dans votre scène Blender, un bloc mou rencontre une plaque de métal, et vous voulez savoir comment il se déforme pour vrai."
+    - "Cette extension confie la scène à PolyFEM, un solveur physique, et ramène le résultat sous forme d'animation."
+  parts: ["Scène Blender", "Fichier de configuration", "Solveur PolyFEM", "Résultat animé"]
+  how:
+    - "Dans un panneau de Blender, vous réglez les matériaux et le contact, et l'extension écrit le fichier de configuration."
+    - "PolyFEM calcule en arrière-plan, puis chaque pas de temps revient dans Blender."
+  uses:
+    - { label: "Choisir un matériau", say: "Prenez l'acier ou l'aluminium dans une liste au lieu de chercher des valeurs de rigidité." }
+    - { label: "Éviter l'installation", say: "Laissez Docker télécharger le solveur, et vous n'avez rien à compiler." }
+    - { label: "Regarder la déformation", say: "Faites jouer le résultat dans Blender, là où vous avez monté la scène." }
+  close: "Elle a été écrite pour un labo de l'ÉTS et reste expérimentale. C'est un outil de recherche, avec son petit caractère."

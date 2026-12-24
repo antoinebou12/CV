@@ -1,75 +1,82 @@
-# Python library for MarketWatch virtual trading
+# A Python client for a stock game, until the captcha arrived
 
-> PyPI package marketwatch — Python client for MarketWatch’s virtual stock game, API surface, limits, and how it pairs with backtesting experiments.
+> How I published marketwatch, a Python client for a virtual stock game with no public API, and what happened when its login closed.
 
 - HTML page: https://antoineboucher.info/CV/blog/posts/marketwatch-python-trading/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/marketwatch-python-trading/index.md
-- Published: 2026-04-13
-- Updated: 2026-05-22
-- Tags: Python, MarketWatch, Trading, Finance, Open Source
-- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)I wanted to automate chores in MarketWatch’s **virtual stock game** (paper trading, not a real broker). **[marketwatch](https://pypi.org/project/marketwatch/)** on PyPI is the small client I shipped — watchlists, game state, portfolio, orders, leaderboard.
+- Published: 2023-03-27
+- Updated: 2026-12-24
+- Tags: Python, MarketWatch, Trading, Open Source
+- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-## Why build this
 
-Course and side projects already used **BatchBacktesting** on historical data — see **[experimentation with indicators](https://antoineboucher.info/CV/blog/posts/experimentation-indicateurs-backtesting/)**. MarketWatch’s game is a different beast: **session cookies**, game rules, and leaderboards that change with the semester. A thin Python wrapper beat curl scripts in a notebook.
 
-I also wanted a **documented surface** for teammates: “here is how you list games” beats sharing a gist that rots when the HTML form changes. The package is intentionally small — no ORM, no strategy engine — just HTTP shaped like the site.
+MarketWatch runs a free game where you trade real stocks with fake money. It is a good place to try a trading bot without hurting anyone, except that it has no public API. In March 2023 I wrote [marketwatch](https://github.com/antoinebou12/marketwatch), a Python client that logs in and plays the game from a script. It lasted a little over a year before the site put a captcha on its login.
 
-## Design choices
+## A game with no way in
 
-| Choice | Reason |
-|--------|--------|
-| **Class-based client** | One login, many calls in a script |
-| **Explicit methods per endpoint** | Easier to grep when MarketWatch changes a path |
-| **Docs on GitHub Pages** | PyPI description alone is too short for auth edge cases |
-| **No bundled strategies** | Keeps the library neutral; strategies belong in your repo |
+Everything in the game happens through web pages: joining, buying, selling, checking the leaderboard. Two earlier projects, [MarketWatch_API](https://github.com/kevindong/MarketWatch_API) and [pymarketwatch](https://github.com/bwees/pymarketwatch), had already shown that you could imitate the browser. I built on their code and aimed for something you could install with one command.
 
-## Links
+An *API* is an entrance made for programs. You ask for a price and get a number back, with no page around it. Without one, a program has to do what a browser does: open the page, keep the cookies, and search the HTML for the number.
 
-- **Package:** [pypi.org/project/marketwatch](https://pypi.org/project/marketwatch/)
-- **Documentation:** [antoinebou12.github.io/marketwatch](https://antoinebou12.github.io/marketwatch/)
-- **Source & issues:** [github.com/antoinebou12/marketwatch](https://github.com/antoinebou12/marketwatch)
-
-## What it can do
-
-| Area | Methods (see docs for signatures) |
-|------|-----------------------------------|
-| **Watchlists** | Create, list, update symbols |
-| **Games** | List games, read settings |
-| **Portfolio** | Positions, pending orders |
-| **Trading** | Buy / sell inside game rules |
-| **Social** | Leaderboard for a game |
-
-Useful for **small bots and screening** inside the game — not HFT, not brokerage.
-
-## Quick start
-
-```bash
-pip install marketwatch
-```
+The repository opened on 23 March 2023 and the first release reached PyPI four days later. Watchlists followed within the week, then creating a game from code, documentation and tests that ran against a real one.
 
 ```python
-from marketwatch import MarketWatch
+# From the README, shortened
+marketwatch = MarketWatch(username, password)
 
-mw = MarketWatch("your_username", "your_password")
-mw.get_games()
-mw.get_price("AAPL")
+print(marketwatch.get_price("AAPL"))
+print(marketwatch.get_leaderboard("game-name"))
+marketwatch.buy("game-name", "AAPL", 100)
 ```
 
-Login edge cases (2FA absent, session expiry) are documented on the site — read before cron-scheduling anything.
+Behind those three calls sit a login through Dow Jones's single sign-on, cookies carried from page to page, and HTML parsed to find an identifier hidden in a chart element. I kept trading strategies out of the package on purpose. It moves orders, and what to order is the caller's problem.
 
-## Limits and responsibility
+A *cookie* here is the small token a site hands you after you sign in. The client shows it again on every page, which is how the site knows that the order comes from you. Everything that touches your account depends on receiving that token.
 
-- **Unofficial API** — HTML/JSON endpoints can change; pin versions and expect breakage.
-- **Terms of use** — automation may conflict with MarketWatch rules; use for learning, not abuse.
-- **Not financial advice** — paper gains do not validate a strategy; pair with honest backtests on separate data.
+**Buying 100 shares, before and after the captcha**
 
-For research-style batch runs on many tickers, see **[multiple indicators backtesting](https://antoineboucher.info/CV/blog/posts/multiple-indicators-backtesting/)** and **[Monte Carlo risk bands](https://antoineboucher.info/CV/blog/posts/predicting-stock-prices-monte-carlo/)**.
+```text
+actors: Your script | marketwatch | Login page | Game site
+Your script -> marketwatch: Start, with a name and password
+marketwatch -> Login page: Signs in as a browser would
+Login page --> marketwatch: Cookies that prove who you are
+Your script -> marketwatch: Buy 100 shares of Apple
+marketwatch -> Game site: Opens the order form, with the cookies
+Game site --> marketwatch: A page with the hidden identifiers
+marketwatch -> Game site: Sends the order
+== From June 2024
+marketwatch -> Login page: Signs in as a browser would
+Login page --> marketwatch: A captcha, and no cookies
+marketwatch --> Your script: An error
+```
 
-## Related posts
+## A bot that woke up every five minutes
 
-- [Experimentation with technical indicators](https://antoineboucher.info/CV/blog/posts/experimentation-indicateurs-backtesting/)
-- [Economics of LEGO with data science](https://antoineboucher.info/CV/blog/posts/economics-lego-data-science/) — another “Python for curiosity” project
+A client is only interesting if something uses it. In the repository I added a GitHub Actions workflow scheduled every five minutes, meant to follow nine large stocks in a game created for the purpose and to buy or sell 100 shares whenever a 20-period moving average crossed an 80-period one. It was the same rule I had [run over the whole S&P 500](https://antoineboucher.info/CV/blog/posts/batchbacktesting-engine/) a few months earlier, this time placing orders instead of reading history.
 
-Questions or bugs: [GitHub issues](https://github.com/antoinebou12/marketwatch).
+A moving average is the average of the latest prices, recalculated each time a new one arrives. Here a period is one price reading. The average over 20 readings turns quickly, the one over 80 turns slowly, and the rule takes the moment they cross as a sign that the direction has changed.
+
+*Diagram: What the bot asks about each of the nine stocks. Most of the time the answer is to do nothing.*
+
+The version still in the repository is a sketch. It switched to another price source and forgets to import it, so it would stop at the first quote. The idea still holds: a free scheduler, a free game and a hundred lines are enough to watch a strategy fail in real time.
+
+Other people found the package too. PyPI has served it 39,461 times as of December 2026, according to [pepy](https://pepy.tech/projects/marketwatch), a count that includes mirrors and automated installs.
+
+## Then the login stopped
+
+On 19 March 2024 a bug report arrived under the title "REALLY broken": games would not load and prices returned errors. MarketWatch had changed its pages and started blocking by location. In April another report said "Broken (again)", this time with every call redirected elsewhere. That is the ordinary life of a client built on pages somebody else controls. The site changes, you open the browser's network tab, you patch.
+
+In June I spent two days on it, with one commit after another about the login, the nonce and the proxy. On 24 June the README got a new first line: "Broken login by captcha". There was nothing left to patch. A captcha is a site saying that it wants a person at the keyboard, and I had written a robot.
+
+The last release, in August 2024, added an option to skip the login entirely and marked each method in the README. The price lookup was the only one still labelled as working. The repository is now archived.
+
+## What I would do differently
+
+I would check for an official API first, and treat its absence as an answer about how long the project can live. The game's terms and its login were always going to have the last word.
+
+I would also split the package in two from the start. Reading a public price and controlling a private account did not break together, yet they shared one constructor that insisted on logging in. The option added in the final release should have been there in the first.
+
+The code stays online with its [documentation](https://antoinebou12.github.io/marketwatch/) for anyone curious about how such a client is put together, and the [project page](https://antoineboucher.info/CV/blog/projects/notes/marketwatch/) goes through its parts.
+

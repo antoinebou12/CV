@@ -1,0 +1,16 @@
+start
+:Take a whole number n;
+:Divide it by 44 and keep the remainder.
+The remainder is the number of its arm;
+if (Remainder even?) then (yes)
+  :n is even:
+  only 2 can be prime;
+  stop
+endif
+if (Remainder 11 or 33?) then (yes)
+  :n is a multiple of 11:
+  only 11 can be prime;
+  stop
+endif
+:One of the 20 arms where primes gather;
+stop

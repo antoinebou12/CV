@@ -1,0 +1,11 @@
+{{- /* {{< diagram "architecture" "Caption" >}}: hugo/diagrams/<slug>/<name>.<lang>.puml, drawn by uml-mcp
+       (scripts/build/project_diagrams.py) and placed in the page so it follows the light and dark colours. */ -}}
+{{- $slug := path.Base .Page.File.Dir -}}{{- $name := .Get 0 -}}{{- $cap := .Get 1 -}}
+{{- $file := printf "project-diagrams/%s/%s.%s.svg" $slug $name .Page.Lang -}}
+{{- $svg := resources.Get $file -}}
+{{- if not (and $svg $cap) -}}{{- errorf "%s: %s is missing, or has no caption. Run scripts/build/project_diagrams.py" .Position $file -}}{{- end -}}
+{{- $width := index (index (findRESubmatch `<svg width="(\d+)"` $svg.Content 1) 0) 1 }}
+<figure class="uml" style="--w: {{ $width | safeCSS }}px">
+  <div class="uml-view" tabindex="0" role="img" aria-label="{{ $cap | plainify }}">{{ $svg.Content | safeHTML }}</div>
+  <figcaption>{{ $cap | .Page.RenderString }}</figcaption>
+</figure>

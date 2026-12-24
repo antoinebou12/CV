@@ -36,12 +36,12 @@
 {{- else -}}
   {{- $seoDesc = site.Params.description | default "A personal blog" | plainify | strings.TrimSpace -}}
 {{- end -}}
-{{- $seoDesc = $seoDesc | plainify | strings.TrimSpace | truncate 160 -}}
+{{- $seoDesc = $seoDesc | plainify | strings.TrimSpace | truncate 155 -}}
 {{- if lt (countrunes $seoDesc) 50 -}}
   {{- $suffix := printf " — %s" (site.Title | plainify) -}}
-  {{- $seoDesc = printf "%s%s" $seoDesc $suffix | plainify | strings.TrimSpace | truncate 160 -}}
+  {{- $seoDesc = printf "%s%s" $seoDesc $suffix | plainify | strings.TrimSpace | truncate 155 -}}
 {{- end -}}
 {{- if lt (countrunes $seoDesc) 50 -}}
-  {{- $seoDesc = site.Params.description | default "A personal blog" | plainify | strings.TrimSpace | truncate 160 -}}
+  {{- $seoDesc = site.Params.description | default "A personal blog" | plainify | strings.TrimSpace | truncate 155 -}}
 {{- end -}}
 {{- return $seoDesc -}}

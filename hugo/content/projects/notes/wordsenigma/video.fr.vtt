@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script c067de787271c033
+
+00:00:00.500 --> 00:00:02.652
+Cinq lettres, six essais, en français
+
+00:00:03.922 --> 00:00:08.624
+Les jeux comme Wordle sont amusants, mais la liste anglaise n'aide pas beaucoup quand on pense en français.
+
+00:00:08.944 --> 00:00:13.120
+WordsEnigma reprend l'idée avec des mots français, pour une équipe nommée UFOKEK.
+
+00:00:14.390 --> 00:00:17.034
+La page vérifie d'abord que votre essai est un vrai mot.
+
+00:00:17.354 --> 00:00:22.695
+Elle marque les lettres exactes en premier, puis celles qui sont ailleurs, pour ne jamais compter une lettre deux fois.
+
+00:00:23.965 --> 00:00:25.863
+Trouvez un mot de cinq lettres en six essais.
+
+00:00:26.183 --> 00:00:28.361
+Voyez pourquoi une lettre répétée complique tout.
+
+00:00:28.681 --> 00:00:32.003
+Explorez les comptes et les pages de mots, faits avec RedwoodJS.
+
+00:00:33.273 --> 00:00:38.182
+Ceci est ma copie, et la version de l'équipe est allée plus loin. Une énigme à la fois.

@@ -1,44 +1,60 @@
 {
-  "title": "RetroArch dans le navigateur, via un conteneur",
+  "title": "Le site web qui se prend pour un disque",
   "lines": [
     {
       "speaker": "A",
-      "text": "Et si vous pouviez ouvrir un émulateur de jeux rétro dans n'importe quel navigateur, sans rien installer ?"
+      "text": "Une vieille console dans un onglet, entre la météo et les courriels."
     },
     {
       "speaker": "B",
-      "text": "C'est possible ?"
+      "text": "Et ma productivité s'effondre."
     },
     {
       "speaker": "A",
-      "text": "C'est ce que ce projet met en boîte. Il prend une version WebAssembly de RetroArch et l'emballe dans un conteneur Docker, pour que l'émulateur tourne directement dans le navigateur."
+      "text": "RetroArch est une interface pour beaucoup d'émulateurs d'anciennes consoles, et une version tourne dans une page web. Sauf qu'un émulateur s'attend à trouver un disque, avec des dossiers. Un navigateur n'en a pas."
     },
     {
       "speaker": "B",
-      "text": "Qu'y a-t-il dans le dépôt ?"
+      "text": "Alors on fait quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Les fichiers d'exécution pour le navigateur, plus les scripts et l'assemblage du conteneur qui mettent le tout en forme pour un serveur web statique. La note d'Antoine pose un point clair : héberger le lecteur et fournir les jeux sont deux sujets séparés."
+      "text": "On lui en fabrique un faux. Certains dossiers sont en réalité des fichiers du serveur, chargés quand l'émulateur les ouvre. Les sauvegardes, elles, restent dans votre navigateur."
     },
     {
       "speaker": "B",
-      "text": "Donc le dépôt, c'est le lecteur, pas les jeux."
+      "text": "Et l'émulateur n'y voit que du feu."
     },
     {
       "speaker": "A",
-      "text": "Voilà. C'est une belle façon de montrer comment livrer un émulateur sous forme de simple paquet web. Le projet est sous licence MIT, aujourd'hui archivé."
+      "text": "Il reste un détail. Un navigateur ne peut pas demander la liste des fichiers d'un dossier web. À chaque démarrage, un petit outil écrit donc une table des matières."
     },
     {
       "speaker": "B",
-      "text": "Zéro installation, un conteneur."
+      "text": "Quelle est la part d'Antoine là-dedans ?"
     },
     {
       "speaker": "A",
-      "text": "Exactement. La page écrite détaille l'assemblage."
+      "text": "L'emballage. Les émulateurs sont le travail du projet libretro, et les notes citent aussi les fichiers d'Inglebard comme base. Lui a tout mis dans un conteneur : on le démarre à la maison, et on ouvre la page depuis n'importe quel ordinateur du réseau. Le jeu tourne sur l'ordinateur qui affiche la page."
+    },
+    {
+      "speaker": "B",
+      "text": "Et les jeux ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Vous apportez les vôtres, ceux que vous possédez légalement. La page fait d'ailleurs retirer un script de téléchargement avant la construction."
+    },
+    {
+      "speaker": "B",
+      "text": "Je peux compter dessus longtemps ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Le projet est archivé. Il prenait toujours la version d'hier du lecteur, ce qui était pratique, mais fragile. La leçon d'Antoine : choisir une version précise, pour que la même recette donne toujours le même plat."
     }
   ],
-  "audio_hash": "6890dd549a9b26dd",
-  "duration_seconds": 59,
-  "source_hash": "c8202c7b0d1a65bb"
+  "audio_hash": "f23fbb19fb8df233",
+  "duration_seconds": 98,
+  "source_hash": "6be389a017908bb9"
 }

@@ -1,0 +1,35 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+image: images/projects/marketwatch.webp
+en:
+  tagline: A stock market game, played from Python
+  goal:
+    - Trading with pretend money is a good way to make your mistakes early, and MarketWatch runs a stock game for that.
+    - This Python library was written to play it from a script.
+  parts: [Your script, Python client, MarketWatch site, Game portfolio]
+  how:
+    - Your script calls the client, which loads pages from the MarketWatch site and reads the numbers on them.
+    - In the other direction, it was built to send simulated orders to your game portfolio.
+  uses:
+    - { label: Read a quote, say: "Ask for a stock price, which its documentation lists as working without a login." }
+    - { label: Study the code, say: "See how ordinary web pages can be turned into clean Python calls." }
+    - { label: Follow an example, say: "Look at the sample robot, which trades in the game when two moving averages cross." }
+  close: A captcha now blocks the login, so the game side is stuck and the project is archived. It had a good run.
+  number: { value: "39,000", unit: "PyPI downloads" }
+  image_alt: Short Python example that installs the marketwatch package and asks for the price of a stock
+fr:
+  tagline: Un jeu boursier qu'on joue en Python
+  goal:
+    - Faire ses erreurs avec de l'argent fictif, c'est quand même mieux, et MarketWatch propose un jeu boursier pour ça.
+    - Cette bibliothèque Python a été écrite pour y jouer avec un script.
+  parts: [Votre script, Client Python, Site MarketWatch, Portefeuille du jeu]
+  how:
+    - Votre script appelle le client, qui charge les pages du site MarketWatch et lit les chiffres affichés.
+    - Dans l'autre sens, il a été conçu pour envoyer des ordres fictifs à votre portefeuille du jeu.
+  uses:
+    - { label: Lire un cours, say: "Demandez le prix d'une action, la partie que la documentation donne comme fonctionnelle sans connexion." }
+    - { label: Étudier le code, say: "Voyez comment des pages web ordinaires deviennent des appels Python bien propres." }
+    - { label: Suivre un exemple, say: "Regardez le petit robot fourni, qui joue quand deux moyennes mobiles se croisent." }
+  close: Un captcha bloque maintenant la connexion, donc le côté jeu est coincé et le projet est archivé. Il aura bien servi.
+  number: { value: "39 000", unit: "téléchargements PyPI" }
+  image_alt: Court exemple Python qui installe le paquet marketwatch et demande le prix d'une action

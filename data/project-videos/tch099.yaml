@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: A small web app made for teaching
+  goal:
+    - "Your team has a first web project to hand in, and nobody has ever built a login page."
+    - "This demo is a small, complete example, with a website, a database and an Android app."
+  parts: [Browser or Android app, PHP router, API scripts, MariaDB database]
+  how:
+    - "The page or the phone app sends a request, and a short PHP router picks the right script."
+    - "That script checks the account in a MariaDB database and opens a session."
+  uses:
+    - { label: Follow a login, say: "Trace a login from the form to the database and back, with no framework in the way." }
+    - { label: Try two roles, say: "Sign in as an administrator to list the accounts, then as a client to see the door close." }
+    - { label: Put it online, say: "Push to the main branch, and GitHub Actions sends the app to Azure." }
+  close: "One page only shows a random picture, sometimes a cat. It's still a lesson in calling an API."
+fr:
+  tagline: Une petite appli web pour enseigner
+  goal:
+    - "Votre équipe a son premier projet web à remettre, et personne n'a jamais fait de page de connexion."
+    - "Cette démo est un petit exemple complet, avec un site, une base de données et une application Android."
+  parts: [Navigateur ou appli Android, Routeur en PHP, Scripts de l'API, Base MariaDB]
+  how:
+    - "La page ou l'application envoie une demande, et un court routeur en PHP choisit le bon script."
+    - "Ce script vérifie le compte dans une base MariaDB et ouvre une session."
+  uses:
+    - { label: Suivre une connexion, say: "Suivez une connexion du formulaire à la base de données, sans cadriciel dans le chemin." }
+    - { label: Essayer deux rôles, say: "Entrez comme administrateur pour voir les comptes, puis comme client pour voir la porte se fermer." }
+    - { label: Mettre en ligne, say: "Poussez sur la branche principale, et GitHub Actions envoie l'application sur Azure." }
+  close: "Une des pages ne fait que montrer une image au hasard, parfois un chat. C'est quand même une vraie leçon sur les API."

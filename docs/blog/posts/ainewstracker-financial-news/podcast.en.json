@@ -1,76 +1,68 @@
 {
-  "title": "Turning financial news into data you can test",
+  "title": "Four questions for every headline",
   "lines": [
     {
       "speaker": "A",
-      "text": "A headline lands, and within minutes it's mentioned in a thousand places. How do you turn that endless stream into something you can search, compare with market data, and test an idea on?"
+      "text": "Somewhere right now, a company is announcing record sales, another is being sued, and a third is changing its boss. By the time you've read one of those stories, ten more have landed."
     },
     {
       "speaker": "B",
-      "text": "That sounds like drinking from a fire hose. Is that the job here?"
+      "text": "And nine of them have nothing to do with me."
     },
     {
       "speaker": "A",
-      "text": "It is. Antoine's project, AINewsTracker, is a FastAPI service that turns financial news into records you can search, analyze and line up with prices."
+      "text": "That's the pile Antoine Boucher wanted help with. In May 2023, at AlgoÉTS, the trading club at ÉTS in Montréal, he started AINewsTracker. It's a program that does the first pass through financial news so a person doesn't have to."
     },
     {
       "speaker": "B",
-      "text": "So what happens when a request comes in?"
+      "text": "First pass meaning what, exactly?"
     },
     {
       "speaker": "A",
-      "text": "Picture an assembly line with four stations. A request reaches the news route and starts a collection job. The news service pulls the feed and creates article records. A metrics service reads the text. Then a repository stores the result in MongoDB."
+      "text": "It takes each article, throws away the menus and page clutter, and asks four questions. Is the tone good, bad or neutral? Which stock is it about? What's the short version? And which organisations are named?"
     },
     {
       "speaker": "B",
-      "text": "Four stations, one job each."
+      "text": "One big A I answering all that?"
     },
     {
       "speaker": "A",
-      "text": "Right, and that's what keeps it tidy. Routes talk HTTP, models describe the data, services do the news work, and repositories keep database access in one place. Redis sits on top for caching."
+      "text": "Four smaller tools, each with one job. Think of a mail room, where one person opens the envelope, another reads the name, another writes the sticky note. The one judging the tone is called FinBERT, and it was trained on financial text."
     },
     {
       "speaker": "B",
-      "text": "What does a stored article actually hold?"
+      "text": "Because finance has its own way of saying things."
     },
     {
       "speaker": "A",
-      "text": "Its URL, publication date and text, next to the analysis fields. The documentation links four kinds of records: a news source, its articles, comments on an article, and companies. A source carries language and country. A company's ticker ties mentions together, so different spellings of a name still point to one business."
+      "text": "It really does. Then everything gets stored next to the original article, with its address and date. So if a score surprises you, you can go straight back to the sentence that caused it."
     },
     {
       "speaker": "B",
-      "text": "And the analysis part?"
+      "text": "I like that. A score with a receipt."
     },
     {
       "speaker": "A",
-      "text": "The documented outputs are a sentiment label and score, detected tickers, a short summary and topic labels. Each answers a different question: which company is this about, what does it say, and how is it written."
+      "text": "The project kept growing, too. In October 2026 it gained a feed that other programs can question: give me this stock, between these dates. Each article comes back with its three probabilities and the name of the model that produced them."
     },
     {
       "speaker": "B",
-      "text": "Then comes the trading side."
+      "text": "So another service can build on it without redoing the reading."
     },
     {
       "speaker": "A",
-      "text": "Yes. A strategy route hands backtest requests to a trading module. The labels become inputs to an experiment: pick a period, give the strategy the news that was available at that moment, and read what it reports back."
+      "text": "One called TickerTools is meant to use it to compute a daily mood for the S&P 500. A whole index with a mood ring."
     },
     {
       "speaker": "B",
-      "text": "So the source stays attached the whole way."
+      "text": "What does Antoine take away from it?"
     },
     {
       "speaker": "A",
-      "text": "That's the neat part. A sentiment label traces back to its article and its publisher, and the date tells you when it was known. That makes every step easy to inspect."
-    },
-    {
-      "speaker": "B",
-      "text": "So what should a listener take away?"
-    },
-    {
-      "speaker": "A",
-      "text": "That you can build a clean path from raw feed to historical experiment, with each piece doing one job. The full write-up has the architecture diagram, and every box in it links to its source file."
+      "text": "That the test matters as much as the model. If he started over, he'd label fifty articles by hand first, so there's always a known answer to check against. That goes for any project that puts a label on text. The written article has the diagram of an article's journey, and the code is open on GitHub."
     }
   ],
-  "source_hash": "c3a510a6cba37f23",
-  "audio_hash": "ce8ccb65b69ca84f",
-  "duration_seconds": 142
+  "audio_hash": "06e466e585ecdebe",
+  "duration_seconds": 126,
+  "source_hash": "bc8aadd82dc5cb38"
 }

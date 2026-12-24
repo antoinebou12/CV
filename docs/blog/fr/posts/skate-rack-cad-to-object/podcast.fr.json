@@ -1,68 +1,76 @@
 {
-  "title": "Un rack à skateboards, de la CAO au contreplaqué",
+  "title": "Un support à planches, du modèle CAO au contreplaqué",
   "lines": [
     {
       "speaker": "A",
-      "text": "Des planches dans tous les coins, un snowboard qui traîne, et un logement en location où on ne peut pas percer les murs. Voilà le problème d'Antoine en décembre 2021."
+      "text": "Des planches à roulettes dans tous les coins, une planche à neige sans place à elle, et un logement loué où on ne veut pas percer les murs. On fait quoi ?"
     },
     {
       "speaker": "B",
-      "text": "Alors il a construit quelque chose. Quelle était l'idée ?"
+      "text": "On s'excuse auprès de ses colocs ?"
     },
     {
       "speaker": "A",
-      "text": "Un rack vertical autoportant. Il s'appuie simplement, sans chevilles. Il fallait de la place pour six planches ou plus, un snowboard et des skates, avec un petit budget."
+      "text": "Ou on dessine un support qui tient debout tout seul. C'est ce qu'il a fait, en décembre 2021. Deux panneaux verticaux, des traverses, et des fentes taillées en angle."
     },
     {
       "speaker": "B",
-      "text": "Comment tenir un skateboard debout sans quincaillerie ?"
+      "text": "Donc la planche glisse dedans, bascule un peu vers l'arrière, et son propre poids la retient. Aucune sangle."
     },
     {
       "speaker": "A",
-      "text": "Avec des entailles inclinées. Le design compte deux montants, trois traverses et six entailles inclinées vers le bas par côté. Les planches glissent dedans et la gravité les retient. Il a d'abord modélisé le tout en CAO, avec des esquisses dimensionnées et une vérification d'assemblage avant d'acheter quoi que ce soit."
+      "text": "Aucune. Il l'a d'abord modélisé à l'ordinateur, pour voir si les planches se gêneraient. Le modèle est superbe : six fentes courtes de chaque côté, des arêtes parfaites."
     },
     {
       "speaker": "B",
-      "text": "Des ordres de grandeur ?"
+      "text": "Je sens venir un « mais »."
     },
     {
       "speaker": "A",
-      "text": "Environ six pieds de haut pour que le snowboard entre en diagonale, des entailles profondes d'environ les trois quarts de la largeur d'une planche, inclinées de quinze à vingt degrés. La baie du haut est plus large pour le snowboard."
+      "text": "Mais rendu à l'établi, les vrais panneaux ont cinq fentes au lieu de six. Elles sont bien plus longues et plus inclinées, pour que la planche s'enfonce dans le bois au lieu de reposer sur le bord."
     },
     {
       "speaker": "B",
-      "text": "Le titre parle de contreplaqué, mais il y a eu une version en métal avant, non ?"
+      "text": "Et celle du haut a besoin de plus de place, j'imagine, à cause de la planche à neige."
     },
     {
       "speaker": "A",
-      "text": "Oui, un détour sympa. En atelier scolaire, il a soudé un cadre tubulaire orange, un bon exercice d'équerrage. Ça a validé la disposition en montants et traverses, même si c'était trop lourd pour une chambre."
+      "text": "C'est ça, elle y va avec ses fixations. L'espace est plus grand que les autres."
     },
     {
       "speaker": "B",
-      "text": "Et ensuite, la version en bois ?"
+      "text": "Mais comment on taille une fente pareille dans du contreplaqué ?"
     },
     {
       "speaker": "A",
-      "text": "Un passage à Home Depot : du contreplaqué de trois quarts de pouce pour les montants et les traverses, des vis à bois avec pré-perçage pour ne pas fendre le panneau, de la teinture, et des retailles de deux par quatre pour caler le tout pendant l'essai à sec."
+      "text": "Avec trois outils. Une mèche large pour le fond arrondi, une scie circulaire pour les deux côtés droits, et une lime jusqu'à ce que plus rien n'accroche. Et on recommence, cinq fois par côté."
     },
     {
       "speaker": "B",
-      "text": "Comment on découpe de telles entailles ?"
+      "text": "Il paraît qu'il y avait aussi un inspecteur."
     },
     {
       "speaker": "A",
-      "text": "Une mèche spade fait le fond arrondi, la scie circulaire les lignes droites, et une lime nettoie les bords. Puis le montage, la teinture dans un garage froid de décembre, et un chat qui a inspecté chaque surface plane."
+      "text": "Oui ! Un chat noir et blanc, assis sur une des traverses, l'air très sûr de lui. Il y a une photo."
     },
     {
       "speaker": "B",
-      "text": "Et le résultat ?"
+      "text": "Tout atelier devrait en avoir un."
     },
     {
       "speaker": "A",
-      "text": "Le snowboard en haut, les skates dans les entailles, une planche de rechange au sol. Pour la prochaine fois, Antoine prévoit un angle plus fort pour les longboards, des chants et un cleat français au mur. L'article complet montre le rendu CAO et toutes les photos du chantier."
+      "text": "Ensuite, le support est parti au garage pour une couche de teinture. En décembre, donc les doigts gelés. Mais les planches ne traînent plus par terre, et les murs n'ont pas de trous."
+    },
+    {
+      "speaker": "B",
+      "text": "Ce que j'aime, c'est que le dessin n'avait pas besoin d'être exact. Il devait juste être assez bon pour commencer à couper, et ensuite le bois a donné son avis."
+    },
+    {
+      "speaker": "A",
+      "text": "Et s'il en faisait un autre, il pencherait encore un peu les fentes pour les longues planches, et il couvrirait les bords pour éviter les échardes. Toutes les photos sont dans l'article, du modèle tout propre au support chargé. Allez-y pour le chat, restez pour les fentes."
     }
   ],
-  "source_hash": "9ba60365344415a0",
-  "audio_hash": "dd0523ba56a5b596",
-  "duration_seconds": 134
+  "audio_hash": "cfe7507b709d0ec0",
+  "duration_seconds": 135,
+  "source_hash": "5d54a858219f0746"
 }

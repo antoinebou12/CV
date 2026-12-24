@@ -1,68 +1,76 @@
 {
-  "title": "From Rust math to pixels",
+  "title": "From a grid of numbers to a robot arm",
   "lines": [
     {
       "speaker": "A",
-      "text": "What does it take to turn a few numbers in a matrix into a cube spinning on your screen? Antoine's Rust project Dimension answers that, one layer at a time."
+      "text": "Open a browser tab, drag an orange cube, and a chain of blue spheres bends to reach for it. Underneath, it's all grids of numbers."
     },
     {
       "speaker": "B",
-      "text": "Okay, so where does a project like that start?"
+      "text": "Matrices. I have flashbacks. Who made this?"
     },
     {
       "speaker": "A",
-      "text": "With the math library, called mathlib. It stores matrices in dense form and in sparse formats, and gives you vectors, views and submatrices. On top of that it offers classic numerical tools: LU, Cholesky and SVD decompositions, root finding and numerical integration."
+      "text": "Antoine, in a project called Dimension. He started it in February 2026 to look inside something graphics programmers use constantly and rarely open: the math library."
     },
     {
       "speaker": "B",
-      "text": "That sounds like a linear algebra textbook."
+      "text": "Why write your own? Surely good ones exist."
     },
     {
       "speaker": "A",
-      "text": "A bit, yes, and that's the point. The renderer reuses those same pieces on the CPU for transforms and camera math. So the math isn't a separate experiment, it feeds the drawing."
+      "text": "They do. Writing it himself means every step can be opened and followed. He began with how a grid of numbers sits in memory. If most of the values are zero, you can store only the others, and that choice decides which operations will be fast."
     },
     {
       "speaker": "B",
-      "text": "How does the drawing part work?"
+      "text": "Okay, so it's a study project. When does it get visual?"
     },
     {
       "speaker": "A",
-      "text": "Picture a flow: geometry goes into CPU transforms, then into a scene with cameras, then into a renderer built on wgpu. That renderer can show the result in a native window or in a web canvas through WebAssembly."
+      "text": "Within about two weeks. He added a renderer, which draws on the graphics card, then geometry, physics, and that arm you can drag around. They all stand on the same math."
     },
     {
       "speaker": "B",
-      "text": "What's in the scene?"
+      "text": "So how does the arm know how to bend?"
     },
     {
       "speaker": "A",
-      "text": "A world of entities, each with a transform, plus cameras and render targets. The scene is a tree of parents and children. Think of a hand holding a cup: move the hand, and the cup moves with it, because the cup's position is described relative to the hand."
+      "text": "Start with your own arm. Move your shoulder, and your elbow, wrist and hand follow, because each one is attached to the last. That's a tree, and going down the tree is easy."
     },
     {
       "speaker": "B",
-      "text": "That's neat. And keeping native and web separate?"
+      "text": "And the other way around? I want my hand on the cup, so where does my elbow go?"
     },
     {
       "speaker": "A",
-      "text": "Platform code lives in its own layer, apart from the scene and the numerical code, so both targets share the same building blocks. There's also optional serialization through the serde feature, and optional GPU functionality behind a feature flag."
+      "text": "That's the fun problem, because there can be many answers, or none. One method he uses is called FABRIK. It pulls the chain from the target end, then from the shoulder end, back and forth, until both are happy."
     },
     {
       "speaker": "B",
-      "text": "Is it only math and rendering?"
+      "text": "Like two people straightening a rope between them."
     },
     {
       "speaker": "A",
-      "text": "The workspace is wider. Antoine's manifest lists crates for geometry, collision, kinematics, physics, networking, parsing and neural work next to mathlib. He reads the manifest and module entry points to see how it all fits together."
+      "text": "Very close. And a menu lets you switch methods and watch how differently they behave."
     },
     {
       "speaker": "B",
-      "text": "So the takeaway is a clean path from matrices to pixels."
+      "text": "Do I need to install anything to play with it?"
     },
     {
       "speaker": "A",
-      "text": "Yes: storage, transforms, scene, renderer. And you don't have to take it on faith: the page runs the demos right in your browser. Press start and you get the render demo, the geometry meshes, the math library and the embeddings, all compiled to WebAssembly. The full write-up has the architecture diagram and links to each source file."
+      "text": "No. The code is written in Rust, and Rust can be compiled to run in a web page. So each demo is a link. There's a cube, a tetrahedron and a cylinder you can select and move, the arms, and a physics scene where you can drop a block of jelly."
+    },
+    {
+      "speaker": "B",
+      "text": "You should have opened with the jelly."
+    },
+    {
+      "speaker": "A",
+      "text": "Noted for next time. What I like is that it's a workshop, a place to build small versions of big things. The demos run right inside the article, and you'll want a recent browser for the 3D ones."
     }
   ],
-  "source_hash": "bfee8ac1ad9985f4",
-  "audio_hash": "177dfd2facd893b2",
-  "duration_seconds": 140
+  "audio_hash": "6c1e47c1f07f6012",
+  "duration_seconds": 127,
+  "source_hash": "b028344f38406673"
 }

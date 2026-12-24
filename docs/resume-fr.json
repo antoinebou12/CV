@@ -10,15 +10,15 @@
     "pdfCvEn": "https://antoineboucher.info/CV/cv-en/resume.pdf",
     "markdownCv": "https://antoineboucher.info/CV/resume-fr.md",
     "markdownCvEn": "https://antoineboucher.info/CV/resume.md",
-    "jsonCvEn": "https://antoineboucher.info/CV/resume.json"
+    "jsonCvEn": "https://antoineboucher.info/CV/resume.json",
+    "lastModified": "2026-12-23T12:00:00-05:00"
   },
   "basics": {
     "name": "Antoine Boucher",
-    "label": "Ingénieur logiciel: Plateforme et infographie",
+    "label": "Ingénieur logiciel, Full stack, DevOps et infographie",
     "email": "antoine@antoineboucher.info",
-    "phone": "+1 438 491 8831",
     "url": "https://antoineboucher.info/CV/index-fr.html",
-    "summary": "Ingénieur plateforme et infographie : livraison en TypeScript, .NET, Java/Kotlin, Python et Docker/Kubernetes ; recherche de M. Sc. en infographie interactive avec C++/OpenGL et Blender (usure de surface en temps réel, frottement et textures).",
+    "summary": "Ingénieur logiciel en développement full stack, DevOps et infographie. J'ai découpé un monolithe en cinq services testés sur Kubernetes, développé les API d'inscription et de connexion d'une application de plus de 10 000 utilisateurs et migré des applications vers des conteneurs sur AWS. Mes paquets .NET open source comptent plus de 300 000 téléchargements, et ma maîtrise a porté sur l'usure de surface en temps réel.",
     "location": {
       "city": "Montréal",
       "region": "QC",
@@ -40,94 +40,215 @@
   "work": [
     {
       "name": "La Caisse (Caisse de dépôt et placement du Québec)",
-      "position": "Stagiaire, Développeur Solutions numériques et analytiques",
+      "position": "Stagiaire développeur, solutions numériques et analytiques",
       "url": "https://www.lacaisse.com/",
-      "startDate": "2026-08",
-      "endDate": "2027-01",
       "location": "Montréal, QC",
+      "startDate": "2026-08",
+      "summary": "Passage d'applications aux conteneurs sur AWS et cartographie des technologies de l'entreprise pour les audits de risques.",
       "highlights": [
-        "Modernisé le déploiement d’applications sur AWS avec AWS CDK, en publiant les images de conteneurs dans Amazon ECR et en les exécutant sur Amazon ECS",
-        "Développé un système de documentation automatique assisté par IA qui cartographie les technologies et les données de l’entreprise, pour l’audit des risques de sécurité et la vue des liens entre équipes",
-        "Automatisé des processus d’affaires avec SharePoint, TypeScript, C# et .NET",
-        "Contribué aux intégrations par API avec Microsoft Graph et aux travaux de migration depuis SnapLogic",
-        "Précisé les besoins de développement et d’intégration avec une équipe transversale, à partir des besoins d’affaires",
-        "Extrait les lignes directrices de la documentation existante pour les regrouper dans un référentiel commun, et travaillé avec plusieurs équipes sur des refactorisations et des chantiers transversaux, en français comme en anglais"
+        "Modernisation du déploiement avec AWS CDK : les services sont livrés en images de conteneurs dans Amazon ECR et tournent sur Amazon ECS.",
+        "Conception d'un système de documentation assisté par IA qui cartographie les technologies, les données et les liens entre équipes, en appui aux audits de risques.",
+        "Automatisation de processus d'affaires avec SharePoint, TypeScript, C# et .NET, et intégration des API Microsoft Graph pendant la migration depuis SnapLogic."
+      ],
+      "keywords": [
+        "AWS CDK",
+        "ECS",
+        "ECR",
+        "TypeScript",
+        "C#",
+        ".NET",
+        "Python",
+        "Microsoft Graph",
+        "SnapLogic"
       ]
     },
     {
-      "name": "IMC2 — Institut multidisciplinaire en cybersécurité et cyberrésilience",
-      "position": "Plateformes cloud sécurisées",
-      "url": "https://i-mc2.ca/fr/",
+      "name": "IMC2 (Institut de recherche en cybersécurité)",
+      "position": "Auxiliaire de recherche, plateformes cloud sécurisées",
+      "url": "https://i-mc2.ca/en/",
+      "location": "Montréal, QC",
       "startDate": "2025-03",
       "endDate": "2026-01",
-      "location": "Montréal, QC (Télétravail)",
+      "summary": "Découpage d'un monolithe en cinq services, avec leurs pipelines, leurs tests et des livraisons reproductibles sur Google Cloud.",
       "highlights": [
-        "Scindé un monolithe en dépôts par service et piloté 5 pipelines GitLab CI/CD avec runners dédiés sur deux clusters GKE sur GCP ; réseau et observabilité en Terraform",
-        "Ajouté couverture JUnit et Playwright E2E sur 5 microservices Java ; raccordé les builds Android via GitLab vers la pile GKE gérée par Terraform",
-        "Livré une analyse scriptée des risques cybersécurité sur 1000+ risques et 181+ catégories de menaces avec interface Angular de triage"
+        "Découpage d'un monolithe en un dépôt par service et exploitation de 5 pipelines GitLab CI/CD sur des runners dédiés, sur deux clusters GKE.",
+        "Description du réseau et de l'observabilité en Terraform, pour reconstruire un environnement à partir du code.",
+        "Ajout de tests JUnit et Playwright de bout en bout à 5 microservices Java, et intégration des builds Android aux mêmes pipelines.",
+        "Évaluation par script de plus de 1 000 risques dans 181 catégories de menaces, avec un écran Angular où les analystes les trient et les priorisent."
+      ],
+      "keywords": [
+        "Java",
+        "Kotlin",
+        "Android",
+        "Angular",
+        "Docker",
+        "Kubernetes",
+        "Terraform",
+        "GitLab CI/CD",
+        "GCP",
+        "JUnit",
+        "Playwright"
       ]
     },
     {
       "name": "Polytechnique Montréal",
-      "position": "Chargé de travaux pratiques — DevSecOps (LOG 8100)",
+      "position": "Chargé de travaux pratiques, DevSecOps (LOG 8100)",
       "url": "https://www.polymtl.ca/",
+      "location": "Montréal, QC",
       "startDate": "2024-09",
       "endDate": "2026-01",
-      "location": "Montréal, QC (Sur place)",
+      "summary": "Exploitation de la plateforme GitLab du cours pour une vingtaine d'équipes à la fois.",
       "highlights": [
-        "Structuré et maintenu l'espace GitLab pour environ 20 équipes en parallèle",
-        "Coaching Docker et Kubernetes selon LOG 8100 avec exemples inspirés d'OWASP",
-        "Actualisé travaux et supports DevSecOps ; correction de TP et coaching sur remises"
+        "Mise en place et maintien de l'espace GitLab : dépôts, modèles CI/CD, runners et permissions pour une vingtaine d'équipes en parallèle.",
+        "Accompagnement des équipes pour construire, déployer et déboguer sur Docker et Kubernetes, avec des laboratoires fondés sur des scénarios OWASP."
+      ],
+      "keywords": [
+        "GitLab CI/CD",
+        "Docker",
+        "Kubernetes",
+        "OWASP",
+        "Linux"
       ]
     },
     {
-      "name": "École de technologie supérieure (ÉTS)",
-      "position": "Chargé de travaux pratiques",
+      "name": "ÉTS (École de technologie supérieure)",
+      "position": "Chargé de travaux pratiques, cinq cours",
       "url": "https://www.etsmtl.ca/",
+      "location": "Montréal, QC",
       "startDate": "2024-02",
       "endDate": "2026-04",
-      "location": "Montréal, QC (Hybride)",
+      "summary": "Enseignement du développement mobile, des bases de données, des données distribuées et des projets intégrateurs.",
       "highlights": [
-        "Animé laboratoires, soutenu le projet intégrateur et tenu des permanences (TCH 057, IND 500, TCH 099, GTI 660, GTI 320)",
-        "Conçu et mis à jour des exercices SQL, MongoDB, Kafka et PostgreSQL avec grilles d'évaluation",
-        "Débloqué équipes intégrateur sur architecture et pipelines ; maintenu l'infrastructure de cours sur Azure"
+        "Rédaction et mise à jour d'exercices SQL, MongoDB, Kafka et PostgreSQL, avec grilles de correction (IND 500, GTI 660).",
+        "Déblocage des équipes de projet intégrateur sur l'architecture, le back end et les données, et maintien de l'infrastructure Azure du cours (TCH 099).",
+        "Animation de laboratoires en UX mobile (TCH 057) et en programmation mathématique (GTI 320)."
+      ],
+      "keywords": [
+        "PostgreSQL",
+        "MongoDB",
+        "Kafka",
+        "Azure",
+        "Android"
       ]
     },
     {
       "name": "IONODES",
       "position": "Développeur cloud",
       "url": "https://www.ionodes.com/",
+      "location": "Laval, QC",
       "startDate": "2023-05",
       "endDate": "2023-08",
-      "location": "Laval, QC (Hybride)",
+      "summary": "Paliers d'abonnement, suivi des erreurs et diffusion vidéo pour une plateforme IoT.",
       "highlights": [
-        "Conçu un modèle d'abonnement Auth0 à trois niveaux pour l'accès IoT multi-organisation",
-        "Intégré Sentry en C# avec Serilog pour erreurs structurées en production",
-        "Renforcé streaming ONVIF et WebRTC à l'échelle IoT avec Azure DevOps et feature flags"
+        "Conception d'un modèle d'abonnement Auth0 à trois niveaux qui ouvre les fonctions du produit par organisation.",
+        "Raccordement de Sentry aux services C# par Serilog, pour des erreurs de production structurées et traçables.",
+        "Travail sur la diffusion ONVIF et WebRTC, et livraisons derrière des feature flags avec Azure DevOps."
+      ],
+      "keywords": [
+        "C#",
+        ".NET",
+        "Auth0",
+        "Sentry",
+        "Serilog",
+        "WebRTC",
+        "Azure DevOps"
       ]
     },
     {
       "name": "Intact",
-      "position": "Développeur Back End (Coopérative)",
+      "position": "Développeur back end, stage",
       "url": "https://www.intact.ca/",
+      "location": "Montréal, QC",
       "startDate": "2022-01",
       "endDate": "2022-05",
-      "location": "Montréal, QC (Hybride)",
+      "summary": "Inscription, connexion et surveillance pour une application mobile de plus de 10 000 utilisateurs actifs.",
       "highlights": [
-        "Livré un parcours d'inscription en 6 étapes et l'observabilité mobile sur microservices Kotlin/Spring Boot pour 10 000+ utilisateurs actifs",
-        "Implémenté des API Kotlin de connexion et MFA pour applis mobiles client",
-        "Enrichi la pile ELK avec tableaux Kibana et codes d'erreur harmonisés entre microservices"
+        "Livraison d'un parcours d'inscription en 6 étapes sur des microservices Kotlin et Spring Boot servant plus de 10 000 utilisateurs actifs.",
+        "Développement des API de connexion et d'authentification multifacteur des applications mobiles.",
+        "Harmonisation des codes d'erreur entre services et ajout de tableaux Kibana, pour une vue unique des incidents."
+      ],
+      "keywords": [
+        "Kotlin",
+        "Spring Boot",
+        "GraphQL",
+        "MongoDB",
+        "ELK"
+      ]
+    },
+    {
+      "name": "Power Go",
+      "position": "Développeur full stack, stage",
+      "url": "https://www.powergo.ca/",
+      "location": "Montréal, QC",
+      "startDate": "2020-09",
+      "endDate": "2021-04",
+      "summary": "Un seul importateur pour tous les formats de fournisseurs, synchronisé avec Facebook Shop et Marketplace.",
+      "highlights": [
+        "Développement d'un importateur Django et Vue.js qui lit les flux de fournisseurs en XML, JSON, CSV et Excel, en remplacement de scripts ponctuels.",
+        "Ajout d'un service de taux de change lié aux dates d'inventaire, pour garder les catalogues CAD et USD alignés."
+      ],
+      "keywords": [
+        "Python",
+        "Django",
+        "Vue.js",
+        "PostgreSQL"
+      ]
+    },
+    {
+      "name": "Divine Essence",
+      "position": "Spécialiste web",
+      "url": "https://www.divineessence.com/",
+      "location": "Dorval, QC",
+      "startDate": "2020-06",
+      "endDate": "2020-12",
+      "summary": "Boutique en ligne bilingue : accessibilité, référencement et passage en caisse plus court.",
+      "highlights": [
+        "Refonte du blog bilingue, ajout d'une API d'ajout au panier pour raccourcir l'achat, et formation du personnel en HTML, CSS et JavaScript."
+      ],
+      "keywords": [
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "SEO"
+      ]
+    },
+    {
+      "name": "Wandrian",
+      "position": "Développeur full stack, stage puis temps partiel",
+      "url": "https://www.wandrian.com/",
+      "location": "Montréal, QC",
+      "startDate": "2019-05",
+      "endDate": "2020-01",
+      "summary": "Vente de billets de train pour Italiarail : paiements, API d'achat et tests navigateur.",
+      "highlights": [
+        "Intégration des paiements Braintree et extension des API d'achat du site de billetterie Italiarail.",
+        "Réécriture de la suite Selenium de bout en bout, pour attraper les régressions d'interface avant la mise en production."
+      ],
+      "keywords": [
+        "Python",
+        "Django",
+        "Selenium",
+        "MongoDB"
       ]
     },
     {
       "name": "Algolux",
-      "position": "Stagiaire en génie",
+      "position": "Stagiaire en ingénierie, laboratoire d'imagerie",
       "url": "https://torc.ai/",
+      "location": "Montréal, QC",
       "startDate": "2017-05",
       "endDate": "2018-08",
-      "location": "Montréal, QC (Sur place)",
+      "summary": "Automatisation des tests de caméras et jeu de données de vision extérieure de 12 000 images.",
       "highlights": [
-        "Outils C++/CUDA/OpenCV pour validation caméra/ISP et jeu de données vision d'environ 12 000 images"
+        "Développement d'outils Python, C++ et OpenCV pour valider caméras et processeurs d'image, dont des images de test HDR et l'analyse de couleur RAW.",
+        "Automatisation des machines du laboratoire avec Ansible et des services Flask de capture à distance, en remplacement de boucles manuelles."
+      ],
+      "keywords": [
+        "Python",
+        "C++",
+        "CUDA",
+        "OpenCV",
+        "Ansible"
       ]
     }
   ],
@@ -141,7 +262,7 @@
       "endDate": "2026-09",
       "location": "Montréal, QC, Canada",
       "courses": [
-        "Mémoire : usure de surface en temps réel dans des simulations physiques interactives, avec frottement et textures dynamiques"
+        "Mémoire : usure de surface en temps réel dans des simulations physiques interactives, avec frottement et textures dynamiques."
       ]
     },
     {
@@ -160,64 +281,40 @@
   ],
   "skills": [
     {
-      "name": "Langages",
+      "name": "Full stack",
       "keywords": [
+        "TypeScript",
+        "JavaScript",
+        "Python",
         "Java",
         "Kotlin",
-        "Python",
-        "C++",
-        "JavaScript",
-        "TypeScript"
-      ]
-    },
-    {
-      "name": "Backend et API",
-      "keywords": [
         "Spring Boot",
-        "microservices",
-        "C#",
-        ".NET",
-        "Android",
-        "GraphQL",
-        "Django"
-      ]
-    },
-    {
-      "name": "Infographie et 3D",
-      "keywords": [
-        "OpenGL",
-        "GLSL",
-        "rendu temps réel",
-        "Blender",
-        "CUDA",
-        "OpenCV"
-      ]
-    },
-    {
-      "name": "Web",
-      "keywords": [
+        "FastAPI",
+        "Flask",
         "Angular",
         "React",
-        "Vue.js"
+        "MCP",
+        "C#",
+        ".NET",
+        "Django",
+        "Vue.js",
+        "GraphQL",
+        "Android"
       ]
     },
     {
-      "name": "Cloud et plateforme",
+      "name": "DevOps et cloud",
       "keywords": [
         "Docker",
         "Kubernetes",
-        "Terraform",
-        "GCP",
-        "Azure",
-        "AWS"
-      ]
-    },
-    {
-      "name": "CI/CD et livraison",
-      "keywords": [
-        "Git",
         "GitLab CI/CD",
         "GitHub Actions",
+        "AWS",
+        "Google Cloud",
+        "Azure",
+        "Linux",
+        "Ansible",
+        "Terraform",
         "Azure DevOps"
       ]
     },
@@ -225,171 +322,86 @@
       "name": "Données",
       "keywords": [
         "PostgreSQL",
+        "SQL",
         "MongoDB",
         "Redis",
-        "Kafka",
-        "SQL"
+        "Kafka"
       ]
     },
     {
-      "name": "Tests et observabilité",
+      "name": "Qualité et surveillance",
       "keywords": [
         "Playwright",
         "JUnit",
-        "ELK",
+        "Selenium",
         "Grafana",
-        "Prometheus"
+        "Prometheus",
+        "ELK",
+        "OWASP",
+        "Sentry"
       ]
     },
     {
-      "name": "Sécurité et pratiques",
+      "name": "Infographie",
       "keywords": [
-        "Linux",
-        "OWASP",
-        "DevSecOps",
-        "Agile",
-        "SCRUM",
-        "Kanban",
-        "UML",
-        "logiciel libre"
+        "C++",
+        "OpenGL",
+        "GLSL",
+        "Blender",
+        "CUDA",
+        "OpenCV",
+        "Rust"
       ]
     }
   ],
   "projects": [
     {
-      "name": "Dimension",
-      "url": "https://github.com/antoinebou12/Dimension",
-      "description": "Workspace Rust exploratoire pour l’algèbre linéaire, les méthodes numériques et un moteur wgpu ciblant les fenêtres natives et WebAssembly.",
-      "keywords": [
-        "Rust",
-        "wgpu",
-        "algèbre linéaire",
-        "infographie"
-      ]
-    },
-    {
-      "name": "DasherControl",
-      "url": "https://github.com/antoinebou12/DasherControl",
-      "description": "Expérience de tableau de bord homelab avec applets Vue, backend Rust/Rocket, espaces de travail sauvegardés et interface Docker.",
-      "keywords": [
-        "Rust",
-        "Vue",
-        "Docker",
-        "homelab"
-      ]
-    },
-    {
-      "name": "bloc",
-      "url": "https://github.com/antoinebou12/bloc",
-      "description": "Fork de MrKuros/Blender-Cloud-Storage avec connexions S3 et MinIO, navigation par dossiers, recherche approximative et import de maillages dans Blender.",
-      "keywords": [
-        "Blender",
-        "Python",
-        "S3",
-        "MinIO",
-        "fork"
-      ]
-    },
-    {
       "name": "uml-mcp",
+      "description": "Un serveur qui permet aux assistants IA de dessiner de vrais diagrammes de dizaines de types, dans Cursor, ChatGPT ou tout client MCP.",
       "url": "https://github.com/antoinebou12/uml-mcp",
-      "startDate": "2022",
-      "endDate": "2026",
-      "description": "Serveur MCP open source qui produit des diagrammes UML et apparentés (Mermaid, PlantUML, Kroki) depuis une interface de chat, pour Cursor et ChatGPT.",
-      "keywords": [
-        "MCP",
-        "Python",
-        "outils LLM",
-        "documentation technique"
-      ]
-    },
-    {
-      "name": "Artemis-Switch",
-      "url": "https://github.com/antoinebou12/Artemis-Switch",
-      "startDate": "2026",
-      "description": "Fork homebrew de Moonlight-Switch pour streaming PC Apollo/Sunshine sur Nintendo Switch, avec surcouche et stats performance.",
-      "keywords": [
-        "Nintendo Switch",
-        "Moonlight",
-        "C++",
-        "homebrew"
-      ]
-    },
-    {
-      "name": "Artemis-N3DS",
-      "url": "https://github.com/antoinebou12/Artemis-N3DS",
-      "startDate": "2026",
-      "description": "Fork maintenu de zoeyjodon/moonlight-N3DS: expérimentations client GameStream pour homebrew New 3DS.",
-      "keywords": [
-        "Nintendo 3DS",
-        "Moonlight",
-        "C++",
-        "homebrew"
-      ]
-    },
-    {
-      "name": "sm64coopdx-switch-N3DS",
-      "url": "https://github.com/antoinebou12/sm64coopdx-switch-N3DS",
-      "startDate": "2026",
-      "description": "Port homebrew Nintendo Switch de coop-deluxe/sm64coopdx (SM64 coop en ligne ; ROM fournie par l utilisateur).",
-      "keywords": [
-        "Nintendo Switch",
-        "sm64coopdx",
-        "C",
-        "homebrew"
-      ]
-    },
-    {
-      "name": "MediaBoxDockerCompose",
-      "url": "https://github.com/antoinebou12/MediaBoxDockerCompose",
-      "description": "Pile homelab Docker Compose pour bibliothèque média (Servarr, Plex/Jellyfin, surveillance) avec scripts d'installation.",
-      "keywords": [
-        "Docker Compose",
-        "homelab",
-        "Linux"
-      ]
-    },
-    {
-      "name": "TrueMapData",
-      "url": "https://github.com/ETSim/TrueMapData",
-      "description": "Contributions acceptées sur la structure ETSim, le flux de release et le support TrueMap dans surfalize.",
-      "keywords": [
-        "outillage de recherche",
-        "Python"
-      ]
-    },
-    {
-      "name": "ipc-toolkit",
-      "url": "https://github.com/antoinebou12/ipc-toolkit",
-      "description": "Contribution au frottement anisotrope dans IPC Toolkit (C++/Eigen, liaisons Python ipctk).",
-      "keywords": [
-        "C++",
-        "simulation",
-        "physique"
-      ]
-    },
-    {
-      "name": "hass_renpho",
-      "url": "https://github.com/antoinebou12/hass_renpho",
-      "description": "Intégration Home Assistant HACS maintenue pour capteurs Renpho (poids, composition corporelle).",
-      "keywords": [
-        "Home Assistant",
-        "Python",
-        "IoT"
+      "highlights": [
+        "112 étoiles, 29 forks"
       ]
     },
     {
       "name": "Serilog.Sinks.SentrySDK",
+      "description": "Une bibliothèque .NET qui envoie les journaux d’une application à Sentry sous forme d’erreurs structurées. Cinq paquets NuGet, .NET 6 et 10.",
       "url": "https://github.com/antoinebou12/Serilog.Sinks.SentrySDK",
-      "description": "Sink Serilog .NET vers Sentry pour centraliser journaux et erreurs (plusieurs paquets NuGet).",
-      "keywords": [
-        ".NET",
-        "C#",
-        "observabilité"
+      "highlights": [
+        "302 931 téléchargements"
+      ]
+    },
+    {
+      "name": "Artemis-Switch",
+      "description": "Jouer à ses jeux PC sur Nintendo Switch par Wi-Fi. Mon fork ajoute la mise à l'échelle, des profils et la latence en direct.",
+      "url": "https://github.com/antoinebou12/Artemis-Switch",
+      "highlights": [
+        "46 étoiles, un correctif fusionné en amont"
+      ]
+    },
+    {
+      "name": "IPC Toolkit",
+      "description": "Une bibliothèque C++ de simulation de contact, utilisée en recherche. J'y ai ajouté un frottement qui dépend de la direction du glissement.",
+      "url": "https://github.com/ipc-sim/ipc-toolkit",
+      "highlights": [
+        "5 contributions fusionnées"
+      ]
+    },
+    {
+      "name": "Lentilles Snapchat",
+      "description": "42 lentilles de réalité augmentée, pour le plaisir et pour des clients, entre 2017 et 2020. À essayer sur téléphone.",
+      "url": "https://antoineboucher.info/CV/blog/fr/posts/snapchat-lens-creator/",
+      "highlights": [
+        "14,07 M d'utilisations, 20,48 M de vues"
       ]
     }
   ],
   "certificates": [
+    {
+      "name": "Claude Academy: Claude Code 101",
+      "date": "2026-11",
+      "issuer": "Anthropic"
+    },
     {
       "name": "Claude Academy: Introduction to Model Context Protocol",
       "date": "2026-10",
@@ -424,9 +436,54 @@
       "credentialId": "37471918795197"
     },
     {
-      "name": "Parcours Cloud Quest (Cloud Practitioner, Data Analytics, Machine Learning, Serverless Developer, Networking, Solutions Architect)",
-      "url": "https://www.credly.com/users/antoine-boucher/badges",
-      "issuer": "Amazon Web Services"
+      "name": "AWS Cloud Quest: Cloud Practitioner",
+      "url": "https://www.credly.com/badges/5f355856-1c00-4322-87db-b79af4919f54",
+      "issuer": "Amazon Web Services",
+      "date": "2024-04"
+    },
+    {
+      "name": "AWS Cloud Quest: Data Analytics",
+      "url": "https://www.credly.com/badges/53058a73-f07d-4773-8a8c-4c6067bac2a7",
+      "issuer": "Amazon Web Services",
+      "date": "2024-05"
+    },
+    {
+      "name": "AWS Cloud Quest: Machine Learning",
+      "url": "https://www.credly.com/badges/85e788b1-b632-4396-8b21-2bc651eb43ea",
+      "issuer": "Amazon Web Services",
+      "date": "2024-04"
+    },
+    {
+      "name": "AWS Cloud Quest: Serverless Developer",
+      "url": "https://www.credly.com/badges/3d3e6765-8c1b-4935-ae11-4cdf9ec780b8",
+      "issuer": "Amazon Web Services",
+      "date": "2024-04"
+    },
+    {
+      "name": "AWS Cloud Quest: Networking",
+      "url": "https://www.credly.com/badges/3c080879-5c3b-46d2-9f77-6479ece661f5",
+      "issuer": "Amazon Web Services",
+      "date": "2024-05"
+    },
+    {
+      "name": "AWS Cloud Quest: Solutions Architect",
+      "url": "https://www.credly.com/badges/a71d6cf3-b1ed-414f-855f-4a79d516e171",
+      "issuer": "Amazon Web Services",
+      "date": "2024-04"
+    }
+  ],
+  "volunteer": [
+    {
+      "organization": "AlgoÉTS",
+      "position": "Président, club de trading algorithmique",
+      "url": "https://github.com/AlgoETS",
+      "summary": "La compétition boursière MarkÉTS du club a réuni plus de 170 participants et 4 154 ordres en quatre mois, avec plus de 99 % de disponibilité et plus de 15 fonctions livrées en cours de route. L'ÉTS a souligné cet engagement par sa mention Génie+."
+    },
+    {
+      "organization": "ZK Hack Montréal",
+      "position": "Hackathon, grand prix NovaNet",
+      "url": "https://zkhack.dev/",
+      "summary": "Avec l'équipe Byzantium de l'ÉTS, j'ai participé à zkAds, qui trouve le public d'une publicité sans révéler les données des gens à la plateforme."
     }
   ]
 }

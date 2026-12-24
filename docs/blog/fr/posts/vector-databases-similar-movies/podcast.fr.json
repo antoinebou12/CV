@@ -1,60 +1,76 @@
 {
-  "title": "Trouver des films qui se ressemblent",
+  "title": "Similaire à 75 %, mais encore ?",
   "lines": [
     {
       "speaker": "A",
-      "text": "Vous avez aimé un film et vous en voulez d'autres dans le même esprit. Comment un ordinateur sait-il lesquels se ressemblent ? Antoine l'a enseigné en trois parties, et ça commence par transformer les films en nombres."
+      "text": "Demandez à un ordinateur des films proches de La Matrice. Il répond : les deux suites, à soixante-quinze et soixante-treize pour cent. Ensuite, La Momie, à cinquante-six."
     },
     {
       "speaker": "B",
-      "text": "En nombres ? Comment on fait ça ?"
+      "text": "La Momie ? Bon, je vois un peu le lien. Mais cinquante-six pour cent de quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Avec des embeddings. Il combine le titre, l'année, les genres, la distribution, le réalisateur et le résumé d'un film en un texte, et un encodeur le transforme en une liste de nombres, un vecteur. Les films semblables se retrouvent proches. Pense à une carte où les films sur le même sujet forment des quartiers."
+      "text": "C'est toute la question de ce projet. Antoine l'a monté pour enseigner la recherche vectorielle à AlgoÉTS, avec un catalogue de six cent trente et un films."
     },
     {
       "speaker": "B",
-      "text": "Et c'est la partie 1 ?"
+      "text": "La recherche vectorielle, en version simple, c'est quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Oui, dans PostgreSQL avec pgvector. Les vecteurs sont à côté des colonnes habituelles, et chercher les plus proches voisins devient du SQL simple : trier par distance, limiter à dix. Antoine a comparé cinq modèles, BART, GTE, MiniLM, RoBERTa et e5-large, ainsi que la distance cosinus et la distance euclidienne. Le cosinus compare l'angle entre les vecteurs, donc un texte court et un texte long sur le même sujet restent proches."
+      "text": "On prend tout ce qu'on sait d'un film : le titre, l'année, les genres, la distribution, la réalisation, le résumé. On en fait une seule ligne de texte. Un modèle transforme ensuite ce texte en flèche dans l'espace. Deux films qui se ressemblent ont des flèches qui pointent presque dans la même direction."
     },
     {
       "speaker": "B",
-      "text": "La partie 2 change d'outil ?"
+      "text": "Donc chercher un film semblable, c'est chercher la flèche la plus proche."
     },
     {
       "speaker": "A",
-      "text": "Elle passe à Qdrant avec MovieLens, derrière une application FastAPI. Il y a deux sortes de vecteurs. Les vecteurs denses, de 384 nombres, encodent le titre et les genres, pour répondre à des titres qui ressemblent à la requête. Les vecteurs creux encodent les notes de chaque utilisateur, pour trouver des gens aux goûts proches."
+      "text": "Voilà. Et il a rangé ces flèches dans PostgreSQL, une base de données ordinaire. On peut ouvrir la ligne, lire le texte et comprendre pourquoi deux films se retrouvent côte à côte."
     },
     {
       "speaker": "B",
-      "text": "Comment ça recommande ?"
+      "text": "Et les pourcentages, dans tout ça ?"
     },
     {
       "speaker": "A",
-      "text": "Vos notes deviennent une requête creuse. Qdrant trouve les vingt utilisateurs les plus proches, et l'application additionne leurs notes pour les films que vous n'avez pas vus. Les cinq meilleurs sont vos recommandations. C'est comme demander à vingt personnes qui ont vos goûts ce qu'elles ont adoré. L'application permet de choisir le jeu de données, MovieLens cent mille ou un million, et un mode, par notes ou par titre et genre."
+      "text": "Il a fait passer le même catalogue dans cinq modèles. Pour Les Incroyable, l'un propose Histoire de jouets, deux choisissent Là-haut, un autre Gang de requins, le dernier L'ère de glace. Que des réponses sensées. Puis il a tracé le score de tous les films du catalogue, les bons résultats comme les autres."
     },
     {
       "speaker": "B",
-      "text": "Et la partie 3 ?"
+      "text": "Et là, ça devient intéressant."
     },
     {
       "speaker": "A",
-      "text": "La récupération plus un modèle de langage local. Les lignes pgvector servent de preuves. On encode la question, une requête de plus proches voisins sort les meilleurs films, puis un prompt donne ces lignes à un modèle Ollama via LangChain, pour que la réponse s'appuie sur le même catalogue."
+      "text": "Très. Un des modèles donne plus de quatre-vingts pour cent à presque tout le monde, comme un prof qui met des A à toute la classe. Un autre étale ses notes de dix à soixante-quinze. Un quatre-vingts du premier ne dit pas grand-chose, et le second n'en donne jamais."
     },
     {
       "speaker": "B",
-      "text": "Donc trois questions, trois outils."
+      "text": "Il faut connaître le prof avant de lire la note."
     },
     {
       "speaker": "A",
-      "text": "Exactement : le langage des synopsis, le chevauchement des goûts, et l'explication. Les notebooks et les animations sont dans le dépôt AlgoETS, et l'article a les schémas."
+      "text": "C'est bien dit. La deuxième moitié du projet utilise MovieLens, un jeu de données connu, rempli de notes de films. Chaque personne y devient la liste des films qu'elle a notés, et le système trouve les vingt personnes aux goûts les plus proches pour suggérer un titre."
+    },
+    {
+      "speaker": "B",
+      "text": "Comme demander à vingt amis qui aiment les mêmes films que nous."
+    },
+    {
+      "speaker": "A",
+      "text": "Exactement, et sans modèle à entraîner. En regardant ces données de près, il a aussi appris une chose : les films y étaient décrits par leur titre et leurs genres, sans résumé. Savoir ce qui entre, c'est savoir à quoi la recherche peut répondre."
+    },
+    {
+      "speaker": "B",
+      "text": "Donc on lit le texte, puis on regarde tous les scores."
+    },
+    {
+      "speaker": "A",
+      "text": "Ce sont les deux exercices par lesquels il commencerait aujourd'hui. L'article complet a les graphiques et un enregistrement de la page de recherche."
     }
   ],
-  "source_hash": "0188b553c897f917",
-  "audio_hash": "838d71d74211472b",
-  "duration_seconds": 151
+  "audio_hash": "ed78142a615d2ddd",
+  "duration_seconds": 161,
+  "source_hash": "fabfab093f366cf9"
 }

@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "A security lab about doors and badges"
+  goal:
+    - "Signing in looks simple, until someone tries ten thousand passwords on your form."
+    - "This lab for a security course, built with Laravel and React, practises the parts that keep that person out."
+  parts: ["Browser", "Attempt limit", "Password check", "Session"]
+  how:
+    - "Each try is counted before the password is even checked, and after five misses, the door stays shut for a while."
+    - "When the password is right, the visitor gets a brand new session, so an old stolen one is worth nothing."
+  uses:
+    - { label: "See roles at work", say: "Three roles decide which pages a person may open." }
+    - { label: "Follow a sign-in", say: "Read each step, from the form to the dashboard." }
+    - { label: "Spot a trap", say: "One password setting looks right and does nothing. The page shows why." }
+  close: "It is a lab, not a finished product. Good locks deserve someone who tries the handle."
+fr:
+  tagline: "Un labo de sécurité, avec portes et badges"
+  goal:
+    - "Se connecter a l'air simple, jusqu'à ce que quelqu'un essaie dix mille mots de passe dans votre formulaire."
+    - "Ce laboratoire d'un cours de sécurité, fait avec Laravel et React, pratique ce qui garde cette personne dehors."
+  parts: ["Navigateur", "Limite d'essais", "Mot de passe", "Session"]
+  how:
+    - "Chaque essai est compté avant même de vérifier le mot de passe, et après cinq échecs, la porte reste fermée un moment."
+    - "Quand le mot de passe est bon, le visiteur reçoit une session toute neuve, et une ancienne session volée ne vaut plus rien."
+  uses:
+    - { label: "Voir les rôles", say: "Trois rôles décident quelles pages une personne peut ouvrir." }
+    - { label: "Suivre une connexion", say: "Lisez chaque étape, du formulaire jusqu'au tableau de bord." }
+    - { label: "Repérer un piège", say: "Un réglage de mot de passe a l'air bon et ne fait rien. La page montre pourquoi." }
+  close: "C'est un labo, pas un produit fini. Une bonne serrure mérite quelqu'un qui essaie la poignée."

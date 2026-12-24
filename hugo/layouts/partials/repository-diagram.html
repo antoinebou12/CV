@@ -57,7 +57,7 @@
   <p id="{{ $id }}" class="repo-diagram-caption">{{ if $preferCompose }}{{ if $fr }}Topologie Compose des services, ports et dépendances de démarrage documentés.{{ else }}Compose topology of documented services, ports, and startup dependencies.{{ end }}{{ else }}{{ if $fr }}Vue générale des composants et des échanges vérifiés dans le dépôt.{{ else }}System overview of the components and connections verified in the repository.{{ end }}{{ end }}</p>
   <div class="repo-progressive-diagram" data-mermaid-fallback>
     {{ with $image }}
-    <figure class="repo-static-diagram" data-mermaid-image-fallback>
+    <figure class="repo-static-diagram" data-mermaid-image-fallback tabindex="0" role="group" aria-label="{{ if $fr }}Diagramme d’architecture de {{ $note.repo }}{{ else }}Architecture diagram of {{ $note.repo }}{{ end }}">
       <img src="{{ .path | relURL }}"{{ with .width }} width="{{ . }}"{{ end }}{{ with .height }} height="{{ . }}"{{ end }} loading="lazy" decoding="async" alt="{{ if $fr }}Vue statique de l’architecture de {{ $note.repo }}{{ else }}Static architecture view for {{ $note.repo }}{{ end }}">
       {{ if not $preferCompose }}<figcaption>{{ if $fr }}Aperçu statique. Le diagramme interactif le remplace après le chargement de Mermaid.{{ else }}Static preview. The interactive diagram replaces it after Mermaid loads.{{ end }}</figcaption>{{ end }}
     </figure>

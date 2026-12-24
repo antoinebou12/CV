@@ -1,0 +1,9 @@
+[*] --> Hors
+state "Hors marché" as Hors
+state "Acheteur\nposition longue" as L
+state "Vendeur\nposition courte" as S
+Hors --> L : signal d'achat
+Hors --> S : signal de vente
+L --> S : signal de vente
+S --> L : signal d'achat
+L --> Hors : mac.strategy seulement :\nle signal de vente ferme

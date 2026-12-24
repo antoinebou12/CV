@@ -1,69 +1,47 @@
-# Live demos and 3D models in posts
+# Demos, shaders and 3D models in posts
 
-Two shortcodes put interactive content inside a post, a project page or a
-project note. Both work in English and French pages and need no extra setup.
+These shortcodes work in English and French pages.
 
-## Live demos: `demos`
+## Links to live demos: `demos`
 
-A tabbed panel that runs a web demo inside the page. Nothing loads from the
-demo host until the reader presses **Start the demo**. Switching tabs swaps the
-running demo, **Stop** removes it, and each demo also has an "Open in a new
-tab" link.
+The site's security policy does not allow other sites in a frame, so each demo opens in a new tab.
 
 ```markdown
-{{< demos title="Dimension running in your browser" height="640" >}}
-Render | https://antoinebou12.github.io/Dimension/render/ | A cube, a tetrahedron and a cylinder.
-Geometry | https://antoinebou12.github.io/Dimension/geometry/ | Mesh demos from the geometry crate.
+{{< demos note="Needs a browser with WebGPU." >}}
+Render | https://antoinebou12.github.io/Dimension/render/ | Cube, tetrahedron and cylinder
 {{< /demos >}}
 ```
 
-- One demo per line: `Label | https://url | short description`.
-- `title` and `height` (pixels, default 600) are optional. `note` adds a
-  requirement line under the start button, for example
-  `note="WebAssembly; the 3D demos need a browser with WebGPU."`.
-- The panel names every host the demos load from.
-- Only `https://` addresses are accepted; the build fails on anything else.
-- The frame is sandboxed (`allow-scripts allow-same-origin allow-popups
-  allow-pointer-lock`). A demo hosted on the site's own origin loses
-  `allow-same-origin`.
-- The demo host must allow framing, and must be listed in `frame-src` in
-  `hugo/static/_headers`, `vercel.json`,
-  `cloudflare/workers/agent-ready-home/worker.mjs`, and
-  `cloudflare/security-csp-header.txt`. The live site applies that policy
-  with `scripts/deploy/apply-security-csp.ps1`. Shadertoy embeds need
-  `https://www.shadertoy.com` and `https://shadertoy.com`.
+One demo per line: label, `https://` address, short description. Any other kind of address stops the build.
+A project page links its demo from `hugo/data/project_demos.json`.
 
-Files: `hugo/layouts/shortcodes/demos.html`, `hugo/assets/live-demos.js`,
-styles in `hugo/assets/editorial.css` (search for `live-demos`).
+## Shaders: `shader`
 
-### Dimension demos
+Runs a GLSL file from `hugo/assets/shaders/` in the page, one at a time, with an editor.
 
-The Dimension repository publishes its WebAssembly demos at
-`https://antoinebou12.github.io/Dimension/`. The blog embeds Render, Geometry,
-Mathlib and the embeddings demo (`mathlib/recommendation/`). The 3D demos need
-a browser with WebGPU. The kinematics and physics demos are linked rather than
-embedded.
+```markdown
+{{< shader src="name" title="What it shows" id="shadertoyId" fixed="name-fixed" >}}
+```
 
-Project notes use a simpler "Try it" panel driven by
-`hugo/data/project_demos.json` (one URL per repository).
+`id` links the original on Shadertoy. `fixed` adds a second version to compare. Player: `hugo/assets/shader-player.js`.
+
+## Small demos: `pen`
+
+`{{< pen name="wave" id="codepenId" >}}` shows a demo written in `hugo/assets/pens.js` and links the original on CodePen.
+
+## Full-page demos
+
+`hugo/content/projects/{philosophy-links,prime-spiral,ray-tracer}` use `layouts/projects/lab.html`, a partial in `hugo/layouts/partials/labs/` and a script in `hugo/assets/labs/`.
 
 ## 3D models: `modelviewer`
-
-Shows a GLB or glTF model the reader can rotate and zoom.
 
 ```markdown
 {{< modelviewer src="models/part.glb" title="Printed parts" height="460" >}}
 ```
 
-- `src` is required. Put the model in the page bundle, or under `hugo/static/`
-  when French and English pages share it.
+- `src` is required. Put the model in the page bundle, or under `hugo/static/` when both languages share it.
 - `title` is the caption and the accessible description.
-- `height` is in pixels (default 420). `poster` is an optional preview image.
-- The model turns slowly until the reader touches it; `rotate="false"` turns
-  that off.
-- The shortcode loads the viewer script itself, once per page, from jsDelivr
-  with an integrity hash. Do not add a second `<script>` tag for it.
+- `height` is in pixels (default 420). `poster` is an optional preview image. `rotate="false"` keeps the model still.
+- The viewer script comes from jsDelivr with an integrity hash, once per page.
 
-Keep models small: the WearMachine model is the only one in the repository,
-and the figurines post leaves its 20–75 MB GLBs out of git on purpose
-(`.gitignore`).
+Keep models small: the figurines post leaves its 20 to 75 MB files out of git (`.gitignore`).

@@ -1,0 +1,16 @@
+left to right direction
+component "Manifest reader" as m
+component "USD reader" as u
+component "Plugin readers" as p
+interface "Source interface" as s
+component "Scene builder\nposes and materials" as sc
+component "Mitsuba 3 or Blender" as r
+file "PNG frames" as f
+file "MP4 or GIF\nFFmpeg" as v
+m --> s
+u --> s
+p --> s
+s --> sc
+sc --> r
+r --> f
+f --> v

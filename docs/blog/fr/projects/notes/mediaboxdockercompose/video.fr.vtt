@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 246e18d522b13002
+
+00:00:00.500 --> 00:00:02.839
+Un serveur multimédia complet dans un fichier
+
+00:00:04.109 --> 00:00:11.697
+Monter un serveur multimédia, c'est installer une bibliothèque, un outil de téléchargement et un chercheur de sous-titres, puis les mettre d'accord.
+
+00:00:12.018 --> 00:00:16.071
+Ce fichier Docker Compose décrit une vingtaine de ces services et les démarre ensemble.
+
+00:00:17.341 --> 00:00:22.631
+Vous inscrivez le fuseau horaire, l'utilisateur et le dossier des médias dans un seul fichier de réglages.
+
+00:00:22.951 --> 00:00:29.232
+Les outils de téléchargement rangent séries, films, musique et sous-titres dans ce dossier, puis Plex ou Jellyfin les fait jouer.
+
+00:00:30.502 --> 00:00:32.979
+Offrez à la famille une page pour demander un film.
+
+00:00:33.299 --> 00:00:36.574
+Vérifiez comment va le serveur et parcourez ses fichiers sur le web.
+
+00:00:36.894 --> 00:00:42.146
+Greffez un partage réseau, un accès à distance ou la transcription de la voix, chacun dans son fichier.
+
+00:00:43.416 --> 00:00:49.070
+Vingt conteneurs, ça reste vingt choses à mettre à jour. Au moins, tout est écrit au même endroit.

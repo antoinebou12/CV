@@ -1,128 +1,149 @@
-# Serilog.Sinks.SentrySDK: Adapting log events to Sentry
+# Serilog.Sinks.SentrySDK: send .NET logs to Sentry
 
-> Serilog.Sinks.SentrySDK bridges a .NET logging pipeline and the Sentry SDK. The application emits structured log events; a sink adapts that information…
+> A Serilog sink that sends your .NET logs and exceptions to Sentry, for developers who already write logs with Serilog.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/serilog-sinks-sentrysdk/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/serilog-sinks-sentrysdk/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/Serilog.Sinks.SentrySDK
-- License: MIT
-- Inspected revision: d0b5c252b942f61f097feccef10ac2d2b43aad7b
+- Created: 2023-06-05. Last activity: 2026-12-21
+- Commits: 267. Stars: 2. License: MIT
+- Languages: C# 98%, PowerShell 2%
 
-## Summary
 
-Serilog.Sinks.SentrySDK connects a .NET logging pipeline to the Sentry SDK. Its sink converts structured log events for Sentry, so application call sites can keep using Serilog.
 
-**Why it exists:** Production .NET 6+ Serilog sink bridging structured logging and Sentry error telemetry with zero allocation overhead.
+## Why it exists
 
-**Best fit:** Enterprise .NET microservice error observability and distributed trace correlation.
+Serilog is a popular logging library for .NET. Instead of writing sentences, you write templates such as `"Order {OrderId} failed"`, and the values stay separate so you can search them. Sentry is a service that collects errors from running applications and tells you about them.
 
-## Use cases
+A sink is Serilog's word for a destination: a file, the console, or here Sentry. With this one, the code that already calls `log.Error(...)` does not change. You add one line to the logger setup and the errors start to arrive in your Sentry project. It builds on the earlier community sink [serilog-contrib/serilog-sinks-sentry](https://github.com/serilog-contrib/serilog-sinks-sentry), and it sets up the Sentry SDK itself.
 
-NuGet Serilog sink for .NET developers that sends logs, exceptions and traces to Sentry, with ASP.NET Core context.
+## What it does
 
-- **Configure WriteTo.Sentry** (.NET developer): SentrySinkExtensions.cs adds WriteTo.Sentry with a DSN and options such as environment, release, sampleRate, tags and enableTracing, usable from code or the Serilog section of appsettings.json.
-- **Send logs and exceptions** (.NET developer, Sentry): SentrySink.Emit maps the Serilog level, copies properties into scope extras and tags, adds breadcrumbs and calls CaptureMessage or CaptureException.
-- **Trace each log as a span** (.NET developer, Sentry): With enableTracing on, Emit starts a transaction named from the message template and a child span through ITransactionService, then finishes both.
-- **Attach HTTP request context** (.NET developer, Sentry): The AspNetCore package adds app.AddSentryContext() middleware and HttpContextDestructingPolicy so events carry the user, headers and request data.
-- **Scrub data before sending** (.NET developer): An optional beforeSend callback is chained after the sink's own handling; the SentryWeb demo also rewrites messages with a Serilog enricher (Scrubbing/DivisionByZeroFilter.cs).
-- **Publish six NuGet packages** (NuGet.org): .github/workflows/CI.yml packs the main, .6 and .10 package ids for net6.0 and net10.0 and pushes them to NuGet.org when a GitHub release is published.
+| Feature | State, from reading the code |
+| --- | --- |
+| Send messages and exceptions | Works. Levels are translated to Sentry levels |
+| Turn log properties into extras and tags | Works. Names listed in `tags` become tags |
+| Breadcrumbs, the trail of steps before an error | Works |
+| Filter events before they leave | Works, with the `beforeSend` callback |
+| One transaction and span per log | On by default. See the limits below |
+| HTTP request details from ASP.NET Core | The middleware attaches them, but the sink does not turn them into Sentry request data |
 
-### Scenario: Report errors from an ASP.NET Core app to Sentry
+It comes in two parts: the sink, and an `AspNetCore` companion for web apps. Both exist for .NET 6 and .NET 10, and there are packages named `.6` and `.10` if you want only one of them.
 
-1. Run dotnet add package Serilog.Sinks.SentrySDK and dotnet add package Serilog.Sinks.SentrySDK.AspNetCore.
-2. Put the project DSN under Serilog, WriteTo, Sentry, Args in appsettings.json.
-3. Build the logger with ReadFrom.Configuration, Destructure.With<HttpContextDestructingPolicy>() and the CheckIfCaptured filter.
-4. Call app.AddSentryContext() in Startup.Configure.
-5. Trigger an error, for example with dotnet run --project demos/SentryWeb/SentryWeb.csproj, and find the event with its request data in Sentry.
+## From a log line to Sentry
 
-## Languages (GitHub Linguist bytes)
+**An error, with tracing turned off**
 
-| Language | % |
-| --- | ---: |
-| C# | 98.04 |
-| PowerShell | 1.96 |
+```text
+actors: Your code | Serilog | SentrySink | Sentry SDK
+Your code -> Serilog: `log.Error(ex, "Order {OrderId}", 42)`
+Serilog -> SentrySink: `Emit(logEvent)`
+SentrySink -> SentrySink: Checks the minimum level
+SentrySink -> Sentry SDK: Opens a temporary scope
+SentrySink -> Sentry SDK: Adds level, tags and extras
+SentrySink -> Sentry SDK: Adds a breadcrumb
+SentrySink -> Sentry SDK: `CaptureException(ex)`
+Sentry SDK -> Sentry SDK: Runs `beforeSend`
+Sentry SDK --> Your code: Carries on; sending happens in the background
+```
 
-## Getting started (repository commands, not run here)
+A scope is a sticky note that Sentry reads when it records an event. The sink writes on a fresh note, records the event, and throws the note away, so one log's details do not leak into the next.
 
-### README.md · Installation
+## How it is put together
+
+*Diagram: The wrapper is the seam: tests replace it, so they can check what would be sent without a Sentry account.*
+
+`SentrySinkExtensions` adds `WriteTo.Sentry(...)` with about thirty settings, most with a default. `SentrySink` does the translation. `SentrySdkWrapper` is a thin layer over the static `SentrySdk` class.
+
+*Diagram: The path through `Emit`. The first branch keeps quiet logs out of your Sentry quota.*
+
+## The translation, line by line
+
+This is the end of the method used when tracing is off. It shows the whole idea of a sink: take a structured event, spread its parts over Sentry's fields, then capture.
+
+[src/Serilog.Sinks.SentrySDK/SentrySink.cs](https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/blob/d0b5c252b942f61f097feccef10ac2d2b43aad7b/src/Serilog.Sinks.SentrySDK/SentrySink.cs#L485-L511)
+
+```csharp
+    scope.SetExtras(ExceptionDataToScopeExtrasDictionary(logEvent.Exception?.Data));
+
+    scope.SetExtras(logEvent.MessageTemplate.Tokens
+        .OfType<PropertyToken>()
+        .Select(pt => new KeyValuePair<string, object?>(pt.PropertyName, logEvent.Properties[pt.PropertyName]))
+        .Where(pair => _tags.All(t => t != pair.Key))
+        .ToDictionary(pair => pair.Key, pair => pair.Value));
+
+    scope.AddBreadcrumb(
+        new Breadcrumb(
+            message: logEvent.MessageTemplate.Text,
+            type: "log",
+            data: RenderPropertyValuesToStringDictionary(logEvent.Properties, _formatProvider),
+            category: logEvent.Level.ToString(),
+            level: GetBreadcrumbLevel(logEvent)
+        ));
+
+    if (logEvent.Exception == null)
+    {
+        _sentrySdkWrapper.CaptureMessage(logEvent.MessageTemplate.Text, level);
+    }
+    else
+    {
+        _sentrySdkWrapper.CaptureException(logEvent.Exception);
+        scope.SetTag("exception_type", logEvent.Exception.GetType().Name);
+    }
+});
+```
+
+- Lines 1: Anything you stored in the exception's `Data` dictionary becomes an extra.
+- Lines 3-7: The values named in the message template, such as `{OrderId}`, are added as extras too, except those listed as tags.
+- Lines 9-16: A breadcrumb keeps the template and its values as a step in the trail.
+- Lines 18-21: Without an exception, Sentry receives the template, not the filled-in sentence. The values travel in the extras.
+- Lines 24-25: With an exception, the stack trace is what matters. The `exception_type` tag is added after the capture, so it does not reach this event.
+
+## Install and run
 
 ```bash
 dotnet add package Serilog.Sinks.SentrySDK
-Install-Package Serilog.Sinks.SentrySDK
 ```
 
-### README.md · Build, run tests, and coverage (local development)
+```csharp
+var log = new LoggerConfiguration()
+    .WriteTo.Sentry("Sentry DSN", enableTracing: false)
+    .CreateLogger();
 
-```bash
-dotnet restore src/Serilog.Sinks.SentrySDK/Serilog.Sinks.SentrySDK.csproj
-dotnet build src/Serilog.Sinks.SentrySDK/Serilog.Sinks.SentrySDK.csproj -c Release
-dotnet build src/Serilog.Sinks.SentrySDK.AspNetCore/Serilog.Sinks.SentrySDK.AspNetCore.csproj -c Release
-dotnet test src/Serilog.Sinks.SentrySDK.Tests/Serilog.Sinks.SentrySDK.Tests.csproj
-dotnet test src/Serilog.Sinks.SentrySDK.AspNetCore.Tests/Serilog.Sinks.SentrySDK.AspNetCore.Tests.csproj
+log.Error("This error goes to Sentry.");
 ```
 
-### README.md · Build, run tests, and coverage (local development)
+The DSN is the address and key of your Sentry project. These lines follow the README; I did not build them for this page. The same settings can go in the `Serilog` section of `appsettings.json`.
 
-```bash
-dotnet test /p:CollectCoverage=true /p:CoverletOutputFormat=cobertura /p:CoverletOutput=./reports/coverage src/Serilog.Sinks.SentrySDK.Tests/Serilog.Sinks.SentrySDK.Tests.csproj
-```
+By default the sink forwards `Information` and above. The README says that only errors are captured by default, but the code passes `Information`; set `restrictedToMinimumLevel: "Error"` if errors are all you want.
 
-### README.md · Code formatting (dotnet format)
+For a web app, add the companion package and `app.AddSentryContext()`. Two demos in `demos/` show a console program and an MVC site. To work on the library you need the .NET 10 SDK, then `dotnet test` on the two test projects. Publishing a GitHub release builds the packages and pushes them to NuGet.
 
-```bash
-dotnet restore src/Serilog.Sinks.SentrySDK.sln
-dotnet format src/Serilog.Sinks.SentrySDK.sln
-```
+## What it sends, and what to watch
 
-### README.md · Code formatting (dotnet format)
+| Setting or data | Default | What to know |
+| --- | --- | --- |
+| `dsn` | Required | The sink refuses to start without it. Keep it out of the repository |
+| `sendDefaultPii` | `true` | Lets the SDK include personal information. Turn it off unless you need it |
+| `isEnvironmentUser` | `true` | Reports the operating system user name |
+| `debug` | `true` | The SDK writes its own diagnostic messages |
+| `enableTracing` | `true` | Every log creates a transaction, at a sample rate of 1.0 |
+| Network | Outbound HTTPS | To the Sentry server named by the DSN |
 
-```bash
-dotnet format src/Serilog.Sinks.SentrySDK.sln --verify-no-changes
-```
+The sink calls `SentrySdk.Init` itself. Do not also initialize the SDK elsewhere in the same process.
 
+## Limits
 
-## Features and components
+These come from reading the code, not from a run against Sentry.
 
-- **Sink and SDK boundary** — SentrySink.cs defines an SDK wrapper interface with capture-message, capture-exception and transaction methods. The wrapper delegates to SentrySdk. This boundary gives tests a substitute for the external SDK calls.
-- **Application context** — The source tree separates the sink package from ASP.NET Core integration and tests. Request and user factories adapt HTTP context. Logging configuration and request enrichment therefore have different responsibilities.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- Application log event → Serilog pipeline
-- Serilog pipeline → Sentry sink and context
-- Sentry sink and context → SDK wrapper
-- SDK wrapper → Sentry SDK
-
-```mermaid
-flowchart LR
-  n0["Application log event"]
-  n1["Serilog pipeline"]
-  n2["Sentry sink and context"]
-  n3["SDK wrapper"]
-  n4["Sentry SDK"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
-```
-
-**One path through the code:** Follow an exception-bearing log through the sink and compare it with a message-only event. The wrapper exposes separate capture operations, so a useful test checks the chosen operation and its event data, not only that a call occurred.
-
-## Constraints and checks
-
-Request context can contain personal data. Review enrichment and filtering before forwarding it; package presence alone does not establish a privacy policy.
-
-## Files to read
-
-- [src/Serilog.Sinks.SentrySDK/SentrySink.cs](https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/blob/main/src/Serilog.Sinks.SentrySDK/SentrySink.cs)
-- [src/Serilog.Sinks.SentrySDK/AspNetCoreSentryRequestFactory.cs](https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/blob/main/src/Serilog.Sinks.SentrySDK/AspNetCoreSentryRequestFactory.cs)
-- [src/Serilog.Sinks.SentrySDK/SentrySinkExtensions.cs](https://github.com/antoinebou12/Serilog.Sinks.SentrySDK/blob/main/src/Serilog.Sinks.SentrySDK/SentrySinkExtensions.cs)
+- With tracing on, each event gets a fingerprint made of the template and the new span's id. The id is different every time, so Sentry would treat repeats of one error as separate issues. Turning tracing off avoids it.
+- A transaction per log line uses up performance quota quickly on a busy service.
+- The ASP.NET middleware attaches the request as a property named `SinkHttpContext`. The sink has no code that reads it back into Sentry's request and user fields, although factory classes for that exist.
+- Without the `HttpContextDestructingPolicy`, Serilog would copy the request's public properties, headers and cookies included, into that property. Check what reaches Sentry before you use it with real users.
 
 

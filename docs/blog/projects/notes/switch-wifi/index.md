@@ -1,126 +1,135 @@
-# switch-wifi: Separating network measurements from the UI
+# switch-wifi: check and benchmark a Switch's connection
 
-> switch-wifi is a Switch network dashboard with a Borealis interface. It separates portable metric calculations from the console application so that host…
+> A homebrew app that shows a Nintendo Switch's Wi-Fi state, measures latency and speed over HTTPS, and says when a number is not available.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/switch-wifi/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/switch-wifi/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/switch-wifi
-- License: MIT
-- Inspected revision: 8ff883f6925c37b14b9683f8b933a9403654d08d
+- Created: 2026-08-09. Last activity: 2026-08-10
+- Commits: 14. Stars: 0. License: MIT
+- Languages: C++ 87%, CMake 8%, Python 5%
 
-## Summary
 
-switch-wifi is a Switch network dashboard with a Borealis interface. It separates portable metric calculations from the console application so that host tests can exercise the core without requiring the Switch toolchain.
 
-**Why it exists:** Native C++ network configuration tool interfacing directly with Switch horizon OS wlan services.
+## Why is my download slow?
 
-**Best fit:** Fast headless Wi-Fi network credential provisioning on Switch.
+The Switch says little about its own network: a few signal bars and a short test. If you move your router, change a channel or add a mesh point, you want to know whether it helped. switch-wifi gives the console a small instrument panel for that.
 
-## Use cases
+It has five tabs: Connection (link type, network name, addresses, signal), Wi-Fi (saved networks and allowed channels), Benchmark, Bluetooth and About, which can save a text report.
 
-Nintendo Switch homebrew app that shows Wi-Fi state, benchmarks the HTTPS path and reads Bluetooth status.
+## An honest number or none
 
-- **Check the Wi-Fi link** (Switch owner, Horizon NIFM / BTM): The Dashboard tab reads link type, SSID, IPv4, gateway, DNS and 0-3 signal bars from NIFM through NetworkService, with RSSI from legacy wlan:inf only where firmware exposes it.
-- **Benchmark the connection** (Switch owner, HTTPS speed server): SpeedTestEngine runs 8 HTTPS latency probes, then a 25 MiB download and a 10 MiB zero-filled upload with libcurl against speed.cloudflare.com by default, reporting median, P95 and jitter.
-- **Review saved networks** (Switch owner, Horizon NIFM / BTM): The Networks tab lists basic saved-profile metadata and Horizon's allowed channels, with channel-overlap math from core/metrics; credentials are never read for display.
-- **Scan Bluetooth state** (Switch owner, Horizon NIFM / BTM): BluetoothService reads BTM radio state and device counts, and runs a bounded passive BLE scan that returns at most ten unique addresses.
-- **Export a diagnostics report** (Switch owner): The About tab writes sdmc:/switch-wifi-diagnostics.txt with the app version, compatibility target, network details and Bluetooth counts, without credentials.
+The design rule is that every figure says where it comes from, and a figure the console cannot provide is shown as unavailable.
 
-### Scenario: Compare two router channels on a Switch
+| You see | It comes from | What it means |
+| --- | --- | --- |
+| Signal bars | The console's network service | Its own 0 to 3 estimate |
+| Signal in dBm | An older radio service | Only on firmware that still offers it |
+| Latency and speed | HTTPS transfers with libcurl | The whole path to a server, not the radio alone |
+| Radio noise, signal-to-noise | Nothing verified | Shown as unavailable |
+| Nearby networks | Not decoded yet | The math exists, the scan does not |
 
-1. Build build-switch/switch-wifi.nro in the devkitpro/devkita64 container and check it with python3 scripts/verify_nro.py.
-2. Copy the NRO to the SD card and launch it from the homebrew menu.
-3. Open the Dashboard tab to confirm the Switch is on Wi-Fi and note the signal bars.
-4. Run the Benchmark tab and read median latency, P95, jitter, download and upload speed.
-5. Change the router channel, run the benchmark again and compare the history graphs.
-6. Export sdmc:/switch-wifi-diagnostics.txt from the About tab to keep the result.
+A result of 200 Mbps therefore means that 200 Mbps arrived through your router, your provider and the server. To judge only the Wi-Fi, the documentation suggests testing against a server wired to your own network.
 
-## Languages (GitHub Linguist bytes)
+## What one benchmark does
 
-| Language | % |
-| --- | ---: |
-| C++ | 86.58 |
-| CMake | 8.31 |
-| Python | 5.11 |
+**Running a benchmark**
 
-## Getting started (repository commands, not run here)
+```text
+actors: You | Benchmark tab | Test engine | Speed server
+You -> Benchmark tab: Start
+Benchmark tab -> Test engine: Runs in a background task
+Test engine -> Speed server: 8 empty requests, one at a time
+Speed server --> Test engine: First byte of each answer
+Test engine -> Speed server: Download 25 MB
+Speed server --> Test engine: Data, counted and thrown away
+Test engine -> Speed server: Upload 10 MB of zeros
+Test engine --> Benchmark tab: Latency, jitter, speeds
+Benchmark tab --> You: Numbers and history graphs
+```
 
-### README.md · Recommended: official devkitPro container
+The default server is Cloudflare's speed test. It sees your public address, as any website does. Nothing from your SD card is uploaded; the upload is a block of zeros made in memory. The addresses are settings in the code, so using your own server means rebuilding.
+
+## Eight samples, three different stories
+
+One measurement lies easily. Suppose the eight round trips take 20, 22, 21, 60, 23, 22, 21 and 22 ms. The average is about 26 ms, pulled up by one bad probe. The median is 22 ms, which is what you usually get. The 95th percentile is about 47 ms: how bad the slow end is. Jitter, the average change from one probe to the next, is about 12 ms.
+
+[include/switch_wifi/core/metrics.hpp](https://github.com/antoinebou12/switch-wifi/blob/8ff883f6925c37b14b9683f8b933a9403654d08d/include/switch_wifi/core/metrics.hpp#L187-L213)
+
+```cpp
+inline double percentile(std::vector<double> values, double p) {
+    if (values.empty()) return 0.0;
+    std::sort(values.begin(), values.end());
+    const double clamped = std::max(0.0, std::min(1.0, p));
+    const double index = clamped * static_cast<double>(values.size() - 1);
+    const auto lower = static_cast<std::size_t>(std::floor(index));
+    const auto upper = static_cast<std::size_t>(std::ceil(index));
+    if (lower == upper) return values[lower];
+    const double fraction = index - static_cast<double>(lower);
+    return values[lower] + (values[upper] - values[lower]) * fraction;
+}
+
+inline LatencyStats summarizeLatencySamples(const std::vector<double>& samples) {
+    LatencyStats stats;
+    if (samples.empty()) return stats;
+    stats.samples = samples.size();
+    stats.minimumMs = *std::min_element(samples.begin(), samples.end());
+    stats.averageMs = std::accumulate(samples.begin(), samples.end(), 0.0) / static_cast<double>(samples.size());
+    stats.medianMs = percentile(samples, 0.5);
+    stats.p95Ms = percentile(samples, 0.95);
+    if (samples.size() > 1) {
+        double deltaSum = 0.0;
+        for (std::size_t i = 1; i < samples.size(); ++i) deltaSum += std::abs(samples[i] - samples[i - 1]);
+        stats.jitterMs = deltaSum / static_cast<double>(samples.size() - 1);
+    }
+    return stats;
+}
+```
+
+- Lines 3: Sort a copy, so the caller's order stays intact.
+- Lines 5-10: A percentile often falls between two samples, so it blends the two neighbours.
+- Lines 18-20: Median is the 50th percentile, P95 the 95th.
+- Lines 21-25: Jitter walks the samples in the order they arrived, not sorted, and averages the jumps.
+
+This file needs nothing from the console, so it is tested on an ordinary computer, including a run with memory and undefined-behaviour checkers.
+
+## The layers
+
+*Diagram: The screens never call the console directly. The calculations in the core have no console code at all.*
+
+Keeping the console services behind a small layer pays off when firmware changes. Where a data structure from the system is not understood, the project does not guess its fields. That is why the nearby network scan is left for later.
+
+The Bluetooth tab follows the same rule. It shows the radio state and how many devices are connected or known, on firmware that reports it. A scan runs only when you ask, lasts a limited time and returns at most ten addresses, because the rest of each advertisement is not decoded.
+
+## Run it and build it
+
+On a Switch that already runs homebrew, copy `switch-wifi.nro` from a release to your SD card and open it from the Homebrew Menu. Start it with full memory access for steadier results, and keep the console in the same spot between runs.
+
+To build it, the README uses the official devkitPro container. I did not run these commands.
 
 ```bash
 git clone --recursive https://github.com/antoinebou12/switch-wifi.git
 cd switch-wifi
+docker run --rm -v "$PWD:/work" -w /work devkitpro/devkita64:latest bash -lc \
+  'cmake -S . -B build-switch -DPLATFORM_SWITCH=ON -DUSE_GLFW=ON -DCMAKE_BUILD_TYPE=Release && cmake --build build-switch --target switch-wifi.nro --parallel'
 ```
 
-### README.md · Recommended: official devkitPro container
+The automated builds also compile against the newest development version of libnx, the console library, to catch breakage early. Compiling is not the same as testing on a console, and the compatibility notes keep the two apart.
 
-```bash
-docker run --rm \
-  -v "$PWD:/work" -w /work \
-  devkitpro/devkita64:latest \
-  bash -lc 'cmake -S . -B build-switch \
-    -DPLATFORM_SWITCH=ON \
-    -DUSE_GLFW=ON \
-    -DCMAKE_BUILD_TYPE=Release && \
-    cmake --build build-switch --target switch-wifi.nro --parallel'
-```
+## Access it needs
 
-### README.md · Recommended: official devkitPro container
+| It reads | What to know |
+| --- | --- |
+| Network status and addresses | Shown on screen |
+| Saved network names and security types | Passwords are never shown or exported |
+| Bluetooth status and nearby devices | The scan only listens; it does not pair or disconnect anything |
+| SD card | The report is saved as `switch-wifi-diagnostics.txt` |
 
-```bash
-python3 scripts/verify_nro.py build-switch/switch-wifi.nro
-```
-
-### README.md · Native devkitPro installation
-
-```bash
-cmake -S . -B build-switch -DPLATFORM_SWITCH=ON -DUSE_GLFW=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build-switch --target switch-wifi.nro --parallel
-```
-
-
-## Features and components
-
-- **Portable metric core** — CMake creates switch_wifi_core from src/core/metrics.cpp. Host test targets link this library separately from Borealis. Tests cover metrics, history and benchmark behavior, with optional sanitizers.
-- **Console integration** — The application target collects the src modules and links Borealis, libnx platform libraries and libcurl. Network activity and the UI therefore depend on platform services, while the numeric core can stay independent.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- Network samples → Portable metrics core
-- Portable metrics core → History and benchmark results
-- History and benchmark results → Borealis dashboard
-- Host unit tests → Portable metrics core
-
-```mermaid
-flowchart LR
-  n0["Network samples"]
-  n1["Portable metrics core"]
-  n2["History and benchmark results"]
-  n3["Borealis dashboard"]
-  n4["Host unit tests"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n4 --> n1
-```
-
-**One path through the code:** Start with the core library target and its tests, then inspect the network module feeding its samples. An HTTPS throughput measurement includes the chosen remote server and network path; it is not a direct reading of Wi-Fi radio capacity.
-
-## Constraints and checks
-
-Unavailable radio values should remain unavailable, not appear as zero. Build configuration does not prove support or accuracy on every firmware.
-
-## Files to read
-
-- [CMakeLists.txt](https://github.com/antoinebou12/switch-wifi/blob/main/CMakeLists.txt)
-- [src/core/metrics.cpp](https://github.com/antoinebou12/switch-wifi/blob/main/src/core/metrics.cpp)
-- [src/main.cpp](https://github.com/antoinebou12/switch-wifi/blob/main/src/main.cpp)
+The report contains your network name and addresses. Read it before you send it to anyone.
 
 

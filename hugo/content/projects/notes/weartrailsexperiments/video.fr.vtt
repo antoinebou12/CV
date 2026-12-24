@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script a111c0223b516601
+
+00:00:00.500 --> 00:00:02.222
+Voir où un objet use le sol
+
+00:00:03.492 --> 00:00:07.429
+Une boîte qu'on pousse sur un plancher laisse une marque seulement là où elle a vraiment touché.
+
+00:00:07.749 --> 00:00:13.051
+Ces expériences dans le navigateur calculent la marque à partir du contact, sans que personne ait à la peindre.
+
+00:00:14.321 --> 00:00:18.673
+Un moteur physique laisse tomber un objet au sol, et la page repère la zone qui touche.
+
+00:00:18.993 --> 00:00:23.346
+Le frottement et la vitesse y donnent une quantité d'usure, inscrite dans une carte du sol.
+
+00:00:24.616 --> 00:00:29.718
+Faites glisser un cube, un palet, un cône ou votre propre modèle 3D, et changez le frottement.
+
+00:00:30.038 --> 00:00:34.965
+Suivez huit petites vues, de la vitesse de contact à l'usure accumulée, une image à la fois.
+
+00:00:35.285 --> 00:00:38.334
+Quand la trace devient intéressante, exportez-la en image.
+
+00:00:39.604 --> 00:00:45.195
+Ce sont des prototypes de recherche. Le plancher est virtuel, vous pouvez l'abîmer sans remords.

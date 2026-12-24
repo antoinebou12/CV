@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 5fa0ff9bc467b62f
+
+00:00:00.500 --> 00:00:02.432
+Questionnez les données ouvertes du Québec
+
+00:00:03.702 --> 00:00:06.925
+Combien d'arbres publics y a-t-il dans chaque arrondissement de Montréal ?
+
+00:00:07.245 --> 00:00:14.889
+La réponse est publique, cachée derrière un catalogue et un tableau aux colonnes obscures, et ce serveur permet à votre assistant IA d'aller compter pour vous.
+
+00:00:16.159 --> 00:00:21.754
+Votre assistant appelle le serveur, qui sait fouiller les portails de Données Québec et de Montréal et interroger leurs tableaux.
+
+00:00:22.074 --> 00:00:26.488
+Pour la géographie, il passe aussi par les services de cartes et le géocodeur du Québec.
+
+00:00:27.758 --> 00:00:31.762
+Cherchez un sujet dans l'un ou l'autre catalogue, sans apprendre comment il est rangé.
+
+00:00:32.082 --> 00:00:35.683
+Demandez un total par arrondissement, et l'assistant écrit la requête.
+
+00:00:36.003 --> 00:00:40.128
+Transformez une adresse en coordonnées, ou obtenez l'image d'une couche sur la carte.
+
+00:00:41.398 --> 00:00:48.046
+C'est un fork, et le projet d'origine garde son crédit. Les données sont publiques, alors vous pouvez toujours recompter.

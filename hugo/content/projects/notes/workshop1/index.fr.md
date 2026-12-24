@@ -1,61 +1,134 @@
 ---
-title: "Workshop1 : des notebooks pour apprendre Python"
+title: "Workshop1 : de la première ligne de Python au graphique boursier"
 date: 2026-10-24T12:00:00-04:00
-description: "Workshop1 est une série de notebooks d’AlgoETS qui va des bases de Python et des API à pandas, aux graphiques et à un exercice d’EMA."
+lastmod: 2026-12-23
+description: "Neuf notebooks Jupyter d'AlgoÉTS en français, pour débuter en Python et aller jusqu'aux API, à pandas et aux graphiques de cours boursiers."
 translationKey: repository-note-workshop1
 repository_note: "Workshop1"
+docs: true
+mermaid: true
 ---
 
-# Workshop1
+## Un atelier où chaque idée sert à quelque chose
 
-Workshop1 est un atelier Python d'[AlgoÉTS](https://github.com/AlgoETS) construit autour de notebooks. La progression part de l'installation, passe par les appels API, pandas et la visualisation, puis se termine par un exercice d'EMA sur le cours d'Apple. Les faits ci-dessous viennent du dépôt, lu pour l'[article associé]({{< ref "/posts/algoets-python-workshop/index.fr.md" >}}).
+Apprendre Python à coups de listes de règles est ennuyant. Cet atelier d'[AlgoÉTS](https://github.com/AlgoETS) donne un travail à chaque nouvelle idée : une requête web devient un tableau, le tableau gagne une colonne de moyennes, la colonne devient une courbe. Les notebooks sont en français et s'adressent aux gens qui débutent en Python, surtout ceux que les marchés intriguent. L'histoire du club est racontée dans [cet article]({{< ref "/posts/algoets-markets-first-competition/index.fr.md" >}}).
 
-## Aperçu
+Un notebook est un document où le texte et le code exécutable alternent. On lance un bloc, on regarde le résultat, on change un nombre et on relance.
 
-**Pourquoi il existe.** Un atelier d'initiation où chaque notion a une suite : une requête devient un tableau, le tableau devient un graphique.
+## Le parcours à travers les dossiers
 
-**Cas d'usage.** Premier contact avec Python pour des étudiants en finance, avant de passer à une expérience par lots comme [BatchBacktesting]({{< ref "/projects/notes/batchbacktesting/index.fr.md" >}}).
+| Dossier | Notebooks | Ce qu'on pratique |
+| --- | --- | --- |
+| `0.0-install` | 2 | Environnements virtuels, Anaconda, Jupyter dans le nuage |
+| `1.0-basic` | 2 | Variables, boucles, classes, puis générateurs, décorateurs, tests, asynchrone, moissonnage web, SQLite |
+| `2.0-api` | 1 | Authentification, `requests` et `httpx`, services de données boursières, WebSockets |
+| `3.0-data` | 1 | DataFrames pandas, nettoyage, indicateurs techniques, un coup d'œil à Polars |
+| `4.0-visualisation` | 2 | Matplotlib, Seaborn, Plotly et graphiques en chandeliers |
+| `5.0-project` | 1 | Moyennes mobiles exponentielles du cours d'Apple |
 
-## Démarrage
+Chaque notebook a une copie Markdown à côté, lisible sur GitHub sans rien exécuter.
 
-- Ouvrir le premier notebook dans Colab : [1.1_python_basic.ipynb](https://colab.research.google.com/github/AlgoETS/Workshop1/blob/main/1.0-basic/1.1_python_basic.ipynb) (lien du README).
-- Ou cloner le dépôt et lancer Jupyter en local ; les notebooks d'installation couvrent l'environnement.
+{{< diagram "path" "Chaque dossier passe quelque chose au suivant. Le projet final les réutilise presque tous." >}}
 
-La disponibilité des API, les clés et les versions de paquets peuvent avoir changé depuis l'atelier. Les notebooks sont du matériel pédagogique à examiner et adapter.
+## Le projet final en une image
 
-## Fonctions et composants
+{{< sequence title="Tracer des moyennes mobiles" >}}
+actors: Vous | Notebook | API boursière | Fichier CSV
+Vous -> Notebook: Lance les premières cellules
+Notebook -> API boursière: Demande l'historique du cours d'Apple
+API boursière --> Notebook: JSON, ou une erreur
+Notebook -> Fichier CSV: En cas d'erreur, lit les prix sauvegardés
+Notebook -> Notebook: Trie les lignes par date
+Notebook -> Notebook: Ajoute une colonne par moyenne
+Notebook --> Vous: Trace le prix et les moyennes
+Vous -> Notebook: Change une période et relance
+{{< /sequence >}}
 
-Neuf notebooks Jupyter répartis dans six dossiers numérotés :
+Le fichier CSV sauvegardé fait survivre la leçon : sans clé, avec une clé expirée ou un service modifié, il reste des données.
 
-| Étape | Notebooks |
-| --- | --- |
-| Environnement et infonuagique | 2 |
-| Bases et notions avancées de Python | 2 |
-| Lecture de réponses d'API | 1 |
-| Nettoyage et exploration avec pandas | 1 |
-| Visualisation | 2 |
-| Projet final | 1 — [`5.1_project_ema.ipynb`](https://github.com/AlgoETS/Workshop1/blob/main/5.0-project/5.1_project_ema.ipynb) trace les cours de clôture d'Apple avec des EMA de 12, 26, 50, 100 et 200 jours |
+## Ce qu'une moyenne mobile retient
 
-Ce sont des décomptes du matériel versionné, pas des statistiques de participation.
+Une moyenne mobile exponentielle (EMA) est une moyenne courante qui fait davantage confiance aux jours récents. Avec une période de 20, chaque nouveau prix pèse 2 / 21, soit environ 0,095, et la moyenne précédente garde le reste. Si la moyenne valait 100 et que la clôture du jour est 110, la nouvelle moyenne vaut environ 100,95. Elle avance vers le prix, lentement. Avec une période de 200, encore plus lentement.
 
-## Architecture
+Le projet trace les moyennes de 9, 12, 20, 26, 50, 100 et 200 jours pour qu'on voie ce retard. Un croisement de deux courbes ne prouve pas qu'une transaction rapporterait de l'argent.
 
-```mermaid
-flowchart TD
-  S["Notebooks d'environnement et d'infonuagique"] --> P["Bases et notions avancées de Python"]
-  P --> A["Lire des réponses d'API"]
-  A --> D["Nettoyer et explorer avec pandas"]
-  D --> V["Visualiser les données"]
-  V --> E["Cours d'Apple et projet EMA"]
+## Des indicateurs en quelques lignes
+
+Le notebook de visualisation calcule deux indicateurs classiques sur huit prix inventés. C'est assez petit pour vérifier à la main.
+
+{{< walk lang="python" file="4.0-visualisation/4.2_visualisation_analyse.md" url="https://github.com/AlgoETS/Workshop1/blob/7858d0e73ce4bee9bff9d6cf455118b8a6cef5f1/4.0-visualisation/4.2_visualisation_analyse.md#L164-L190" >}}
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Sample data
+donnees = pd.DataFrame({'Clôture': [100, 110, 105, 115, 120, 130, 125, 135]})
+
+# Calculate RSI (simplified)
+delta = donnees['Clôture'].diff(1)
+gain = (delta.where(delta > 0, 0)).rolling(window=3, min_periods=1).mean()
+loss = (-delta.where(delta < 0, 0)).rolling(window=3, min_periods=1).mean()
+rs = gain / loss
+donnees['RSI'] = 100 - (100 / (1 + rs))
+
+# Calculate MACD (simplified)
+donnees['EMA_12'] = donnees['Clôture'].ewm(span=12, adjust=False).mean()
+donnees['EMA_26'] = donnees['Clôture'].ewm(span=26, adjust=False).mean()
+donnees['MACD'] = donnees['EMA_12'] - donnees['EMA_26']
+
+# Plotting
+plt.subplot(2, 1, 1)
+plt.plot(donnees['Clôture'], label='Prix')
+plt.legend()
+
+plt.subplot(2, 1, 2)
+plt.plot(donnees['RSI'], label='RSI')
+plt.plot(donnees['MACD'], label='MACD')
+plt.legend()
+===
+4-5 | Huit prix de clôture écrits à la main, pour que le résultat ne change jamais.
+8 | La variation de chaque jour par rapport à la veille.
+9-10 | Moyenne des hausses et des baisses sur les 3 derniers jours.
+11-12 | Le RSI ramène le rapport des hausses aux baisses entre 0 et 100.
+15-17 | Le MACD est l'écart entre une moyenne rapide et une moyenne lente.
+20-27 | Le prix en haut, les deux indicateurs en bas.
+{{< /walk >}}
+
+Avec seulement huit prix, une moyenne sur 26 jours enseigne surtout la formule, pas le marché.
+
+## Lancer les notebooks
+
+On peut ouvrir le [notebook des bases de Python dans Colab](https://colab.research.google.com/github/AlgoETS/Workshop1/blob/main/1.0-basic/1.1_python_basic.ipynb) sans rien installer. Pour travailler sur sa machine, le README donne ces commandes, que je n'ai pas relancées pour cette page :
+
+```bash
+git clone https://github.com/AlgoETS/Workshop1.git
+cd Workshop1
+pip install -r requirements.txt
+jupyter notebook
 ```
 
-## Limites et points à vérifier
+Il demande Python 3.10 ou plus récent.
 
-- L'exercice final relie une requête, des données tabulaires, des colonnes d'indicateurs et un graphique annoté. Il n'établit pas qu'un croisement soit rentable.
-- Vérifications utiles en classe : dates ordonnées, traitement volontaire des valeurs manquantes, pourquoi une EMA plus longue réagit plus lentement, et si toutes les courbes utilisent les mêmes observations.
+## Clés, réseau et précautions
 
-## Liens
+| Certaines cellules demandent | Pour |
+| --- | --- |
+| Internet | Tous les appels à un service web |
+| Une clé Financial Modeling Prep | L'historique des prix et les chiffres des entreprises |
+| Des clés Finnhub ou Binance | Les exemples d'API |
+| L'accès au disque | De petits fichiers texte, SQLite et CSV écrits par les exemples |
 
-- [Dépôt](https://github.com/AlgoETS/Workshop1)
-- [Notebook de bases Python](https://github.com/AlgoETS/Workshop1/blob/main/1.0-basic/1.1_python_basic.ipynb)
+Mettez vos clés à la place des valeurs d'exemple dans votre propre copie et n'en envoyez jamais une vraie dans Git. Une clé Binance peut permettre de passer des ordres ; pour apprendre, créez-la en lecture seule.
+
+## Aspérités connues {#limits}
+
+- Le notebook du projet cherche son fichier de secours à `./5.0-project/apple_stock_data.csv`. Jupyter démarre habituellement un notebook dans son propre dossier, où ce chemin n'existe pas. Gardez seulement le nom du fichier.
+- Certains exemples utilisent des adresses fictives comme `api.exemple.com`, qui ne répondront pas.
+- Les versions de `requirements.txt` ne sont pas fixées et les services boursiers changent. Des cellules plus anciennes peuvent demander une mise à jour.
+- Dans la copie Markdown de l'exemple d'indicateurs, il manque une parenthèse à la dernière cellule.
+- Les notebooks n'ont pas de tests automatisés.
+
+## Sources {#sources}
+
+- [README](https://github.com/AlgoETS/Workshop1/blob/main/README.md)
 - [Notebook du projet EMA](https://github.com/AlgoETS/Workshop1/blob/main/5.0-project/5.1_project_ema.ipynb)
+- [`requirements.txt`](https://github.com/AlgoETS/Workshop1/blob/main/requirements.txt)

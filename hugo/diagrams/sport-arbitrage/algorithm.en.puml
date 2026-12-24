@@ -1,0 +1,17 @@
+start
+:Read the odds and the total stake;
+:Build the two cross-site pairs\n(three odds each if there is a draw);
+repeat
+  :S = sum of 1 / odds;
+  if (S < 1?) then (yes)
+    :stake = total x (1 / odds) / S;
+    :payout = stake x odds;
+    :Show a result card;
+  else (no)
+  endif
+repeat while (another combination?) is (yes) not (no)
+if (any card?) then (no)
+  :Show "No Arbitrage Opportunities Found";
+else (yes)
+endif
+stop

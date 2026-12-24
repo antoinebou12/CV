@@ -1,67 +1,68 @@
 {
-  "title": "A bench to wear materials down",
+  "title": "A machine that scratches the same way twice",
   "lines": [
     {
       "speaker": "A",
-      "text": "To study how a surface wears, you first have to wear one out, the same way every time. That takes a machine, and this repository holds the parts for it."
+      "text": "Take ten samples and some sandpaper, and rub each one by hand. Congratulations, you now have ten different results."
     },
     {
       "speaker": "B",
-      "text": "So it's a machine for scuffing things on purpose?"
+      "text": "My arm has moods."
     },
     {
       "speaker": "A",
-      "text": "Pretty much. WearMachine collects the parts of the abrasion bench used in Antoine's master's research at ÉTS on wear in texture space. A sample slides on a rail under a chosen load, then it's scanned with a GelSight sensor."
+      "text": "Everyone's does. And if you want to measure wear, you need the same pressure, the same speed and the same distance every time. So Antoine has a bench that does the rubbing, for his master's research."
     },
     {
       "speaker": "B",
-      "text": "And the repository is the blueprint?"
+      "text": "What's it made of?"
     },
     {
       "speaker": "A",
-      "text": "The custom fixtures, yes: STEP files you can edit, STL files ready to print, DXF outlines for flat cutting, and drawing sheets. It's published under ETSim for anyone who wants to rebuild or adapt the rig, to evaluate wear, study friction or check simulations against measurements."
+      "text": "A motor turns a threaded rod, the kind you find in 3D printers. The rod drags a weighted carriage back and forth over sandpaper. An Arduino sends the motor tiny pulses and counts them, and that's how it knows the distance."
     },
     {
       "speaker": "B",
-      "text": "What are the parts?"
+      "text": "How tiny?"
     },
     {
       "speaker": "A",
-      "text": "Three families. The rail family has the rails, the end pieces, a pusher and a bracket for a stepper motor. The weight family has holders for ten, twenty, fifty, a hundred, two hundred, five hundred and a thousand grams. And the GelSight family has holders that keep a sample under the sensor."
+      "text": "With the settings on the page, 250 pulses for one millimetre."
     },
     {
       "speaker": "B",
-      "text": "Why so many weights?"
+      "text": "And if I ask for a distance that doesn't fit a whole number of trips?"
     },
     {
       "speaker": "A",
-      "text": "Each holder sets the normal load on a sample, so a test is repeatable. Pick the weight, slide the sample, scan it, and compare."
+      "text": "It does the full trips, then a shorter one for what's left, and ends where it started. Ask for 450 millimetres with a 100 millimetre stroke: two full round trips, then 25 millimetres out and 25 back."
     },
     {
       "speaker": "B",
-      "text": "Can I see what it looks like?"
+      "text": "Tidy. When do you look at the damage?"
     },
     {
       "speaker": "A",
-      "text": "The page has a 3D viewer you can orbit and zoom, with the rail parts in blue, the weight holders in orange and the sample holders in green. There are also drawings, including an assembly sheet dated March 2025 showing two rails and a crossbar with five sample holes of increasing size."
+      "text": "After each step. The sample goes under a GelSight sensor, which records the relief. In the end you have a series of maps of the same patch, more and more worn."
     },
     {
       "speaker": "B",
-      "text": "And the samples that come out of it?"
+      "text": "Could I build one?"
     },
     {
       "speaker": "A",
-      "text": "Surfaces measured with this kind of test are published in another project, WearSurfacesDatasets, with loads from ten to two hundred grams. So the bench makes the wear, and the dataset keeps the scans."
+      "text": "The files are there: parts to print, outlines to cut, the program, a setup guide in French. The sensor is a commercial product, so that one isn't something you print. And keep your fingers away from the carriage."
     },
     {
       "speaker": "B",
-      "text": "How would I start?"
+      "text": "Noted. My fingers have moods too."
     },
     {
       "speaker": "A",
-      "text": "There's nothing to run. Open the STEP files in a CAD tool to change dimensions, slice the STL files to print them, or use the DXF files for laser cutting. The written page has the full parts table and the drawings."
+      "text": "On the page, you can turn the parts around in 3D."
     }
   ],
-  "audio_hash": "7fbe87c12e99ce9e",
-  "duration_seconds": 130
+  "audio_hash": "fd803c74d5da29ea",
+  "duration_seconds": 98,
+  "source_hash": "c75321369c349b67"
 }

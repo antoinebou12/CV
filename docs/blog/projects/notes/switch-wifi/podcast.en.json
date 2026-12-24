@@ -1,40 +1,68 @@
 {
-  "title": "A network dashboard for the Switch",
+  "title": "Did moving the router help?",
   "lines": [
     {
       "speaker": "A",
-      "text": "How good is the Wi-Fi on your Nintendo Switch? There's a dashboard for that."
+      "text": "You moved the router to the other side of the living room. The Switch still shows the same little signal bars. Did it help?"
     },
     {
       "speaker": "B",
-      "text": "That's switch-wifi, a network dashboard with an interface built on Borealis."
+      "text": "I'd say yes, because I carried the router."
     },
     {
       "speaker": "A",
-      "text": "What's clever about the design?"
+      "text": "Antoine wanted a better answer than that. switch-wifi is a homebrew app that gives the console a small instrument panel: the connection, the saved networks, and a benchmark."
     },
     {
       "speaker": "B",
-      "text": "The metric calculations are portable code, kept apart from the console application."
+      "text": "What does the benchmark do?"
     },
     {
       "speaker": "A",
-      "text": "Why does that matter?"
+      "text": "It sends eight tiny requests, one at a time, and times each answer. Then it downloads some data and uploads a block of zeros."
     },
     {
       "speaker": "B",
-      "text": "Because you can test the core on a regular computer, without the whole Switch toolchain. Fast checks, same logic."
+      "text": "Why eight? Isn't one enough?"
     },
     {
       "speaker": "A",
-      "text": "And the console side?"
+      "text": "One can fool you. Say seven answers take around 22 milliseconds, and one takes 60. The average climbs to about 26, but the median stays at 22, and that's what you usually get."
     },
     {
       "speaker": "B",
-      "text": "It's native C plus plus, built with CMake, and talks to the Switch's wlan services. The full write-up has the layout."
+      "text": "So the odd one out doesn't get to tell the whole story."
+    },
+    {
+      "speaker": "A",
+      "text": "It still counts, just elsewhere. The app also reports the slow end, and the jitter, which is how much the time jumps from one request to the next."
+    },
+    {
+      "speaker": "B",
+      "text": "And if the console can't measure something?"
+    },
+    {
+      "speaker": "A",
+      "text": "It says so. That's the rule of the project. Radio noise, for example, is marked unavailable, because nothing verified provides it."
+    },
+    {
+      "speaker": "B",
+      "text": "I respect an app that says \"I don't know\"."
+    },
+    {
+      "speaker": "A",
+      "text": "One thing to remember: the speed covers the whole trip, through your router and your provider to the server. To judge only the Wi-Fi, test against a machine wired to your own network."
+    },
+    {
+      "speaker": "B",
+      "text": "And do my passwords show up anywhere?"
+    },
+    {
+      "speaker": "A",
+      "text": "Never, not on screen and not in the report. The page says where each number comes from."
     }
   ],
-  "audio_hash": "5cd9e876fd943eea",
-  "duration_seconds": 37,
-  "source_hash": "f068078e01ad6ffc"
+  "audio_hash": "1d7d991efd3b1f31",
+  "duration_seconds": 93,
+  "source_hash": "6fd3a2b375fcd7ea"
 }

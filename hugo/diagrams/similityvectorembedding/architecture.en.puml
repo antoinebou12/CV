@@ -1,0 +1,18 @@
+left to right direction
+file "movies.json" as json
+component "Notebooks" as nb
+component "Sentence\nTransformers" as model
+database "PostgreSQL\npgvector, pg_trgm" as pg
+database "Qdrant" as qd
+database "Neo4j graph" as neo
+component "BM25 keywords" as bm
+component "Gradio page" as ui
+component "Ollama LLM" as llm
+json --> nb
+nb --> model : text
+nb --> pg : vectors
+nb --> qd : vectors
+nb --> neo : people, genres
+nb --> bm : words
+ui --> pg : search
+llm --> pg : SQL context

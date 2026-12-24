@@ -1,5 +1,11 @@
 # Repository architecture notes
 
+## Private projects and diagrams in articles
+
+A page in `hugo/content/projects/notes/` with `private: true` explains a project whose code is not public. It needs a `linkTitle`, both languages and a sequence diagram. It must not name or link the repository. List it under `private:` in `hugo/data/project_catalog.yaml`. `scripts/verify/check_project_docs.py` and `scripts/verify/repository-notes.test.mjs` check this.
+
+Articles can use the same `diagram`, `sequence` and `walk` shortcodes as the project pages. Put the source in `hugo/diagrams/<article folder>/article-<name>.<lang>.puml`, then run `python scripts/build/project_diagrams.py --only <article folder>`.
+
 ## Reader guides and diagram controls
 
 `hugo/data/repository_guides.json` holds the bilingual first task for each repository and selected project links. `repository_api_guides.json` holds reviewed API examples and error behaviour. Keep code-specific claims linked to the pinned analysis and distinguish a listed website from a working deployment. A fork's homepage may belong to its upstream project.
@@ -20,11 +26,7 @@ The explicit render option sends only the public, curated Mermaid topology to `h
 
 Related articles and legacy project pages link to their repository guides through the article index. Preserve their narrative, images and original URLs.
 
-Generated-page HTML validation allows explicit `role="list"`. The language and
-download lists have CSS `list-style: none`; the explicit role preserves list
-semantics in Safari and VoiceOver.
-
-The projects directory links every public repository in `hugo/data/github_inventory.json` to a bilingual local note under `hugo/content/projects/notes/`. Existing project pages retain their original URLs and content.
+Published projects are the folders of `hugo/content/projects/notes/`, each listed once in `hugo/data/project_catalog.yaml`. The data files below can hold more repositories than that.
 
 ## Automatic source documentation
 
@@ -74,11 +76,9 @@ uv run --python 3.13 scripts/build/repository_dossier.py --offline
 uv run --python 3.13 scripts/build/repository_dossier.py --repo uml-mcp
 ```
 
-Run it after `repository_docs.py`. It reads the cached, hash-checked snapshot and the GitDiagram export, then writes `hugo/data/repository_dossiers.json`. `repository-dossier.html` renders it on every project note under **Technical dossier / Dossier technique** with these sections: layers and modules, data flow, public interface, private interface, services and hosting, entities, business logic, database, external integrations, stack and dependencies, security and tests. Sections without evidence are omitted and listed once at the end.
+Run it after `repository_docs.py`. It reads the cached, hash-checked snapshot and the GitDiagram export, then writes `hugo/data/repository_dossiers.json`. The Markdown version of each project page uses it: layers and modules, data flow, interfaces, services and hosting, entities, database, integrations, dependencies, security and tests.
 
 The script also writes the Mermaid sources for five diagrams: the layered view, a sequence diagram of the GitDiagram calls in walk order, a route map grouped by path prefix, an entity class diagram whose arrows follow field types, and a system context diagram with callers on the left and dependencies on the right. Labels that the page translates are stored as `[en, fr]` pairs.
-
-To avoid repeating other sections, the dossier leaves out languages (language panel), Compose services when the Deployment table lists them, MCP tool chips when an MCP tool contract exists, and Docker base images under Stack. Notes that have a dossier also skip the type index and file map in the Reference section.
 
 Everything is pattern-based and read as text. Layers come from folder and file names, so they show where code sits and do not trace imports. Data flow only appears when GitDiagram has a path-checked export, because the Architecture section already draws the curated nodes. Security lists environment variable names only. Tighten a pattern in the script rather than hand-editing the JSON.
 
@@ -96,13 +96,13 @@ uv run --python 3.13 scripts/build/repository_uml.py --offline
 
 Run it after `repository_dossier.py`. It writes PlantUML for up to four diagrams per project (use cases, components and interfaces, deployment, CI pipeline activity) in English and French, sends each source to the public uml-mcp REST endpoint (`/generate_diagram`, which encodes it for Kroki), and only accepts an SVG URL on kroki.io. Scripts, event handlers, `foreignObject`, comments and the embedded PlantUML source are stripped before the file is stored under `hugo/static/repository-docs/<slug>/uml/`, named by a hash of its source, so unchanged diagrams are not requested again. `hugo/data/repository_uml.json` lists the files and their sources.
 
-Each diagram sits in the dossier section it explains. The component diagram replaces the Mermaid system context when both exist. `mermaid.html` inlines the SVG (ids prefixed, handlers removed again) into the same zoom, fit, fullscreen and export viewer as Mermaid; the `<img>` stays as the no-script fallback. PlantUML colours are fixed, so dark mode inverts them with a CSS filter.
+The project pages show only the curated diagram of `repository_notes.json`; these SVG files stay available under `/repository-docs/`.
 
 ## Curated architecture prose
 
 Edit the prose, components, diagram nodes and connections in `hugo/data/repository_notes.json`. Each bilingual pair stores English first and French second. Component entries contain English and French headings followed by English and French paragraphs. Source records retain the inspected file's GitHub blob hash and a readable file link. The hash records the review evidence; the branch link opens the current source and can change later.
 
-`repository-note.html` renders the article body. The shared `repository-diagram.html` partial builds Mermaid from explicit nodes and edges and provides a text alternative. Diagrams use the site palette, update when the reader changes theme, and retain their source when the renderer is unavailable. Diagram text is public; Mermaid is loaded from a versioned CDN.
+`hugo/layouts/projects/single.html` renders the page. The `repository-diagram.html` partial builds Mermaid from explicit nodes and edges and provides a text alternative. Diagrams use the site palette, update when the reader changes theme, and retain their source when the renderer is unavailable. Diagram text is public; Mermaid is loaded from a versioned CDN.
 
 Fork and archive labels come from the public inventory. Do not infer authorship, upstream acceptance, working hardware or performance from a repository's presence. Configuration repositories can describe a setup workflow instead of pretending to be an application.
 
@@ -114,7 +114,7 @@ After editing, build Hugo and run:
 node --test scripts/verify/repository-notes.test.mjs scripts/verify/blog-links.test.mjs
 ```
 
-The second file crawls the build for local `href`/`src` values that point at nothing. Links in French posts must resolve to the English-owned bundle files (the render hooks do this), and project links use Hugo's lowercase slugs.
+The second file checks that every link, anchor and old address of the build leads somewhere. Links in French posts must resolve to the English-owned bundle files (the render hooks do this), and project links use Hugo's lowercase slugs.
 
 To check a production build in `docs/blog`:
 
@@ -124,4 +124,4 @@ node --test scripts/verify/repository-notes.test.mjs scripts/verify/blog-links.t
 Remove-Item Env:CV_NOTES_SITE
 ```
 
-The checks require one note per inventoried public repository, English/French parity, connected diagram nodes, source evidence, working local card destinations and search entries. Validate generated HTML with `.htmlvalidate-generated.json`; it permits Hugo's valid unquoted attributes and lowercase doctype while retaining the other HTML checks. Also inspect rendered diagrams in a browser at desktop and mobile widths. On narrow screens the diagram scrolls horizontally to preserve legible labels, with a focusable container and text alternative. A static build test cannot establish rendering quality or current remote-project compatibility.
+The first file checks that every project page has both languages, a public repository, uses, sourced data, a link to the code, a Markdown version and a search entry. Validate generated HTML with `.htmlvalidate-generated.json`; it permits Hugo's valid unquoted attributes and lowercase doctype while retaining the other HTML checks. Also inspect rendered diagrams in a browser at desktop and mobile widths. On narrow screens the diagram scrolls horizontally to preserve legible labels, with a focusable container and text alternative. A static build test cannot establish rendering quality or current remote-project compatibility.

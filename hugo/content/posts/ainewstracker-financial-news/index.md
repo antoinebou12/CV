@@ -1,78 +1,79 @@
 ---
-project_docs: ainewstracker
-story_kind: introduction
-title: "Following financial news through AINewsTracker"
+title: "Reading financial news with FinBERT, and a swapped label"
 date: 2026-10-24T12:00:00-04:00
-description: "Following financial news from collection to analysis and historical backtesting with AINewsTracker."
+lastmod: 2026-12-24T09:00:00-05:00
+description: "AINewsTracker turns news articles into sentiment, tickers and summaries. For three years, good news was filed as bad."
 translationKey: ainewstracker-financial-news
-tags: [Python, AI, Finance]
+topic: ai-data
 post_kind: article
+project_docs: ainewstracker
+tags: ["Python", "AI", "Finance"]
 images: ["images/ainewstracker.svg"]
-image_alt: "AINewsTracker"
-show_hero: true
-mermaid: false
-lastmod: 2026-10-26T12:00:00-04:00
+image_alt: "AINewsTracker logo"
 ---
 
-AINewsTracker turns financial news into records that can be searched, analysed and compared with market data.
+Financial news arrives faster than anyone can read it, and most of it does not matter. In May 2023 I started AINewsTracker at AlgoÉTS, the ÉTS trading club, to have a program do the first pass: fetch each article, say which company it is about, and guess whether the news is good or bad. The pipeline worked. One of its answers was upside down, and it stayed that way for three years.
 
 <!--more-->
 
-The project is a FastAPI service with separate routes for news, articles, companies, users, data seeding and trading strategies. Routes receive HTTP requests; services and repositories handle analysis and storage.
+## One article, four questions
 
-## From a feed to an article
+The service is written in Python with FastAPI. The idea is to give it a feed or a search query. It downloads each article, strips the menus and scripts from the page, and passes the remaining text to four models. Not all of it is finished. The path that fills the database today takes its news from a single provider and runs only the first model.
 
-A news request starts a collection job. The news service retrieves feed content and creates article records. The metrics service analyses the text, and the article repository stores the result in MongoDB.
+Each one answers a single question. FinBERT, a model trained on financial text, decides whether the tone is positive, negative or neutral. A second model looks for stock tickers. A third writes a short summary. The last one, spaCy, lists the organisations named in the text, which the project uses as topics.
 
-| Responsibility | Source file |
-| --- | --- |
-| Receive the request | `app/routers/news.py` |
-| Collect news | `app/core/services/news.py` |
-| Analyse the text | `app/core/services/metrics.py` |
-| Store articles | `app/core/repo/article.py` |
+{{< figure src="images/article-processing.svg" alt="Flow diagram: get sentiment, keep the label with the highest score, detect tickers, classify topics, summarise, create the article" caption="The path of an article, from the project's own documentation." loading="lazy" >}}
 
-Routes describe the API surface, models define stored data, services perform the news work, and repositories isolate database access. `app/main.py` also configures Redis caching.
+The answers are stored in MongoDB beside the original text, its address, its publisher and its date. When a score looks odd, the first thing you need is the sentence that produced it.
 
-{{< figure src="images/article-processing.svg" alt="AINewsTracker article processing flow" caption="AlgoETS. (2026, November 5). Article processing flow. AINewsTracker repository, docs/diagrams/out/article_processing_flow.svg." >}}
+## What the models never see
 
-[Original processing diagram](https://github.com/AlgoETS/AINewsTracker/blob/main/docs/diagrams/out/article_processing_flow.svg).
+Using ready-made models meant accepting their limits. FinBERT reads 512 tokens at most, so the pipeline cuts longer articles and judges the tone on the opening paragraphs. The summary model gets twice as much. A piece that starts with record sales and ends with a lawsuit will be filed as good news.
 
-## Keep the source attached to the analysis
+A *token* is a short word or a piece of a longer one. Models count their reading in tokens, and here everything after the 512th is dropped before FinBERT starts.
 
-The [documentation’s data overview](https://algoets.github.io/AINewsTracker/overview/) connects four records: a news source produces articles, comments belong to an article, and company records identify the businesses it mentions. Source metadata includes language and country. Articles retain their URL, publication date and text alongside analysis fields.
+The models also expected a graphics card. Getting CUDA to cooperate took a few rounds of fixes in June and July 2023, including a clear log message for when it is missing.
 
-That separation makes a result easier to inspect. A sentiment label can be traced to an article and its publisher. A company’s ticker provides a way to connect mentions across articles without treating every spelling of its name as a different business.
+## Good news filed as bad
 
-## What the text analysis produces
+FinBERT returns three probabilities in a fixed order. Its published configuration says positive, negative, neutral. My code read them as negative, positive, neutral.
 
-The documented NLP outputs include a sentiment label and score, ticker detections, a summary and topic labels. These fields answer different reading questions: which company is discussed, what the article says, and how its language is classified. The documentation’s sample records illustrate the model; the Pydantic classes define the actual fields.
+Take a story about doubled profits, with numbers invented for the example. FinBERT answers 0.91, 0.03 and 0.06. The numbers are right, and the names my code gave them are not:
 
-I would inspect the original text beside those outputs before using them as strategy inputs. A summary can omit a condition, and a company mention does not establish that the article concerns a tradable event. The source URL and publication date therefore belong in the review path.
+| Position | Score | What FinBERT means | What my code stored |
+| --- | ---: | --- | --- |
+| First | 0.91 | Positive | Negative |
+| Second | 0.03 | Negative | Positive |
+| Third | 0.06 | Neutral | Neutral |
 
-## Analysis and backtesting
+The story enters the database as bad news, with a score of 0.91 to back it up. The fix puts the first two names back in order:
 
-The project documentation describes sentiment analysis, topic classification, ticker allocation and article summarisation. The strategy route sends backtest requests to `app/core/trading/strategy.py`.
+```diff
+ return {
+-    "positive": probabilities[1],
+-    "negative": probabilities[0],
++    "positive": probabilities[0],
++    "negative": probabilities[1],
+     "neutral": probabilities[2],
+ }
+```
 
-These labels are inputs to an experiment. They do not prove that a news item caused a market move, and a historical backtest does not guarantee future performance.
+Nothing crashed. Every article received a label, a confident score and a place in the database. The mistake stayed there from 2023 until October 2026, when a contributor sent this fix, a few days before adding a feed for another service.
 
-A useful review separates the data stages:
+I know how it should have been caught. One test would have been enough: feed the function a sentence such as "profits doubled this quarter" and check that it comes back positive. The tests in the repository covered the database, the routes and the data models, and none of them asked the sentiment model a question with a known answer.
 
-| Stage | What to inspect |
-| --- | --- |
-| Collection | Publisher, source URL, publication time and retrieved text |
-| Text analysis | Detected companies, labels and summary against the original article |
-| Strategy input | Which observations were available at the point being tested |
-| Backtest output | The chosen period, assumptions and the strategy’s reported result |
+## From a label to a trade
 
-This review checks the data available to the strategy, its assumptions and its reported result. The article presents no measured prediction accuracy or trading returns.
+The project's original ambition was larger. I wanted to replay past news against past prices and see whether the sentiment was worth anything. The repository holds a first strategy class for that: every fifth bar, it reads the recent articles about a company and buys when enough of them are positive.
 
-## Read the architecture
+{{< diagram "article-signal" "The rule in the unfinished strategy class. With the first two labels swapped, a run of good news would have led to Sell." >}}
 
-The complete GitDiagram includes route registrations, models, repositories, seeders, MongoDB, Redis and the trading branch. Each node links to its source file.
+That part was never finished. Its route is not connected to the application, and the class expects one signed number per article while the pipeline stores a label and a probability. So I have no return to show, and with the labels swapped it would have meant nothing anyway. My [batch backtests]({{< ref "/posts/batchbacktesting-engine/index.md" >}}) had already shown me how convincing a wrong result can look.
 
-- [Interactive GitDiagram](https://gitdiagram.com/algoets/ainewstracker)
-- [AINewsTracker project reference]({{< ref "/projects/notes/ainewstracker/index.md" >}})
-- [Source repository](https://github.com/AlgoETS/AINewsTracker)
-- [Published documentation](https://algoets.github.io/AINewsTracker/)
-- [Data model and NLP overview](https://algoets.github.io/AINewsTracker/overview/)
+What took its place is more modest and more useful. Since October 2026 the service has a feed that other programs can query by ticker and period, and each article in it carries the three probabilities and the name of the model behind them. A service called TickerTools is meant to read it to compute a daily mood for the S&P 500.
 
+## What I would build first today
+
+I would start with fifty articles labelled by hand. With them, the swapped order would have shown up in the first minute, and I could compare FinBERT with newer models without relying on my impression. I would keep the date of publication and the date of collection apart from day one, as the new feed does, because a backtest that uses news before it was available is worthless.
+
+The [project page]({{< ref "/projects/notes/ainewstracker/index.md" >}}) covers the architecture, and the code is on [GitHub](https://github.com/AlgoETS/AINewsTracker).

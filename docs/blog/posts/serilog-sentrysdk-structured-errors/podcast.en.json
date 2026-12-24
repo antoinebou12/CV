@@ -1,80 +1,76 @@
 {
-  "title": "When a log line becomes an error report",
+  "title": "The little package with 300,000 downloads",
   "lines": [
     {
       "speaker": "A",
-      "text": "A log line says something happened. But to fix an error, you also need the exception, the release, the environment and what the request looked like. How do you get both in one place?"
+      "text": "Here are two numbers for the same project. Downloads: three hundred and two thousand. Stars on GitHub: two."
     },
     {
       "speaker": "B",
-      "text": "I'd guess you wire your logging to your error tracker."
+      "text": "Two thousand?"
     },
     {
       "speaker": "A",
-      "text": "Exactly, and that's Serilog.Sinks.SentrySDK, a .NET package from Antoine. It's based on an existing sink from the Serilog community, and it connects Serilog logging to Sentry error reporting."
+      "text": "No, two. And Antoine likes it that way. It's plumbing. You install it, it works, and you stop thinking about it."
     },
     {
       "speaker": "B",
-      "text": "What's a sink, in this world?"
+      "text": "Okay, so what do the pipes carry?"
     },
     {
       "speaker": "A",
-      "text": "The place logs flow into. Think of Serilog as a river of log events, and a sink as a channel that carries them somewhere. Here, the channel leads to Sentry."
+      "text": "Errors. When an application written in dot NET runs, it keeps a journal of what it's doing. A lot of teams use a library called Serilog for that. Separately, there's a service called Sentry, which collects crashes and groups the ones that look alike."
     },
     {
       "speaker": "B",
-      "text": "So how is it built?"
+      "text": "So one knows what the app was doing, and the other knows what went wrong."
     },
     {
       "speaker": "A",
-      "text": "The sink receives each log event and hands it to a small wrapper around the Sentry SDK. The wrapper covers three jobs: capturing messages, capturing exceptions, and creating transactions. Because that boundary is small, it's easy to swap out in tests."
+      "text": "That's it. His package connects them. In Serilog, the thing that sends the journal somewhere is called a sink, and this one drains into Sentry. He started from an existing open source project in June 2023, and rebuilt it on Sentry's own toolkit."
     },
     {
       "speaker": "B",
-      "text": "Anything to know about setup?"
+      "text": "Is it hard to set up?"
     },
     {
       "speaker": "A",
-      "text": "The sink starts Sentry itself, so you decide once who owns initialization, and it needs a real D S N. Install it with dotnet add package, and the repo has console and ASP.NET Core demos to copy from."
+      "text": "One line of code, or a few lines in a settings file. And if you forget the address of your Sentry project, it tells you right away, instead of staying silent."
     },
     {
       "speaker": "B",
-      "text": "And for web apps?"
+      "text": "I appreciate a tool that complains early."
     },
     {
       "speaker": "A",
-      "text": "A companion project brings request context. It has a request adapter, a destructuring policy, exception extensions and middleware, so errors arrive with the details that help you investigate."
+      "text": "There's also an add-on for web applications. It attaches the request that caused the error, so you can see what the person was trying to do."
     },
     {
       "speaker": "B",
-      "text": "Can you tweak what's sent?"
+      "text": "Wait, couldn't that include private information?"
     },
     {
       "speaker": "A",
-      "text": "Yes. There are advanced options and a beforeSend callback to filter or enrich events, and the code documents how that fits with the sink's own event mapping."
+      "text": "It could, so there's a checkpoint. Just before anything leaves the application, your own code gets to look at it, change it, or throw it away."
     },
     {
       "speaker": "B",
-      "text": "Which versions does it support?"
+      "text": "Like checking an envelope before you seal it."
     },
     {
       "speaker": "A",
-      "text": "Two main packages target net6 and net10, plus separate variants for each. A live NuGet badge shows the download count."
+      "text": "Exactly. And it runs on two generations of dot NET at once, because the applications that matter most are rarely the first ones to be upgraded. The three hundred thousand downloads, as of December 2026, are spread over five packages for that reason."
     },
     {
       "speaker": "B",
-      "text": "And it's checked?"
+      "text": "Not bad for plumbing."
     },
     {
       "speaker": "A",
-      "text": "The README documents xUnit tests, coverage collection and formatting checks."
-    },
-    {
-      "speaker": "B",
-      "text": "So logs and errors finally tell one story. The full write-up has the diagram of the adapter."
+      "text": "Not bad at all. The written article shows the setup and explains what a download count can and can't tell you."
     }
   ],
-  "source_hash": "d3a9c5fe15555894",
-  "audio_hash": "bcc727db0d37b1ad",
-  "duration_seconds": 124
+  "audio_hash": "07cddbeb53cb061d",
+  "duration_seconds": 119,
+  "source_hash": "7ee83aeece395d08"
 }

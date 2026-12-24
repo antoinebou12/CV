@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 82609f61051dee7b
+
+00:00:00.500 --> 00:00:02.336
+The song I am playing, as a picture
+
+00:00:03.606 --> 00:00:08.082
+A GitHub profile is a still page. It runs no code, but it can show an image.
+
+00:00:08.402 --> 00:00:13.164
+This small service draws a new image each time, with the song I am listening to right now.
+
+00:00:14.434 --> 00:00:18.527
+The profile asks for a picture, and the server asks Spotify what is playing.
+
+00:00:18.847 --> 00:00:24.314
+Then it draws a card with the cover, the title and little moving bars, using colours from the album.
+
+00:00:25.584 --> 00:00:27.593
+Show your music with one line of text.
+
+00:00:27.913 --> 00:00:32.738
+If Spotify refuses the sign-in, the card can use Last.fm instead.
+
+00:00:33.058 --> 00:00:35.627
+See how an image can move with no video at all.
+
+00:00:36.897 --> 00:00:42.586
+The idea and the card are by Andrew Novac and contributors. The questionable songs are mine.

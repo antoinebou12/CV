@@ -1,82 +1,51 @@
 ---
 post_kind: conference
-title: "Expo Manger Santé 2023 — olives, kiosks, and discoveries"
-date: 2022-09-06T10:00:00-04:00
-lastmod: 2026-05-22T16:00:00-04:00
-description: "Two days at Montreal’s health-food expo — olive kiosk sales, vendor notes, photo credits, and products worth buying again."
+title: "Two days selling olives at Expo Manger Santé 2023"
+date: 2023-03-18T12:00:00-04:00
+lastmod: 2026-12-24T09:00:00-05:00
+description: "I spent two days behind an olive kiosk at Montréal's health-food show in March 2023, sold $300 worth and found a new breakfast."
 translationKey: expo-manger-sante-2023
+topic: maker
 tags:
   - Expo Manger Santé
   - Montreal
   - Conference
   - Food
-  - Photography
 images:
-  - images/featured.jpeg
+  - images/olive-kiosk.jpg
+image_alt: "Antoine Boucher smiling with arms crossed at an olive kiosk, with shelves of pouches behind him"
+image_caption: "At the kiosk. Photo: OS7Media."
 ---
 
-I spent two days at **Expo Manger Santé 2023** in **Place des Congrès**, Montreal — part work on an **olive kiosk**, part wandering the aisles with a notebook and an empty stomach. Event photos by **OS7Media** (os7mediamatrix@gmail.com); thanks for letting me use a few here.
+In March 2023 I left the keyboard at home and sold olives. Expo Manger Santé et Vivre Vert is Montréal's big show for health food and green products, held that year from March 17 to 19 at the Palais des congrès, and I worked two days of it behind a kiosk.
 
 <!--more-->
 
-## Why go at all
+## Behind the kiosk
 
-Trade shows are exhausting and good for one thing: **sampling reality** — what packaging looks like on a shelf, which pitches sound human, which booths are empty despite loud branding. I wanted both the vendor view (kiosk) and the visitor view (what I would actually reorder).
+I already liked olives, which helps, because the job is talking about them: how rich and savoury they are, and what they do for your health. The best part was the stories that came back across the table from people who love them as much as I do.
 
-![On the floor — first day energy, badge and aisle traffic](./images/antoine1.jpeg)
+After two days the total was $300. It will not finance a career change, but it was a good break from talking to computers.
 
-![Second day — quieter moments between rushes](./images/antoine2.jpeg)
+## The neighbours
 
-## Olive kiosk economics
+Mate Libre had the kiosk next to ours, a stroke of luck for somebody who already drinks maté. Their matéina was my favourite discovery of the show.
 
-I like olives — taste and the usual “good for you” story — and two days of samples and conversation turned into about **$300** in sales.
+If maté is new to you, it is an infusion like tea, made from the leaves of a South American plant called yerba maté. It has caffeine of its own, which explains why a booth full of it is a good neighbour on the second day.
 
-| What worked | What did not |
-|-------------|--------------|
-| Short tastings with a story (origin, brine) | Competing with loud neighbors on price alone |
-| Repeat visitors on day two | Selling bulk without bags ready |
-| Honest “try this one if you like X” | Generic “healthy snack” script |
+I also tasted my way through a lot of fruit and vegetables. The Gen V lettuces were crisp enough to be memorable, which is a strange thing to say about lettuce. BKind's products stood out for their quality, with prices to match.
 
-The number is small; the useful part was talking with people who **stopped on purpose**, not tourists drifting past every booth.
+## A new breakfast
 
-## Kiosk prep (what I would repeat)
+The discovery I meant to keep was the Wise smoothie mix, in green and in red. On a busy morning, something quick and nutritious is all I ask of a breakfast.
 
-- **Samples in small cups** — people commit when the portion is one bite, not a meal.
-- **Price cards at eye level** — nobody asks verbally twice.
-- **Day-two inventory** — Saturday crowd buys what they tasted Friday; restock the hero SKU.
-- **Neighbour booth chemistry** — Maté Libre traffic literally walked past our olives; friendly neighbours beat a better aisle number.
+For readers outside Québec, here is who these names are.
 
-## Food worth tasting
+| Name | What it makes |
+| --- | --- |
+| Mate Libre | Sparkling drinks made from yerba maté, from Montréal |
+| Gen V | Lettuce and other greenhouse vegetables. The brand name was [two weeks old](https://canadiangrocer.com/produce-brands-mirabel-and-vog-unite-under-new-name-gen-v) at the time of the show |
+| BKind | Vegan skin and body care, also from Montréal |
+| Wise | Freeze-dried fruit mixes for smoothies, made in Québec |
 
-The expo is loud and generous with samples. **Gen V** lettuces were the produce highlight: crisp enough that you notice after a day of crackers and dips — a reminder that fresh produce can still win in a hall of packaged goods. If you are scouting suppliers, ask for **MOQ and shelf life** on the spot — the answers separate hobby brands from ones that can survive a grocery reset.
-
-![Fresh produce at the expo — Gen V display](./images/genV.jpg)
-
-The photo is the booth at peak hours — greens under bright hall lights, which is the real packaging test (not Instagram studio light).
-
-## Booths that stood out
-
-**BKind** looked polished and priced like it — interesting if you track natural cosmetics, not my cart that weekend. I still took a photo because the display design was cleaner than most rows: vertical rhythm, readable ingredients panel, no visual shouting. If you are learning merchandising, compare this booth to the discount end caps two aisles over.
-
-![BKind display — shelf layout and packaging](./images/bkind-products.jpg)
-
-Next door, **Mate Libre** made the neighbour kiosk the best part of the row. I drink maté anyway; their **matéina** line was the find I texted friends about.
-
-![Mate Libre kiosk — neighbour traffic spillover](./images/matelibre.jpeg)
-
-**Wise** smoothie mixes (green and red) are going into my rushed-morning rotation — add liquid, blend, leave. Not revolutionary, but **frictionless** beats aspirational kitchen gear.
-
-![Wise smoothie mixes — green and red SKUs](./images/wise-smoothies.jpg)
-
-## Photo credits and etiquette
-
-Floor photos marked **OS7Media** — ask before reusing commercially. My booth shots are mine; event-wide crowd shots belong to the photographers who covered the hall properly.
-
-## Afterward
-
-Expo Manger Santé is part trade show, part tasting menu. Glad I went, and I would do another edition if the timing works — with better kiosk inventory planning and more water bottles.
-
-## Related posts
-
-- [Snowflake Data-for-Breakfast]({{< ref "/posts/snowflake-data-for-breakfast/index.md" >}}) — another Montreal-adjacent industry morning
-- [Skate rack — from CAD to plywood]({{< ref "/posts/skate-rack-cad-to-object/index.md" >}}) — unrelated craft, same “make things at home” energy
+I would gladly do another edition, on either side of the table.

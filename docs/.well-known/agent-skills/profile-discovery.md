@@ -10,12 +10,12 @@ Use this skill when you need a compact machine-readable overview of Antoine Bouc
 
 ## Recommended retrieval order
 
-1. `/.well-known/api-catalog`
-2. `/llms.txt` (or `/blog/llms.txt` before root promotion)
+1. `/CV/.well-known/api-catalog`
+2. `/CV/llms.txt`
 3. `/CV/resume.md` (English default) or `/CV/resume.json`
-4. `/CV/index-en.html` or `/CV/index-fr.html`
-5. `/blog/index.json`
-6. `/blog/index.xml`
+4. `/CV/index.html` or `/CV/index-fr.html`
+5. `/CV/blog/index.json`
+6. `/CV/blog/index.xml`
 
 ## Notes
 

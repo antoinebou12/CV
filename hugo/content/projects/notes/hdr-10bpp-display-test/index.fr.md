@@ -1,10 +1,107 @@
 ---
-title: "HDR-10bpp-Display-Test : Assembler des canaux dix bits pour Cairo"
+title: "HDR-10bpp-Display-Test : vérifier que l'écran affiche dix bits"
 date: 2026-10-23T12:00:00-04:00
-description: "Cette expérience affiche des images dans GTK avec Cairo. Viewer3.py rend la représentation explicite: les canaux sont masqués et assemblés dans un…"
+lastmod: 2026-12-23
+description: "Des scripts Python qui dessinent un dégradé gris de dix bits sur un serveur X sous Linux, pour voir si un écran HDR reçoit vraiment plus de 256 niveaux."
 translationKey: repository-note-hdr-10bpp-display-test
 repository_note: "HDR-10bpp-Display-Test"
+docs: true
 mermaid: true
+aliases:
+  - /projects/hdr-10bpp-display-test/
 ---
 
-{{< repository-note >}}
+## Un escalier ou une pente
+
+Un écran à 8 bits par canal dispose de 256 niveaux de gris. Étirez un dégradé du noir au blanc dans une grande fenêtre et vous verrez peut-être des bandes, comme les marches d'un escalier. Avec 10 bits, il y a 1024 niveaux, quatre fois plus, et les marches deviennent difficiles à voir.
+
+Acheter un écran HDR ne veut pas dire que l'ordinateur lui envoie ces niveaux. L'application, le serveur graphique, le pilote, le câble et l'écran doivent tous s'entendre. Ce petit test s'adresse à qui installe Linux avec un tel écran et veut savoir si c'est le cas.
+
+Le dépôt fournit deux dégradés de 1280 pixels de large : un fichier à 8 bits par canal et un à 16 bits dont les valeurs vont de 0 à 1022. Dans le premier, un niveau dure environ cinq pixels. Dans le second, il change presque à chaque pixel.
+
+## Faire entrer trois couleurs dans un nombre
+
+À 10 bits, le rouge, le vert et le bleu demandent 30 bits ensemble. Cairo, la bibliothèque de dessin, offre un format de pixel pour cela, `RGB30` : un nombre de 32 bits par pixel, dont 2 bits inutilisés.
+
+| Bits | 31-30 | 29-20 | 19-10 | 9-0 |
+| --- | --- | --- | --- | --- |
+| Contenu | inutilisés | rouge | vert | bleu |
+
+Imaginez trois nombres de trois chiffres écrits côte à côte pour n'en former qu'un de neuf chiffres. Pour placer le rouge à gauche, on le monte de 20 positions, le vert de 10, et le bleu reste en place.
+
+{{< walk lang="python" file="Viewer.py" url="https://github.com/antoinebou12/HDR-10bpp-Display-Test/blob/9c72e072cdcae0c7d922f502049b6a155fa2daed/Viewer.py#L85-L102" >}}
+def _draw_on(self, widget, ctx):
+    """ Draw the image using cairo"""
+    if self._image.ndim > 2: 
+        h, w, d = self._image.shape
+    else:
+         h, w = self._image.shape
+
+    img = np.zeros((h, w), dtype=np.uint32)
+
+
+    img[:, :] = ((self._image[:, :, 0] & self._mask).astype(np.uint32) << (2 * self._depth)) + \
+                ((self._image[:, :, 1] & self._mask).astype(np.uint32) << self._depth) + \
+                (self._image[:, :, 2] & self._mask)
+
+    surface = cairo.ImageSurface.create_for_data(img, CAIRO_FORMAT.get(self._depth), w, h)
+
+    ctx.set_source_surface(surface, 0, 0)
+    ctx.paint()
+===
+3-6 | Lit la taille de l'image, qu'elle ait ou non une dimension de couleur.
+8 | Une toile vide d'entiers de 32 bits, un par pixel.
+11 | Le rouge est masqué à 10 bits, élargi à 32 bits, puis décalé de 20 positions. Élargir d'abord compte : un nombre de 16 bits n'a pas de place là-haut.
+12-13 | Le vert est décalé de 10 positions, le bleu reste, et les trois sont additionnés.
+15 | Remet la même mémoire à Cairo comme surface, sans conversion.
+17-18 | La peint dans la fenêtre.
+{{< /walk >}}
+
+## Le chemin d'un pixel
+
+{{< diagram "pipeline" "Les scripts contrôlent les quatre premières boîtes. La dernière étape dépend de votre système, et c'est elle que le test sonde." >}}
+
+{{< sequence title="Faire le test" >}}
+actors: Vous | Serveur X | Viewer.py | Écran
+Vous -> Serveur X: Le redémarre à 30 bits
+Vous -> Viewer.py: `python3 Viewer.py`
+Viewer.py -> Viewer.py: Lit le dégradé, compacte les pixels
+Viewer.py -> Serveur X: Peint une surface RGB30
+Serveur X -> Écran: Envoie l'image
+Écran --> Vous: Pente lisse, ou bandes
+{{< /sequence >}}
+
+## Ce qui marche et ce dont je me méfierais
+
+`Viewer.py` affiche le dégradé à 10 bits. Il cache le pointeur et ouvre une fenêtre de 1280 sur 720.
+
+`Viewer3.py` ajoute `--image-path` et `--video-path`, mais deux choses clochent. Il a perdu l'élargissement montré plus haut : avec des données de 16 bits, NumPy garde le décalage dans 16 bits, le rouge disparaît et le vert est tronqué. Et les images d'une vidéo sont d'habitude à 8 bits, que le dessin à 10 bits ne remet pas à l'échelle.
+
+Le fichier à 8 bits sert à comparer, mais aucune option ne choisit 8 bits, et le NumPy actuel refuse le masque de 10 bits sur des données de 8 bits. Pour comparer, ouvrez-le dans une autre visionneuse.
+
+C'est aussi un test de précision, pas du HDR au complet. Les courbes de luminosité, les métadonnées d'espace de couleur et l'étalonnage sont hors de portée de ces scripts. Et l'instrument de mesure, ce sont vos yeux.
+
+## Le lancer
+
+Le fichier de configuration indique un essai sur Ubuntu 18.04 avec un écran HDR10. Il faut un serveur X (pas Wayland), GTK 3, Python 3 avec PyGObject, Cairo, NumPy et imageio.
+
+```bash
+git clone https://github.com/antoinebou12/HDR-10bpp-Display-Test
+cd HDR-10bpp-Display-Test
+sudo systemctl stop gdm    # or lightdm
+startx -- -depth 30
+xwininfo -root | grep Depth
+python3 Viewer.py
+```
+
+Ces étapes suivent le README ; je ne les ai pas exécutées pour cette page. `Xdepth.sh` essaie 30 bits et se rabat sur 24. `xorg.conf` montre la section `Screen` qui fait de 30 bits la valeur par défaut.
+
+## Les accès nécessaires
+
+| Il faut | Pourquoi | Attention |
+| --- | --- | --- |
+| `sudo` | Arrêter le gestionnaire d'affichage, redémarrer X | Votre session de bureau se ferme. Enregistrez d'abord |
+| Une modification dans `/etc/X11` (facultative) | Rendre les 30 bits permanents | Un mauvais `xorg.conf` peut vous priver de l'écran de connexion. Gardez l'ancien |
+| Des images locales | Les dégradés | Aucun réseau, aucun compte |
+
+Les scripts eux-mêmes roulent avec votre compte normal.

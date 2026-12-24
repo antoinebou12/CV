@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script bfb66b8a0670bd7b
+
+00:00:00.500 --> 00:00:02.200
+Une seule page pour tout le homelab
+
+00:00:03.470 --> 00:00:10.035
+Hébergez quelques services à la maison et vous voilà avec douze onglets, douze ports, et aucune idée du conteneur qui vient de tomber.
+
+00:00:10.355 --> 00:00:13.650
+DasherControl les réunit sur un écran que vous organisez vous-même.
+
+00:00:14.920 --> 00:00:18.808
+La page est une grille écrite en Vue, où chaque tuile est une petite application.
+
+00:00:19.128 --> 00:00:25.582
+Derrière, un serveur en Rust vérifie qui vous êtes, garde votre disposition dans PostgreSQL et parle à Docker.
+
+00:00:26.852 --> 00:00:31.121
+Épinglez un service dans une tuile, à côté d'un raccourci, d'une note ou d'un dessin.
+
+00:00:31.441 --> 00:00:35.975
+Gardez un espace pour les médias, un autre pour le travail, et passez de l'un à l'autre.
+
+00:00:36.295 --> 00:00:40.242
+Et quand quelque chose bloque, redémarrez son conteneur sans ouvrir de terminal.
+
+00:00:41.512 --> 00:00:44.316
+Le code est ouvert, et la grille n'attend que vos services.

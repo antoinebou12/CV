@@ -1,67 +1,68 @@
 {
-  "title": "WearSurfacesDatasets: how surfaces change as they wear",
+  "title": "A flip book of a surface wearing out",
   "lines": [
     {
       "speaker": "A",
-      "text": "Rub a piece of cardboard with sandpaper a little more each time, and scan it between rounds. After a while, you have a film of a surface slowly changing."
+      "text": "Did you ever draw a flip book in the corner of a notebook? Now replace the little runner with a piece of cardboard losing its texture."
     },
     {
       "speaker": "B",
-      "text": "That sounds a bit like a flipbook of damage."
+      "text": "Not a blockbuster, but go on."
     },
     {
       "speaker": "A",
-      "text": "It is, and that's what WearSurfacesDatasets publishes. It's the public dataset from Antoine's master's research at ÉTS on wear in texture space: surface textures captured by a GelSight sensor during controlled wear tests, sorted by material, abrasive grit, load and sliding distance."
+      "text": "Each page is a real scan. A sample rubs on sandpaper, on Antoine's test bench. It comes off at a set distance, a sensor records its relief, and it goes back for more. There are 20 timelines, with cardboard, foam, wood and printed plastic among them."
     },
     {
       "speaker": "B",
-      "text": "Who needs something like this?"
+      "text": "Who needs that?"
     },
     {
       "speaker": "A",
-      "text": "Graphics and tribology researchers who want real wear progressions. In the research, it's used to compare simulated wear patterns with measured microgeometry."
+      "text": "People who simulate wear. A computer can draw a convincing scratch that no real material would ever make. To check, you need the real thing, measured again and again. The data supports Antoine's master's research."
     },
     {
       "speaker": "B",
-      "text": "What's actually inside?"
+      "text": "But you never put the sample back in exactly the same spot."
     },
     {
       "speaker": "A",
-      "text": "Each measured state stores several maps of the surface: height, normal, bump, displacement, ambient occlusion and hillshade. They come in two formats, Parquet files for browsing and WebDataset archives for streaming. The index lists twenty wear timelines."
+      "text": "No, it comes back shifted and slightly turned. So you'd be comparing two different bumps."
     },
     {
       "speaker": "B",
-      "text": "Twenty timelines of what?"
+      "text": "Then how do you fix that?"
     },
     {
       "speaker": "A",
-      "text": "Cardboard at five loads from ten to two hundred grams, foam, MDF with circle and line paths, PLA at several grits, soft wood, and unworn sandpaper references running from grit forty to two forty."
+      "text": "The way your eyes would with two photos. The code finds small details that appear in both scans, then slides and turns one until they match. It keeps the movement that most details agree on."
     },
     {
       "speaker": "B",
-      "text": "But scans taken between rounds won't line up perfectly, will they?"
+      "text": "Like lining up two tracing papers on a window."
     },
     {
       "speaker": "A",
-      "text": "That's why the repository includes alignment tools. They register each sequence in two passes, crop the region all frames share, and can add in-between frames by interpolation. They can even extrapolate future normal maps with a model, though those are model output, not measurements."
+      "text": "Good image. After that, there's a viewer in the browser. You drag a slider, and the surface wears down in front of you."
     },
     {
       "speaker": "B",
-      "text": "And can I look at it without installing anything?"
+      "text": "Are all the frames real?"
     },
     {
       "speaker": "A",
-      "text": "There's a WebGPU viewer that reads the Parquet files right in the browser. You pick a sequence, load it, optionally align it, then scrub the sliding distance or press Play and watch the surface change."
+      "text": "The scans are. The tools can also fill in frames between them, or guess what comes next. So note which distances were measured before quoting a number."
     },
     {
       "speaker": "B",
-      "text": "So it's a time-lapse of wear you can scrub through."
+      "text": "And if I want to download it?"
     },
     {
       "speaker": "A",
-      "text": "Yes. There are also command line tools to rebuild, extract and describe the dataset, and a PowerPoint deck for each test series. The scans come from the sliding bench shared in WearMachine, so the bench makes the wear and this dataset keeps it. The written page has the full layout of the data."
+      "text": "The page tells you how to fetch it, and how to read the folder names."
     }
   ],
-  "audio_hash": "9958be335cb584cb",
-  "duration_seconds": 133
+  "audio_hash": "608d4fc2f8472fe0",
+  "duration_seconds": 96,
+  "source_hash": "134d4c65d28ff3b8"
 }

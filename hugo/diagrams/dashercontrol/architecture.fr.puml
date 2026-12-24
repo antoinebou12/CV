@@ -1,0 +1,16 @@
+left to right direction
+actor "Navigateur\ngrille Vue" as you
+rectangle "DasherControl (Rust, port 8080)" {
+  component "Routes Rocket\ncomptes, espaces" as api
+  component "Routes conteneurs\nShiplift" as dock
+}
+component "Serveur de terminal\nport 9000, simple écho" as term
+database "PostgreSQL" as db
+component "Démon Docker\nsocket local" as docker
+cloud "Vos autres\napplications web" as apps
+you --> api : JSON + jeton
+you --> dock : JSON
+you ..> term : WebSocket
+you ..> apps : iframes
+api --> db : Diesel
+dock --> docker

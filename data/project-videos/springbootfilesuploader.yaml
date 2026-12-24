@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "A coat check for files"
+  goal:
+    - "An application often needs to accept a file, keep it safe and give it back later."
+    - "This Kotlin service does it like a coat check, with a rack for the files and a ledger for the tickets."
+  parts: ["Client", "API", "File store", "Ledger"]
+  how:
+    - "You sign in and send a file, and the service saves the bytes in a file store."
+    - "It writes the name, the size and the place in a database, then hands you a number."
+  uses:
+    - { label: "Store a file", say: "Upload a document, and fetch it later with its number." }
+    - { label: "Check the pass", say: "See how a signed token says who you are, and what your role allows." }
+    - { label: "Swap the rack", say: "The file store sits behind an interface, so another one can replace it." }
+  close: "It also learned to drive Docker and run remote commands. That is a very ambitious coat check."
+fr:
+  tagline: "Un vestiaire pour les fichiers"
+  goal:
+    - "Une application doit souvent accepter un fichier, le garder et le rendre plus tard."
+    - "Ce service en Kotlin fonctionne comme un vestiaire, avec un cintre pour les fichiers et un registre pour les billets."
+  parts: ["Client", "API", "Stockage", "Registre"]
+  how:
+    - "Vous vous connectez, vous envoyez un fichier, et le service range son contenu dans un espace de stockage."
+    - "Il note le nom, la taille et l'endroit dans une base de données, puis il vous remet un numéro."
+  uses:
+    - { label: "Garder un fichier", say: "Déposez un document, et reprenez-le plus tard avec son numéro." }
+    - { label: "Vérifier le laissez-passer", say: "Voyez comment un jeton signé dit qui vous êtes, et ce que votre rôle permet." }
+    - { label: "Changer de rangement", say: "Le stockage est derrière une interface, et un autre peut le remplacer." }
+  close: "Il a aussi appris à piloter Docker et à lancer des commandes à distance. C'est un vestiaire très ambitieux."

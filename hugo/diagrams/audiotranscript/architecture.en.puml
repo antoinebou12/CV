@@ -1,0 +1,13 @@
+file "WAV recording" as wav
+component "main.py\nTyper CLI" as cli
+component "pydub\nsplit on silence" as split
+folder "audio-chunks/" as chunks
+component "SpeechRecognition" as sr
+cloud "Amazon S3 and\nTranscribe" as aws
+file ".env keys" as env
+wav -right-> cli
+cli -right-> split
+split -down-> chunks
+chunks -left-> sr
+sr -left-> aws
+env .up.> cli

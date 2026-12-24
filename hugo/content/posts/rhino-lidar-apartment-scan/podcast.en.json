@@ -1,68 +1,72 @@
 {
-  "title": "Scanning an apartment with an iPhone",
+  "title": "Scanning my apartment with an iPhone and Rhino",
   "lines": [
     {
       "speaker": "A",
-      "text": "Will this desk fit? Before buying furniture, Antoine's household answered that by walking through their apartment with an iPhone."
+      "text": "Have you ever stood in a room with your arms stretched out, trying to work out whether a sofa would fit?"
     },
     {
       "speaker": "B",
-      "text": "With a phone? Not a tape measure?"
+      "text": "Every time I move. It's never accurate, and I always look ridiculous."
     },
     {
       "speaker": "A",
-      "text": "Both, actually. In January 2024 they used Rhino on iPhone with LiDAR, the depth sensor on recent iPhones. It captures depth quickly, and Rhino turns it into a 3D shape you can orbit on the phone and measure roughly."
+      "text": "So, January 2024. He's trying to decide how to arrange his apartment, and instead of guessing, he walks through it with an iPhone. By the end of the evening, there's a 3D model of the whole place on the phone."
     },
     {
       "speaker": "B",
-      "text": "So it's like a quick 3D sketch of the apartment."
+      "text": "Just from walking around?"
     },
     {
       "speaker": "A",
-      "text": "That's a good way to see it. It's not for permit drawings. It's for what Antoine calls relative confidence: how wide the hallway is, how deep the closet is, whether a big TV wall actually works."
+      "text": "Just from walking. Recent iPhones have a sensor called LiDAR that measures depth. An app called iRhino uses it, along with Apple's own software, to look for walls, doors, windows and furniture."
     },
     {
       "speaker": "B",
-      "text": "How do you scan a room?"
+      "text": "So it's not one of those melted-looking scans."
     },
     {
       "speaker": "A",
-      "text": "Room by room, walking slowly while the mesh updates. No tripod, no professional rig. In the living room, the largest open area, they paused at corners so the depth camera could see both walls. They checked the TV wall against a tape measure afterward, and it landed within a few centimeters."
+      "text": "No, and that's the clever bit. It draws simple shapes. A sofa turns into a coloured box of about the right size, and the wall lengths are already written on the model."
     },
     {
       "speaker": "B",
-      "text": "What about the tight spaces?"
+      "text": "How precise is that, though? Would you order a kitchen counter with it?"
     },
     {
       "speaker": "A",
-      "text": "In the hallway, Antoine walked it forward and back, closing the loop at the front door. The closet scan was mostly about depth, to see whether a deep shelf would fit. In the bedroom they left the furniture in place on purpose, because clearance paths were the goal."
+      "text": "You wouldn't. The app puts a little \"approximately\" sign in front of every number, and it gives you one digit after the decimal, in metres. So think in steps of ten centimetres."
     },
     {
       "speaker": "B",
-      "text": "How do you know the scan is good?"
+      "text": "Which is fine for \"can I still walk around the table.\""
     },
     {
       "speaker": "A",
-      "text": "The live mesh is the quality gate. If you see grey patches, you walk that spot again before you export. Then in Rhino you can rotate the capture and check whether two walls are really parallel, which is faster than sending a raw mesh to a desktop for a yes or no layout question."
+      "text": "Exactly. For a sofa or a long shelf, that's all you need. For a countertop, get the tape measure."
     },
     {
       "speaker": "B",
-      "text": "And did it pay off?"
+      "text": "And what do you do once you have the model?"
     },
     {
       "speaker": "A",
-      "text": "Handheld LiDAR plus a focused modeling app was enough for early layout exploration. If the scan helps one furniture purchase, it's already paid for the hour it took."
+      "text": "You can draw on it. In his, there's a doorway with a red circle around it, the word \"door\", and a big cross. Everybody looking at that knows exactly which corner you mean."
     },
     {
       "speaker": "B",
-      "text": "It's a model-before-you-buy habit, like his skate rack CAD and his figurine pipeline."
+      "text": "That beats describing it from memory. \"No, the other door. The other other door.\""
     },
     {
       "speaker": "A",
-      "text": "Exactly. The write-up has stills from the capture."
+      "text": "What he likes is what the model leaves out. There are no textures and no clutter. You see the sizes and the gaps, and those are the things you're actually deciding."
+    },
+    {
+      "speaker": "B",
+      "text": "So: scan the room first, then argue about the furniture. The pictures are in the article, coloured boxes and all."
     }
   ],
-  "source_hash": "450998efb18687d1",
-  "audio_hash": "37f5aa6a2dd9423c",
-  "duration_seconds": 116
+  "audio_hash": "0d10f17e378211b3",
+  "duration_seconds": 112,
+  "source_hash": "b9e72e39135374e8"
 }

@@ -1,68 +1,68 @@
 {
-  "title": "Inside a batch backtesting engine",
+  "title": "Five hundred stocks, one simple rule",
   "lines": [
     {
       "speaker": "A",
-      "text": "Say you have a trading idea and fifty stocks to try it on. Running them one at a time would be slow, so how do you test them all and still compare the results fairly?"
+      "text": "Picture a leaderboard. At the very top, a trading rule that turned a starting pot into almost four times as much. Right below it, four more results near two hundred percent. You'd want to frame it."
     },
     {
       "speaker": "B",
-      "text": "I'm guessing that's what BatchBacktesting does?"
+      "text": "I'd want to know what it was trading, and whether I could have some."
     },
     {
       "speaker": "A",
-      "text": "It is. Antoine read through the Python engine from the AlgoETS group and wrote up how it works. His framing is nice: a batch backtest is a small data pipeline. You choose instruments, get prices, clean them, run a strategy, and save results you can compare."
+      "text": "That's the feeling Antoine Boucher is writing about. He ran this at AlgoÉTS, the algorithmic trading club at ÉTS, the engineering school in Montréal. The rule is tiny. You follow two moving averages of a price, a fast one over twenty days and a slow one over eighty, and you buy when the fast one climbs above the slow one."
     },
     {
       "speaker": "B",
-      "text": "So where does it start?"
+      "text": "So basically, get on board when the recent trend looks better than the older one."
     },
     {
       "speaker": "A",
-      "text": "With a single instrument. A function called process_instrument picks a price source for a stock or a crypto, cleans the data, and builds a backtest. Then it stamps the instrument name and strategy name on the result so you always know which row is which."
+      "text": "Exactly that. And on one well-chosen chart, a rule like this can look brilliant. So he built a tool called BatchBacktesting that plays the same rule over a long list of companies, one after another, with the same starting cash and the same fees."
     },
     {
       "speaker": "B",
-      "text": "And the batch part is just doing that over and over?"
+      "text": "How long is the list?"
     },
     {
       "speaker": "A",
-      "text": "Doing it in parallel. A thread pool runs several instruments at once, and the single-strategy runner defaults to four workers. Think of four cashiers serving a long line instead of one."
+      "text": "The S&P 500, plus a set of crypto pairs, over five years of daily prices from 2018 to 2023. It's like taste-testing a recipe in five hundred kitchens instead of only your own."
     },
     {
       "speaker": "B",
-      "text": "What does a run assume about money?"
+      "text": "And the leaderboard comes out of that. So where's the catch?"
     },
     {
       "speaker": "A",
-      "text": "It starts with a hundred thousand in cash, charges a commission of point two percent, and uses exclusive orders. Those settings sit in the constructor, so they're right there next to any return you compare."
+      "text": "The catch is everyone who isn't on the leaderboard. When you line up all five hundred and two stocks, the one in the middle lost seventeen percent with the rule. The winners are a thin little tail at the far right of the chart."
     },
     {
       "speaker": "B",
-      "text": "Any strategy details?"
+      "text": "While the middle company, if you'd just bought it and waited?"
     },
     {
       "speaker": "A",
-      "text": "The EMA strategy computes three moving averages, over twenty, eighty and one hundred fifty periods. Entries compare the twenty and the eighty. When it buys, it closes the previous position and sets a stop at ninety percent of the price and a target at one hundred twenty-five percent."
+      "text": "Up forty-one percent. Then the crypto pairs told the opposite story with the very same code, and the middle result there was a gain. So the batch shows you something a single chart never could: where a rule holds up, and where it doesn't."
     },
     {
       "speaker": "B",
-      "text": "And what comes out?"
+      "text": "That changes how you'd read any top five. Funds, apps, restaurants."
     },
     {
       "speaker": "A",
-      "text": "A CSV for each instrument, an aggregate CSV for each strategy, and optional HTML charts. The README links a published example on Apple stock, from April 2018 to April 2023. For the aggregate, Antoine suggests picking a real row by return, so the drawdown and duration you quote belong to the same run."
+      "text": "It changed how he reads his. He looks at the middle first, then how many beat simply holding, then how many trades are behind each result. The winners come last."
     },
     {
       "speaker": "B",
-      "text": "So the takeaway is that the engine keeps its assumptions visible and its outputs comparable."
+      "text": "Start with the ordinary case, and save the trophies for dessert."
     },
     {
       "speaker": "A",
-      "text": "Exactly. The full write-up has the flow diagram and links straight to the source files."
+      "text": "That's a good way to put it. It's a story about method, by the way, and nobody here is telling you what to trade. The written article has both charts side by side, the full histogram, and links to the original results."
     }
   ],
-  "source_hash": "725fdfca6c602677",
-  "audio_hash": "0c6206c6b99d2273",
-  "duration_seconds": 129
+  "audio_hash": "01d361d28ca3d8ae",
+  "duration_seconds": 136,
+  "source_hash": "45fa9e53c308ada8"
 }

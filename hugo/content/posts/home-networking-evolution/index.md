@@ -1,91 +1,103 @@
 ---
-image_alt: "Homelab overview"
-post_kind: article
-title: "Networking evolution — building a home network lab"
-date: 2021-09-06T10:00:00-04:00
-lastmod: 2026-11-05T12:00:00-05:00
-description: "Homelab evolution — Dell R710, closet wiring, Docker stacks, Caddy, WireGuard, Proxmox, and why I still draw the network on the wall."
+title: "The homelab that grew until it needed its own dashboard"
+date: 2023-07-09T17:00:00-04:00
+lastmod: 2026-12-24T09:00:00-05:00
+description: "A cheap rack server on a closet shelf, Docker services in one compose file, and the Rust and Vue dashboard I wrote when the tabs piled up."
 translationKey: home-networking-evolution
+post_kind: article
+topic: platform
 tags:
-  - Networking
   - Homelab
   - Docker
-  - WireGuard
   - Proxmox
-  - Caddy
+  - WireGuard
+  - Rust
 images:
-  - images/featured.png
+  - images/homelab-shelf-labelled.jpg
+image_alt: "Closet shelf with a switch, a modem, a router and a rack server, and a UPS below"
+show_hero: false
+aliases:
+  - /posts/mediabox-homelab-docker-catalog/
+  - /posts/dashercontrol-homelab-workspaces/
 ---
 
-Cloud bills pushed me toward a **home lab**: old PCs, Docker instead of SaaS where possible, and enough scripting to rebuild after a bad weekend. This post is how that network grew — not a perfect design, but one that taught routing, VPNs, and virtualization by breaking things locally.
+I started a homelab because I was paying cloud bills for things an old computer could do. It grew into a rack server on a closet shelf, a long list of self-hosted web apps, and finally a dashboard I wrote myself because keeping ten browser tabs open was eating my RAM. This is how one led to the next, and what broke along the way.
 
 <!--more-->
 
-## Why a home lab
+## A server on a closet shelf
 
-University courses covered IP, VPNs, and routing on paper. Running services at home made the tradeoffs real: power, noise, backups, and “who has SSH when the router dies.” I wanted a place to break things without a cloud invoice — and a story I could tell in interviews that was not only “I used AWS once.”
+My courses covered IP, routing and VPNs on paper. I wanted a place where I could get them wrong for real without receiving an invoice. The first hardware was a cheap Dell server and an older machine from 2004.
 
-## Docker first
+I reinstalled them often, so I wrote Bash scripts for Ubuntu, CentOS and Proxmox to make each restart less painful. Some of that work is still public in [another-install-script](https://github.com/antoinebou12/another-install-script), a menu that installs one container or one piece of system configuration at a time.
 
-I mapped **free container stacks** to jobs I was paying for in the cloud — media, dashboards, small utilities. Docker was the on-ramp to treating the homelab as composable services instead of one giant pet server.
+![Closet shelf seen from the front: a network switch, a modem and a router on the left, a rack server on the right and a UPS underneath, each labelled in French](images/homelab-shelf-labelled.jpg "October 2022. I labelled the photo while I was still learning what plugged into what.")
 
-Lesson that stuck: **one compose file per concern**. When Plex misbehaved, I did not rebuild the whole machine — I recycled the volume and learned what actually persisted.
+The Dell is a PowerEdge R710 with two quad-core Xeon X5667 processors and 24 GB of RAM. The specs are written on a strip of paper taped to the front, which was my whole inventory system. It is a machine designed for a server room, and mine sat close to a bedroom. That is why there is acoustic foam around it, and why I learned to care about fan curves.
 
-## Bash and two servers
+![Front of a Dell PowerEdge R710 surrounded by acoustic foam, with a handwritten note listing its processors and memory](images/dell-poweredge-r710.jpg "Two Xeon X5667, 24 GB of RAM and some acoustic foam.")
 
-Core hardware: a cheap **Dell** box plus an older 2004-era machine. **Bash** scripts for **Ubuntu**, **CentOS**, and **Proxmox** installs — repeatable enough that reinstalling after experiments hurt less.
+## One compose file, one folder on disk
 
+Docker is what made these two computers useful. I listed the jobs I was paying a cloud service to do and looked for a free container that did the same thing. The first commit of [my media server project]({{< ref "/projects/notes/mediaboxdockercompose/index.md" >}}) dates from May 2020: one compose file in which every service keeps its data under the same root folder.
 
+A container is a program packed with everything it needs and kept apart from the others on the same machine. You can delete it and start a new copy in moments, as long as its data lives outside it, in a folder on the disk. A compose file is the list of containers to start, with the folders each one is allowed to see.
 
-### Physical rack (October 2022)
+That shared folder is the decision that lasted. A media player and a file browser need to see the same files, and with a single root path they do, without copying anything. When a service misbehaved, I recreated that container and left the rest of the machine alone. It was also the quickest way to find out what had really been saved to disk.
 
-Before the Lucidchart diagrams, the lab was literally **closets and shelves** — cable nest included. I cropped these from old story posts; they are the real wiring, not a render.
+Around the media library I ran small tools: Netdata to see whether the disk was full again, FreshRSS for feeds, BookStack for notes about the lab, Gitea for experiments that were not ready for GitHub, Firefly III for my budget. My list of things to try reached 86 Docker images, and plenty of them never left the list. Starting a container once is easy. Keeping it running is a different job.
 
-**Wall stack** — switch, modem, router, **enterprise server (2010-era)**, and UPS, labeled while I was still learning what plugged into what:
+Compose was not always the right shape. When I wanted strict isolation instead of shared files, I created a separate container on Proxmox, often with the [community helper scripts](https://github.com/community-scripts/ProxmoxVE). Both approaches ended up on the same server.
 
-![Home lab network stack labeled — switch, modem, router, server, UPS](./images/homelab-wall-stack-labeled.jpeg)
+## Reaching it from outside
 
-**Dell PowerEdge R710** — dual **Xeon X5667** (~3 GHz quad-core), **24 GB RAM**, running headless beside acoustic foam. The handwritten tape on the bezel was my inventory system:
+I did not want my home connection to be the address people typed in. A small rented server took the public traffic, with Caddy handling HTTPS, and a WireGuard tunnel carried the requests that had to reach the house. WireGuard was annoying to configure the first time and fast once it was up. I contributed small setup helpers so that friends could connect without reading manual pages for a week.
 
-![Dell PowerEdge R710 homelab server with Xeon X5667 and 24 GB RAM](./images/dell-poweredge-r710-homelab.jpeg)
+A VPN tunnel is an encrypted link between two machines. Anyone watching the network in between sees that data goes by, and cannot read it.
 
-**Closet shelf build** — rack server horizontal, yellow switch, monitor for local installs, and enough blue patch cables to teach patience:
+{{< diagram "article-outside" "The principle only. Visitors meet the rented server, and administration stays on the other side of the VPN." >}}
 
-![Homelab server closet — rack server, switch, monitor, and cabling](./images/homelab-closet-server-setup.jpeg)
+Other things I learned by doing them badly. I exposed administration pages before learning that they belong behind the VPN. I also ran for a while on a single disk with no backup, until one bad upgrade cost me a weekend of restoring everything from scratch.
 
-Virtualization matters when you snapshot before trying something dumb. A dedicated hypervisor host beat bare-metal churn.
+The front server eventually became a project of its own, which I tell in [the story of my reverse proxy]({{< ref "/posts/reverse-proxy-infrastructure/index.md" >}}).
 
-The Lucidchart diagram was the “explain to a roommate” version — which subnet, which box, what is allowed from the internet.
+## Ten tabs, then a dashboard
 
-![Network diagram (Lucidchart)](./images/lucidchart.jpeg)
+Every one of these services is a web page. In March 2021 I started [DasherControl]({{< ref "/projects/notes/dashercontrol/index.md" >}}) so I could stop keeping ten of them open: a dashboard where each service is a panel you can move and resize, and where the arrangement is saved as a workspace. The interface is written in Vue, the server in Rust with Rocket, and the layouts are stored in PostgreSQL. Nearly all of its 131 commits were made in three months.
 
-## Remote access and edge
+![DasherControl with a list of saved workspaces and three panels: a music player, the 2048 game and a text editor](images/dashercontrol-workspace.png "An early version, cropped. Each panel is a web page or a small built-in tool.")
 
-**Caddy** as reverse proxy; public exposure through an **OVH** front so home IP is not the only line of defense. Remote admin and service health became part of the same job as making a service reachable. Automatic HTTPS mattered more than I expected — fewer manual cert renewals, fewer late-night openssl commands. I later mirrored that habit on AWS; see **[Caddy + EC2 + CloudWatch]({{< ref "/posts/caddy-ec2-cloudwatch-lambda/index.md" >}})**.
+I also wanted to manage the containers from the same place, so DasherControl got a Docker panel that lists them and starts or stops each one.
 
-**WireGuard** for VPN — annoying to configure the first time, fast once up. I contributed small setup helpers so friends could connect without reading man pages for a week. Split-tunnel vs full-tunnel was the debate every guest had; document your choice on the wiki page you will forget to update.
+![DasherControl's Docker panel listing two containers, one running and one stopped, with a start or stop button beside each](images/dashercontrol-docker.png "The Docker panel in May 2021, cropped to leave out the network columns.")
 
-## Growth after moving
+The idea came with a limit I could not program away. A site can refuse to be displayed inside another one, and logins inside a frame often fail even when the page appears. The README lists it as a known issue. Those services need a button that opens a normal tab.
 
-New apartment, more VLAN curiosity, **Proxmox** VMs for club projects. **Lucidchart** for the wall diagram; **C4**-style views when explaining the stack to someone else.
+The other problem was mine. This is how the server asked Docker for its images, and the container list worked the same way:
 
-![C4-style view](./images/c4.jpeg)
+```rust
+match self.docker.images().list(&Default::default()).await {
+    Ok(images) => return images,
+    Err(e) => {
+        eprintln!("{}", e);
+        return vec![];
+    },
+}
+```
 
-Later I moved public sites toward **static hosting** (S3/GitHub Pages) to cut always-on cost — the lab stayed for private services.
+If Docker does not answer, the error goes to the server's output and the dashboard receives an empty list. On screen, "nothing is running" and "I cannot reach Docker" look exactly the same. For a tool whose job is to show the state of a server, that is a bad place to be vague. In a new version I would return the error and display it.
 
-## Failures I remember
+## What stayed at home
 
-- **Single disk, no backup** — one bad `apt upgrade` and a weekend restore from scratch.
-- **Exposing admin ports** — learned to put admin UIs behind VPN only.
-- **Thermal noise** — the R710 taught me to care about fan curves before “server” means “bedroom adjacent.”
+After a move, the lab grew again, with more virtual machines on Proxmox, some of them for student club projects. In July 2023 I redrew the whole thing as a C4 diagram written in text, so that it could live in version control.
 
-## Where it landed
+Then I made part of it smaller on purpose. My public sites did not need a server running day and night, so I moved them to static hosting. The lab kept what belongs at home: private services, and data I would rather not leave with a vendor, like [the readings from my bathroom scale]({{< ref "/posts/renpho-health-api-blueprint/index.md" >}}).
 
-A homelab is a sandbox for **platform instincts**: automate installs, document topology, assume failure. Related today: **[MediaBoxDockerCompose](https://github.com/antoinebou12/MediaBoxDockerCompose)** and install scripts on the main CV project list.
+| What | Where it belongs | Why |
+| --- | --- | --- |
+| Public sites | Static hosting | Nothing at home has to stay on for them |
+| Private services | At home | They are not meant for the public |
+| Personal data, like weigh-ins | At home | I would rather not leave it with a vendor |
+| Administration pages | Behind the VPN | I learned this one by getting it wrong |
 
-## Related posts
-
-- [MediaBox homelab — Docker stack notes]({{< ref "/posts/mediabox-homelab-docker-catalog/index.md" >}}) — compose, ports, and Proxmox helper-scripts
-- [Renpho scale + Home Assistant]({{< ref "/posts/renpho-health-api-blueprint/index.md" >}}) — another “own your data at home” project
-- [Skate rack — CAD to plywood]({{< ref "/posts/skate-rack-cad-to-object/index.md" >}}) — physical builds between cable runs
-- [Caddy on AWS]({{< ref "/posts/caddy-ec2-cloudwatch-lambda/index.md" >}}) — same reverse-proxy ideas, different bill
+If I rebuilt it tomorrow, I would start with the backup and finish with the dashboard.

@@ -1,0 +1,16 @@
+left to right direction
+actor "Browser" as web
+component "Android app" as app
+rectangle "ESP32 board" {
+  component "Web server\nHTTP + WebSocket" as srv
+  component "Timer task\ndisplay.cpp" as task
+  component "Wi-Fi setup\nwifi.cpp" as wifi
+  database "NVS\nsaved network" as nvs
+}
+component "4-digit display\nI2C 0x70" as seg
+web --> srv
+app --> srv : esptimer.local
+srv --> task
+srv --> wifi
+wifi --> nvs
+task --> seg

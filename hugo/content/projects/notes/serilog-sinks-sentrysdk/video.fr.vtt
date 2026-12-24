@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script aef41c108bb8257f
+
+00:00:00.500 --> 00:00:03.043
+Vos journaux .NET, acheminés jusqu'à Sentry
+
+00:00:04.313 --> 00:00:10.635
+Votre application tient de beaux journaux, et le jour où ça casse en production, ils dorment dans un fichier que personne n'a ouvert.
+
+00:00:10.955 --> 00:00:17.377
+Ce paquet achemine les journaux Serilog vers Sentry, le service de suivi d'erreurs, sans toucher aux appels déjà dans votre code.
+
+00:00:18.647 --> 00:00:23.740
+Votre application continue d'écrire avec Serilog, et le récepteur attrape chaque événement au passage.
+
+00:00:24.060 --> 00:00:28.565
+Il traduit le niveau et les propriétés, puis envoie un message ou une exception à Sentry.
+
+00:00:29.835 --> 00:00:34.372
+Mettez la clé du projet et quelques options dans le fichier de configuration, et c'est parti.
+
+00:00:34.692 --> 00:00:39.326
+Les journaux précédents voyagent avec l'erreur, qui arrive donc avec les étapes qui l'ont précédée.
+
+00:00:39.646 --> 00:00:43.519
+Ajoutez votre propre filtre pour nettoyer les données sensibles avant qu'elles sortent.
+
+00:00:44.789 --> 00:00:50.132
+En anglais, on appelle ça un « sink », comme un évier. Celui-ci est bien raccordé.

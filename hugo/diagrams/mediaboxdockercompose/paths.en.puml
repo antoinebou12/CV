@@ -1,0 +1,9 @@
+folder "ROOT/downloads" as d
+folder "ROOT/complete/movies" as m
+component "Download client\nsees /downloads" as c
+component "Radarr\nsees /downloads and /movies" as r
+component "Plex\nsees /data/movies" as p
+c -down-> d : writes
+r -up-> d : reads
+r -down-> m : files it
+p -up-> m : reads

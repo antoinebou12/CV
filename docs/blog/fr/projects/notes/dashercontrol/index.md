@@ -1,143 +1,168 @@
-# DasherControl : Un tableau de bord et ses trois frontières
+# DasherControl : un tableau de bord maison en Rust et Vue
 
-> DasherControl réunit des liens et des applications intégrées dans des espaces de travail sauvegardés. Vue gère l’interface, Rust et Rocket exposent…
+> Un tableau de bord auto-hébergé où l'on dispose applications web, raccourcis et un petit panneau Docker sur une grille, pour un serveur à la maison.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/dashercontrol/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/dashercontrol/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/DasherControl
-- Licence: MIT
-- Révision inspectée: d5e4b5af44ce8a19025fd41569978f9a3b1b910d
+- Créé: 2021-03-10. Dernière activité: 2026-05-22
+- Commits : 131. Étoiles : 8. Licence : MIT
+- Langages : Rust 47%, Vue 44%, JavaScript 4%, Shell 3%, Dockerfile 2%
 
-## Résumé
 
-DasherControl réunit des liens et des applications intégrées dans des espaces de travail sauvegardés. Vue gère l’interface, Rust et Rocket exposent l’API, et Diesel conserve la disposition dans PostgreSQL. Le contrôle Docker suit un parcours distinct.
 
-**Pourquoi il existe:** Architecture homelab découplée : backend Rust/Rocket pilotant le démon Docker via Shiplift, associé à un frontend Vue réactif.
+## Dix onglets, une page
 
-**Cas d’usage:** Tableau de bord centralisé pour services conteneurisés en homelab, signets et gestion d'espaces de travail.
+Un serveur maison accumule vite les applications web : un serveur multimédia, un gestionnaire de téléchargements, un gestionnaire de conteneurs. Chacune occupe un onglet. Le README dit le but simplement : les voir sur un seul tableau de bord au lieu d'ouvrir dix onglets, et garder les tâches du quotidien à un clic.
 
-## Cas d’utilisation
+DasherControl est une page faite de tuiles, un peu comme les gadgets de bureau de Windows Vista. Chaque tuile, appelée applet, se déplace et se redimensionne, et la disposition est enregistrée en base de données sous votre compte.
 
-Tableau de bord Rust (Rocket) et Vue pour homelab : espaces de travail en grille d’applets et contrôle Docker de base.
+![Le tableau de bord DasherControl avec des tuiles disposées sur une grille](https://raw.githubusercontent.com/antoinebou12/DasherControl/main/images/DasherControl.png)
 
-- **Se connecter au tableau** (Admin du homelab, PostgreSQL): cargo run --bin create_admin crée le premier compte ; POST /tenants/api/login vérifie le hachage bcrypt et renvoie un JWT utilisé par les routes protégées.
-- **Disposer des applets en grille** (Admin du homelab): GridLayoutMain.vue place des applets comme IFrame, Shortcut, Editor, Canvas, Terminal et DockerManager sur une grille redimensionnable.
-- **Changer d’espace de travail** (Admin du homelab, PostgreSQL): Les routes /workspaces/api créent, mettent à jour, listent et suppriment les espaces de travail et leurs applets, stockés dans PostgreSQL via Diesel.
-- **Piloter les conteneurs Docker** (Admin du homelab, Moteur Docker): /containers/api/docker_list liste les conteneurs via shiplift, et /containers/api/stop/<id> et restart/<id> agissent sur un conteneur si un jeton valide est fourni.
-- **Ouvrir un terminal SSH web** (Admin du homelab): src/bin/start_websocket.rs relie un WebSocket à une session ssh2 pour l’applet Terminal ; le README indique que le terminal web est en cours.
+## Ce que font les tuiles
 
-### Scénario : Installer le tableau de bord sur un serveur Ubuntu
+| Applet | État dans le code |
+| --- | --- |
+| IFrame | Affiche une autre application web dans une tuile. Certains sites refusent d'être encadrés, et leur connexion échoue |
+| Shortcut | Une carte qui mène à un service |
+| Editor | Une tuile d'édition de texte |
+| DockerManager | Liste les conteneurs, actualisée chaque seconde, avec boutons d'arrêt et de départ |
+| Terminal | Inachevé. Le serveur ne fait que renvoyer ce qu'on tape, et le navigateur vise une adresse fixe d'un réseau domestique |
+| Canvas | Un fichier existe, mais le menu ne permet pas de l'ajouter |
 
-1. Construire l’interface avec cd frontend && npm install && npm run build.
-2. Définir DATABASE_URL dans Rocket.toml et .env, puis lancer diesel migration run.
-3. Lancer cargo run --bin create_admin, puis cargo run pour démarrer le serveur Rocket.
-4. Se connecter, ajouter des applets IFrame pour des services comme Sonarr ou Jellyfin et enregistrer l’espace.
-5. Ouvrir l’applet DockerManager pour lister les conteneurs et en redémarrer un.
+Enregistrer, charger et changer d'espace de travail fonctionne dans le code, comme les comptes et la connexion. Le README classe les thèmes, la journalisation, le canvas, le terminal web et les tests comme en cours.
 
-## Langages (octets GitHub Linguist)
+## Ouvrir un espace enregistré
 
-| Langage | % |
-| --- | ---: |
-| Rust | 46.84 |
-| Vue | 43.67 |
-| JavaScript | 4 |
-| Shell | 2.55 |
-| Dockerfile | 2.05 |
-| PLpgSQL | 0.89 |
+Un espace de travail est une disposition nommée. Quand on en choisit un, le navigateur demande ses tuiles au serveur et reconstruit la grille avec leurs positions et leurs tailles.
 
-## Technologies vérifiées
+**Se connecter, puis ouvrir un espace**
 
-- Rust (Rocket) — Rocket web framework in Cargo.toml
-- Vue 3 — Frontend SPA in package.json
-- PostgreSQL — Diesel ORM migrations with PostgreSQL
-- Docker Compose — Multi-stage Dockerfile and docker-compose.yml
+```text
+actors: Vous | Application Vue | Serveur Rocket | PostgreSQL
+Vous -> Application Vue: Courriel et mot de passe
+Application Vue -> Serveur Rocket: `POST /tenants/api/login`
+Serveur Rocket -> PostgreSQL: Trouve le compte, vérifie bcrypt
+Serveur Rocket -> PostgreSQL: Note un nouvel identifiant de session
+Serveur Rocket --> Application Vue: Jeton gardé dans un témoin chiffré
+Vous -> Application Vue: Choisit un espace
+Application Vue -> Serveur Rocket: Son numéro, avec le jeton
+Serveur Rocket -> PostgreSQL: À qui est-il ? Quelles tuiles ?
+Serveur Rocket --> Application Vue: Position, taille et réglages
+```
 
-## Démarrage (commandes du dépôt, non exécutées ici)
+## Les pièces
 
-### README.md · Install (Tested only on Ubuntu 20.04)
+*Schéma : Les actions sur les conteneurs vont du serveur web au démon Docker de la machine. Les pointillés sont ce que le navigateur joint par lui-même.*
+
+Le navigateur fait tourner Vue avec une bibliothèque de grille. Le serveur est en Rust avec le cadriciel Rocket, Diesel pour parler à PostgreSQL et Shiplift pour parler à Docker.
+
+*Schéma : Une tuile n'est qu'un rectangle et un texte qui la décrit : un nouveau type d'applet ne demande aucune nouvelle table.*
+
+## Vérifier qui vous êtes
+
+Le serveur vous remet un JSON Web Token : un mot signé qui dit qui vous êtes et quel est votre rôle. Rocket a un bel outil pour le vérifier, la garde de requête. Une route qui met `Claims` dans ses paramètres ne peut les lire que si cette fonction accepte la requête.
+
+[src/tenants/token.rs](https://github.com/antoinebou12/DasherControl/blob/d5e4b5af44ce8a19025fd41569978f9a3b1b910d/src/tenants/token.rs#L130-L148)
+
+```rust
+    if let Some(auth_header) = request.headers().get_one("Authorization") {
+        let auth_str = auth_header.to_string();
+        if auth_str.starts_with("Bearer") {
+            let token = auth_str[6..auth_str.len()].trim();
+            if let Ok(token_data) = decode_token(token) {
+                if !token_data.is_expired() {
+                    if Tenant::is_valid_login_session(&token_data, &conn) {
+                        return Outcome::Success(token_data);
+                    }
+                }
+            }
+        }
+    }
+
+    Outcome::Failure((
+        Status::Unauthorized,
+        Status::Unauthorized,
+    ))
+}
+```
+
+- Lignes 1-4 : Cherche l'en-tête `Authorization: Bearer` et retire le mot `Bearer`.
+- Lignes 5 : Vérifie la signature et lit le contenu.
+- Lignes 6 : Un jeton dure 24 heures.
+- Lignes 7-9 : L'identifiant de session du jeton doit correspondre à celui de la base. Une nouvelle connexion le remplace, donc les anciens jetons cessent de marcher.
+- Lignes 15-18 : Tout le reste finit en « non autorisé ».
+
+## Vérifier ce qui est à vous
+
+Savoir qui demande n'est que la moitié du travail. L'autre moitié consiste à vérifier que la chose demandée lui appartient.
+
+[src/workspaces/handler.rs](https://github.com/antoinebou12/DasherControl/blob/d5e4b5af44ce8a19025fd41569978f9a3b1b910d/src/workspaces/handler.rs#L10-L27)
+
+```rust
+#[get("/api/<workspace_id>")]
+pub fn get_applets_in_workspace(conn: DbConn, workspace_id: i32, token: Result<Claims, Status>) -> Result<Json<Vec<Applet>>, Status> {
+    let token = match token {
+        Ok(token) => token,
+        Err(e) => return Err(e)
+    };
+    let workspace = match Workspace::get(&conn, &workspace_id) {
+        Ok(workspace) => workspace,
+        Err(_) => return Err(Status::Conflict)
+    };
+    return if &token.sub == &workspace.tenant_id {
+        Applet::all_applets_by_workspace(&conn, workspace_id)
+            .map_err(|error| error_status(error))
+            .map(|applets| Json(applets))
+    } else {
+        Err(Status::Conflict)
+    }
+}
+```
+
+- Lignes 1 : L'adresse porte le numéro de l'espace.
+- Lignes 3-6 : Sans jeton valide, pas de réponse.
+- Lignes 7-10 : Charge l'espace pour connaître son propriétaire.
+- Lignes 11-14 : Envoie les tuiles seulement si le propriétaire est celui qui demande.
+- Lignes 15-17 : Sinon la requête est refusée.
+
+C'est le modèle à suivre, et toutes les routes ne le suivent pas. Supprimer un espace demande un jeton sans jamais comparer le propriétaire, et la mise à jour a le même trou.
+
+## Le lancer
+
+Le README a été testé sur Ubuntu 20.04. Il faut un Rust nightly de cette époque, Node.js, PostgreSQL et l'outil en ligne de commande de Diesel.
 
 ```bash
-// bash scripts/rust-setup-dev.sh
-// bash scripts/js-dev-setup.sh
 cd frontend && npm install && npm run build && cd ..
 cargo install diesel_cli --no-default-features --features postgres
-// go in Rocket.toml and .env and change DATABASE_URL to your postgresql server
+# set DATABASE_URL in .env
 diesel migration run
-// create admin user
-cargo run --bin create_admin
-// run web app
+cargo run --bin create_admin -- you@example.com admin 'choose-a-long-password'
 cargo run
 ```
 
-### README.md · Docker
+Ces commandes viennent du README et du code source ; je ne les ai pas exécutées pour cette page. Un Dockerfile et un fichier Compose sont fournis, mais à partir d'un clone neuf je m'attends à ce que la construction s'arrête : elle copie un `Cargo.lock` absent du dépôt. Elle fixe aussi une image nightly de 2020, et le code utilise une fonction du langage que les versions récentes de Rust ont retirée. Le fichier Compose ne donne pas non plus le socket Docker au conteneur : la liste des conteneurs y resterait vide.
 
-```bash
-DOCKER_BUILDKIT=1 docker build -t antoinebou13/dashercontrol .
-```
+## Avant d'y laisser entrer quelqu'un
 
-### README.md · Docker-compose
+Traitez-le comme un projet d'apprentissage sur une machine que vous seul pouvez joindre.
 
-```bash
-DOCKER_BUILDKIT=1 docker-compose up -d --build && docker-compose logs
-```
+| Accès | Pourquoi | Risque |
+| --- | --- | --- |
+| Socket Docker de l'hôte | Lister, arrêter et démarrer les conteneurs | Qui contrôle le démon Docker peut en général prendre toute la machine |
+| Port 8080, sur toutes les interfaces | Le tableau de bord. La configuration de production active HTTPS | Joignable par tout le réseau |
+| Port 9000 | Le serveur de terminal inachevé | Aucune connexion demandée |
+| Compte PostgreSQL | Comptes, dispositions, historique | Le fichier Compose met un mot de passe trivial |
 
+Le dépôt contient des clés et un fichier `.env` d'exemple. Générez les vôtres avant tout usage, et gardez le tableau de bord sur un réseau de confiance : l'inscription est ouverte, et certaines routes ont encore besoin d'un contrôle d'accès.
 
-### Docker
+## La suite prévue dans le README
 
-```bash
-DOCKER_BUILDKIT=1 docker build -t antoinebou13/dashercontrol .
-DOCKER_BUILDKIT=1 docker-compose up -d --build && docker-compose logs -f
-```
-
-## Fonctions et composants
-
-- **Propriété des espaces** — Les routes de liste obtiennent l’identifiant du tenant depuis un jeton. La route de lecture des applets vérifie le tenant de l’espace avant de retourner son contenu. L’espace et ses applets constituent ainsi une disposition persistante liée à un utilisateur.
-- **Opérations sur les conteneurs** — src/containers/docker.rs regroupe des opérations Docker avec Shiplift. Ces appels gèrent des conteneurs et des images, plutôt que les dispositions. Leur gestion d’échec est importante: une liste en erreur affiche un message et retourne un vecteur vide.
-
-## Architecture
-
-Composants et connexions vérifiés dans le dépôt.
-
-- Interface Vue → Routes Rocket
-- Routes Rocket → Diesel et PostgreSQL
-- Routes Rocket → Adaptateur Shiplift
-- Adaptateur Shiplift → Démon Docker
-
-```mermaid
-flowchart LR
-  n0["Interface Vue"]
-  n1["Routes Rocket"]
-  n2["Diesel et PostgreSQL"]
-  n3["Adaptateur Shiplift"]
-  n4["Démon Docker"]
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n3 --> n4
-```
-
-**Un parcours dans le code:** Le chargement d’un espace passe par ses routes et ses applets. Le redémarrage d’un conteneur passe plutôt par l’adaptateur Docker. L’interface doit distinguer un espace vide, Docker indisponible et une iframe bloquée par l’application intégrée.
-
-## Services Compose
-
-| Service | Runtime | Ports | Dépend de |
-| --- | --- | --- | --- |
-| dashercontrol | Build from multi-stage Dockerfile | 8000:8000 | postgres, startup healthcheck |
-| postgres | postgres:14-alpine | 5432:5432 |  |
-
-## Limites et points à vérifier
-
-D’anciennes routes de création et suppression appliquent des vérifications différentes. Ce prototype nécessite une revue des autorisations opération par opération avant un déploiement partagé.
-
-## Fichiers à lire
-
-- [src/workspaces/handler.rs](https://github.com/antoinebou12/DasherControl/blob/main/src/workspaces/handler.rs)
-- [src/containers/docker.rs](https://github.com/antoinebou12/DasherControl/blob/main/src/containers/docker.rs)
-- [Cargo.toml](https://github.com/antoinebou12/DasherControl/blob/main/Cargo.toml)
+Connexion par GitHub, informations Compose en base de données, générateur de réglages pour le mandataire inverse Caddy, exportation et importation des espaces, fenêtres flottantes et documentation.
 
 

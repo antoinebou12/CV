@@ -1,74 +1,70 @@
-# What a Canadian salary guide says once the tables are read correctly
+# What a Canadian salary guide says once its tables are read right
 
-> Re-reading the 2023 salary guide text kept in AlgoETS/Salary: 19,387 rows, the finance tables that were read as experience levels, and what pay looks like by job family, province and city.
+> My script turned company size into seniority and a receptionist into the best-paid job in Canada. What 14,305 clean rows say.
 
 - HTML page: https://antoineboucher.info/CV/blog/posts/salary-guide-2023-results/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/salary-guide-2023-results/index.md
 - Published: 2026-11-05
-- Updated: 2026-11-05
+- Updated: 2026-12-24
 - Tags: Python, AlgoETS, Data Analysis, Salaries
-- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)The [Salary project](https://antoineboucher.info/CV/blog/projects/notes/salary/) set out to answer a simple question: how is a given job paid from one Canadian region to another? It extracts recruitment-firm salary guides from PDF, puts them in data frames and compares them in notebooks. The notebooks already contain charts. Several of them are wrong, and the reasons are more instructive than the charts themselves.
+- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-This article re-reads the 2023 guide from the text the repository already extracted, fixes what went wrong, and reports what the guide actually says.
 
-## Where the numbers come from
 
-The 2023 guide (the README names Randstad) lists, for each of 56 named regions, tables of jobs with three salary ranges. The repository's extraction step left a full text dump in `sandbox/output/output.txt`, one cell per token, each tagged with the heading level it came from:
+According to the first charts from our [Salary project](https://antoineboucher.info/CV/blog/projects/notes/salary/), the highest salary in Canada belonged to a bilingual receptionist in Simcoe County, at $713,000 a year. The project pulls a recruitment firm's 2023 guide out of its PDF to compare jobs from one region to another. I went back to the extracted text to find out where that number came from, and found a larger mistake underneath.
 
-```text
-<h1>calgary metropolitan region | <h3>business support & operations | <h5>entry | mid | senior |
-<p>administrative assistant | 43.6 - 56.4 | 49.9 - 61.3 | 55.2 - 66.7 | ...
-```
+## The receptionist and the CFO
 
-That tagging is enough to rebuild the tables: `<h1>` is the region, `<h3>` the job family, `<h5>` the column headers, `<p>` a job followed by its ranges, and a `<h2>` footer at the bottom of each page names the province. Amounts are thousands of dollars per year. Every figure below is the median of range midpoints, so "75.0 - 90.0" counts as 82.5.
+The receptionist was quick to solve. The senior range for that row reads "63.1 - 713.0", in thousands, and the original was probably 71.3. A decimal point had moved.
 
-## Three things the extraction got wrong
+The next suspicious row was a chief financial officer at $594,100, labelled "senior". That number was correct. The label was not. In most of the guide, a job has three columns for entry, mid and senior level. In the finance section, the three columns are company sizes: 10 million, 100 million and 1,000 million dollars in revenue. My script had assumed three columns always meant three levels of experience, so running a bigger company had become having more seniority.
 
-**Not every table is entry / mid / senior.** Of 19,387 rows with salary ranges, 17,915 sit under the usual three experience levels. The finance and HR sections are different: 760 rows have four columns for 1, 3, 5 and 10 years of experience, and 677 rows have three columns for company revenue, 10 M$, 100 M$ and 1,000 M$. The scraper assumed three experience levels everywhere. So a chief financial officer at a 1,000 M$ company, top of range 594.1k, became a "senior" salary, and the CFO row tops the notebook's maximum-salary chart.
+Here is that row, in thousands of dollars, read both ways:
 
-**Duplicates and typos.** 3,607 rows repeat a job, region and province already seen; the analysis keeps the first occurrence. Three rows have impossible ranges. The most visible one is a bilingual receptionist in Simcoe County whose senior range reads "63.1 - 713.0", probably 71.3 in the original. In the notebooks, that row is the highest salary in Canada.
+| | First column | Second column | Third column |
+| --- | --- | --- | --- |
+| Printed range | 172.6 to 296.8 | 250.7 to 430.1 | 346.3 to 594.1 |
+| What my script understood | Entry level | Mid level | Senior level |
+| What the header says | $10 million in revenue | $100 million | $1,000 million |
 
-**Mixed units.** The industrial support family (pickers, labourers, drivers, janitors) is quoted per hour: 97% of its mid-level midpoints are under 30. Mixed with annual salaries in thousands, they drag every average down and make "regional spread" rankings meaningless.
+Of 19,387 rows, 677 were priced by company revenue, and 760 more, in finance and human resources, had four columns for 1, 3, 5 and 10 years of experience. My single kind of table was the wrong assumption for more than 1,400 rows.
 
-The comparison notebook adds two code bugs. The 2024 minimum and maximum lists take their senior value from the 2023 frame (`df_sorted_2023`), so the 713k outlier appears in both years. And in the 2024 data, the entry-level maximum has exactly the same mean (94.67) and standard deviation as the mid-level maximum, which points to an entry range built from the wrong numbers. The 2024 guide is also in French while 2023 is in English, so the two years cannot be joined by job title at all.
+## Fourteen thousand rows left
 
-After dropping the three broken rows and the duplicates, 14,305 job-and-region rows remain: 13,063 annual rows covering 371 jobs in 57 regions (York Region exists in both Ontario and New Brunswick), and 1,242 hourly rows.
+Two other problems came out during the cleanup. The industrial support jobs, such as pickers, labourers and drivers, are quoted per hour, so an annual salary of 75 (thousand) sat in the same column as a wage of 22 (dollars). And 3,607 rows repeated a job already listed for the same region.
 
-## What the guide says
+I kept the column headers with each row, set the hourly jobs apart and dropped the duplicates, along with three broken ranges. That left 14,305 rows covering 57 regions. Every figure below is a median of range midpoints, so a range of 75 to 90 counts as 82.5.
 
-**Levels move in fixed steps.** The median midpoint is 66.2k at entry level, 75.9k at mid level and 86.8k at senior level. For the median job, senior pay is 1.30 times entry pay, and 80% of all rows fall between 1.22 and 1.36. That regularity is worth knowing before reading anything into a single job's progression. Hourly industrial support work moves the same way, from $19.8 to $22.3 to $24.9 an hour.
+A median is the value in the middle once everything is sorted. Take five salaries of 60, 70, 80, 90 and 713. Their average is 203, a figure nobody in the group earns. Their median is 80. With a median, one misplaced decimal point can no longer drag a whole province upward.
 
-**Technology pays the most, by a clear margin.**
+## Technology pays best, and the steps are regular
 
-![Horizontal bar chart of median mid-level pay by job family](https://antoineboucher.info/CV/blog/posts/salary-guide-2023-results/images/pay-by-job-family.svg "Median mid-level pay by job family, 2023 guide.")
+![Horizontal bar chart of median mid-level pay by job family, technology first at 97.2k](https://antoineboucher.info/CV/blog/posts/salary-guide-2023-results/images/pay-by-job-family.svg "Median mid-level pay by job family, 2023 guide.")
 
-Technology roles have a median mid-level midpoint of 97.2k, about 15k above engineering (81.8k) and marketing (81.7k). Customer experience and business support are lowest, both at 54.8k.
+Technology comes first at $97,200 for a mid-level job, about $15,000 above engineering and marketing. Customer experience and business support close the list at $54,800.
 
-**Province rankings mostly reflect which jobs are listed.**
+The regularity surprised me more than the ranking. For the median job, senior pay is 1.30 times entry pay, and 80% of jobs fall between 1.22 and 1.36. The guide seems to apply roughly the same ladder to everyone, which is worth knowing before reading anything into the progression of one particular job.
 
-![Horizontal bar chart of median mid-level pay by province](https://antoineboucher.info/CV/blog/posts/salary-guide-2023-results/images/pay-by-province.svg "Median mid-level pay by province, 2023 guide.")
+## Comparing cities means fixing the job
 
-Alberta comes first at 85.2k and Prince Edward Island last at 70.3k, with Québec at 71.4k. But each region lists its own set of jobs, and Québec alone has 16 regions, most of them outside Montréal. A province median compares baskets, not salaries.
+![Horizontal bar chart of median mid-level pay by province, from Alberta at 85.2k to Prince Edward Island at 70.3k](https://antoineboucher.info/CV/blog/posts/salary-guide-2023-results/images/pay-by-province.svg "Median mid-level pay by province, 2023 guide.")
 
-**For the same job, big cities are close.**
+By province, Alberta leads at $85,200 and Québec sits near the bottom at $71,400. I do not trust that chart much. Each region lists its own set of jobs, and Québec has 16 regions, most of them far from Montréal. The chart mostly compares lists of jobs.
+
+Holding the job constant gives a fairer picture.
 
 ![Grouped bar chart of mid-level pay for seven tech roles in four metro areas](https://antoineboucher.info/CV/blog/posts/salary-guide-2023-results/images/tech-pay-by-city.svg "Mid-level midpoints for seven tech roles in four metro areas, 2023 guide.")
 
-Holding the job fixed removes the basket problem. For developer and architect roles, Montréal, Greater Toronto, Greater Vancouver and Calgary are within about 10% of each other. A mid-level full stack developer is at 112.4k in Montréal and 120.2k in Greater Toronto; a cloud architect at 127.7k and 136.2k. DevOps (development) is highest in Montréal, at 110.0k. Support roles are where the cities part ways: a mid-level help desk analyst is at 61.6k in Montréal against 78.7k in Greater Toronto, a 22% gap.
+For developers and architects, Montréal, Toronto, Vancouver and Calgary are within about 10% of each other. A mid-level full stack developer is quoted at $112,400 in Montréal and $120,200 in Greater Toronto. DevOps is even highest in Montréal, at $110,000. The gap opens in support work: a help desk analyst is at $61,600 in Montréal and $78,700 in Greater Toronto, or 22% less.
 
-**Directors lead everywhere.** Among jobs listed in at least 25 regions, the best-paid median midpoints are director of operations (190.4k), e-commerce director (159.7k), construction director (153.6k), manufacturing director (153.3k) and procurement director (152.3k). On the technology side, IT director (151.8k), technical lead (143.1k) and application architect (132.2k) lead.
+These are the ranges a recruitment firm advertises, and actual paycheques can differ.
 
-## Limits of this reading
+## Keep the header with the number
 
-- These are a recruitment firm's ranges, not observed pay. They say what the firm quotes, not what people earn.
-- Medians of midpoints ignore how wide each range is.
-- Province footers are taken as printed; one region, Fort St. John, sits on pages with an Alberta footer.
-- One Québec-only job, "head of workshop and assembly", has a median midpoint of 249k across its 11 regions and is probably mis-extracted; the "at least 25 regions" ranking leaves it out.
-- The 2024 guide is not used here: its entry ranges are unreliable in the saved data and its titles are in French.
+The repair costs almost nothing: store the column header with every value, and translate it to "senior" only when the header says so. Add a unit for each job family and a warning when the top of a range is more than three times the bottom, and both the receptionist and the CFO are caught on the first run.
 
-## What to fix in the repository
+*Diagram: The CFO is caught by the first question. The receptionist is caught by the last, with a top more than eleven times the bottom.*
 
-The fixes are small. Keep the `<h5>` header with each row and only map it to entry / mid / senior when the header says so. Drop exact duplicates on job, region and province. Flag ranges whose high is below the low or more than three times it. Store a unit per job family. Then the comparison notebook's charts become meaningful, and a 2023-to-2024 comparison needs a title mapping between the English and French guides.
+I have left the 2024 guide aside for now. Its entry-level ranges are unreliable in the saved data, and it is in French while the 2023 edition is in English, so the job titles have to be matched before anyone can say how pay moved in a year.
 
-The project note has the code walkthrough, the setup and the full list of limits: [Salary: exploring Canadian salary guides and wage data](https://antoineboucher.info/CV/blog/projects/notes/salary/).

@@ -1,10 +1,97 @@
 ---
-title: "uml-skill: Instructions with a small encoding fallback"
+title: "uml-skill: teach an agent to draw diagrams"
 date: 2026-10-23T12:00:00-04:00
-description: "uml-skill packages diagram-writing instructions and a small Python helper. It is a skill bundle, not an MCP server or an image-generation model. The…"
+lastmod: 2026-12-23
+description: "A skill that tells AI coding agents how to plan, write and render UML and other text diagrams, with a small script for when no server is there."
 translationKey: repository-note-uml-skill
 repository_note: "uml-skill"
+docs: true
 mermaid: true
+aliases:
+  - /projects/uml-skill/
 ---
 
-{{< repository-note >}}
+## Why it exists
+
+An agent can write diagram code, but it may guess a type that does not exist, pack forty boxes into one picture or stop at raw text. A skill is a folder of instructions the agent reads when a task calls for it. This one, named `diagramming-uml`, is the recipe card for diagrams.
+
+It is the companion of [uml-mcp](https://github.com/antoinebou12/uml-mcp): the server draws, the skill says how to work.
+
+{{< usecases >}}
+
+## What is inside
+
+| File | Role |
+| --- | --- |
+| `SKILL.md` | When to start, the planning steps, the tool calls, readability rules |
+| `references/DIAGRAM-TYPES.md` | Which diagram type suits which intent |
+| `scripts/kroki_url.py` | Builds a picture link without the server |
+| `AGENTS.md`, `CLAUDE.md` | Reading order for coding agents |
+
+The rules are concrete: stay near 25 nodes in Mermaid and 30 in PlantUML, label every branch, highlight one thing at most.
+
+## From a request to a picture
+
+{{< diagram "route" "What the skill asks the agent to do, depending on what it has at hand." >}}
+
+{{< sequence title="With the server connected" >}}
+actors: You | Agent | uml-mcp
+You -> Agent: Draw our login flow
+Agent -> Agent: Reads the skill, picks a sequence diagram
+Agent -> uml-mcp: `validate_uml` (optional)
+Agent -> uml-mcp: `generate_uml`
+uml-mcp --> Agent: Link, or an error to fix
+Agent --> You: Link and the source
+{{< /sequence >}}
+
+## The fallback script
+
+Kroki is a web service that draws text diagrams. Its links carry the whole source, compressed, so building one needs no server call at all.
+
+{{< walk lang="python" file="scripts/kroki_url.py" url="https://github.com/antoinebou12/uml-skill/blob/05b27cdbe68ea3a9543b8ce8f66586b62194892a/scripts/kroki_url.py#L22-L39" >}}
+def encode_for_kroki(text: str) -> str:
+    """Compress and base64url-encode text for Kroki GET requests."""
+    if not text:
+        return ""
+    compress_obj = zlib.compressobj(level=9, method=zlib.DEFLATED, wbits=15)
+    compressed = compress_obj.compress(text.encode("utf-8")) + compress_obj.flush()
+    encoded = base64.urlsafe_b64encode(compressed).decode("ascii")
+    return encoded.replace("+", "-").replace("/", "_")
+
+
+def kroki_url(
+    code: str,
+    diagram_type: str = "plantuml",
+    fmt: str = "svg",
+    base: str = "https://kroki.io",
+) -> str:
+    """Build a Kroki diagram URL from diagram source text."""
+    return f"{base.rstrip('/')}/{diagram_type}/{fmt}/{encode_for_kroki(code)}"
+===
+3-4 | Nothing to draw gives an empty string.
+5-6 | Compresses with zlib at the strongest level.
+7 | Base64 with the URL-safe alphabet.
+8 | This replacement changes nothing: line 7 already uses `-` and `_`.
+11-18 | Assembles server, diagram type, format and encoded source.
+{{< /walk >}}
+
+## Install and use
+
+The README gives this route, among others; I did not run it.
+
+```bash
+npx @smithery/cli@latest skill add antoinebou12/uml
+```
+
+For Cursor, you can also copy the folder into `.cursor/skills/diagramming-uml/`. The script needs only Python's standard library.
+
+```bash
+cat diagram.puml | python scripts/kroki_url.py -t plantuml
+```
+
+## What to watch
+
+- The skill itself needs no account or key. The command above needs Node.js.
+- A Kroki link contains your source. Anyone with the link can read it, and `kroki.io` receives it when the picture is opened. Use `--base` for your own Kroki server.
+- The script takes Kroki's names (`plantuml`, `mermaid`), not uml-mcp's (`class`, `sequence`).
+- A skill is advice: the agent may not follow every step.

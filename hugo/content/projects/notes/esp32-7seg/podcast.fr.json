@@ -1,44 +1,60 @@
 {
-  "title": "Une horloge Wi-Fi à sept segments",
+  "title": "La minuterie qu'on lit du divan",
   "lines": [
     {
       "speaker": "A",
-      "text": "Pensez à une vieille horloge numérique, avec ses chiffres à sept segments qui brillent, sauf que celle-ci vit sur votre Wi-Fi."
+      "text": "Qui aime se lever pour aller régler la minuterie de la cuisine ?"
     },
     {
       "speaker": "B",
-      "text": "Comment une horloge se connecte au Wi-Fi sans clavier ?"
+      "text": "Moi. C'est mon seul exercice de la journée."
     },
     {
       "speaker": "A",
-      "text": "C'est la partie sympa. ESP32-7SEG tourne sur un microcontrôleur ESP32. Au démarrage, le firmware vérifie s'il a déjà des paramètres Wi-Fi sauvegardés à réutiliser. Si oui, il se connecte. Sinon, il ouvre un parcours de configuration pour régler le réseau."
+      "text": "Antoine en a fait une qu'on laisse bien en vue et qu'on démarre avec son téléphone. Quatre chiffres lumineux, comme sur un réveil, et une petite carte pas chère avec le Wi-Fi intégré."
     },
     {
       "speaker": "B",
-      "text": "Et une fois connectée ?"
+      "text": "Encore un compte à créer, je suppose."
     },
     {
       "speaker": "A",
-      "text": "Il y a une interface HTTP, donc l'affichage se contrôle par le réseau. Le projet inclut aussi un contrôleur mobile, écrit en Kotlin, pour piloter des affichages à plusieurs chiffres."
+      "text": "Aucun compte, aucun nuage. La carte est son propre site web. On ouvre sa page, on choisit cinq minutes et on démarre. Il y a aussi une application Android, qui passe par les mêmes adresses."
     },
     {
       "speaker": "B",
-      "text": "Donc du firmware et une appli."
+      "text": "Mais elle n'a pas de clavier. Comment on lui donne le Wi-Fi de la maison ?"
     },
     {
       "speaker": "A",
-      "text": "Oui. Du firmware en C plus plus sur la carte, du Kotlin sur le téléphone, avec PlatformIO et Gradle pour la compilation. Le tout sous licence MIT."
+      "text": "Au premier démarrage, elle ouvre son propre petit réseau. Tu t'y connectes, tu choisis ton Wi-Fi dans une liste, et elle s'en souvient. Si tu déménages, elle ne retrouve plus l'ancien et elle rouvre le sien."
     },
     {
       "speaker": "B",
-      "text": "Joli petit projet matériel de bout en bout."
+      "text": "Et elle compte juste ?"
     },
     {
       "speaker": "A",
-      "text": "Tout à fait. La page écrite détaille la décision au démarrage et le parcours de configuration."
+      "text": "Elle n'additionne pas les secondes une par une. À chaque tic, elle regarde depuis combien de temps tu as appuyé sur le bouton. Un tic en retard ne s'accumule donc pas."
+    },
+    {
+      "speaker": "B",
+      "text": "Ça, c'est un truc à retenir pour n'importe quelle minuterie."
+    },
+    {
+      "speaker": "A",
+      "text": "Et le décompte roule dans sa propre tâche, ce qui laisse la page web disponible pendant ce temps-là."
+    },
+    {
+      "speaker": "B",
+      "text": "Je sors le fer à souder ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Prévois une petite réparation avant. En lisant le code actuel, Antoine s'attend à ce que la compilation bloque sur une variable oubliée. Et garde la carte sur un réseau de confiance, à la maison."
     }
   ],
-  "audio_hash": "7923366bc15236b0",
-  "duration_seconds": 69,
-  "source_hash": "4f613b930f4f1a11"
+  "audio_hash": "1dd0efb274d5d2b4",
+  "duration_seconds": 93,
+  "source_hash": "d563012e2936b723"
 }

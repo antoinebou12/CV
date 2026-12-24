@@ -1,73 +1,91 @@
 ---
-image_alt: "Collection de démos CodePen — éditeur et grille type vague Three.js (illustration du billet)"
+image_alt: "Grille de cubes verts en forme de vague, à côté d'un éditeur de code"
 post_kind: article
-title: "Démos CodePen (collection)"
+title: "Refaire mes CodePen de 2017 sans jQuery"
 date: 2017-01-10T10:00:00-04:00
-lastmod: 2026-05-23T01:00:00-04:00
-description: "Intégrations CodePen live de l’ère jQuery/vanilla (~2016–2017) : formulaires, widgets, getDisplayMedia, tableau noir Canvas et vague Three.js."
+lastmod: 2026-12-24T09:00:00-05:00
+description: "Vers 2017, j'ai appris le frontal en faisant de petits essais : un tableau noir, une vague de cubes, un compte à rebours. J'en ai refait six pour cette page, et la plupart des bibliothèques ne servaient plus à rien."
 translationKey: codepen-demos-antoinebou13
-tags:
-  - CodePen
-  - Frontend
-  - JavaScript
-  - CSS
-  - Canvas
-  - Three.js
-  - WebGL
-  - jQuery
-  - HTML
-  - WebRTC
-images:
-  - images/featured.jpeg
+aliases:
+  - /posts/codepen-blackboard-canvas-tutorial/
+  - /posts/codepen-threejs-wave-tutorial/
+  - /posts/tutorial-jquery-step-progress-bar/
+  - /posts/tutorial-webrtc-screen-capture/
+  - /posts/tutorial-custom-countdown-timer/
+  - /posts/tutorial-date-range-picker-component/
+  - /posts/tutorial-jquery-messenger-image-bubbles/
+tags: ["CodePen", "Frontend", "JavaScript", "Canvas", "HTML"]
+images: ["images/featured.jpeg"]
 ---
 
-CodePen, c’était mon **carnet de labo public** avant ce blog Hugo — aperçu instantané, commentaires et forks sans déployer. Voici des **intégrations CodePen live** de l’ère jQuery et vanilla (~2016–2017) : petits labos UI, puis deux démos plus longues (Canvas et Three.js). Chaque carte reprend le **titre du pen** — pas seulement le slug. Forkez sur CodePen pour adapter.
+Avant d'avoir un site, j'avais [CodePen](https://codepen.io/antoinebou13). On écrit à gauche, quelque chose bouge à droite, et personne ne vous parle de déploiement. Vers 2016 et 2017, c'est comme ça que j'ai appris le frontal, une petite idée à la fois.
+
+Je voulais que ces essais vivent aussi ici. Au lieu de les intégrer, j'en ai réécrit six pour voir ce qu'il reste d'utile dans l'ancien code.
 
 <!--more-->
 
+## Une vague de cubes
 
+{{< pen name="wave" id="rNoqVOj" >}}
 
-## Expériences UI et formulaires
+C'était le plus ambitieux. L'original utilisait Three.js, avec la souris, le clavier et même une manette. Une grille de cubes monte et descend selon le sinus de sa distance au centre.
 
-{{< codepen_grid >}}
-{{< codepen_card user="antoinebou13" slug="BMdzwx" height="400" title="Formulaire d’inscription (Log in Page Style)" caption="Mise en page type Bootstrap : courriel, mot de passe, cases à cocher, boutons radio, liste déroulante et zone de texte — surtout de la pratique HTML/CSS." >}}
-{{< codepen_card user="antoinebou13" slug="JxrqQx" height="400" title="Console style terminal (Simple Console style)" caption="Trois fausses lignes de terminal avec curseur clignotant ; la frappe dans un champ se reflète dans le texte du prompt." >}}
-{{< codepen_card user="antoinebou13" slug="ZEENwWB" height="400" title="En-tête fixe avec liens d’ancrage" caption="Longue page factice, barre de navigation noire qui se fixe après l’image d’en-tête, liens qui scrollent vers les sections." >}}
-{{< /codepen_grid >}}
+Le nouveau dessine sur un simple canevas 2D. Il fait tourner chaque coin avec deux rotations, trie les cubes de l'arrière vers l'avant et les peint dans cet ordre. Pour 484 cubes, ça suffit. Pour une vraie scène, je reprendrais Three.js sans hésiter.
 
-## Widgets à la jQuery
+Un canevas 2D ignore tout de la profondeur. C'est une feuille de papier, et ce qu'on peint en dernier couvre le reste. L'ordre compte donc : si on peint un cube lointain après un cube proche, il apparaît par-dessus. On appelle ça l'algorithme du peintre, parce qu'un peintre fait pareil : le ciel d'abord, l'arbre ensuite.
 
-{{< codepen_grid >}}
-{{< codepen_card user="antoinebou13" slug="byVQKJ" height="400" title="Barre de progression par étapes" caption="Indicateur horizontal en quatre étapes avec pastilles numérotées ; jQuery marque les étapes complétées et raccourcit le libellé du premier champ sur écran étroit." >}}
-{{< codepen_card user="antoinebou13" slug="jjzxER" height="400" title="Sélecteur de plage de dates (double champ)" caption="Élément personnalisé daterangepicker-two-input avec Moment.js et le plugin Date Range Picker — départ/retour et nombre de nuits." >}}
-{{< codepen_card user="antoinebou13" slug="xMXNyy" height="400" title="Minuteur (Bootstrap)" caption="Saisie des minutes, démarrage avec Entrée, affichage min/sec, bouton reset et court son à la fin du décompte." >}}
-{{< /codepen_grid >}}
+{{< diagram "article-wave" "Tout recommence à chaque image. C'est le tri qui donne de la profondeur à un canevas plat." >}}
 
-## API navigateur
+## Un tableau noir
 
-{{< codepen_grid >}}
-{{< codepen_card user="antoinebou13" slug="qzQpYg" height="420" title="Capture d’écran (ScreenShare)" caption="Démo getDisplayMedia : démarrer/arrêter, aperçu vidéo, bordure rouge « enregistrement » et panneau de log pour les réglages de piste et les erreurs." >}}
-{{< /codepen_grid >}}
+{{< pen name="board" id="MLEdxr" >}}
 
-## Démos plus fournies
+Choisissez une craie, dessinez, déposez une image, enregistrez le résultat. Souris, doigt et stylet demandaient autrefois trois séries d'événements. Les événements de pointeur couvrent maintenant les trois, et un stylet envoie aussi sa pression.
 
-{{< codepen_grid >}}
-{{< codepen_card user="antoinebou13" slug="MLEdxr" height="440" title="Tableau noir Canvas HTML5 (Blackboard Interactive)" caption="Surface de dessin plein écran : couleur et épaisseur du trait, glisser des images importées, export PNG, effacer traits et images." >}}
-{{< codepen_card user="antoinebou13" slug="rNoqVOj" height="480" title="Vague Three.js (3D Animation)" caption="Grille de cubes verts animés par une onde sinusoïdale ; souris, clavier, zoom à la molette et option manette pour la caméra." >}}
-{{< /codepen_grid >}}
+## Un compte à rebours
 
-## Tous les pens (liens rapides)
+{{< pen name="countdown" id="xMXNyy" >}}
 
-| Pen | CodePen |
-|-----|---------|
-| Formulaire d’inscription | [BMdzwx](https://codepen.io/antoinebou13/pen/BMdzwx) |
-| Console terminal | [JxrqQx](https://codepen.io/antoinebou13/pen/JxrqQx) |
-| En-tête fixe + ancres | [ZEENwWB](https://codepen.io/antoinebou13/pen/ZEENwWB) |
-| Barre d’étapes | [byVQKJ](https://codepen.io/antoinebou13/pen/byVQKJ) |
-| Plage de dates | [jjzxER](https://codepen.io/antoinebou13/pen/jjzxER) |
-| Minuteur | [xMXNyy](https://codepen.io/antoinebou13/pen/xMXNyy) |
-| Capture d’écran | [qzQpYg](https://codepen.io/antoinebou13/pen/qzQpYg) |
-| Tableau noir Canvas | [MLEdxr](https://codepen.io/antoinebou13/pen/MLEdxr) |
-| Vague Three.js | [rNoqVOj](https://codepen.io/antoinebou13/pen/rNoqVOj) |
+La première version enlevait une seconde à chaque battement. Les navigateurs ralentissent les minuteries des onglets en arrière-plan, alors elle prenait du retard. Celle-ci garde l'heure de fin et calcule ce qui reste. Elle demeure juste même si l'onglet s'endort.
 
-D’anciens articles détaillés sur certaines de ces idées ont été regroupés ici ; les alias du site pointent toujours vers cette page.
+Prenons un compte à rebours de cinq minutes, et supposons que le navigateur ne laisse passer que 20 battements par minute quand l'onglet est caché :
+
+| Moment | En comptant les battements | En lisant l'heure |
+| --- | --- | --- |
+| Départ | 5:00 | 5:00 |
+| Après une minute devant vous | 4:00 | 4:00 |
+| Après une autre minute, onglet caché | 3:40 | 3:00 |
+
+Le premier a maintenant 40 secondes de retard et ne les rattrapera jamais. Le second peut manquer autant de battements qu'on veut. Au prochain, il regarde l'heure et affiche la bonne valeur.
+
+## Un petit terminal
+
+{{< pen name="terminal" id="JxrqQx" >}}
+
+L'ancien ne faisait que recopier votre texte dans une fausse invite. Maintenant, il répond un peu. Tapez `aide`.
+
+## Les étapes d'un formulaire
+
+{{< pen name="steps" id="byVQKJ" >}}
+
+jQuery déplaçait la ligne colorée d'une étape à l'autre. Des compteurs CSS dessinent maintenant les numéros, et un seul attribut, `aria-current`, indique où vous êtes, autant au style qu'à un lecteur d'écran.
+
+`aria-current="step"` est une petite note dans la page qui veut dire *vous êtes ici*. Un lecteur d'écran, le logiciel qui lit une page à voix haute pour les personnes qui ne la voient pas, le dit en arrivant à cette étape.
+
+## Montrer son écran
+
+{{< pen name="capture" id="qzQpYg" >}}
+
+Partager un écran demandait autrefois une extension. Avec `getDisplayMedia`, c'est un seul appel, et le navigateur vous demande quelle fenêtre montrer. L'aperçu reste sur votre appareil.
+
+## Ceux que j'ai laissés sur CodePen
+
+- [Un sélecteur de dates](https://codepen.io/antoinebou13/pen/jjzxER) avec départ, retour et nombre de nuits
+- [Un formulaire d'inscription](https://codepen.io/antoinebou13/pen/BMdzwx), de mon époque Bootstrap
+- [Un en-tête fixe](https://codepen.io/antoinebou13/pen/ZEENwWB) avec des liens vers chaque section
+
+## Ce qui a changé depuis
+
+Les six démos tiennent dans un seul script, sans bibliothèque. Ça en dit plus sur les navigateurs que sur moi : ils ont absorbé ce que faisaient jQuery et ses extensions.
+
+Ce qui me manque, c'est la vitesse. Une idée après le souper, quelque chose à l'écran dix minutes plus tard. J'essaie encore de travailler comme ça, et [la suite de l'histoire]({{< ref "/posts/software-engineering-journey" >}}) commence avec la même habitude.

@@ -1,76 +1,76 @@
 {
-  "title": "From face-swap jokes to millions of plays",
+  "title": "My Snapchat lenses have been played 14 million times",
   "lines": [
     {
       "speaker": "A",
-      "text": "Fourteen million plays. That's the all-time total on Snapchat lenses that Antoine started making as a joke for friends in 2017."
+      "text": "He made his last Snapchat lens in 2020. In October 2026, the counter says fourteen million plays."
     },
     {
       "speaker": "B",
-      "text": "Fourteen million? From a hobby?"
+      "text": "Fourteen million! For something he stopped doing six years earlier?"
     },
     {
       "speaker": "A",
-      "text": "From a hobby. He used Lens Studio, which made face tracking and simple materials approachable, and shipped forty-two lenses between 2017 and 2020, for himself and for clients. The biggest, Go Crazy Facetime, passed about 2.9 million plays."
+      "text": "Yep. Forty-two lenses, made between 2017 and 2020, mostly for fun, some for clients on Fiverr. And people just kept opening them."
     },
     {
       "speaker": "B",
-      "text": "What changed from fun to a side business?"
+      "text": "What were they, though? Because I'm imagining something very elaborate."
     },
     {
       "speaker": "A",
-      "text": "He noticed the metrics tab. After that, every release was a tiny product launch: a thumbnail, a preview video, one clear hook. Then Fiverr clients came along."
+      "text": "Not at all. One is called BIG SMILE, and it stretches your smile way too far. Another puts your face inside the window of a 1990s drawing program, with the little tool buttons and everything."
     },
     {
       "speaker": "B",
-      "text": "How did a client project work?"
+      "text": "Okay, I'd open that. It's one face and one idea, and you get it in a second."
     },
     {
       "speaker": "A",
-      "text": "Four steps. A brief with a reference video, a quick prototype sent as a screen recording before any polish, review cycles, and delivery. He also kept a short checklist per lens: licensed audio, a thumbnail readable at phone size, effects triggering on the right part of the face, and a ten-second preview that shows the hook."
+      "text": "And the biggest one, Go Crazy Facetime, had almost three million plays on its own back in 2023. A handful of lenses carry most of the total."
     },
     {
       "speaker": "B",
-      "text": "Smart. Plays and views are different, right?"
+      "text": "How much work is behind one of those?"
     },
     {
       "speaker": "A",
-      "text": "Yes. A lens can be opened once and watched several times, so he looks at both. Lifetime numbers are twenty million views, over seven hundred thousand shares and about 470 unique posters."
+      "text": "Snapchat's editor handles the face tracking, so what's left is the idea, the drawing and the timing. The slow bit was animation. Animated effects need a pile of images with transparent backgrounds, one for each frame."
     },
     {
       "speaker": "B",
-      "text": "Did he build any tools?"
+      "text": "And cutting a video into frames by hand sounds miserable."
     },
     {
       "speaker": "A",
-      "text": "A small utility that converts a GIF or video into PNG sequences, which Lens Studio wants for many effects. Batch export beats screenshotting frames by hand, and other Lens Studio creators picked it up too."
+      "text": "So he wrote a script. You give it a green screen video, it takes out the green and hands you one transparent picture per frame. He put it online in 2019, and other people making lenses started using it."
     },
     {
       "speaker": "B",
-      "text": "And Snapchat noticed?"
+      "text": "That's my favourite part. The lens is a joke, but the tool behind it helps other people make their own."
     },
     {
       "speaker": "A",
-      "text": "They called him to collect Lens Studio feedback from active creators. He shared what he met daily, like load times, preview fidelity and documentation."
+      "text": "And then Snapchat phoned him. They were asking people who used their editor what they thought of it."
     },
     {
       "speaker": "B",
-      "text": "What's next?"
+      "text": "You start making lenses for fun, and the company calls to ask how its tool could be better. Not bad."
     },
     {
       "speaker": "A",
-      "text": "He wants to explore Meta Spark for cross-platform AR."
+      "text": "Some lenses did get turned down along the way, by Snapchat or by a client. He treated those as practice for the next one."
     },
     {
       "speaker": "B",
-      "text": "So what's the takeaway?"
+      "text": "And there's something reassuring in the rest. A small, silly thing can keep finding people long after you've moved on."
     },
     {
       "speaker": "A",
-      "text": "Lenses were his first taste of shipping creative work to millions of anonymous users with real analytics. Tight loops and testing on real devices carry over to everything else. The full page has the numbers and the tool link."
+      "text": "So if you've got a tiny idea that makes a friend laugh, it might be worth finishing. The article has links that open the lenses right in your browser, if you want to see your own smile stretched."
     }
   ],
-  "source_hash": "cb20a7b83805e2f2",
-  "audio_hash": "80ec7b0cf836d16b",
-  "duration_seconds": 131
+  "audio_hash": "5bd28299c8745ec2",
+  "duration_seconds": 131,
+  "source_hash": "1a2bc946e5477989"
 }

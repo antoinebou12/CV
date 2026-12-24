@@ -1,172 +1,86 @@
 ---
-post_kind: article
-title: "Économie des boîtes LEGO avec science des données"
+title: "Suivre le prix d'une boîte LEGO de 1965 avec Python"
 date: 2024-05-30T12:00:00-04:00
-lastmod: 2026-11-05T12:00:00-05:00
-description: "Tendances Rebrickable, prix BrickEconomy, scraping Playwright, régression sur le set 001-1 — récit avec graphiques, code dans LegosTracker."
-images:
-  - images/featured.png
+lastmod: 2026-12-24T09:00:00-05:00
+description: "J'ai récupéré les prix de revente d'une boîte LEGO de 1965 et tracé une tendance, puis regardé de près ce qu'étaient les points."
 translationKey: economics-lego-data-science
-tags:
-  - LEGO
-  - Data Science
-  - Pandas
-  - Scraping
-  - Playwright
-  - Data Visualization
-  - Scikit-learn
-canonicalURL: "https://medium.com/@antoine.boucher012/economics-of-lego-sets-with-data-science-a4ca07d613fb"
+topic: ai-data
+post_kind: article
+tags: ["LEGO", "Data Science", "Pandas", "Scraping", "Playwright"]
+images: ["images/set-001-1-regression.png"]
+image_alt: "Nuage de points de la valeur de la boîte LEGO 001-1 de 1965 à 2024 avec une droite de tendance prolongée jusqu'en 2030"
+show_hero: false
 ---
 
-Je collectionne les LEGO et j’écris du Python : j’ai donc croisé les exports **Rebrickable** avec un scraper **BrickEconomy** pour voir comment les boîtes et les thèmes ont évolué, et si un modèle simple pouvait suivre le prix de revente d’une boîte classique comme la **001-1**. Les notebooks et le scraper sont dans **[AlgoETS/LegosTracker](https://github.com/AlgoETS/LegosTracker)**.
+Je collectionne les LEGO et j'écris du Python. Tôt ou tard, j'allais me demander ce que vaut une vieille boîte et si un modèle pouvait en suivre le prix. J'ai construit un outil de collecte, choisi une boîte d'engrenages de 1965 et tracé une tendance jusqu'en 2030. La droite est facile à tracer. Comprendre ce que représentent les points sous la droite a pris plus de temps, et ma lecture du graphique a changé.
 
 <!--more-->
 
-## Sources de données
+## Un catalogue qui grossit sans arrêt
 
-| Jeu de données | Ce qu’il apporte |
-|----------------|------------------|
-| **CSV Rebrickable** | boîtes, thèmes, pièces, couleurs, inventaires : idéal pour compter et joindre |
-| **BrickEconomy (scrapé)** | historique de valeur et fourchettes de prix des boîtes scellées, absents de Rebrickable |
+J'ai commencé avec [Rebrickable](https://rebrickable.com/downloads/), qui publie tout son catalogue en fichiers CSV : boîtes, thèmes, pièces, couleurs. Compter les boîtes par année prend une ligne de pandas.
 
-Rebrickable publie `sets.csv`, `themes.csv`, `parts.csv`, `colors.csv` et les tables d’inventaire. Le schéma ci-dessous montre comment elles se joignent.
+![Diagramme en barres des boîtes LEGO par année de 1949 à 2024, de quelques dizaines à plus de 1 100](images/sets-by-year.png "Boîtes parues par année dans le catalogue de Rebrickable. L'année 2024 était encore en cours.")
 
-![Tables Rebrickable et leurs clés](images/img-001.png)
+Le compte monte à partir de la fin des années 1990 et dépasse 1 000 par an vers 2020. Star Wars est de loin le plus gros thème, avec environ 900 boîtes, devant Friends, un peu sous les 600. Les boîtes grossissent aussi : la moyenne a tourné autour de 100 pièces pendant des décennies avant d'atteindre 300 en 2023.
 
-## Les boîtes au fil des décennies
+Un catalogue dit ce qui existe. Il n'a aucune idée de ce que les gens paient pour une boîte scellée trente ans plus tard.
 
-Regrouper `sets` par `year` fait ressortir deux tendances :
+## Les prix se cachaient dans un script
 
-```python
-sets.groupby('year')['name'].nunique().plot(kind='bar')
-plt.title("The Numbers of Sets by Year")
-plt.show()
+[BrickEconomy](https://www.brickeconomy.com) estime justement cela, boîte par boîte, avec un historique dessiné en graphique. Il n'y a pas de tableau à copier. Les points sont écrits dans un script à l'intérieur de la page, prêts à être tracés par Google Charts.
 
-parts_by_year = sets[['year', 'num_parts']].groupby('year', as_index=False).mean()
-parts_by_year.plot(x='year', y='num_parts', color="purple")
-plt.title("Average Number of Parts by Year")
-plt.show()
-```
+![Code source d'un script de page, avec des lignes de dates et de prix en dollars canadiens passées à un graphique](images/price-history-script.png "L'historique de prix d'une boîte, dans le script qui dessine son graphique.")
 
-1. Le **nombre de boîtes** par année grimpe fortement à partir de la fin des années 1990 et dépasse 1 000 ces dernières années.
-2. Le **nombre moyen de pièces** par boîte augmente aussi : moins de 100 pendant presque toutes les années 1970 et 1980, autour de 300 au sommet.
+J'ai donc écrit un petit outil de collecte avec Playwright. Il ouvre la page dans un vrai navigateur, lit les balises de script et en extrait les lignes. C'est plus lent qu'une simple requête, mais l'outil voit la page comme un visiteur. Je l'ai lancé sur neuf vieilles boîtes et j'ai enregistré les résultats en CSV.
 
-![Nombre de boîtes publiées par année](images/img-002.png)
+## Quarante-trois pièces de 1965
 
-![Nombre moyen de pièces par boîte et par année](images/img-003.png)
+La boîte 001-1 s'appelle Gears. Elle est sortie en 1965 sous la marque Samsonite, avec 43 pièces et un prix de détail de 6,68 dollars canadiens. Son historique est long, ce qui en faisait une bonne candidate pour un modèle.
 
-## Les thèmes qui dominent le catalogue
+![Page BrickEconomy de la boîte 001 LEGO Samsonite Gears, avec des prix de vente dispersés, une valeur de 265,03 $ CA et un prix de détail de 6,68 $ CA](images/set-001-1-page.png "La page de la boîte 001-1.")
 
-On compte les boîtes par `theme_id`, on joint `themes`, on garde les thèmes de premier niveau (sans `parent_id`) et on trace les dix plus gros :
+Mon script retirait les symboles de devise et renommait la colonne « USD Value ». Le site m'affichait pourtant des dollars canadiens depuis le début. L'étiquette est toujours fausse sur mes graphiques.
 
-```python
-set_themes = sets["theme_id"].value_counts()
-set_themes = pd.DataFrame({"id": set_themes.index, "count": set_themes.values})
-set_themes = pd.merge(set_themes, themes, on="id")
-set_themes_no_parent = set_themes[pd.isnull(set_themes["parent_id"])]
-set_themes_top_10 = set_themes_no_parent.sort_values(by=["count"], ascending=False)[:10]
-top_10 = set_themes_top_10["count"]
-top_10.index = set_themes_top_10["name"]
-top_10.plot.bar(color="gold", rot=30)
-```
-
-![Les 10 thèmes qui comptent le plus de boîtes](images/img-004.png)
-
-Star Wars arrive loin devant, suivi de Friends, Gear, Ninjago, Bionicle et Technic. Gear et Service Packs rappellent que le catalogue compte bien plus que des boîtes à construire.
-
-## Pourquoi scraper BrickEconomy ?
-
-Rebrickable dit **ce qui existe**, pas **ce que les gens paient sur le marché secondaire**. BrickEconomy affiche, pour chaque boîte, des estimations de valeur, des prévisions de croissance et les tendances de vente. J’ai donc écrit un scraper avec **Playwright**, **asyncio**, des modèles **pydantic** pour la validation et **aiohttp**.
-
-![Ce que BrickEconomy publie pour une boîte : valeur, prévision de croissance, tendance des ventes](images/img-005.png)
-
-```bash
-pip install playwright pydantic aiohttp pandas scikit-learn matplotlib
-playwright install
-```
-
-L’historique des prix n’est pas dans un tableau HTML. Il se trouve dans un script en ligne qui alimente un `DataTable` Google Charts ; `parse_history` lit donc les balises `<script>` et en extrait les lignes.
-
-![Le script de graphique qui contient l’historique des prix](images/img-006.png)
-
-La classe `LegoAPI` complète (navigation, `parse_history`, `parse_set`, écriture CSV) est dans le dépôt et dans l’[article original sur Medium](https://medium.com/@antoine.boucher012/economics-of-lego-sets-with-data-science-a4ca07d613fb).
-
-## Historique de prix de la boîte 001-1
-
-La 001-1, la boîte Samsonite Gears de 1965, est un bon cas d’essai : un long historique et assez de reventes pour tracer une courbe.
-
-![Page BrickEconomy de la 001-1 Samsonite Gears](images/img-007.png)
-
-Le scraper écrit deux fichiers par boîte. `001-1_history.csv` contient des valeurs datées avec des annotations, comme la sortie de la boîte, et `001-1_new.csv` des fourchettes de valeur mensuelles pour les exemplaires scellés.
-
-![001-1_history.csv : valeurs datées et annotations](images/img-009.png)
-
-![001-1_new.csv : fourchettes de valeur mensuelles](images/img-008.png)
-
-Le nettoyage supprime les doublons, retire les symboles monétaires, convertit les dates et écarte les valeurs nulles :
-
-```python
-df_0011.drop_duplicates(inplace=True)
-df_0011['Currency Value'] = df_0011['Currency Value'].fillna(0)
-df_0011['Currency Value'] = df_0011['Currency Value'].str.replace('[^\d.]', '', regex=True)
-df_0011['Currency Value'] = pd.to_numeric(df_0011['Currency Value'], errors='coerce')
-df_0011.drop(['Value', 'Status'], axis=1, inplace=True)
-df_0011['Date'] = pd.to_datetime(df_0011['Date'], errors='coerce')
-df_0011.rename(columns={'Currency Value': 'USD Value', 'Description': 'Set Description'}, inplace=True)
-df_0011['USD Value'] = df_0011['USD Value'].fillna(0)
-df_0011 = df_0011[df_0011['USD Value'] != 0]
-```
-
-Une réserve : BrickEconomy affichait des dollars canadiens pendant ma session (`C$` dans les valeurs brutes), et le notebook renomme quand même la colonne `USD Value`. Lisez l’axe ci-dessous en dollars canadiens.
-
-![Sortie du notebook : boîtes la moins chère et la plus chère, prix moyen](images/img-010.png)
-
-## Une régression linéaire comme prévision modeste
-
-Le modèle est une simple régression linéaire de la valeur en fonction de la date, prolongée jusqu’en 2030 :
+Est ensuite venu le modèle, une simple régression linéaire de la valeur selon la date :
 
 ```python
 X = df_0011['Date'].map(pd.Timestamp.toordinal).values.reshape(-1, 1)
 y = df_0011['USD Value'].values
-
 model = LinearRegression().fit(X, y)
-
-future_dates = pd.date_range('2008-12-31', '2030-12-31', freq='Y')
-future_dates_ordinal = future_dates.map(pd.Timestamp.toordinal).values.reshape(-1, 1)
-future_predictions = model.predict(future_dates_ordinal)
 ```
 
-![Régression linéaire de la boîte 001-1 et prédictions futures](images/img-011.png)
+![Nuage de points des valeurs de la boîte 001-1 avec une droite de régression rouge et une projection verte en pointillés jusqu'en 2030](images/set-001-1-regression.png "La tendance de la boîte 001-1. L'axe indique USD, les valeurs sont en dollars canadiens.")
 
-Ce n’est pas un signal d’achat. C’est une façon de poser des questions simples : la tendance domine-t-elle, les résidus se regroupent-ils par époque, et à quel point les pics récents au-dessus de 600 s’en écartent-ils ? Tracer le gain entre deux observations rend ces pics évidents.
+La droite gagne environ 6,60 $ CA par an et atteint à peu près 379 $ CA à la fin de 2030. Elle explique 60 % de la variation. Elle affirme aussi que la boîte valait moins 55 $ CA l'année de sa sortie, ce qui rappelle bien ce qu'une ligne droite connaît aux jouets.
 
-![Gain et valeur dans le temps pour la 001-1](images/img-012.png)
+Un mot sur ces 60 %. Imaginez qu'on devine le même prix moyen pour toutes les dates et qu'on additionne les carrés des erreurs. Se servir de la droite enlève 60 % de ce total. Ce nombre dit à quelle distance la droite passe des points qu'on lui a donnés. Il ne dit pas si ces points sont justes, et rien non plus sur les années après le dernier.
 
-## Quand ne pas se fier à cette analyse
+## Ce qu'étaient vraiment les points
 
-| Piège | Effet |
-|-------|-------|
-| Scraper cassé | Des mois manquants ressemblent à des krachs |
-| Biais du survivant dans la table des boîtes | Les boîtes retirées faussent les comptes |
-| Modèle linéaire sur des boîtes à la mode | Les résidus explosent |
-| Confondre revente et prix de détail | Une tout autre histoire économique |
+En rouvrant le fichier, deux choses me dérangent plus que la droite.
 
-## À retenir
+La première est le dernier point, le plus haut du graphique, à 622,66 $ CA. Il est daté d'août 2024, alors que j'avais récupéré la page en février. La ligne porte la mention « Estimate » : c'est la prévision du site lui-même, et je l'avais donnée à mon modèle comme si quelqu'un avait payé ce prix.
 
-Les données LEGO sont désordonnées et amusantes : de quoi **pratiquer pandas**, apprendre la **discipline du scraping asynchrone**, et se rappeler qu’un prix de revente, c’est du sentiment plus du plastique, pas des fondamentaux.
+La seconde est l'espacement. De 1974 à 2006, il y a exactement une valeur par année, toujours le premier décembre. Les vraies ventes d'une boîte rare ne suivent pas un tel horaire. Ces points ressemblent eux aussi à des estimations : ma régression décrivait donc surtout le modèle de quelqu'un d'autre.
 
-## Articles liés
+À partir de 2007, le calendrier compte deux dates par année, le 1er juin et le 1er décembre. Le même fichier contient aussi quelques valeurs à des jours ordinaires, et ce sont elles qui ressemblent à des ventes. Côte à côte, les deux sortes ne racontent pas la même histoire :
 
-- [Bases vectorielles et films similaires]({{< ref "/posts/vector-databases-similar-movies/index.fr.md" >}}) : un autre jeu de données pédagogique
-- [MarketWatch en Python]({{< ref "/posts/marketwatch-python-trading/index.fr.md" >}}) : un autre marché, la même curiosité
+| Sur le calendrier régulier | Un jour ordinaire, pas loin |
+| --- | --- |
+| 1er juin 2016 : 266,51 $ CA | 28 juin 2016 : 67,50 $ CA |
+| 1er juin 2018 : 370,14 $ CA | 22 mars 2018 : 108,00 $ CA |
+| 1er décembre 2019 : 403,92 $ CA | 22 janvier 2020 : 202,50 $ CA |
+| 1er décembre 2020 : 270,35 $ CA | 21 janvier 2021 : 243,00 $ CA |
 
-## Références
+En juin 2016, la valeur du calendrier était environ quatre fois plus élevée que l'autre, à moins d'un mois d'écart. La différence diminue ensuite. Deux autres jours ordinaires, à la fin de 2023, répètent simplement les 597 $ CA que le site m'affichait en février. Même cette colonne mérite donc un deuxième regard. Le fichier ne dit pas dans quel état était chaque boîte, alors je ne peux pas dire quelle colonne est la plus proche de la vérité. Je peux dire qu'une seule droite à travers les deux fait la moyenne de deux choses différentes.
 
-- [Téléchargements Rebrickable](https://rebrickable.com/downloads/)
-- [BrickEconomy](https://www.brickeconomy.com)
-- [AlgoETS/LegosTracker](https://github.com/AlgoETS/LegosTracker)
-- [Exploring LEGO History (inspiration GitHub)](https://github.com/hevalhazalkurt/exploring_the_data_of_LEGO_history)
+La valeur actuelle est tout aussi fragile. Mon fichier de février dit 597 $ CA. Sur la page que j'ai capturée pour l'article, la même boîte scellée vaut 265 $ CA. La boîte n'avait pas changé. L'estimation, oui.
 
----
+## Si je recommençais
 
-*Publié à l’origine sur [Medium](https://medium.com/@antoine.boucher012/economics-of-lego-sets-with-data-science-a4ca07d613fb) (en anglais).*
+Je garderais seulement les lignes aux dates irrégulières, celles qui ressemblent à des ventes, quitte à avoir une dizaine de points plutôt que quatre-vingts. J'enregistrerais la devise à côté de chaque montant, et je relirais la même page chaque mois, puisque le mouvement de l'estimation en dit plus sur la méthode qu'une lecture isolée. Et je laisserais la boîte 001-1 en dehors de mes plans de retraite.
+
+{{< diagram "article-rows" "Deux questions à poser à chaque ligne avant qu'elle n'atteigne le modèle." >}}
+
+Les notebooks et l'outil de collecte sont dans [LegosTracker]({{< ref "/projects/notes/legostracker/index.fr.md" >}}). Les graphiques du catalogue s'inspirent d'un [projet sur l'histoire de LEGO](https://github.com/hevalhazalkurt/exploring_the_data_of_LEGO_history), et une version antérieure de ce texte a paru en anglais sur [Medium](https://medium.com/@antoine.boucher012/economics-of-lego-sets-with-data-science-a4ca07d613fb).

@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script cc679dee3588b61d
+
+00:00:00.500 --> 00:00:02.377
+Ask for a diagram, get it in chat
+
+00:00:03.647 --> 00:00:09.826
+You ask your AI assistant to explain a login flow, and it answers with six paragraphs where one drawing would do.
+
+00:00:10.146 --> 00:00:14.813
+With uml-mcp connected, it can draw the diagram and show it in the conversation.
+
+00:00:16.083 --> 00:00:21.744
+The assistant writes the diagram as text, and the server checks that text before drawing anything.
+
+00:00:22.064 --> 00:00:27.904
+Then Kroki or a built-in plugin turns it into a picture, which comes back to the chat with a link to edit it.
+
+00:00:29.174 --> 00:00:33.804
+Describe a sequence of calls in plain words and get the diagram right where you asked.
+
+00:00:34.124 --> 00:00:39.441
+In chats that support the viewer, change the source or the theme, then export a PDF.
+
+00:00:39.761 --> 00:00:42.705
+Run the server and its drawing engine on your own machine.
+
+00:00:43.975 --> 00:00:47.691
+The assistant can still get your architecture wrong. At least now you can see it.

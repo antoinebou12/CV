@@ -1,0 +1,12 @@
+start
+:Measure the average loudness\nof the file (dBFS);
+:Threshold = average + offset\n(-14 by default);
+:Find quiet stretches of\nat least 500 ms;
+:Cut there, keep up to 500 ms\nof silence around each piece;
+while (chunk left?) is (yes)
+  :Save it as a WAV file;
+  :Send it to recognition;
+  :Append the text;
+endwhile (no)
+:Print the whole text;
+stop

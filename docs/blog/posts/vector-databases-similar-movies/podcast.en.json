@@ -1,60 +1,76 @@
 {
-  "title": "Finding movies that feel alike",
+  "title": "What does 75 percent similar mean?",
   "lines": [
     {
       "speaker": "A",
-      "text": "You loved a movie and want more like it. How does a computer know which ones feel alike? Antoine taught this as a three-part story, and it starts with turning movies into numbers."
+      "text": "Ask a computer for films like The Matrix, and it answers: the two sequels, at seventy-five and seventy-three percent. Then The Mummy, at fifty-six."
     },
     {
       "speaker": "B",
-      "text": "Numbers? How do you turn a movie into numbers?"
+      "text": "The Mummy? I can sort of see it. But fifty-six percent of what?"
     },
     {
       "speaker": "A",
-      "text": "With embeddings. He combines a movie's title, year, genres, cast, director and summary into text, and an encoder turns it into a list of numbers, a vector. Similar movies end up close together. Think of a map where movies about the same thing cluster like neighbourhoods."
+      "text": "That's the question at the heart of this project. Antoine built it to teach vector search at AlgoÉTS, with a catalog of six hundred and thirty-one films."
     },
     {
       "speaker": "B",
-      "text": "And Part 1 is where that lives?"
+      "text": "Vector search. Give me the simple version."
     },
     {
       "speaker": "A",
-      "text": "Yes, in PostgreSQL with pgvector. The vectors sit beside the normal columns, and finding nearest neighbors becomes plain SQL: order by distance, limit ten. Antoine compared five models, BART, GTE, MiniLM, RoBERTa and e5-large, and also cosine and Euclidean distance. Cosine compares the angle between vectors, so a short and a long text about the same topic still match."
+      "text": "Take everything you know about a film: title, year, genres, cast, director, summary. Turn it into one line of text. Then a model turns that text into an arrow in space. Films that resemble each other get arrows pointing nearly the same way."
     },
     {
       "speaker": "B",
-      "text": "Part 2 changes the tool?"
+      "text": "So finding a similar film means finding the closest arrow."
     },
     {
       "speaker": "A",
-      "text": "It moves to Qdrant with MovieLens, behind a FastAPI app. There are two kinds of vectors. Dense ones, 384 numbers, encode the title and genres, to answer titles that read like this query. Sparse ones encode each user's ratings, to answer users with similar taste."
+      "text": "Right. And he kept those arrows in PostgreSQL, a regular database, so students could look up the row, read the text and understand why two films ended up side by side."
     },
     {
       "speaker": "B",
-      "text": "How do the recommendations work?"
+      "text": "And how do we get to the percentages?"
     },
     {
       "speaker": "A",
-      "text": "Your ratings become a sparse query. Qdrant finds the twenty nearest users, and the app adds up their ratings for movies you haven't seen. The top five are your recommendations. It's like asking twenty people with your taste what they loved. The web app lets you pick the dataset, either MovieLens one hundred K or one million, and a mode, by ratings or by title and genre."
+      "text": "He ran the same catalog through five different models. For The Incredibles, one said Toy Story, two said Up, another Shark Tale, the last one Ice Age. All sensible answers. Then he plotted the score of every film in the catalog, the good matches and all the rest."
     },
     {
       "speaker": "B",
-      "text": "And Part 3?"
+      "text": "And that's where it gets interesting."
     },
     {
       "speaker": "A",
-      "text": "Retrieval plus a local language model. The pgvector rows become evidence. The question is embedded, a nearest-neighbors query pulls the top movies, and a prompt gives those rows to an Ollama model through LangChain, so the answer is grounded in the same catalog."
+      "text": "Very. One model gives almost everyone more than eighty percent, like a teacher who hands out A's to the whole class. Another spreads its marks from ten to seventy-five. So an eighty from the first one tells you very little, and the second one never gives an eighty at all."
     },
     {
       "speaker": "B",
-      "text": "So three questions, three tools."
+      "text": "So you have to know the teacher before you read the grade."
     },
     {
       "speaker": "A",
-      "text": "Exactly: plot language, taste overlap, and explaining why. The notebooks and animations are in the AlgoETS repository, and the write-up has the diagrams."
+      "text": "That's a lovely way to put it. The second half of the project goes to MovieLens, a well-known set of film ratings. There, each person becomes a list of the films they rated, and the system finds the twenty people with the closest taste to suggest something new."
+    },
+    {
+      "speaker": "B",
+      "text": "Like asking twenty friends who like what you like."
+    },
+    {
+      "speaker": "A",
+      "text": "Exactly, and no model to train. Looking closely at that data taught him something else: the film descriptions there held titles and genres, with no plots. Knowing what goes in tells you what the search can really answer."
+    },
+    {
+      "speaker": "B",
+      "text": "So look at the text, then look at all the scores."
+    },
+    {
+      "speaker": "A",
+      "text": "Those are the two exercises he'd start with today. The full article has the charts and a recording of the search page in action."
     }
   ],
-  "source_hash": "21608e5cad58b899",
-  "audio_hash": "13bb0a12f16ec687",
-  "duration_seconds": 139
+  "audio_hash": "55d415910e9c3757",
+  "duration_seconds": 142,
+  "source_hash": "d796fd61eb6cdf91"
 }

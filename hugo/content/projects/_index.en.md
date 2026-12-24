@@ -1,6 +1,8 @@
 ---
-title: "Open-source projects"
-description: "Public projects, forks and archived experiments by Antoine Boucher, with source links and a dated GitHub snapshot."
+title: "Projects"
+description: "Tools other developers install, graphics research, console homebrew and home-lab experiments. Each page says what the project is for, how it works and how to run it."
 translationKey: public-project-directory
-lastmod: 2026-10-26
+lastmod: 2026-12-23
+aliases:
+  - /projects/notes/antoinebou12/
 ---

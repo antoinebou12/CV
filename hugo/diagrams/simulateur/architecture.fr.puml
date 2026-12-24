@@ -1,0 +1,19 @@
+left to right direction
+actor "Admin" as admin
+actor "Joueur" as player
+rectangle "Django avec Daphne" {
+  component "Tableaux de bord\net vues REST" as web
+  component "Boucle de simulation\nmodèles de bruit" as loop
+  component "Consommateur\nWebSocket" as ws
+}
+database "PostgreSQL\nou SQLite" as db
+queue "Redis" as redis
+component "Ollama\nfacultatif" as llm
+admin --> web
+player --> web
+player <--> ws
+web --> db
+web ..> llm
+loop --> db
+loop --> redis
+redis --> ws

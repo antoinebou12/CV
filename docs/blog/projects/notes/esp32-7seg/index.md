@@ -1,90 +1,145 @@
-# ESP32-7SEG: An embedded clock with network setup
+# ESP32-7SEG: a Wi-Fi countdown on four digits
 
-> ESP32-7SEG connects an ESP32 clock display to network configuration and an HTTP interface. The firmware startup decides whether saved Wi-Fi settings can…
+> Firmware and an Android app that turn an ESP32 board and a four-digit display into a countdown timer and stopwatch you control over Wi-Fi.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/esp32-7seg/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/esp32-7seg/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/ESP32-7SEG
-- License: MIT
-- Inspected revision: 6cac20eed8dc6293d011a0c8a8341654e0870b80
+- Created: 2024-02-13. Last activity: 2026-12-16
+- Commits: 30. Stars: 1. License: MIT
+- Languages: Kotlin 58%, C++ 40%, C 2%
 
-## Summary
 
-ESP32-7SEG connects an ESP32 clock display to network configuration and an HTTP interface. The firmware startup decides whether saved Wi-Fi settings can be reused or whether the device needs its setup path.
 
-**Why it exists:** Embedded microcontroller firmware and mobile controller for driving multi-digit 7-segment displays.
+## A timer you set from across the room
 
-**Best fit:** Physical computing status dashboards and hardware displays.
+A kitchen timer makes you walk to it. This one sits where everyone can read it, and you start it from your phone. An ESP32, a small and cheap board with Wi-Fi built in, drives a four-digit display like the ones on an alarm clock, showing minutes and seconds.
 
-## Use cases
+The board is its own website. There is no cloud service and no account.
 
-ESP32 firmware and an Android app that drive an I2C 7-segment display as a countdown or stopwatch over Wi-Fi.
+![The web page served by the board, with stopwatch, countdown and preset buttons](https://antoineboucher.info/CV/blog/projects/notes/esp32-7seg/images/featured.png)
 
-- **Join the board to Wi-Fi** (Timer operator, ESP32 + 7-seg display): Without saved credentials, wifi.cpp starts an access point named ESPTimer; the / page then serves the setup form, and POST /connect stores the SSID and password in NVS.
-- **Start a countdown or stopwatch** (Timer operator, ESP32 + 7-seg display): POST /timer-action with action, mode, minutes and seconds starts, pauses or stops a FreeRTOS task (COUNTDOWN or STOPWATCH) in display.cpp.
-- **Set the digits directly** (Timer operator, ESP32 + 7-seg display): POST /update-display with minutes and seconds calls updateDisplay() and pushes a displayUpdated message.
-- **Follow updates live** (Android app, ESP32 + 7-seg display): The /ws WebSocket broadcasts timerStarted, timerStopped and displayUpdated JSON; the Android WebSocketClient listens to it.
-- **Control it from Android** (Timer operator, Android app): TimerApiService.kt maps the same endpoints with Retrofit (/timer-action, /connect, /scan, /update-display, /device-info) behind the TimerControl and WiFiConnect fragments.
+## What it does, and what is shaky
 
-### Scenario: Setting up a 5-minute countdown on a fresh board
+| Feature | State in the code |
+| --- | --- |
+| First-time Wi-Fi setup from a browser | The board opens its own network and lists nearby ones |
+| Countdown and stopwatch | Run in a background task, up to 99 minutes 59 seconds on the display |
+| Live updates | Sent to browsers and apps over a WebSocket |
+| Android app | Native controls, presets and a notification |
+| Pause | Suspends the timer; pressing start begins again from the values sent, it does not resume |
+| Bluetooth | A scanning function exists but nothing calls it |
 
-1. Wire the Adafruit I2C backpack to SDA, SCL, VCC and GND, then flash the firmware with pio run -t upload (env firebeetle).
-2. On first boot no credentials are in NVS, so join the ESPTimer access point and open the board's page.
-3. Pick a network from /scan and submit it to /connect; the board saves it and joins the LAN.
-4. Read the new IP in the serial monitor at 115200 baud and open it in a browser or the Android app.
-5. Send action=start, mode=countdown, minutes=5, seconds=0 to /timer-action; the display counts down and /ws reports each update.
+One honest warning: in the current source, the pause handler in `web_server.cpp` uses a variable it never declares, so I expect the build to fail there until it is added. A compiled `firmware.bin` from February 2024 is in `firmware/v0.0.1.zip`.
 
-## Languages (GitHub Linguist bytes)
+## Starting a countdown
 
-| Language | % |
-| --- | ---: |
-| Kotlin | 58.26 |
-| C++ | 39.56 |
-| C | 2.18 |
+**Five minutes, from the phone**
 
-## Features and components
-
-- **Boot and connectivity** — setup initializes NVS and checks its result. It loads saved credentials, attempts a connection and falls back to setupWiFi if needed. The same fallback runs when no saved credentials exist.
-- **Display and web modules** — After connectivity setup, main.cpp calls startClockDisplay and setupWebServer. display.cpp, wifi.cpp and web_server.cpp keep hardware display, connection management and HTTP handling in separate modules.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- ESP32 boot → NVS saved settings
-- NVS saved settings → Connect or setup Wi-Fi
-- Connect or setup Wi-Fi → Clock display
-- Connect or setup Wi-Fi → HTTP interface
-
-```mermaid
-flowchart LR
-  n0["ESP32 boot"]
-  n1["NVS saved settings"]
-  n2["Connect or setup Wi-Fi"]
-  n3["Clock display"]
-  n4["HTTP interface"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n2 --> n4
+```text
+actors: You | Phone or browser | ESP32 | Display
+You -> Phone or browser: Pick 5 minutes, press start
+Phone or browser -> ESP32: `POST /timer-action`
+ESP32 -> ESP32: Creates the timer task
+ESP32 --> Phone or browser: "Timer started" on the WebSocket
+ESP32 -> Display: Shows 05:00
+ESP32 -> Display: One update per second
+ESP32 --> Phone or browser: Remaining time on each tick
 ```
 
-**One path through the code:** Follow the saved-credentials branch in setup. A stored network is attempted first, but failure still reaches setupWiFi. Only after that branch does the code start the display and web server.
+## The parts
 
-## Constraints and checks
+*Diagram: The web page and the Android app use the same HTTP addresses, so the board has one interface to maintain.*
 
-Hardware wiring, display support and Wi-Fi setup must be checked on the device. This HTTP interface should not be assumed safe for unrestricted Internet exposure.
+*Diagram: The intended life of the timer. Stop always brings it home.*
 
-## Files to read
+## Counting without drifting
 
-- [src/main.cpp](https://github.com/antoinebou12/ESP32-7SEG/blob/main/src/main.cpp)
-- [src/display.cpp](https://github.com/antoinebou12/ESP32-7SEG/blob/main/src/display.cpp)
-- [src/web_server.cpp](https://github.com/antoinebou12/ESP32-7SEG/blob/main/src/web_server.cpp)
-- [platformio.ini](https://github.com/antoinebou12/ESP32-7SEG/blob/main/platformio.ini)
+The ESP32 runs FreeRTOS, which lets several tasks take turns. The timer gets its own task, so the web server stays responsive while it counts.
+
+[src/display.cpp](https://github.com/antoinebou12/ESP32-7SEG/blob/6cac20eed8dc6293d011a0c8a8341654e0870b80/src/display.cpp#L77-L92)
+
+```cpp
+unsigned long now = millis();
+int elapsedTime = (now - startTime) / 1000;
+
+switch (currentMode)
+{
+    case COUNTDOWN:
+    {
+        int remainingTime = max(setTimeSeconds - elapsedTime, 0);
+        int remainingMinutes = remainingTime / 60;
+        int remainingSeconds = remainingTime % 60;
+        updateDisplay(remainingMinutes, remainingSeconds, callbacks->displayCallback);
+        if (remainingTime <= 0)
+        {
+            stopTimeTask(callbacks->timerCallback);
+        }
+        break;
+```
+
+- Lines 1-2: `millis()` is the time since power-up. Elapsed time is computed from the start, so a late tick does not add up.
+- Lines 4-5: What happens depends on the mode.
+- Lines 8-10: Countdown: what is left, never below zero, split into minutes and seconds.
+- Lines 11: Writes the digits and tells the listeners.
+- Lines 12-15: At zero the task stops itself.
+
+There is a subtlety here. Stopping "itself" deletes the running task immediately, so the lines that clear the display and set the mode back to stopped are not reached when a countdown ends. The digits stay at zero.
+
+## Finding the network
+
+[src/main.cpp](https://github.com/antoinebou12/ESP32-7SEG/blob/6cac20eed8dc6293d011a0c8a8341654e0870b80/src/main.cpp#L17-L30)
+
+```cpp
+// Attempt to load saved WiFi credentials
+String ssid, password;
+if (loadWiFiCredentials(ssid, password)) {
+    if (!connectToWiFi(ssid.c_str(), password.c_str())) {
+        Serial.println("Failed to connect with saved credentials. Switching to AP mode.");
+        setupWiFi();
+    }
+} else {
+    Serial.println("No stored WiFi credentials found. Setting up as AP.");
+    setupWiFi();
+}
+
+startClockDisplay();
+setupWebServer();
+```
+
+- Lines 3: Reads the network name and password saved in NVS, the board's small permanent memory.
+- Lines 4-7: Tries them. If they fail, for instance after moving house, the board opens its own network instead.
+- Lines 8-10: Nothing saved: first run, same fallback.
+- Lines 13-14: Only then does it start the display and the web server.
+
+## Build it
+
+You need an ESP32 board (the README uses a FireBeetle), an Adafruit 7-segment display with I2C backpack, wires, and PlatformIO.
+
+```bash
+git clone https://github.com/antoinebou12/ESP32-7SEG.git
+cd ESP32-7SEG
+pio run --target upload
+pio device monitor
+```
+
+These are PlatformIO's usual commands applied to the project's `platformio.ini`; I did not run them. On first boot, join the `ESPTimer` network and open the address shown in the serial monitor. Choose your Wi-Fi, then use `http://esptimer.local`, the name the board announces on your network. The `android` folder opens in Android Studio.
+
+## Access and safety
+
+| What | Detail |
+| --- | --- |
+| Open setup network | `ESPTimer` has no password. Anyone nearby can join while it is up |
+| Web server on port 80 | Plain HTTP, no login. Anyone on the network can run the timer or reset the Wi-Fi settings |
+| Any web origin allowed | Other web pages open in your browser can call the board |
+| Stored Wi-Fi password | Kept in NVS, not encrypted by this code |
+| Android permissions | Location and Wi-Fi (Android requires location to scan networks), internet and notifications |
+
+Keep it on a home network you trust and never forward its port from your router. A guest or separate network for gadgets is a good place for it.
 
 

@@ -1,68 +1,80 @@
 {
-  "title": "Sharing GPUs for machine learning inference",
+  "title": "Three events, three changed minds",
   "lines": [
     {
       "speaker": "A",
-      "text": "Training a model gets the glory. But inference, answering real requests all day, is what keeps the meter running. How do you run that well on shared GPUs?"
+      "text": "A webinar about graphics cards, a breakfast about data and an evening about Copilot. That was Antoine's 2023 in tech events, and each one changed how he looks at something."
     },
     {
       "speaker": "B",
-      "text": "I'd guess it's a scheduling question, not just a model question."
+      "text": "Start with the graphics cards."
     },
     {
       "speaker": "A",
-      "text": "That's exactly how a Run:ai webinar framed it, and Antoine kept notes. Run:ai is a control layer on top of Kubernetes for shared GPU clusters, with fair queues, visibility and policies."
+      "text": "The webinar was by Run:ai, about running AI models on Amazon's cloud. Companies often give each model its own GPU, and most of that expensive card sits idle. So they slice it, like a pizza, and several models each take a piece."
     },
     {
       "speaker": "B",
-      "text": "What did the dashboard show?"
+      "text": "And if everyone's still hungry?"
     },
     {
       "speaker": "A",
-      "text": "Jobs, queues and utilization. The useful gap is between allocated GPU time and used GPU time, because that's where money leaks. Inference replicas show up as real objects, not just anonymous pods. His takeaway: you should be able to answer who's holding the GPU right now in under a minute."
+      "text": "You order another pizza. In the demo, each model server asked for four tenths of a card. Two fit on one card, and with a third slice the cluster grew to a second machine. The dashboard showed one point two GPUs in use across two cards."
     },
     {
       "speaker": "B",
-      "text": "And the command line?"
+      "text": "What did Antoine keep from that?"
     },
     {
       "speaker": "A",
-      "text": "It mirrors the interface: submit workloads, inspect queues, plug into pipelines. A typical flow is that CI builds a container, then the CLI registers an inference workload with CPU, GPU and memory bounds. Autoscaling then follows queue depth, latency targets, or a schedule that scales down nights and weekends."
+      "text": "The gap between what's reserved and what's really working. For him, a platform is something that can tell you who's holding the GPU and how busy it is."
     },
     {
       "speaker": "B",
-      "text": "What about scaling a model up?"
+      "text": "Now breakfast, please."
     },
     {
       "speaker": "A",
-      "text": "The model view treats one service as many replicas behind it. That's the difference between one pod on one machine and a service that survives losing a node. The multi-instance slide covers duplicating workers across nodes while watching GPU memory."
+      "text": "March 29, at the Four Seasons in Montréal, with Snowflake. Sharethrough walked through its real data architecture, and Infostrux shared stories from its customers. One of them was in healthcare, sharing data with partners on three continents."
     },
     {
       "speaker": "B",
-      "text": "And ten teams sharing eight GPUs?"
+      "text": "That sounds delicate."
     },
     {
       "speaker": "A",
-      "text": "That's where the workload policies come in: per-team caps, priorities and preemption rules. Inference wants a steady baseline with bursts. Training wants long blocks. A good platform shows queue position so nobody waits blindly."
+      "text": "It is, and that's what the morning was about. Before, sharing data meant sending someone a file. Here, there's one copy, and you decide who can see which rows. They also talked about clean rooms, where two companies compare their data and neither one hands over its raw tables."
     },
     {
       "speaker": "B",
-      "text": "What did he keep for later?"
+      "text": "And the Copilot evening?"
     },
     {
       "speaker": "A",
-      "text": "A short plan. Separate node pools for inference. Define latency targets first, then choose autoscaling signals. Put team, model and environment labels on from day one, so cost conversations are easy."
+      "text": "September 28, in a classroom at ÉTS. Cédille, a student club, invited GitHub and Arctiq. About a dozen people, laptops open. The moment that got a reaction was a command that drafts a notebook from code you already have."
     },
     {
       "speaker": "B",
-      "text": "That's a handy checklist."
+      "text": "Goodbye, blank page."
     },
     {
       "speaker": "A",
-      "text": "It is. The full write-up has the dashboard, CLI and scaling screenshots from the session."
+      "text": "Right. People asked practical questions too: what leaves my computer, who's responsible for the code it writes, can I use it at school or on an internship."
+    },
+    {
+      "speaker": "B",
+      "text": "And where did Antoine land?"
+    },
+    {
+      "speaker": "A",
+      "text": "Copilot as a fast first draft. It's great for explaining code you don't know and for setting up tests, and the person who signs the work understands every line. He was already applying that to his own project, getting ChatGPT to draw diagrams."
+    },
+    {
+      "speaker": "B",
+      "text": "The article has photos from the breakfast and the classroom, plus the slides that stuck with him."
     }
   ],
-  "source_hash": "a312d3f2b3966a8b",
-  "audio_hash": "9b195e64720b984d",
-  "duration_seconds": 133
+  "audio_hash": "4225cdb468104f62",
+  "duration_seconds": 146,
+  "source_hash": "86e8a4e1d7420867"
 }

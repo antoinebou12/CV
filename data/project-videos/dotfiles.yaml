@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "A fresh Linux machine, set up your way"
+  goal:
+    - "A new machine starts bare, and the first evening goes to reinstalling the same editor, shell and tools."
+    - "These scripts keep that evening in one repository, ready to run again."
+  parts: ["Install script", "Package manager", "Your tools"]
+  how:
+    - "The script first looks at which Linux it is on, because each family installs software differently."
+    - "Then it runs the step you asked for, such as the editor, the terminal or a programming language."
+  uses:
+    - { label: "Run one step", say: "Install only the editor settings, and leave the rest alone." }
+    - { label: "Prepare for work", say: "Add tools like Python, Docker or the cloud command lines." }
+    - { label: "Learn the trick", say: "See how one function hides the differences between Linux families." }
+  close: "Read the scripts before you run them. They ask for administrator rights, and they mean it."
+fr:
+  tagline: "Une machine Linux neuve, à votre main"
+  goal:
+    - "Une machine neuve arrive vide, et la première soirée passe à réinstaller le même éditeur, le même terminal et les mêmes outils."
+    - "Ces scripts gardent cette soirée dans un dépôt, prête à être relancée."
+  parts: ["Script", "Gestionnaire de paquets", "Vos outils"]
+  how:
+    - "Le script regarde d'abord sur quel Linux il se trouve, car chaque famille installe ses logiciels à sa manière."
+    - "Ensuite, il lance l'étape demandée, comme l'éditeur, le terminal ou un langage de programmation."
+  uses:
+    - { label: "Une étape à la fois", say: "Installez seulement les réglages de l'éditeur, sans toucher au reste." }
+    - { label: "Se préparer à travailler", say: "Ajoutez Python, Docker ou les outils infonuagiques en ligne de commande." }
+    - { label: "Apprendre l'astuce", say: "Voyez comment une seule fonction cache les différences entre les familles de Linux." }
+  close: "Lisez les scripts avant de les lancer. Ils demandent les droits d'administrateur, et ce n'est pas pour rire."

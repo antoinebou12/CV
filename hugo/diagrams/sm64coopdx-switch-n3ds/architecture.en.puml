@@ -1,0 +1,17 @@
+package "Shared game (upstream)" {
+  component "Mario 64 engine" as engine
+  component "Co-op sync\nand Lua mods" as coop
+  component "Network interface" as net
+}
+package "Switch layers" {
+  component "Video, audio,\ninput, lifecycle" as sw
+  component "CoopNet, direct,\nlocal wireless" as swnet
+}
+package "New 3DS layers" {
+  component "Citro3D, NDSP,\ndual screen" as ctr
+}
+engine --> coop
+coop --> net
+net --> swnet
+engine --> sw
+engine --> ctr

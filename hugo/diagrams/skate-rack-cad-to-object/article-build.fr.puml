@@ -1,0 +1,14 @@
+start
+:Dessiner le support en CAO;
+:Acheter contreplaqué, bois,
+vis et teinture;
+repeat
+  :Percer le fond rond d'une fente;
+  :Scier ses deux côtés droits;
+  :Limer jusqu'à ce que
+plus rien n'accroche;
+repeat while (Une autre fente ?) is (oui) not (non)
+:Assembler les panneaux;
+:Essayer les vraies planches;
+:Les retirer et teindre;
+stop

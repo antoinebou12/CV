@@ -1,60 +1,76 @@
 {
-  "title": "From a photo to a resin figurine",
+  "title": "You, but made of plastic",
   "lines": [
     {
       "speaker": "A",
-      "text": "Picture a photo of your dog, and a few steps later a little glossy vinyl-style figure of that dog sitting on your desk. That's the pipeline Antoine wrote up, and it runs on four simple steps."
+      "text": "Two men in suits, shaking hands, smiling. They're grey, they're made of resin, and they fit between your thumb and finger."
     },
     {
       "speaker": "B",
-      "text": "Four steps? Okay, walk me through them. Where does a photo even begin to turn into something you can hold?"
+      "text": "Okay, that's either a very small business meeting or a 3D printer."
     },
     {
       "speaker": "A",
-      "text": "Step one is a clear reference photo, side or front view. Step two turns it into a chibi vinyl toy image: a smooth plastic character with a big head, one subject, white background, a pose that can stand on a base. ChatGPT or Midjourney can do that, or you can do it inside ComfyUI with a model called OmniGen2."
+      "text": "The second one. Antoine wanted to go from a photo to a figurine without learning to sculpt, and he found that the trick is a detour. Before asking for anything in 3D, you turn the photo into a picture of a toy."
     },
     {
       "speaker": "B",
-      "text": "So the photo becomes a cartoon toy first. Why not go straight to 3D?"
+      "text": "Why not go straight from the photo?"
     },
     {
       "speaker": "A",
-      "text": "Think of it like a sculptor's sketch. A clean, simple 2D toy image gives the image-to-3D model a clear silhouette to follow. Antoine's page makes the point that a clear toy picture matters more than which 3D tool you pick."
+      "text": "Because a photo shows one side. The software has to guess the rest: the back of the head, the folds of the jacket, all that hair. A plastic toy has a big head, smooth surfaces and a clean outline. There's far less to guess."
     },
     {
       "speaker": "B",
-      "text": "And the 3D part?"
+      "text": "So you make the question easier before you ask it."
     },
     {
       "speaker": "A",
-      "text": "Step three is the mesh. Hunyuan3D version 2 reads the toy image and builds a 3D model. Antoine packaged the whole thing as one ComfyUI graph you can load. Stage A runs OmniGen2 to make the chibi picture, and stage B runs Hunyuan3D to export two 3D files, at thresholds of point seven and point six, so you can compare them."
+      "text": "That's it. He asks an image generator for a toy-style plastic figure, simplified, as if it came out of a mould. Then that image goes to a model called Hunyuan3D, and a grey sculpture appears that you can spin around."
     },
     {
       "speaker": "B",
-      "text": "Nice, two versions to choose from. And if you don't have a beefy computer?"
+      "text": "And I assume you spin it around to check the back."
     },
     {
       "speaker": "A",
-      "text": "The page lists hosted options too, like RodinHD, Hi3DGen, Meshy and Tripo3D. You upload the toy picture, preview the result, and tune face count, symmetry and remeshing before you export."
+      "text": "Always, because the back is where the guesses are. It works for more than people, too. There's a rather friendly spider."
     },
     {
       "speaker": "B",
-      "text": "Then comes the printer."
+      "text": "A friendly spider. Fine. How do you get from the screen to the resin?"
     },
     {
       "speaker": "A",
-      "text": "Right. Step four is resin printing, which suits small parts. You tilt overhangs toward the build plate, add light supports on things like hair and capes, and check for floating islands in the slicer or in a free tool called UVtools. The page shows the finished figurines."
+      "text": "The printer hardens liquid resin one thin layer at a time, and the figurine grows upside down. Anything that would hang in the air needs a thin support, like scaffolding."
     },
     {
       "speaker": "B",
-      "text": "There's even a handy guide. A gift figurine from a pet photo? Use a chatbot toy image, then a hosted mesh tool. A repeatable local batch? Use the ComfyUI file. Teaching a class? Use the slide deck."
+      "text": "What if you miss a spot?"
     },
     {
       "speaker": "A",
-      "text": "That's the takeaway. Start with a clean toy image, let the model build the mesh, print in resin, and you've gone from photo to object. The full write-up has the diagram, the slide deck, the ComfyUI file and the finished prints."
+      "text": "You look for what's called an island. It's a tiny white dot in a layer, with nothing under it yet. Often a chin, or a fingertip. He goes through the layers before printing, and there's a tool that can find islands too."
+    },
+    {
+      "speaker": "B",
+      "text": "How much does one of these cost?"
+    },
+    {
+      "speaker": "A",
+      "text": "The estimate for one of them was thirty-six millilitres of resin, an hour and forty-six minutes, and about a dollar twenty."
+    },
+    {
+      "speaker": "B",
+      "text": "That's cheaper than the coffee I'd drink while waiting."
+    },
+    {
+      "speaker": "A",
+      "text": "And his main advice costs nothing: spend your time on that first picture, because every step after copies it. The article shows each stage, from the drawing to the print in his hand, with the slides and a workflow you can download."
     }
   ],
-  "source_hash": "d2524285f6459685",
-  "audio_hash": "c88d77150a238db4",
-  "duration_seconds": 149
+  "audio_hash": "864d97c670ed609c",
+  "duration_seconds": 125,
+  "source_hash": "642bd4d8ea4d8294"
 }

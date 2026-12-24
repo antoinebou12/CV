@@ -1,0 +1,8 @@
+[*] --> Flat
+state "Long\nholds a buy" as L
+state "Short\nholds a sell" as S
+Flat --> L : long signal
+Flat --> S : short signal
+L --> S : short signal
+S --> L : long signal
+L --> Flat : mac.strategy only:\nsell signal closes

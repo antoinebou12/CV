@@ -1,0 +1,32 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Type on top, see the diagram below"
+  goal:
+    - "Kroki can draw a diagram from a few lines of text, but you have to squeeze that text into a web address first."
+    - "This playground does the squeezing, and redraws the picture while you type."
+  parts: ["Editor", "Encoder", "Kroki", "Picture"]
+  how:
+    - "Each change is compressed, written in the address bar and sent to Kroki."
+    - "If an old answer arrives late, the page ignores it, so the picture never jumps backwards."
+  uses:
+    - { label: "Try a notation", say: "Pick one of 27 diagram types and start typing." }
+    - { label: "Share a drawing", say: "Send the address, and the other person opens the same diagram." }
+    - { label: "Ask from a program", say: "Request the picture through a small web interface." }
+  close: "Your whole diagram fits in the link. Just don't try to read it aloud."
+  number: { value: "27", unit: "diagram types" }
+fr:
+  tagline: "Tapez en haut, voyez le schéma en bas"
+  goal:
+    - "Kroki dessine un schéma à partir de quelques lignes de texte, mais il faut d'abord tasser ce texte dans une adresse web."
+    - "Ce bac à sable s'en occupe, et redessine l'image pendant que vous tapez."
+  parts: ["Éditeur", "Encodeur", "Kroki", "Image"]
+  how:
+    - "Chaque changement est compressé, écrit dans la barre d'adresse et envoyé à Kroki."
+    - "Si une vieille réponse arrive en retard, la page l'ignore, et l'image ne recule jamais."
+  uses:
+    - { label: "Essayer une notation", say: "Choisissez un des 27 types de diagrammes et commencez à taper." }
+    - { label: "Partager un dessin", say: "Envoyez l'adresse, et l'autre personne ouvre le même diagramme." }
+    - { label: "Passer par un programme", say: "Demandez l'image par une petite interface web." }
+  close: "Tout votre diagramme tient dans le lien. N'essayez juste pas de le lire à voix haute."
+  number: { value: "27", unit: "types de diagrammes" }

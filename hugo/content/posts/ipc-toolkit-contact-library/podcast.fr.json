@@ -1,68 +1,76 @@
 {
-  "title": "Le moteur de contact au cœur d'une simulation",
+  "title": "Une friction qui suit le fil du bois",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imagine une simulation où deux surfaces glissent l'une sur l'autre, et où le programme doit savoir exactement quand elles se touchent et à quel point elles résistent. Quelqu'un doit faire ce calcul. Dans beaucoup de projets, c'est IPC Toolkit."
+      "text": "Passe la main sur une table en bois, dans le sens du fil. Maintenant, en travers. Ce n'est pas la même sensation."
     },
     {
       "speaker": "B",
-      "text": "Donc un moteur physique ?"
+      "text": "Non, ça accroche plus d'un côté. J'imagine que l'ordinateur, lui, n'en sait rien."
     },
     {
       "speaker": "A",
-      "text": "Pas un moteur complet. C'est une bibliothèque C plus plus centrée sur le contact. L'application garde la boucle temporelle et le solveur, et appelle la bibliothèque dès qu'elle a besoin de réponses sur les contacts."
+      "text": "La plupart des simulations utilisent un seul chiffre de friction par contact, peu importe la direction. En avril 2026, le travail d'Antoine pour changer ça a été intégré à IPC Toolkit, une bibliothèque en C plus plus qui sert à simuler le contact en recherche."
     },
     {
       "speaker": "B",
-      "text": "Un spécialiste qu'on appelle pour une question difficile."
+      "text": "Elle fait quoi, en gros?"
     },
     {
       "speaker": "A",
-      "text": "Bonne image. La simulation envoie la géométrie de collision et le mouvement des sommets. La bibliothèque choisit d'abord des paires candidates en phase large, les vérifie précisément avec la détection continue de collisions, puis renvoie le résultat."
+      "text": "Elle répond aux questions embêtantes. Est-ce que ces deux triangles vont se heurter dans l'instant qui vient? Avec quelle force se repoussent-ils? Combien la friction retient-elle? Le simulateur la consulte et s'occupe du reste."
     },
     {
       "speaker": "B",
-      "text": "Elle calcule quoi, au juste ?"
+      "text": "Et lui, comment est-il arrivé là-dedans?"
     },
     {
       "speaker": "A",
-      "text": "Quatre familles. La détection de collisions, en phases large et étroite. Les dérivées de distance pour les arêtes et les triangles. Les barrières de contact, des fonctions qui empêchent les surfaces de se traverser, avec une raideur adaptative. Et les potentiels de friction, lisse ou retardée."
+      "text": "Par la plus petite porte possible. En 2024, il essaie de la compiler pour la carte graphique sous Windows, et ça ne passe pas. Son correctif fait deux lignes. Il est accepté le lendemain."
     },
     {
       "speaker": "B",
-      "text": "Et la part d'Antoine ?"
+      "text": "De deux lignes à un nouveau modèle de friction, il y a du chemin."
     },
     {
       "speaker": "A",
-      "text": "Il contribue au projet en open source. Son fork lui sert à préparer les changements avant de les proposer en amont. Une contribution fusionnée ajoute la friction anisotrope, où l'adhérence dépend de la direction. Une autre permet de transmettre des paramètres à la phase fine de Scalable CCD."
+      "text": "Il a ajouté un environnement de développement prêt à l'emploi, parce que son bureau de recherche déménageait tout le temps et qu'il voulait travailler de n'importe quelle machine. Il a écrit de la documentation. Puis il est revenu améliorer ses deux premières lignes."
     },
     {
       "speaker": "B",
-      "text": "Autre chose que la friction ?"
+      "text": "Bon, le fil du bois. Ça marche comment?"
     },
     {
       "speaker": "A",
-      "text": "Il a aussi rédigé une documentation sur l'adhésion, fusionnée, et corrigé la compilation CUDA sous Windows dans Scalable CCD, le chemin de détection de collisions sur GPU."
+      "text": "Chaque contact reçoit une valeur de friction par direction, et une formule les mélange. Imagine une arachide dessinée autour du point de contact. Là où l'arachide est longue, ça retient. Là où elle est étroite, ça glisse."
     },
     {
       "speaker": "B",
-      "text": "Y a-t-il un fil conducteur ?"
+      "text": "Une arachide. Je vais m'en souvenir."
     },
     {
       "speaker": "A",
-      "text": "Oui. Une friction qui dépend de la direction et de la paire de matériaux, exactement ce que son mémoire sur l'usure de surface demandait au modèle de contact. Et le chemin GPU, que la compilation Windows et la transmission des paramètres ont ouvert."
+      "text": "Le plus beau, c'est la révision. Le mainteneur lui a écrit un PDF pour expliquer une subtilité. La bibliothèque tire ses forces d'une sorte de paysage, comme une bille qui descend une pente. Or, une friction qui dépend de la direction ne se dessine pas exactement comme un paysage."
     },
     {
       "speaker": "B",
-      "text": "Donc la bibliothèque et sa recherche s'alimentent l'une l'autre."
+      "text": "Alors on fait quoi?"
     },
     {
       "speaker": "A",
-      "text": "Exactement. Pour voir des simulations complètes qui l'utilisent, le projet amont cite PolyFEM et Rigid IPC. L'article complet a le schéma d'architecture et la liste des demandes de fusion."
+      "text": "On prend la direction de l'instant d'avant, on la fige pendant le calcul, puis on la met à jour. La bibliothèque faisait déjà ça ailleurs. Antoine a tout retravaillé dans ce sens, et le mainteneur a ajouté ses propres commits en chemin."
+    },
+    {
+      "speaker": "B",
+      "text": "C'est généreux, comme collaboration."
+    },
+    {
+      "speaker": "A",
+      "text": "Oui, et il en tire des conseils pratiques : commencer par la compilation, garder une idée par changement, montrer tôt la partie difficile. L'article écrit contient le tracé en forme d'arachide et les liens vers chaque contribution."
     }
   ],
-  "source_hash": "9dd9d532f87b0d04",
-  "audio_hash": "7a79c9e3b1aa29f1",
-  "duration_seconds": 142
+  "audio_hash": "6606f5c89dfa88d2",
+  "duration_seconds": 160,
+  "source_hash": "00511f06216b7e3d"
 }

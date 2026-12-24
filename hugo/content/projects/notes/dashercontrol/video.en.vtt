@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 5db3c8965acec036
+
+00:00:00.500 --> 00:00:02.570
+One page for everything in the home lab
+
+00:00:03.840 --> 00:00:10.096
+Run a few services at home and you end up with a dozen tabs, a dozen ports, and no idea which container just died.
+
+00:00:10.416 --> 00:00:13.935
+DasherControl puts them on one screen that you arrange yourself.
+
+00:00:15.205 --> 00:00:19.693
+The page you see is a grid written in Vue, where each tile is a small app.
+
+00:00:20.013 --> 00:00:26.802
+Behind it, a server written in Rust checks who you are, saves your layout in PostgreSQL, and talks to Docker.
+
+00:00:28.072 --> 00:00:31.995
+Pin a service in a tile, next to a shortcut, a note or a drawing.
+
+00:00:32.315 --> 00:00:36.391
+Keep one workspace for media, another for work, and jump between them.
+
+00:00:36.711 --> 00:00:40.504
+And when something hangs, restart its container without opening a terminal.
+
+00:00:41.774 --> 00:00:46.453
+The built-in web terminal is still in progress, so keep your usual one within reach.

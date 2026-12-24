@@ -1,64 +1,76 @@
 {
-  "title": "Des serveurs dans le placard au homelab",
+  "title": "Un serveur dans le placard",
   "lines": [
     {
       "speaker": "A",
-      "text": "Les factures cloud peuvent mener à une idée inhabituelle : monter son propre centre de données dans un placard. C'est comme ça que le homelab d'Antoine a commencé."
+      "text": "Imaginez un placard bien ordinaire. Sauf que sur la tablette, entre le routeur et un paquet de câbles bleus, il y a un serveur de centre de données d'environ 2010."
     },
     {
       "speaker": "B",
-      "text": "Un vrai placard de serveurs ? À la maison ?"
+      "text": "Et quelqu'un dort à côté de ça ?"
     },
     {
       "speaker": "A",
-      "text": "Oui. Les cours couvraient IP, VPN et routage sur papier, mais faire tourner de vrais services chez soi rend tout concret. Il voulait un endroit pour expérimenter sans facture, et une histoire qui va plus loin que « j'ai utilisé AWS une fois »."
+      "text": "Pas loin, oui. C'est pour ça qu'Antoine l'a entouré de mousse acoustique. C'est un Dell PowerEdge R710, avec deux processeurs Xeon et vingt-quatre gigaoctets de mémoire. Tout est écrit à la main sur un bout de papier collé à l'avant."
     },
     {
       "speaker": "B",
-      "text": "Il a commencé par quoi ?"
+      "text": "J'adore le système d'inventaire. Mais pourquoi l'installer là ?"
     },
     {
       "speaker": "A",
-      "text": "Par Docker. Il a associé des stacks de conteneurs gratuites à des services qu'il payait dans le cloud, comme le média et les tableaux de bord. La règle retenue : un fichier compose par sujet. Si Plex faisait des siennes, il recyclait un volume au lieu de reconstruire la machine."
+      "text": "Il payait des services infonuagiques pour des tâches qu'un vieil ordinateur pouvait faire. Et ses cours parlaient de réseaux sur papier. Il voulait essayer pour vrai."
     },
     {
       "speaker": "B",
-      "text": "Malin. Et le matériel ?"
+      "text": "Et qu'est-ce qui tourne là-dessus ?"
     },
     {
       "speaker": "A",
-      "text": "Un Dell PowerEdge R710 avec deux processeurs Xeon et 24 gigaoctets de mémoire, plus une machine plus ancienne. Des scripts bash installent Ubuntu, CentOS ou Proxmox, donc réinstaller après une expérience ne fait pas mal. Proxmox permet de prendre un snapshot avant de tenter quelque chose d'audacieux."
+      "text": "Des conteneurs. Chaque application vit dans sa propre boîte fermée. En mai 2020, il a mis son serveur multimédia dans un seul fichier Docker Compose, et chaque service range ses données sous le même dossier principal."
     },
     {
       "speaker": "B",
-      "text": "Comme sauvegarder une partie avant le combat de boss."
+      "text": "Donc le lecteur et le gestionnaire de fichiers voient la même chose."
     },
     {
       "speaker": "A",
-      "text": "Exactement. Pour l'accès de l'extérieur, Caddy sert de reverse proxy et obtient les certificats HTTPS tout seul. WireGuard fait office de VPN, et Antoine a contribué de petits scripts d'installation pour que des amis se connectent sans une semaine de lecture."
+      "text": "Voilà. Autour, il a ajouté de petits outils : des flux d'actualité, des notes, un budget. Sa liste de choses à essayer s'est rendue à quatre-vingt-six."
     },
     {
       "speaker": "B",
-      "text": "Le montage a évolué ?"
+      "text": "Quatre-vingt-six ! Ça fait beaucoup d'onglets."
     },
     {
       "speaker": "A",
-      "text": "Après un déménagement, il a ajouté des VLAN et des machines virtuelles Proxmox pour des projets de club, dessiné le réseau dans Lucidchart et en style C4 pour l'expliquer, et déplacé les sites publics vers l'hébergement statique, en gardant le lab pour les services privés."
+      "text": "C'était justement le problème suivant. En mars 2021, il a commencé son propre tableau de bord, DasherControl, en Rust et en Vue. Chaque service devient un panneau qu'on déplace, et on enregistre la disposition. Il y a même un panneau pour démarrer et arrêter les conteneurs."
     },
     {
       "speaker": "B",
-      "text": "Et l'idée à retenir ?"
+      "text": "Une application pour regarder ses applications."
     },
     {
       "speaker": "A",
-      "text": "Un homelab, c'est un bac à sable pour les réflexes de plateforme : automatiser les installations, documenter la topologie et prévoir la panne. Ça mène droit à son projet MediaBox Docker Compose."
+      "text": "C'est ça, écrite presque au complet en trois mois. Et pour y accéder de l'extérieur, un petit serveur loué reçoit les visiteurs, puis un tunnel chiffré WireGuard ramène les requêtes à la maison."
     },
     {
       "speaker": "B",
-      "text": "L'article complet montre des photos du vrai mur de câbles."
+      "text": "Et le lab grandit encore ?"
+    },
+    {
+      "speaker": "A",
+      "text": "En partie, il a fait l'inverse. Ses sites publics sont passés à l'hébergement statique, et le lab a gardé les services privés, comme les mesures de son pèse-personne."
+    },
+    {
+      "speaker": "B",
+      "text": "Son pèse-personne ?"
+    },
+    {
+      "speaker": "A",
+      "text": "C'est une autre histoire. En attendant, l'article complet a les photos, mousse comprise."
     }
   ],
-  "source_hash": "bf9455c01c8195ea",
-  "audio_hash": "4d72a98005105d0a",
-  "duration_seconds": 129
+  "audio_hash": "dd399876d7df8785",
+  "duration_seconds": 137,
+  "source_hash": "914f551f75ee397f"
 }

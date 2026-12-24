@@ -1,94 +1,155 @@
-# AudioTranscript : Des segments WAV à la transcription
+# AudioTranscript : découper un enregistrement et le mettre en texte
 
-> AudioTranscript découpe un enregistrement WAV autour des silences, transmet les segments à un service de reconnaissance et rassemble le texte.…
+> Une petite commande Python qui découpe un fichier WAV aux silences et envoie chaque morceau à un service vocal, pour comprendre la transcription.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/audiotranscript/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/audiotranscript/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/AudioTranscript
-- Licence: MIT
-- Révision inspectée: 91b458e4385f0be729d8af54d8b500dc9d00a274
+- Créé: 2023-04-07. Dernière activité: 2023-12-15
+- Commits : 6. Étoiles : 1. Licence : MIT
+- Langages : Python 100%
 
-## Résumé
 
-AudioTranscript découpe un enregistrement WAV autour des silences, transmet les segments à un service de reconnaissance et rassemble le texte. L’implémentation utilise Amazon, même si ses docstrings mentionnent encore Google.
 
-**Pourquoi il existe:** Pipeline de traitement et de transcription audio avec alignement temporel.
+## L'idée
 
-**Cas d’usage:** Transcription automatique par lots d'enregistrements audio.
+Les services de reconnaissance vocale travaillent en général mieux, et acceptent plus facilement les demandes, sur de courts morceaux que sur une heure d'audio. Couper toutes les 30 secondes est facile, mais tranche des mots en deux. Une bonne coupure tombe là où personne ne parle.
 
-## Cas d’utilisation
+Ce programme en ligne de commande fait cela : il lit un fichier WAV, le coupe aux pauses, envoie chaque morceau à un service de reconnaissance et réunit les réponses. C'est une courte expérience en un fichier, avec un second script qui essaie un autre modèle.
 
-CLI Python qui découpe un fichier WAV aux silences et transcrit chaque segment pour former un seul texte.
+## Trouver un silence : un petit exemple
 
-- **Découper l’audio aux silences** (Utilisateur de la CLI): main.py charge le WAV avec pydub et appelle split_on_silence avec --min-silence-len, --silence-thresh (relatif au dBFS du fichier) et --keep-silence, puis écrit chaque morceau dans audio-chunks/chunkN.wav.
-- **Transcrire les segments** (Utilisateur de la CLI, Amazon Transcribe): Chaque segment passe par recognize_amazon (us-east-1, compartiment S3 du .env) et les textes sont joints puis affichés. Le README parle de Google Speech Recognition, mais le code appelle Amazon ; l’option --language n’est pas transmise.
-- **Mettre les clés AWS dans .env** (Utilisateur de la CLI, Amazon Transcribe): load_dotenv lit AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY et AWS_BUCKET_NAME ; main.py lève une erreur si l’une manque.
-- **Tester Whisper sur un exemple** (Utilisateur de la CLI, Hugging Face Hub): ai.py est un script à part qui charge openai/whisper-large-v2 avec transformers et transcrit un échantillon LibriSpeech de test ; il n’est pas relié à la CLI et ses paquets ne figurent pas dans requirements.txt.
+Le niveau sonore se mesure ici en *dBFS*, des décibels par rapport à la plus forte valeur que le fichier peut contenir. 0 est le maximum, et les sons plus faibles sont négatifs. Chaque tranche de 20 dB en moins divise l'amplitude par 10.
 
-### Scénario : Transcrire une entrevue enregistrée
+Le programme n'utilise pas un niveau fixe pour le silence. Il prend la moyenne du fichier et y ajoute un décalage. Avec le décalage par défaut de la commande, −14 :
 
-1. Lancer pip install -r requirements.txt, puis python-dotenv, que main.py importe mais que le fichier n’inclut pas.
-2. Créer un fichier .env avec AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY et AWS_BUCKET_NAME.
-3. Lancer python main.py entrevue.wav -m 700 -s -16 (le chemin est positionnel, caro.wav par défaut).
-4. main.py écrit les segments dans audio-chunks/ et affiche une barre de progression Rich.
-5. Chaque segment est envoyé à Amazon Transcribe et le texte complet s’affiche à la fin.
+- un enregistrement de moyenne −20 dBFS considère comme silence tout ce qui est sous −34 dBFS ;
+- un plus faible, de moyenne −32 dBFS, utilise −46 dBFS.
 
-## Langages (octets GitHub Linguist)
+Un décalage de −14 dB correspond à environ un cinquième de l'amplitude moyenne (10 à la puissance −14/20 vaut 0,20). Un enregistrement faible et un fort sont donc coupés aux mêmes endroits. Un silence doit aussi durer au moins 500 ms, et jusqu'à 500 ms restent autour de chaque morceau pour ne pas rogner les mots.
 
-| Langage | % |
-| --- | ---: |
-| Python | 100 |
+## Ce qui marche, et ce qui ne marche pas
 
-## Démarrage (commandes du dépôt, non exécutées ici)
+| Élément | État, d'après la lecture du code |
+| --- | --- |
+| Lire un WAV et couper aux silences | Fait avec `pydub` |
+| Enregistrer les morceaux dans `audio-chunks/` | Fait ; les fichiers restent là ensuite |
+| Reconnaissance | Le code appelle Amazon, alors que le README et les docstrings disent Google |
+| `--language` | Acceptée, mais jamais transmise à l'appel de reconnaissance |
+| `--path` du README | Le fichier est un argument simple : `python main.py fichier.wav` |
+| `ai.py` | Une démo Whisper séparée sur un son d'exemple, non reliée à la commande |
 
-### README.md · Usage
+Il y a une lacune plus sérieuse. Dans le source actuel de la bibliothèque SpeechRecognition, `recognize_amazon` démarre une tâche puis lève `TranscriptionNotReady` pour dire « redemandez plus tard ». Le programme n'attrape que `UnknownValueError` : je m'attends à ce qu'il s'arrête au premier morceau. Je ne l'ai pas lancé, et la version de la bibliothèque n'est pas fixée.
+
+## Ce qui devrait se passer
+
+**Transcrire un fichier**
+
+```text
+actors: Vous | main.py | pydub | Amazon
+Vous -> main.py: `python main.py talk.wav`
+main.py -> pydub: Charge le fichier et coupe aux silences
+pydub --> main.py: Une liste de morceaux
+main.py -> main.py: Enregistre chaque morceau en WAV
+main.py -> Amazon: Envoie un morceau avec vos clés AWS
+Amazon --> main.py: Le texte de ce morceau
+main.py -> main.py: L'ajoute au texte complet
+main.py --> Vous: Affiche toute la transcription
+```
+
+## Comment c'est construit
+
+*Schéma : La découpe se fait sur votre machine. Les mots sont reconnus du côté d'Amazon.*
+
+*Schéma : Le seuil suit le volume de chaque fichier : un même réglage convient aux enregistrements faibles et forts.*
+
+La découpe tient en un appel :
+
+```python
+chunks = split_on_silence(sound, min_silence_len=min_silence_len,
+                          silence_thresh=sound.dBFS + silence_thresh, keep_silence=keep_silence)
+```
+
+## La boucle qui fait le travail
+
+[main.py](https://github.com/antoinebou12/AudioTranscript/blob/91b458e4385f0be729d8af54d8b500dc9d00a274/main.py#L58-L83)
+
+```python
+with console.status("[bold green]Transcribing...") as status:
+    whole_text = ""
+    for i, audio_chunk in track(enumerate(chunks, start=1), total=len(chunks)):
+        chunk_filename = os.path.join(folder_name, f"chunk{i}.wav")
+        audio_chunk.export(chunk_filename, format="wav")
+
+        console.print(f"Processing chunk {i} of {len(chunks)}")
+
+        with sr.AudioFile(chunk_filename) as source:
+            audio_listened = r.record(source)
+            try:
+                console.print("Recognizing...")
+                if not os.getenv("AWS_ACCESS_KEY_ID") or not os.getenv("AWS_SECRET_ACCESS_KEY") or not os.getenv("AWS_BUCKET_NAME"):
+                    raise Exception("AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY and AWS_BUCKET_NAME must be set in .env file")
+                text = r.recognize_amazon(audio_listened,
+                                          region="us-east-1",
+                                          access_key_id=os.getenv("AWS_ACCESS_KEY_ID"),
+                                          secret_access_key=os.getenv("AWS_SECRET_ACCESS_KEY"),
+                                          bucket_name=os.getenv("AWS_BUCKET_NAME"),
+                                          job_name="speech-recognition-cli2-job",
+                                          file_key="speech-recognition-cli",
+                                          )
+            except sr.UnknownValueError:
+                text = ""
+
+            whole_text += f"{text} "
+```
+
+- Lignes 1-2 : Affiche une animation d'attente et commence un texte vide.
+- Lignes 3 : Numérote les morceaux à partir de 1 et trace une barre de progression.
+- Lignes 4-5 : Écrit chaque morceau dans son propre fichier WAV.
+- Lignes 9-10 : Le relit dans la forme attendue par la bibliothèque de reconnaissance.
+- Lignes 13-14 : S'arrête avec un message clair si les trois réglages AWS manquent.
+- Lignes 15-22 : Appelle Amazon avec une région, un nom de tâche et une clé de fichier fixes. Deux exécutions simultanées partageraient ces noms.
+- Lignes 23-24 : Seul « je n'ai pas compris » est attrapé.
+- Lignes 26 : Réunit les morceaux avec une espace. Aucun horodatage n'est gardé.
+
+## Le lancer
+
+Ces étapes suivent le dépôt ; je ne les ai pas lancées.
 
 ```bash
-python main.py --path <audio_file_path> --min-silence-len <min_silence_length> --silence-thresh <silence_threshold> --keep-silence <keep_silence_duration> --language <language_code>
+git clone https://github.com/antoinebou12/AudioTranscript.git
+cd AudioTranscript
+pip install -r requirements.txt python-dotenv
+python main.py talk.wav -m 700 -s -16
 ```
 
+`main.py` importe `dotenv`, que `requirements.txt` ne liste pas. L'adresse de clonage du README est un exemple générique. Un fichier `.env` contient `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` et `AWS_BUCKET_NAME`. `ai.py` demande `transformers`, `datasets` et `torch`, et télécharge le grand modèle Whisper.
 
-## Fonctions et composants
+## Les accès nécessaires, et les précautions
 
-- **Découpage audio** — main.py charge un WAV avec pydub et appelle split_on_silence. Le seuil est calculé par rapport au niveau dBFS de l’enregistrement. Chaque segment est exporté dans audio-chunks avant la reconnaissance.
-- **Reconnaissance et sortie** — Un Recognizer de SpeechRecognition lit chaque fichier exporté et appelle recognize_amazon. La boucle ajoute le résultat à whole_text, ensuite affiché et retourné. Typer expose le fichier et les paramètres de découpage.
+| Il utilise | Pour | À surveiller |
+| --- | --- | --- |
+| Des clés AWS dans `.env` | S3 et Transcribe | Prenez un utilisateur limité à ces deux services et à un compartiment. Ne versionnez jamais le fichier |
+| Le réseau | Envoyer l'audio | Votre enregistrement quitte votre machine |
+| Un compartiment S3 | Stockage temporaire de la tâche | Le code de la bibliothèque demande que le fichier envoyé soit lisible par tous. Les compartiments qui le bloquent refusent |
+| Le disque local | `audio-chunks/` | Supprimez les morceaux quand vous avez fini |
+| De l'argent | La facture AWS | La transcription et le stockage sont payants |
 
-## Architecture
+N'envoyez pas l'enregistrement d'autres personnes sans leur accord.
 
-Composants et connexions vérifiés dans le dépôt.
+## Limites et leçons
 
-- Enregistrement WAV → Découpage pydub
-- Découpage pydub → Segments WAV temporaires
-- Segments WAV temporaires → Reconnaissance Amazon
-- Reconnaissance Amazon → Texte assemblé
+La bibliothèque envoie aussi `en-US` comme langue : la valeur par défaut `es-co` de la commande n'a donc aucun effet. L'appel à une bibliothèque fait partie de votre programme : la lire montre l'envoi, la demande d'accès public et la réponse « pas prêt » que le petit script ne mentionne pas. Une reconnaissance sur votre propre machine, comme `ai.py` commence à l'essayer, garderait l'audio privé.
 
-```mermaid
-flowchart LR
-  n0["Enregistrement WAV"]
-  n1["Découpage pydub"]
-  n2["Segments WAV temporaires"]
-  n3["Reconnaissance Amazon"]
-  n4["Texte assemblé"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
-```
+## Où regarder dans le code
 
-**Un parcours dans le code:** Suivez transcribe_audio_file plutôt que sa docstring: la fonction vérifie les variables AWS juste avant recognize_amazon. L’argument de langue est exposé par la CLI, sans être transmis à cet appel.
-
-## Limites et points à vérifier
-
-L’audio quitte la machine pour la reconnaissance. Le code réutilise des noms fixes de tâche et de fichier; des exécutions simultanées nécessitent une gestion distincte des noms et fichiers temporaires.
-
-## Fichiers à lire
-
-- [main.py](https://github.com/antoinebou12/AudioTranscript/blob/main/main.py)
-- [requirements.txt](https://github.com/antoinebou12/AudioTranscript/blob/main/requirements.txt)
+- [`main.py`](https://github.com/antoinebou12/AudioTranscript/blob/main/main.py) : toute la commande.
+- [`ai.py`](https://github.com/antoinebou12/AudioTranscript/blob/main/ai.py) : la démo Whisper.
+- [`requirements.txt`](https://github.com/antoinebou12/AudioTranscript/blob/main/requirements.txt) : les paquets listés.
 
 

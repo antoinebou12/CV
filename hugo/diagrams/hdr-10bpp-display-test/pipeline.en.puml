@@ -1,0 +1,9 @@
+rectangle "TIFF file\n16 bits per channel" as file
+rectangle "NumPy array\nimageio reads it" as arr
+rectangle "32-bit words\none per pixel" as word
+rectangle "Cairo surface RGB30\ndrawn in a GTK window" as surf
+rectangle "X server at depth 30\ndriver, cable, monitor" as x
+file -down-> arr
+arr -down-> word : mask, shift, add
+word -down-> surf
+surf -down-> x : can lose bits here

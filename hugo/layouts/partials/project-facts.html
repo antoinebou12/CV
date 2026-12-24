@@ -1,0 +1,34 @@
+{{- /* Age, commits, people, stars and languages of a public repository, from hugo/data/project_facts.json. */ -}}
+{{- $fr := eq .page.Lang "fr" -}}{{- $data := hugo.Data.project_facts -}}
+{{- with index $data.repositories .repo -}}
+{{- $now := time.AsTime $data.checked -}}{{- $born := time.AsTime .created -}}{{- $last := time.AsTime .pushed -}}
+{{- $months := add (mul (sub $now.Year $born.Year) 12) (sub (int $now.Month) (int $born.Month)) -}}
+{{- $y := div $months 12 -}}{{- $m := mod $months 12 -}}
+{{- $age := slice -}}
+{{- if $y }}{{ $age = $age | append (printf "%d %s" $y (cond $fr (cond (gt $y 1) "ans" "an") (cond (gt $y 1) "years" "year"))) }}{{ end -}}
+{{- if and $m (lt $y 5) }}{{ $age = $age | append (printf "%d %s" $m (cond $fr "mois" (cond (gt $m 1) "months" "month"))) }}{{ end -}}
+{{- $recent := gt $last.Unix ($now.AddDate 0 -6 0).Unix -}}
+{{- $colours := dict "Python" "#3572A5" "Jupyter Notebook" "#DA5B0B" "C++" "#f34b7d" "C" "#777777" "C#" "#178600" "Rust" "#b7410e" "TypeScript" "#3178c6" "JavaScript" "#c9b200" "HTML" "#e34c26" "CSS" "#663399" "Vue" "#41b883" "Kotlin" "#A97BFF" "Java" "#b07219" "PHP" "#4F5D95" "Ruby" "#701516" "Shell" "#5a9e3a" "PowerShell" "#2a5d9f" "Lua" "#2c2d9e" "Dockerfile" "#384d54" "CMake" "#DA3434" "Jinja" "#a52a22" "Blade" "#f7523f" "GLSL" "#5686a5" "Mermaid" "#ff3670" -}}
+<section class="proj-card" aria-label="{{ if $fr }}Le dépôt en bref{{ else }}The repository at a glance{{ end }}">
+  <p class="proj-state{{ if .archived }} is-archived{{ else if $recent }} is-active{{ end }}">
+    {{- if .archived }}{{ if $fr }}Archivé : conservé pour référence, plus de mises à jour.{{ else }}Archived: kept for reference, no more updates.{{ end }}
+    {{- else if $recent }}{{ if $fr }}En développement, dernière mise à jour en {{ else }}In development, last updated in {{ end }}{{ $last | time.Format "January 2006" }}.
+    {{- else }}{{ if $fr }}Aucun changement depuis {{ else }}No changes since {{ end }}{{ $last | time.Format "January 2006" }}.{{ end -}}
+    {{- with .fork_of }} {{ if $fr }}Fork de{{ else }}Fork of{{ end }} <a href="https://github.com/{{ . }}">{{ . }}</a>{{ if $fr }}, crédit à ses auteurs{{ else }}, credit to its authors{{ end }}.{{ end -}}
+  </p>
+  <dl>
+    <div><dt>{{ if $fr }}Âge{{ else }}Age{{ end }}</dt><dd>{{ delimit $age (cond $fr " et " " and ") | default (cond $fr "moins d’un mois" "under a month") }}</dd></div>
+    <div><dt>Commits</dt><dd><a href="{{ .url }}/commits">{{ lang.FormatNumber 0 .commits }}</a>{{ if and .fork_of .my_commits }} {{ if $fr }}dont {{ .my_commits }} de moi{{ else }}({{ .my_commits }} mine){{ end }}{{ end }}</dd></div>
+    <div><dt>{{ if $fr }}Contributeurs{{ else }}Contributors{{ end }}</dt><dd><a href="{{ .url }}/graphs/contributors">{{ .people }}</a></dd></div>
+    {{ if .stars }}<div><dt>{{ if $fr }}Étoiles{{ else }}Stars{{ end }}</dt><dd><a class="proj-stars" href="{{ .url }}/stargazers"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m8 1.2 2 4.2 4.6.6-3.4 3.2.9 4.6L8 11.5l-4.1 2.3.9-4.6L1.4 6 6 5.4Z"/></svg>{{ .stars }}</a></dd></div>{{ end }}
+    {{ with .license }}<div><dt>{{ if $fr }}Licence{{ else }}License{{ end }}</dt><dd>{{ . }}</dd></div>{{ end }}
+    {{ if .releases }}<div><dt>{{ if $fr }}Versions publiées{{ else }}Releases{{ end }}</dt><dd><a href="{{ .url }}/releases">{{ .releases }}</a></dd></div>{{ end }}
+  </dl>
+  {{ with .languages }}
+  <div class="proj-langs">
+    <div class="proj-langbar" aria-hidden="true">{{ range . }}<i style="flex:{{ index . 1 }};background:{{ index $colours (index . 0) | default "#7d93a3" }}"></i>{{ end }}</div>
+    <ul>{{ range . }}<li><i style="background:{{ index $colours (index . 0) | default "#7d93a3" }}" aria-hidden="true"></i>{{ index . 0 }} {{ index . 1 }}{{ if $fr }}&nbsp;{{ end }}%</li>{{ end }}</ul>
+  </div>
+  {{ end }}
+</section>
+{{- end -}}

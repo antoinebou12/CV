@@ -1,0 +1,20 @@
+left to right direction
+actor "Reviewer" as r
+actor "Chat agent" as a
+actor "Git host" as p
+rectangle "Review Helper" {
+  usecase "Open a pull request\nby its URL" as u1
+  usecase "See the change\nas a graph" as u2
+  usecase "Read a diff and\nits comments" as u3
+  usecase "Mark files reviewed" as u4
+  usecase "Regroup files\nby feature" as u5
+  usecase "Read one section\nat a time" as u6
+}
+r --> u1
+r --> u2
+r --> u3
+r --> u4
+a --> u1
+a --> u5
+a --> u6
+u1 --> p

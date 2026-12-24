@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: LEGO sets and their prices over time
+  goal:
+    - That old LEGO box in the closet may be worth something, or it may only be worth the memories.
+    - LegosTracker, a data project from the AlgoÉTS club, gathers the price histories.
+  parts: [List of sets, Browser scraper, Price files, Analysis notebooks]
+  how:
+    - You write a list of sets, and a scraper opens a browser window to read each one's page on BrickEconomy.
+    - The histories are saved as price files, and notebooks turn them into charts and simple models.
+  uses:
+    - { label: Explore the catalog, say: "Sort through the colors, parts and themes listed by Rebrickable." }
+    - { label: Update your collection, say: "Give it the sets you own, and it looks up their retail and current values." }
+    - { label: Try a model, say: "Fit two curves on the price of a set from 1965 and compare where they go." }
+  close: The curves run to 2030, but they are exercises on past prices. The bricks are still best used for building.
+fr:
+  tagline: Les ensembles LEGO et leurs prix
+  goal:
+    - La vieille boîte de LEGO au fond du garde-robe vaut peut-être quelque chose, ou peut-être juste de bons souvenirs.
+    - LegosTracker, un projet de données du club AlgoÉTS, ramasse l'historique des prix.
+  parts: [Liste d'ensembles, Collecteur par navigateur, Fichiers de prix, Carnets d'analyse]
+  how:
+    - Vous écrivez une liste d'ensembles, et un collecteur ouvre un navigateur pour lire la page de chacun sur BrickEconomy.
+    - Les historiques deviennent des fichiers de prix, et des carnets en tirent des graphiques et des modèles simples.
+  uses:
+    - { label: Explorer le catalogue, say: "Fouillez dans les couleurs, les pièces et les thèmes répertoriés par Rebrickable." }
+    - { label: Évaluer sa collection, say: "Donnez-lui vos ensembles, et il cherche leur prix de détail et leur valeur actuelle." }
+    - { label: Essayer un modèle, say: "Ajustez deux courbes sur le prix d'un ensemble de 1965 et comparez-les." }
+  close: Les courbes vont jusqu'en 2030, mais ce sont des exercices sur des prix passés. Les briques restent faites pour construire.

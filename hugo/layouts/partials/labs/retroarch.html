@@ -1,0 +1,35 @@
+{{- $fr := eq .Lang "fr" -}}
+{{- $dir := "labs/retroarch/" -}}
+<div class="demo" data-lab="retroarch" data-src="{{ $dir | relURL }}" hidden>
+  <div class="demo-stage ra-stage">
+    <img class="demo-poster" src="{{ printf "%sposter.webp" $dir | relURL }}" width="640" height="576" loading="lazy" alt="">
+    <canvas class="demo-canvas" width="640" height="576" tabindex="-1" role="application" aria-label="{{ if $fr }}Écran du jeu. Flèches : rouler. X et une flèche : sauter. Échap : pause et sortie du jeu.{{ else }}Game screen. Arrow keys: roll. X and an arrow: jump. Escape: pause and leave the game.{{ end }}"></canvas>
+  </div>
+  <div class="ra-pad" hidden>
+    <div class="ra-cross">
+      {{- range (slice (slice "ArrowUp" "Up" "Haut") (slice "ArrowLeft" "Left" "Gauche") (slice "ArrowRight" "Right" "Droite") (slice "ArrowDown" "Down" "Bas")) }}
+      <button type="button" data-key="{{ index . 0 }}" aria-label="{{ if $fr }}{{ index . 2 }}{{ else }}{{ index . 1 }}{{ end }}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M10 5 17 15H3z" fill="currentColor"/></svg></button>
+      {{- end }}
+    </div>
+    <div class="ra-ab"><button type="button" data-key="KeyZ">B</button><button type="button" data-key="KeyX">A</button></div>
+    <div class="ra-mid"><button type="button" data-key="ShiftRight">Select</button><button type="button" data-key="Enter">Start</button></div>
+  </div>
+  <p class="demo-row"><button type="button" class="demo-go" data-go>{{ if $fr }}Lancer le jeu (1,1 Mo){{ else }}Start the game (1.1 MB){{ end }}</button><button type="button" data-sound aria-pressed="false" disabled>{{ if $fr }}Son{{ else }}Sound{{ end }}</button><button type="button" data-menu disabled>{{ if $fr }}Menu de RetroArch{{ else }}RetroArch menu{{ end }}</button></p>
+  <p class="demo-say" data-out role="status">{{ if $fr }}Le jeu se charge seulement quand vous le lancez. Le son est coupé au départ.{{ else }}The game only loads when you start it. Sound is off at first.{{ end }}</p>
+  <dl class="ra-keys">
+    <div><dt>{{ if $fr }}Rouler{{ else }}Roll{{ end }}</dt><dd><kbd>{{ if $fr }}Flèches{{ else }}Arrow keys{{ end }}</kbd></dd></div>
+    <div><dt>{{ if $fr }}Sauter{{ else }}Jump{{ end }}</dt><dd><kbd>X</kbd> + <kbd>{{ if $fr }}Flèche{{ else }}Arrow{{ end }}</kbd></dd></div>
+    <div><dt>{{ if $fr }}Bouton B{{ else }}B button{{ end }}</dt><dd><kbd>Z</kbd></dd></div>
+    <div><dt>Start</dt><dd><kbd>{{ if $fr }}Entrée{{ else }}Enter{{ end }}</kbd></dd></div>
+    <div><dt>Select</dt><dd><kbd>{{ if $fr }}Maj{{ else }}Shift{{ end }}</kbd></dd></div>
+    <div><dt>{{ if $fr }}Reculer dans le temps{{ else }}Rewind{{ end }}</dt><dd><kbd>R</kbd></dd></div>
+    <div><dt>{{ if $fr }}Pause et sortie{{ else }}Pause and leave{{ end }}</dt><dd><kbd>{{ if $fr }}Échap{{ else }}Esc{{ end }}</kbd></dd></div>
+  </dl>
+  <p class="ra-credit">
+    {{- if $fr -}}
+    Jeu : <a href="https://github.com/pinobatch/libbet">Libbet and the Magic Floor</a> 0.08, de Damian Yerrick, d’après Magic Floor de Martin Korth, <a href="{{ printf "%sLICENSE-libbet.txt" $dir | relURL }}">licence zlib</a>. Émulateur : RetroArch 1.9.14 avec le cœur Gearboy 3.4.0, logiciels libres sans garantie sous <a href="{{ printf "%sCOPYING.txt" $dir | relURL }}">GPL version 3</a>. C’est la version web officielle, convertie en JavaScript : <a href="{{ printf "%sSOURCE.txt" $dir | relURL }}">code source et modifications</a>.
+    {{- else -}}
+    Game: <a href="https://github.com/pinobatch/libbet">Libbet and the Magic Floor</a> 0.08 by Damian Yerrick, after Martin Korth's Magic Floor, <a href="{{ printf "%sLICENSE-libbet.txt" $dir | relURL }}">zlib licence</a>. Emulator: RetroArch 1.9.14 with the Gearboy 3.4.0 core, free software without warranty under the <a href="{{ printf "%sCOPYING.txt" $dir | relURL }}">GPL version 3</a>. This is the official web build, converted to JavaScript: <a href="{{ printf "%sSOURCE.txt" $dir | relURL }}">source code and changes</a>.
+    {{- end -}}
+  </p>
+</div>

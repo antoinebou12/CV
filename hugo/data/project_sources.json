@@ -1,104 +1,20 @@
 {
   "projects/notes/ainewstracker/index.fr.md": [
     {
-      "title": "AINewsTracker",
-      "url": "https://github.com/AlgoETS/AINewsTracker",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Documentation publiée",
-      "url": "https://algoets.github.io/AINewsTracker/",
+      "title": "FinBERT",
+      "url": "https://huggingface.co/ProsusAI/finbert",
       "author": "",
       "type": "Web page",
-      "publisher": "algoets.github.io"
-    },
-    {
-      "title": "GitDiagram interactif",
-      "url": "https://gitdiagram.com/algoets/ainewstracker",
-      "author": "",
-      "type": "Web page",
-      "publisher": "gitdiagram.com"
-    },
-    {
-      "title": "app/main.py",
-      "url": "https://github.com/AlgoETS/AINewsTracker/blob/main/app/main.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "app/routers/news.py",
-      "url": "https://github.com/AlgoETS/AINewsTracker/blob/main/app/routers/news.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "app/core/services/news.py",
-      "url": "https://github.com/AlgoETS/AINewsTracker/blob/main/app/core/services/news.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "app/core/services/metrics.py",
-      "url": "https://github.com/AlgoETS/AINewsTracker/blob/main/app/core/services/metrics.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
+      "publisher": "huggingface.co"
     }
   ],
   "projects/notes/ainewstracker/index.md": [
     {
-      "title": "AINewsTracker",
-      "url": "https://github.com/AlgoETS/AINewsTracker",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Published documentation",
-      "url": "https://algoets.github.io/AINewsTracker/",
+      "title": "FinBERT",
+      "url": "https://huggingface.co/ProsusAI/finbert",
       "author": "",
       "type": "Web page",
-      "publisher": "algoets.github.io"
-    },
-    {
-      "title": "Interactive GitDiagram",
-      "url": "https://gitdiagram.com/algoets/ainewstracker",
-      "author": "",
-      "type": "Web page",
-      "publisher": "gitdiagram.com"
-    },
-    {
-      "title": "app/main.py",
-      "url": "https://github.com/AlgoETS/AINewsTracker/blob/main/app/main.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "app/routers/news.py",
-      "url": "https://github.com/AlgoETS/AINewsTracker/blob/main/app/routers/news.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "app/core/services/news.py",
-      "url": "https://github.com/AlgoETS/AINewsTracker/blob/main/app/core/services/news.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "app/core/services/metrics.py",
-      "url": "https://github.com/AlgoETS/AINewsTracker/blob/main/app/core/services/metrics.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
+      "publisher": "huggingface.co"
     }
   ],
   "projects/notes/another-install-script/index.fr.md": [
@@ -139,19 +55,11 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "MediaBoxDockerCompose",
+      "title": "Le homelab qui a fini par avoir besoin de son tableau de bord",
       "type": "Project article",
       "publisher": "antoineboucher.info",
-      "date": "2024-01-01",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/mediaboxdockercompose/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "another-install-script : Un menu d’installation pour le homelab",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/another-install-script/"
+      "date": "2023-07-09",
+      "url": "https://antoineboucher.info/CV/blog/fr/posts/home-networking-evolution/"
     }
   ],
   "projects/notes/another-install-script/index.md": [
@@ -192,109 +100,11 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "MediaBoxDockerCompose",
+      "title": "The homelab that grew until it needed its own dashboard",
       "type": "Project article",
       "publisher": "antoineboucher.info",
-      "date": "2024-01-01",
-      "url": "https://antoineboucher.info/CV/blog/projects/mediaboxdockercompose/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "another-install-script: A menu for homelab installation",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/another-install-script/"
-    }
-  ],
-  "projects/notes/antoinebou12/index.fr.md": [
-    {
-      "author": "antoinebou12",
-      "title": "antoinebou12",
-      "type": "Software repository",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/antoinebou12"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "antoinebou12: README",
-      "type": "Repository documentation",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/antoinebou12#readme"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "README.md",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/antoinebou12/blob/master/README.md"
-    },
-    {
-      "author": "antoinebou12",
-      "title": ".github/workflows/update-readme.yml",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/antoinebou12/blob/master/.github/workflows/update-readme.yml"
-    },
-    {
-      "author": "antoinebou12",
-      "title": ".github/workflows/github-profile-3d-contrib.yml",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/antoinebou12/blob/master/.github/workflows/github-profile-3d-contrib.yml"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "antoinebou12 : Comment le profil GitHub est assemblé",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/antoinebou12/"
-    }
-  ],
-  "projects/notes/antoinebou12/index.md": [
-    {
-      "author": "antoinebou12",
-      "title": "antoinebou12",
-      "type": "Software repository",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/antoinebou12"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "antoinebou12: README",
-      "type": "Repository documentation",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/antoinebou12#readme"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "README.md",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/antoinebou12/blob/master/README.md"
-    },
-    {
-      "author": "antoinebou12",
-      "title": ".github/workflows/update-readme.yml",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/antoinebou12/blob/master/.github/workflows/update-readme.yml"
-    },
-    {
-      "author": "antoinebou12",
-      "title": ".github/workflows/github-profile-3d-contrib.yml",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/antoinebou12/blob/master/.github/workflows/github-profile-3d-contrib.yml"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "antoinebou12: How the GitHub profile is assembled",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/antoinebou12/"
+      "date": "2023-07-09",
+      "url": "https://antoineboucher.info/CV/blog/posts/home-networking-evolution/"
     }
   ],
   "projects/notes/architecture/index.fr.md": [
@@ -332,14 +142,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/architecture/blob/main/architecture.drawio"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "architecture : L’architecture comme documentation modifiable",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/architecture/"
     }
   ],
   "projects/notes/architecture/index.md": [
@@ -377,14 +179,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/architecture/blob/main/architecture.drawio"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "architecture: Architecture as editable documentation",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/architecture/"
     }
   ],
   "projects/notes/artemis-n3ds/index.fr.md": [
@@ -422,22 +216,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/Artemis-N3DS/blob/n3ds-main/src/video/video.hpp"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "Streaming portable et homebrew — Artemis-Switch, moonlight-N3DS, sm64coopdx-switch",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/fr/posts/handheld-streaming-homebrew/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "moonlight-N3DS",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/moonlight-n3ds/"
     },
     {
       "author": "Boucher, A.",
@@ -486,22 +264,6 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Handheld streaming and homebrew — Artemis-Switch, moonlight-N3DS, sm64coopdx-switch",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/posts/handheld-streaming-homebrew/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "moonlight-N3DS",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/projects/moonlight-n3ds/"
-    },
-    {
-      "author": "Boucher, A.",
       "title": "Artemis-N3DS: Streaming within a dual-screen client",
       "type": "Project article",
       "publisher": "antoineboucher.info",
@@ -547,27 +309,11 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Artemis Switch : suivre une image du réseau à l’écran",
+      "title": "Où attend une image diffusée vers une Nintendo Switch",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-20",
       "url": "https://antoineboucher.info/CV/blog/fr/posts/artemis-switch-frame-pacing/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "Streaming portable et homebrew — Artemis-Switch, moonlight-N3DS, sm64coopdx-switch",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/fr/posts/handheld-streaming-homebrew/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "Artemis-Switch",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/artemis-switch/"
     },
     {
       "author": "Boucher, A.",
@@ -616,27 +362,11 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Artemis Switch: following a frame from the network to the screen",
+      "title": "Where a streamed frame waits on a Nintendo Switch",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-20",
       "url": "https://antoineboucher.info/CV/blog/posts/artemis-switch-frame-pacing/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "Handheld streaming and homebrew — Artemis-Switch, moonlight-N3DS, sm64coopdx-switch",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/posts/handheld-streaming-homebrew/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "Artemis-Switch",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/projects/artemis-switch/"
     },
     {
       "author": "Boucher, A.",
@@ -675,14 +405,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/AudioTranscript/blob/main/requirements.txt"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "AudioTranscript : Des segments WAV à la transcription",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/audiotranscript/"
     }
   ],
   "projects/notes/audiotranscript/index.md": [
@@ -713,14 +435,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/AudioTranscript/blob/main/requirements.txt"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "AudioTranscript: From WAV chunks to transcription",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/audiotranscript/"
     }
   ],
   "projects/notes/authlaravel/index.fr.md": [
@@ -758,14 +472,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/AuthLaravel/blob/main/AuthLaravel/package.json"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "AuthLaravel : Sessions, rôles et pages Inertia",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/authlaravel/"
     }
   ],
   "projects/notes/authlaravel/index.md": [
@@ -803,116 +509,66 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/AuthLaravel/blob/main/AuthLaravel/package.json"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "AuthLaravel: Sessions, roles and Inertia pages",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/authlaravel/"
     }
   ],
   "projects/notes/batchbacktesting/index.fr.md": [
     {
-      "title": "AlgoÉTS",
-      "url": "https://github.com/AlgoETS",
+      "title": "backtesting.py",
+      "url": "https://kernc.github.io/backtesting.py/",
       "author": "",
       "type": "Web page",
-      "publisher": "github.com"
+      "publisher": "kernc.github.io"
     },
     {
-      "title": "src/BatchBacktesting.py",
-      "url": "https://github.com/AlgoETS/BatchBacktesting/blob/main/src/BatchBacktesting.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
+      "title": "pandas-ta",
+      "url": "https://pypi.org/project/pandas-ta/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "pypi.org"
     },
     {
-      "title": "src/strategies.py",
-      "url": "https://github.com/AlgoETS/BatchBacktesting/blob/main/src/strategies.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "src/analyse.py",
-      "url": "https://github.com/AlgoETS/BatchBacktesting/blob/main/src/analyse.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "output/charts/EMA",
+      "title": "graphique de la règle EMA sur AAPL",
       "url": "https://algoets.github.io/BatchBacktesting/output/charts/EMA/AAPL-2018-04-04-2023-04-03.html",
       "author": "",
       "type": "Web page",
       "publisher": "algoets.github.io"
     },
     {
-      "title": "BatchBacktesting",
-      "url": "https://github.com/AlgoETS/BatchBacktesting",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Exemple publié",
-      "url": "https://algoets.github.io/BatchBacktesting/",
+      "title": "Financial Modeling Prep",
+      "url": "https://site.financialmodelingprep.com/",
       "author": "",
       "type": "Web page",
-      "publisher": "algoets.github.io"
+      "publisher": "site.financialmodelingprep.com"
     }
   ],
   "projects/notes/batchbacktesting/index.md": [
     {
-      "title": "AlgoÉTS",
-      "url": "https://github.com/AlgoETS",
+      "title": "backtesting.py",
+      "url": "https://kernc.github.io/backtesting.py/",
       "author": "",
       "type": "Web page",
-      "publisher": "github.com"
+      "publisher": "kernc.github.io"
     },
     {
-      "title": "src/BatchBacktesting.py",
-      "url": "https://github.com/AlgoETS/BatchBacktesting/blob/main/src/BatchBacktesting.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
+      "title": "pandas-ta",
+      "url": "https://pypi.org/project/pandas-ta/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "pypi.org"
     },
     {
-      "title": "src/strategies.py",
-      "url": "https://github.com/AlgoETS/BatchBacktesting/blob/main/src/strategies.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "src/analyse.py",
-      "url": "https://github.com/AlgoETS/BatchBacktesting/blob/main/src/analyse.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "output/charts/EMA",
+      "title": "chart of the EMA rule on AAPL",
       "url": "https://algoets.github.io/BatchBacktesting/output/charts/EMA/AAPL-2018-04-04-2023-04-03.html",
       "author": "",
       "type": "Web page",
       "publisher": "algoets.github.io"
     },
     {
-      "title": "BatchBacktesting",
-      "url": "https://github.com/AlgoETS/BatchBacktesting",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Published example",
-      "url": "https://algoets.github.io/BatchBacktesting/",
+      "title": "Financial Modeling Prep",
+      "url": "https://site.financialmodelingprep.com/",
       "author": "",
       "type": "Web page",
-      "publisher": "algoets.github.io"
+      "publisher": "site.financialmodelingprep.com"
     }
   ],
   "projects/notes/bloc/index.fr.md": [
@@ -946,7 +602,7 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Mon fork bloc : parcourir S3 et MinIO depuis Blender",
+      "title": "Parcourir un stockage infonuagique depuis Blender",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-23",
@@ -992,7 +648,7 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "My bloc fork: browsing S3 and MinIO from Blender",
+      "title": "Browsing a storage bucket from Blender's sidebar",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-23",
@@ -1135,14 +791,6 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "ComfyUI-UML : des diagrammes sous forme de nœuds et d’images",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-20",
-      "url": "https://antoineboucher.info/CV/blog/fr/posts/comfyui-uml-diagram-workflows/"
-    },
-    {
-      "author": "Boucher, A.",
       "title": "ComfyUI-UML : Le rendu de diagrammes dans un graphe de nœuds",
       "type": "Project article",
       "publisher": "antoineboucher.info",
@@ -1185,14 +833,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/ComfyUI-UML/blob/main/nodes/kroki_client.py"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "ComfyUI-UML: diagrams as nodes, images and shareable source",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-20",
-      "url": "https://antoineboucher.info/CV/blog/posts/comfyui-uml-diagram-workflows/"
     },
     {
       "author": "Boucher, A.",
@@ -1248,19 +888,11 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Refonte du site avec Hugo (partie 2)",
+      "title": "Pourquoi j’ai refait ce site si souvent, et ce qui a fini par aider",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-24",
       "url": "https://antoineboucher.info/CV/blog/fr/posts/portfolio-hugo-website-refonte/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "CV : Un dépôt, plusieurs parcours de publication",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/cv/"
     }
   ],
   "projects/notes/cv/index.md": [
@@ -1308,19 +940,11 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Website refonte with Hugo (part 2)",
+      "title": "Why I kept rebuilding this website, and what finally helped",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-24",
       "url": "https://antoineboucher.info/CV/blog/posts/portfolio-hugo-website-refonte/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "CV: One repository, several publishing paths",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/cv/"
     }
   ],
   "projects/notes/d2copenaiplugin/index.fr.md": [
@@ -1361,43 +985,11 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Plugin OpenAI D2C — diagrammes PlantUML, Mermaid et D2",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2022-09-06",
-      "url": "https://antoineboucher.info/CV/blog/fr/posts/d2c-openai-diagram-plugin/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "25k utilisations de l'outil de diagrammes sur le GPT Store",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2025-10-24",
-      "url": "https://antoineboucher.info/CV/blog/fr/posts/gpt-store-diagram-tool/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "D2COpenAIPlugin",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2021-09-06",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/d2copenaiplugin/"
-    },
-    {
-      "author": "Boucher, A.",
       "title": "D2COpenAIPlugin : Acheminer le texte vers les moteurs de diagrammes",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-23",
       "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/d2copenaiplugin/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "uml-mcp",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/uml-mcp/"
     }
   ],
   "projects/notes/d2copenaiplugin/index.md": [
@@ -1438,43 +1030,11 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "D2C OpenAI plugin — diagrams with PlantUML, Mermaid, and D2",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2022-09-06",
-      "url": "https://antoineboucher.info/CV/blog/posts/d2c-openai-diagram-plugin/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "25k uses for the diagram tool on the GPT Store",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2025-10-24",
-      "url": "https://antoineboucher.info/CV/blog/posts/gpt-store-diagram-tool/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "D2COpenAIPlugin",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2021-09-06",
-      "url": "https://antoineboucher.info/CV/blog/projects/d2copenaiplugin/"
-    },
-    {
-      "author": "Boucher, A.",
       "title": "D2COpenAIPlugin: Routing text to diagram backends",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-23",
       "url": "https://antoineboucher.info/CV/blog/projects/notes/d2copenaiplugin/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "uml-mcp",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/projects/uml-mcp/"
     }
   ],
   "projects/notes/dashercontrol/index.fr.md": [
@@ -1512,22 +1072,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/DasherControl/blob/main/Cargo.toml"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "DasherControl : un tableau de bord homelab organisé en espaces de travail",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/posts/dashercontrol-homelab-workspaces/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "DasherControl",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2021-09-06",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/dashcontrol/"
     },
     {
       "author": "Boucher, A.",
@@ -1576,22 +1120,6 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "DasherControl: a homelab dashboard built around workspaces",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/posts/dashercontrol-homelab-workspaces/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "DasherControl",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2021-09-06",
-      "url": "https://antoineboucher.info/CV/blog/projects/dashcontrol/"
-    },
-    {
-      "author": "Boucher, A.",
       "title": "DasherControl: A workspace dashboard across three boundaries",
       "type": "Project article",
       "publisher": "antoineboucher.info",
@@ -1637,19 +1165,11 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Dimension : relier les mathématiques Rust au rendu",
+      "title": "Dimension, une pile graphique en Rust à partir de la matrice",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-23",
       "url": "https://antoineboucher.info/CV/blog/fr/posts/dimension-rust-math-rendering/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "Dimension (mathlib)",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-04-13",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/dimension/"
     },
     {
       "author": "Boucher, A.",
@@ -1698,19 +1218,11 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Dimension: connecting Rust mathematics to a renderer",
+      "title": "Dimension, a graphics stack in Rust built from the matrix up",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-23",
       "url": "https://antoineboucher.info/CV/blog/posts/dimension-rust-math-rendering/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "Dimension (mathlib)",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-04-13",
-      "url": "https://antoineboucher.info/CV/blog/projects/dimension/"
     },
     {
       "author": "Boucher, A.",
@@ -1846,14 +1358,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/.dotfiles/blob/main/uninstall.sh"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": ".dotfiles : Un environnement shell en scripts",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/dotfiles/"
     }
   ],
   "projects/notes/dotfiles/index.md": [
@@ -1891,14 +1395,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/.dotfiles/blob/main/uninstall.sh"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": ".dotfiles: A shell environment in scripts",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/dotfiles/"
     }
   ],
   "projects/notes/esp32-7seg/index.fr.md": [
@@ -1943,14 +1439,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/ESP32-7SEG/blob/main/platformio.ini"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "ESP32-7SEG",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-04-13",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/esp32-7seg/"
     },
     {
       "author": "Boucher, A.",
@@ -2006,19 +1494,29 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "ESP32-7SEG",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-04-13",
-      "url": "https://antoineboucher.info/CV/blog/projects/esp32-7seg/"
-    },
-    {
-      "author": "Boucher, A.",
       "title": "ESP32-7SEG: An embedded clock with network setup",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-23",
       "url": "https://antoineboucher.info/CV/blog/projects/notes/esp32-7seg/"
+    }
+  ],
+  "projects/notes/film-suggestions/index.fr.md": [
+    {
+      "title": "MovieLens",
+      "url": "https://grouplens.org/datasets/movielens/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "grouplens.org"
+    }
+  ],
+  "projects/notes/film-suggestions/index.md": [
+    {
+      "title": "MovieLens",
+      "url": "https://grouplens.org/datasets/movielens/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "grouplens.org"
     }
   ],
   "projects/notes/flashgames/index.fr.md": [
@@ -2057,14 +1555,6 @@
       "publisher": "antoineboucher.info",
       "date": "2026-10-23",
       "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/flashgames/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "RetroArch Web Games",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2024-01-01",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/retroarch-web-games/"
     }
   ],
   "projects/notes/flashgames/index.md": [
@@ -2103,14 +1593,6 @@
       "publisher": "antoineboucher.info",
       "date": "2026-10-23",
       "url": "https://antoineboucher.info/CV/blog/projects/notes/flashgames/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "RetroArch Web Games",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2024-01-01",
-      "url": "https://antoineboucher.info/CV/blog/projects/retroarch-web-games/"
     }
   ],
   "projects/notes/githubsimplefiledownloader/index.fr.md": [
@@ -2148,14 +1630,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/GithubSimpleFileDownloader/blob/master/src/inject/inject_gitlab.js"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "GithubSimpleFileDownloader : Une extension liée à la structure des pages",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/githubsimplefiledownloader/"
     }
   ],
   "projects/notes/githubsimplefiledownloader/index.md": [
@@ -2193,14 +1667,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/GithubSimpleFileDownloader/blob/master/src/inject/inject_gitlab.js"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "GithubSimpleFileDownloader: A browser extension tied to page structure",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/githubsimplefiledownloader/"
     }
   ],
   "projects/notes/greenscreenvideotoalphapngs/index.fr.md": [
@@ -2331,10 +1797,10 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Balance Renpho, Home Assistant et rétro-ingénierie de l’API",
+      "title": "Brancher mon pèse-personne à Home Assistant",
       "type": "Project article",
       "publisher": "antoineboucher.info",
-      "date": "2021-10-10",
+      "date": "2023-09-14",
       "url": "https://antoineboucher.info/CV/blog/fr/posts/renpho-health-api-blueprint/"
     },
     {
@@ -2384,10 +1850,10 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Renpho scale, Home Assistant, and reverse-engineering the API",
+      "title": "Getting my bathroom scale into Home Assistant",
       "type": "Project article",
       "publisher": "antoineboucher.info",
-      "date": "2021-10-10",
+      "date": "2023-09-14",
       "url": "https://antoineboucher.info/CV/blog/posts/renpho-health-api-blueprint/"
     },
     {
@@ -2437,14 +1903,6 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "HDR-10bpp-Display-Test",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2024-01-01",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/hdr-10bpp-display-test/"
-    },
-    {
-      "author": "Boucher, A.",
       "title": "HDR-10bpp-Display-Test : Assembler des canaux dix bits pour Cairo",
       "type": "Project article",
       "publisher": "antoineboucher.info",
@@ -2487,14 +1945,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/HDR-10bpp-Display-Test/blob/master/xorg.conf"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "HDR-10bpp-Display-Test",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2024-01-01",
-      "url": "https://antoineboucher.info/CV/blog/projects/hdr-10bpp-display-test/"
     },
     {
       "author": "Boucher, A.",
@@ -2543,7 +1993,7 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "IPC Toolkit : collisions et friction dans une simulation",
+      "title": "D'une compilation GPU brisée à la friction anisotrope d'IPC Toolkit",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-24",
@@ -2596,7 +2046,7 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "IPC Toolkit: collision and friction inside a simulation",
+      "title": "From a broken GPU build to anisotropic friction in IPC Toolkit",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-24",
@@ -2646,14 +2096,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/jsonresume-theme-kendall/blob/master/print.css"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "jsonresume-theme-kendall : D’un document JSON au modèle de CV",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/jsonresume-theme-kendall/"
     }
   ],
   "projects/notes/jsonresume-theme-kendall/index.md": [
@@ -2691,104 +2133,10 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/jsonresume-theme-kendall/blob/master/print.css"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "jsonresume-theme-kendall: A JSON document into a resume template",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/jsonresume-theme-kendall/"
     }
   ],
-  "projects/notes/kelly-rm/index.fr.md": [
-    {
-      "title": "Kelly_RM",
-      "url": "https://github.com/AlgoETS/Kelly_RM",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Description du projet (docs/README.md)",
-      "url": "https://github.com/AlgoETS/Kelly_RM/blob/main/docs/README.md",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Kelly_game/betting_strategies.py",
-      "url": "https://github.com/AlgoETS/Kelly_RM/blob/main/Kelly_game/betting_strategies.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "sandbox/Main strategy.ipynb",
-      "url": "https://github.com/AlgoETS/Kelly_RM/blob/main/sandbox/Main%20strategy.ipynb",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "src/data.py",
-      "url": "https://github.com/AlgoETS/Kelly_RM/blob/main/src/data.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "src/strategy.py",
-      "url": "https://github.com/AlgoETS/Kelly_RM/blob/main/src/strategy.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    }
-  ],
-  "projects/notes/kelly-rm/index.md": [
-    {
-      "title": "Kelly_RM",
-      "url": "https://github.com/AlgoETS/Kelly_RM",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Project description (docs/README.md)",
-      "url": "https://github.com/AlgoETS/Kelly_RM/blob/main/docs/README.md",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Kelly_game/betting_strategies.py",
-      "url": "https://github.com/AlgoETS/Kelly_RM/blob/main/Kelly_game/betting_strategies.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "sandbox/Main strategy.ipynb",
-      "url": "https://github.com/AlgoETS/Kelly_RM/blob/main/sandbox/Main%20strategy.ipynb",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "src/data.py",
-      "url": "https://github.com/AlgoETS/Kelly_RM/blob/main/src/data.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "src/strategy.py",
-      "url": "https://github.com/AlgoETS/Kelly_RM/blob/main/src/strategy.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    }
-  ],
+  "projects/notes/kelly-rm/index.fr.md": [],
+  "projects/notes/kelly-rm/index.md": [],
   "projects/notes/kroki-playground/index.fr.md": [
     {
       "author": "antoinebou12",
@@ -2831,14 +2179,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/kroki-playground/blob/main/package.json"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "kroki-playground : Un éditeur, une API et un moteur de rendu",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/kroki-playground/"
     }
   ],
   "projects/notes/kroki-playground/index.md": [
@@ -2883,36 +2223,14 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/kroki-playground/blob/main/package.json"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "kroki-playground: An editor, an API and a renderer",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/kroki-playground/"
     }
   ],
   "projects/notes/legostracker/index.fr.md": [
     {
-      "title": "LegosTracker",
-      "url": "https://github.com/AlgoETS/LegosTracker",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "README",
-      "url": "https://github.com/AlgoETS/LegosTracker/blob/main/README.md",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "brickeconomy.py",
-      "url": "https://github.com/AlgoETS/LegosTracker/blob/main/brickeconomy.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
+      "title": "AlgoÉTS",
+      "url": "https://github.com/AlgoETS",
+      "author": "",
+      "type": "Web page",
       "publisher": "github.com"
     },
     {
@@ -2946,24 +2264,10 @@
   ],
   "projects/notes/legostracker/index.md": [
     {
-      "title": "LegosTracker",
-      "url": "https://github.com/AlgoETS/LegosTracker",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "README",
-      "url": "https://github.com/AlgoETS/LegosTracker/blob/main/README.md",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "brickeconomy.py",
-      "url": "https://github.com/AlgoETS/LegosTracker/blob/main/brickeconomy.py",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
+      "title": "AlgoÉTS",
+      "url": "https://github.com/AlgoETS",
+      "author": "",
+      "type": "Web page",
       "publisher": "github.com"
     },
     {
@@ -3030,14 +2334,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/linkshare/blob/master/README.md"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "linkshare : Une application Rails de partage de liens",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/linkshare/"
     }
   ],
   "projects/notes/linkshare/index.md": [
@@ -3075,14 +2371,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/linkshare/blob/master/README.md"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "linkshare: A Rails application for shared links",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/linkshare/"
     }
   ],
   "projects/notes/llm2svg/index.fr.md": [
@@ -3120,14 +2408,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/LLM2SVG/blob/main/utils/svg_constraints.py"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "LLM2SVG : Analyser les données avant de parler de modèle",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/llm2svg/"
     }
   ],
   "projects/notes/llm2svg/index.md": [
@@ -3165,14 +2445,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/LLM2SVG/blob/main/utils/svg_constraints.py"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "LLM2SVG: Dataset analysis before model claims",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/llm2svg/"
     }
   ],
   "projects/notes/maestro/index.fr.md": [
@@ -3217,14 +2489,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/Maestro/blob/main/maestro-app/package.json"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "Maestro : Une partition dans un pipeline de conversion",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/maestro/"
     }
   ],
   "projects/notes/maestro/index.md": [
@@ -3269,14 +2533,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/Maestro/blob/main/maestro-app/package.json"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "Maestro: Sheet music through an external conversion pipeline",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/maestro/"
     }
   ],
   "projects/notes/marketwatch/index.fr.md": [
@@ -3317,19 +2573,11 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Bibliothèque Python pour le trading virtuel MarketWatch",
+      "title": "Un client Python pour un jeu boursier, jusqu'au captcha",
       "type": "Project article",
       "publisher": "antoineboucher.info",
-      "date": "2026-04-13",
+      "date": "2023-03-27",
       "url": "https://antoineboucher.info/CV/blog/fr/posts/marketwatch-python-trading/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "Bibliothèque Python MarketWatch",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2021-09-06",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/marketwatch/"
     },
     {
       "author": "Boucher, A.",
@@ -3378,19 +2626,11 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Python library for MarketWatch virtual trading",
+      "title": "A Python client for a stock game, until the captcha arrived",
       "type": "Project article",
       "publisher": "antoineboucher.info",
-      "date": "2026-04-13",
+      "date": "2023-03-27",
       "url": "https://antoineboucher.info/CV/blog/posts/marketwatch-python-trading/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "MarketWatch API Python library",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2021-09-06",
-      "url": "https://antoineboucher.info/CV/blog/projects/marketwatch/"
     },
     {
       "author": "Boucher, A.",
@@ -3403,76 +2643,20 @@
   ],
   "projects/notes/markokchainmontecarlo/index.fr.md": [
     {
-      "title": "MarkokChainMonteCarlo",
-      "url": "https://github.com/AlgoETS/MarkokChainMonteCarlo",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "README",
-      "url": "https://github.com/AlgoETS/MarkokChainMonteCarlo/blob/main/README.md",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "mcmc.ipynb",
-      "url": "https://github.com/AlgoETS/MarkokChainMonteCarlo/blob/main/mcmc.ipynb",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "backtest.ipynb",
-      "url": "https://github.com/AlgoETS/MarkokChainMonteCarlo/blob/main/backtest.ipynb",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "proto.ipynb",
-      "url": "https://github.com/AlgoETS/MarkokChainMonteCarlo/blob/main/proto.ipynb",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
+      "title": "Financial Modeling Prep",
+      "url": "https://site.financialmodelingprep.com/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "site.financialmodelingprep.com"
     }
   ],
   "projects/notes/markokchainmontecarlo/index.md": [
     {
-      "title": "MarkokChainMonteCarlo",
-      "url": "https://github.com/AlgoETS/MarkokChainMonteCarlo",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "README",
-      "url": "https://github.com/AlgoETS/MarkokChainMonteCarlo/blob/main/README.md",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "mcmc.ipynb",
-      "url": "https://github.com/AlgoETS/MarkokChainMonteCarlo/blob/main/mcmc.ipynb",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "backtest.ipynb",
-      "url": "https://github.com/AlgoETS/MarkokChainMonteCarlo/blob/main/backtest.ipynb",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "proto.ipynb",
-      "url": "https://github.com/AlgoETS/MarkokChainMonteCarlo/blob/main/proto.ipynb",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
+      "title": "Financial Modeling Prep",
+      "url": "https://site.financialmodelingprep.com/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "site.financialmodelingprep.com"
     }
   ],
   "projects/notes/mediaboxdockercompose/index.fr.md": [
@@ -3503,30 +2687,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/MediaBoxDockerCompose/blob/master/README.md"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "Évolution réseau — monter un lab à la maison",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2021-09-06",
-      "url": "https://antoineboucher.info/CV/blog/fr/posts/home-networking-evolution/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "MediaBox homelab — ce que je fais tourner en Docker (et le reste en signet)",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2024-03-15",
-      "url": "https://antoineboucher.info/CV/blog/fr/posts/mediabox-homelab-docker-catalog/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "MediaBoxDockerCompose",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2024-01-01",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/mediaboxdockercompose/"
     },
     {
       "author": "Boucher, A.",
@@ -3568,30 +2728,6 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Networking evolution — building a home network lab",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2021-09-06",
-      "url": "https://antoineboucher.info/CV/blog/posts/home-networking-evolution/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "MediaBox homelab — what I run in Docker (and what stayed a bookmark)",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2024-03-15",
-      "url": "https://antoineboucher.info/CV/blog/posts/mediabox-homelab-docker-catalog/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "MediaBoxDockerCompose",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2024-01-01",
-      "url": "https://antoineboucher.info/CV/blog/projects/mediaboxdockercompose/"
-    },
-    {
-      "author": "Boucher, A.",
       "title": "MediaBoxDockerCompose: A media stack connected by volumes and networks",
       "type": "Project article",
       "publisher": "antoineboucher.info",
@@ -3601,22 +2737,15 @@
   ],
   "projects/notes/mistubavideo/index.fr.md": [
     {
-      "title": "ETSim",
-      "url": "https://github.com/ETSim",
+      "title": "Mitsuba 3",
+      "url": "https://www.mitsuba-renderer.org/",
       "author": "",
       "type": "Web page",
-      "publisher": "github.com"
+      "publisher": "www.mitsuba-renderer.org"
     },
     {
-      "title": "MistubaVideo",
-      "url": "https://github.com/ETSim/MistubaVideo",
-      "author": "ETSim",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Module de rendu",
-      "url": "https://github.com/ETSim/MistubaVideo/tree/main/packages/mitsuba_video",
+      "title": "l'animation obtenue",
+      "url": "https://github.com/ETSim/MistubaVideo/blob/main/docs/images/cube-throw.gif",
       "author": "ETSim",
       "type": "Source file or documentation",
       "publisher": "github.com"
@@ -3624,22 +2753,15 @@
   ],
   "projects/notes/mistubavideo/index.md": [
     {
-      "title": "ETSim",
-      "url": "https://github.com/ETSim",
+      "title": "Mitsuba 3",
+      "url": "https://www.mitsuba-renderer.org/",
       "author": "",
       "type": "Web page",
-      "publisher": "github.com"
+      "publisher": "www.mitsuba-renderer.org"
     },
     {
-      "title": "MistubaVideo",
-      "url": "https://github.com/ETSim/MistubaVideo",
-      "author": "ETSim",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Render helper package",
-      "url": "https://github.com/ETSim/MistubaVideo/tree/main/packages/mitsuba_video",
+      "title": "resulting animation",
+      "url": "https://github.com/ETSim/MistubaVideo/blob/main/docs/images/cube-throw.gif",
       "author": "ETSim",
       "type": "Source file or documentation",
       "publisher": "github.com"
@@ -3680,14 +2802,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/nova-backtest/blob/Master/README.md"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "nova-backtest : Des bougies historiques à la simulation",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/nova-backtest/"
     }
   ],
   "projects/notes/nova-backtest/index.md": [
@@ -3725,14 +2839,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/nova-backtest/blob/Master/README.md"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "nova-backtest: Historical candles into a strategy simulation",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/nova-backtest/"
     }
   ],
   "projects/notes/novatorem/index.fr.md": [
@@ -3770,14 +2876,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/novatorem/blob/master/api/lastfm.py"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "novatorem : Des données musicales à un widget SVG",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/novatorem/"
     }
   ],
   "projects/notes/novatorem/index.md": [
@@ -3815,14 +2913,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/novatorem/blob/master/api/lastfm.py"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "novatorem: Music-provider data into an SVG widget",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/novatorem/"
     }
   ],
   "projects/notes/nxsand/index.fr.md": [
@@ -3950,14 +3040,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/Pan-Tilt-Controller/blob/master/README.md"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "Pan-Tilt-Controller : Du clavier aux commandes série des moteurs",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/pan-tilt-controller/"
     }
   ],
   "projects/notes/pan-tilt-controller/index.md": [
@@ -3995,14 +3077,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/Pan-Tilt-Controller/blob/master/README.md"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "Pan-Tilt-Controller: Keyboard input to serial motor commands",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/pan-tilt-controller/"
     }
   ],
   "projects/notes/polyfemblenderplugin/index.fr.md": [
@@ -4012,55 +3086,6 @@
       "author": "",
       "type": "Web page",
       "publisher": "polyfem.github.io"
-    },
-    {
-      "title": "ETSim",
-      "url": "https://github.com/ETSim",
-      "author": "",
-      "type": "Web page",
-      "publisher": "github.com"
-    },
-    {
-      "title": "PolyFEMBlenderPlugin",
-      "url": "https://github.com/ETSim/PolyFEMBlenderPlugin",
-      "author": "ETSim",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "README",
-      "url": "https://github.com/ETSim/PolyFEMBlenderPlugin/blob/main/README.md",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "polyfem/blender_manifest.toml",
-      "url": "https://github.com/ETSim/PolyFEMBlenderPlugin/blob/main/polyfem/blender_manifest.toml",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "polyfem/operators/create_polyfem_json.py",
-      "url": "https://github.com/ETSim/PolyFEMBlenderPlugin/blob/main/polyfem/operators/create_polyfem_json.py",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "polyfem/operators/run_polyfem.py",
-      "url": "https://github.com/ETSim/PolyFEMBlenderPlugin/blob/main/polyfem/operators/run_polyfem.py",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": ".github/workflows/build.yml",
-      "url": "https://github.com/ETSim/PolyFEMBlenderPlugin/blob/main/.github/workflows/build.yml",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
     }
   ],
   "projects/notes/polyfemblenderplugin/index.md": [
@@ -4070,55 +3095,6 @@
       "author": "",
       "type": "Web page",
       "publisher": "polyfem.github.io"
-    },
-    {
-      "title": "ETSim",
-      "url": "https://github.com/ETSim",
-      "author": "",
-      "type": "Web page",
-      "publisher": "github.com"
-    },
-    {
-      "title": "PolyFEMBlenderPlugin",
-      "url": "https://github.com/ETSim/PolyFEMBlenderPlugin",
-      "author": "ETSim",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "README",
-      "url": "https://github.com/ETSim/PolyFEMBlenderPlugin/blob/main/README.md",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "polyfem/blender_manifest.toml",
-      "url": "https://github.com/ETSim/PolyFEMBlenderPlugin/blob/main/polyfem/blender_manifest.toml",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "polyfem/operators/create_polyfem_json.py",
-      "url": "https://github.com/ETSim/PolyFEMBlenderPlugin/blob/main/polyfem/operators/create_polyfem_json.py",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "polyfem/operators/run_polyfem.py",
-      "url": "https://github.com/ETSim/PolyFEMBlenderPlugin/blob/main/polyfem/operators/run_polyfem.py",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": ".github/workflows/build.yml",
-      "url": "https://github.com/ETSim/PolyFEMBlenderPlugin/blob/main/.github/workflows/build.yml",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
     }
   ],
   "projects/notes/rawanalyser/index.fr.md": [
@@ -4156,14 +3132,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/RawAnalyser/blob/master/RawPixel.py"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "RawAnalyser",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2021-09-06",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/rawanalyser/"
     },
     {
       "author": "Boucher, A.",
@@ -4209,14 +3177,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/RawAnalyser/blob/master/RawPixel.py"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "RawAnalyser",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2021-09-06",
-      "url": "https://antoineboucher.info/CV/blog/projects/rawanalyser/"
     },
     {
       "author": "Boucher, A.",
@@ -4270,14 +3230,6 @@
       "publisher": "antoineboucher.info",
       "date": "2026-10-23",
       "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/retroarch-web-games/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "RetroArch Web Games",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2024-01-01",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/retroarch-web-games/"
     }
   ],
   "projects/notes/retroarch-web-games/index.md": [
@@ -4323,29 +3275,32 @@
       "publisher": "antoineboucher.info",
       "date": "2026-10-23",
       "url": "https://antoineboucher.info/CV/blog/projects/notes/retroarch-web-games/"
-    },
+    }
+  ],
+  "projects/notes/reviewhelper/index.fr.md": [
     {
-      "author": "Boucher, A.",
-      "title": "RetroArch Web Games",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2024-01-01",
-      "url": "https://antoineboucher.info/CV/blog/projects/retroarch-web-games/"
+      "title": "uv",
+      "url": "https://docs.astral.sh/uv/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.astral.sh"
+    }
+  ],
+  "projects/notes/reviewhelper/index.md": [
+    {
+      "title": "uv",
+      "url": "https://docs.astral.sh/uv/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.astral.sh"
     }
   ],
   "projects/notes/salary/index.fr.md": [
     {
-      "title": "Salary",
-      "url": "https://github.com/AlgoETS/Salary",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "README",
-      "url": "https://github.com/AlgoETS/Salary/blob/main/README.md",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
+      "title": "AlgoÉTS",
+      "url": "https://github.com/AlgoETS",
+      "author": "",
+      "type": "Web page",
       "publisher": "github.com"
     },
     {
@@ -4363,29 +3318,8 @@
       "publisher": "github.com"
     },
     {
-      "title": "sandbox/salary_exploration_2023.ipynb",
-      "url": "https://github.com/AlgoETS/Salary/blob/main/sandbox/salary_exploration_2023.ipynb",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "sandbox/compare_2023_to_2024.ipynb",
-      "url": "https://github.com/AlgoETS/Salary/blob/main/sandbox/compare_2023_to_2024.ipynb",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "sandbox/output/output.txt",
-      "url": "https://github.com/AlgoETS/Salary/blob/main/sandbox/output/output.txt",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "api/app.py",
-      "url": "https://github.com/AlgoETS/Salary/blob/main/api/app.py",
+      "title": "src/analyse.py",
+      "url": "https://github.com/AlgoETS/Salary/blob/main/src/analyse.py",
       "author": "AlgoETS",
       "type": "Source file or documentation",
       "publisher": "github.com"
@@ -4400,17 +3334,10 @@
   ],
   "projects/notes/salary/index.md": [
     {
-      "title": "Salary",
-      "url": "https://github.com/AlgoETS/Salary",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "README",
-      "url": "https://github.com/AlgoETS/Salary/blob/main/README.md",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
+      "title": "AlgoÉTS",
+      "url": "https://github.com/AlgoETS",
+      "author": "",
+      "type": "Web page",
       "publisher": "github.com"
     },
     {
@@ -4428,29 +3355,8 @@
       "publisher": "github.com"
     },
     {
-      "title": "sandbox/salary_exploration_2023.ipynb",
-      "url": "https://github.com/AlgoETS/Salary/blob/main/sandbox/salary_exploration_2023.ipynb",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "sandbox/compare_2023_to_2024.ipynb",
-      "url": "https://github.com/AlgoETS/Salary/blob/main/sandbox/compare_2023_to_2024.ipynb",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "sandbox/output/output.txt",
-      "url": "https://github.com/AlgoETS/Salary/blob/main/sandbox/output/output.txt",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "api/app.py",
-      "url": "https://github.com/AlgoETS/Salary/blob/main/api/app.py",
+      "title": "src/analyse.py",
+      "url": "https://github.com/AlgoETS/Salary/blob/main/src/analyse.py",
       "author": "AlgoETS",
       "type": "Source file or documentation",
       "publisher": "github.com"
@@ -4501,19 +3407,11 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Serilog.Sinks.SentrySDK : relier les logs structurés au suivi d’erreurs",
+      "title": "Un petit paquet .NET qui a dépassé 300 000 téléchargements",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-20",
       "url": "https://antoineboucher.info/CV/blog/fr/posts/serilog-sentrysdk-structured-errors/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "Serilog.Sinks.SentrySDK",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2021-09-06",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/serilog.sinks.sentrysdk/"
     },
     {
       "author": "Boucher, A.",
@@ -4562,19 +3460,11 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Serilog.Sinks.SentrySDK: connecting structured logs to error reporting",
+      "title": "A small .NET package that passed 300,000 downloads",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-20",
       "url": "https://antoineboucher.info/CV/blog/posts/serilog-sentrysdk-structured-errors/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "Serilog.Sinks.SentrySDK",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2021-09-06",
-      "url": "https://antoineboucher.info/CV/blog/projects/serilog.sinks.sentrysdk/"
     },
     {
       "author": "Boucher, A.",
@@ -4585,26 +3475,14 @@
       "url": "https://antoineboucher.info/CV/blog/projects/notes/serilog-sinks-sentrysdk/"
     }
   ],
+  "projects/notes/shared-free-time/index.fr.md": [],
+  "projects/notes/shared-free-time/index.md": [],
   "projects/notes/similityvectorembedding/index.fr.md": [
     {
       "title": "AlgoÉTS",
       "url": "https://github.com/AlgoETS",
       "author": "",
       "type": "Web page",
-      "publisher": "github.com"
-    },
-    {
-      "title": "SimilityVectorEmbedding",
-      "url": "https://github.com/AlgoETS/SimilityVectorEmbedding",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "README",
-      "url": "https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/README.md",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
       "publisher": "github.com"
     },
     {
@@ -4622,7 +3500,7 @@
       "publisher": "github.com"
     },
     {
-      "title": "postgres/2.analyse.ipynb",
+      "title": "2.analyse.ipynb",
       "url": "https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/postgres/2.analyse.ipynb",
       "author": "AlgoETS",
       "type": "Source file or documentation",
@@ -4659,20 +3537,6 @@
       "publisher": "github.com"
     },
     {
-      "title": "SimilityVectorEmbedding",
-      "url": "https://github.com/AlgoETS/SimilityVectorEmbedding",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "README",
-      "url": "https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/README.md",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
       "title": "postgres/0.simple.ipynb",
       "url": "https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/postgres/0.simple.ipynb",
       "author": "AlgoETS",
@@ -4687,7 +3551,7 @@
       "publisher": "github.com"
     },
     {
-      "title": "postgres/2.analyse.ipynb",
+      "title": "2.analyse.ipynb",
       "url": "https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/postgres/2.analyse.ipynb",
       "author": "AlgoETS",
       "type": "Source file or documentation",
@@ -4716,20 +3580,6 @@
     }
   ],
   "projects/notes/simulateur/index.fr.md": [
-    {
-      "title": "AlgoÉTS",
-      "url": "https://github.com/AlgoETS",
-      "author": "",
-      "type": "Web page",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Simulateur",
-      "url": "https://github.com/AlgoETS/Simulateur",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
     {
       "title": "README",
       "url": "https://github.com/AlgoETS/Simulateur/blob/main/README.md",
@@ -4802,20 +3652,6 @@
     }
   ],
   "projects/notes/simulateur/index.md": [
-    {
-      "title": "AlgoÉTS",
-      "url": "https://github.com/AlgoETS",
-      "author": "",
-      "type": "Web page",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Simulateur",
-      "url": "https://github.com/AlgoETS/Simulateur",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
     {
       "title": "README",
       "url": "https://github.com/AlgoETS/Simulateur/blob/main/README.md",
@@ -4925,35 +3761,11 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Streaming portable et homebrew — Artemis-Switch, moonlight-N3DS, sm64coopdx-switch",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/fr/posts/handheld-streaming-homebrew/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "Porter sm64coopdx sur Switch et New 3DS : isoler les plateformes",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-20",
-      "url": "https://antoineboucher.info/CV/blog/fr/posts/sm64coopdx-switch-new3ds-port/"
-    },
-    {
-      "author": "Boucher, A.",
       "title": "sm64coopdx-switch-N3DS : Isoler un port derrière les interfaces de plateforme",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-23",
       "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/sm64coopdx-switch-n3ds/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "sm64coopdx-switch",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/sm64coopdx-switch/"
     }
   ],
   "projects/notes/sm64coopdx-switch-n3ds/index.md": [
@@ -4994,37 +3806,15 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "Handheld streaming and homebrew — Artemis-Switch, moonlight-N3DS, sm64coopdx-switch",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/posts/handheld-streaming-homebrew/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "Porting sm64coopdx to Switch and New 3DS: keep the platform boundary small",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-20",
-      "url": "https://antoineboucher.info/CV/blog/posts/sm64coopdx-switch-new3ds-port/"
-    },
-    {
-      "author": "Boucher, A.",
       "title": "sm64coopdx-switch-N3DS: Keeping a port behind platform interfaces",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-23",
       "url": "https://antoineboucher.info/CV/blog/projects/notes/sm64coopdx-switch-n3ds/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "sm64coopdx-switch",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/projects/sm64coopdx-switch/"
     }
   ],
+  "projects/notes/spec-driven-helper/index.fr.md": [],
+  "projects/notes/spec-driven-helper/index.md": [],
   "projects/notes/sport-arbitrage/index.fr.md": [
     {
       "title": "AlgoÉTS",
@@ -5034,15 +3824,8 @@
       "publisher": "github.com"
     },
     {
-      "title": "Sport-Arbitrage",
-      "url": "https://github.com/AlgoETS/Sport-Arbitrage",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "README",
-      "url": "https://github.com/AlgoETS/Sport-Arbitrage/blob/main/README.md",
+      "title": "script.js",
+      "url": "https://github.com/AlgoETS/Sport-Arbitrage/blob/main/script.js",
       "author": "AlgoETS",
       "type": "Source file or documentation",
       "publisher": "github.com"
@@ -5050,13 +3833,6 @@
     {
       "title": "index.html",
       "url": "https://github.com/AlgoETS/Sport-Arbitrage/blob/main/index.html",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "script.js",
-      "url": "https://github.com/AlgoETS/Sport-Arbitrage/blob/main/script.js",
       "author": "AlgoETS",
       "type": "Source file or documentation",
       "publisher": "github.com"
@@ -5078,15 +3854,8 @@
       "publisher": "github.com"
     },
     {
-      "title": "Sport-Arbitrage",
-      "url": "https://github.com/AlgoETS/Sport-Arbitrage",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "README",
-      "url": "https://github.com/AlgoETS/Sport-Arbitrage/blob/main/README.md",
+      "title": "script.js",
+      "url": "https://github.com/AlgoETS/Sport-Arbitrage/blob/main/script.js",
       "author": "AlgoETS",
       "type": "Source file or documentation",
       "publisher": "github.com"
@@ -5094,13 +3863,6 @@
     {
       "title": "index.html",
       "url": "https://github.com/AlgoETS/Sport-Arbitrage/blob/main/index.html",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "script.js",
-      "url": "https://github.com/AlgoETS/Sport-Arbitrage/blob/main/script.js",
       "author": "AlgoETS",
       "type": "Source file or documentation",
       "publisher": "github.com"
@@ -5148,14 +3910,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/SpringBootFilesUploader/blob/main/build.gradle.kts"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "SpringBootFilesUploader : Séparer les octets et les métadonnées",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/springbootfilesuploader/"
     }
   ],
   "projects/notes/springbootfilesuploader/index.md": [
@@ -5193,16 +3947,10 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/SpringBootFilesUploader/blob/main/build.gradle.kts"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "SpringBootFilesUploader: File bytes and metadata on separate paths",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/springbootfilesuploader/"
     }
   ],
+  "projects/notes/surface-viewer/index.fr.md": [],
+  "projects/notes/surface-viewer/index.md": [],
   "projects/notes/switch-wifi/index.fr.md": [
     {
       "author": "antoinebou12",
@@ -5383,208 +4131,54 @@
       "url": "https://antoineboucher.info/CV/blog/projects/notes/tch099/"
     }
   ],
-  "projects/notes/tradingviewbuilder/index.fr.md": [
-    {
-      "title": "AlgoÉTS",
-      "url": "https://github.com/AlgoETS",
-      "author": "",
-      "type": "Web page",
-      "publisher": "github.com"
-    },
-    {
-      "title": "TradingViewBuilder",
-      "url": "https://github.com/AlgoETS/TradingViewBuilder",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "README",
-      "url": "https://github.com/AlgoETS/TradingViewBuilder/blob/main/README.md",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "macd.strategy",
-      "url": "https://github.com/AlgoETS/TradingViewBuilder/blob/main/macd.strategy",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "rsi.strategy",
-      "url": "https://github.com/AlgoETS/TradingViewBuilder/blob/main/rsi.strategy",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "bollingerbands.strategy",
-      "url": "https://github.com/AlgoETS/TradingViewBuilder/blob/main/bollingerbands.strategy",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "TimeSeriesMomentumEffect.strategy",
-      "url": "https://github.com/AlgoETS/TradingViewBuilder/blob/main/TimeSeriesMomentumEffect.strategy",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    }
-  ],
-  "projects/notes/tradingviewbuilder/index.md": [
-    {
-      "title": "AlgoÉTS",
-      "url": "https://github.com/AlgoETS",
-      "author": "",
-      "type": "Web page",
-      "publisher": "github.com"
-    },
-    {
-      "title": "TradingViewBuilder",
-      "url": "https://github.com/AlgoETS/TradingViewBuilder",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "README",
-      "url": "https://github.com/AlgoETS/TradingViewBuilder/blob/main/README.md",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "macd.strategy",
-      "url": "https://github.com/AlgoETS/TradingViewBuilder/blob/main/macd.strategy",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "rsi.strategy",
-      "url": "https://github.com/AlgoETS/TradingViewBuilder/blob/main/rsi.strategy",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "bollingerbands.strategy",
-      "url": "https://github.com/AlgoETS/TradingViewBuilder/blob/main/bollingerbands.strategy",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "TimeSeriesMomentumEffect.strategy",
-      "url": "https://github.com/AlgoETS/TradingViewBuilder/blob/main/TimeSeriesMomentumEffect.strategy",
-      "author": "AlgoETS",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    }
-  ],
+  "projects/notes/tradingviewbuilder/index.fr.md": [],
+  "projects/notes/tradingviewbuilder/index.md": [],
+  "projects/notes/trailer-highlights/index.fr.md": [],
+  "projects/notes/trailer-highlights/index.md": [],
   "projects/notes/truemapdata/index.fr.md": [
     {
-      "title": "ETSim",
-      "url": "https://github.com/ETSim",
-      "author": "",
-      "type": "Web page",
-      "publisher": "github.com"
-    },
-    {
-      "title": "truemapdata",
-      "url": "https://pypi.org/project/truemapdata/",
-      "author": "",
-      "type": "Web page",
-      "publisher": "pypi.org"
-    },
-    {
-      "title": "TrueMapData",
-      "url": "https://github.com/ETSim/TrueMapData",
-      "author": "ETSim",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "tests/core/test_tmd.py",
-      "url": "https://github.com/ETSim/TrueMapData/blob/main/tests/core/test_tmd.py",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Documentation",
+      "title": "site de documentation",
       "url": "https://etsim.github.io/TrueMapData/",
       "author": "",
       "type": "Web page",
       "publisher": "etsim.github.io"
     },
     {
-      "title": "Guide du format binaire",
+      "title": "format binaire",
       "url": "https://github.com/ETSim/TrueMapData/blob/main/docs/user-guide/working-with-tmd-files.md",
       "author": "ETSim",
       "type": "Source file or documentation",
       "publisher": "github.com"
     },
     {
-      "title": "Analyse séquentielle de l'usure",
-      "url": "https://github.com/ETSim/TrueMapData/blob/main/docs/user-guide/sequential-wear-analysis.md",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
+      "title": "PyPI",
+      "url": "https://pypi.org/project/truemapdata/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "pypi.org"
     }
   ],
   "projects/notes/truemapdata/index.md": [
     {
-      "title": "ETSim",
-      "url": "https://github.com/ETSim",
-      "author": "",
-      "type": "Web page",
-      "publisher": "github.com"
-    },
-    {
-      "title": "truemapdata",
-      "url": "https://pypi.org/project/truemapdata/",
-      "author": "",
-      "type": "Web page",
-      "publisher": "pypi.org"
-    },
-    {
-      "title": "TrueMapData",
-      "url": "https://github.com/ETSim/TrueMapData",
-      "author": "ETSim",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "tests/core/test_tmd.py",
-      "url": "https://github.com/ETSim/TrueMapData/blob/main/tests/core/test_tmd.py",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Documentation",
+      "title": "documentation site",
       "url": "https://etsim.github.io/TrueMapData/",
       "author": "",
       "type": "Web page",
       "publisher": "etsim.github.io"
     },
     {
-      "title": "Binary format guide",
+      "title": "binary format",
       "url": "https://github.com/ETSim/TrueMapData/blob/main/docs/user-guide/working-with-tmd-files.md",
       "author": "ETSim",
       "type": "Source file or documentation",
       "publisher": "github.com"
     },
     {
-      "title": "Sequential wear analysis",
-      "url": "https://github.com/ETSim/TrueMapData/blob/main/docs/user-guide/sequential-wear-analysis.md",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
+      "title": "PyPI",
+      "url": "https://pypi.org/project/truemapdata/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "pypi.org"
     }
   ],
   "projects/notes/uml-mcp/index.fr.md": [
@@ -5625,27 +4219,11 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "uml-mcp — diagrammes UML depuis le chat via MCP",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/fr/posts/uml-mcp/"
-    },
-    {
-      "author": "Boucher, A.",
       "title": "uml-mcp : D’un appel MCP à un diagramme",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-23",
       "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/uml-mcp/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "uml-mcp",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/uml-mcp/"
     }
   ],
   "projects/notes/uml-mcp/index.md": [
@@ -5686,27 +4264,11 @@
     },
     {
       "author": "Boucher, A.",
-      "title": "uml-mcp — UML diagrams from chat via MCP",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/posts/uml-mcp/"
-    },
-    {
-      "author": "Boucher, A.",
       "title": "uml-mcp: From an MCP tool call to a diagram",
       "type": "Project article",
       "publisher": "antoineboucher.info",
       "date": "2026-10-23",
       "url": "https://antoineboucher.info/CV/blog/projects/notes/uml-mcp/"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "uml-mcp",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-09-02",
-      "url": "https://antoineboucher.info/CV/blog/projects/uml-mcp/"
     }
   ],
   "projects/notes/uml-skill/index.fr.md": [
@@ -5737,14 +4299,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/uml-skill/blob/main/README.md"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "uml-skill : Des instructions et un petit encodeur de secours",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/uml-skill/"
     }
   ],
   "projects/notes/uml-skill/index.md": [
@@ -5775,31 +4329,9 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/uml-skill/blob/main/README.md"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "uml-skill: Instructions with a small encoding fallback",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/uml-skill/"
     }
   ],
   "projects/notes/wearblender/index.fr.md": [
-    {
-      "title": "ETSim",
-      "url": "https://github.com/ETSim",
-      "author": "",
-      "type": "Web page",
-      "publisher": "github.com"
-    },
-    {
-      "title": "WearBlender",
-      "url": "https://github.com/ETSim/WearBlender",
-      "author": "ETSim",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
     {
       "title": "README",
       "url": "https://github.com/ETSim/WearBlender/blob/main/README.md",
@@ -5831,20 +4363,6 @@
   ],
   "projects/notes/wearblender/index.md": [
     {
-      "title": "ETSim",
-      "url": "https://github.com/ETSim",
-      "author": "",
-      "type": "Web page",
-      "publisher": "github.com"
-    },
-    {
-      "title": "WearBlender",
-      "url": "https://github.com/ETSim/WearBlender",
-      "author": "ETSim",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
       "title": "README",
       "url": "https://github.com/ETSim/WearBlender/blob/main/README.md",
       "author": "ETSim",
@@ -5875,17 +4393,10 @@
   ],
   "projects/notes/wearmachine/index.fr.md": [
     {
-      "title": "ETSim",
-      "url": "https://github.com/ETSim",
-      "author": "",
-      "type": "Web page",
-      "publisher": "github.com"
-    },
-    {
-      "title": "WearMachine",
-      "url": "https://github.com/ETSim/WearMachine",
+      "title": "photo du banc assemblé",
+      "url": "https://github.com/ETSim/WearMachine/blob/48a70c97abe50d7ba0ca7b3af2b32a137de8df81/docs/figures/rig-photo.jpg",
       "author": "ETSim",
-      "type": "Software repository",
+      "type": "Source file or documentation",
       "publisher": "github.com"
     },
     {
@@ -5896,29 +4407,22 @@
       "publisher": "github.com"
     },
     {
+      "title": "firmware/wear_machine/wear_machine.ino",
+      "url": "https://github.com/ETSim/WearMachine/blob/main/firmware/wear_machine/wear_machine.ino",
+      "author": "ETSim",
+      "type": "Source file or documentation",
+      "publisher": "github.com"
+    },
+    {
+      "title": "docs/setup-guide.pdf",
+      "url": "https://github.com/ETSim/WearMachine/blob/main/docs/setup-guide.pdf",
+      "author": "ETSim",
+      "type": "Source file or documentation",
+      "publisher": "github.com"
+    },
+    {
       "title": "Picture/Assembly.png",
       "url": "https://github.com/ETSim/WearMachine/blob/main/Picture/Assembly.png",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Raw/Rail/Rail.step",
-      "url": "https://github.com/ETSim/WearMachine/blob/main/Raw/Rail/Rail.step",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Print/Rail/nema17bracket_v2.stl",
-      "url": "https://github.com/ETSim/WearMachine/blob/main/Print/Rail/nema17bracket_v2.stl",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Drawing/Weight/Weight Holder 200g.dxf",
-      "url": "https://github.com/ETSim/WearMachine/blob/main/Drawing/Weight/Weight%20Holder%20200g.dxf",
       "author": "ETSim",
       "type": "Source file or documentation",
       "publisher": "github.com"
@@ -5926,17 +4430,10 @@
   ],
   "projects/notes/wearmachine/index.md": [
     {
-      "title": "ETSim",
-      "url": "https://github.com/ETSim",
-      "author": "",
-      "type": "Web page",
-      "publisher": "github.com"
-    },
-    {
-      "title": "WearMachine",
-      "url": "https://github.com/ETSim/WearMachine",
+      "title": "photo of the assembled rig",
+      "url": "https://github.com/ETSim/WearMachine/blob/48a70c97abe50d7ba0ca7b3af2b32a137de8df81/docs/figures/rig-photo.jpg",
       "author": "ETSim",
-      "type": "Software repository",
+      "type": "Source file or documentation",
       "publisher": "github.com"
     },
     {
@@ -5947,49 +4444,28 @@
       "publisher": "github.com"
     },
     {
+      "title": "firmware/wear_machine/wear_machine.ino",
+      "url": "https://github.com/ETSim/WearMachine/blob/main/firmware/wear_machine/wear_machine.ino",
+      "author": "ETSim",
+      "type": "Source file or documentation",
+      "publisher": "github.com"
+    },
+    {
+      "title": "docs/setup-guide.pdf",
+      "url": "https://github.com/ETSim/WearMachine/blob/main/docs/setup-guide.pdf",
+      "author": "ETSim",
+      "type": "Source file or documentation",
+      "publisher": "github.com"
+    },
+    {
       "title": "Picture/Assembly.png",
       "url": "https://github.com/ETSim/WearMachine/blob/main/Picture/Assembly.png",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Raw/Rail/Rail.step",
-      "url": "https://github.com/ETSim/WearMachine/blob/main/Raw/Rail/Rail.step",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Print/Rail/nema17bracket_v2.stl",
-      "url": "https://github.com/ETSim/WearMachine/blob/main/Print/Rail/nema17bracket_v2.stl",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Drawing/Weight/Weight Holder 200g.dxf",
-      "url": "https://github.com/ETSim/WearMachine/blob/main/Drawing/Weight/Weight%20Holder%20200g.dxf",
       "author": "ETSim",
       "type": "Source file or documentation",
       "publisher": "github.com"
     }
   ],
   "projects/notes/wearsurfacesdatasets/index.fr.md": [
-    {
-      "title": "ETSim",
-      "url": "https://github.com/ETSim",
-      "author": "",
-      "type": "Web page",
-      "publisher": "github.com"
-    },
-    {
-      "title": "WearSurfacesDatasets",
-      "url": "https://github.com/ETSim/WearSurfacesDatasets",
-      "author": "ETSim",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
     {
       "title": "README",
       "url": "https://github.com/ETSim/WearSurfacesDatasets/blob/main/README.md",
@@ -6007,13 +4483,6 @@
     {
       "title": "alignment/align.py",
       "url": "https://github.com/ETSim/WearSurfacesDatasets/blob/main/alignment/align.py",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "alignment/extrapolate.py",
-      "url": "https://github.com/ETSim/WearSurfacesDatasets/blob/main/alignment/extrapolate.py",
       "author": "ETSim",
       "type": "Source file or documentation",
       "publisher": "github.com"
@@ -6028,20 +4497,6 @@
   ],
   "projects/notes/wearsurfacesdatasets/index.md": [
     {
-      "title": "ETSim",
-      "url": "https://github.com/ETSim",
-      "author": "",
-      "type": "Web page",
-      "publisher": "github.com"
-    },
-    {
-      "title": "WearSurfacesDatasets",
-      "url": "https://github.com/ETSim/WearSurfacesDatasets",
-      "author": "ETSim",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
       "title": "README",
       "url": "https://github.com/ETSim/WearSurfacesDatasets/blob/main/README.md",
       "author": "ETSim",
@@ -6063,13 +4518,6 @@
       "publisher": "github.com"
     },
     {
-      "title": "alignment/extrapolate.py",
-      "url": "https://github.com/ETSim/WearSurfacesDatasets/blob/main/alignment/extrapolate.py",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
       "title": "docs/serve_local.py",
       "url": "https://github.com/ETSim/WearSurfacesDatasets/blob/main/docs/serve_local.py",
       "author": "ETSim",
@@ -6078,20 +4526,6 @@
     }
   ],
   "projects/notes/weartrailsexperiments/index.fr.md": [
-    {
-      "title": "ETSim",
-      "url": "https://github.com/ETSim",
-      "author": "",
-      "type": "Web page",
-      "publisher": "github.com"
-    },
-    {
-      "title": "WearTrailsExperiments",
-      "url": "https://github.com/ETSim/WearTrailsExperiments",
-      "author": "ETSim",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
     {
       "title": "README",
       "url": "https://github.com/ETSim/WearTrailsExperiments/blob/main/README.md",
@@ -6109,13 +4543,6 @@
     {
       "title": "docs/js/main-clean-complete.js",
       "url": "https://github.com/ETSim/WearTrailsExperiments/blob/main/docs/js/main-clean-complete.js",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "docs/js/managers/flow-accumulation-manager.js",
-      "url": "https://github.com/ETSim/WearTrailsExperiments/blob/main/docs/js/managers/flow-accumulation-manager.js",
       "author": "ETSim",
       "type": "Source file or documentation",
       "publisher": "github.com"
@@ -6130,20 +4557,6 @@
   ],
   "projects/notes/weartrailsexperiments/index.md": [
     {
-      "title": "ETSim",
-      "url": "https://github.com/ETSim",
-      "author": "",
-      "type": "Web page",
-      "publisher": "github.com"
-    },
-    {
-      "title": "WearTrailsExperiments",
-      "url": "https://github.com/ETSim/WearTrailsExperiments",
-      "author": "ETSim",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
       "title": "README",
       "url": "https://github.com/ETSim/WearTrailsExperiments/blob/main/README.md",
       "author": "ETSim",
@@ -6160,13 +4573,6 @@
     {
       "title": "docs/js/main-clean-complete.js",
       "url": "https://github.com/ETSim/WearTrailsExperiments/blob/main/docs/js/main-clean-complete.js",
-      "author": "ETSim",
-      "type": "Source file or documentation",
-      "publisher": "github.com"
-    },
-    {
-      "title": "docs/js/managers/flow-accumulation-manager.js",
-      "url": "https://github.com/ETSim/WearTrailsExperiments/blob/main/docs/js/managers/flow-accumulation-manager.js",
       "author": "ETSim",
       "type": "Source file or documentation",
       "publisher": "github.com"
@@ -6214,14 +4620,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/WordsEnigma/blob/main/WordsEnigma/api/src/services/games/games.ts"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "WordsEnigma : Un jeu de mots entre Redwood et Prisma",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/fr/projects/notes/wordsenigma/"
     }
   ],
   "projects/notes/wordsenigma/index.md": [
@@ -6259,14 +4657,6 @@
       "type": "Source file",
       "publisher": "github.com",
       "url": "https://github.com/antoinebou12/WordsEnigma/blob/main/WordsEnigma/api/src/services/games/games.ts"
-    },
-    {
-      "author": "Boucher, A.",
-      "title": "WordsEnigma: A word game across Redwood and Prisma",
-      "type": "Project article",
-      "publisher": "antoineboucher.info",
-      "date": "2026-10-23",
-      "url": "https://antoineboucher.info/CV/blog/projects/notes/wordsenigma/"
     }
   ],
   "projects/notes/workshop1/index.fr.md": [
@@ -6278,29 +4668,29 @@
       "publisher": "github.com"
     },
     {
-      "title": "1.1_python_basic.ipynb",
+      "title": "notebook des bases de Python dans Colab",
       "url": "https://colab.research.google.com/github/AlgoETS/Workshop1/blob/main/1.0-basic/1.1_python_basic.ipynb",
       "author": "",
       "type": "Web page",
       "publisher": "colab.research.google.com"
     },
     {
-      "title": "5.1_project_ema.ipynb",
+      "title": "README",
+      "url": "https://github.com/AlgoETS/Workshop1/blob/main/README.md",
+      "author": "AlgoETS",
+      "type": "Source file or documentation",
+      "publisher": "github.com"
+    },
+    {
+      "title": "Notebook du projet EMA",
       "url": "https://github.com/AlgoETS/Workshop1/blob/main/5.0-project/5.1_project_ema.ipynb",
       "author": "AlgoETS",
       "type": "Source file or documentation",
       "publisher": "github.com"
     },
     {
-      "title": "Workshop1",
-      "url": "https://github.com/AlgoETS/Workshop1",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Notebook de bases Python",
-      "url": "https://github.com/AlgoETS/Workshop1/blob/main/1.0-basic/1.1_python_basic.ipynb",
+      "title": "requirements.txt",
+      "url": "https://github.com/AlgoETS/Workshop1/blob/main/requirements.txt",
       "author": "AlgoETS",
       "type": "Source file or documentation",
       "publisher": "github.com"
@@ -6315,29 +4705,29 @@
       "publisher": "github.com"
     },
     {
-      "title": "1.1_python_basic.ipynb",
+      "title": "Python basics notebook in Colab",
       "url": "https://colab.research.google.com/github/AlgoETS/Workshop1/blob/main/1.0-basic/1.1_python_basic.ipynb",
       "author": "",
       "type": "Web page",
       "publisher": "colab.research.google.com"
     },
     {
-      "title": "5.1_project_ema.ipynb",
+      "title": "README",
+      "url": "https://github.com/AlgoETS/Workshop1/blob/main/README.md",
+      "author": "AlgoETS",
+      "type": "Source file or documentation",
+      "publisher": "github.com"
+    },
+    {
+      "title": "EMA project notebook",
       "url": "https://github.com/AlgoETS/Workshop1/blob/main/5.0-project/5.1_project_ema.ipynb",
       "author": "AlgoETS",
       "type": "Source file or documentation",
       "publisher": "github.com"
     },
     {
-      "title": "Workshop1",
-      "url": "https://github.com/AlgoETS/Workshop1",
-      "author": "AlgoETS",
-      "type": "Software repository",
-      "publisher": "github.com"
-    },
-    {
-      "title": "Python basics notebook",
-      "url": "https://github.com/AlgoETS/Workshop1/blob/main/1.0-basic/1.1_python_basic.ipynb",
+      "title": "requirements.txt",
+      "url": "https://github.com/AlgoETS/Workshop1/blob/main/requirements.txt",
       "author": "AlgoETS",
       "type": "Source file or documentation",
       "publisher": "github.com"

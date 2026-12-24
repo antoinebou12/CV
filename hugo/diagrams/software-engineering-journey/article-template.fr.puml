@@ -1,0 +1,11 @@
+artifact "Un seul gabarit CI/CD" as t
+rectangle "Équipe 1\ndépôt" as a
+rectangle "Équipe 2\ndépôt" as b
+rectangle "... une vingtaine\nen tout" as c
+component "Exécuteurs GitLab" as r
+t -down-> a
+t -down-> b
+t -down-> c
+a -down-> r
+b -down-> r
+c -down-> r

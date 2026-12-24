@@ -1,5 +1,5 @@
 {
-  "recorded": "2026-11-05",
+  "recorded": "2026-12-23",
   "note": "Public repositories hosted by the AlgoETS and ETSim organisations, documented with hand-written notes. github_inventory.json stays the antoinebou12 account inventory that generated notes are checked against.",
   "repositories": [
     {
@@ -9,9 +9,9 @@
       "language": "Python",
       "name": "AINewsTracker",
       "owner": "AlgoETS",
-      "pushed": "2026-10-31T20:29:48Z",
+      "pushed": "2026-11-26T06:43:00Z",
       "slug": "ainewstracker",
-      "stars": 24,
+      "stars": 25,
       "url": "https://github.com/AlgoETS/AINewsTracker"
     },
     {
@@ -21,7 +21,7 @@
       "language": "HTML",
       "name": "BatchBacktesting",
       "owner": "AlgoETS",
-      "pushed": "2026-11-04T20:38:22Z",
+      "pushed": "2026-11-26T06:43:22Z",
       "slug": "batchbacktesting",
       "stars": 3,
       "url": "https://github.com/AlgoETS/BatchBacktesting"
@@ -33,7 +33,7 @@
       "language": "Jupyter Notebook",
       "name": "Workshop1",
       "owner": "AlgoETS",
-      "pushed": "2024-11-10T02:02:03Z",
+      "pushed": "2026-11-26T06:44:43Z",
       "slug": "workshop1",
       "stars": 3,
       "url": "https://github.com/AlgoETS/Workshop1"
@@ -45,7 +45,7 @@
       "language": "Jupyter Notebook",
       "name": "TrueMapData",
       "owner": "ETSim",
-      "pushed": "2026-07-27T00:16:47Z",
+      "pushed": "2026-12-18T15:03:33Z",
       "slug": "truemapdata",
       "stars": 1,
       "url": "https://github.com/ETSim/TrueMapData"
@@ -57,7 +57,7 @@
       "language": "Python",
       "name": "MistubaVideo",
       "owner": "ETSim",
-      "pushed": "2026-10-17T13:22:25Z",
+      "pushed": "2026-11-14T16:44:03Z",
       "slug": "mistubavideo",
       "stars": 1,
       "url": "https://github.com/ETSim/MistubaVideo"
@@ -69,7 +69,7 @@
       "language": "Jupyter Notebook",
       "name": "Kelly_RM",
       "owner": "AlgoETS",
-      "pushed": "2024-11-23T06:24:33Z",
+      "pushed": "2026-11-26T06:44:41Z",
       "slug": "kelly-rm",
       "stars": 1,
       "url": "https://github.com/AlgoETS/Kelly_RM"
@@ -81,7 +81,7 @@
       "language": "Jupyter Notebook",
       "name": "LegosTracker",
       "owner": "AlgoETS",
-      "pushed": "2024-04-03T23:49:26Z",
+      "pushed": "2026-11-26T06:44:46Z",
       "slug": "legostracker",
       "stars": 1,
       "url": "https://github.com/AlgoETS/LegosTracker"
@@ -93,7 +93,7 @@
       "language": "Jupyter Notebook",
       "name": "MarkokChainMonteCarlo",
       "owner": "AlgoETS",
-      "pushed": "2024-09-04T23:35:38Z",
+      "pushed": "2026-11-26T06:44:45Z",
       "slug": "markokchainmontecarlo",
       "stars": 2,
       "url": "https://github.com/AlgoETS/MarkokChainMonteCarlo"
@@ -105,7 +105,7 @@
       "language": "HTML",
       "name": "Salary",
       "owner": "AlgoETS",
-      "pushed": "2024-11-10T02:03:50Z",
+      "pushed": "2026-11-26T06:44:42Z",
       "slug": "salary",
       "stars": 0,
       "url": "https://github.com/AlgoETS/Salary"
@@ -117,7 +117,7 @@
       "language": "Jupyter Notebook",
       "name": "SimilityVectorEmbedding",
       "owner": "AlgoETS",
-      "pushed": "2024-12-04T15:45:41Z",
+      "pushed": "2026-11-26T06:44:40Z",
       "slug": "similityvectorembedding",
       "stars": 1,
       "url": "https://github.com/AlgoETS/SimilityVectorEmbedding"
@@ -129,7 +129,7 @@
       "language": "Jupyter Notebook",
       "name": "Simulateur",
       "owner": "AlgoETS",
-      "pushed": "2025-01-06T18:28:12Z",
+      "pushed": "2026-11-26T06:44:39Z",
       "slug": "simulateur",
       "stars": 2,
       "url": "https://github.com/AlgoETS/Simulateur"
@@ -153,7 +153,7 @@
       "language": "",
       "name": "TradingViewBuilder",
       "owner": "AlgoETS",
-      "pushed": "2024-04-01T20:19:48Z",
+      "pushed": "2026-11-26T06:44:48Z",
       "slug": "tradingviewbuilder",
       "stars": 4,
       "url": "https://github.com/AlgoETS/TradingViewBuilder"
@@ -189,7 +189,7 @@
       "language": "",
       "name": "WearMachine",
       "owner": "ETSim",
-      "pushed": "2025-09-18T18:50:37Z",
+      "pushed": "2026-12-10T23:59:24Z",
       "slug": "wearmachine",
       "stars": 0,
       "url": "https://github.com/ETSim/WearMachine"

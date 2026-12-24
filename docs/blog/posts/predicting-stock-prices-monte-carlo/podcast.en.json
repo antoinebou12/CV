@@ -1,68 +1,68 @@
 {
-  "title": "Price ranges with Monte Carlo, not one magic number",
+  "title": "A thousand possible years for Apple",
   "lines": [
     {
       "speaker": "A",
-      "text": "Nobody can say what Apple's stock will close at next year. But can you say how far it could reasonably swing?"
+      "text": "Say it's the last day of 2022. You know every closing price Apple has had for four years, and nothing about what comes next. Now tell me what the share will cost in twelve months."
     },
     {
       "speaker": "B",
-      "text": "That sounds more honest than a single prediction. How do you do it?"
+      "text": "I'd make something up, and I'd be wrong."
     },
     {
       "speaker": "A",
-      "text": "With a Monte Carlo simulation. Antoine took Apple's daily closes and split them at the first of January 2023. Everything before that is training data. Everything after is the hold-out."
+      "text": "Which is why Antoine Boucher didn't ask for one number. He asked for a thousand of them. He gave a simulation the prices up to that date, hid 2023 in a drawer, and let it imagine what could happen."
     },
     {
       "speaker": "B",
-      "text": "What does he learn from the training part?"
+      "text": "How does a program imagine a year?"
     },
     {
       "speaker": "A",
-      "text": "Daily log returns. From those he gets an average drift and a volatility, which is just how much the price tends to wiggle."
+      "text": "It looks at how the price moved day to day in the past: how much on average, and how wildly. Then it rolls dice shaped like that, one roll per day, all the way through the year. Do it once and you have one possible Apple. Do it a thousand times and you get a big grey fan on the chart."
     },
     {
       "speaker": "B",
-      "text": "Then he rolls the dice?"
+      "text": "Like those hurricane maps, with the cone spreading out from today."
     },
     {
       "speaker": "A",
-      "text": "Thousands of times. Each simulated path draws a random shock every day, using the drift and the volatility, and pushes the price forward. There's a small correction term so the simulated average doesn't climb faster than real history justifies."
+      "text": "Very much like that. Then he opened the drawer and drew the real 2023 on top, in orange. The line stayed inside the fan all year."
     },
     {
       "speaker": "B",
-      "text": "Think of it as releasing a crowd of tiny paper boats on a river and watching where they end up."
+      "text": "And the middle of the fan? People always want the middle."
     },
     {
       "speaker": "A",
-      "text": "Nice. Then you read the fan of paths. The median and mean show the center. The fifth to ninety-fifth percentile gives a band for where the price might land. And the real hold-out prices show up as dots to compare."
+      "text": "On the last trading day of the year, the average simulated price was within about seven percent of the real one. He did it with Microsoft too, in a later run. There the real price climbed far above the average, and still stayed inside the fan."
     },
     {
       "speaker": "B",
-      "text": "Did he get numbers?"
+      "text": "So the width was more useful than the centre."
     },
     {
       "speaker": "A",
-      "text": "For Apple, the mean simulated price after 364 days was about two hundred six dollars sixty-three, against a real close of one ninety-two fifty-three on the twenty-ninth of December 2023. That's a gap of about seven percent. He repeated it for Microsoft and for Apple again with 2024 closes."
+      "text": "That's the heart of it. The fan tells you how far things could drift if the future is about as bumpy as the past. The centre mostly repeats the history you fed it. He tried feeding it only the good year of 2023, and it cheerfully expected more of the same."
     },
     {
       "speaker": "B",
-      "text": "Where does MCMC come in?"
+      "text": "It's a mirror with a bit of dice in it."
     },
     {
       "speaker": "A",
-      "text": "It answers a different question: which distribution fits the observed prices before simulating. The two combine well. This post covers the forward step."
+      "text": "A nice one, though, because you can build it in a few lines of Python and check it against reality. He'd like to repeat the test from many starting dates, to see how often the real price lands inside the band."
     },
     {
       "speaker": "B",
-      "text": "So what's the takeaway?"
+      "text": "And before anyone calls a broker?"
     },
     {
       "speaker": "A",
-      "text": "Monte Carlo gives you the width of a range, and backtesting tests a trading rule. Keeping those questions separate keeps the thinking clear. The full write-up has the code and every fan chart."
+      "text": "This is about the method, and it's no advice on either stock. The written article has the fans, the numbers for both companies and the short piece of code that draws them."
     }
   ],
-  "source_hash": "193df4a1cfd0f815",
-  "audio_hash": "fb67e45d15d16ea7",
-  "duration_seconds": 118
+  "audio_hash": "5b201c9f8ecfef3a",
+  "duration_seconds": 122,
+  "source_hash": "5101deb097cadce4"
 }

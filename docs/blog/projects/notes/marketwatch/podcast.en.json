@@ -1,40 +1,60 @@
 {
-  "title": "Playing MarketWatch's stock game from Python",
+  "title": "Teaching Python to fill in a form",
   "lines": [
     {
       "speaker": "A",
-      "text": "What if you could run a virtual stock-trading game from a Python script?"
+      "text": "How do you automate a website that offers no way in for programs?"
     },
     {
       "speaker": "B",
-      "text": "That's the marketwatch library, a Python client for MarketWatch's virtual trading game."
+      "text": "You ask nicely?"
     },
     {
       "speaker": "A",
-      "text": "So it trades real money?"
+      "text": "You behave like a browser. MarketWatch runs a free game where you trade real stocks with pretend money, and every order means clicking through pages. Antoine wrote a Python library that does the clicking for you."
     },
     {
       "speaker": "B",
-      "text": "No, and that's the point. It only handles game interactions, with no connection to a brokerage account. Safe to experiment."
+      "text": "So I write \"buy a hundred shares of Apple\", and it's done?"
     },
     {
       "speaker": "A",
-      "text": "What can it do?"
+      "text": "That was the idea. But the game doesn't use the symbol you typed. It has its own identifier for each stock, tucked into the chart on that stock's page. So the library opens the page and picks it up."
     },
     {
       "speaker": "B",
-      "text": "It wraps the whole flow: logging in, reading game information, and placing simulated orders."
+      "text": "Then it sends the order?"
     },
     {
       "speaker": "A",
-      "text": "So you can automate a strategy and see how it does, with nothing at stake."
+      "text": "Not yet. It opens the order window, the same one a player sees, and finds the form. Inside are two hidden keys. One of them says which player's account the order belongs to. Copy both into the order, and it can go."
     },
     {
       "speaker": "B",
-      "text": "Exactly. It's Apache licensed and tested with pytest. The full write-up has the details."
+      "text": "Like photocopying a form with the file number already stamped on it."
+    },
+    {
+      "speaker": "A",
+      "text": "That's it. It gave people a safe place to try an automated strategy on live prices, with no broker and no bank."
+    },
+    {
+      "speaker": "B",
+      "text": "You're using the past tense."
+    },
+    {
+      "speaker": "A",
+      "text": "The site added a captcha to its login page. The library can't pass it, and shouldn't, so Antoine archived the project in March 2026. According to its notes, reading a stock price still works, since that needs no login."
+    },
+    {
+      "speaker": "B",
+      "text": "What does he take from it?"
+    },
+    {
+      "speaker": "A",
+      "text": "That scraping leaves the site in charge. Today he'd keep a few real pages as test data, so that a test breaks before somebody's script does."
     }
   ],
-  "audio_hash": "fec56385f1d3a9e8",
-  "duration_seconds": 40,
-  "source_hash": "911f1f47306c8a06"
+  "audio_hash": "5e544eba89512b25",
+  "duration_seconds": 90,
+  "source_hash": "7b4be7b30fdc5049"
 }

@@ -1,78 +1,74 @@
-# Website refonte with Hugo (part 2)
+# Why I kept rebuilding this website, and what finally helped
 
-> Rebuilding my Hugo portfolio: shared visual identity, bilingual articles, repository skills, interactive diagrams and local publication.
+> This site went from four toolchains to one repository and one design. Then I had to face the other problem, which was too many pages.
 
 - HTML page: https://antoineboucher.info/CV/blog/posts/portfolio-hugo-website-refonte/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/portfolio-hugo-website-refonte/index.md
 - Published: 2026-10-24
-- Updated: 2026-10-26
-- Tags: Hugo, Portfolio, Paper, MCP
-- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)The first version put the CV and a few posts online with Hugo. This rebuild gives the CV, articles and repository notes a shared visual identity, while keeping a layout suited to each kind of reading. It follows [Create a portfolio with Hugo (week 1)](https://antoineboucher.info/CV/blog/posts/portfolio-hugo-week-1/).
+- Updated: 2026-12-24
+- Tags: Hugo, Portfolio, JSON Resume, Static Site
+- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-![Project architecture](https://antoineboucher.info/CV/blog/posts/portfolio-hugo-website-refonte/images/featured.png)
 
-## A shared canvas, with room for the content
 
-The slate-blue background and pale paper surface now connect the CV to the blog. Teal marks links, selected filters and useful actions. Fraunces carries the main titles; body text and controls use more restrained type. The palette, spacing and motion rules are recorded in [DESIGN.md](https://github.com/antoinebou12/CV/blob/main/DESIGN.md).
+I have rebuilt this website several times, and most of those rebuilds were about tools. They helped. But in December 2026, with everything finally running from one place, the site was still hard to keep up to date, because it had 59 articles and several of them told the same story. This is how it got there and what I removed.
 
-The same identity has different proportions on each page. The CV puts the name, portrait and PDF action first. An article needs a comfortable reading column and clear sections. A project reference needs room for commands, API tables and diagrams, with page navigation beside it on a wide screen.
+| When | What changed | What it left open |
+| --- | --- | --- |
+| 2022 | The web CV becomes one JSON Resume file | The PDF is still written separately |
+| End of 2023 | Four ways of building things in one repository | Only the web CV is published automatically |
+| January 2024 | A fresh start with Hugo and a ready-made theme | The theme decides what a page can be |
+| January 2026 | One repository and one design for everything | Pages are so easy to add that there are too many |
+| December 2026 | 59 articles become 37 | Keeping it that way |
 
-On a narrow screen, navigation and actions wrap, long code scrolls inside its own block, and the text remains in one column. Figures keep their full contents visible. A surface plot or architecture diagram loses meaning when its axes or labels are cropped.
+## One CV file, and then a second one
 
-## Owning the Paper overrides
+The first good decision was to stop writing my CV as a page. In 2022 I moved it to [JSON Resume](https://jsonresume.org/), an open format where the whole CV is one structured file. Jobs, dates and skills are data, and a theme turns them into a web page or a PDF. Changing the look no longer meant touching the text.
 
-The blog moved from HBTheme to [Paper](https://github.com/nanxiaobei/hugo-paper). Project templates in `hugo/layouts/` define the article header, lists, search and project pages. Shared styles live in `hugo/assets/`.
+![Grid of eight JSON Resume themes, all showing the same sample CV with different layouts](https://antoineboucher.info/CV/blog/posts/portfolio-hugo-website-refonte/images/json-resume-themes.png "One file, many layouts: themes from the JSON Resume project.")
 
-This makes a template fix apply across articles. The header now groups the content kind, date, reading time and topic badges. Longer articles have a collapsible contents list. English and French remain paired by `translationKey`, with the language switcher in the site header. Repeating a translation link in each introduction adds another navigation choice to a paragraph that should introduce the subject.
+It worked for the web version. The PDF, however, was a separate LaTeX document that knew nothing about that file. So there were two CVs, and every new job had to be written twice.
 
-The article description stays in search and social metadata. The visible opening is the article’s first paragraph, so readers encounter the introduction once.
+## Four toolchains and one of them automated
 
-## Articles and project references have different jobs
+By the end of 2023 the old repository contained four ways of building things. The web CV used npm, the PDF used LaTeX, a small page of links used Hugo, and Docker files were there to serve some of it. Only the web CV was published automatically. For everything else, I had to remember how it worked.
 
-The `post_kind` field distinguishes articles, conferences and tutorials in lists and search. Recipes keep their own section. Repository pages live under `projects/notes/`, where the catalog can link to a stable technical reference.
+Hugo is a program that reads plain text files and writes a finished website from them. A theme is the set of templates that decides how that website looks.
 
-An article can follow one idea through the code. Its project note holds setup commands, source references and optional API or deployment details. For example, a Docker project needs service ports, storage and startup relationships. A numerical library needs its data structures and the path into its algorithms. Empty sections make both harder to read.
+The page of links was my first Hugo site, and I had made it by copying a theme into my project and editing it. That meant the theme's demo files were now mine, along with settings that pointed to folders I did not have, and every fix from the author had to be merged by hand. The blog was a link to someone else's theme, and its articles were no longer in the repository at all.
 
-The catalog supports searching and combining filters. Documentation and GitHub remain separate actions on each card. Archive and fork badges describe repository status; they do not replace the project’s title or summary.
+At the very end of the year I deleted the old site folder, and in January 2024 I started again with Hugo and a ready-made theme.
 
-## Diagrams should be useful at the reading size
+![First Hugo version of the site: a dark theme with a course module about Python environments, a side menu and a table of contents](https://antoineboucher.info/CV/blog/posts/portfolio-hugo-website-refonte/images/first-hugo-site.png "The January 2024 version. The theme decided most of it.")
 
-Mermaid diagrams now have zoom, Fit, full-size, fullscreen and SVG export controls. A diagram starts fitted to the available space. Readers can then inspect a particular label without scrolling the whole page sideways.
+It gave me search, menus and comments on the first day. Later I wanted conference notes, recipes and project pages, and I spent my time arguing with the theme's idea of what a page should be.
 
-Text and source links still explain the relationships. In deployment diagrams, a dependency arrow needs a precise meaning: Compose’s `depends_on` records startup order, while readiness is a separate concern.
+## One repository, one design
 
-```mermaid
-flowchart TB
-  Source["Files in git"] --> CV["English and French CV"]
-  Source --> Posts["Paired Markdown articles"]
-  Source --> Notes["Repository notes and data"]
-  Posts --> Hugo["Paper and Hugo overrides"]
-  Notes --> Hugo
-  CV --> Build["Local production build"]
-  Hugo --> Build
-  Build --> Pages["Published static site"]
-```
+The version you are reading grew out of a new repository in January 2026. The CV, the articles and the project pages live side by side as plain files, in English and in French, and are published together.
 
-The earlier [stack diagram source](https://antoineboucher.info/CV/blog/posts/portfolio-hugo-website-refonte/images/site-refonte-flow.mmd) records the theme and editorial tools used during the rebuild.
+I chose a much simpler theme for the blog and wrote the pages I needed on top of it. The colours, the spacing and the rules for motion are written down in [one design document](https://github.com/antoinebou12/CV/blob/main/DESIGN.md), so the CV and the blog look related without being identical. When I fix the header of an article, it is fixed on every article.
 
-## Skills make editing rules explicit
+It took until December 2026 for the two CVs to share their facts. Jobs, projects and education are now written once, in a data file that holds the English and the French side by side. Scripts turn it into the web pages, the plain-text versions and the matching parts of the PDF. The list of skills in the PDF still has a file of its own. I can live with that, because an automatic check tells me when a generated page no longer matches its source.
 
-I use repository skills to keep recurring changes consistent. `cv-hero` identifies the canonical CV pages and their generated English copy. `hugo-site` describes the templates, bilingual page bundles and navigation. `project-docs` specifies the repository-note structure and the evidence needed for technical claims.
+*Diagram: Two places to write, one website at the end. Everything between them is done by scripts.*
 
-The Apple design guidance helps review hierarchy, target sizes, contrast and motion. For this website, those principles apply to browser controls and responsive layouts. The humanizer pass focuses on the writing: direct explanations, concrete details and fewer repeated introductions.
+## 59 articles, 37 stories
 
-These skills give an editor a place to look before changing a shared component. The result still needs review against the actual page. A rule cannot tell whether a chosen image belongs to the project or whether a diagram’s labels are legible.
+With publishing solved, adding a page became easy, and I added a lot of them. My homelab was told in three posts. So was this website. The reverse proxy had two, and the second one spent a paragraph explaining how it related to the first. When a fact changed, it had to be corrected in every place that mentioned it.
 
-## Previewing and publishing
+In December 2026 I went the other way. The blog went from 59 articles to 37. Posts about the same subject became one story, told in order, and the old addresses redirect to the new one so that existing links still work. This article is itself three older ones.
 
-The source remains in git: HTML for the CV, paired Markdown bundles for articles, and data files for repository references. The [JSON Resume article](https://antoineboucher.info/CV/blog/posts/professional-resume-json-resume/) explains the machine-readable CV alongside those pages.
+The project pages had a different version of the same problem. Each one had grown sections because a section was possible: language statistics, dependency tables, diagrams of the build. A visitor wants to know what the project does, see it, and find the code. The pages now start there and mostly stop there.
 
-I build the production output locally, check the generated pages, and publish the static tree. The last-updated labels use the release date in America/Toronto. Original article dates keep their historical meaning.
+## Showing the thing itself
 
-A preview needs more than a successful build. I check light and dark mode, small and wide viewports, language links, image loading and the controls that a reader can use. Reduced-motion settings also need to leave every piece of content accessible. The slide-deck preview now serves rendered slides locally, which lets it work during development as well as after publication.
+The part I like most replaced a lot of text. When a project can run in a browser, its page now runs it, once you press start. [FlashGames](https://antoineboucher.info/CV/blog/projects/notes/flashgames/), for example, is a small collection of old Flash games I put online, and a paragraph about them would be a poor substitute:
 
-## Related reading
+FlashGames | https://antoinebou12.github.io/FlashGames/ | Old Flash games that still run in a browser
 
-- [Create a portfolio with Hugo (week 1)](https://antoineboucher.info/CV/blog/posts/portfolio-hugo-week-1/)
-- [Software engineering journey](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/)
+Nothing loads until you ask for it, which keeps the page light for readers who came for the text.
+
+Each rebuild fixed something real. What made the site easier to look after was having fewer places where the same fact is written. Before adding a page, I would now look for the one that already tells that story.
+

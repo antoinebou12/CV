@@ -1,68 +1,68 @@
 {
-  "title": "Ce que les données disent des LEGO et de leurs prix",
+  "title": "Une boîte LEGO de 1965 et une ligne droite",
   "lines": [
     {
       "speaker": "A",
-      "text": "Et si tu pouvais voir des décennies de boîtes LEGO sur un seul graphique, puis vérifier à combien se revend une boîte de 1965 ?"
+      "text": "Quarante-trois pièces de plastique, surtout des engrenages, dans une boîte de carton de 1965. À l'époque, elle se vendait six dollars et soixante-huit. Elle vaut combien aujourd'hui ?"
     },
     {
       "speaker": "B",
-      "text": "Ça m'intéresse. On commence par où ?"
+      "text": "Ça dépend si le petit frère de quelqu'un l'a ouverte."
     },
     {
       "speaker": "A",
-      "text": "Antoine collectionne les LEGO et écrit du Python, alors il a croisé deux sources. Les exports Rebrickable disent ce qui existe : boîtes, thèmes, pièces, couleurs. Un scraper sur BrickEconomy dit ce que les gens paient sur le marché de la revente."
+      "text": "C'est juste. Antoine Boucher collectionne les LEGO et écrit du Python, alors il a posé la question aux données. Il est parti de Rebrickable, un site qui partage tout son catalogue : les boîtes, les thèmes, les pièces."
     },
     {
       "speaker": "B",
-      "text": "Que montre le catalogue ?"
+      "text": "Et vu d'en haut, ça ressemble à quoi, tout ce catalogue ?"
     },
     {
       "speaker": "A",
-      "text": "Deux tendances. Le nombre de boîtes publiées chaque année grimpe fortement à partir de la fin des années 1990 et dépasse mille ces dernières années. Et le nombre moyen de pièces passe de moins de cent dans les années 1970 et 1980 à environ trois cents au sommet."
+      "text": "À une entreprise qui ne sait pas s'arrêter. Quelques dizaines de boîtes par an au début, plus de mille vers 2020. Les boîtes ont grossi aussi : la moyenne est restée autour de cent pièces pendant des décennies, puis elle a atteint trois cents en 2023."
     },
     {
       "speaker": "B",
-      "text": "Quels thèmes dominent ?"
+      "text": "Laisse-moi deviner le plus gros thème. Il y a une galaxie dedans."
     },
     {
       "speaker": "A",
-      "text": "Star Wars arrive loin devant, puis Friends, Gear, Ninjago, Bionicle et Technic. Pour y arriver, il compte les boîtes par thème, joint la table des thèmes et garde les dix plus gros thèmes de premier niveau."
+      "text": "Star Wars, avec environ neuf cents boîtes. Mais un catalogue ne donne pas les prix. Pour ça, il est allé voir BrickEconomy, un site qui estime la valeur de revente et la dessine en graphique."
     },
     {
       "speaker": "B",
-      "text": "Et le scraper ? Les prix sont sur une page web, ça doit être simple."
+      "text": "Un graphique, c'est une image. On sort les chiffres comment ?"
     },
     {
       "speaker": "A",
-      "text": "Pas tout à fait. L'historique des prix n'est pas dans un tableau HTML. Il se cache dans un script qui alimente un tableau Google Charts, alors son analyseur lit les balises script et en extrait les lignes. Il l'a construit avec Playwright et du Python asynchrone."
+      "text": "Ils étaient rangés dans la page, dans le petit script qui dessine l'image. Il a donc écrit un outil qui ouvre la page comme un visiteur, lit le script et enregistre les points. Neuf vieilles boîtes, chacune dans son fichier."
     },
     {
       "speaker": "B",
-      "text": "Donc on lit les indications de mise en scène plutôt que la pièce."
+      "text": "Et les engrenages ont droit à leur courbe."
     },
     {
       "speaker": "A",
-      "text": "Voilà. Pour l'essai, il a choisi la boîte 001-1, la Samsonite Gears de 1965 : un long historique et assez de reventes pour tracer une courbe. Le scraper écrit deux fichiers : des valeurs datées avec des annotations, comme la sortie, et des fourchettes mensuelles pour les boîtes scellées."
+      "text": "Une ligne droite à travers soixante ans de valeurs, qui monte d'environ six dollars et soixante par année, en dollars canadiens. Prolongée jusqu'en 2030, elle arrive près de trois cent quatre-vingts dollars."
     },
     {
       "speaker": "B",
-      "text": "Puis il a nettoyé et ajusté un modèle ?"
+      "text": "Pas mal pour des engrenages. Un plan de retraite ?"
     },
     {
       "speaker": "A",
-      "text": "Oui. Pandas retire les doublons, enlève les symboles monétaires et convertit les dates. Ensuite, une simple régression linéaire de la valeur selon la date, prolongée jusqu'en 2030, donne une tendance de référence : où se situent les pics récents par rapport à elle ?"
+      "text": "Il dit justement de ne pas y compter. Ce qui l'a amusé, c'est de regarder les points un à un et de se demander d'où ils viennent : une vente, une estimation, une prévision. Une bonne habitude devant n'importe quel graphique."
     },
     {
       "speaker": "B",
-      "text": "Alors, l'idée à retenir ?"
+      "text": "Connaître ses briques avant de construire."
     },
     {
       "speaker": "A",
-      "text": "Les données LEGO sont un terrain de jeu idéal pour pratiquer pandas, le scraping asynchrone et les graphiques. L'article complet a tous les graphiques, et le code est dans le dépôt LegosTracker."
+      "text": "On ne dira pas mieux. L'article complet a les graphiques, la page d'où ils viennent et les quelques lignes de Python derrière la tendance. Les notebooks y sont aussi, si jamais tu as une vieille boîte au sous-sol."
     }
   ],
-  "source_hash": "d59a242b76df99db",
-  "audio_hash": "4a0bade80d9721ef",
-  "duration_seconds": 143
+  "audio_hash": "6ae65de64da7ba30",
+  "duration_seconds": 137,
+  "source_hash": "7f84e089c85c4bf6"
 }

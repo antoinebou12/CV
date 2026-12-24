@@ -1,126 +1,135 @@
-# switch-wifi : Séparer les mesures réseau de l’interface
+# switch-wifi : vérifier et mesurer la connexion d'une Switch
 
-> switch-wifi est un tableau de bord réseau pour Switch avec une interface Borealis. Il sépare les calculs portables de l’application console pour…
+> Une application homebrew qui affiche l'état du Wi-Fi d'une Switch, mesure latence et débit en HTTPS et dit quand un chiffre n'est pas disponible.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/switch-wifi/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/switch-wifi/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/switch-wifi
-- Licence: MIT
-- Révision inspectée: 8ff883f6925c37b14b9683f8b933a9403654d08d
+- Créé: 2026-08-09. Dernière activité: 2026-08-10
+- Commits : 14. Étoiles : 0. Licence : MIT
+- Langages : C++ 87%, CMake 8%, Python 5%
 
-## Résumé
 
-switch-wifi est un tableau de bord réseau pour Switch avec une interface Borealis. Il sépare les calculs portables de l’application console pour permettre de tester le cœur sans la chaîne de compilation Switch.
 
-**Pourquoi il existe:** Utilitaire C++ natif communiquant directement avec les services wlan de l'OS Switch.
+## Pourquoi mon téléchargement est-il lent ?
 
-**Cas d’usage:** Configuration réseau rapide pour console Switch sans interface complexe.
+La Switch en dit peu sur son propre réseau : quelques barres de signal et un test sommaire. Si vous déplacez votre routeur, changez de canal ou ajoutez un point d'accès maillé, vous voulez savoir si ça a aidé. switch-wifi donne à la console un petit tableau de bord pour ça.
 
-## Cas d’utilisation
+Il a cinq onglets : Connexion (type de lien, nom du réseau, adresses, signal), Wi-Fi (réseaux enregistrés et canaux permis), Benchmark (la mesure), Bluetooth et About, qui peut enregistrer un rapport texte.
 
-Application homebrew pour Nintendo Switch qui affiche l'état du Wi-Fi, mesure le lien HTTPS et lit l'état Bluetooth.
+## Un chiffre honnête ou rien
 
-- **Vérifier le lien Wi-Fi** (Joueur sur Switch, Horizon NIFM / BTM): L'onglet Dashboard lit le type de lien, le SSID, l'IPv4, la passerelle, le DNS et les barres de signal 0 à 3 via NIFM (NetworkService) ; le RSSI vient de wlan:inf seulement si le micrologiciel l'expose.
-- **Mesurer la connexion** (Joueur sur Switch, Serveur de débit HTTPS): SpeedTestEngine lance 8 sondes de latence HTTPS, puis un téléchargement de 25 Mio et un envoi de 10 Mio remplis de zéros avec libcurl vers speed.cloudflare.com par défaut, avec médiane, P95 et gigue.
-- **Voir les réseaux enregistrés** (Joueur sur Switch, Horizon NIFM / BTM): L'onglet Networks montre les métadonnées de base des profils enregistrés et les canaux autorisés par Horizon, avec le calcul de chevauchement de core/metrics ; les identifiants ne sont jamais affichés.
-- **Inspecter le Bluetooth** (Joueur sur Switch, Horizon NIFM / BTM): BluetoothService lit l'état radio BTM et le nombre d'appareils, puis lance un balayage BLE passif limité qui renvoie au plus dix adresses uniques.
-- **Exporter un rapport** (Joueur sur Switch): L'onglet About écrit sdmc:/switch-wifi-diagnostics.txt avec la version, la cible de compatibilité, les détails réseau et les compteurs Bluetooth, sans identifiants.
+La règle de conception : chaque chiffre dit d'où il vient, et un chiffre que la console ne peut pas fournir est marqué non disponible.
 
-### Scénario : Comparer deux canaux de routeur sur Switch
+| Vous voyez | Ça vient de | Ce que ça veut dire |
+| --- | --- | --- |
+| Barres de signal | Le service réseau de la console | Sa propre estimation de 0 à 3 |
+| Signal en dBm | Un ancien service radio | Seulement avec un micrologiciel qui l'offre encore |
+| Latence et débit | Des transferts HTTPS avec libcurl | Tout le trajet jusqu'à un serveur, pas seulement la radio |
+| Bruit radio, rapport signal sur bruit | Rien de vérifié | Affichés comme non disponibles |
+| Réseaux voisins | Pas encore décodés | Le calcul existe, pas le balayage |
 
-1. Compiler build-switch/switch-wifi.nro dans le conteneur devkitpro/devkita64 et le vérifier avec python3 scripts/verify_nro.py.
-2. Copier le NRO sur la carte SD et le lancer depuis le menu homebrew.
-3. Ouvrir l'onglet Dashboard pour confirmer que la Switch est en Wi-Fi et noter les barres de signal.
-4. Lancer l'onglet Benchmark et lire la latence médiane, le P95, la gigue et les débits descendant et montant.
-5. Changer le canal du routeur, relancer la mesure et comparer les graphiques d'historique.
-6. Exporter sdmc:/switch-wifi-diagnostics.txt depuis l'onglet About pour garder le résultat.
+Un résultat de 200 Mbit/s veut donc dire que 200 Mbit/s sont arrivés à travers votre routeur, votre fournisseur et le serveur. Pour juger seulement le Wi-Fi, la documentation suggère de tester contre un serveur branché par câble à votre réseau.
 
-## Langages (octets GitHub Linguist)
+## Ce que fait une mesure
 
-| Langage | % |
-| --- | ---: |
-| C++ | 86.58 |
-| CMake | 8.31 |
-| Python | 5.11 |
+**Lancer une mesure**
 
-## Démarrage (commandes du dépôt, non exécutées ici)
+```text
+actors: Vous | Onglet de mesure | Moteur de test | Serveur de débit
+Vous -> Onglet de mesure: Démarrer
+Onglet de mesure -> Moteur de test: En tâche de fond
+Moteur de test -> Serveur de débit: 8 requêtes vides, une à la fois
+Serveur de débit --> Moteur de test: Premier octet de chaque réponse
+Moteur de test -> Serveur de débit: Télécharge 25 Mo
+Serveur de débit --> Moteur de test: Données comptées puis jetées
+Moteur de test -> Serveur de débit: Envoie 10 Mo de zéros
+Moteur de test --> Onglet de mesure: Latence, gigue, débits
+Onglet de mesure --> Vous: Chiffres et courbes d'historique
+```
 
-### README.md · Recommended: official devkitPro container
+Le serveur par défaut est le test de débit de Cloudflare. Il voit votre adresse publique, comme n'importe quel site. Rien de votre carte SD n'est envoyé ; l'envoi est un bloc de zéros créé en mémoire. Les adresses sont des réglages dans le code, donc utiliser votre propre serveur demande de recompiler.
+
+## Huit échantillons, trois histoires
+
+Une seule mesure ment facilement. Supposons que les huit allers-retours prennent 20, 22, 21, 60, 23, 22, 21 et 22 ms. La moyenne est d'environ 26 ms, tirée vers le haut par une mauvaise sonde. La médiane est de 22 ms : ce qu'on obtient d'habitude. Le 95e centile est d'environ 47 ms : jusqu'où va le côté lent. La gigue, l'écart moyen d'une sonde à la suivante, est d'environ 12 ms.
+
+[include/switch_wifi/core/metrics.hpp](https://github.com/antoinebou12/switch-wifi/blob/8ff883f6925c37b14b9683f8b933a9403654d08d/include/switch_wifi/core/metrics.hpp#L187-L213)
+
+```cpp
+inline double percentile(std::vector<double> values, double p) {
+    if (values.empty()) return 0.0;
+    std::sort(values.begin(), values.end());
+    const double clamped = std::max(0.0, std::min(1.0, p));
+    const double index = clamped * static_cast<double>(values.size() - 1);
+    const auto lower = static_cast<std::size_t>(std::floor(index));
+    const auto upper = static_cast<std::size_t>(std::ceil(index));
+    if (lower == upper) return values[lower];
+    const double fraction = index - static_cast<double>(lower);
+    return values[lower] + (values[upper] - values[lower]) * fraction;
+}
+
+inline LatencyStats summarizeLatencySamples(const std::vector<double>& samples) {
+    LatencyStats stats;
+    if (samples.empty()) return stats;
+    stats.samples = samples.size();
+    stats.minimumMs = *std::min_element(samples.begin(), samples.end());
+    stats.averageMs = std::accumulate(samples.begin(), samples.end(), 0.0) / static_cast<double>(samples.size());
+    stats.medianMs = percentile(samples, 0.5);
+    stats.p95Ms = percentile(samples, 0.95);
+    if (samples.size() > 1) {
+        double deltaSum = 0.0;
+        for (std::size_t i = 1; i < samples.size(); ++i) deltaSum += std::abs(samples[i] - samples[i - 1]);
+        stats.jitterMs = deltaSum / static_cast<double>(samples.size() - 1);
+    }
+    return stats;
+}
+```
+
+- Lignes 3 : On trie une copie, pour garder l'ordre de l'appelant.
+- Lignes 5-10 : Un centile tombe souvent entre deux échantillons : on mélange les deux voisins.
+- Lignes 18-20 : La médiane est le 50e centile, le P95 le 95e.
+- Lignes 21-25 : La gigue parcourt les échantillons dans l'ordre d'arrivée, non triés, et fait la moyenne des sauts.
+
+Ce fichier ne dépend en rien de la console. Il est donc testé sur un ordinateur ordinaire, y compris avec des détecteurs d'erreurs mémoire et de comportement indéfini.
+
+## Les couches
+
+*Schéma : Les écrans n'appellent jamais la console directement. Les calculs du noyau ne contiennent aucun code de console.*
+
+Garder les services de la console derrière une petite couche rapporte quand le micrologiciel change. Quand une structure de données du système n'est pas comprise, le projet ne devine pas ses champs. C'est pourquoi le balayage des réseaux voisins est remis à plus tard.
+
+L'onglet Bluetooth suit la même règle. Il montre l'état de la radio et le nombre d'appareils connectés ou connus, avec un micrologiciel qui le signale. Un balayage ne démarre qu'à votre demande, dure un temps limité et rend au plus dix adresses, parce que le reste de chaque annonce n'est pas décodé.
+
+## Le lancer et le compiler
+
+Sur une Switch qui exécute déjà du homebrew, copiez `switch-wifi.nro` d'une version publiée sur la carte SD et ouvrez-le depuis le Homebrew Menu. Lancez-le avec toute la mémoire pour des résultats plus stables, et gardez la console au même endroit d'une mesure à l'autre.
+
+Pour le compiler, le README utilise le conteneur officiel de devkitPro. Je n'ai pas lancé ces commandes.
 
 ```bash
 git clone --recursive https://github.com/antoinebou12/switch-wifi.git
 cd switch-wifi
+docker run --rm -v "$PWD:/work" -w /work devkitpro/devkita64:latest bash -lc \
+  'cmake -S . -B build-switch -DPLATFORM_SWITCH=ON -DUSE_GLFW=ON -DCMAKE_BUILD_TYPE=Release && cmake --build build-switch --target switch-wifi.nro --parallel'
 ```
 
-### README.md · Recommended: official devkitPro container
+Les constructions automatiques compilent aussi avec la version de développement la plus récente de libnx, la bibliothèque de la console, pour repérer tôt les bris. Compiler n'est pas tester sur une console, et les notes de compatibilité gardent les deux séparés.
 
-```bash
-docker run --rm \
-  -v "$PWD:/work" -w /work \
-  devkitpro/devkita64:latest \
-  bash -lc 'cmake -S . -B build-switch \
-    -DPLATFORM_SWITCH=ON \
-    -DUSE_GLFW=ON \
-    -DCMAKE_BUILD_TYPE=Release && \
-    cmake --build build-switch --target switch-wifi.nro --parallel'
-```
+## Les accès demandés
 
-### README.md · Recommended: official devkitPro container
+| Il lit | À savoir |
+| --- | --- |
+| L'état et les adresses du réseau | Affichés à l'écran |
+| Les noms et types de sécurité des réseaux enregistrés | Les mots de passe ne sont jamais affichés ni exportés |
+| L'état Bluetooth et les appareils proches | Le balayage écoute seulement ; il ne jumelle ni ne déconnecte rien |
+| La carte SD | Le rapport est enregistré sous `switch-wifi-diagnostics.txt` |
 
-```bash
-python3 scripts/verify_nro.py build-switch/switch-wifi.nro
-```
-
-### README.md · Native devkitPro installation
-
-```bash
-cmake -S . -B build-switch -DPLATFORM_SWITCH=ON -DUSE_GLFW=ON -DCMAKE_BUILD_TYPE=Release
-cmake --build build-switch --target switch-wifi.nro --parallel
-```
-
-
-## Fonctions et composants
-
-- **Cœur de calcul portable** — CMake construit switch_wifi_core depuis src/core/metrics.cpp. Les tests hôtes utilisent cette bibliothèque indépendamment de Borealis. Ils couvrent les métriques, l’historique et les benchmarks, avec des sanitizers optionnels.
-- **Intégration console** — La cible applicative rassemble les modules src et lie Borealis, les bibliothèques libnx et libcurl. Le réseau et l’interface dépendent donc de la plateforme, tandis que le cœur numérique peut rester indépendant.
-
-## Architecture
-
-Composants et connexions vérifiés dans le dépôt.
-
-- Échantillons réseau → Cœur de métriques portable
-- Cœur de métriques portable → Historique et résultats
-- Historique et résultats → Tableau de bord Borealis
-- Tests unitaires hôtes → Cœur de métriques portable
-
-```mermaid
-flowchart LR
-  n0["Échantillons réseau"]
-  n1["Cœur de métriques portable"]
-  n2["Historique et résultats"]
-  n3["Tableau de bord Borealis"]
-  n4["Tests unitaires hôtes"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n4 --> n1
-```
-
-**Un parcours dans le code:** Partez de la bibliothèque et de ses tests, puis examinez le module réseau qui fournit les mesures. Un débit HTTPS dépend du serveur et du trajet réseau; ce n’est pas une lecture directe de la capacité radio Wi-Fi.
-
-## Limites et points à vérifier
-
-Une valeur radio inaccessible doit rester indisponible, sans devenir zéro. La configuration de compilation ne prouve pas la compatibilité ou la précision sur chaque firmware.
-
-## Fichiers à lire
-
-- [CMakeLists.txt](https://github.com/antoinebou12/switch-wifi/blob/main/CMakeLists.txt)
-- [src/core/metrics.cpp](https://github.com/antoinebou12/switch-wifi/blob/main/src/core/metrics.cpp)
-- [src/main.cpp](https://github.com/antoinebou12/switch-wifi/blob/main/src/main.cpp)
+Le rapport contient le nom de votre réseau et vos adresses. Relisez-le avant de l'envoyer à qui que ce soit.
 
 

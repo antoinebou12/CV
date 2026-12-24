@@ -1,0 +1,68 @@
+{
+  "title": "A map where films have neighbours",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Say a friend loves the same films as you and hates the same ones too. One day they tell you about a film you've never heard of. Do you watch it?"
+    },
+    {
+      "speaker": "B",
+      "text": "Of course. They've earned it."
+    },
+    {
+      "speaker": "A",
+      "text": "That's half of this project. Antoine built a small web app that finds those friends for you, except they're strangers in a public set of film ratings."
+    },
+    {
+      "speaker": "B",
+      "text": "How does it know who's like me?"
+    },
+    {
+      "speaker": "A",
+      "text": "It puts everyone on a map. Your ratings decide where you stand, and people with the same taste end up standing close to you. The app takes your 20 nearest neighbours and looks at what they loved that you haven't rated yet."
+    },
+    {
+      "speaker": "B",
+      "text": "And if they hated something?"
+    },
+    {
+      "speaker": "A",
+      "text": "It counts against it. A five becomes plus one, a three is worth nothing, and a one becomes minus one. So a bad rating really pulls a film down."
+    },
+    {
+      "speaker": "B",
+      "text": "Nobody ever has to say what the films are about."
+    },
+    {
+      "speaker": "A",
+      "text": "Nobody. That's what I like about it. But there's a second way in. You type a title, or just a few words, and a language model turns them into 384 numbers."
+    },
+    {
+      "speaker": "B",
+      "text": "384 numbers for a title?"
+    },
+    {
+      "speaker": "A",
+      "text": "Think of them as an address. Texts that mean similar things get addresses on the same street, even if they don't share a single word. The app looks around your street and gives you the five closest films."
+    },
+    {
+      "speaker": "B",
+      "text": "So one map of people, and one map of meaning."
+    },
+    {
+      "speaker": "A",
+      "text": "That's the whole project. He made it over a few days in May 2024, to understand the technique behind all those \"you may also like\" lists."
+    },
+    {
+      "speaker": "B",
+      "text": "Films seem like a nice way to learn it."
+    },
+    {
+      "speaker": "A",
+      "text": "They are, because you can judge the answer yourself. You know right away if a suggestion makes sense. The page has a tiny example with three people and three films, and you can follow the whole thing by hand."
+    }
+  ],
+  "source_hash": "caa8680fa09e0d6a",
+  "audio_hash": "f637ac93d27be1e7",
+  "duration_seconds": 103
+}

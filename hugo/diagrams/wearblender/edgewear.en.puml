@@ -1,0 +1,16 @@
+left to right direction
+rectangle "Image texture" as T
+rectangle "Math\ndivide" as M
+rectangle "Bevel node\nrounded direction" as B
+rectangle "Geometry node\ntrue direction" as G
+rectangle "Dot product" as D
+rectangle "Mix" as X
+rectangle "Colour ramp" as R
+rectangle "Base colour" as C
+T --> M
+M --> B : radius
+B --> D
+G --> D
+D --> X : factor
+X --> R : mask
+R --> C

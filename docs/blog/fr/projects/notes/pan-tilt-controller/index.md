@@ -1,86 +1,136 @@
-# Pan-Tilt-Controller : Du clavier aux commandes série des moteurs
+# Pan-Tilt-Controller : orienter un support motorisé au clavier
 
-> Ce contrôleur pan-tilt archivé relie une interface desktop à une unité de positionnement série. L’implémentation combine une boucle Qt et des commandes…
+> De petits outils Python 2 qui dirigent une tourelle PTU-46-17.5 par port série, avec une fenêtre, les flèches ou une invite de texte.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/pan-tilt-controller/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/pan-tilt-controller/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/Pan-Tilt-Controller
-- Révision inspectée: b565efdf9d3fc83096d18c667b6d7a7e21383377
+- Créé: 2017-04-24. Dernière activité: 2018-07-08 (archivé)
+- Commits : 13. Étoiles : 2. Licence : -
+- Langages : Python 100%
 
-## Résumé
 
-Ce contrôleur pan-tilt archivé relie une interface desktop à une unité de positionnement série. L’implémentation combine une boucle Qt et des commandes pyserial, avec les positions demandées conservées dans des variables globales.
 
-**Pourquoi il existe:** Contrôleur série et démon de mouvement pour unité robotique pan-tilt de précision PTU-46.
+## Un cou motorisé pour une caméra
 
-**Cas d’usage:** Positionnement robotique de caméras pour la vision par ordinateur.
+Une tourelle pan-tilt est un support motorisé : le « pan » la tourne à gauche et à droite comme quand on fait non de la tête, le « tilt » la bascule comme quand on fait oui. Celle-ci est une PTU-46-17.5, qui reçoit de courtes commandes texte par un câble série. `pp100` veut dire « va à la position horizontale 100 », `tp0` « va à la position verticale 0 ».
 
-## Cas d’utilisation
+Les taper à la main lasse vite. Ce projet de 2017 les enveloppe dans une petite fenêtre.
 
-Outils Python 2 (interface et ligne de commande) qui pilotent une tourelle PTU-46-17.5 par port série.
+## Trois portes d'entrée
 
-- **Initialiser au démarrage** (Tourelle PTU-46-17.5): Au lancement, pantiltcontroller.py ouvre COM3 à 9600 bauds et envoie les commandes de vitesse, d’accélération, de remise à zéro, de position d’origine et de limites (pxu1500, pnu-1000, tnu-850, txu585).
-- **Aller à une position** (Opérateur de labo, Tourelle PTU-46-17.5): La fenêtre PyQt5 de pantiltcontroller.py a des champs Pan et Tilt ; OK envoie pp<valeur> et tp<valeur> et affiche la réponse de la tourelle dans un journal.
-- **Déplacer par flèches** (Opérateur de labo, Tourelle PTU-46-17.5): Le menu Control (Ctrl+O) ouvre une fenêtre dont les boutons fléchés, comme les flèches du clavier, déplacent le pan ou le tilt de 5 positions par appui.
-- **Revenir à l’origine** (Opérateur de labo, Tourelle PTU-46-17.5): Le bouton Reset envoie pp0 et tp0 et remet les positions mémorisées à zéro.
-- **Envoyer des commandes brutes** (Opérateur de labo, Tourelle PTU-46-17.5): PTC-command.py est une invite qui transmet chaque ligne tapée (par exemple r, pnu 1000, pp0) à la tourelle et affiche la réponse jusqu’à la commande exit.
+| Programme | Ce que c'est |
+| --- | --- |
+| `pantiltcontroller.py` | La fenêtre principale, en PyQt5 : deux champs numériques, OK, Reset, un journal des réponses et une boîte à flèches (Ctrl+O) |
+| `PTC-command.py` | Une invite qui transmet chaque ligne tapée et affiche la réponse |
+| `old/PTC.py` | Un écran antérieur fait avec Kivy |
 
-### Scénario : Orienter la tourelle vers une cible
+*Schéma : Les trois programmes aboutissent au même port série, qu'un seul peut occuper à la fois.*
 
-1. Brancher la PTU-46-17.5 sur COM3 (port codé en dur) d’un PC Windows avec Python 2.7, pyserial, PyQt5 et pywin32.
-2. Lancer python pantiltcontroller.py ; le script fixe les limites et ramène la tourelle à 0,0.
-3. Saisir 500 dans Pan et -200 dans Tilt, puis cliquer sur OK.
-4. Ouvrir Control, Control et ajuster avec les flèches par pas de 5.
-5. Cliquer sur Reset pour ramener la tourelle à l’origine.
+## Une pression, un petit mouvement
 
-## Langages (octets GitHub Linguist)
+**Appuyer sur la flèche droite**
 
-| Langage | % |
-| --- | ---: |
-| Python | 100 |
-
-## Fonctions et composants
-
-- **Événements d’interface** — pantiltcontroller.py utilise PyQt5 et installe un filtre de touches. Les flèches et boutons modifient une position, puis construisent une commande pp ou tp. Ce code diffère de l’ancien framework décrit dans le README.
-- **Initialisation du matériel** — Le module ouvre COM3 à 9600 bauds et écrit des commandes dès son chargement. L’interface dépend donc immédiatement du matériel, avant le choix d’un port ou la confirmation d’un mouvement.
-
-## Architecture
-
-Composants et connexions vérifiés dans le dépôt.
-
-- Touche ou bouton Qt → Position demandée
-- Position demandée → Commande série
-- Commande série → Connexion pyserial
-- Connexion pyserial → Matériel pan-tilt
-
-```mermaid
-flowchart LR
-  n0["Touche ou bouton Qt"]
-  n1["Position demandée"]
-  n2["Commande série"]
-  n3["Connexion pyserial"]
-  n4["Matériel pan-tilt"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
+```text
+actors: Vous | Fenêtre | Port série | Tourelle
+Fenêtre -> Port série: Ouvre COM3, envoie la préparation
+Port série -> Tourelle: Réinitialisation, vitesses, limites, origine
+Vous -> Fenêtre: Flèche droite
+Fenêtre -> Fenêtre: Ajoute 5 à la cible horizontale
+Fenêtre -> Port série: `pp5`
+Port série -> Tourelle: Tourne à la position 5
 ```
 
-**Un parcours dans le code:** Suivez une flèche depuis positionPan ou positionTilt jusqu’à ser.write. La variable représente la cible commandée, pas une mesure indépendante de la position physique.
+Le programme retient la position demandée. Il ne relit pas où la tourelle se trouve réellement.
 
-## Limites et points à vérifier
+## Les flèches du clavier
 
-Ne chargez pas ce script avec du matériel connecté sans vérifier les mouvements initiaux, limites et arrêts d’urgence. Il utilise aussi une syntaxe de l’époque Python 2.
+Un « filtre d'événements » permet à un programme de voir chaque touche avant les composants ordinaires.
 
-## Fichiers à lire
+[pantiltcontroller.py](https://github.com/antoinebou12/Pan-Tilt-Controller/blob/b565efdf9d3fc83096d18c667b6d7a7e21383377/pantiltcontroller.py#L51-L72)
 
-- [pantiltcontroller.py](https://github.com/antoinebou12/Pan-Tilt-Controller/blob/master/pantiltcontroller.py)
-- [PTC-command.py](https://github.com/antoinebou12/Pan-Tilt-Controller/blob/master/PTC-command.py)
-- [README.md](https://github.com/antoinebou12/Pan-Tilt-Controller/blob/master/README.md)
+```python
+if event.type() == QEvent.KeyPress:
+    #print(event.key())
+    if event.key()== 16777235:  # QtCore.Qt.Key_Escape is a value that equates to what the operating system passes to python from the keyboard when the escape key is pressed.
+        #print 'up'
+        positionTilt = int(positionTilt + 5)
+        #print 'tp' + str(positionTilt) + '\r\n'
+        ser.write('tp' + str(positionTilt) + '\r\n')
+    elif event.key() == 16777237:
+        #print 'down'
+        positionTilt = int(positionTilt - 5)
+        #print 'tp' + str(positionTilt) + '\r\n'
+        ser.write('tp' + str(positionTilt) + '\r\n')
+    elif event.key() == 16777234:
+        #print 'left'
+        positionPan = int(positionPan - 5)
+        #print 'pp' + str(positionPan) + '\r\n'
+        ser.write('pp' + str(positionPan) + '\r\n')
+    elif event.key() == 16777236:
+        #print 'right'
+        positionPan = int(positionPan + 5)
+        #print 'pp' + str(positionPan) + '\r\n'
+        ser.write('pp' + str(positionPan) + '\r\n')
+```
+
+- Lignes 1 : Seules les touches enfoncées sont traitées.
+- Lignes 3-7 : 16777235 est le numéro Qt de la flèche haut : la cible verticale monte de 5 et part avec `tp`.
+- Lignes 8-12 : Flèche bas : la cible diminue de 5.
+- Lignes 13-17 : La flèche gauche fait de même à l'horizontale, avec `pp`.
+- Lignes 18-22 : La flèche droite ajoute 5.
+
+À surveiller : les boutons à l'écran sont câblés à l'envers pour le vertical. Le bouton haut retire 5 alors que la touche haut ajoute 5. Vérifiez le sens du mouvement avant de vous fier à l'un ou à l'autre.
+
+## Taper une position
+
+[pantiltcontroller.py](https://github.com/antoinebou12/Pan-Tilt-Controller/blob/b565efdf9d3fc83096d18c667b6d7a7e21383377/pantiltcontroller.py#L192-L204)
+
+```python
+def buttonClick(self, button):
+    global positionPan
+    global positionTilt
+    if button ==  self.ok:
+        panText = self.pan.text()
+        tiltText = self.tilt.text()
+        panInput = str('pp' + panText)
+        tiltInput = str('tp' + tiltText)
+        ser.write(panInput + '\r\n')
+        ser.write(tiltInput + '\r\n')
+        positionPan = panText
+        positionTilt = tiltText
+        self.textBox()
+```
+
+- Lignes 4-7 : Colle les lettres `pp` ou `tp` à ce qui a été saisi. Rien ne vérifie qu'il s'agit d'un nombre.
+- Lignes 8-9 : Envoie chaque commande avec la fin de ligne attendue.
+- Lignes 10-11 : Retient les valeurs saisies, mais comme du texte : une flèche pressée juste après devrait échouer, car elle y ajoute un nombre.
+- Lignes 13 : Lit la réponse après une seconde d'attente et l'ajoute au journal.
+
+## La faire tourner
+
+C'est du vieux code, pour Windows seulement. Il faut Python 2.7, pyserial, PyQt5 et pywin32 (pour la taille de la fenêtre). Le README cite encore Kivy, que seule l'ancienne version utilise. Le port est fixé à COM3 : changez-le dans le code au besoin.
+
+```bash
+python pantiltcontroller.py
+python PTC-command.py
+```
+
+Ce sont les commandes du README. Je ne les ai pas exécutées, et le téléchargement empaqueté qu'il mentionne n'est pas dans le dépôt.
+
+## Avant de brancher des moteurs
+
+- La fenêtre fait bouger le matériel dès son lancement : elle réinitialise la tourelle et la ramène à l'origine avant tout clic. Dégagez l'espace.
+- Des limites logicielles sont envoyées au départ, mais les deux programmes ne s'entendent pas : vertical de -850 à 585 dans la fenêtre, de -900 à 900 dans l'invite, avec des noms de commande un peu différents.
+- L'exemple du README nomme les limites horizontales à l'inverse du code. Consultez le manuel de la tourelle avant de taper des limites.
+- Il n'y a pas de bouton d'arrêt. Gardez l'interrupteur à portée de main.
+- Le programme n'a besoin ni de réseau ni de compte, seulement du port série.
+
+Le dépôt est archivé : voyez-le comme la trace d'une façon de parler à cette tourelle, et un point de départ pour un portage en Python 3, où l'écriture série exige des octets.
 
 

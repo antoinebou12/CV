@@ -1,68 +1,76 @@
 {
-  "title": "Six shaders, one pixel at a time",
+  "title": "The spiral that was not there",
   "lines": [
     {
       "speaker": "A",
-      "text": "Picture a tiny program that runs millions of times a second, once for every pixel on your screen, and has no idea what its neighbours are doing. That's a shader. In early 2024, Antoine published six of them on Shadertoy, and in this post he walks through each one, line by line."
+      "text": "Antoine once published a shader called Golden number spiral. Two years later he read the code again. There is no golden spiral in it."
     },
     {
       "speaker": "B",
-      "text": "Start with the basics. How does a Shadertoy shader actually run?"
+      "text": "Wait, none at all?"
     },
     {
       "speaker": "A",
-      "text": "It's one function. The GPU calls it for every pixel, every frame. It gets three things: the pixel's position, the time, and the mouse. It returns a colour. Everything you see is built from just those inputs."
+      "text": "None. The code declares the golden angle, then never uses it. The prime numbers it talks about are random noise. It draws rings, with grain on top. And he only found out because he reviewed his own work like a stranger's."
     },
     {
       "speaker": "B",
-      "text": "So how do you get something that looks like marble or smoke out of that?"
+      "text": "So what is a shader, for someone who has never written one?"
     },
     {
       "speaker": "A",
-      "text": "That's the first shader, Domain Wrapping. It starts with noise: a grid of random values, smoothly blended. Then it stacks five layers of it, each one twice as fine and half as strong, so big shapes carry small detail. The trick is to bend the coordinates with more noise before sampling. Noise of noise of noise. Each level folds the pattern further, and you get those swirling, marbled shapes."
+      "text": "One small function. The graphics card runs it for every pixel, on every frame. It gets a position, the time and the mouse, and it answers with a colour. That's all it knows."
     },
     {
       "speaker": "B",
-      "text": "And the colours follow the folds?"
+      "text": "And from that you get clouds and oceans?"
     },
     {
       "speaker": "A",
-      "text": "Exactly. The final value picks between teal and khaki, and the in-between values tint it toward navy or pale cyan. So the colour traces the shape of the warp."
+      "text": "You do. His favourite takes smooth noise and uses it to bend itself, twice. Clouds turn into marble. It is about three lines of code."
     },
     {
       "speaker": "B",
-      "text": "What's the most useful trick of the six?"
+      "text": "Were there other bugs?"
     },
     {
       "speaker": "A",
-      "text": "Grid Line, the shortest one. It draws a grid whose lines stay exactly one pixel wide, however far you zoom. It measures how much a value changes from one pixel to the next, and uses that to convert distances into pixels. As a bonus, the one-pixel edge acts as cheap anti-aliasing."
+      "text": "A good one. He made sun rays by accident. He turned an angle into degrees and gave it to a cosine that expects radians. So the cosine spins fifty-seven times too fast and you get a sunburst."
     },
     {
       "speaker": "B",
-      "text": "And the sunburst one?"
+      "text": "Did he fix it?"
     },
     {
       "speaker": "A",
-      "text": "Sun Ray Clockwise. It works in polar coordinates, an angle and a distance from the centre. The angle is in degrees and feeds straight into a cosine, which turns one full circle into more than a hundred thin rays. A rotation of seventy-two degrees per second spins them clockwise, and a ring term makes them pulse in and out."
+      "text": "He put both on the page, with a button to switch. The correct one has twelve tidy rays. He likes the mistake better."
     },
     {
       "speaker": "B",
-      "text": "There's also an ocean, right?"
+      "text": "I would too. What about the last two?"
     },
     {
       "speaker": "A",
-      "text": "Sea and Stars. It's a collage of three well-known shaders, each credited: an ocean, a star field and clouds, plus floating spheres Antoine added. And the last one, Warping Mouse, builds on Inigo Quilez's warping work, with two levels of warp, light computed from the pattern as if it were a height map, and the mouse gently steering it."
+      "text": "Those borrowed from famous shaders by other people. Rather than copy their code to his site, he wrote new small ones. A night sea with floating lights, and a pattern that follows your pointer."
     },
     {
       "speaker": "B",
-      "text": "So the takeaway?"
+      "text": "And I can change the code?"
     },
     {
       "speaker": "A",
-      "text": "A handful of simple ideas, noise, layering and coordinate tricks, go a very long way. The full write-up has every shader embedded, paused until you press play, with the code explained next to it."
+      "text": "In the page. Open it, edit a number, press run. Breaking it is a good way to learn how it works."
+    },
+    {
+      "speaker": "B",
+      "text": "What's the lesson, then?"
+    },
+    {
+      "speaker": "A",
+      "text": "Shader bugs are quiet. Nothing crashes. The picture is just a little worse than it should be, and you'll never know until you read it."
     }
   ],
-  "audio_hash": "8364ed908ca7aa28",
-  "duration_seconds": 162,
-  "source_hash": "930fc23475aeab0a"
+  "audio_hash": "d4ea051c1bf07a6e",
+  "duration_seconds": 111,
+  "source_hash": "0e7bb4afd948e846"
 }

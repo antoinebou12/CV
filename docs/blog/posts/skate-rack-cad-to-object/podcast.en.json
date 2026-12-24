@@ -1,68 +1,76 @@
 {
-  "title": "A skateboard rack, from CAD to plywood",
+  "title": "A skate rack, from a CAD model to plywood",
   "lines": [
     {
       "speaker": "A",
-      "text": "Skateboards leaning in every corner, a snowboard in the way, and a rental apartment where you can't drill into the walls. That was Antoine's problem in December 2021."
+      "text": "You've got skateboards leaning in every corner, a snowboard with nowhere to go, and a rental where you don't want to drill into the walls. What do you do?"
     },
     {
       "speaker": "B",
-      "text": "So he built something. What was the idea?"
+      "text": "Apologize to your roommates?"
     },
     {
       "speaker": "A",
-      "text": "A vertical rack that stands on its own. It leans, so no lag bolts are needed. He needed room for six or more boards, plus a snowboard and skates, all on a cheap budget."
+      "text": "Or draw a rack that stands on its own. That was his answer, in December 2021. Two upright panels, some cross pieces, and slots cut at an angle."
     },
     {
       "speaker": "B",
-      "text": "How do you hold a skateboard upright with no hardware?"
+      "text": "So the board slides in, tips back a bit, and its own weight keeps it there. No straps at all."
     },
     {
       "speaker": "A",
-      "text": "Angled slots. The design has two side panels, three horizontal ties, and six downward-angled slots per side. Decks slide in, and gravity keeps them put. He modeled it in CAD first, with dimension-driven sketches and an assembly check before buying anything."
+      "text": "None. He modelled it on the computer first, to see whether the boards would clear each other. The model is lovely. Six short slots on each side, perfectly clean edges."
     },
     {
       "speaker": "B",
-      "text": "Any numbers for the design?"
+      "text": "I feel a \"but\" coming."
     },
     {
       "speaker": "A",
-      "text": "Panels about six feet tall so a snowboard fits on the diagonal, slots about three quarters of a deck's width deep, tilted fifteen to twenty degrees. The top bay is taller with a wider slot mouth for the snowboard."
+      "text": "But then he got to the workbench, and the real panels have five slots instead of six. They're much longer and steeper, so the board sits deep in the wood instead of resting on the edge."
     },
     {
       "speaker": "B",
-      "text": "The title says plywood, but I hear there was a metal version first?"
+      "text": "And the top one needs extra room, I'd guess, because of the snowboard."
     },
     {
       "speaker": "A",
-      "text": "Yes, a fun detour. In a school shop, he welded a tubular orange frame, great practice for getting things square. It proved the layout of upright posts and cross members, even if it was too heavy for a bedroom."
+      "text": "Exactly, it goes in with its bindings on. So that gap is wider than the others."
     },
     {
       "speaker": "B",
-      "text": "And then the plywood build?"
+      "text": "How do you even cut a slot like that in plywood?"
     },
     {
       "speaker": "A",
-      "text": "A Home Depot run: three-quarter inch plywood for the panels and ties, wood screws pre-drilled so the ply doesn't split, stain, and scrap two-by-fours to prop the frame while dry-fitting."
+      "text": "Three tools. A wide drill bit for the round end, a circular saw for the two straight sides, and a file until nothing catches. Then you do it again, five times a side."
     },
     {
       "speaker": "B",
-      "text": "How do you cut slots like that?"
+      "text": "And there's an inspector, I hear."
     },
     {
       "speaker": "A",
-      "text": "A spade bit makes the rounded bottom, a circular saw handles the straight cuts, and a file cleans up the edges. Then assembly, staining in a cold December garage, and a cat who inspected every flat surface."
+      "text": "There is! A black and white cat, sitting on one of the cross pieces, looking very sure of itself. There's a photo."
     },
     {
       "speaker": "B",
-      "text": "And the finished rack?"
+      "text": "Every workshop needs one."
     },
     {
       "speaker": "A",
-      "text": "Snowboard on top, skates in the slots, a spare on the floor. For next time, Antoine lists a steeper angle for longboards, edge banding, and a French cleat wall mount. The full write-up has the CAD render and all the build photos."
+      "text": "Then the rack went to the garage for a coat of stain. In December, so cold fingers. But the boards are off the floor, and the walls have no holes in them."
+    },
+    {
+      "speaker": "B",
+      "text": "I like that the drawing didn't have to be right. It just had to be good enough to start cutting, and then the wood had its own opinion."
+    },
+    {
+      "speaker": "A",
+      "text": "And if he made another, he'd tilt the slots a little more for the long boards, and cover the raw edges so they don't splinter. The photos are all in the article, from the clean model to the loaded rack. Go for the cat, stay for the slots."
     }
   ],
-  "source_hash": "1cdef7da1fdcc830",
-  "audio_hash": "8845925135ed0887",
-  "duration_seconds": 123
+  "audio_hash": "f2054a6c44a9912b",
+  "duration_seconds": 117,
+  "source_hash": "c58ed1200b47e478"
 }

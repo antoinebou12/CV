@@ -1,0 +1,32 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: Check if your screen really shows 10 bits
+  number: { value: "13", unit: "GitHub stars" }
+  goal:
+    - "The box says HDR, but on Linux it's hard to know if the extra shades reach the screen."
+    - "These small scripts let you see the answer, in shades of gray."
+  parts: [30-bit X server, Image or video, Python viewer, HDR monitor]
+  how:
+    - "First, a script starts the Linux display server at 30 bits per pixel, which is ten for each color."
+    - "Then a Python viewer opens an image or a video, packs the colors in that same format and draws them on your monitor."
+  uses:
+    - { label: Look for stripes, say: "Open the gray gradient: if it flows smoothly, the ten-bit chain works from end to end." }
+    - { label: Compare with 8 bits, say: "Open the same gradient in 8 bits and look for the difference." }
+    - { label: Try a video, say: "Play a clip in the viewer, frame by frame, at ten bits per color." }
+  close: "You have to shut down your desktop session first. After that, the measuring instrument is your eye."
+fr:
+  tagline: Vérifier que l'écran affiche vraiment 10 bits
+  number: { value: "13", unit: "étoiles GitHub" }
+  goal:
+    - "La boîte dit HDR, mais sous Linux, difficile de savoir si ces nuances se rendent à l'écran."
+    - "Ces petits scripts vous montrent la réponse, en tons de gris."
+  parts: [Serveur X 30 bits, Image ou vidéo, Visionneuse en Python, Écran HDR]
+  how:
+    - "Un premier script démarre le serveur d'affichage de Linux en 30 bits par pixel, soit dix pour chaque couleur."
+    - "Une visionneuse en Python ouvre ensuite une image ou une vidéo, range les couleurs dans ce format et les dessine."
+  uses:
+    - { label: Chercher des bandes, say: "Ouvrez le dégradé de gris : s'il est bien lisse, la chaîne en dix bits fonctionne d'un bout à l'autre." }
+    - { label: Comparer avec 8 bits, say: "Ouvrez le même dégradé en 8 bits et cherchez la différence." }
+    - { label: Essayer une vidéo, say: "Faites jouer un extrait dans la visionneuse, image par image, en dix bits par couleur." }
+  close: "Il faut d'abord fermer votre session de bureau. Ensuite, le seul instrument de mesure, c'est votre œil."

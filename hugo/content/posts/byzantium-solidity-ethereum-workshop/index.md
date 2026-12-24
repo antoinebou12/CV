@@ -1,49 +1,28 @@
 ---
-post_kind: conference
-title: "Byzantium’s first workshop — Solidity and an ERC-20 token on Ethereum"
-date: 2024-03-11T18:30:00-04:00
-lastmod: 2026-10-24T16:00:00-04:00
-description: "Byzantium’s first Ethereum workshop — Remix and Sepolia, OpenZeppelin ERC-20, deploy a token, and swap transfers with the room. Led by Khalil Anis Zabat."
+title: "Deploying a token at Byzantium's first Ethereum workshop"
+date: 2024-03-04T18:30:00-05:00
+lastmod: 2026-12-24T09:00:00-05:00
+description: "An evening at ÉTS with the blockchain club: write a small ERC-20 contract, deploy it on a test network, trade tokens around the room."
 translationKey: byzantium-solidity-ethereum-workshop
-tags:
-  - Byzantium
-  - Solidity
-  - Ethereum
-  - Conference
-  - Education
-  - OpenZeppelin
-  - ERC-20
-images:
-  - images/featured.png
+topic: career
+post_kind: conference
+tags: ["Byzantium", "Solidity", "Ethereum", "Conference", "Education"]
+images: ["images/live-demo.jpg"]
+image_alt: "Presenter beside a projected code editor in an ÉTS classroom, with participants following on their laptops"
+show_hero: false
 ---
 
-![Byzantium workshop opening slide — Solidity on Ethereum, ÉTS classroom](./images/workshop-title-slide.png)
-
-A quick recap of Byzantium’s **first Ethereum workshop**.
-
-On **11 March 2024** at ÉTS, beginners and more advanced folks created and deployed their own token on-chain and transferred tokens to each other. Thanks to everyone who showed up — and to **Khalil Anis Zabat** for leading and organizing the session.
-
-
+In March 2024, Byzantium, the blockchain club at ÉTS, held its first workshop on Ethereum. I followed along and left with [a token of my own](https://sepolia.etherscan.io/token/0xb9fa1c1e4ed54ffb3fc2a73a6a18657521df21e2) on a public test network. The contract itself was the easy part.
 
 <!--more-->
 
-We plan a follow-up with other token types and more advanced techniques. If you’d want a rerun — or you have ideas for the next workshops — say so in the comments on the LinkedIn thread (link below).
+## Start in the browser
 
-## What we actually did
+Khalil Anis Zabat organised and led the evening for a mixed room, from complete beginners to more advanced developers. We started in [Remix](https://remix.ethereum.org/), an editor that compiles and deploys from a browser tab, so everyone had something running before anyone had to install a tool. The same contract then moved to a local editor, closer to how a project is really built.
 
-The arc was deliberate and beginner-friendly:
+![Presenter beside a projected code editor in an ÉTS classroom, with participants following on their laptops](images/live-demo.jpg "The contract on the big screen during the demo.")
 
-1. **Remix in the browser** — compile and deploy without installing a full toolchain first, so you could redo the steps at home.
-2. **A local dev setup** (editor + node tooling) — the “how professionals repeat this” half, with the same ERC-20 idea carried over.
-3. **Sepolia** — test ETH from a faucet, **MetaMask** as the wallet, **Infura** (or similar) as the RPC bridge.
-4. **OpenZeppelin** — don’t reinvent `transfer`; inherit battle-tested **ERC-20** and focus on name, symbol, decimals, and an initial mint.
-5. **Peer transfers** — deploy, copy contract addresses, and **send tokens to each other** until the room felt like a tiny economy.
-
-Until you push a transaction and see it on a block explorer, Solidity is just syntax. Afterward it is a public ledger with your address on one line.
-
-## The token we started from
-
-Khalil walked through a minimal mintable ERC-20 — roughly:
+## Ten lines, most of them borrowed
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -58,41 +37,51 @@ contract MyToken is ERC20 {
 }
 ```
 
-You pick **name** and **symbol**, set **decimals** (often 18), and **mint** an initial supply to `msg.sender` (the deployer). OpenZeppelin is the community’s shared library for standards — the same idea as **ERC-721** for NFTs, but here we stayed on fungible tokens.
+You choose a name, a symbol and how many tokens to create. The transfers, balances and approvals come from [OpenZeppelin](https://docs.openzeppelin.com/contracts), a shared library of contracts. When code holds value and cannot be edited after it is published, inheriting a version that many others have already examined is the sensible choice.
 
-![Live demo — editor and contract projected in the room](./images/demo-mytoken-vscode.png)
+Two things in those lines are worth slowing down for. ERC-20 is a shared list of functions, such as "what is this address's balance?" and "send this amount". A wallet that knows the list can show any token that follows it, including one made ten minutes ago in a classroom.
 
-## Concepts that came up in Q&A
+The other is `1000000 * 10 ** decimals()`. The contract only handles whole numbers, so amounts are stored in tiny units, the way a bank could store cents instead of dollars. An ERC-20 token has 18 decimals by default, so one token is written as a 1 followed by 18 zeros. The line creates a million of them and gives them all to `msg.sender`, the person who deploys.
 
-**Block explorers (Etherscan, Sepolia variants).** Every transaction is a row: who sent what, to whom, gas paid, block number.
+A token, then, is a table inside the contract. No coin travels anywhere. If I send 5 to the person beside me, two lines change:
 
-**Gas and limits.** Contracts are not unconstrained Turing machines in practice — infinite loops can burn gas and stall. **Sepolia** kept the lesson affordable.
+| Address | Before | After |
+| --- | --- | --- |
+| Mine | 1,000,000 | 999,995 |
+| My neighbour's | 0 | 5 |
 
-**ABI = the skeleton.** After deploy, the ABI is how apps (or bots) know which functions exist.
+## The messy part is everything around it
 
-**On-chain vs off-chain data.** Storage on-chain is expensive. Patterns point to **hashes or URIs** for bulky data; the chain holds the reference.
+The rest was plumbing: a MetaMask wallet, test currency from a faucet, a connection to the Sepolia network, one more confirmation to approve. Sepolia works like Ethereum with money that is worth nothing, so a failed transaction costs only patience.
 
-## Room and energy
+{{< sequence title="Who does what, from the editor to the token" >}}
+actors: Me | Editor | MetaMask | Sepolia
+Me -> Editor: Deploy
+Editor -> MetaMask: Here is a transaction to sign
+MetaMask -> Me: Shows the fee and asks
+Me --> MetaMask: Confirm
+MetaMask -> Sepolia: Signed transaction, with the contract
+Sepolia --> Editor: The address of the new contract
+== Sending tokens to a neighbour
+Me -> MetaMask: 5 tokens, to this address
+MetaMask -> Sepolia: Signed call to the contract
+Sepolia -> Sepolia: The contract updates its two lines
+{{< /sequence >}}
 
-Tables, power strips, and laptops open — good for pairing when Remix threw a curveball or MetaMask asked for another confirmation.
+The editor never holds the key to the wallet. It prepares a transaction, and only MetaMask can sign it, which is why there is always one more button to press.
 
-![Participants after the workshop](./images/group-chalkboard.png)
+Then we copied contract addresses and sent tokens to each other. Solidity had been syntax until that moment. Seeing my transaction on a block explorer, with a sender, a receiver, a fee and a block number, is what made the rest click.
 
-![Room during the presentation](./images/audience-wide.png)
+The questions afterwards were good ones. Why does an endless loop fail? Because every step costs gas, and it runs out. Where do you store an image? Usually somewhere else, with only its address or hash on the chain, because storage there is expensive.
 
-Byzantium framed **follow-up workshops** around other token types and deeper Solidity patterns. This one was the on-ramp.
+![Six people in front of the blackboard beside the slide titled Workshop sur Solidity (Ethereum)](images/group.jpg "Some of the group at the end of the evening.")
 
-## Links
+The club said it wanted to continue with other kinds of tokens and more advanced techniques. I would keep the format: a working result in the browser first, and the professional setup second. The club's own recap is on [LinkedIn](https://www.linkedin.com/posts/antoineboucher12_retour-sur-notre-tout-premier-workshop-activity-7173128307155156992-tQy4), in French.
 
-- [LinkedIn thread / Byzantium recap](https://www.linkedin.com/posts/antoineboucher12_retour-sur-notre-tout-premier-workshop-activity-7173128307155156992-tQy4)
-- [Deployed contract (short link)](https://lnkd.in/e-9T5-MX)
-- [OpenZeppelin Contracts](https://docs.openzeppelin.com/contracts)
-- [Remix IDE](https://remix.ethereum.org/)
-- [Sepolia testnet explorer](https://sepolia.etherscan.io/)
+## What came next: a grand prize
 
-Thanks to **Khalil** for teaching through the messy middle (wallets, faucets, failed txs), and to everyone who showed up for Byzantium’s first chain night.
+Later in 2024 I joined the Byzantium team at [ZK Hack Montréal](https://zkhack.dev/), a hackathon about zero-knowledge proofs. The idea behind them is to prove that something is true without showing the data that makes it true.
 
-## Related posts
+We built zkAds. It finds the right audience for an ad without telling the platform who those people are. NovaNet, one of the sponsors, gave it their grand prize.
 
-- [Diagram prompts with ChatGPT and AIPRM]({{< ref "/posts/chatgpt-airprm-sequence-diagrams/index.md" >}}) — explaining systems in prose
-- [QcES lean discovery pitch]({{< ref "/posts/qces-lean-discovery-pitch/index.md" >}}) — another ÉTS-adjacent learning format
+![Slide listing the NovaNet winners, with zkAds by Byzantium ETS under Grand Prize](images/zk-hack-winners.webp "The NovaNet winners on the big screen, with zkAds under the grand prize.")

@@ -1,0 +1,10 @@
+actor "Visitor" as visitor
+actor "Me" as me
+node "Rented server\npublic side, HTTPS" as front
+rectangle "Private side" {
+  component "Shared services" as shared
+  component "Administration" as admin
+}
+visitor --> front : web page
+front --> shared : encrypted tunnel
+me --> admin : VPN only

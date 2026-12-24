@@ -1,0 +1,22 @@
+left to right direction
+component "batch.ipynb\nsymboles et stratégie" as nb
+cloud "Wikipédia\nliste du S&P 500" as wiki
+cloud "Financial Modeling Prep\nprix quotidiens" as fmp
+rectangle "src" {
+  component "Groupe de fils\nune tâche par symbole" as pool
+  component "clean_data" as clean
+  component "backtesting.py\nBacktest" as bt
+  component "Classe de stratégie\npar exemple EMA" as strat
+}
+folder "output" {
+  file "CSV par symbole\net par stratégie" as csv
+  file "Graphiques HTML" as html
+}
+nb --> wiki
+nb --> pool
+pool --> fmp
+pool --> clean
+clean --> bt
+strat --> bt
+bt --> csv
+bt --> html

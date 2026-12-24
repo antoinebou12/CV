@@ -1,67 +1,60 @@
 {
-  "title": "Simuler le cours d’Apple",
+  "title": "Mille avenirs pour une seule action",
   "lines": [
     {
       "speaker": "A",
-      "text": "Peut-on tester une stratégie d’investissement sur des prix qui n’existent pas encore ? C’est la question derrière MarkokChainMonteCarlo, un dépôt de recherche d’AlgoÉTS."
+      "text": "Prenez l'année qui vient et imaginez-en mille versions. Dans chacune, l'action d'Apple finit à un prix différent."
     },
     {
       "speaker": "B",
-      "text": "Des prix qui n’existent pas encore ? Comment ça marche ?"
+      "text": "Laquelle est la bonne ?"
     },
     {
       "speaker": "A",
-      "text": "En les simulant. Les carnets téléchargent tout l’historique quotidien d’Apple et le coupent au début de 2023. La partie ancienne sert à apprendre, la partie récente est mise de côté."
+      "text": "Personne ne peut le dire. Ce qui compte, c'est l'éventail qu'elles forment. C'est la simulation de Monte-Carlo, une des deux idées de ces carnets d'AlgoÉTS, le club étudiant de trading algorithmique de l'ÉTS qu'Antoine a dirigé."
     },
     {
       "speaker": "B",
-      "text": "Et la simulation elle-même ?"
+      "text": "Et chaque version se fabrique comment ?"
     },
     {
       "speaker": "A",
-      "text": "Il y en a deux. La première est un modèle Monte Carlo. Il regarde les rendements logarithmiques quotidiens des données d’entraînement, estime une dérive et une volatilité, puis fait avancer le prix jour après jour avec des chocs aléatoires. En répétant l’opération, on obtient un éventail de trajectoires possibles."
+      "text": "On lance des dés, jour après jour. Le prix de la veille bouge un peu, au hasard. Les dés sont réglés sur le passé : le mouvement moyen d'une journée et l'ampleur des variations. Plus on avance, plus l'éventail s'ouvre."
     },
     {
       "speaker": "B",
-      "text": "Combien de trajectoires ?"
+      "text": "Et l'autre idée ?"
     },
     {
       "speaker": "A",
-      "text": "Les carnets projettent sur trois cent soixante-quatre jours, avec mille ou dix mille trajectoires. Il y a aussi des variantes, avec une volatilité glissante et des mouvements extrêmes occasionnels."
+      "text": "La chaîne de Markov. Demain dépend seulement d'où on est aujourd'hui. Imaginez un prix qui est soit bas, soit haut. On regarde ce qui a suivi chaque jour bas et chaque jour haut, et on compte."
     },
     {
       "speaker": "B",
-      "text": "Et la deuxième simulation ?"
+      "text": "Un exemple ?"
     },
     {
       "speaker": "A",
-      "text": "Une chaîne de Markov. Les prix d’entraînement sont découpés en tranches de dix dollars. Le carnet compte combien de fois un prix d’une tranche est suivi d’un prix d’une autre, et en fait des probabilités. Ensuite, il parcourt la chaîne en tirant le prochain état selon la ligne de l’état courant."
+      "text": "Six clôtures. Depuis le bas, les deux mouvements montent. Depuis le haut, deux restent en haut et un redescend. Donc, quand on est en haut, on a deux chances sur trois d'y rester. À la longue, cette petite chaîne passe les trois quarts de son temps en haut."
     },
     {
       "speaker": "B",
-      "text": "Tu as un petit exemple ?"
+      "text": "Et on s'en sert pour investir ?"
     },
     {
       "speaker": "A",
-      "text": "Prenons six clôtures réparties dans deux tranches, l’une de cent quarante à cent cinquante dollars, l’autre juste au-dessus. On compte les cinq passages de l’une à l’autre, on divise par les totaux, et on obtient les chances de rester sur place ou de bouger. C’est toute l’idée."
+      "text": "Un carnet essaie une règle et la compare à quelqu'un qui achète, puis attend. La page explique où ce code trébuche, et on y apprend beaucoup."
     },
     {
       "speaker": "B",
-      "text": "Et tout ça sert à quoi ?"
+      "text": "Pas de boule de cristal, donc."
     },
     {
       "speaker": "A",
-      "text": "À alimenter une stratégie construite avec backtesting point py. Elle achète selon un état simulé, et sort sur un stop de cinq pour cent ou sur un prix cible tiré d’une trajectoire simulée. On la compare à l’achat-conservation, les deux partant de dix mille en encaisse avec une commission de deux dixièmes de un pour cent."
-    },
-    {
-      "speaker": "B",
-      "text": "Donc une boucle complète, des données brutes jusqu’à une stratégie évaluée."
-    },
-    {
-      "speaker": "A",
-      "text": "Oui. La partie Monte Carlo a aussi son propre article pas à pas, et la page écrite détaille les formules."
+      "text": "Aucune. Ce sont des expériences pour apprendre. N'y cherchez ni prévision ni conseil de placement."
     }
   ],
-  "audio_hash": "d7c8da93f098b016",
-  "duration_seconds": 134
+  "audio_hash": "e0978d05f0ff31e7",
+  "duration_seconds": 99,
+  "source_hash": "6cb402fa8ddb11ca"
 }

@@ -1,0 +1,15 @@
+start
+:Code du champ ou du fil;
+:Ne garder que le bloc balisé;
+if (Moteur local ?) then (oui)
+  if (Graphviz ou Mermaid,\net outils installés ?) then (oui)
+    :Dessiner sur votre machine;
+  else (non)
+    :Envoyer à Kroki;
+  endif
+else (non)
+  :Envoyer à Kroki;
+endif
+:Enregistrer sous output/uml;
+:Convertir les octets en image ComfyUI;
+stop

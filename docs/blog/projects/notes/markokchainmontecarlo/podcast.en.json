@@ -1,67 +1,60 @@
 {
-  "title": "Simulating Apple's stock price",
+  "title": "A thousand futures for one stock",
   "lines": [
     {
       "speaker": "A",
-      "text": "Can you test an investment strategy on prices that haven't happened yet? That's the question behind MarkokChainMonteCarlo, a research repository from AlgoÉTS."
+      "text": "Nobody knows where Apple's share price will be next year. But you can ask a computer to imagine a thousand versions of it."
     },
     {
       "speaker": "B",
-      "text": "Prices that haven't happened? How would that work?"
+      "text": "And then pick the one I like?"
     },
     {
       "speaker": "A",
-      "text": "By simulating them. The notebooks download Apple's full daily price history and split it at the start of 2023. The earlier part is for learning from, the later part is held back."
+      "text": "Tempting. No, you look at how they spread. That's Monte Carlo simulation, and it's one of two ideas in these notebooks from AlgoÉTS, the student trading club at ÉTS that Antoine led."
     },
     {
       "speaker": "B",
-      "text": "And the simulation itself?"
+      "text": "How does it imagine a future?"
     },
     {
       "speaker": "A",
-      "text": "There are two. The first is a Monte Carlo model. It looks at the daily log returns in the training data, estimates a drift and a volatility, then pushes the price forward day after day with random shocks. Run that many times and you get a fan of possible paths."
+      "text": "It rolls dice. Each day, yesterday's price is nudged by a random amount. The dice are shaped by the past: how the price moves on an average day, and how much those moves vary. Draw all the paths, and you get a fan that widens with time."
     },
     {
       "speaker": "B",
-      "text": "How many paths?"
+      "text": "And the second idea?"
     },
     {
       "speaker": "A",
-      "text": "The notebooks project three hundred and sixty-four days ahead, with a thousand or ten thousand paths. There are variants too, with rolling volatility and occasional extreme moves."
+      "text": "A Markov chain. Tomorrow depends only on where you are today. Take a price that's either low or high. You count what happened after each low day and each high day, and those counts become the odds."
     },
     {
       "speaker": "B",
-      "text": "And the second simulation?"
+      "text": "Do an example."
     },
     {
       "speaker": "A",
-      "text": "A Markov chain. Training prices are cut into ten-dollar bins. The notebook counts how often a price in one bin is followed by a price in another, and turns that into probabilities. Then it walks the chain, drawing the next state from the current row."
+      "text": "Six closing prices. From low, both moves went up. From high, two stayed high and one dropped. So from high, you have two chances in three of staying there. In the long run, this little chain spends three quarters of its time high."
     },
     {
       "speaker": "B",
-      "text": "Can you give a tiny example?"
+      "text": "Then you trade on that?"
     },
     {
       "speaker": "A",
-      "text": "Say six closes land in two bins, one around one forty to one fifty and one above. Count the five moves between them, divide by the totals, and you have the odds of staying put or moving. That's the whole idea."
+      "text": "One notebook tests a rule, next to a baseline that simply buys and waits. The page walks through where that code goes wrong, which is half the lesson."
     },
     {
       "speaker": "B",
-      "text": "And what do you do with all that?"
+      "text": "So no crystal ball."
     },
     {
       "speaker": "A",
-      "text": "You use it inside a strategy built with backtesting dot py. It buys on a simulated state, and exits on a five percent stop or on a take-profit price drawn from a simulated path. It's compared with plain buy and hold, both starting from ten thousand in cash with a two tenths of a percent commission."
-    },
-    {
-      "speaker": "B",
-      "text": "So a full loop, from raw data to a scored strategy."
-    },
-    {
-      "speaker": "A",
-      "text": "Yes. The forward Monte Carlo part also has its own step-by-step article, and the written page walks through the formulas."
+      "text": "None. These are experiments for learning. Don't read them as forecasts, and certainly not as investment advice."
     }
   ],
-  "audio_hash": "759d700778116532",
-  "duration_seconds": 122
+  "audio_hash": "a933f1d0c7a90608",
+  "duration_seconds": 92,
+  "source_hash": "ef7200a3be4e4aae"
 }

@@ -1,0 +1,60 @@
+{
+  "title": "Regarder le plan avant de marcher",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Imaginez un roman dont les chapitres seraient classés par ordre alphabétique."
+    },
+    {
+      "speaker": "B",
+      "text": "Je lirais la fin avant le début."
+    },
+    {
+      "speaker": "A",
+      "text": "C'est pourtant comme ça qu'on révise du code. Quelqu'un propose un changement, et on reçoit une liste de fichiers, de A à Z. La nouvelle page est loin de son test, et loin de la table dont elle dépend."
+    },
+    {
+      "speaker": "B",
+      "text": "Il faut tout remettre en ordre dans sa tête."
+    },
+    {
+      "speaker": "A",
+      "text": "Review Helper, un outil d'Antoine, dessine plutôt un plan. Il regroupe les fichiers qui travaillent ensemble et trace leurs liens. On en ouvre un, on lit ce qui a changé, on le coche, et on passe au suivant."
+    },
+    {
+      "speaker": "B",
+      "text": "Et ces liens, il en est certain ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Pas toujours, et il le dit. S'il retrouve l'importation d'un fichier dans l'autre, le lien est vérifié. S'il devine à partir des noms, le trait est en pointillé."
+    },
+    {
+      "speaker": "B",
+      "text": "C'est une intelligence artificielle qui devine ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Non, le serveur n'en appelle aucune. Par contre, on peut ouvrir la même révision depuis un clavardage, et le modèle de ce clavardage peut proposer un meilleur regroupement. Le serveur corrige ensuite sa copie."
+    },
+    {
+      "speaker": "B",
+      "text": "Sévèrement ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Assez. S'il manque un fichier, ou s'il y en a un d'inventé, le plan est refusé. Et les liens proposés par le modèle restent marqués comme des suppositions."
+    },
+    {
+      "speaker": "B",
+      "text": "Donc, c'est encore moi qui juge."
+    },
+    {
+      "speaker": "A",
+      "text": "Et vous qui écrivez. L'outil ne publie rien à votre place. C'est un jeune projet, conçu pour une seule personne. Un exemple est inclus, alors on peut essayer le plan sans créer de compte."
+    }
+  ],
+  "audio_hash": "b1b9d88629afe9f9",
+  "duration_seconds": 97,
+  "source_hash": "58897f9e760dcbae"
+}

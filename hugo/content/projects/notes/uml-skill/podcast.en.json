@@ -1,40 +1,68 @@
 {
-  "title": "Teaching an agent to write diagrams",
+  "title": "A recipe card for diagrams",
   "lines": [
     {
       "speaker": "A",
-      "text": "How do you get an AI agent to draw a decent diagram? Give it good instructions."
+      "text": "Forty boxes, no labels, one picture. Technically, it's a diagram."
     },
     {
       "speaker": "B",
-      "text": "That's uml-skill, a bundle of diagram-writing guidance for agents, plus a small Python helper."
+      "text": "I think I've been in that meeting."
     },
     {
       "speaker": "A",
-      "text": "Is it a server, or a model that draws pictures?"
+      "text": "AI agents can do that to you as well. They know how to write diagram code, but they may guess a type that doesn't exist, or cram everything into one picture. So Antoine wrote them a recipe card."
     },
     {
       "speaker": "B",
-      "text": "Neither, and that's the design. It's a skill bundle: prompts and tool definitions that guide the agent. The agent writes the diagram source itself."
+      "text": "A card for a machine?"
     },
     {
       "speaker": "A",
-      "text": "And the Python part?"
+      "text": "It's called a skill. It's a folder of instructions that a coding agent reads when the task calls for it. This one says how to plan a diagram, which type fits which need, and how to keep it readable."
     },
     {
       "speaker": "B",
-      "text": "A fallback. It can turn diagram source into a Kroki link, so you can still get an image when nothing fancier is available. It's under 3 thousand bytes of code."
+      "text": "Readable, meaning what?"
     },
     {
       "speaker": "A",
-      "text": "Small and focused."
+      "text": "The rules are concrete. Around 25 boxes with Mermaid, around 30 with PlantUML. Label every branch. Highlight one thing at most."
     },
     {
       "speaker": "B",
-      "text": "Exactly. The full page has the instructions."
+      "text": "I know humans who could use that card. Does the skill draw, too?"
+    },
+    {
+      "speaker": "A",
+      "text": "No, that's its companion, the U M L M C P server. The server draws, the skill says how to work."
+    },
+    {
+      "speaker": "B",
+      "text": "And when there's no server around?"
+    },
+    {
+      "speaker": "A",
+      "text": "There's a small script for that. It squeezes the whole diagram into a web link. When you open the link, a service called Kroki reads the diagram out of the address and draws it."
+    },
+    {
+      "speaker": "B",
+      "text": "The picture is inside the link?"
+    },
+    {
+      "speaker": "A",
+      "text": "The recipe for it is. Which also means that anyone with the link can read your diagram, so keep the secret ones off it."
+    },
+    {
+      "speaker": "B",
+      "text": "And does the agent always obey?"
+    },
+    {
+      "speaker": "A",
+      "text": "It's advice, not a leash. It can still skip a step. The page shows which path it should take, with the server and without."
     }
   ],
-  "audio_hash": "68adaeeff9c31b97",
-  "duration_seconds": 42,
-  "source_hash": "ad89be51cd986c34"
+  "audio_hash": "033fc5a5d811cb30",
+  "duration_seconds": 91,
+  "source_hash": "2b4283846045b233"
 }

@@ -1,67 +1,68 @@
 {
-  "title": "A small PHP app for teaching the web",
+  "title": "Follow one login all the way down",
   "lines": [
     {
       "speaker": "A",
-      "text": "How much of a web framework do you actually need to build a login system? TCH099 answers with two files doing the routing and a handful of scripts doing the work."
+      "text": "You type a name and a password, you click, and you're in. What just happened?"
     },
     {
       "speaker": "B",
-      "text": "No framework at all? What is TCH099, exactly?"
+      "text": "Something with a server? Please don't make this an exam."
     },
     {
       "speaker": "A",
-      "text": "It's a small PHP web application built as a demo to deploy on Azure. It serves a few HTML pages, a JSON API for sign-up, login, logout and user details, and an admin page that lists every account. An Android app talks to the same API."
+      "text": "It's close to one. TCH099 is a course, and Antoine wrote this small web app as teaching material for it. You can follow that one click from the button to the database and back."
     },
     {
       "speaker": "B",
-      "text": "So who is it for?"
+      "text": "Real projects aren't that easy to follow."
     },
     {
       "speaker": "A",
-      "text": "Students starting a team project. It has its own documentation site, written in French, with user stories, the API reference, a primer on the browser's developer tools, the Android setup and the Azure deployment steps."
+      "text": "No, because a big framework hides the steps. Here, even the router is about twenty lines. It cuts the address at each slash and compares the pieces with its list. The first match wins."
     },
     {
       "speaker": "B",
-      "text": "How does that hand-written router work?"
+      "text": "Fine, so my click finds the right script. Then what?"
     },
     {
       "speaker": "A",
-      "text": "One file lists every route as a simple call, like get login or post api login. When a request arrives, the router checks the method, splits the address into segments, and the first route that matches runs its page or script, then stops. A segment starting with a dollar sign captures a value from the address."
+      "text": "The script looks up your name. The database doesn't hold your password, only a one-way fingerprint of it. The script checks what you typed against the fingerprint."
     },
     {
       "speaker": "B",
-      "text": "Can you give an example?"
+      "text": "And how does it remember me on the next page?"
     },
     {
       "speaker": "A",
-      "text": "Send a hello-world request with a language code in the address, and the code is captured as a variable. Send the code es and the answer comes back as Hola Mundo with the person's name. It's a neat way to see routing without any magic."
+      "text": "It keeps a note on its side, and gives your browser a cookie with the number of the note."
     },
     {
       "speaker": "B",
-      "text": "What about login and roles?"
+      "text": "What about a phone?"
     },
     {
       "speaker": "A",
-      "text": "The login script checks the username against the database, verifies the password hash, and stores the user's details in the session. There are two roles, admin and client, and the admin page shows a forbidden page to clients. Passwords are hashed and every query uses prepared statements."
+      "text": "There's an Android app too, talking to the same server. It has to hold on to that cookie, or it would be a stranger on every call."
     },
     {
       "speaker": "B",
-      "text": "And the Android app stays logged in?"
+      "text": "Is it ready for real users?"
     },
     {
       "speaker": "A",
-      "text": "Yes, because it keeps one HTTP client with a cookie jar, so the session cookie from PHP survives between calls."
+      "text": "No, it's a teaching demo, and the page even lists what to fix, as class exercises. But there's a guide, in French, that takes a student team as far as putting it online with Azure."
     },
     {
       "speaker": "B",
-      "text": "How does it get to Azure?"
+      "text": "So, small on purpose."
     },
     {
       "speaker": "A",
-      "text": "Every push to the main branch triggers a GitHub Actions workflow that zips the PHP app and deploys it to an Azure Web App. A second workflow publishes the documentation to GitHub Pages. The full write-up has the diagrams for the router and the login flow."
+      "text": "Small enough to read from one end to the other. The page has the login drawn step by step."
     }
   ],
-  "audio_hash": "7f50f0364c5e3926",
-  "duration_seconds": 133
+  "audio_hash": "71392d9c4058a685",
+  "duration_seconds": 88,
+  "source_hash": "3b46e7534e47a772"
 }

@@ -14,12 +14,10 @@ the work exists and how it works, in one to three minutes.
 | `scripts/build/podcast_prompt.md` | Style guide given to the model that writes scripts |
 | `hugo/layouts/partials/podcast-player.html` | Player, speed button, download link and transcript |
 | `hugo/assets/podcast-player.js` | Playback-speed button (remembers the choice) |
-| `hugo/assets/editorial.css` | Player styles (search for `podcast-player`) |
+| `hugo/assets/editorial.css`, `project.css` | Player styles (search for `podcast-player`) |
 
-The player appears under the article header on posts and project pages, and
-under the title block on project notes. It only renders when the MP3 for the
-page language exists. Post cards on list pages show an "Audio story" badge with
-the duration.
+The player appears under the article header on posts, and under the film on project
+pages. It only renders when the MP3 for the page language exists.
 
 ## Everyday tasks
 
@@ -52,8 +50,8 @@ folder name and can be repeated.
 - `--scripts` writes scripts that do not exist yet. It calls the Claude API and
   needs `ANTHROPIC_API_KEY`. `PODCAST_MODEL` overrides the model.
 - `--refresh-stale` also rewrites scripts whose source page changed.
-- Project notes render their body from a shortcode, so their text is read from
-  the built page in `docs/blog`. Build the site first for a new note.
+- Project pages written from data are read from the built page in `docs/blog`.
+  Build the site first for a new one.
 - A script written by hand, or by another tool, is adopted as it is: keep only
   `title` and `lines`, then run `--audio`.
 

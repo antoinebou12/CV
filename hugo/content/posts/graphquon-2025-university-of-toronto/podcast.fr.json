@@ -1,72 +1,76 @@
 {
-  "title": "Where to Wear ? Une conférence sur l'usure",
+  "title": "Un bol à mélanger au congrès",
   "lines": [
     {
       "speaker": "A",
-      "text": "Chaque surface a une biographie écrite par le contact et le frottement. C'est la phrase d'ouverture d'une présentation d'Antoine à Toronto, et elle change le regard qu'on porte sur une tuile de salle de bain usée."
+      "text": "Regarde le fond d'un vieux bol à mélanger. Les rayures tournent en rond. Dans un plat à lasagne, elles suivent des lignes."
     },
     {
       "speaker": "B",
-      "text": "Une tuile avec une biographie ? Là, tu as mon attention. C'était quoi, cette présentation ?"
+      "text": "Parce qu'on brasse dans l'un et qu'on coupe dans l'autre. D'accord, tu m'as. On s'en va où avec ça?"
     },
     {
       "speaker": "A",
-      "text": "Elle s'appelle Where to Wear ? Antoine l'a présentée avec Sheldon Andrews, de l'ÉTS, à GraphQuon 2025, l'atelier pré-SIGGRAPH Québec–Ontario, les 15 et 16 novembre à l'Université de Toronto. L'idée centrale : le temps, le contact et la dissipation d'énergie changent l'apparence et le comportement d'une surface."
+      "text": "À Toronto, en novembre 2025. Antoine a commencé sa présentation à GraphQuon avec ces deux objets, pour poser une question d'infographie : où les choses devraient-elles s'user?"
     },
     {
       "speaker": "B",
-      "text": "Donc l'usure, comme les rayures sur un outil ?"
+      "text": "GraphQuon, c'est quoi au juste?"
     },
     {
       "speaker": "A",
-      "text": "Exactement. Les traces d'usure sur le carrelage d'une école d'ingénieurs, les rayures sur des outils, des matériaux de jeu, même des pinces de robot. L'exposé montre comment prédire cette usure et la transformer en quelque chose d'exploitable en infographie."
+      "text": "Un atelier où les laboratoires d'infographie du Québec et de l'Ontario se montrent des travaux pas encore finis, avant la date limite de SIGGRAPH, la grande conférence du domaine. On y va pour se faire commenter pendant qu'il est encore temps."
     },
     {
       "speaker": "B",
-      "text": "Comment passe-t-on de la physique aux images ?"
+      "text": "C'était sa première fois?"
     },
     {
       "speaker": "A",
-      "text": "On part de la mécanique, avec l'usure d'Archard et les lois d'usure fondées sur l'énergie. Ensuite vient un pipeline orienté graphisme : un masque de contact, des volumes orthographiques, la vitesse tangentielle et la traction, puis l'intégration dans la texture. Pense à un sentier dans une pelouse : plus on y marche, plus l'herbe s'use, et la texture garde l'histoire."
+      "text": "Non, et c'est ce que j'aime dans l'histoire. Un an plus tôt, il était du côté des hôtes, quand l'atelier s'est tenu à l'ÉTS, à Montréal. Il s'occupait du site web."
     },
     {
       "speaker": "B",
-      "text": "Et comment vérifier que le résultat est juste ?"
+      "text": "Le poste prestigieux."
     },
     {
       "speaker": "A",
-      "text": "La présentation propose aussi des pistes de validation, comme la capture de surfaces réelles avec un capteur GelSight et l'interpolation à partir d'un atlas de matériaux."
+      "text": "Il l'a refait, lui a donné un fond en 3D, et a mis tout l'horaire dans un seul fichier de données. Un changement de dernière minute devenait une petite retouche. Une de ses corrections est entrée la veille de l'arrivée des gens."
     },
     {
       "speaker": "B",
-      "text": "Pourquoi GraphQuon en particulier ?"
+      "text": "Ça ressemble à tous les événements que je connais."
     },
     {
       "speaker": "A",
-      "text": "C'est le rendez-vous où les laboratoires d'infographie du Québec et de l'Ontario partagent leurs travaux avant la saison SIGGRAPH : exposés courts, affiches, retours francs de gens qui construisent des simulateurs et des moteurs de rendu. Antoine avait contribué au site de GraphQuon 2024 à l'ÉTS, donc présenter à Toronto, c'était la même communauté, quelques heures de route plus loin."
+      "text": "Entre deux séances, il a aussi jasé avec Masha Shugrina, de NVIDIA, une des conférencières invitées, d'un pinceau qui peint des textures sur des objets 3D avec un modèle de diffusion. C'est tout près de sa recherche."
     },
     {
       "speaker": "B",
-      "text": "C'est lié à ses autres travaux ?"
+      "text": "Et à Toronto, qu'est-ce qu'il a montré?"
     },
     {
       "speaker": "A",
-      "text": "Oui, ça rejoint sa recherche à l'ÉTS sur la fabrication 3D et la validation de surfaces avec frottement."
+      "text": "Une simulation où les rayures apparaissent toutes seules. Quand deux objets se touchent, elle regarde lequel est le plus mou, trouve la zone exacte du contact, calcule la vitesse du glissement et la force de friction, puis écrit le résultat dans la surface. Sa deuxième diapositive dit que chaque surface a une biographie écrite par le frottement."
     },
     {
       "speaker": "B",
-      "text": "Et qu'est-ce qu'il en retient ?"
+      "text": "C'est joli. La salle a réagi comment?"
     },
     {
       "speaker": "A",
-      "text": "Qu'une présentation fait émerger de bonnes questions avant même qu'un article existe, et que les conversations de couloir comptent autant que la scène."
+      "text": "On lui a demandé comment valider ça sur de vraies choses, des vêtements par exemple. Ça a nourri la suite : de vrais échantillons, frottés sur un banc et numérisés. Ils sont devenus une partie entière du mémoire qu'il a soutenu l'été suivant."
     },
     {
       "speaker": "B",
-      "text": "Chouette. L'article a le schéma du pipeline, les diapositives complètes à télécharger et quelques photos de Toronto."
+      "text": "L'atelier a donc bien fait son travail."
+    },
+    {
+      "speaker": "A",
+      "text": "Tout à fait. L'article a des photos des deux années, et on peut télécharger les diapositives au complet, avec les vidéos."
     }
   ],
-  "source_hash": "697984fc9a48bcea",
-  "audio_hash": "5840ecd9fd7091fc",
-  "duration_seconds": 153
+  "audio_hash": "4b398a72ca3084bf",
+  "duration_seconds": 145,
+  "source_hash": "d52981e08b6dd343"
 }

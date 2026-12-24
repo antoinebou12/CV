@@ -1,96 +1,153 @@
-# kroki-playground: An editor, an API and a renderer
+# kroki-playground: write a diagram and see it live
 
-> kroki-playground is a Next.js interface for editing text diagrams and previewing their output. Its server route validates the requested diagram type and…
+> A Next.js editor that previews Kroki diagrams as you type, shares them through the address bar and offers a small rendering API.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/kroki-playground/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/kroki-playground/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/kroki-playground
-- License: MIT
-- Inspected revision: 8def712a64de0f9badb65f2e1a3bb855aeb25523
+- Created: 2024-03-31. Last activity: 2026-12-05
+- Commits: 96. Stars: 0. License: MIT
+- Languages: TypeScript 98%
 
-## Summary
 
-kroki-playground is a Next.js interface for editing text diagrams and previewing their output. Its server route validates the requested diagram type and format, encodes the source and fetches the rendered result from Kroki.
 
-**Why it exists:** Serverless diagram experimentation suite in TypeScript running on Vercel with instant preview.
+## Why it exists
 
-**Best fit:** Rapid prototyping of PlantUML, Mermaid, GraphViz, and C4 architecture diagrams.
+[Kroki](https://kroki.io) is a web service that draws diagrams from text in many notations. To try one, you have to put your source into a URL in a special compressed form, which nobody does by hand.
 
-## Use cases
+This playground is the missing front end: choose a diagram type, type on top, look below. The picture follows your typing, and the address bar keeps a copy of your work that you can send to someone.
 
-A Next.js playground to write diagram source for Kroki, preview the SVG live and share it through the URL.
+## What works, and what to expect
 
-- **Preview a diagram live** (Diagram author, Kroki server): DiagramGenerator.tsx deflates the source with encodeDiagramPayload() (pako, base64url) and loads <base>/<type>/svg/<encoded> from kroki.io or NEXT_PUBLIC_KROKI_BASE_URL.
-- **Switch between diagram types** (Diagram author): lib/kroki/diagramTypes.ts lists the Kroki route names (plantuml, mermaid, graphviz, d2, vega-lite…) offered in the type picker.
-- **Share or download the result** (Diagram author): The page pushes ?type=…&source=… into the browser history, can copy the Kroki URL to the clipboard and saves the image as diagram.svg.
-- **Render through the REST API** (API client developer, Kroki server): app/api/generate-diagram/route.ts accepts GET or POST with diagramSource, selectedDiagram and outputFormat and returns base64 diagramData; the README and openapi.yaml name the path /api/generateDiagram.
-- **Read the OpenAPI docs** (API client developer): /api-docs renders public/openapi.yaml with swagger-ui-react, and GET /api/openapi serves the specification.
+- 27 diagram types in the picker, from PlantUML and Mermaid to Vega-Lite and WireViz.
+- A live SVG preview, with buttons to download the SVG or copy the Kroki link.
+- A shared link (`?type=...&source=...`) that reopens the same diagram.
+- An HTTP endpoint that returns the picture as base64 in JSON.
 
-### Scenario: Sketching a sequence diagram and sending it to a teammate
+The preview and download are SVG only. The API can ask for PNG, PDF and other formats when the type supports them.
 
-1. Run npm install then npm run dev and open http://localhost:3000.
-2. Choose plantuml in the type list and paste the @startuml … @enduml source.
-3. The SVG preview refreshes from Kroki as the source changes.
-4. Copy the page URL, which now carries ?type=plantuml&source=<encoded>, and send it.
-5. Click download to save diagram.svg for the design document.
+## What happens while you type
 
-## Languages (GitHub Linguist bytes)
+**One keystroke in the editor**
 
-| Language | % |
-| --- | ---: |
-| TypeScript | 98.19 |
-| JavaScript | 0.99 |
-| CSS | 0.82 |
-
-## Features and components
-
-- **Validation before rendering** — app/api/generate-diagram/route.ts accepts GET and POST inputs through a shared validator. encodeDiagramPayload prepares the source for the Kroki URL. KROKI_BASE_URL selects the server-side rendering endpoint.
-- **Response and failure states** — The route reads the returned bytes and responds with diagramUrl, base64 diagramData and mimeType. A non-success response from Kroki becomes a 502 with an upstream error code, distinct from invalid input.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- Text editor → Next.js API route
-- Next.js API route → Validate and encode
-- Validate and encode → Configured Kroki service
-- Configured Kroki service → Base64 result and preview
-- Base64 result and preview → Text editor
-
-```mermaid
-flowchart LR
-  n0["Text editor"]
-  n1["Next.js API route"]
-  n2["Validate and encode"]
-  n3["Configured Kroki service"]
-  n4["Base64 result and preview"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
-  n4 --> n0
+```text
+actors: You | Editor page | Address bar | Kroki
+You -> Editor page: Type a character
+Editor page -> Editor page: Compresses the whole source
+Editor page -> Address bar: Writes `type` and `source`
+Editor page -> Kroki: `GET /type/svg/source`
+Kroki --> Editor page: SVG, or an error
+Editor page -> Editor page: Ignores answers that arrive too late
+Editor page --> You: New picture
+== Someone opens the link
+You -> Editor page: Visit with `source=`
+Editor page -> Editor page: Decompresses it into the editor
 ```
 
-**One path through the code:** Follow POST from req.json to validation and the upstream fetch. The response contains encoded image bytes, not raw SVG as the entire HTTP body. A consumer must use the returned MIME type when displaying those bytes.
+## Where the pieces are
 
-## API
+*Diagram: The page talks to Kroki directly from your browser. The API route is a second, separate door for programs.*
 
+`components/DiagramGenerator.tsx` is the whole page. `lib/kroki` holds the list of types, their formats, the encoder and the input checks, each with tests. The API route and the page share the encoder, so both build the same URL for the same source.
 
+## Answers that arrive out of order
 
-## Constraints and checks
+Each keystroke starts a request, and a slow old one can finish after a newer one. Without care, the picture would jump back to an earlier version. This effect guards against that.
 
-An encoded share URL still contains recoverable diagram source. Compression and base64 encoding do not make a confidential diagram private.
+[components/DiagramGenerator.tsx](https://github.com/antoinebou12/kroki-playground/blob/8def712a64de0f9badb65f2e1a3bb855aeb25523/components/DiagramGenerator.tsx#L91-L124)
 
-## Files to read
+```typescript
+let cancelled = false;
+void (async () => {
+  try {
+    const encoded = encodeDiagramPayload(diagramSource);
+    const url = `${getKrokiBaseUrl()}/${selectedDiagram}/svg/${encoded}`;
 
-- [app/api/generate-diagram/route.ts](https://github.com/antoinebou12/kroki-playground/blob/main/app/api/generate-diagram/route.ts)
-- [lib/kroki/encode.ts](https://github.com/antoinebou12/kroki-playground/blob/main/lib/kroki/encode.ts)
-- [lib/kroki/validate.ts](https://github.com/antoinebou12/kroki-playground/blob/main/lib/kroki/validate.ts)
-- [package.json](https://github.com/antoinebou12/kroki-playground/blob/main/package.json)
+    const response = await fetch(url);
+    if (cancelled) {
+      return;
+    }
+    if (response.ok) {
+      const svgContent = await response.text();
+      if (cancelled) {
+        return;
+      }
+      startTransition(() => {
+        setDiagramSvg(svgContent);
+        setDiagramUrl(url);
+        setError("");
+      });
+    } else {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+  } catch (err) {
+    console.error(err);
+    if (cancelled) {
+      return;
+    }
+    startTransition(() => {
+      setError("Failed to fetch the diagram");
+      setDiagramSvg("");
+    });
+  }
+})();
+```
+
+- Lines 1: A flag that belongs to this one version of the text.
+- Lines 4-5: Compress the source and build the address Kroki expects.
+- Lines 7-10: Ask Kroki, and stop at once if the text has changed since.
+- Lines 11-20: A good answer updates the picture and the link together, so they always match.
+- Lines 24-33: A failure shows a message and clears the old picture, unless a newer request is already running.
+
+React runs the cleanup just after this excerpt: it sets the flag to `true` as soon as the text or type changes.
+
+## Checking what a program sends
+
+The API accepts strangers' input, so it checks before it calls Kroki.
+
+*Diagram: Every refusal is a 400 with a code that says which field is wrong. A failure from Kroki is a 502.*
+
+## Run it and deploy it
+
+You need Node.js 22. These commands are the README's; I did not run them for this page.
+
+```bash
+git clone https://github.com/antoinebou12/kroki-playground.git
+cd kroki-playground
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`; `npm test` runs the Vitest tests. `vercel.json` sets the project up for Vercel. To call the API:
+
+```bash
+curl -X POST http://localhost:3000/api/generate-diagram \
+  -H 'Content-Type: application/json' \
+  -d '{"selectedDiagram":"graphviz","diagramSource":"digraph{a->b}"}'
+```
+
+## What it needs, and what to watch
+
+| Setting or access | Default | Note |
+| --- | --- | --- |
+| `NEXT_PUBLIC_KROKI_BASE_URL` | `https://kroki.io` | Used by the browser preview |
+| `KROKI_BASE_URL` | `https://kroki.io` | Used by the API route |
+| Account or key | None | Anyone who can reach the app can use the API |
+| Local storage | Type and source | Stays in your browser |
+
+Your source goes to the Kroki server, and a shared link contains all of it: compression is not encryption. The preview inserts the SVG that Kroki returns directly into the page, so use a Kroki server you trust.
+
+## Limits
+
+These come from reading the code.
+
+- The documented API path is `/api/generateDiagram`, in the README and the OpenAPI file, but the route folder is `generate-diagram`. Use the second one.
+- Every keystroke sends a request and adds a browser history entry, so the Back button steps through your typing without changing the editor.
+- The saved copy in local storage is read when you return to the tab, not when the page loads.
 
 

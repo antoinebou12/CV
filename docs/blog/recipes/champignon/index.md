@@ -7,7 +7,11 @@
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/recipes/champignon/index.md
 - Published: 2024-01-05
 - Updated: 2024-01-05
-- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)## Category
+- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
+
+
+
+## Category
 - **Type:** Vegetarian
 - **Main Ingredient:** Mushrooms
 - **Preparation Time:** 1 minutes
@@ -37,3 +41,4 @@
 
 ## Review
 ⭐⭐⭐⭐ - "Juicy and easy to make. This vegetarian dish is a delightful blend of textures and flavors. Perfect for a healthy, satisfying meal!"
+

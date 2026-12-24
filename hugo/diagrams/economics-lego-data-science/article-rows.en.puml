@@ -1,0 +1,12 @@
+start
+:Read one row of the file;
+if (Marked Estimate, or dated\nafter the scrape?) then (yes)
+  :Drop it: a forecast;
+  stop
+endif
+if (On the regular calendar?) then (yes)
+  :Set it aside:\nprobably an estimate;
+  stop
+endif
+:Keep it: it may be a sale;
+stop

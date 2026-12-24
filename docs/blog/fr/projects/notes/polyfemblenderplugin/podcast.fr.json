@@ -1,67 +1,60 @@
 {
-  "title": "D’une scène Blender à une simulation physique",
+  "title": "Plier une forme sans quitter Blender",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imagine une scène construite dans Blender : un bloc souple, une plaque de métal, un peu de contact entre les deux. Tu veux savoir comment tout ça se déforme pour vrai. D’habitude, il faut quitter Blender et jongler avec des fichiers et des lignes de commande."
+      "text": "Un cube mou tombe par terre. De combien s'écrase-t-il, exactement, et où ?"
     },
     {
       "speaker": "B",
-      "text": "Ça fait beaucoup d’allers-retours entre les outils. Il y a un raccourci ?"
+      "text": "Au hasard, je dirais en bas."
     },
     {
       "speaker": "A",
-      "text": "C’est justement le rôle de PolyFEMBlenderPlugin. C’est une extension Blender expérimentale qui transforme les objets sélectionnés, leurs matériaux et les réglages de contact en configuration pour PolyFEM, un solveur par éléments finis. Ensuite, elle lance la simulation sans que tu quittes Blender."
+      "text": "Un solveur comme PolyFEM fait mieux que le hasard. Il découpe le solide en petits morceaux et calcule comment chacun se plie et pousse sur ses voisins. Mais il attend un fichier de réglages écrit à la main, et des formes dans le bon format."
     },
     {
       "speaker": "B",
-      "text": "Pourquoi Antoine l’a-t-il créée ?"
+      "text": "Alors que les formes, on les fait dans Blender."
     },
     {
       "speaker": "A",
-      "text": "Il l’a écrite pour les travaux de simulation du laboratoire de l’ÉTS. Elle s’adresse à ceux qui préparent leurs scènes dans Blender mais les résolvent avec PolyFEM. Elle est publiée sur GitHub, sous ETSim."
+      "text": "D'où cette extension, écrite pour des travaux de simulation dans un laboratoire de l'ÉTS. On choisit ses objets, un matériau comme l'acier ou le cuivre, et elle écrit les fichiers, lance le solveur et ramène le résultat."
     },
     {
       "speaker": "B",
-      "text": "Concrètement, qu’est-ce qu’on voit dans Blender ?"
+      "text": "Le cube part tel quel ?"
     },
     {
       "speaker": "A",
-      "text": "Un panneau PolyFEM dans l’onglet Physics. Tu choisis les objets et tu leur donnes des propriétés élastiques, soit avec des préréglages comme l’acier, le cuivre ou l’aluminium, soit avec tes propres valeurs. Il y a ensuite des sections repliables pour le contact, le temps, les conditions aux limites, le solveur et les sorties."
+      "text": "Dans Blender, un objet n'est qu'une peau. Pour l'élasticité, il faut aussi l'intérieur. Un autre programme, TetWild, peut le remplir de minuscules pyramides."
     },
     {
       "speaker": "B",
-      "text": "Et les maillages ? Un solveur a besoin d’un format précis, non ?"
+      "text": "Et pendant le calcul, Blender est figé ?"
     },
     {
       "speaker": "A",
-      "text": "Oui. L’extension exporte chaque maillage en STL ou en OBJ, ou alors elle le remplit de tétraèdres avec TetWild et l’enregistre en MSH. Elle écrit ensuite le fichier de configuration PolyFEM complet, et tu peux même n’exporter que les objets sélectionnés."
+      "text": "Non. Le solveur travaille à côté et ses messages s'accumulent dans une file, que Blender consulte de temps en temps, comme une boîte aux lettres."
     },
     {
       "speaker": "B",
-      "text": "Est-ce que Blender se fige pendant le calcul ?"
+      "text": "Comment la forme revient-elle ?"
     },
     {
       "speaker": "A",
-      "text": "Non. PolyFEM tourne dans un fil d’arrière-plan, avec Docker ou avec un programme local, donc l’interface reste utilisable. Docker est le mode par défaut, ce qui t’évite d’installer le solveur toi-même."
+      "text": "Pour chaque point, le solveur dit de combien il a bougé. On ajoute ce déplacement à la position de départ, et on a la forme pliée. Une forme par pas de temps, une par image, et ça devient une animation."
     },
     {
       "speaker": "B",
-      "text": "Et une fois terminé, on récupère les résultats dans la scène ?"
+      "text": "Je peux compter dessus pour un gros projet ?"
     },
     {
       "speaker": "A",
-      "text": "Oui, et c’est la belle partie. Un bouton Render Animation lit chaque pas de temps, le convertit en maillage et les anime, de sorte que la déformation se joue comme une animation directement dans Blender."
-    },
-    {
-      "speaker": "B",
-      "text": "Donc toute la boucle, scène, solveur et relecture, reste au même endroit."
-    },
-    {
-      "speaker": "A",
-      "text": "Exactement. Il faut Blender 4.2 ou plus récent, et l’article écrit détaille l’installation et la structure du dépôt si tu veux l’essayer."
+      "text": "Allez-y doucement. Le projet se dit lui-même expérimental, et sa dernière modification date de novembre 2024. La page montre tout le trajet, de la sélection à l'animation."
     }
   ],
-  "audio_hash": "55ae88cbd31962a9",
-  "duration_seconds": 148
+  "audio_hash": "9cd764067e2bea5b",
+  "duration_seconds": 100,
+  "source_hash": "51c674e55118aa5d"
 }

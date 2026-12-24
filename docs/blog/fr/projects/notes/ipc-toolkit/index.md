@@ -1,136 +1,214 @@
-# ipc-toolkit : Les requêtes de collision comme frontière de bibliothèque
+# ipc-toolkit : contact et frottement pour les simulations physiques
 
-> ipc-toolkit fournit des composants géométriques pour la simulation avec contacts. Ce fork contient maillages de collision, candidats, détection continue…
+> Une bibliothèque C++ et Python qui empêche les objets simulés de se traverser, avec mon travail fusionné sur le frottement.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/ipc-toolkit/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/ipc-toolkit/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/ipc-toolkit
-- Licence: MIT
-- Révision inspectée: 4d9e47e9f5b2afd46be99234d127d12e3c7a74cd
+- Créé: 2024-09-24. Dernière activité: 2026-04-16. Fork de ipc-sim/ipc-toolkit
+- Commits : 756. Étoiles : 0. Licence : MIT
+- Langages : C++ 94%, CMake 3%, Python 2%
 
-## Résumé
 
-ipc-toolkit fournit des composants géométriques pour la simulation avec contacts. Ce fork contient maillages de collision, candidats, détection continue et énergies de contact. Une simulation externe conserve la gestion du temps et de la résolution.
 
-**Pourquoi il existe:** Boîte à outils d'ingénierie pour la gestion du contact et de la friction dans les simulations par éléments finis.
+## Ce qu'un simulateur vient y chercher
 
-**Cas d’usage:** Mécanique du contact continu non linéaire pour moteurs physiques.
+Faites tomber un tissu sur une table dans un programme de physique. Rien dans les équations du mouvement n'oblige le tissu à s'arrêter à la table. Sans règle de contact, une surface passe à travers l'autre.
 
-## Cas d’utilisation
+IPC Toolkit fournit cette règle. C'est la version bibliothèque de l'Incremental Potential Contact (IPC), une méthode publiée en 2020. Vous lui donnez des maillages de triangles et la position des sommets. Elle indique à votre solveur quelles parties sont proches, avec quelle force elles doivent se repousser, combien le frottement résiste au glissement et jusqu'où un pas peut aller avant que quelque chose se traverse.
 
-Bibliothèque C++ avec liaisons Python pour l’Incremental Potential Contact : barrières, CCD et frottement pour simulateurs.
+La bibliothèque appartient à [ipc-sim](https://github.com/ipc-sim/ipc-toolkit) et à ses auteurs, avec Zachary Ferguson comme mainteneur. Elle n'est pas de moi. Ma copie est un fork qui m'a servi à préparer des changements, et cinq de mes demandes de fusion ont été acceptées dans l'original.
 
-- **Construire un maillage** (Développeur simulation): ipc::CollisionMesh reçoit les matrices de sommets, d’arêtes et de faces (Eigen), comme dans le démarrage rapide du README.
-- **Trouver les contacts sous dhat** (Développeur simulation, Simulateur hôte): NormalCollisions::build() s’appuie sur une phase large (grille de hachage, LBVH, balayage…) pour réunir les paires de primitives plus proches que dhat.
-- **Évaluer barrière et dérivées** (Développeur simulation, Simulateur hôte): BarrierPotential renvoie l’énergie, le gradient et la hessienne creuse que le solveur hôte ajoute à son objectif.
-- **Obtenir un pas sans collision** (Développeur simulation, Simulateur hôte): compute_collision_free_stepsize() lance la détection de collision continue (Tight Inclusion par défaut, variantes non linéaire et additive dans src/ipc/ccd) entre deux états de sommets.
-- **Ajouter le frottement** (Développeur simulation, Simulateur hôte): FrictionPotential agit sur les TangentialCollisions ; smooth_mu.hpp ajoute des coefficients de frottement anisotrope elliptique (commit Anisotropic friction #210).
-- **Le piloter depuis Python** (Développeur simulation): Les liaisons pybind11 de python/src exposent la même API sous ipctk (pip install ipctk), compilées quand IPC_TOOLKIT_BUILD_PYTHON est activé.
+## Ma part
 
-### Scénario : Ajouter le contact à un pas de temps implicite
+| Fusionné | Demande de fusion | Ce qu'elle a changé |
+| --- | --- | --- |
+| Septembre 2024 | [#123](https://github.com/ipc-sim/ipc-toolkit/pull/123) | La détection sur GPU ne compilait pas : deux valeurs n'étaient jamais déclarées |
+| Novembre 2024 | [#136](https://github.com/ipc-sim/ipc-toolkit/pull/136) | Un conteneur de développement, des préréglages CMake et des vérifications de format |
+| Décembre 2024 | [#144](https://github.com/ipc-sim/ipc-toolkit/pull/144) | Une première version de la documentation sur l'adhésion |
+| Janvier 2026 | [#208](https://github.com/ipc-sim/ipc-toolkit/pull/208) | La voie GPU respecte la tolérance et le nombre d'itérations demandés |
+| Avril 2026 | [#210](https://github.com/ipc-sim/ipc-toolkit/pull/210) | Un frottement qui dépend de la direction du glissement |
 
-1. Installer les liaisons avec pip install ipctk, ou ajouter la bibliothèque à un projet CMake.
-2. Créer un CollisionMesh à partir des sommets, arêtes et faces de la scène.
-3. Construire les NormalCollisions avec dhat = 1e-3 pour les positions actuelles.
-4. Ajouter l’énergie, le gradient et la hessienne de BarrierPotential au système de Newton du solveur.
-5. Avant d’accepter le pas de Newton, le limiter avec compute_collision_free_stepsize pour qu’aucune surface ne se traverse.
+La dernière a eu une longue révision, et certains commits de cette branche sont du mainteneur. La barrière, la détection de collision et le reste de la bibliothèque sont des auteurs d'origine. L'histoire de ce travail est racontée dans l'article [D'une compilation GPU brisée à la friction anisotrope](https://antoineboucher.info/CV/blog/fr/posts/ipc-toolkit-contact-library/).
 
-## Langages (octets GitHub Linguist)
+## Une barrière : un ressort qui ne se réveille que de tout près
 
-| Langage | % |
-| --- | ---: |
-| C++ | 94.46 |
-| CMake | 2.98 |
-| Python | 2.1 |
-| Cuda | 0.38 |
-| Dockerfile | 0.08 |
+Imaginez deux aimants qui se repoussent, mais seulement à moins d'un millimètre. IPC appelle cette distance `dhat`. Au-delà de `dhat`, la paire ne coûte rien. En deçà, le coût monte, et il tend vers l'infini quand l'écart tend vers zéro. Un solveur qui cherche le coût le plus bas ne peut donc jamais choisir de toucher.
 
-## Technologies vérifiées
+Le coût par défaut est `b(d) = -(d - dhat)² ln(d / dhat)`. Prenons `dhat = 1` pour garder des nombres lisibles.
 
-- C++ — Library language from repository sources
-- CCD — Continuous collision detection in ipc.hpp / ipc.cpp
-- CMake — CMakeLists.txt build system
+| Écart `d` | Coût `b(d)` |
+| --- | --- |
+| 1 ou plus | 0 |
+| 0,5 | 0,17 |
+| 0,1 | 1,87 |
+| 0,01 | 4,51 |
+| 0,001 | 6,89, et ça monte encore |
 
-## Démarrage (commandes du dépôt, non exécutées ici)
+Le coût démarre très doucement, sans saut à `dhat`, ce qui garde la méthode de Newton calme. Par défaut, la bibliothèque donne à la fonction des distances au carré, puis multiplie la somme par une raideur que vous choisissez.
 
-### python/README.md · Installation
+[src/ipc/barrier/barrier.cpp](https://github.com/ipc-sim/ipc-toolkit/blob/8641738931feb11bf4d73cb7483637802429bc56/src/ipc/barrier/barrier.cpp#L22-L45)
+
+```cpp
+template <typename T> IPC_TOOLKIT_HOST_DEVICE T barrier(const T d, const T dhat)
+{
+    using namespace ipc::numext; // log
+    // b(d) = -(d-d̂)²ln(d / d̂)
+    return select_lazy(
+        d <= T(0), [&] { return infinity<T>(); }, //
+        d < dhat, [&] { return -sqr(d - dhat) * log(d / dhat); },
+        [&] { return T(0); });
+}
+
+template <typename T>
+IPC_TOOLKIT_HOST_DEVICE T barrier_first_derivative(const T d, const T dhat)
+{
+    using namespace ipc::numext; // log
+    // b(d) = -(d - d̂)²ln(d / d̂)
+    // b'(d) = -2(d - d̂)ln(d / d̂) - (d-d̂)²(1 / d)
+    //       = (d - d̂) * (-2ln(d/d̂) - (d - d̂) / d)
+    //       = (d̂ - d) * (2ln(d/d̂) - d̂/d + 1)
+    return select_lazy(
+        d <= T(0), [&] { return T(0); }, //
+        d < dhat,
+        [&] { return (dhat - d) * (2 * log(d / dhat) - dhat / d + 1); },
+        [&] { return T(0); });
+}
+```
+
+- Lignes 1 : La même fonction se compile pour le processeur et pour un GPU NVIDIA.
+- Lignes 6 : Un écart nul ou négatif coûte l'infini : cet état est interdit.
+- Lignes 7 : Sous la distance d'activation, la formule du tableau ci-dessus.
+- Lignes 8 : Loin, rien. La plupart des paires d'une scène finissent ici.
+- Lignes 11-12 : La pente du coût. Le solveur la lit comme une force.
+- Lignes 22 : Une pente négative : s'approcher augmente le coût, donc la force repousse.
+
+## Le frottement, et le frottement avec un sens du grain
+
+Le frottement est limité par la force avec laquelle deux objets sont pressés. Avec un coefficient `mu = 0,5` et une force de contact de 10 N, le glissement rencontre au plus 5 N de résistance.
+
+Le bois ne résiste pas de la même façon dans le sens du grain et en travers. Le modèle que j'ai ajouté donne à chaque contact deux coefficients, un par direction sur la surface, et les combine en ellipse. Prenons des coefficients statiques de 0,8 et 0,4, comme dans l'exemple de la bibliothèque, et une force de contact de 10 N.
+
+| Direction du glissement | Coefficient effectif | Résistance maximale |
+| --- | --- | --- |
+| Selon le premier axe | 0,8 | 8 N |
+| Selon le deuxième axe | 0,4 | 4 N |
+| Entre les deux, à 45 degrés | √(0,57² + 0,28²) = 0,63 | 6,3 N |
+
+[src/ipc/friction/smooth_mu.cpp](https://github.com/ipc-sim/ipc-toolkit/blob/8641738931feb11bf4d73cb7483637802429bc56/src/ipc/friction/smooth_mu.cpp#L39-L69)
+
+```cpp
+std::pair<double, double> anisotropic_mu_eff_from_tau_aniso(
+    Eigen::ConstRef<Eigen::Vector2d> tau_aniso,
+    Eigen::ConstRef<Eigen::Vector2d> mu_s_aniso,
+    Eigen::ConstRef<Eigen::Vector2d> mu_k_aniso,
+    const double mu_s_isotropic,
+    const double mu_k_isotropic,
+    const bool no_mu)
+{
+    if (no_mu) {
+        return std::make_pair(1.0, 1.0);
+    }
+
+    // Anisotropic when at least one of mu_s_aniso, mu_k_aniso is non-zero.
+    // Compute mu_s_eff and mu_k_eff independently (ellipse or isotropic).
+    const bool use_aniso_s = mu_s_aniso.squaredNorm() > 0;
+    const bool use_aniso_k = mu_k_aniso.squaredNorm() > 0;
+
+    if (!use_aniso_s && !use_aniso_k) {
+        return std::make_pair(mu_s_isotropic, mu_k_isotropic);
+    }
+
+    const Eigen::Vector2d tau_dir = anisotropic_x_from_tau_aniso(tau_aniso);
+    auto mu_eff = anisotropic_mu_eff_f(tau_dir, mu_s_aniso, mu_k_aniso);
+    if (!use_aniso_s) {
+        mu_eff.first = mu_s_isotropic;
+    }
+    if (!use_aniso_k) {
+        mu_eff.second = mu_k_isotropic;
+    }
+    return mu_eff;
+}
+```
+
+- Lignes 2-4 : La vitesse de glissement dans le plan du contact, et les deux ellipses : statique et cinétique.
+- Lignes 9-11 : Un appelant qui a désactivé les coefficients reçoit une valeur neutre.
+- Lignes 15-16 : Une ellipse laissée à zéro veut dire « non utilisée » : les anciens programmes ne changent pas.
+- Lignes 18-20 : Aucune dépendance à la direction : on rend les nombres habituels.
+- Lignes 22-23 : On transforme la vitesse en direction, puis on mesure l'ellipse le long de celle-ci.
+- Lignes 24-29 : Le statique et le cinétique sont choisis indépendamment.
+
+Une subtilité est sortie de la révision. La bibliothèque tire le frottement d'un potentiel, une fonction dont la pente donne la force. Si le coefficient change pendant que le solveur dérive, une telle fonction n'existe pas exactement. Le coefficient est donc calculé à partir de l'état précédent, gardé fixe, puis rafraîchi. C'est une approximation, et elle garde la force et ses dérivées cohérentes.
+
+## Un pas de temps, vu de votre programme
+
+La bibliothèque ne fait pas tourner la simulation. Votre programme s'occupe du temps, de la masse, de l'élasticité et du solveur, et pose des questions.
+
+**Ajouter le contact à un pas implicite**
+
+```text
+actors: Votre simulateur | Maillage | Potentiels | CCD
+Votre simulateur -> Maillage: Sommets, arêtes, faces
+Votre simulateur -> Maillage: Quelles paires sont à moins de `dhat` ?
+Maillage --> Votre simulateur: Une liste de collisions normales
+Votre simulateur -> Potentiels: Barrière et frottement de ces paires
+Potentiels --> Votre simulateur: Énergie, gradient, hessienne creuse
+Votre simulateur -> Votre simulateur: Résout pour une direction de Newton
+Votre simulateur -> CCD: Jusqu'où avancer sans traverser ?
+CCD --> Votre simulateur: Un pas entre 0 et 1
+== On recommence jusqu'à convergence
+```
+
+La dernière question relève de la détection de collision continue (CCD). Vérifier seulement la fin d'un pas laisserait passer un sommet rapide qui saute à travers une feuille mince. La CCD vérifie tout le trajet.
+
+## Les morceaux
+
+*Schéma : Votre solveur reste hors de la boîte. À l'intérieur, trouver les paires proches est séparé du calcul de leur coût.*
+
+La recherche des candidats se fait en deux passes. Une phase large, comme une grille de hachage ou un arbre de boîtes englobantes, écarte les paires manifestement éloignées. Une phase étroite mesure ensuite les quelques paires restantes.
+
+*Schéma : L'ordre des appels avec le frottement : les coefficients décalés sont rafraîchis avant la résolution, pas pendant.*
+
+## L'essayer
+
+Le paquet Python est le chemin court.
 
 ```bash
 pip install ipctk
 ```
 
-### python/README.md · Installation
+```python
+import ipctk, numpy as np
 
-```bash
-pip install git+https://github.com/ipc-sim/ipc-toolkit
+# deux triangles, à 0,0005 l'un de l'autre
+low = [[0.0, 0.0, 0.0], [1.0, 0.0, 0.0], [0.5, 1.0, 0.0]]
+vertices = np.array(low + [[x, y, 0.0005] for x, y, _ in low])
+edges = np.array([[0, 1], [1, 2], [2, 0], [3, 4], [4, 5], [5, 3]])
+faces = np.array([[0, 1, 2], [3, 4, 5]])
+
+mesh = ipctk.CollisionMesh(vertices, edges, faces)
+collisions = ipctk.NormalCollisions()
+collisions.build(mesh, vertices, dhat=1e-3)
+B = ipctk.BarrierPotential(1e-3, stiffness=1e3)
+print(B(collisions, mesh, vertices))
 ```
 
-### python/README.md · Build
+J'ai adapté ces lignes du README sans les lancer pour cette page. Le frottement qui dépend de la direction est dans les versions 1.6.0 et suivantes. Après avoir construit les collisions tangentielles, réglez `mu_s_aniso` et `mu_k_aniso` sur chacune, puis appelez `update_lagged_anisotropic_friction_coefficients` chaque fois que les positions ou les vitesses décalées changent.
 
-```bash
-pip install .
-```
+En C++, ajoutez la bibliothèque à un projet CMake. CMake télécharge les dépendances : la première compilation demande le réseau. Deux options comptent ici : `IPC_TOOLKIT_BUILD_PYTHON` pour les liaisons Python et `IPC_TOOLKIT_WITH_CUDA` pour la vérification sur GPU, qui exige une carte NVIDIA et la trousse CUDA. Les deux sont désactivées par défaut.
 
-### python/README.md · Build
+Il n'y a rien à héberger. La bibliothèque tourne dans votre propre programme, sur votre machine, sans compte ni port ouvert.
 
-```bash
-python -c "import ipctk"
-```
+## Les pièges à connaître
 
-### python/README.md · CMake Build
-
-```bash
-mkdir build
-cd build
-cmake -DCMAKE_BUILD_TYPE=Release -DIPC_TOOLKIT_BUILD_PYTHON=ON ..
-make -j$(nproc)
-```
-
-
-## Fonctions et composants
-
-- **Géométrie et requêtes de collision** — ipc.hpp prend un CollisionMesh et des positions pour vérifier les intersections ou un déplacement sans collision. Les phases large et étroite ont des paramètres explicites avec valeurs par défaut, séparant candidats et tests détaillés.
-- **Calculs de contact** — L’arborescence sépare distance, barrière, friction, tangente et potentiels. Ces composants alimentent les objectifs et dérivées de l’appelant, sans intégrer automatiquement toute une scène physique.
-
-## Architecture
-
-Composants et connexions vérifiés dans le dépôt.
-
-- Simulation externe → Maillage et déplacement des sommets
-- Maillage et déplacement des sommets → Candidats de phase large
-- Candidats de phase large → Détection continue précise
-- Détection continue précise → Résultat de collision
-- Résultat de collision → Simulation externe
-
-```mermaid
-flowchart LR
-  n0["Simulation externe"]
-  n1["Maillage et déplacement des sommets"]
-  n2["Candidats de phase large"]
-  n3["Détection continue précise"]
-  n4["Résultat de collision"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
-  n4 --> n0
-```
-
-**Un parcours dans le code:** Suivez is_step_collision_free depuis sa déclaration. Le résultat répond à une requête géométrique pour un déplacement proposé. L’appelant décide comment cela change son pas, sa recherche linéaire ou sa résolution de contact.
-
-## Limites et points à vérifier
-
-La présence du fork ne prouve pas l’acceptation de modifications en amont. Le comportement numérique dépend des entrées, tolérances et de l’intégration au solveur.
-
-## Fichiers à lire
-
-- [src/ipc/ipc.hpp](https://github.com/antoinebou12/ipc-toolkit/blob/main/src/ipc/ipc.hpp)
-- [src/ipc/ipc.cpp](https://github.com/antoinebou12/ipc-toolkit/blob/main/src/ipc/ipc.cpp)
-- [CMakeLists.txt](https://github.com/antoinebou12/ipc-toolkit/blob/main/CMakeLists.txt)
+- Le résultat dépend de votre choix de `dhat`, de la raideur, des tolérances et du pas de temps. La bibliothèque ne choisit pas la physique d'une scène à votre place.
+- Le frottement utilise des valeurs de l'itération précédente. Oublier de les rafraîchir donne une réponse plausible mais fausse.
+- La documentation d'origine marque les coefficients statique et cinétique distincts comme expérimentaux.
+- Les sommets sont passés dans une matrice Eigen, une ligne par point.
 
 

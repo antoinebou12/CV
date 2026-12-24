@@ -1,50 +1,137 @@
-# MarkokChainMonteCarlo: Monte Carlo and Markov chain backtests
+# MarkokChainMonteCarlo: random price paths and a Markov chain
 
-> AlgoÉTS notebooks that simulate AAPL prices with Monte Carlo paths and a Markov chain, then backtest a strategy built on them against buy and hold.
+> Notebooks from AlgoÉTS that simulate Apple prices with random paths and a Markov chain, then try a trading rule against buy and hold.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/markokchainmontecarlo/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/markokchainmontecarlo/index.md
 - Published: 2026-11-05
-- Updated: 2026-11-06
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/AlgoETS/MarkokChainMonteCarlo
-- Inspected revision: 96c96e249b3d51b63c348f38f4c4f37b67c0baf9
+- Created: 2023-11-21. Last activity: 2026-11-26
+- Commits: 11. Stars: 2. License: MIT
+- Languages: Jupyter Notebook 93%, HTML 7%
 
 
-## Use cases
 
-Notebooks that simulate AAPL prices with Monte Carlo and a Markov chain, then backtest a strategy built on them.
+## Why it exists
 
-- **Split prices at 2023** (Quant researcher, FMP market data API): mcmc.ipynb and backtest.ipynb download the full AAPL history with get_historical_price_full_stock and split it at 2023-01-01 into prices_before_january_2023 and prices_after_january_2023.
-- **Simulate Monte Carlo paths** (Quant researcher): monte_carlo_simulation draws daily shocks from the drift and volatility of log returns; mcmc.ipynb adds variants with rolling volatility and occasional extreme moves, run for 364 days with 1,000 or 10,000 paths.
-- **Simulate a Markov chain** (Quant researcher): Training closes are cut into $10 bins from 0 to 200; pandas.crosstab builds the normalized transition matrix and markov_chain_simulation samples a sequence of bins.
-- **Backtest MCMCStrategy** (Quant researcher): backtest.ipynb runs MCMCStrategy (5% stop loss, take profit drawn from a simulated path) and BuyAndHoldStrategy with backtesting.py: 10,000 cash, 0.2% commission, exclusive orders, on both periods.
-- **Fit a linear trend** (Quant researcher): The Linear Regression section of mcmc.ipynb fits scikit-learn LinearRegression on the day index of both periods with an 80/20 train_test_split.
+Nobody can say where a price will be next year. What a program can do is draw many possible futures and look at how they spread. These notebooks do that with Apple (AAPL) prices. They come from AlgoÉTS, the student algorithmic trading club at ÉTS that I led.
 
-### Scenario: Compare MCMCStrategy with buy and hold on AAPL
+They are experiments for learning two ideas, Monte Carlo simulation and Markov chains. They are not a forecasting tool, and nothing here is investment advice.
 
-1. Install the packages from the README pip command and put your own key in the FMP_API_KEY cell.
-2. Open backtest.ipynb and download the AAPL history with get_historical_price_full_stock.
-3. Split the data at 2023-01-01 and build the price-bin transition matrix from the earlier part.
-4. Create Backtest objects for MCMCStrategy and BuyAndHoldStrategy on both periods and call run().
-5. Plot the result; output/MCMCStrategy.html is a saved backtesting.py chart of MCMCStrategy.
+*Diagram: Both models learn from the prices before 2023. The later prices are kept aside.*
 
-## Languages (GitHub Linguist bytes)
+## Monte Carlo: roll the dice many times
 
-| Language | % |
-| --- | ---: |
-| Jupyter Notebook | 93 |
-| HTML | 7 |
+Each simulated day multiplies yesterday's price by a random factor. Two numbers measured on past prices shape the dice: the average daily move, called drift, and how much the moves vary, called volatility. The notebook works with log returns, ln(today / yesterday).
 
-## Getting started (repository commands, not run here)
+With made-up inputs of a mean of 0.0010 and a volatility of 0.02, the code's drift is 0.0010 − 0.02² / 2 = 0.0008. A draw of +1 standard deviation turns 100 into 100 × e^0.0208 = 102.10. Repeat for 364 days and 1,000 paths and you get a fan of curves, wider the further you go.
 
-### README.md · Installation
+One subtlety: the mean of log returns already contains the − σ² / 2 correction, so subtracting it again counts it twice. With these inputs the middle path ends about 7 % lower after 364 days.
 
-```bash
-pip install panda lxml bs4 httpx backtesting yfinance pandas_ta scipy rich TA-Lib
+The companion article, [Predicting Stock Prices with Monte Carlo Simulations](https://antoineboucher.info/CV/blog/posts/predicting-stock-prices-monte-carlo/), goes through the forward simulation step by step. Despite the repository's name, the code has no Markov chain Monte Carlo sampler such as Metropolis-Hastings. It has a Monte Carlo simulation and, separately, a Markov chain.
+
+## Markov chain: tomorrow depends only on today
+
+A Markov chain moves between states, and the odds of the next state depend only on the current one. Here a state is a price range of 10 dollars.
+
+Take six closes: 148, 152, 155, 149, 151, 158. Call 140 to 150 "low" and 150 to 160 "high". The moves are low to high, high to high, high to low, low to high, high to high. From low, both moves went up. From high, two stayed and one went down.
+
+*Diagram: Each arrow is a share of the moves that left that state, so the arrows out of a state add up to 1.*
+
+Starting from high, the chance of being high two steps later is 2/3 × 2/3 + 1/3 × 1 = 7/9. In the long run this chain spends 3/4 of its time high.
+
+## A trap worth knowing
+
+The notebook counts the moves like this.
+
+```python
+bins = list(range(0, 210, 10)) + [np.inf]
+strata = pd.cut(prices_before_january_2023['Close'], bins=bins)
+
+transition_matrix = pd.crosstab(pd.Series(strata[:-1], name='Current'),
+                                pd.Series(strata[1:], name='Next'),
+                                normalize='index')
 ```
 
+It looks right: all closes but the last against all closes but the first. But pandas pairs rows by their index, not by their position. Each day is matched with itself, so every state leads only to itself, with probability 1. Fed the six closes above, this code gives 1.0 on the diagonal. Adding `.values` to both slices gives the matrix in the figure.
+
+## The trading rule
+
+**One backtest of MCMCStrategy**
+
+```text
+actors: Notebook | Backtest | Strategy | Simulations
+Notebook -> Backtest: Prices, 10,000 in cash, 0.2 % fees
+Backtest -> Strategy: `init`, once
+Strategy -> Simulations: 1,000 price paths and one state sequence
+Simulations --> Strategy: Both, for the whole period
+== each day
+Backtest -> Strategy: `next`
+Strategy -> Strategy: Is the last simulated state 0?
+Strategy -> Backtest: Buy, or sell at a stop or target
+== end
+Backtest --> Notebook: Statistics and a chart
+```
+
+backtest.ipynb
+
+```text
+"    def init(self):\n",
+"        # Initializing indicators and simulations\n",
+"        self.is_long = False\n",
+"        self.mc_iterations = 1000\n",
+"        self.start_state = 0\n",
+"\n",
+"        self.mc_prices = monte_carlo_simulation(self.data.Close, len(self.data), self.mc_iterations)\n",
+"        self.markov_states = markov_chain_simulation(transition_matrix, self.start_state, len(self.data))\n",
+"\n",
+"    def next(self):\n",
+"        if not self.position:\n",
+"            # Buy condition: Bullish state and EMA(20) above EMA(50)\n",
+"            if self.markov_states[-1] == 0:\n",
+"                self.buy()\n",
+"                self.is_long = True\n",
+"                self.entry_price = self.data.Close[-1]\n",
+"        else:\n",
+"            if self.is_long:\n",
+"                # Dynamic stop-loss and take-profit\n",
+"                stop_loss = self.entry_price * (1 - self.stop_loss_percentage)\n",
+"                take_profit = self.mc_prices[-1, np.random.randint(self.mc_iterations)]\n",
+"\n",
+"                if self.data.Close[-1] <= stop_loss or self.data.Close[-1] >= take_profit:\n",
+"                    self.sell()\n",
+"                    self.is_long = False"
+```
+
+- Lines 1-5: These are the notebook file's own lines, so each one is wrapped in quotes. The rule starts from a state written as the number 0, while states are price ranges.
+- Lines 7-8: Both simulations run once, over the whole period. `self.data.Close` holds every price there, so the paths start from the last one, which a real trader would not know yet.
+- Lines 11-13: The buy test reads the last element of a fixed list. It gives the same answer every day.
+- Lines 19-21: A 5 % stop. The target is a random path's final price, drawn again every day.
+- Lines 23-25: `sell()` with `exclusive_orders` closes the long position and opens a short one that this code never closes.
+
+Because 0 is not one of the price ranges, expect `init` to stop with a `KeyError`. That is how pandas behaves on the six closes above; the notebook itself was not run.
+
+The baseline, `BuyAndHoldStrategy`, buys once and waits. Any rule should be read against it.
+
+## Other experiments in the notebooks
+
+`mcmc.ipynb` adds variants with a rolling volatility and rare large shocks, and ends with a straight line fitted to the price over time. It prints a "model accuracy" that compares the average simulated price with one real price picked by row position, not by the same date, so do not read it as accuracy. `proto.ipynb` is the first attempt on random prices, and `output/MCMCStrategy.html` is a saved chart.
+
+A backtest describes one past. These models ignore news, fees beyond the flat rate, and slippage, and no seed is fixed in the main notebooks, so two runs differ.
+
+## Run it
+
+You need Python, Jupyter and a [Financial Modeling Prep](https://site.financialmodelingprep.com/) key of your own.
+
+```bash
+pip install -r requirements.txt jupyter matplotlib scipy scikit-learn rich
+jupyter notebook backtest.ipynb
+```
+
+I did not run the notebooks. `requirements.txt` lists only part of the imports, and the README's install line writes `panda` for `pandas`. Put your key in the `FMP_API_KEY` line and do not commit it. The notebooks read prices from the web and write charts locally. They place no orders.
 
 

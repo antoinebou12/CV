@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script bc1fcdb08fca3691
+
+00:00:00.500 --> 00:00:01.813
+Un vestiaire pour les fichiers
+
+00:00:03.083 --> 00:00:07.430
+Une application doit souvent accepter un fichier, le garder et le rendre plus tard.
+
+00:00:07.750 --> 00:00:13.256
+Ce service en Kotlin fonctionne comme un vestiaire, avec un cintre pour les fichiers et un registre pour les billets.
+
+00:00:14.526 --> 00:00:19.946
+Vous vous connectez, vous envoyez un fichier, et le service range son contenu dans un espace de stockage.
+
+00:00:20.266 --> 00:00:24.713
+Il note le nom, la taille et l'endroit dans une base de données, puis il vous remet un numéro.
+
+00:00:25.983 --> 00:00:29.209
+Déposez un document, et reprenez-le plus tard avec son numéro.
+
+00:00:29.529 --> 00:00:33.099
+Voyez comment un jeton signé dit qui vous êtes, et ce que votre rôle permet.
+
+00:00:33.419 --> 00:00:36.895
+Le stockage est derrière une interface, et un autre peut le remplacer.
+
+00:00:38.165 --> 00:00:44.166
+Il a aussi appris à piloter Docker et à lancer des commandes à distance. C'est un vestiaire très ambitieux.

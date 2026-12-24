@@ -1,0 +1,17 @@
+left to right direction
+actor "Trader" as t
+folder "Ce dépôt" {
+  file "Fichiers .indicator\ndessinent seulement" as ind
+  file "Fichiers .strategy\ndessinent et ordonnent" as str
+}
+cloud "TradingView" {
+  component "Éditeur Pine" as ed
+  component "Graphique" as chart
+  component "Testeur de stratégie\nliste les opérations simulées" as test
+}
+t --> ind
+t --> str
+ind --> ed
+str --> ed
+ed --> chart
+ed --> test

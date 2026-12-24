@@ -1,68 +1,76 @@
 {
-  "title": "Giving surfaces a memory of contact",
+  "title": "The floor that remembers",
   "lines": [
     {
       "speaker": "A",
-      "text": "Think of a stone step worn smooth in the middle. Nobody painted that wear on. It came from thousands of feet sliding across the same spot. Now, how would a video game or simulation reproduce that?"
+      "text": "Drag a heavy crate across the floor of a video game a hundred times. Then look at the floor. It's still perfect."
     },
     {
       "speaker": "B",
-      "text": "Usually an artist paints the scuffs by hand, I guess."
+      "text": "And in a real warehouse there'd be a groove you could trip on. So why does the game forget?"
     },
     {
       "speaker": "A",
-      "text": "That's the gap Antoine's master's thesis at ÉTS tackles, under the direction of Sheldon Andrews, defended on August 14, 2026. A simulator's contact solver already computes impulses, sliding speed and friction. Then it moves the objects and forgets all that information."
+      "text": "Because of how a physics engine works. For every contact it figures out where two things touch, how fast they slide, how hard friction pulls. Then it moves the objects and throws all of that away."
     },
     {
       "speaker": "B",
-      "text": "So the thesis keeps it."
+      "text": "So the information was there, for a fraction of a second."
     },
     {
       "speaker": "A",
-      "text": "Right. The idea is to give material maps, like color, roughness and normals, a persistent local memory of contact. Mechanical contact feeds the texture, exactly where contact happened."
+      "text": "Right, and that's what Antoine Boucher went after in his master's thesis at ÉTS, in Montréal. He takes those numbers before they disappear and writes them into the surface itself."
     },
     {
       "speaker": "B",
-      "text": "How does it work step by step?"
+      "text": "Into the surface how? He's not carving the 3D model?"
     },
     {
       "speaker": "A",
-      "text": "Sparse contact points are grouped into small local patches and projected into texture atlases. On a GPU grid, the system reconstructs tangential velocity, traction and frictional dissipation. Those fields drive how much sliding distance, dominant direction and wear accumulate, and the maps update progressively, with no remeshing of the model."
+      "text": "No, the shape never changes. He writes into textures, the images wrapped around an object. Think of a notebook glued to the floor. Every time something rubs, the simulation makes a small entry: how far it slid, in which direction, how much energy friction burned."
     },
     {
       "speaker": "B",
-      "text": "Three contributions, I think?"
+      "text": "Couldn't you just draw a line behind the object?"
     },
     {
       "speaker": "A",
-      "text": "Yes. First, a way to accumulate wear locally based on dissipation. Second, an architecture that projects contacts onto atlases and keeps the memory on a fixed mesh. Third, GelSight measurements from a controlled wear bench, used to build the Wear Surface Texture Datasets and compare simulated patterns with measured microgeometry."
+      "text": "You'd get the wrong marks. A box dragged on its edge and a box dragged flat can follow the same path, and they'd scratch very different places. So he compares both shapes at the contact and marks only the area where they really touch."
     },
     {
       "speaker": "B",
-      "text": "And the software?"
+      "text": "Okay, but how do you know the scratches look right?"
     },
     {
       "speaker": "A",
-      "text": "Two codebases. WearPaper holds the thesis sources, the article, the defense slides and the bibliography. TextureFriction is the interactive simulator, built with Qt six and OpenGL, with contact solving, GPU passes and wear atlases running in real time."
+      "text": "You go and make real ones. In the lab, a small machine rubs samples against sandpaper under a known weight. Foam, cardboard, soft wood. Then a sensor with a soft gel presses on the surface to capture its relief. Rub a little more, scan again."
     },
     {
       "speaker": "B",
-      "text": "And do the results hold up?"
+      "text": "So there's a real diary of wear to compare with the simulated one."
     },
     {
       "speaker": "A",
-      "text": "In the tested scenarios, the texels written track cumulative wear more closely than just how far a body traveled, and the contact shape changes the pattern. A cube or a torus on a plane stays within an interactive budget."
+      "text": "Exactly, and that dataset is public. In his tests, the marks followed the accumulated wear more closely than the distance the object had travelled. And a cube sliding on a plane runs at interactive speed."
     },
     {
       "speaker": "B",
-      "text": "Where can people see the measurements?"
+      "text": "Did people see it before the defence?"
     },
     {
       "speaker": "A",
-      "text": "The public dataset is on GitHub as WearSurfacesDatasets. The full write-up has the pipeline diagram and links to the related GraphQuon talk."
+      "text": "He presented it in Toronto in 2025, and his poster took second place in the Optics category at a student research congress in 2026. He defended the thesis that August."
+    },
+    {
+      "speaker": "B",
+      "text": "I'm going to look at my kitchen floor differently tonight."
+    },
+    {
+      "speaker": "A",
+      "text": "Everybody does after this one. The written article has the images: the sliding torus, the contact seen from above and below, and the capture setup in the lab."
     }
   ],
-  "source_hash": "336a7470fe71ad29",
-  "audio_hash": "25b28b43897b13e7",
-  "duration_seconds": 145
+  "audio_hash": "2fd27e63a3fa6e70",
+  "duration_seconds": 143,
+  "source_hash": "31349ffca291a1d5"
 }

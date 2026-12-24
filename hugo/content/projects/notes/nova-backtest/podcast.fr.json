@@ -1,67 +1,60 @@
 {
-  "title": "nova-backtest : des transactions sans boucle",
+  "title": "Poser la question à tout le tableau",
   "lines": [
     {
       "speaker": "A",
-      "text": "Tester une stratégie oblige souvent à parcourir les bougies une par une. nova-backtest fait plus malin : il travaille sur des colonnes entières d’un coup, et trouve quand même exactement où chaque transaction se termine."
+      "text": "Avec le journal de demain, n'importe qui est un génie de la finance."
     },
     {
       "speaker": "B",
-      "text": "Reprenons du début. C’est quoi ?"
+      "text": "Je prends l'abonnement."
     },
     {
       "speaker": "A",
-      "text": "Une bibliothèque Python de backtesting de stratégies de trading crypto, publiée sur PyPI. Elle télécharge les bougies historiques de huit plateformes, dont Binance, Bybit et OKX, applique une stratégie à de nombreuses paires à la fois et produit des statistiques. Ce dépôt est un fork du projet NovaLabs."
+      "text": "Le problème, c'est qu'un programme peut lire ce journal sans le vouloir. On appelle ça le biais d'anticipation, et c'est l'erreur classique quand on rejoue une règle de trading sur d'anciens prix."
     },
     {
       "speaker": "B",
-      "text": "Comment écrit-on une stratégie ?"
+      "text": "C'est ce que fait nova-backtest ?"
     },
     {
       "speaker": "A",
-      "text": "On hérite d’une classe et on remplit trois méthodes sur un tableau de bougies. La première ajoute des indicateurs. La deuxième marque les signaux d’entrée, avec un objectif, un stop et une taille de position. La troisième fixe le signal de sortie."
+      "text": "Rejouer la règle, oui, sur d'anciens cours de cryptomonnaies. La bibliothèque a été écrite par NovaLabs. Antoine en a un fork archivé, où il a ajouté des fichiers de projet. La méthode est la leur."
     },
     {
       "speaker": "B",
-      "text": "Et où est la partie astucieuse ?"
+      "text": "Et comment évite-t-elle de tricher ?"
     },
     {
       "speaker": "A",
-      "text": "Dans la recherche de la sortie. Un signal sur une bougie est exécuté à l’ouverture de la suivante, donc la stratégie ne négocie jamais au prix qui vient de la faire décider. Ensuite, le code repère quand le stop ou l’objectif est touché dans les bougies à venir, et retient la sortie la plus tôt."
+      "text": "Les prix arrivent en bougies, une par pas de temps. Si la règle décide à la fin d'une bougie, la transaction se fait à l'ouverture de la suivante. Jamais au prix qui vient de servir à décider."
     },
     {
       "speaker": "B",
-      "text": "Tu peux dérouler une transaction ?"
+      "text": "Ensuite, on suit chaque transaction pas à pas ?"
     },
     {
       "speaker": "A",
-      "text": "Bien sûr. Disons que la stratégie achète à cent, avec un objectif et un stop à cinq pour cent : l’objectif est à cent cinq et le stop à quatre-vingt-quinze. Deux bougies plus tard, rien ne se passe. À la troisième, le plus haut atteint cent cinq et le plus bas reste au-dessus du stop. La transaction sort à cent cinq, soit un gain de cinq pour cent."
+      "text": "Ce serait la façon évidente. Ici, le code décale une colonne entière et demande à toutes les transactions à la fois : la bougie trois pas plus loin a-t-elle touché votre stop ? Puis quatre pas, puis cinq. Le premier contact l'emporte."
     },
     {
       "speaker": "B",
-      "text": "Et les frais ?"
+      "text": "Et si l'objectif et le stop sont touchés dans la même bougie ?"
     },
     {
       "speaker": "A",
-      "text": "Ils sont facturés à l’entrée et à la sortie, au taux maker de la plateforme. Sur Binance, à zéro virgule zéro deux pour cent, cette transaction coûte environ quatre centièmes sur un nominal de cent, ce qui laisse un résultat proche de quatre virgule neuf six."
+      "text": "Ça compte comme un stop, parce qu'on ne sait pas lequel est arrivé en premier."
     },
     {
       "speaker": "B",
-      "text": "Et quand plusieurs paires travaillent ensemble ?"
+      "text": "Prudent."
     },
     {
       "speaker": "A",
-      "text": "Les transactions de toutes les paires sont fusionnées et triées par heure de sortie. Celles qui dépasseraient le nombre maximal de positions ouvertes sont retirées, parce qu’un vrai compte n’aurait pas pu les prendre."
-    },
-    {
-      "speaker": "B",
-      "text": "Qu’est-ce qui sort à la fin ?"
-    },
-    {
-      "speaker": "A",
-      "text": "Un CSV de statistiques par paire, un JSON de statistiques globales et un graphique Plotly de la courbe de capital. La page écrite a le diagramme complet du flux."
+      "text": "Un contrôle peut aussi cacher le futur, recalculer quelques transactions et vérifier que rien n'a changé. Par contre, le fork ne tourne pas tel quel, et la page explique pourquoi. Un backtest raconte le passé. Ce n'est pas un conseil de placement."
     }
   ],
-  "audio_hash": "2f60cd86b5a0e3df",
-  "duration_seconds": 144
+  "audio_hash": "431c4e79d2df0173",
+  "duration_seconds": 96,
+  "source_hash": "99a734ef84e370bf"
 }

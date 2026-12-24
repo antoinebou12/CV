@@ -1,0 +1,13 @@
+start
+:Draw the rack in CAD;
+:Buy plywood, lumber,
+screws and stain;
+repeat
+  :Drill the round end of a slot;
+  :Saw its two straight sides;
+  :File until nothing catches;
+repeat while (Another slot?) is (yes) not (no)
+:Assemble the panels;
+:Try the real boards;
+:Take them off and stain;
+stop

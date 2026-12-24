@@ -1,0 +1,13 @@
+start
+:The screen asks for a picture;
+if (Is a frame waiting?) then (yes)
+  if (Backlog, or oldest frame due?) then (yes)
+    :Drop the older frames;
+    :Show the newest frame;
+  else (no)
+    :Keep the previous picture;
+  endif
+else (no)
+  :Keep the previous picture;
+endif
+stop

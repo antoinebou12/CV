@@ -1,183 +1,125 @@
 ---
-title: "Mon reverse proxy : séparer provisionnement, configuration et vérifications"
+title: "Deux générations de mon proxy inverse, relues de près"
 date: 2026-10-22T00:00:00-04:00
-lastmod: 2026-11-06T12:00:00-05:00
-description: "Lecture de mon infrastructure Caddy : Terraform pour le VPS et le DNS, Ansible pour la configuration, l’ordre réel d’un déploiement et pourquoi ses contrôles et sa CI ne bloquent encore rien."
-images:
-  - images/featured-fr.png
-image_alt: "Flux de déploiement du proxy inverse : Terraform provisionne le VPS, le pare-feu et le DNS Cloudflare, Ansible exécute ses rôles, le rôle Caddy redémarre puis valide, et les vérifications après déploiement sont seulement informatives"
+lastmod: 2026-12-24T09:00:00-05:00
+description: "De Caddy sur une instance EC2 à dix cents par jour à un VPS géré avec Terraform et Ansible, et ce que j’ai appris en relisant mon propre déploiement."
 translationKey: reverse-proxy-infrastructure
 post_kind: article
-mermaid: true
-tags: ["Caddy", "Terraform", "Ansible", "Cloudflare", "DevOps"]
+topic: platform
+tags:
+  - Caddy
+  - Terraform
+  - Ansible
+  - AWS
+  - CloudWatch
+images:
+  - images/cloudwatch-dashboard.png
+image_alt: "Tableau de bord CloudWatch de mai 2024 : taux d’erreur, requêtes, trafic réseau de l’instance et taille du stockage"
+show_hero: false
+aliases:
+  - /posts/caddy-ec2-cloudwatch-lambda/
 ---
 
-Mon projet de reverse proxy fait tourner Caddy dans Docker sur un VPS DigitalOcean, derrière le DNS Cloudflare. Terraform crée l’infrastructure, Ansible la configure et une série de contrôles examine le service obtenu.
-
-Cet article décrit la configuration telle que je l’ai relue en octobre et novembre 2026. Le code est privé : le schéma et les extraits sont simplifiés et ne contiennent aucun domaine, adresse ou identifiant réel. J’ai lu le code sans lancer de déploiement : les constats ci-dessous portent sur ce que fait le code, pas sur des incidents mesurés.
+Mes sites personnels se trouvent derrière un petit serveur qui fait tourner Caddy. Je l’ai construit deux fois : d’abord à la main sur AWS, avec une chaîne de traitement nocturne pour savoir qui passait, puis sous forme de code, avec Terraform et Ansible. La deuxième version est bien meilleure. Et pourtant, en la relisant, j’ai découvert que ses contrôles arrivaient trop tard pour protéger quoi que ce soit.
 
 <!--more-->
 
-## Deux types de changements
+## Dix cents par jour sur AWS
 
-Le côté Terraform est court et découpé par responsabilité : `versions.tf` fixe les fournisseurs DigitalOcean (`~> 2.0`) et Cloudflare (`~> 4.0`), `digitalocean.tf` déclare un droplet et son pare-feu cloud, `cloudflare.tf` déclare les enregistrements DNS, et `variables.tf` / `outputs.tf` définissent l’interface. Les valeurs par défaut décrivent une machine modeste : Ubuntu 22.04, 1 vCPU et 1 Go de RAM, IPv6 et monitoring activés.
+Au printemps 2024, je voulais un point d’entrée public pour mes sites, et je voulais voir leur trafic sans payer un produit de surveillance. Caddy s’imposait : je l’utilisais déjà pour [mon homelab]({{< ref "/posts/home-networking-evolution/index.fr.md" >}}), et il obtient et renouvelle les certificats HTTPS tout seul.
 
-Le fichier DNS crée quatre enregistrements : domaine principal et entrée générique, chacun en A et en AAAA, passant par le proxy Cloudflare par défaut. Chaque enregistrement utilise `count`, ce qui permet de créer le VPS sans DNS quand aucun jeton ni aucune zone Cloudflare n’est configuré.
+Un proxy inverse est la réception d’un immeuble. Tous les visiteurs arrivent au même comptoir, disent quel site ils cherchent et sont conduits à la bonne porte. Les sites derrière n’ont jamais affaire à la rue, et le chiffrement qui met un cadenas dans le navigateur se gère à un seul endroit.
 
-Ansible gère tout ce qui se passe sur le serveur. Un `justfile` fournit les points d’entrée (`deploy`, `caddy`, `provision`, `validate`, `download-logs`…), et la plupart appellent un seul script, `smart-deploy.sh`, qui décide s’il faut d’abord provisionner.
+Il tournait sur une `t4g.nano`, une des plus petites machines qu’EC2 loue : un demi-gigaoctet de mémoire pour 0,0042 $ US l’heure, soit environ dix cents par jour.
 
-```mermaid
-flowchart TD
-  A[just / smart-deploy.sh ou CI] --> T[Terraform]
-  T --> V[VPS DigitalOcean + cloud-init]
-  T --> D[Enregistrements Cloudflare principal et génériques]
-  T --> O[outputs.json]
-  O --> N[Playbook Ansible]
-  V --> N
-  N --> S[system_setup, CrowdSec]
-  N --> C[Conteneur Caddy]
-  N --> R[Autres enregistrements Cloudflare]
-  C --> U[Applications en amont]
-  C --> L[Journaux d’accès JSON]
+![Page de lancement EC2 avec Amazon Linux 2023 sur Arm et le type d’instance t4g.nano sélectionné](images/ec2-launch.png "Le serveur au complet, tel que commandé en mai 2024.")
+
+Caddy écrivait ses journaux d’accès en JSON, un fichier par site. Chaque nuit, un script Python envoyait ces fichiers à CloudWatch. Un flux Step Functions exécutait ensuite deux fonctions Lambda à la suite : la première cherchait dans les journaux de la journée les adresses des visiteurs, la seconde trouvait à peu près où chacune se situait. Le résultat aboutissait sur un tableau de bord, à côté du nombre de requêtes et des taux d’erreur.
+
+![Tableau de bord CloudWatch avec quatre panneaux : taux d’erreur et requêtes, trafic réseau de l’instance, un panneau grisé et la taille du stockage](images/cloudwatch-dashboard.png "Une semaine de trafic en mai 2024. J’ai grisé le panneau qui listait les adresses des visiteurs.")
+
+## Une requête qui répondait toujours un
+
+Un des chiffres était faux depuis le début. Je voulais savoir qui passait et à quelle fréquence, et voici ma requête :
+
+```sql
+fields @message
+| parse @message /"remote_ip": "(?<remote_ip>[^"]+)"/
+| stats count_distinct(remote_ip) as unique_ip by remote_ip
+| sort unique_ip desc
 ```
 
-Les flèches représentent des responsabilités, pas la garantie que chaque commande suit le même parcours.
+Chaque ligne affichait 1. La requête regroupe les lignes par adresse, puis compte combien d’adresses différentes contient chaque groupe. La réponse ne peut être qu’une. Ce que je voulais, c’était le nombre de requêtes par adresse :
 
-### Le passage de relais entre Terraform et Ansible
-
-Terraform écrit ses sorties dans `outputs.json`, que le playbook lit dans une pré-tâche. Une sortie n’existe que pour trancher la question de la responsabilité du DNS :
-
-```hcl
-output "terraform_managed_dns" {
-  description = "Flag indicating DNS is managed by Terraform (for Ansible to skip apex/wildcard)"
-  value       = length(cloudflare_record.apex) > 0
-}
+```sql
+fields @message
+| parse @message /"remote_ip":\s*"(?<remote_ip>[^"]+)"/
+| stats count(*) as requests by remote_ip
+| sort requests desc
 ```
 
-Quand l’indicateur est vrai, le rôle `cloudflare_dns` vérifie seulement que les enregistrements principal et générique existent, sans y toucher. Quand il est faux, Ansible les gère lui-même. L’idée est la bonne : un seul responsable par enregistrement, et ce responsable est explicite.
+Un cas minuscule le montre. Le visiteur A a fait trois requêtes, et le visiteur B en a fait deux.
 
-Deux détails l’affaiblissent. D’abord, le mode de réinitialisation de `smart-deploy.sh` est un troisième acteur. Avec `--reset`, il supprime les droplets et le pare-feu par leur nom via l’API DigitalOcean, supprime les enregistrements principal et génériques via l’API Cloudflare, puis exécute `terraform state rm` sur les ressources correspondantes avant de tout réappliquer. Or `just setup`, que le README présente comme la première commande à lancer, est un alias de `--reset --force` : il détruit et recrée le serveur sans rien demander. Ensuite, les enregistrements AAAA portent `ignore_changes = [content]`, contrairement aux A. Si le droplet est remplacé hors du mode de réinitialisation, Terraform met à jour les adresses IPv4 mais garde l’ancienne adresse IPv6.
+| Visiteur | Première requête | Deuxième requête |
+| --- | --- | --- |
+| A | 1 | 3 |
+| B | 1 | 2 |
 
-## L’ordre réel d’un déploiement
+Les totaux avaient un deuxième problème, une étape plus tôt. Mon script nocturne relisait chaque fichier depuis le début. Une ligne encore présente dans le fichier courant était donc renvoyée la nuit suivante, et comptée deux fois. Il fallait qu’il se souvienne de l’endroit où il s’était arrêté, ou qu’il n’envoie que les fichiers que Caddy avait fini d’écrire.
 
-Le playbook exécute ses pré-tâches (charger l’environnement, lire les sorties Terraform, régénérer l’inventaire, provisionner si demandé), puis ces rôles dans l’ordre :
+Aucune de ces erreurs n’a produit de message. La chaîne roulait, le tableau de bord se remplissait et les graphiques avaient l’air raisonnables. La protection la moins chère que je connaisse, c’est d’essayer un nouveau graphique sur un cas dont on connaît déjà la réponse.
 
-1. `system_setup` : paquets, vérification de Docker, UFW, fail2ban, zsh, chrony.
-2. `wireguard`, seulement si `WIREGUARD_ENABLED` est défini. Il écrit la configuration et active le routage IP ; il ne génère pas de clés et ne démarre pas le tunnel.
-3. `crowdsec` : le moteur CrowdSec dans un conteneur, plus le paquet du bouncer pare-feu iptables. Caddy reçoit son propre bouncer plus tard, dans le rôle Caddy.
-4. `caddy`.
-5. `umami`, seulement si `UMAMI_ENABLED` est défini.
-6. `cloudflare_dns`, selon l’indicateur de responsabilité ci-dessus.
+## Un serveur que je peux reconstruire
 
-Dans le rôle Caddy, l’ordre compte plus que la liste des fonctionnalités :
+La machine AWS avait été configurée à coups de commandes tapées dessus. Si elle était morte, je l’aurais remontée à partir de mes notes. La deuxième génération règle ce problème. Terraform crée un petit VPS et ses enregistrements DNS, Ansible installe et configure tout ce qui se trouve dessus, et Caddy tourne dans un conteneur.
 
-1. Sauvegarder le Caddyfile actuel avec un suffixe horodaté et garder les cinq plus récents (configurable, jamais moins d’un).
-2. Créer la clé du bouncer CrowdSec, s’il est activé.
-3. Générer le nouveau Caddyfile **directement à son emplacement de production**, écrire le fichier compose, construire l’image personnalisée (sur le VPS, ou en local puis envoyée en archive tar), lancer `docker compose down`, puis `up -d`, attendre le port d’administration, puis `docker compose restart`.
-4. Valider : vérifier avec `caddy list-modules` que l’image contient les modules attendus, puis exécuter `caddy validate` sur le fichier déployé dans cette même image.
-5. Collecter les métriques du déploiement dans un `block` dont le `rescue` lance le retour arrière.
+Un enregistrement DNS est la ligne de l’annuaire d’Internet qui relie un nom à un serveur. Les deux outils lisent une description écrite de ce qui doit exister et mettent la machine en accord avec elle. Les fichiers restent sous gestion de versions : je vois ce qui a changé et je peux les relancer sur un serveur vide.
 
-L’étape 4 est un bon contrôle placé au mauvais endroit. Valider avec la vraie image détecte des erreurs qu’un `caddy:latest` standard ne peut pas voir, puisque le Caddyfile utilise des directives de modules (bouncer CrowdSec, DNS Cloudflare, géolocalisation MaxMind) compilés avec `xcaddy`. Mais au moment où elle s’exécute, le nouveau fichier est déjà en production et le conteneur a déjà redémarré dessus. Et comme la validation se trouve hors du `block`, un `caddy validate` en échec arrête le playbook sans déclencher le retour arrière.
+Partager le travail entre deux outils soulève une question qu’on oublie facilement : quand les deux peuvent modifier le même enregistrement DNS, à qui appartient-il ? Si aucun ne connaît l’existence de l’autre, chaque déploiement peut défaire le précédent. Chez moi, Terraform publie un indicateur disant qu’il gère les enregistrements principaux ; Ansible le lit et n’y touche pas. C’est un tout petit bout de code, et il règle la question : chaque enregistrement a un seul propriétaire, et c’est écrit.
 
-Les vérifications de structure que je décrivais dans la première version de cet article (chaque point d’accès doit avoir un nom d’hôte et une destination, une redirection ou des entrées génériques, et les fournisseurs TLS référencés doivent exister) ne s’exécutent que dans le mode optionnel « points d’accès programmatiques » du gabarit, désactivé par défaut. Dans le mode par défaut, `caddy validate` est le seul vrai contrôle.
+J’ai aussi abandonné la chaîne nocturne. Une commande télécharge les journaux quand je suis curieux, et un script Python en fait un rapport PDF avec les codes de réponse, les temps de réponse et le trafic par heure. Pour un serveur personnel, ça suffit.
 
-Redémarrer le conteneur est aussi plus lourd que nécessaire. `down` puis `up` coupe toutes les connexions à chaque déploiement. Caddy peut appliquer une nouvelle configuration à chaud via son API d’administration ou `caddy reload`, et il la rejette sans toucher à la configuration en cours si elle ne se charge pas.
+## Vérifier le fichier une fois en ligne
 
-L’ordre que je veux à la place : générer dans un chemin temporaire, valider avec la vraie image, puis mettre le fichier en place et recharger. Une validation en échec doit laisser le service en cours intact.
+À l’automne 2026, j’ai relu tout le dépôt, étape par étape, dans l’ordre où un déploiement s’exécute réellement. Le code est privé : je décris donc la séquence et je laisse les détails de côté.
 
-## Des motifs de Caddyfile à garder
+Un déploiement sauvegardait la configuration en place, écrivait la nouvelle par-dessus, redémarrait Caddy, puis validait le fichier. La validation elle-même était bonne : elle utilisait la même version sur mesure de Caddy que la production, extensions comprises, et attrapait donc des erreurs qu’une image standard aurait laissées passer. Elle arrivait simplement en dernier. Au moment où elle pouvait se plaindre, le fichier brisé était déjà en ligne.
 
-Le gabarit est construit à partir de snippets que chaque site importe :
+La sauvegarde avait un défaut semblable. La restauration automatique ne couvrait que les dernières étapes du déploiement, alors qu’une mauvaise configuration échoue plus tôt. La copie existait, mais il aurait fallu la remettre en place à la main.
 
-- `log_site` : un fichier de journal JSON par site, rotation à 10 Mo, cinq fichiers conservés pendant sept jours.
-- `security_headers` et `common_site` : HSTS, `nosniff`, `X-Frame-Options`, une `Permissions-Policy` restrictive, en-tête `Server` retiré, compression zstd/gzip.
-- `block_scanners` : répondre 404 pour `.env`, `.git`, les chemins WordPress ou de type `phpinfo` et tout ce qui se termine par `.php`, avant que la requête n’atteigne une application.
-- `reverse_proxy_secure` : délai de connexion de 5 s, délai de 10 s pour les en-têtes de réponse, au plus 10 connexions par hôte en amont, et identifiants de trace transmis en en-têtes.
-- Un blocage géographique optionnel avec la base MaxMind GeoLite2, protégé par la vérification des modules mentionnée plus haut.
-
-L’API d’administration écoute sur l’interface de bouclage du conteneur. Les métriques et les fichiers de journaux ne sont accessibles que par des blocs de site dédiés qui refusent tout client absent d’une liste `remote_ip` autorisée.
-
-Plusieurs noms d’hôte servent des projets GitHub Pages statiques. Il faut alors réécrire le chemin et corriger deux en-têtes, car GitHub Pages aiguille selon l’en-tête `Host` et ses redirections pointent vers l’adresse `github.io` :
-
-```caddyfile
-(ghpages_site) {
-	@root path /
-	rewrite @root {args[1]}/{args[2]}
-
-	@notprefix not path {args[1]}*
-	rewrite @notprefix {args[1]}{path}
-
-	reverse_proxy https://<user>.github.io {
-		header_up Host <user>.github.io
-		header_down Location (https?://<user>\.github\.io) https://{args[0]}
-	}
-}
-```
-
-On l’utilise ainsi : `import ghpages_site example.com /project index.html`. Les blocs de site de mon gabarit répètent encore cette logique au lieu d’importer le snippet ; une correction à un endroit n’atteint donc pas encore les autres.
-
-Un commentaire du gabarit est faux. Il affirme que la vraie adresse du client est « automatiquement extraite » de l’en-tête `CF-Connecting-IP` de Cloudflare. Caddy ne fait confiance à aucun en-tête de transfert tant que le serveur ne déclare pas de `trusted_proxies` (et, pour cet en-tête, `client_ip_headers CF-Connecting-IP`). Rien dans les options globales ne le fait, et les enregistrements Cloudflare passent par le proxy par défaut. Donc `{remote_ip}`, la valeur `X-Forwarded-For` envoyée en amont et l’adresse inscrite dans les journaux désignent un serveur de bordure Cloudflare, pas le visiteur. Tout ce qui raisonne ensuite sur les adresses des clients, y compris le rapport de journaux plus bas, hérite de ce problème.
-
-## Docker, le pare-feu et des listes de ports qui divergent
-
-Cloud-init installe Docker, un fichier d’échange dimensionné selon la RAM, UFW et fail2ban. Il installe aussi une petite unité systemd pour un problème facile à manquer : les ports publiés par Docker contournent UFW. Docker réécrit la destination des paquets entrants vers le conteneur et les fait suivre, si bien qu’ils ne passent jamais par les règles d’entrée d’UFW. La solution consiste à filtrer dans la chaîne `DOCKER-USER`, que Docker réserve à cet usage. En version simplifiée :
+Le bon ordre tient en quelques lignes (simplifiées ici) :
 
 ```bash
-# Published container ports bypass UFW, so filter them in DOCKER-USER
-iptables -I DOCKER-USER 1 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
-for p in 80 443; do
-  iptables -I DOCKER-USER 2 -i "$EXT_IF" -p tcp \
-    -m conntrack --ctorigdstport "$p" -j ACCEPT
-done
-iptables -A DOCKER-USER -i "$EXT_IF" -j DROP
+# 1. Écrire la nouvelle configuration à côté de celle en ligne
+render_template > Caddyfile.new
+# 2. La valider avec l'image qui va vraiment l'exécuter
+caddy validate --config Caddyfile.new --adapter caddyfile
+# 3. Seulement ensuite, remplacer le fichier et recharger sans redémarrer
+mv Caddyfile.new Caddyfile && caddy reload
 ```
 
-Le vrai script vérifie chaque règle avec `iptables -C` avant de l’insérer, ce qui permet de le relancer sans risque, et une unité « oneshot » ordonnée après `docker.service` le réapplique au démarrage.
+Si la deuxième étape échoue, il ne s’est encore rien passé, et les sites restent en ligne avec l’ancienne configuration. Le rechargement compte aussi. Un redémarrage coupe toutes les connexions ouvertes, tandis que `caddy reload` change la configuration sur place et refuse celle qu’il n’arrive pas à charger.
 
-La faiblesse, c’est que la liste des ports ouverts vit maintenant à cinq endroits : le pare-feu DigitalOcean, UFW dans cloud-init, UFW dans le rôle `system_setup`, la liste `DOCKER-USER` et la section `ports:` du fichier compose. Ces listes divergent déjà. Par exemple, le fichier compose publie UDP 443 pour HTTP/3, mais le pare-feu cloud et les règles `DOCKER-USER` n’admettent que TCP : HTTP/3 ne peut donc jamais atteindre Caddy. Une seule variable reprise aux cinq endroits éliminerait ce type d’erreur.
+## Une intégration continue toujours verte
 
-## Une réponse ne prouve pas que l’application fonctionne
+L’intégration continue semblait complète. À chaque push, elle vérifiait la syntaxe Ansible, lançait l’analyseur statique et validait les fichiers Terraform. Le badge était toujours vert.
 
-Il existe un `health_checks.yml` avec des diagnostics du conteneur, de l’API d’administration, des accès HTTP et HTTPS, des métriques et des certificats, ainsi qu’un `logging_setup.yml` qui vérifie les permissions des journaux et l’espace disque. Aucun des deux n’est inclus par le rôle ni par le playbook. La présence d’un fichier de tâches dans un dépôt ne prouve pas qu’un déploiement l’a exécuté.
+Il ne pouvait pas être autre chose. Chaque étape portait cette ligne :
 
-Même exécutés, ils ne bloqueraient rien. La plupart des tâches utilisent `failed_when: false`, et les requêtes HTTP et HTTPS acceptent 404, 502 et 503 en plus des codes 2xx et de redirection. Ces réponses montrent que le proxy est joignable, pas qu’une application fonctionne pour ses utilisateurs.
+```yaml
+continue-on-error: true
+```
 
-Ce qui s’exécute réellement, c’est le résumé des `post_tasks` du playbook. Il vérifie l’état du conteneur, les points `/config/` et `/metrics` de l’API d’administration, la présence d’un service à l’écoute sur les ports 80 et 443 (avec un avertissement : sinon, Cloudflare répondra par une erreur 525) et les dernières lignes du journal du conteneur qui parlent de TLS. Tout cela est informatif. Deux détails expliquent pourquoi ce résumé aide souvent peu :
+C’est un réglage courant quand on ajoute un analyseur à un vieux projet et qu’on ne veut pas être bloqué par cent avertissements le premier jour. L’erreur, c’est d’oublier de l’enlever. À partir de là, le badge vert dit que les étapes ont été exécutées, et rien de ce qu’elles ont trouvé.
 
-- Le `block` final du rôle écrase le fait `deployment_metrics` rempli par les tâches du conteneur et remet `reload_successful`, `health_check_passed` et `metrics_accessible` à `null`. Le résumé se rabat donc sur ses propres requêtes.
-- Ces requêtes appellent l’API d’administration sur l’interface de bouclage de l’hôte. Or l’API écoute sur celle du conteneur, et Docker fait suivre un port publié vers l’interface réseau du conteneur, pas vers son interface de bouclage. Tel quel, je m’attends à ce que ces requêtes échouent même quand Caddy fonctionne. Je ne l’ai pas vérifié sur le serveur.
+Les contrôles de santé avaient le même optimisme. Ils étaient écrits pour informer, jamais pour arrêter un déploiement, et presque n’importe quelle réponse HTTP leur convenait. Une page d’erreur du proxy prouve que le proxy est debout. Elle ne dit pas si l’application derrière fonctionne. Un contrôle utile demande à une page importante un code et une phrase que je sais devoir y trouver, et arrête tout quand la réponse est mauvaise.
 
-Une condition de validation utile attend une réponse précise de chaque application importante (un code et une chaîne connue, par exemple), et son échec doit arrêter le déploiement.
+## L’ordre dans lequel je le construirais
 
-## Une CI qui ne peut pas échouer
+Les deux générations ont échoué de la même façon. En 2024, un tableau de bord affichait des chiffres que personne n’avait testés ; en 2026, un feu vert que personne n’avait testé non plus. Les deux fois, j’avais construit l’outil qui rapporte avant de m’assurer qu’il pouvait rapporter une mauvaise nouvelle.
 
-Le workflow de CI exécute la vérification syntaxique Ansible, `ansible-lint`, `terraform fmt`, `terraform validate` et `just --list` à chaque push et pull request vers `main` et `develop`. Chaque étape porte `continue-on-error: true` : le workflow est vert quoi qu’il arrive. Son étape Caddyfile, comme le script local `validate.sh`, cherche un Caddyfile statique qui n’existe plus depuis que la configuration est devenue un gabarit Jinja, et `validate.sh` validerait avec l’image `caddy:latest` standard, sans les modules.
+Je commencerais donc par la panne. Briser la configuration exprès, la pousser, et regarder si quelque chose vire au rouge. Valider avant de remplacer, laisser la restauration couvrir toutes les étapes, et donner à chaque site important un contrôle qui a le droit de bloquer. Rien de tout ça ne se voit un jour normal ; il faut donc l’essayer un jour où je brise les choses volontairement.
 
-Pendant ce temps, le workflow de déploiement se lance à chaque push sur `main` qui touche le playbook ou un rôle. En pratique, le seul contrôle entre un commit et la production est l’étape `caddy validate` sur le serveur, qui s’exécute une fois la nouvelle configuration déjà en place.
+{{< diagram "article-deploy" "L’ordre que je veux. Peu importe le chemin, les sites finissent sur une configuration qui fonctionne." >}}
 
-## Une sauvegarde ne garantit pas le retour arrière
-
-Les tâches de retour arrière prennent la sauvegarde enregistrée au début de l’exécution, ou à défaut le `Caddyfile.backup.*` le plus récent, la recopient, redémarrent le conteneur, puis font échouer le playbook explicitement. J’apprécie ce dernier point : un retour arrière qui annoncerait un succès masquerait l’échec d’origine.
-
-La limite, c’est la couverture. Le `rescue` ne protège que le bloc final de métriques. Un échec dans les tâches du conteneur ou dans la validation, là où une mauvaise configuration se manifesterait vraiment, termine le playbook sans rien restaurer. La sauvegarde existe, mais la restauration reste manuelle.
-
-## Journaux : télécharger, puis analyser
-
-La configuration n’envoie pas les journaux vers un service hébergé. `just download-logs` lance un petit playbook qui copie le dossier des journaux de Caddy et la sortie du conteneur dans un dossier temporaire du VPS, en fait une archive zip, la télécharge, puis fait le ménage. `just analyze-logs` exécute ensuite un script Python qui lit les journaux d’accès JSON et produit un PDF avec ReportLab : codes de statut, catégories d’agents utilisateurs, percentiles de latence, trafic par heure, requêtes suspectes et une liste de recommandations.
-
-C’est une vue manuelle et après coup, ce qui convient à un proxy personnel. Une version antérieure de ce montage envoyait plutôt les journaux chaque nuit vers CloudWatch ; je l’ai décrite dans [Caddy, EC2, CloudWatch, Step Functions et Lambda]({{< ref "/posts/caddy-ec2-cloudwatch-lambda/index.fr.md" >}}). À cause du problème de proxys de confiance décrit plus haut, les sections du rapport consacrées aux adresses IP décrivent pour l’instant Cloudflare plus que les visiteurs.
-
-## Ce que je changerais en premier
-
-Par ordre de valeur pour l’effort :
-
-1. Valider une copie générée avec la vraie image avant qu’elle remplace le fichier en production, puis recharger au lieu de `down`/`up`.
-2. Placer la validation et les tâches du conteneur dans le `block` pour que le retour arrière les couvre.
-3. Déclarer les plages de Cloudflare dans `trusted_proxies` et lire `CF-Connecting-IP`.
-4. Faire échouer la CI sur de vraies erreurs et la pointer vers le gabarit.
-5. Ajouter un contrôle applicatif par site important, sans `failed_when: false`.
-6. Renommer `just setup` ou l’arrêter avant de détruire un serveur existant, et générer les listes de ports à partir d’une seule variable.
-
-Rien de tout cela n’est encore fait. Cette lecture montre seulement où en est le code actuel.
-
-*Sources : README du dépôt privé, `justfile`, script de déploiement, fichiers Terraform, playbook, rôle Caddy (tâches de sauvegarde, de conteneur, de validation, de diagnostic, de journalisation et de retour arrière, gabarits Caddyfile et compose, Dockerfile), rôles système, CrowdSec et WireGuard, scripts de téléchargement et d’analyse des journaux, et workflows GitHub Actions. Les configurations opérationnelles et les secrets sont exclus.*
+Une version antérieure de la partie AWS est parue en anglais sur [Medium](https://medium.com/@antoine.boucher012/making-caddy-aws-ec2-cloudwatch-step-functions-and-lambda-work-together-creating-a-cheap-and-990fd0d9427d).

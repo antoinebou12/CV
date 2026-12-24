@@ -1,68 +1,72 @@
 {
-  "title": "Scanner un appartement avec un iPhone",
+  "title": "Numériser mon appartement avec un iPhone et Rhino",
   "lines": [
     {
       "speaker": "A",
-      "text": "Est-ce que ce bureau va passer ? Avant d'acheter des meubles, Antoine et son foyer ont répondu à la question en parcourant leur appartement avec un iPhone."
+      "text": "Vous est-il déjà arrivé de vous tenir dans une pièce, les bras écartés, pour savoir si un divan rentrerait ?"
     },
     {
       "speaker": "B",
-      "text": "Avec un téléphone ? Pas un mètre ruban ?"
+      "text": "À chaque déménagement. Ce n'est jamais précis, et j'ai toujours l'air ridicule."
     },
     {
       "speaker": "A",
-      "text": "Les deux, en fait. En janvier 2024, ils ont utilisé Rhino sur iPhone avec le LiDAR, le capteur de profondeur des iPhone récents. Il capture la profondeur très vite, et Rhino en fait une forme 3D qu'on peut faire pivoter sur le téléphone et mesurer grossièrement."
+      "text": "Alors, janvier 2024. Il cherche comment aménager son appartement et, au lieu de deviner, il en fait le tour avec un iPhone. À la fin de la soirée, il a un modèle 3D de tout le logement sur son téléphone."
     },
     {
       "speaker": "B",
-      "text": "Donc c'est comme une esquisse 3D rapide de l'appartement."
+      "text": "Juste en marchant ?"
     },
     {
       "speaker": "A",
-      "text": "C'est une bonne façon de le voir. Pas pour des plans de permis, mais pour ce qu'Antoine appelle une confiance relative : la largeur du couloir, la profondeur du placard, la faisabilité d'un grand mur pour la télé."
+      "text": "Juste en marchant. Les iPhone récents ont un capteur, le LiDAR, qui mesure la profondeur. Une application appelée iRhino s'en sert, avec un logiciel d'Apple, pour chercher les murs, les portes, les fenêtres et les meubles."
     },
     {
       "speaker": "B",
-      "text": "Comment scanne-t-on une pièce ?"
+      "text": "Donc ce n'est pas une de ces numérisations qui ont l'air d'avoir fondu."
     },
     {
       "speaker": "A",
-      "text": "Pièce par pièce, en marchant lentement pendant que le maillage se met à jour. Pas de trépied, pas de matériel pro. Dans le salon, le plus grand volume, ils s'arrêtaient dans les coins pour que la caméra de profondeur voie les deux murs. Ils ont vérifié le mur de la télé au mètre ruban ensuite, et l'écart était de quelques centimètres."
+      "text": "Non, et c'est là que c'est bien pensé. Elle dessine des formes simples. Un divan devient une boîte de couleur d'à peu près la bonne taille, et la longueur des murs est déjà inscrite sur le modèle."
     },
     {
       "speaker": "B",
-      "text": "Et les espaces étroits ?"
+      "text": "C'est précis à quel point ? On commanderait un comptoir de cuisine avec ça ?"
     },
     {
       "speaker": "A",
-      "text": "Dans le couloir, Antoine l'a parcouru à l'aller et au retour, en refermant la boucle à la porte d'entrée. Le placard, c'était surtout pour la profondeur, pour voir si une étagère profonde passerait. Dans la chambre, ils ont laissé les meubles en place exprès, puisque le but était de vérifier les passages."
+      "text": "Pas du tout. L'application met un petit signe « environ » devant chaque nombre, avec un seul chiffre après la virgule, en mètres. Pensez par bonds de dix centimètres."
     },
     {
       "speaker": "B",
-      "text": "Comment sait-on que le scan est bon ?"
+      "text": "Ce qui suffit pour « est-ce que je peux encore passer à côté de la table »."
     },
     {
       "speaker": "A",
-      "text": "Le maillage en direct sert de contrôle qualité. Si on voit des trous gris, on repasse à cet endroit avant d'exporter. Ensuite, dans Rhino, on peut faire pivoter la capture et vérifier si deux murs sont vraiment parallèles, ce qui est plus rapide que d'envoyer un maillage brut au bureau pour une simple question d'aménagement."
+      "text": "Exactement. Pour un divan ou une longue étagère, c'est tout ce qu'il faut. Pour un comptoir, on sort le ruban à mesurer."
     },
     {
       "speaker": "B",
-      "text": "Et ça a payé ?"
+      "text": "Et une fois qu'on a le modèle, on en fait quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Un LiDAR à la main plus une appli de modélisation ciblée, c'était assez pour explorer un aménagement tôt. Si le scan aide pour un seul achat de meuble, il a déjà rentabilisé l'heure passée."
+      "text": "On peut dessiner dessus. Dans le sien, il y a une porte encerclée en rouge, avec le mot et une grosse croix. Tous ceux qui regardent savent de quel coin on parle."
     },
     {
       "speaker": "B",
-      "text": "C'est la même habitude que son rack de skate en CAO ou son pipeline de figurines : modéliser avant d'acheter ou de couper."
+      "text": "C'est mieux que de le décrire de mémoire. « Non, l'autre porte. L'autre autre porte. »"
     },
     {
       "speaker": "A",
-      "text": "Exactement. L'article montre des captures du scan."
+      "text": "Ce qu'il aime, c'est ce que le modèle laisse de côté. Pas de textures, pas de désordre. On voit les tailles et les espaces, et c'est justement ce qu'on est en train de décider."
+    },
+    {
+      "speaker": "B",
+      "text": "Donc on numérise la pièce, et ensuite on discute des meubles. Les images sont dans l'article, boîtes de couleur comprises."
     }
   ],
-  "source_hash": "8633dd4a974a29a6",
-  "audio_hash": "28ed43f7f46b87f8",
-  "duration_seconds": 138
+  "audio_hash": "d154615e05de9f23",
+  "duration_seconds": 132,
+  "source_hash": "665e93f1a9e64358"
 }

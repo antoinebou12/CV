@@ -1,67 +1,60 @@
 {
-  "title": "nova-backtest: trades without a loop",
+  "title": "Asking the whole table at once",
   "lines": [
     {
       "speaker": "A",
-      "text": "Backtesting a strategy usually means walking through candles one at a time. nova-backtest does something smarter: it works on whole columns of data at once, and still finds exactly where each trade ends."
+      "text": "\"If I had followed this rule last year, what would have happened?\" That question has a name. It's a backtest."
     },
     {
       "speaker": "B",
-      "text": "Start from the top. What is it?"
+      "text": "And the usual answer is that I'd be rich?"
     },
     {
       "speaker": "A",
-      "text": "A Python library for backtesting crypto trading strategies, published on PyPI. It downloads historical candles from eight exchanges, including Binance, Bybit and OKX, runs a strategy over many pairs at once and reports statistics. This repository is a fork of the NovaLabs project."
+      "text": "The usual danger is cheating without noticing. nova-backtest is a Python library that replays a trading rule on old crypto prices. It was written by NovaLabs. Antoine has an archived fork, where he added project files. The method is theirs."
     },
     {
       "speaker": "B",
-      "text": "How do you write a strategy?"
+      "text": "How would I cheat by accident?"
     },
     {
       "speaker": "A",
-      "text": "You subclass one class and fill three methods on a table of candles. The first adds indicators. The second marks entry signals, with a take profit, a stop loss and a position size. The third sets the exit signal."
+      "text": "By reading the future. Prices come as candles, one per step of time. If your rule decides when a candle closes, it can't also trade at that same closing price. So here the trade happens at the opening of the next candle."
     },
     {
       "speaker": "B",
-      "text": "And where's the clever part?"
+      "text": "Then you follow each trade until it ends."
     },
     {
       "speaker": "A",
-      "text": "In how it finds the exit. A signal on one candle is filled at the next candle's open, so the strategy can't trade on a price it just used to decide. Then, for each candle ahead, the code builds a column saying when the stop or the target was touched, and takes the earliest exit among the stop, the target, a maximum holding time and an exit signal."
+      "text": "You could, one candle at a time. The library asks the whole table at once instead. It shifts a column by three rows and asks every trade together: did the candle three steps later touch your stop?"
     },
     {
       "speaker": "B",
-      "text": "Can you walk through a trade?"
+      "text": "Then again for four steps, five steps..."
     },
     {
       "speaker": "A",
-      "text": "Sure. Say the strategy buys at one hundred with a five percent target and stop, so the target is one oh five and the stop ninety-five. Two candles later nothing happens. On the third, the high reaches one oh five and the low stays above the stop. The trade exits at one oh five, a plus five percent move."
+      "text": "Up to the holding limit, and the earliest hit wins. If the stop and the target are touched in the same candle, it counts as a stop, because nobody knows which came first."
     },
     {
       "speaker": "B",
-      "text": "What about fees?"
+      "text": "Pessimistic. I like it."
     },
     {
       "speaker": "A",
-      "text": "They're charged on the way in and on the way out, at the exchange's maker rate. On Binance, at point oh two percent, that trade costs about four hundredths on a notional of a hundred, leaving a profit near four point nine six."
+      "text": "There's also a check that hides the future, recomputes a few trades, and makes sure nothing changed."
     },
     {
       "speaker": "B",
-      "text": "And with many pairs trading together?"
+      "text": "Can I install it?"
     },
     {
       "speaker": "A",
-      "text": "The trades from every pair are merged and sorted by exit time, and anything that would open beyond the maximum number of positions is dropped, because a real account couldn't have taken it. Each position gets a share of the bankroll based on leverage."
-    },
-    {
-      "speaker": "B",
-      "text": "What comes out at the end?"
-    },
-    {
-      "speaker": "A",
-      "text": "A CSV of per-pair statistics, a JSON file of overall statistics and a Plotly equity graph. The written page has the full flow diagram and the code's formulas."
+      "text": "Not easily. The page explains why the fork doesn't run as is. Read it for the ideas, and remember a backtest describes the past. It isn't investment advice."
     }
   ],
-  "audio_hash": "45685d34db550fbb",
-  "duration_seconds": 141
+  "audio_hash": "f58702cf63211a88",
+  "duration_seconds": 93,
+  "source_hash": "2274083868195c31"
 }

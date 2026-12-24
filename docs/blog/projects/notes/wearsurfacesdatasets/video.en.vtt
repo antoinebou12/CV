@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script cd7437b614d68a49
+
+00:00:00.500 --> 00:00:02.831
+Real surfaces, scanned as they wear out
+
+00:00:04.101 --> 00:00:09.299
+Does your simulated wear look right? It is hard to tell without a real worn surface beside it.
+
+00:00:09.619 --> 00:00:15.441
+This public dataset follows cardboard, foam, wood and plastic as they are rubbed, scan after scan.
+
+00:00:16.711 --> 00:00:21.948
+Samples are rubbed under a known load, and a sensor records their relief at each step.
+
+00:00:22.268 --> 00:00:30.120
+Those scans become height and normal maps, stored by material, grit, load and distance, and a viewer opens them in your browser.
+
+00:00:31.390 --> 00:00:36.682
+Drag a slider and watch cardboard change over 2400 millimetres of rubbing.
+
+00:00:37.002 --> 00:00:40.316
+Compare the wear you calculated with the wear that was measured.
+
+00:00:40.636 --> 00:00:45.395
+Align a whole sequence, so each point stays in place from one scan to the next.
+
+00:00:46.665 --> 00:00:50.504
+Yes, someone sanded cardboard very methodically so you would not have to.

@@ -1,156 +1,176 @@
-# Dimension : Du stockage matriciel à la scène affichée
+# Dimension : un espace de travail graphique et physique en Rust
 
-> Dimension est mon espace de travail Rust pour les mathématiques et l’infographie. mathlib fournit les outils numériques; render les utilise pour les…
+> Un projet Rust pour apprendre l'infographie à partir de la matrice : algèbre linéaire, rendu, cinématique et physique à essayer dans le navigateur.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/dimension/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/dimension/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/Dimension
-- Licence: MIT
-- Révision inspectée: 5281d0932aa99ea0d2c43e64c388b9256c75b126
+- Créé: 2026-02-02. Dernière activité: 2026-12-20
+- Commits : 15. Étoiles : 0. Licence : MIT
+- Langages : Rust 64%, JavaScript 32%, HTML 3%
 
-## Résumé
 
-Dimension est mon espace de travail Rust pour les mathématiques et l’infographie. mathlib fournit les outils numériques; render les utilise pour les transformations et les caméras côté CPU avant de soumettre le travail graphique à wgpu.
 
-**Pourquoi il existe:** Pipeline graphique wgpu haute performance et moteur d'algèbre linéaire implémentés en Rust à partir des fondamentaux.
+## Pourquoi ce projet
 
-**Cas d’usage:** Rendu 3D de cartes de relief accéléré matériellement, transformations spatiales et apprentissage de l'infographie.
+Un programme graphique s'appuie sur du code que peu de gens ouvrent : bibliothèques de matrices, moteurs de rendu, solveurs de physique. Dimension est un endroit pour écrire ces pièces et voir comment elles s'emboîtent. On part de la façon dont une matrice est rangée en mémoire et on arrive à des bras robotisés qui cherchent à toucher une balle.
 
-## Cas d’utilisation
+Il convient à un étudiant ou à un développeur Rust qui veut lire tout le chemin des nombres aux pixels, et en changer n'importe quelle étape. C'est un espace d'apprentissage. Des bibliothèques établies font chacun de ces travaux avec plus d'utilisateurs derrière elles.
 
-Un espace de travail Rust autour de mathlib : algèbre linéaire, rendu wgpu, analyseurs, physique et géométrie, avec démos WASM.
+## Essayez-le ici
 
-- **Calculer en dense et creux** (Développeur Rust): Le crate mathlib fournit matrices denses et creuses, vecteurs, SVD et outils 3D ; cd mathlib && cargo test et cargo bench les mettent à l’épreuve.
-- **Rendre une scène 3D avec wgpu** (Développeur Rust, GPU via wgpu): Le crate render dessine une scène mathlib Tree avec wgpu ; cargo run -p render-demo --example render_native ouvre une fenêtre avec un cube, un manipulateur et la sélection.
-- **Charger maillages et fichiers** (Développeur Rust): Le crate parse lit JSON, XML, OBJ, MTL, BVH, glTF, PLY, PNG, JPEG, ZIP et TAR, chacun derrière une fonctionnalité Cargo comme json ou obj.
-- **Simuler physique et collisions** (Développeur Rust): physics implémente PBD/XPBD avec les exemples particles_2d, rigid_bodies_3d et softbody_3d ; collision ajoute les requêtes AABB, OBB, BVH, BSP, rayon et frustum.
-- **Publier le site de démos WASM** (Développeur Rust, Navigateur WASM/WebGPU): just website-build compile en WASM les démos mathlib, render, kinematics, physics, geometry et neural dans website/ ; pages.yml les déploie sur GitHub Pages.
+C'est mon code Rust qui tourne dans la page, converti en JavaScript pour ne rien installer. Choisissez une petite démo : bras robotisés, gelées, blocs à casser ou chemin à travers des montagnes.
 
-### Scénario : Essayer les démos en local avant de pousser
+Les mouvements, les collisions et le trajet viennent de ma bibliothèque. Le dessin, et un léger amortissement qui calme les gelées, ont été ajoutés pour cette page.
 
-1. Lancer cd mathlib && cargo test pour vérifier la bibliothèque de base.
-2. Lancer just run-render pour ouvrir la scène wgpu native et déplacer le manipulateur.
-3. Lancer just website-build pour compiler chaque démo en WASM dans website/.
-4. Lancer just website-serve et ouvrir http://localhost:3000/ pour parcourir /mathlib/, /render/ et /physics/.
-5. Pousser sur main ; le flux Pages reconstruit website/ et le publie.
+## Ce que contient le dépôt
 
-## Langages (octets GitHub Linguist)
+Le dépôt est un seul espace de travail Cargo. Chaque dossier est un « crate », le mot de Rust pour un paquet.
 
-| Langage | % |
-| --- | ---: |
-| Rust | 63.95 |
-| JavaScript | 31.84 |
-| HTML | 2.57 |
-| Just | 0.52 |
-| CSS | 0.51 |
-| WGSL | 0.4 |
-| TypeScript | 0.13 |
-| Python | 0.04 |
-| Shell | 0.02 |
-| Dockerfile | 0.01 |
+| Crate | Rôle |
+| --- | --- |
+| `mathlib` | Matrices denses et creuses, décompositions, solveurs, graphes, bruit, transformations 3D |
+| `collision` | Boîtes, sphères, capsules, rayons, et des arbres qui accélèrent la recherche |
+| `render` | Un arbre de scène dessiné avec wgpu, dans une fenêtre ou un canevas web |
+| `kinematics` | Des bras articulés et plusieurs façons d'amener leur bout sur une cible |
+| `physics` | Particules, corps rigides et mous en dynamique par positions |
+| `geometry` | Maillages : voxels, tétraèdres, opérations booléennes, remaillage, lissage |
+| `parse` | Lecteurs OBJ, glTF, PLY, BVH, JSON et autres formats |
+| `network`, `neural` | Messages serveur (gRPC, HTTP, WebSocket) et plongements de texte ou d'images |
 
-## Démarrage (commandes du dépôt, non exécutées ici)
+L'espace de travail compte environ 900 tests. Je ne les ai pas lancés pour cette page : je n'affirme rien sur leur réussite ni sur la vitesse. Le README à la racine ne décrit encore que `mathlib` ; `AGENTS.md` et le dossier `docs` collent mieux au code.
 
-### kinematics/README.md · Build, test, bench
+*Schéma : Les flèches pointent vers ce sur quoi un crate est bâti. Tout repose sur mathlib.*
+
+## Une matrice est une liste avec une règle
+
+La mémoire est une longue ligne : un tableau de nombres doit être déroulé. Prenez la matrice dont les lignes sont `1 2 3` et `4 5 6`. Ligne par ligne, elle est rangée `1 2 3 4 5 6`. Colonne par colonne, le choix par défaut de `mathlib`, elle devient `1 4 2 5 3 6`. Parcourir des voisins en mémoire est rapide et sauter partout est lent : ce choix décide quelles boucles vont bien.
+
+## Un bras qui atteint sa cible
+
+Passer des angles des articulations à la position de la main est facile : on multiplie une transformation après l'autre. La question inverse, quels angles mettent la main *là*, a plusieurs réponses ou aucune.
+
+FABRIK est une façon de chercher. Imaginez une chaîne de tiges. Saisissez le bout et tirez-le jusqu'à la cible ; chaque tige suit en gardant sa longueur. La base a bougé, alors ramenez-la à sa place et laissez les tiges suivre de nouveau. On recommence jusqu'à ce que le bout soit assez près.
+
+Toute la méthode tient sur une petite fonction. Avec l'ancre en `(3, 0)`, un voisin en `(0, 0)` et une tige de longueur 1, elle déplace le voisin en `(2, 0)` : même direction, bonne distance.
+
+[kinematics/src/ik/fabrik.rs](https://github.com/antoinebou12/Dimension/blob/5281d0932aa99ea0d2c43e64c388b9256c75b126/kinematics/src/ik/fabrik.rs#L540-L563)
+
+```rust
+/// Place `toward` at distance `length` from `anchor` along the segment anchor→toward.
+/// When the segment is degenerate (d ≈ 0), uses `fallback_dir` if provided and non-zero
+/// to avoid collapsing segments; otherwise returns `anchor`.
+fn place_at_length(
+    anchor: &Vector3f,
+    toward: &Vector3f,
+    length: f32,
+    fallback_dir: Option<&Vector3f>,
+) -> Vector3f {
+    let diff = toward - anchor;
+    let d = diff.norm();
+    if d > EPS {
+        let scale = length / d;
+        return anchor + &(scale * &diff);
+    }
+    if let Some(fb) = fallback_dir {
+        let dn = fb.norm();
+        if dn > EPS {
+            let scale = length / dn;
+            return anchor + &(scale * fb);
+        }
+    }
+    anchor.clone()
+}
+```
+
+- Lignes 1-3 : La promesse : garder la direction, corriger la distance et ne jamais écraser une tige.
+- Lignes 10-11 : La flèche de l'ancre vers le point, et sa longueur.
+- Lignes 12-15 : Le cas normal : on étire ou raccourcit la flèche à la longueur de la tige.
+- Lignes 16-22 : Si les deux points sont superposés, il n'y a pas de direction : on reprend celle du tour précédent.
+- Lignes 23 : Sans aucun indice, on reste sur l'ancre.
+
+## L'épaule bouge, la main suit
+
+Le moteur de rendu range les objets dans un arbre. Chacun garde sa position par rapport à son parent : déplacer l'épaule déplace tout ce qui est en dessous sans toucher à ces nombres.
+
+[render/src/scene/world.rs](https://github.com/antoinebou12/Dimension/blob/5281d0932aa99ea0d2c43e64c388b9256c75b126/render/src/scene/world.rs#L165-L189)
+
+```rust
+/// Returns `None` if the entity does not exist or is inactive.
+#[must_use]
+pub fn entity_world_matrix(&self, id: EntityId) -> Option<Matrix4f> {
+    let node = self.tree.nodes.get(id.0)?;
+    if !node.data.active {
+        return None;
+    }
+    let mut path = Vec::new();
+    let mut cur = id;
+    loop {
+        path.push(cur);
+        match self.parent(cur) {
+            Some(p) => cur = p,
+            None => break,
+        }
+    }
+    path.reverse();
+    let mut parent = matrix4f_identity();
+    for &node_id in &path {
+        let node = &self.tree.nodes[node_id.0];
+        let local = node.data.transform.to_model_matrix();
+        parent = &parent * &local;
+    }
+    Some(parent)
+}
+```
+
+- Lignes 4-7 : Un objet qui n'existe pas, ou désactivé, n'a pas de position.
+- Lignes 8-16 : On remonte de l'objet jusqu'à la racine en notant chaque marche.
+- Lignes 17 : On retourne la liste pour que la racine vienne en premier.
+- Lignes 18-23 : On multiplie les transformations locales dans cet ordre. Le résultat place l'objet dans le monde.
+
+## Du Rust à un bouton qu'on presse
+
+**Une image de la démo des bras**
+
+```text
+actors: Vous | Script de page | Code Rust | Carte graphique
+Vous -> Script de page: Déplacez la balle
+Script de page -> Code Rust: Nouvelle position de la cible
+Code Rust -> Code Rust: Résout chaque bras (FABRIK ou autre)
+Code Rust --> Script de page: Positions des articulations
+Script de page -> Carte graphique: Dessine tiges et balle en WebGL 2
+Carte graphique --> Vous: La nouvelle image
+== Image suivante
+```
+
+Le dépôt a aussi son propre site de démos, construit à partir des mêmes crates en WebAssembly et publié avec GitHub Pages à chaque envoi sur `main`.
+
+*Schéma : Deux sorties pour le même code Rust : le site de démos du dépôt et la démo de cette page.*
+
+## Le lancer chez vous
+
+Il faut un Rust récent (les crates demandent 1.93). La version web demande aussi `just`, `wasm-pack` et `wasm-bindgen-cli`. Ces commandes viennent des documents du dépôt.
 
 ```bash
-cd kinematics
-cargo build
-cargo test
-cargo bench
-cargo run --example forward_kinematics
-cargo run --example jacobian_ik
+git clone https://github.com/antoinebou12/Dimension
+cd Dimension
+cargo test -p mathlib
+just website-build
+just website-serve
 ```
 
-### mathlib/demo/README.md · Build and serve
+Le site de démos est alors un dossier de fichiers statiques, servi en général sur le port 3000. N'importe quel hébergeur statique convient. Il y a aussi un chemin par Docker (`just website-docker-build`, puis `just website-docker-run` sur le port 8080) et un conteneur de développement.
 
-```bash
-just wasm-build      # or just wasm-build-gpu for GPU support
-just wasm-serve
-```
+## Ce qu'il lui faut
 
-### mathlib/demo/wasm-demo/README.md · Build
-
-```bash
-wasm-pack build --target web --features wasm
-```
-
-### neural/README.md · Downloading ONNX models
-
-```bash
-cargo run -p neural --bin download_models -- --all
-```
-
-### neural/README.md · Precomputing embeddings for the WASM recommendation demo
-
-```bash
-cargo run -p neural --example precompute_demo_embeddings --features precompute -- mathlib/demo/wasm-demo/recommendation/data.json
-```
-
-### render/README.md · Build and run
-
-```bash
-cargo run -p render-demo --example render_native
-```
-
-### render/README.md · Build and run
-
-```bash
-just render-wasm         # build + serve; open http://localhost:3000/wasm-demo/
-```
-
-### website/README.md · Build and serve (local)
-
-```bash
-just website-build        # Build all WASM demos and populate website/
-just website-build-gpu    # Same, but with GPU-enabled mathlib (WebGPU init, async matmul, etc.)
-just website-build-simd   # Same as website-build, but render demo built with SIMD (can improve frame rate)
-just website-serve        # Serve website/ (e.g. http://localhost:3000)
-```
-
-
-## Fonctions et composants
-
-- **Données et opérations numériques** — mathlib expose du stockage dense et creux, des vues matricielles, des vecteurs et des méthodes numériques. L’appelant choisit la représentation adaptée au problème. Les fonctions d’exécution optionnelles sont distinctes de l’API de stockage de base.
-- **Scène et frontière de plateforme** — render expose World, EntityId et Transform ainsi que des relations parent-enfant dans la scène. Les fenêtres natives et le canevas WebAssembly entourent le moteur de rendu. L’espace de travail contient aussi des crates de géométrie, collision, cinématique et physique.
-
-## Architecture
-
-Composants et connexions vérifiés dans le dépôt.
-
-- Application ou démo → Données et transformations mathlib
-- Données et transformations mathlib → Hiérarchie de scène et caméra
-- Hiérarchie de scène et caméra → Ressources et passes wgpu
-- Ressources et passes wgpu → Fenêtre native ou canevas web
-
-```mermaid
-flowchart LR
-  n0["Application ou démo"]
-  n1["Données et transformations mathlib"]
-  n2["Hiérarchie de scène et caméra"]
-  n3["Ressources et passes wgpu"]
-  n4["Fenêtre native ou canevas web"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
-```
-
-**Un parcours dans le code:** Pour une mise à jour de scène, partez du Transform local et de son parent. Suivez la scène vers le moteur sans supposer qu’un calcul matriciel s’exécute sur le GPU. wgpu est le moteur graphique; l’exécution GPU optionnelle de mathlib est une fonction différente.
-
-## Limites et points à vérifier
-
-La présence des modules ne prouve ni un moteur physique terminé ni des performances mesurées. Un benchmark doit préciser sa charge, ses options et le matériel.
-
-## Fichiers à lire
-
-- [Cargo.toml](https://github.com/antoinebou12/Dimension/blob/main/Cargo.toml)
-- [mathlib/src/lib.rs](https://github.com/antoinebou12/Dimension/blob/main/mathlib/src/lib.rs)
-- [render/src/lib.rs](https://github.com/antoinebou12/Dimension/blob/main/render/src/lib.rs)
+- Un navigateur avec WebAssembly pour les démos du dépôt ; les parties GPU demandent WebGPU.
+- Une carte graphique pour la fenêtre native de `render`.
+- Le réseau pour télécharger les crates, et les modèles si vous utilisez le téléchargeur du crate `neural`.
+- Aucun compte ni jeton. Le crate `network` n'ouvre des ports que si vous lancez son serveur.
 
 

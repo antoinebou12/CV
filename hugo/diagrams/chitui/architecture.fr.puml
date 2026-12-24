@@ -1,0 +1,17 @@
+left to right direction
+actor "Navigateur" as web
+rectangle "ChitUI sur votre ordinateur" {
+  component "Pages Flask\net téléversement" as http
+  component "Événements\nSocket.IO" as sio
+  component "Gestion des\nimprimantes" as mgr
+  database "SQLite\ncomptes, réglages" as db
+}
+component "Imprimante résine" as prn
+web --> http
+web <--> sio
+http --> mgr
+sio --> mgr
+http --> db
+mgr --> prn : découverte UDP
+mgr <--> prn : commandes WebSocket
+mgr --> prn : blocs par HTTP

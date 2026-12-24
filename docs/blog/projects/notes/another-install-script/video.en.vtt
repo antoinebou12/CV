@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 33ae3cbce2b1e522
+
+00:00:00.500 --> 00:00:02.438
+Tick a box, get a server program
+
+00:00:03.708 --> 00:00:09.385
+You rent a small server, and then you spend the evening copying install commands from ten different websites.
+
+00:00:09.705 --> 00:00:14.710
+This script puts those programs in one text menu, so you tick what you want and it does the typing.
+
+00:00:15.980 --> 00:00:20.248
+Each program has its own folder, with a Docker Compose file and a short script.
+
+00:00:20.568 --> 00:00:25.484
+The menu finds the folder by its name, starts the container and opens the ports it needs.
+
+00:00:26.754 --> 00:00:30.541
+Set up Docker and a few services over a simple remote connection.
+
+00:00:30.861 --> 00:00:34.748
+Pick one of about 80 services, from a password manager to a media player.
+
+00:00:35.068 --> 00:00:38.805
+Copy a folder, change two functions, and it can join the menu.
+
+00:00:40.075 --> 00:00:45.524
+It was only tested on Ubuntu 18.04, so give it a machine you can afford to wipe.

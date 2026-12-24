@@ -1,110 +1,135 @@
 ---
-title: "Kelly_RM : expériences sur le critère de Kelly pour dimensionner les positions"
+title: "Kelly_RM : combien miser, avec le critère de Kelly"
 date: 2026-11-05T12:00:00-05:00
-description: "Kelly_RM regroupe des carnets d’AlgoÉTS qui simulent les mises de Kelly et estiment les chances de gain d’un backtest RSI pour en tirer une fraction de Kelly."
-mermaid: true
-lastmod: 2026-11-06T04:00:00-05:00
+lastmod: 2026-12-23
+description: "Des essais Python d’AlgoÉTS sur le critère de Kelly : un jeu de pile ou face qui compare des façons de miser, puis la formule sur des trades."
 translationKey: repository-note-kelly-rm
 repository_note: "Kelly_RM"
+docs: true
+mermaid: true
 ---
 
-# Kelly_RM
+## Pourquoi ce projet
 
-<div class="repo-status-row"><span class="repo-badge kind">Carnets</span><span class="repo-badge algorithm">Critère de Kelly</span></div>
+Vous avez une pièce qui paie mieux qu’elle ne devrait. Quelle part de votre argent mettre sur chaque lancer ? Misez trop peu et vous avancez à peine. Misez trop et quelques pertes vous laissent presque rien. Le critère de Kelly est une formule pour la part située entre les deux.
 
-<div class="repo-tech-badges"><span class="tag tool">Python</span><span class="tag tool">Jupyter</span><span class="tag tool">backtesting.py</span><span class="tag tool">pandas</span><span class="tag tool">NumPy</span><span class="tag tool">httpx</span><span class="tag tool">Altair</span><span class="tag tool">seaborn</span></div>
+Ce dépôt appartient à AlgoÉTS, le club étudiant de trading algorithmique de l’ÉTS que j’ai dirigé. Il contient un jeu de pièce pour voir la formule à l’œuvre et un carnet qui l’essaie sur des transactions. Les commits qui ajoutent le code viennent d’un contributeur, yokogally ; les miens retirent des fichiers inutilisés. Le carnet du jeu se présente comme le code d’accompagnement d’une vidéo sur le critère de Kelly.
 
-Kelly_RM est un dépôt de recherche d’AlgoÉTS sur la gestion du risque avec le critère de Kelly, la règle qui fixe la taille d’une mise à partir de la probabilité de gain et du rapport de gain. Le README à la racine est vide ; le code associe une simulation de pile ou face à un carnet qui backteste une stratégie RSI, mesure les chances de gain par titre et en tire une fraction de Kelly. Il s’adresse à qui veut voir le comportement de la formule avant de l’appliquer à une stratégie.
+C’est un support pour étudier les probabilités. Ce n’est pas un conseil de placement et cela ne dit à personne quoi miser.
 
-## Aperçu {#overview}
+{{< usecases >}}
 
-`Kelly_game/betting_strategies.py` définit `BaseGame`, un jeu répété de pile ou face avec une pièce biaisée. Les sous-classes ne décident que de la mise : `Kelly` mise la fraction optimale de la richesse, `KellyWithAnEstimate` attend dix lancers puis mise selon la fréquence observée, `ConstantDollar` mise un montant fixe et `BetLikeADummy` mise gros après trois piles. La classe trace l’évolution de la richesse, simule la distribution des taux de croissance et compare la croissance espérée selon la fraction misée, avec le point de Kelly en repère. `Kelly_game/Playing the Game.ipynb` fait jouer les quatre stratégies côte à côte ; il se présente comme le code d’accompagnement d’une vidéo sur le critère de Kelly.
+## La formule sur une pièce
 
-`sandbox/Main strategy.ipynb` transpose l’idée au trading. Il télécharge des historiques de prix avec `src/data.py` (fonctions Financial Modeling Prep et Binance appuyées sur `src/request_api.py`), coupe chaque série en trois ans d’entraînement et une suite inédite, puis optimise `RsiOscillator` (`src/strategy.py`) avec backtesting.py. À partir des transactions obtenues, il calcule par titre la probabilité de gain ainsi que la moyenne et la variance des gains et des pertes, garde les titres présents dans les deux périodes et applique f* = (p·b − q)/b avec b = gain moyen / perte moyenne.
+Appelons p la chance de gagner et b le profit par dollar misé quand on gagne ; sinon on perd le dollar. La part de Kelly est f* = p − (1 − p) / b.
 
-## Fonctionnement de l’algorithme {#algorithm}
+Dans le jeu du carnet, p = 0,5 et b = 1,5, donc f* = 0,5 − 0,5 / 1,5 = 1/6. Avec 500 au départ, la première mise est d’environ 83. Voici le résultat typique (médian) après 10 lancers pour quatre habitudes, calculé avec les mêmes nombres.
 
-**La fraction de Kelly.** Pour un pari gagné avec une probabilité *p*, qui rapporte *b* fois la mise (et fait perdre la mise sinon), la fraction de la richesse qui maximise le taux de croissance à long terme vaut
-
-```text
-f* = p − q / b = (p·b − q) / b,   avec q = 1 − p
-```
-
-`BaseGame.kelly_bet` calcule `p + (p − 1) / b`, la même expression, et la borne à [0, 1] : ni pari sur pile ni levier. La quantité que Kelly maximise est la croissance logarithmique espérée par pari, `g(f) = p · ln(1 + b·f) + q · ln(1 − f)`, que `plot_exp_growth_rates_by_perc_wager` trace en fonction de *f*.
-
-**Exemple avec le jeu du carnet.** `Playing the Game.ipynb` utilise p = 0,5, b = 1,5, 10 lancers et une richesse de départ de 500 $.
-
-| Fraction misée | g(f) par lancer | Richesse typique après 10 lancers |
+| Part misée à chaque lancer | Croissance par lancer | Argent multiplié par |
 | --- | --- | --- |
-| 5 % | +1,05 % | × 1,11 |
-| **f* = 1/6 ≈ 16,7 %** | **+2,04 %** | **× 1,23** |
-| 1/3 (deux fois Kelly) | 0,00 % | × 1,00 |
-| 40 % | −2,04 % | × 0,82 |
+| 5 % | +1,05 % | 1,11 |
+| 1/6, la part de Kelly | +2,04 % | 1,23 |
+| 1/3, deux fois Kelly | 0,00 % | 1,00 |
+| 40 % | −2,04 % | 0,82 |
 
-La première mise de Kelly vaut donc 500 / 6 ≈ 83,33 $. Miser deux fois la fraction de Kelly donne une croissance nulle, et toute mise au-delà fait fondre la richesse avec le temps, même si chaque lancer a une espérance positive. La colonne « richesse typique » vaut `exp(10 · g)` : c’est le résultat médian, pas la moyenne.
+Chaque lancer vous favorise en moyenne, et pourtant miser 40 % fait perdre. C’est que les pertes et les gains se multiplient. Après avoir perdu la moitié, il faut doubler pour revenir au départ.
 
-**Les quatre stratégies.** `Kelly` mise f* de la richesse courante avec le vrai *p*. `KellyWithAnEstimate` ne mise rien pendant les dix premiers lancers, puis prend la fréquence observée de face comme *p*. `ConstantDollar` mise un montant fixe quelle que soit la richesse. `BetLikeADummy` mise gros après trois piles d’affilée, l’erreur du joueur. `play_game` plafonne toute mise à la richesse courante et s’arrête à zéro.
+## Quatre joueurs, une pièce
 
-**Des lancers aux transactions.** `sandbox/Main strategy.ipynb` optimise une stratégie RSI par titre sur ses trois premières années de données (la boucle télécharge les dix premiers symboles du S&P 500, par la fonction FMP écrite pour les paires crypto), récupère les transactions et calcule par titre `p` = part des transactions gagnantes, une taille de gain et une taille de perte, puis `b = gain / perte` et `f* = (p·b − q)/b`.
+{{< diagram "game" "Chaque joueur est une sous-classe qui répond à une seule question : combien maintenant ?" >}}
 
-```mermaid
-flowchart LR
-  T["10 premiers symboles du S&P 500"] --> D["Prix quotidiens (FMP), 3 premières années = entraînement"]
-  D --> O["optimize de backtesting.py : fenêtre RSI 10–25, bornes 15–55 / 35–80"]
-  O --> TR["Liste des transactions par titre"]
-  TR --> P["p = transactions gagnantes / transactions"]
-  TR --> W["gain moyen, perte moyenne"]
-  P & W --> K["f* = (p·b − q) / b, b = gain / perte"]
-  TR --> BT["Test binomial de p contre 0,5"]
-```
+{{< walk lang="python" file="Kelly_game/betting_strategies.py" url="https://github.com/AlgoETS/Kelly_RM/blob/faf4eebf51c2b7e00b1ce6ff2fdf4400b63a9bd6/Kelly_game/betting_strategies.py#L105-L124" >}}
+flips_g = self.flips[g, :]
 
-Dans le carnet, `Win_Size` vaut 0 pour les transactions perdantes et `Loss_Size` vaut 0 pour les gagnantes, et les deux sont ensuite moyennés sur *toutes* les transactions. Les moyennes valent donc p · E[gain] et q · E[perte], et `b` donne (p · E[gain]) / (q · E[perte]) au lieu du rapport de gain E[gain] / E[perte]. Pour p = 0,6, le `b` calculé vaut 1,5 fois le vrai rapport, ce qui gonfle la fraction de Kelly.
+wealth = [self.initial_wealth]
+for i, o in enumerate(flips_g):
+    wager = self.strategy(flips_so_far=flips_g[:i], W=wealth[-1])
+    if wealth[-1] <= 0:
+        # If you have no wealth, you can't wager anything, so you must have no wealth going forward.
+        wealth.append(0)
+        continue
+    if wager > wealth[-1]:
+        # If your wager is greater than your current wealth, wager your wealth.
+        wager = wealth[-1]
+    if o:
+        # Heads, you win wager * self.payout_ratio
+        wealth.append(wealth[-1] + wager * self.payout_ratio)
+    else:
+        # Tails, you lose your wager.
+        wealth.append(wealth[-1] - wager)
 
-## Démarrage {#installation}
+return np.array(wealth)
+===
+1 | Tous les lancers sont tirés d’avance : chaque joueur affronte le même genre de chance.
+4-5 | Le joueur voit seulement les lancers passés, jamais celui qui vient.
+6-9 | Une fois ruiné, on reste à zéro. C’est le risque que les rendements moyens cachent.
+10-12 | Pas d’emprunt : une mise plus grande que le capital est ramenée au capital.
+13-20 | On gagne `b` fois la mise, ou on la perd.
+{{< /walk >}}
 
-La description du projet en français, `docs/README.md`, donne l’étape d’installation :
+Dans la vraie vie, personne ne vous donne p. Un joueur attend dix lancers et utilise la part de faces observée.
 
-```shell
-pip install -r requirements.txt
+{{< walk lang="python" file="Kelly_game/betting_strategies.py" url="https://github.com/AlgoETS/Kelly_RM/blob/faf4eebf51c2b7e00b1ce6ff2fdf4400b63a9bd6/Kelly_game/betting_strategies.py#L350-L363" >}}
+class KellyWithAnEstimate(BaseGame):
+
+    """Employ the kelly strategy, but we will use an estimate of the probability of heads rather than the true value."""
+
+    def _strategy(self, flips_so_far: np.array, W: float) -> float:
+
+        if len(flips_so_far) < 10:
+            # For the first 10 flips, don't bet anything. We are just collecting data.
+            return 0
+
+        # Form the estimate. We cap it at extra estimates to avoid oversized bet (also something you'd be likely to do in reality)
+        p = max(min(flips_so_far.mean(), 0.999), 0.001)
+
+        return W * self.kelly_bet(p, self.payout_ratio)
+===
+5-9 | Dix lancers d’observation, sans miser.
+11-12 | L’estimation est la part de faces, tenue à l’écart de 0 et de 1. Un début chanceux la rend trop haute et la mise trop grosse, d’où l’habitude de ne miser qu’une partie de la part de Kelly.
+14 | La même formule, avec une estimation à la place de la vérité.
+{{< /walk >}}
+
+`BetLikeADummy` mise gros après trois piles de suite, comme si face était « dû ». Une pièce n’a pas de mémoire.
+
+## De la pièce aux transactions
+
+{{< diagram "trades" "Les meilleurs réglages du RSI sont cherchés, mais les transactions sont ensuite produites avec ceux par défaut." >}}
+
+{{< sequence title="Dimensionner à partir de trades passés" >}}
+actors: Carnet | API de prix | Backtest | Statistiques
+Carnet -> API de prix: Historique de dix symboles du S&P 500
+API de prix --> Carnet: Prix
+Carnet -> Backtest: Trois premières années, règle RSI
+Backtest --> Carnet: Liste des transactions et rendements
+Carnet -> Statistiques: Part de gagnantes, taille des gains et pertes
+Statistiques --> Carnet: p, b et f* pour chaque symbole
+== vérification
+Carnet -> Backtest: Même règle sur les années suivantes
+Backtest --> Carnet: Nouvelles transactions et mesures
+{{< /sequence >}}
+
+La règle achète quand le RSI, une jauge de 0 à 100 des hausses récentes face aux baisses, passe sous 30, et vend quand il dépasse 70. Un test binomial demande si la part de gagnantes diffère d’un pile ou face.
+
+## Une petite erreur, un grand effet
+
+Pour des transactions, b devrait être le gain moyen divisé par la perte moyenne. Le carnet met un zéro dans la colonne des gains pour chaque transaction perdante, un zéro dans celle des pertes pour chaque gagnante, puis fait les deux moyennes sur toutes les transactions.
+
+Disons que 60 % des transactions gagnent 5 % et les autres perdent 4 %. Le vrai b vaut 1,25 et f* 0,28. Les moyennes du carnet valent 0,6 × 5 et 0,4 × 4 : il obtient b = 1,875 et f* = 0,39. Il mise environ 38 % de trop, dans le sens dangereux. Faire la moyenne des gains sur les seules gagnantes, et des pertes sur les seules perdantes, corrige cela.
+
+De plus, la vérification sur les années suivantes reprend le nombre de transactions du premier tableau, et les filtres censés écarter les symboles instables sont réglés à -1, ce qui garde tout.
+
+Même avec des calculs justes, p et b tirés de transactions passées sont des estimations. Un backtest n’est pas une promesse, et une formule nourrie d’une estimation optimiste réclame une mise trop grosse.
+
+## Lancer les carnets
+
+```bash
+pip install -r requirements.txt jupyter altair scipy pandas_ta seaborn sympy
 jupyter notebook
 ```
 
-Définissez `FMP_API_KEY` (et `BINANCE_API_KEY` pour la fonction Binance) dans l’environnement ; `src/config.py` les lit. Les carnets importent aussi des paquets absents de `requirements.txt`, comme `pandas_ta`, `scipy`, `sympy` et `altair` ; `environment.yml` est un export conda complet qui ajoute `pandas-ta` et SciPy, sans couvrir tous les imports.
+Je ne les ai pas exécutés. La ligne d’installation ajoute des bibliothèques que le code importe mais que `requirements.txt` ne liste pas. Lancez le carnet de la pièce depuis le dossier `Kelly_game`. Le carnet de trading demande plus de soin : il insère le chemin d’un dossier personnel, utilise `DataFrame.append`, retiré dans pandas 2, et appelle la fonction de prix des cryptomonnaies pour des symboles boursiers.
 
-## Guide du dépôt {#reader-guide}
+Définissez `FMP_API_KEY` dans votre environnement ou un fichier `.env` local. Les carnets lisent des listes et des prix publics. Ils ne passent aucun ordre et ne gèrent aucun compte.
 
-- `Kelly_game/betting_strategies.py` contient le jeu de pile ou face et ses stratégies de mise.
-- `Kelly_game/Playing the Game.ipynb` compare les stratégies avec des graphiques Altair.
-- `sandbox/Main strategy.ipynb` enchaîne l’optimisation RSI, l’estimation des chances et la fraction de Kelly.
-- `src/data.py`, `src/request_api.py` et `src/config.py` récupèrent les prix chez FMP et Binance.
-- `src/strategy.py` définit les stratégies backtesting.py `Ema` et `RsiOscillator`.
-- `src/signal.py` trace des lignes de support et de résistance avec trendln et un seuil de R².
-- `docs/README.md` est la description du projet ; `docs/Kelle_complement.pdf` est un article de référence sur la stratégie optimale en incertitude de paramètres, par approche Monte Carlo.
-- `docs/notebook/strategy.ipynb` est un carnet vide.
-
-## Fonctionnalités {#features}
-
-- stratégies Kelly, Kelly estimé, montant constant et « mise forte après des piles » sur une pièce simulée ;
-- graphiques de richesse, histogrammes de taux de croissance et croissance espérée selon la fraction misée ;
-- historiques d’actions et de cryptomonnaies FMP et chandelles de contrats à terme Binance avec httpx ;
-- recherche par grille des paramètres RSI avec carte de chaleur seaborn ;
-- statistiques de probabilité de gain et de taille des gains et pertes par titre, en entraînement et en données inédites ;
-- fraction de Kelly pour chaque titre retenu.
-
-## Limites {#limits}
-
-- Le `README.md` à la racine est vide. `docs/README.md` décrit des limites de risque dans `config.py`, un ajustement à la volatilité, une interface utilisateur et un script principal ; rien de cela n’existe dans le code, et `src/config.py` ne contient que les clés d’API et les URL de base.
-- Les dépendances sont incomplètes : `pandas_ta`, `trendln`, `fmp_python`, `scikit-learn`, `scipy`, `sympy` et `altair` sont importés sans figurer dans `requirements.txt`.
-- `sandbox/Main strategy.ipynb` ajoute un chemin Windows codé en dur à `sys.path` et appelle la fonction de prix des cryptomonnaies pour des symboles d’actions du S&P 500. Il utilise `DataFrame.append`, retiré de pandas 2, et ses filtres de cohérence valent −1, ce qui les désactive.
-- Dans `src/strategy.py`, la stratégie `Ema` calcule sa moyenne à 150 périodes avec le paramètre de 80 périodes.
-- Aucun test n’existe, même si `pytest` figure dans `requirements-dev.txt`.
-- Les résultats dépendent de l’état des carnets et de données d’API en direct ; le dépôt ne les conserve pas.
-
-## Sources {#sources}
-
-- [Dépôt GitHub](https://github.com/AlgoETS/Kelly_RM)
-- [Description du projet (`docs/README.md`)](https://github.com/AlgoETS/Kelly_RM/blob/main/docs/README.md)
-- [`Kelly_game/betting_strategies.py`](https://github.com/AlgoETS/Kelly_RM/blob/main/Kelly_game/betting_strategies.py)
-- [`sandbox/Main strategy.ipynb`](https://github.com/AlgoETS/Kelly_RM/blob/main/sandbox/Main%20strategy.ipynb)
-- [`src/data.py`](https://github.com/AlgoETS/Kelly_RM/blob/main/src/data.py)
-- [`src/strategy.py`](https://github.com/AlgoETS/Kelly_RM/blob/main/src/strategy.py)
+`docs/README.md`, en français, décrit un gestionnaire de risque plus complet : limites de position, ajustement selon la volatilité et interface. C’est une intention : le code s’arrête aux essais ci-dessus.

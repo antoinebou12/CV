@@ -1,0 +1,9 @@
+cloud "API boursière\nles prix d'Apple" as api
+file "Copie enregistrée\n(fichier CSV)" as csv
+component "Tableau\nune ligne par jour" as t
+component "Moyennes\nune colonne chacune" as a
+component "Graphique\nprix et moyennes" as c
+api -down-> t
+csv .down.> t : si l'API échoue
+t -right-> a
+a -right-> c

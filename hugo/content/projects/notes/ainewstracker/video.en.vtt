@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script e3d4727c985db4aa
+
+00:00:00.500 --> 00:00:03.378
+Financial news, scored and ready to query
+
+00:00:04.648 --> 00:00:08.516
+A company is in the headlines, and you want to know whether the tone is good or bad.
+
+00:00:08.836 --> 00:00:15.346
+AINewsTracker, a project of the AlgoÉTS club, collects the news and gives each article a sentiment score.
+
+00:00:16.616 --> 00:00:22.540
+Articles come in from news feeds, and a FastAPI service downloads the full text of each one.
+
+00:00:22.860 --> 00:00:29.462
+FinBERT, a language model made for financial writing, judges the tone, and the result is stored in MongoDB.
+
+00:00:30.732 --> 00:00:34.046
+Ask about one company and get back the articles linked to it.
+
+00:00:34.366 --> 00:00:38.493
+Open an article and see its score, with the probabilities behind the label.
+
+00:00:38.813 --> 00:00:43.957
+Send a period of scored news to a backtest, which replays a rule on the past.
+
+00:00:45.227 --> 00:00:48.975
+A score tells you how an article sounds. It cannot tell you what the stock will do.

@@ -1,45 +1,72 @@
-# CodePen demos (collection)
+# Rebuilding my 2017 CodePens without jQuery
 
-> Live CodePen embeds from the mid-2010s front-end era—forms, jQuery widgets, getDisplayMedia, Canvas blackboard, and a Three.js wave—in one bookmark.
+> Around 2017 I learned front-end by making small pens: a blackboard, a wave of cubes, a countdown. I rebuilt six of them for this page, and most of the libraries turned out to be unnecessary.
 
 - HTML page: https://antoineboucher.info/CV/blog/posts/codepen-demos-antoinebou13/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/codepen-demos-antoinebou13/index.md
 - Published: 2017-01-10
-- Updated: 2026-05-23
-- Tags: CodePen, Frontend, JavaScript, CSS, Canvas, Three.js, WebGL, JQuery, HTML, WebRTC
-- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)CodePen was my **public lab notebook** before this Hugo blog existed — instant preview, comments, and forks without deploying. These are **live CodePen embeds** I kept from the jQuery-and-vanilla-JS years (~2016–2017): small UI labs, then two bigger demos (Canvas and Three.js). Each card uses the **pen title from CodePen** so you know what you are opening—not just the slug in the URL. Fork anything directly on CodePen if you want to adapt it.
+- Updated: 2026-12-24
+- Tags: CodePen, Frontend, JavaScript, Canvas, HTML
+- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-## UI and form experiments
 
-## jQuery-era widgets
 
-## Browser APIs
+Before I had a website, I had [CodePen](https://codepen.io/antoinebou13). You type on the left, something moves on the right, and nobody asks you about deployment. Around 2016 and 2017 that is how I learned front-end, one small idea at a time.
 
-## Larger demos
+I wanted those pens to live here too. Instead of embedding them, I wrote six of them again to see how much of the old code is still needed.
 
-## All pens (quick links)
+## A wave of cubes
 
-| Pen | CodePen |
-|-----|---------|
-| Sign-up form | [BMdzwx](https://codepen.io/antoinebou13/pen/BMdzwx) |
-| Terminal console | [JxrqQx](https://codepen.io/antoinebou13/pen/JxrqQx) |
-| Sticky header + anchors | [ZEENwWB](https://codepen.io/antoinebou13/pen/ZEENwWB) |
-| Step progress bar | [byVQKJ](https://codepen.io/antoinebou13/pen/byVQKJ) |
-| Date range picker | [jjzxER](https://codepen.io/antoinebou13/pen/jjzxER) |
-| Countdown timer | [xMXNyy](https://codepen.io/antoinebou13/pen/xMXNyy) |
-| Screen capture | [qzQpYg](https://codepen.io/antoinebou13/pen/qzQpYg) |
-| Canvas blackboard | [MLEdxr](https://codepen.io/antoinebou13/pen/MLEdxr) |
-| Three.js wave | [rNoqVOj](https://codepen.io/antoinebou13/pen/rNoqVOj) |
+This was the ambitious one. The original used Three.js, with mouse, keyboard and even gamepad controls. A grid of cubes goes up and down with the sine of its distance from the centre.
 
-## Why I still link these
+The new one draws on a plain 2D canvas. It turns each corner with two rotations, sorts the cubes from back to front, and paints them in that order. For 484 cubes, that is enough. For a real scene I would go back to Three.js without hesitating.
 
-CodePen was where I learned **feedback loops under 400 lines** — before this Hugo blog existed. The blackboard and Three.js pens are the ones I reopen when someone asks “can you prototype UI fast?” Everything else is historical context for how form-heavy web felt before component frameworks ate the world.
+A 2D canvas knows nothing about depth. It is a sheet of paper, and whatever is painted last covers the rest. So the order matters: paint a far cube after a near one and it shows through. This is known as the painter's algorithm, because a painter does the same thing, sky first and the tree on top.
 
-Older long-form write-ups for some of these ideas were merged here; the aliases in the site config still point to this page.
+*Diagram: All of this happens again for each picture. The sort is what makes a flat canvas look deep.*
 
-## Related posts
+## A blackboard
 
-- [Software engineering journey](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/) — from Flash and web demos to platform work
-- [Portfolio Hugo week 1](https://antoineboucher.info/CV/blog/posts/portfolio-hugo-week-1/) — where demos became a real site
-- [Kinectron + p5.js](https://antoineboucher.info/CV/blog/posts/kinectron-p5-sketch-gif/) — another creative-coding thread
+Pick a chalk, draw, drop a picture on it, save the result. Mouse, finger and stylus used to need three sets of events. Pointer events now cover all three, and a stylus also sends its pressure.
+
+## A countdown
+
+The first version removed one second at every tick. Browsers slow down timers in background tabs, so it drifted. This one stores the end time and computes what is left, which stays right even if the tab sleeps.
+
+Take a five-minute countdown, and suppose the browser lets only 20 ticks through in a minute once the tab is hidden:
+
+| Moment | Counting ticks | Reading the clock |
+| --- | --- | --- |
+| Start | 5:00 | 5:00 |
+| After one minute in front of you | 4:00 | 4:00 |
+| After one more minute, tab hidden | 3:40 | 3:00 |
+
+The first timer is now 40 seconds late and will never catch up. The second one can miss any number of ticks. At the next one it looks at the clock and shows the right time.
+
+## A tiny terminal
+
+The old pen only copied your typing into a fake prompt. Now it answers a little. Type `help`.
+
+## Steps in a form
+
+jQuery moved the coloured line from one step to the next. CSS counters draw the numbers now, and one attribute, `aria-current`, tells both the style and a screen reader where you are.
+
+`aria-current="step"` is a small note in the page that means *you are here*. A screen reader, the software that reads a page aloud for people who cannot see it, says it when it reaches that step.
+
+## Showing your screen
+
+Sharing a screen used to need an extension. `getDisplayMedia` made it one call, and the browser asks you which window to show. The preview stays on your device.
+
+## The ones I left on CodePen
+
+- [A date range picker](https://codepen.io/antoinebou13/pen/jjzxER) with departure, return and number of nights
+- [A sign-up form](https://codepen.io/antoinebou13/pen/BMdzwx), from my Bootstrap days
+- [A sticky header](https://codepen.io/antoinebou13/pen/ZEENwWB) with links that jump to each section
+
+## What changed since
+
+All six demos fit in one script with no library. That says more about browsers than about me: they absorbed what jQuery and its plugins used to do.
+
+What I miss is the speed of it. An idea after supper, something on screen ten minutes later. I still try to work that way, and the [longer story of how I got from there to here](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/) starts with the same habit.
+

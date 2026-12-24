@@ -1,0 +1,14 @@
+left to right direction
+actor "Visiteur" as V
+actor "Administrateur" as A
+cloud "Cloudflare" as CF
+node "Serveur loué (VPS)\nCaddy, Teleport,\nUptime Kuma" as S
+node "Réseau domestique" as H
+node "Réseau personnel\nhyperviseurs, stockage" as P
+cloud "Azure Blob\nfichiers" as AZ
+V --> CF : HTTPS
+A --> S : SSH
+CF --> S
+S --> H : WireGuard
+S --> P : WireGuard
+S --> AZ : HTTPS

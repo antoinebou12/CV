@@ -1,0 +1,11 @@
+component "Kinect v2" as k
+component "Kinectron" as s
+artifact "Recorded skeleton\nJSON file" as j
+rectangle "One body: 25 joints" as b
+component "Six gesture functions" as g
+rectangle "Fireworks, bubbles,\nname of the gesture" as o
+k -down-> s
+s -down-> b : live mode
+j -down-> b : replay mode
+b -down-> g
+g -down-> o

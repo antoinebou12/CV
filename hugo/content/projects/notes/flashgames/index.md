@@ -1,10 +1,100 @@
 ---
-title: "FlashGames: A static shell around a Flash runtime"
+title: "FlashGames: the games I made at 12, playable again"
 date: 2026-10-23T12:00:00-04:00
-description: "FlashGames preserves small Flash games in a browser-facing collection. The page selects a SWF and hosts the Ruffle player. The game binary and the…"
+lastmod: 2026-12-23
+description: "Three small Flash games I made around age 12, brought back to life in today's browsers with the Ruffle emulator. No plugin needed."
 translationKey: repository-note-flashgames
 repository_note: "FlashGames"
+docs: true
 mermaid: true
 ---
 
-{{< repository-note >}}
+## A shoebox of old drawings, except they move
+
+Some people find their childhood drawings in a box. I found games. I made them around age 12, in 2010, for an after-school program, back when the web was full of little Flash games.
+
+Then Flash Player was retired at the end of 2020, and browsers stopped running these files. This page puts them back on screen. The README dedicates it to my 12-year-old self.
+
+## Go play
+
+The [collection](https://antoinebou12.github.io/FlashGames/) has three games:
+
+| Game | What you do | Controls |
+| --- | --- | --- |
+| [Tag](https://antoinebou12.github.io/FlashGames/#tag) | Chase, and do not get caught | Arrow keys and space |
+| [Ricochet Kill](https://antoinebou12.github.io/FlashGames/#ricochet_kill) | Bounce shots off walls to reach targets | Mouse |
+| [Ballon](https://antoinebou12.github.io/FlashGames/#ballon) | React in time with the balloons | Arrow keys |
+
+Two of the files still carry their birth certificate: they say they were made with Adobe Flash Professional CS5 in November 2010.
+
+## How an old file runs today
+
+A `.swf` file is a sealed package: drawings, sounds and ActionScript code. [Ruffle](https://ruffle.rs/) is a Flash Player emulator written by other people in Rust and compiled for the browser. It opens the package and plays it, so I did not have to rewrite any game.
+
+{{< sequence title="Opening a game from a link" >}}
+actors: You | Page | Ruffle | Game file
+You -> Page: Open a link ending in `#tag`
+Page -> Ruffle: Creates a player
+Page -> Ruffle: Give it the game's address
+Ruffle -> Game file: Downloads the `.swf`
+Game file --> Ruffle: Drawings, sounds, code
+Ruffle --> You: The game, as in 2010
+{{< /sequence >}}
+
+{{< diagram "architecture" "One web page, a borrowed player and three old files." >}}
+
+## The few lines that do it
+
+The whole site is one HTML file. This is the part that starts a game.
+
+{{< walk lang="javascript" file="index.html" url="https://github.com/antoinebou12/FlashGames/blob/7ee14ee2c3029c3b797d22f7594d04c4c900441c/index.html#L154-L183" >}}
+const container = document.getElementById("swfContainer");
+container.innerHTML = ''; // Clear the container
+
+// Create a new Ruffle player
+const ruffle = window.RufflePlayer.newest();
+const player = ruffle.createPlayer();
+
+// Set player attributes - larger game size
+player.style.width = "100%";
+player.style.height = "800px";
+
+container.appendChild(player);
+
+// Add event listeners for player
+player.addEventListener("loadeddata", () => {
+    hideLoading();
+});
+
+player.addEventListener("error", (e) => {
+    hideLoading();
+    alert("Error loading game: " + e.detail.error);
+});
+
+// Load the SWF file
+player.load({
+    url: gameData.url,
+    allowScriptAccess: true,
+    quality: "high",
+    wmode: "direct"
+});
+===
+1-2 | Empty the frame, so the previous game stops.
+4-6 | Ask Ruffle for its newest player.
+8-12 | Make it fill the width and put it on the page.
+14-22 | Hide the loading circle when ready, or show the error.
+24-30 | Hand over the file address and let it play.
+{{< /walk >}}
+
+The `#tag` at the end of the address is how the page remembers which game you want, so you can send a friend straight to it.
+
+## Run it yourself
+
+```bash
+git clone https://github.com/antoinebou12/FlashGames.git
+cd FlashGames
+```
+
+Open `index.html`. You still need the internet: the page loads Ruffle from a public package server and the games from the published site.
+
+It asks for no account and no data. One thing to know if you reuse the code: it lets the game files talk to the page (`allowScriptAccess`) and takes whatever Ruffle version is newest. That is fine for my own three games, not for files from strangers.

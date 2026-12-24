@@ -1,52 +1,72 @@
 {
-  "title": "One repository behind the whole CV site",
+  "title": "The site you may be on right now",
   "lines": [
     {
       "speaker": "A",
-      "text": "Here's a site that holds a CV in two languages, a PDF version, a machine-readable resume and a blog. And it all comes out of one repository."
+      "text": "There's a decent chance you're listening to this on the very site we're about to describe."
     },
     {
       "speaker": "B",
-      "text": "That sounds like a lot to keep in sync."
+      "text": "Hello from inside the machine."
     },
     {
       "speaker": "A",
-      "text": "That's the point of the project. The bilingual CV pages are static HTML. The PDFs are written in LaTeX. The resume also exists as structured data, and there's a Hugo blog on top."
+      "text": "The repository is simply called CV. It holds Antoine's résumé and a blog, with one page for each of his public projects."
     },
     {
       "speaker": "B",
-      "text": "So how does it all get published?"
+      "text": "A résumé needs a whole repository?"
     },
     {
       "speaker": "A",
-      "text": "A local script builds and validates both the CV and the blog, then publishes them together from the docs folder on the main branch. One command, one result."
+      "text": "Think of the readers. A recruiter wants a PDF. A phone wants a web page. A program wants plain data. Now do all of that in English and in French."
     },
     {
       "speaker": "B",
-      "text": "Why static pages?"
+      "text": "That's a lot of copies of the same job title."
     },
     {
       "speaker": "A",
-      "text": "The project describes itself as a high-performance, accessible, bilingual portfolio with zero runtime overhead. Nothing runs on a server when you open it, so it loads fast."
+      "text": "And copies drift apart. So the project keeps them side by side, and scripts check that the two languages still line up."
     },
     {
       "speaker": "B",
-      "text": "Is it all one language?"
+      "text": "What happens when he changes something?"
     },
     {
       "speaker": "A",
-      "text": "No, and that's fun. JavaScript, HTML, Python and TeX each make up a real share of the code. It's mostly the build tooling and the pages themselves."
+      "text": "He runs one command on his own computer. It builds the whole site, checks the result and publishes it. If any step fails, it stops there."
     },
     {
       "speaker": "B",
-      "text": "And the tests?"
+      "text": "What kind of thing does it check?"
     },
     {
       "speaker": "A",
-      "text": "There's automated checking in the pipeline, with Python's unittest among the tools. The full write-up on the page explains the publishing paths."
+      "text": "My favourite: every project he links to. A link that only works for him would look fine on his machine, because he's signed in. So the script asks GitHub without signing in, and sees what a visitor would see."
+    },
+    {
+      "speaker": "B",
+      "text": "That's a mistake I'd make for sure."
+    },
+    {
+      "speaker": "A",
+      "text": "It also cleans up. If a page is renamed, the old one would stay online forever, so the build removes whatever it no longer produces."
+    },
+    {
+      "speaker": "B",
+      "text": "Where does it all end up?"
+    },
+    {
+      "speaker": "A",
+      "text": "In one folder of plain files that GitHub serves. There's no server of his own to look after."
+    },
+    {
+      "speaker": "B",
+      "text": "And whoever wants to borrow the idea can read how it's done. We'll be here."
     }
   ],
-  "audio_hash": "35b265caf0660ba8",
-  "duration_seconds": 73,
-  "source_hash": "e19be3fc6921ea7d"
+  "audio_hash": "2f4ad6f8721eca87",
+  "duration_seconds": 89,
+  "source_hash": "778180c25fd2b94b"
 }

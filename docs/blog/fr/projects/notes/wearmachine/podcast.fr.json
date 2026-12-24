@@ -1,67 +1,60 @@
 {
-  "title": "Un banc pour user des matériaux",
+  "title": "L’usure, au millimètre près",
   "lines": [
     {
       "speaker": "A",
-      "text": "Pour étudier l’usure d’une surface, il faut d’abord en user une, et de la même façon chaque fois. Ça prend une machine, et ce dépôt en contient les pièces."
+      "text": "Il y a des machines pour polir, pour nettoyer, pour réparer. Celle d’Antoine sert à user des choses, toujours de la même manière."
     },
     {
       "speaker": "B",
-      "text": "Donc c’est une machine pour égratigner des choses exprès ?"
+      "text": "Mon divan fait ça gratuitement."
     },
     {
       "speaker": "A",
-      "text": "En gros, oui. WearMachine rassemble les pièces du banc d’abrasion utilisé dans la recherche de maîtrise d’Antoine à l’ÉTS sur l’usure dans l’espace texture. Un échantillon glisse sur un rail sous une charge choisie, puis passe sous un capteur GelSight."
+      "text": "Ton divan ne note pas la distance. Pour mesurer l’usure, il faut la même pression, la même vitesse et la même distance à chaque essai. Un bras humain n’y arrive pas. Le banc, lui, y arrive, et ses mesures appuient la recherche de maîtrise d’Antoine."
     },
     {
       "speaker": "B",
-      "text": "Et le dépôt, c’est le plan de construction ?"
+      "text": "Il ressemble à quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Pour les gabarits sur mesure, oui : des fichiers STEP modifiables, des STL prêts à imprimer, des contours DXF pour la découpe à plat et des planches de dessin. Il est publié sous ETSim pour qui veut reconstruire ou adapter le montage."
+      "text": "Un moteur fait tourner une tige filetée, comme dans une imprimante 3D. La tige traîne un chariot lesté, en va-et-vient, sur du papier abrasif. Une carte Arduino envoie des impulsions au moteur et les compte. Avec les réglages de la page, 250 impulsions font un millimètre."
     },
     {
       "speaker": "B",
-      "text": "Quelles sont les pièces ?"
+      "text": "Et si ma distance ne tombe pas juste ?"
     },
     {
       "speaker": "A",
-      "text": "Trois familles. Le rail, avec les rails, les pièces d’extrémité, un poussoir et un support pour un moteur pas à pas. Les poids, avec des porte-poids de dix, vingt, cinquante, cent, deux cents, cinq cents et mille grammes. Et la famille GelSight, avec des supports qui tiennent l’échantillon sous le capteur."
+      "text": "Il fait les allers-retours complets, puis un plus court. Pour 450 millimètres avec une course de 100, ça donne deux allers-retours, puis 25 millimètres dans chaque sens. Il finit là où il a commencé."
     },
     {
       "speaker": "B",
-      "text": "Pourquoi autant de poids ?"
+      "text": "Plus ordonné que moi. Et l’usure, on la voit comment ?"
     },
     {
       "speaker": "A",
-      "text": "Chaque porte-poids fixe la charge normale sur l’échantillon, ce qui rend l’essai reproductible. On choisit le poids, on fait glisser l’échantillon, on le numérise et on compare."
+      "text": "À chaque palier, l’échantillon passe sous un capteur GelSight, qui enregistre son relief. On obtient la même zone, de plus en plus usée."
     },
     {
       "speaker": "B",
-      "text": "On peut voir à quoi ça ressemble ?"
+      "text": "Est-ce que je peux m’en construire un ?"
     },
     {
       "speaker": "A",
-      "text": "La page offre une visionneuse 3D qu’on peut faire tourner et zoomer, avec les pièces du rail en bleu, les porte-poids en orange et les supports d’échantillon en vert. Il y a aussi des dessins, dont une planche d’assemblage datée de mars 2025 qui montre deux rails et une traverse percée de cinq logements de tailles croissantes."
+      "text": "Les pièces à imprimer, les contours à découper, le programme et un guide de montage en français sont dans le dépôt. Le capteur, lui, est un produit commercial. Et garde tes doigts loin du chariot."
     },
     {
       "speaker": "B",
-      "text": "Et les échantillons qui en sortent ?"
+      "text": "Compris. Je laisse le divan travailler."
     },
     {
       "speaker": "A",
-      "text": "Les surfaces mesurées avec ce type d’essai sont publiées dans un autre projet, WearSurfacesDatasets, avec des charges de dix à deux cents grammes. Le banc produit l’usure, et le jeu de données garde les captures."
-    },
-    {
-      "speaker": "B",
-      "text": "Par où commencer ?"
-    },
-    {
-      "speaker": "A",
-      "text": "Il n’y a rien à exécuter. On ouvre les STEP dans un logiciel de CAO pour changer les cotes, on tranche les STL pour les imprimer, ou on utilise les DXF pour la découpe laser. La page écrite a le tableau complet des pièces et les dessins."
+      "text": "Sur la page, tu peux faire tourner les pièces en 3D."
     }
   ],
-  "audio_hash": "d6b1d0f900e4f15f",
-  "duration_seconds": 136
+  "audio_hash": "3359d951b4452858",
+  "duration_seconds": 104,
+  "source_hash": "91e0bde54eba8aab"
 }

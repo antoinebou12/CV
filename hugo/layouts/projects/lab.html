@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{- /* A page you can play with: title, one paragraph, the demo, then the explanation. The demo's markup is in
+       partials/labs/<lab>.html and its script in assets/labs/<lab>.js. */ -}}
+{{- $fr := eq .Lang "fr" -}}
+<article class="lab">
+  <nav class="proj-back" aria-label="{{ if $fr }}Fil d’Ariane{{ else }}Breadcrumb{{ end }}">{{ with site.GetPage "/projects" }}<a href="{{ .RelPermalink }}">{{ if $fr }}Tous les projets{{ else }}All projects{{ end }}</a>{{ end }}</nav>
+  <header class="proj-head">
+    <h1 id="single-post-title">{{ .Title }}</h1>
+    <p class="proj-lede">{{ .Description }}</p>
+    <ul class="proj-facts">{{ range .Params.facts }}<li>{{ . }}</li>{{ end }}</ul>
+    {{ with .Params.links }}<p class="proj-actions">{{ range . }}<a href="{{ if strings.HasPrefix .url "http" }}{{ .url }}{{ else }}{{ path.Join (path.Dir (strings.TrimSuffix "/" (urls.Parse site.Home.Permalink).Path | replaceRE "/fr$" "")) .url }}{{ end }}">{{ .label }}</a>{{ end }}</p>{{ end }}
+  </header>
+  <noscript><p>{{ if $fr }}La démo demande JavaScript. Le texte et les images plus bas expliquent le projet.{{ else }}The demo needs JavaScript. The text and pictures below explain the project.{{ end }}</p></noscript>
+  {{ partial (printf "labs/%s.html" .Params.lab) . }}
+  {{ partial "project-video.html" . }}
+  <div class="proj-prose">{{ .Content }}</div>
+  {{ with resources.Get (printf "labs/%s.css" .Params.lab) }}{{ with . | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}{{ end }}
+  {{ $js := resources.Get (printf "labs/%s.js" .Params.lab) | minify | fingerprint }}
+  <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+</article>
+{{ end }}

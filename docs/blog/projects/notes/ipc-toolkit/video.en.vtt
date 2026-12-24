@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 75493208bf67f541
+
+00:00:00.500 --> 00:00:03.343
+Contact and friction for physics simulators
+
+00:00:04.613 --> 00:00:10.934
+Drop a cloth on a ball in a simulation, take a slightly long time step, and the cloth ends up inside the ball.
+
+00:00:11.254 --> 00:00:16.294
+This library keeps surfaces from crossing, and it plugs into the simulator you already have.
+
+00:00:17.564 --> 00:00:23.885
+Your simulator hands over its surfaces as a mesh, and the library finds the spots that are getting close.
+
+00:00:24.205 --> 00:00:29.345
+It gives back a barrier that pushes them apart, and a step size that lets nothing pass through.
+
+00:00:30.615 --> 00:00:34.445
+Give your solver contact handling without writing the collision geometry.
+
+00:00:34.765 --> 00:00:39.247
+Make a surface grip more one way than the other, like a material with a grain.
+
+00:00:39.567 --> 00:00:44.275
+Install the Python version and try an idea before writing any C++.
+
+00:00:45.545 --> 00:00:51.443
+This is a fork, and the library belongs to the original project. Five pull requests have made it back there.

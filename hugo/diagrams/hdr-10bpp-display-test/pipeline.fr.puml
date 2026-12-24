@@ -1,0 +1,9 @@
+rectangle "Fichier TIFF\n16 bits par canal" as file
+rectangle "Tableau NumPy\nlu par imageio" as arr
+rectangle "Mots de 32 bits\nun par pixel" as word
+rectangle "Surface Cairo RGB30\ndessinée dans une fenêtre GTK" as surf
+rectangle "Serveur X à 30 bits\npilote, câble, écran" as x
+file -down-> arr
+arr -down-> word : masquer, décaler, additionner
+word -down-> surf
+surf -down-> x : des bits peuvent se perdre

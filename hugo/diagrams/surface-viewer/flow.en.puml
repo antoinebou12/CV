@@ -1,0 +1,12 @@
+component "A formula\nhills, waves, circles" as f
+component "Grid of heights" as g
+component "Brought between\n0 and 1" as n
+component "Colour for\neach point" as c
+component "Sheet of triangles\nraised by height" as m
+component "Landscape\nyou can turn" as v
+f -down-> g
+g -down-> n
+n -down-> c
+c -down-> m
+g -down-> m
+m -down-> v

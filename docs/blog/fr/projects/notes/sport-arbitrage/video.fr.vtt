@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script a4d1550fd1ef3455
+
+00:00:00.500 --> 00:00:02.690
+Le calcul derrière deux cotes en désaccord
+
+00:00:03.960 --> 00:00:08.753
+Deux sites de paris voient rarement un match du même œil, et parfois leurs cotes laissent un petit écart.
+
+00:00:09.073 --> 00:00:15.271
+Cette calculatrice du club AlgoÉTS vérifie si l'écart existe, et montre l'arithmétique derrière.
+
+00:00:16.541 --> 00:00:20.311
+Vous entrez les cotes de deux sites, et la page additionne l'inverse de chacune.
+
+00:00:20.631 --> 00:00:25.732
+Si la somme passe sous un, une fiche affiche un partage de la mise qui rapporte autant d'un bord que de l'autre.
+
+00:00:27.002 --> 00:00:29.409
+Voyez si deux séries de cotes laissent un écart ou non.
+
+00:00:29.729 --> 00:00:32.498
+Passez à trois issues quand un match peut finir à égalité.
+
+00:00:32.818 --> 00:00:36.304
+Suivez les mêmes formules dans un carnet Python avec des cotes d'exemple.
+
+00:00:37.574 --> 00:00:44.403
+La page parle de profit garanti, et ce n'est vrai que sur papier. Elle ignore tout des cotes qui bougent et des paris refusés.

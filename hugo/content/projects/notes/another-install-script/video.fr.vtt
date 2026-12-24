@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 79fede18e6231022
+
+00:00:00.500 --> 00:00:02.694
+Cochez une case, installez un service
+
+00:00:03.964 --> 00:00:09.072
+Vous louez un petit serveur, puis vous passez la soirée à copier des commandes trouvées sur dix sites différents.
+
+00:00:09.392 --> 00:00:15.423
+Ce script rassemble ces programmes dans un menu en mode texte. Vous cochez, il tape à votre place.
+
+00:00:16.693 --> 00:00:20.740
+Chaque programme a son dossier, avec un fichier Docker Compose et un court script.
+
+00:00:21.060 --> 00:00:25.529
+Le menu trouve le dossier par son nom, démarre le conteneur et ouvre les ports nécessaires.
+
+00:00:26.799 --> 00:00:30.618
+Installez Docker et quelques services par une simple connexion à distance.
+
+00:00:30.938 --> 00:00:36.004
+Choisissez parmi environ 80 services, du gestionnaire de mots de passe au lecteur multimédia.
+
+00:00:36.324 --> 00:00:40.184
+Copiez un dossier, changez deux fonctions, et il peut rejoindre le menu.
+
+00:00:41.454 --> 00:00:47.455
+Il n'a été essayé que sur Ubuntu 18.04, alors prenez une machine que vous pouvez effacer sans regret.

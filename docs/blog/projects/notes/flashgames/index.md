@@ -1,82 +1,113 @@
-# FlashGames: A static shell around a Flash runtime
+# FlashGames: the games I made at 12, playable again
 
-> FlashGames preserves small Flash games in a browser-facing collection. The page selects a SWF and hosts the Ruffle player. The game binary and the…
+> Three small Flash games I made around age 12, brought back to life in today's browsers with the Ruffle emulator. No plugin needed.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/flashgames/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/flashgames/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/FlashGames
-- License: MIT
-- Inspected revision: 7ee14ee2c3029c3b797d22f7594d04c4c900441c
+- Created: 2023-10-14. Last activity: 2025-04-10
+- Commits: 21. Stars: 2. License: MIT
+- Languages: HTML 100%
 
-## Summary
 
-FlashGames preserves small Flash games in a browser-facing collection. The page selects a SWF and hosts the Ruffle player. The game binary and the surrounding HTML interface remain separate pieces.
 
-**Why it exists:** Preservation archive of early 2010s ActionScript/Flash game creations with self-contained assets.
+## A shoebox of old drawings, except they move
 
-**Best fit:** Digital preservation and retro gaming nostalgia.
+Some people find their childhood drawings in a box. I found games. I made them around age 12, in 2010, for an after-school program, back when the web was full of little Flash games.
 
-## Use cases
+Then Flash Player was retired at the end of 2020, and browsers stopped running these files. This page puts them back on screen. The README dedicates it to my 12-year-old self.
 
-A browser page that replays three Flash games from 2010 through the Ruffle emulator, with no plugin needed.
+## Go play
 
-- **Pick a game from the list** (Player): The #swfSelector drop-down in index.html lists Tag, Ricochet Kill and Ballon, each with a short description.
-- **Play a SWF in the browser** (Player, Ruffle emulator): loadSWF() creates a Ruffle player with RufflePlayer.newest() and loads tag.swf, ricochet kill.swf or jeux.swf into #swfContainer.
-- **Open a game by URL hash** (Player): updateHash() writes the game key into the URL hash, and the load and hashchange listeners reload that game, so a link like #tag opens it directly.
-- **Run the collection locally** (Player, Ruffle emulator): The README says to clone the repository and open index.html; Ruffle is loaded from unpkg, so a network connection is still needed.
+The [collection](https://antoinebou12.github.io/FlashGames/) has three games:
 
-### Scenario: Replaying Ricochet Kill from a shared link
+| Game | What you do | Controls |
+| --- | --- | --- |
+| [Tag](https://antoinebou12.github.io/FlashGames/#tag) | Chase, and do not get caught | Arrow keys and space |
+| [Ricochet Kill](https://antoinebou12.github.io/FlashGames/#ricochet_kill) | Bounce shots off walls to reach targets | Mouse |
+| [Ballon](https://antoinebou12.github.io/FlashGames/#ballon) | React in time with the balloons | Arrow keys |
 
-1. Open https://antoinebou12.github.io/FlashGames/ (or index.html from a clone).
-2. The page loads the first game, Tag, because no hash is set.
-3. Choose Ricochet Kill in the Select a Game list; the URL becomes #ricochet_kill.
-4. Ruffle loads ricochet kill.swf into the black game area and the description bar updates.
-5. Play with the mouse, then copy the URL to send someone straight to the same game.
+Two of the files still carry their birth certificate: they say they were made with Adobe Flash Professional CS5 in November 2010.
 
-## Languages (GitHub Linguist bytes)
+## How an old file runs today
 
-| Language | % |
-| --- | ---: |
-| HTML | 100 |
+A `.swf` file is a sealed package: drawings, sounds and ActionScript code. [Ruffle](https://ruffle.rs/) is a Flash Player emulator written by other people in Rust and compiled for the browser. It opens the package and plays it, so I did not have to rewrite any game.
 
-## Features and components
+**Opening a game from a link**
 
-- **Selection and runtime** — index.html includes the Ruffle script, a game selector and a player container. Selection updates the page state before loading the chosen SWF. Styles and icons come from CDN assets rather than a local frontend build.
-- **Preserved game files** — The repository stores the SWF files alongside the page. Ruffle supplies the browser-compatible execution layer; the page does not rewrite the games into JavaScript source.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- Game selector → Static page state
-- Static page state → Ruffle player
-- Selected SWF → Ruffle player
-
-```mermaid
-flowchart LR
-  n0["Game selector"]
-  n1["Static page state"]
-  n2["Ruffle player"]
-  n3["Selected SWF"]
-  n0 --> n1
-  n1 --> n2
-  n3 --> n2
+```text
+actors: You | Page | Ruffle | Game file
+You -> Page: Open a link ending in `#tag`
+Page -> Ruffle: Creates a player
+Page -> Ruffle: Give it the game's address
+Ruffle -> Game file: Downloads the `.swf`
+Game file --> Ruffle: Drawings, sounds, code
+Ruffle --> You: The game, as in 2010
 ```
 
-**One path through the code:** Trace the selector’s updateHash handler toward the player container. This is a useful distinction when debugging: a selector problem belongs to the page, while unsupported game behavior may belong to the runtime.
+*Diagram: One web page, a borrowed player and three old files.*
 
-## Constraints and checks
+## The few lines that do it
 
-Runtime compatibility must be checked per game. External scripts also affect availability even though the page itself is static.
+The whole site is one HTML file. This is the part that starts a game.
 
-## Files to read
+[index.html](https://github.com/antoinebou12/FlashGames/blob/7ee14ee2c3029c3b797d22f7594d04c4c900441c/index.html#L154-L183)
 
-- [index.html](https://github.com/antoinebou12/FlashGames/blob/main/index.html)
-- [README.md](https://github.com/antoinebou12/FlashGames/blob/main/README.md)
+```javascript
+const container = document.getElementById("swfContainer");
+container.innerHTML = ''; // Clear the container
+
+// Create a new Ruffle player
+const ruffle = window.RufflePlayer.newest();
+const player = ruffle.createPlayer();
+
+// Set player attributes - larger game size
+player.style.width = "100%";
+player.style.height = "800px";
+
+container.appendChild(player);
+
+// Add event listeners for player
+player.addEventListener("loadeddata", () => {
+    hideLoading();
+});
+
+player.addEventListener("error", (e) => {
+    hideLoading();
+    alert("Error loading game: " + e.detail.error);
+});
+
+// Load the SWF file
+player.load({
+    url: gameData.url,
+    allowScriptAccess: true,
+    quality: "high",
+    wmode: "direct"
+});
+```
+
+- Lines 1-2: Empty the frame, so the previous game stops.
+- Lines 4-6: Ask Ruffle for its newest player.
+- Lines 8-12: Make it fill the width and put it on the page.
+- Lines 14-22: Hide the loading circle when ready, or show the error.
+- Lines 24-30: Hand over the file address and let it play.
+
+The `#tag` at the end of the address is how the page remembers which game you want, so you can send a friend straight to it.
+
+## Run it yourself
+
+```bash
+git clone https://github.com/antoinebou12/FlashGames.git
+cd FlashGames
+```
+
+Open `index.html`. You still need the internet: the page loads Ruffle from a public package server and the games from the published site.
+
+It asks for no account and no data. One thing to know if you reuse the code: it lets the game files talk to the page (`allowScriptAccess`) and takes whatever Ruffle version is newest. That is fine for my own three games, not for files from strangers.
 
 

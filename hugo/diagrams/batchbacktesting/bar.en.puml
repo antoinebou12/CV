@@ -1,0 +1,11 @@
+start
+:New daily bar;
+if (EMA 20 crosses above EMA 80?) then (yes)
+  :Close position, buy\nstop 90 %, target 125 %;
+elseif (EMA 80 crosses above EMA 20?) then (yes)
+  :Close position, sell short\nstop 110 %, target 75 %;
+else (no)
+  :Do nothing;
+endif
+:The library checks stop\nand target on later bars;
+stop

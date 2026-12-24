@@ -1,68 +1,68 @@
 {
-  "title": "Un client Python pour un jeu boursier",
+  "title": "Le robot qui jouait à la bourse",
   "lines": [
     {
       "speaker": "A",
-      "text": "Et si vous pouviez piloter un jeu de bourse depuis un script Python, sans risquer un sou ? C'est ce que permet marketwatch, le petit paquet d'Antoine."
+      "text": "Il existe un jeu gratuit où tu achètes de vraies actions avec de l'argent fictif. Tu t'inscris, tu négocies, tu grimpes au classement. Et là, tu te dis : et si un programme jouait à ma place ?"
     },
     {
       "speaker": "B",
-      "text": "Un jeu de bourse ? Du trading virtuel ?"
+      "text": "Je chercherais la porte réservée aux développeurs."
     },
     {
       "speaker": "A",
-      "text": "Exactement. MarketWatch propose un jeu boursier virtuel, et Antoine voulait en automatiser certaines tâches. Il a donc publié un client sur PyPI. On l'installe avec pip, on se connecte avec son nom d'utilisateur et son mot de passe, et on peut lister ses parties, consulter un prix, comme celui d'Apple, et plus encore."
+      "text": "Il n'y en avait pas. MarketWatch, le site derrière le jeu, n'offre pas d'accès public aux programmes. En mars 2023, Antoine Boucher a donc fabriqué sa propre porte : un paquet Python qui s'appelle tout simplement marketwatch."
     },
     {
       "speaker": "B",
-      "text": "Concrètement, il fait quoi ?"
+      "text": "Comment on parle à un site qui ne t'attend pas ?"
     },
     {
       "speaker": "A",
-      "text": "Il gère les listes de suivi : créer, lister, mettre à jour des symboles. Il lit les parties et leurs paramètres. Il affiche le portefeuille, avec les positions et les ordres en attente. Il passe des achats et des ventes dans les règles du jeu. Et il récupère le classement d'une partie."
+      "text": "On se comporte comme un navigateur. Le paquet se connecte comme le ferait une personne, garde la session d'une page à l'autre et lit les pages pour y trouver les chiffres. Il est parti de deux projets libres plus anciens et en a fait quelque chose qui s'installe en une commande."
     },
     {
       "speaker": "B",
-      "text": "Pourquoi ne pas simplement utiliser curl ?"
+      "text": "Et une fois installé ?"
     },
     {
       "speaker": "A",
-      "text": "Parce que le jeu repose sur des cookies de session, des règles de partie et des classements qui changent. Un petit wrapper Python règle ça au même endroit. C'est comme une télécommande pour le site : une seule connexion, puis plein de boutons."
+      "text": "Trois petites lignes. Le prix d'Apple, le classement, et cent actions achetées dans ta partie. Par contre, le paquet ne choisit jamais quoi acheter. Il porte la commande, comme un serveur au restaurant. Le choix du plat, c'est toi."
     },
     {
       "speaker": "B",
-      "text": "Et la conception reste volontairement légère."
+      "text": "Chacun peut donc y brancher ses idées."
     },
     {
       "speaker": "A",
-      "text": "Oui. C'est un client sous forme de classe, donc une connexion sert à plusieurs appels dans un script. Chaque point d'accès a sa méthode explicite, facile à retrouver dans le code. Pas de couche base de données, pas de moteur de stratégie : juste du HTTP qui épouse le site. Les stratégies restent dans votre propre dépôt."
+      "text": "Lui en a esquissé une : une tâche planifiée sur GitHub, réglée pour se réveiller toutes les cinq minutes, regarder neuf grandes entreprises et négocier quand une moyenne rapide croise une moyenne lente. Toujours dans un jeu, toujours avec du faux argent."
     },
     {
       "speaker": "B",
-      "text": "Pourquoi tenir à la documentation ?"
+      "text": "Une salle des marchés gratuite, où personne ne se fait mal. D'autres s'en sont servis ?"
     },
     {
       "speaker": "A",
-      "text": "Pour que les coéquipiers aient une surface claire : voici comment lister les parties, plutôt qu'un script qu'on se passe de main en main. La doc est sur GitHub Pages, avec les détails de connexion."
+      "text": "Le paquet a été téléchargé plus de trente-neuf mille fois, en comptant les miroirs et les installations automatiques. D'autres développeurs ont aussi envoyé des améliorations."
     },
     {
       "speaker": "B",
-      "text": "Ça se place où dans ses autres travaux ?"
+      "text": "Et aujourd'hui ?"
     },
     {
       "speaker": "A",
-      "text": "Ça va bien avec ses projets de backtesting. BatchBacktesting teste des stratégies sur des données historiques, et ce client permet d'essayer des idées dans une vraie partie, pratique pour de petits bots et du criblage."
+      "text": "Le site a changé sa page de connexion et demande maintenant de prouver qu'on est humain. Le projet a donc vécu un peu plus d'un an, puis il a été archivé. Le code reste ouvert pour qui veut voir comment ce genre de client se construit."
     },
     {
       "speaker": "B",
-      "text": "Donc on retient un wrapper bien rangé qui rend un jeu scriptable."
+      "text": "Il dirait quoi à quelqu'un qui commence demain ?"
     },
     {
       "speaker": "A",
-      "text": "Voilà. L'article donne les liens vers PyPI, la documentation et le code source sur GitHub."
+      "text": "De chercher d'abord la porte officielle. Et de séparer la lecture des prix publics de la partie qui se connecte, pour que chacune vive sa vie. L'article complet raconte tout, avec le code."
     }
   ],
-  "source_hash": "e7fd50bc12d9a415",
-  "audio_hash": "79c6a40ee4b3fa55",
-  "duration_seconds": 141
+  "audio_hash": "923c9f7740a18492",
+  "duration_seconds": 134,
+  "source_hash": "9861f383c3f7acca"
 }

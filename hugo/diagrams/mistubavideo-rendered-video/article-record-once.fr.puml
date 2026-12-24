@@ -1,0 +1,11 @@
+component "Simulation\nlancée une fois" as s
+file "Enregistrement\nformes, positions, usure" as r
+component "Rendu A\ncaméra de face" as a
+component "Rendu B\nautre angle, autre lumière" as b
+file "Première vidéo" as va
+file "Seconde vidéo" as vb
+s -down-> r
+r -down-> a
+r -down-> b
+a -down-> va
+b -down-> vb

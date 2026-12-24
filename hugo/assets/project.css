@@ -1,0 +1,105 @@
+/* One project page, and the pages you can play with (layouts/projects/single.html and lab.html). */
+.proj, .lab { max-width: 860px; margin: 0 auto; color: var(--text-strong); font: 400 1.0625rem/1.7 var(--type-body); }
+.lab { max-width: 1040px; }
+.proj :is(h1, h2, h3), .lab :is(h1, h2, h3) { margin: 0; color: var(--text-strong); text-wrap: balance; }
+.proj h1, .lab h1 { font: 600 clamp(2.4rem, 6vw, 4rem)/1.02 var(--type-display); letter-spacing: -.03em; overflow-wrap: anywhere; }
+.proj h2, .lab h2 { margin-bottom: 1.1rem; font: 600 clamp(1.6rem, 3.5vw, 2.15rem)/1.12 var(--type-display); letter-spacing: -.02em; }
+.proj h3, .lab h3 { margin: 2rem 0 .5rem; font: 700 1.125rem/1.35 var(--type-body); }
+.proj :is(p, ul, ol, dl, dd), .lab :is(p, ul, ol, dl, dd) { margin: 0; padding: 0; }
+.proj a, .lab a { color: var(--brand-accent); text-underline-offset: .2em; }
+.proj-back { margin-bottom: 1.25rem; }
+.proj-back a { display: inline-flex; align-items: center; min-height: 44px; }
+.proj-lede { max-width: 44rem; margin-top: 1rem !important; font-size: clamp(1.125rem, 2vw, 1.3rem); line-height: 1.55; }
+.proj-facts { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-top: 1rem !important; list-style: none; color: var(--text-muted); }
+.proj-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.5rem; margin-top: 1.25rem !important; }
+.proj-actions a { display: inline-flex; align-items: center; min-height: 44px; }
+.proj .proj-btn, .lab .proj-btn { padding: 0 1.4rem; border-radius: 4px; background: var(--brand-accent); color: var(--surface-1); font-weight: 700; text-decoration: none; }
+.proj-video { margin: 2.25rem 0 0; }
+.proj-video video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 6px; background: #1b2836; }
+.proj .podcast-player { margin-top: 1.5rem !important; }
+.proj-section { margin-top: clamp(2.75rem, 6vw, 4rem); }
+.proj-list > div { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: .15rem 1.75rem; padding: .9rem 0; border-top: 1px solid var(--surface-border); }
+.proj-list dt { margin: 0; font-weight: 700; }
+.proj-list dd { overflow-wrap: anywhere; }
+.proj-steps { padding-left: 1.4rem !important; list-style: decimal; }
+.proj-steps li { padding: .2rem 0 .2rem .3rem; }
+.proj-section > p + p { margin-top: 1rem; }
+.proj-section .terminal + .terminal, .proj-more { margin-top: 1rem; }
+.proj-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--brand-accent); }
+.proj-quiet { margin-top: 1rem !important; color: var(--text-muted); font-size: .9375rem; }
+.proj-links { list-style: none; }
+.proj-links a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+.proj-links code { font-size: .9em; }
+.proj .repo-diagram-block { margin: 1.75rem 0; }
+
+.proj-prose { margin-top: 2.5rem; }
+.proj-prose :is(p, ul, ol) { max-width: 46rem; }
+.proj-prose > * + * { margin-top: 1.1rem !important; }
+.proj-prose > h2 { margin-top: clamp(2.75rem, 6vw, 4rem) !important; }
+.proj-prose > h2:first-child { margin-top: 0 !important; }
+.proj-prose > h3 { margin-top: 2rem !important; }
+.proj-prose :is(ul, ol) { padding-left: 1.4rem; }
+.proj-prose ul { list-style: disc; }
+.proj-prose ol { list-style: decimal; }
+.proj-prose li + li { margin-top: .35rem; }
+.proj-prose :is(img, video) { max-width: 100%; height: auto; border-radius: 6px; }
+.proj-prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.proj-prose :is(th, td) { padding: .6rem .9rem .6rem 0; border-bottom: 1px solid var(--surface-border); text-align: left; vertical-align: top; }
+.proj-prose pre { overflow-x: auto; padding: 1rem 1.1rem; border-radius: 6px; font-size: .9rem; line-height: 1.6; }
+.proj-prose figure { margin: 1.5rem 0; }
+.proj-prose figcaption { margin-top: .5rem; color: var(--text-muted); font-size: .9375rem; }
+@media (max-width: 640px) { .proj-list > div { grid-template-columns: minmax(0, 1fr); } }
+.proj li, .lab .proj-facts li { padding-left: 0; }
+.proj .proj-steps li, .proj .proj-prose li { padding-left: .3rem; }
+.proj code::before, .proj code::after { content: none; }
+.proj .repo-diagram-stats { display: none; }
+.proj .diagram-interactive, .proj .post-diagram { max-width: 100%; min-width: 0; }
+.proj-section > details.proj-files { margin-top: 0; }
+
+/* Demos */
+.demo, .lab { --lab-a: #0f6a5f; --lab-b: #c2571a; --lab-c: #7d93a3; }
+html.dark .demo, html.dark .lab { --lab-a: #6fdbd0; --lab-b: #ffa56b; --lab-c: #7f98ab; }
+.demo { margin-top: 2.5rem; }
+.demo[hidden], .demo [hidden] { display: none; }
+.demo-row { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; margin-top: 1rem !important; }
+.demo-choice { display: flex; flex-wrap: wrap; gap: .5rem; }
+.demo button { min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--surface-border); border-radius: 22px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.demo button:hover:not(:disabled) { border-color: var(--brand-accent); }
+.demo button:disabled { cursor: default; }
+.demo :is(button[aria-pressed="true"], .demo-go) { background: var(--brand-accent); border-color: var(--brand-accent); color: var(--surface-1); font-weight: 700; }
+.demo-plot { margin-top: 1rem; min-height: 190px; }
+.demo-plot svg { display: block; max-width: 100%; overflow: visible; font: 400 14px var(--type-body); }
+.demo-plot text { fill: var(--text-muted); }
+.demo-plot .row, .demo-plot .mean-text { fill: var(--text-strong); font-weight: 700; }
+.demo-plot .row { font-size: 16px; }
+.demo-plot .grid { stroke: var(--surface-border); }
+.demo-plot .mean { stroke: var(--text-strong); stroke-width: 2; }
+.demo-plot .dot { cursor: pointer; stroke: var(--surface-1); stroke-width: 1.5; }
+.demo-plot .k0 { fill: var(--lab-b); } .demo-plot .k1 { fill: var(--lab-a); }
+.demo-plot .dot.on { stroke: var(--text-strong); stroke-width: 3; }
+.demo-plot .dot:focus { outline: none; stroke: var(--text-strong); stroke-width: 3; }
+.demo-plot .bar { fill: var(--lab-c); opacity: .55; } .demo-plot .bar.far { fill: var(--lab-b); opacity: 1; }
+.demo-say { min-height: 3.4em; margin-top: 1rem !important; font-weight: 600; }
+.demo table { border-collapse: collapse; }
+.demo :is(th, td) { padding: .4rem 1.5rem .4rem 0; border-bottom: 1px solid var(--surface-border); text-align: left; }
+.demo-game { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+.demo-game button { min-height: 6rem; border-radius: 6px; font: 600 1.35rem/1.2 var(--type-display); }
+.demo-game button.right { border-color: var(--lab-a); box-shadow: inset 0 0 0 2px var(--lab-a); }
+.demo-game .next { grid-column: 1/-1; min-height: 48px; font: 600 1rem var(--type-body); }
+.demo-canvas { display: block; width: 100%; touch-action: pan-y; cursor: grab; border-radius: 6px; }
+.demo-canvas:active { cursor: grabbing; }
+.demo-canvas--tall { height: min(72vh, 42rem); background: color-mix(in srgb, var(--journal-soft, #e6f0ee) 60%, transparent); }
+.demo-canvas--wide { aspect-ratio: 16/9; background: #10181f; }
+.demo-stage { position: relative; }
+.demo-poster { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; object-fit: cover; border-radius: 6px; pointer-events: none; }
+.is-running .demo-poster { display: none; }
+.demo-controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 1.1rem 2rem; margin-top: 1.25rem; align-items: start; }
+.demo-controls label { display: block; font-weight: 600; }
+.demo-controls :is(input[type="range"], select) { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--brand-accent); font: inherit; }
+.demo-controls select { padding: 0 .75rem; border: 1px solid var(--text-muted); border-radius: 6px; background: var(--surface-1); color: inherit; }
+.demo-controls fieldset { margin: 0; padding: 0; border: 0; } .demo-controls legend { font-weight: 600; padding: 0; }
+.demo-controls .demo-check { display: flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 400; }
+.demo-check input { width: 1.25rem; height: 1.25rem; accent-color: var(--brand-accent); }
+.demo-controls .demo-row { grid-column: 1/-1; margin-top: 0 !important; }
+.proj-prose em { font-style: normal; }
+.proj-prose p > em:only-child { color: var(--text-muted); font-size: .9375rem; }

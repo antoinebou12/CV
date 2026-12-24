@@ -1,40 +1,60 @@
 {
-  "title": "Artemis-N3DS : du streaming sur une Nintendo 3DS",
+  "title": "Une image large, un tout petit écran",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imagine une Nintendo 3DS, cette petite console à deux écrans, qui affiche un jeu de PC diffusé en direct par Wi-Fi. C'est le sujet de ce projet."
+      "text": "Prends une photo bien large et un cadre trop étroit. Tu fais quoi ?"
     },
     {
       "speaker": "B",
-      "text": "Une console de cette époque qui encaisse un flux à soixante images par seconde ? Comment ?"
+      "text": "Soit je laisse des bandes vides, soit je coupe les côtés. Bof, dans les deux cas."
     },
     {
       "speaker": "A",
-      "text": "Le dépôt d'Antoine est un fork de Moonlight Embedded, adapté à toute la famille Nintendo 3DS. Moonlight est le client de streaming libre, et cette version lui apprend à parler 3DS."
+      "text": "Imagine maintenant que la photo est un jeu PC en mouvement, et que le cadre est l'écran du haut d'une Nintendo 3DS."
     },
     {
       "speaker": "B",
-      "text": "Et concrètement, qu'est-ce qui est adapté ?"
+      "text": "Voyons, une 3DS ne fait pas tourner des jeux PC."
     },
     {
       "speaker": "A",
-      "text": "Quatre choses. La découverte de l'ordinateur hôte sur le réseau et le jumelage, une interface propre à la console, la gestion des boutons et du tactile, et l'affichage de la vidéo sur ce matériel à deux écrans. La New 3DS a son propre parcours matériel."
+      "text": "Non, c'est le PC qui travaille. Il envoie l'image en vidéo, la 3DS la décode, l'affiche et renvoie tes commandes. Le projet s'appelle Artemis N3DS."
     },
     {
       "speaker": "B",
-      "text": "Ce que j'aime, c'est le défi : une petite puce ARM, un Wi-Fi modeste, et pourtant une image fluide."
+      "text": "Et ma photo trop large, là-dedans ?"
     },
     {
       "speaker": "A",
-      "text": "Exactement. Le code est surtout en C plus plus, il y a une option Docker pour le compiler, et le projet d'origine est bien crédité."
+      "text": "Tu choisis. Un mode montre toute l'image, avec des bandes. Un autre remplit l'écran et rogne un peu chaque côté. Un troisième agrandit : tu regardes par une petite fenêtre que tu déplaces."
     },
     {
       "speaker": "B",
-      "text": "La page écrite détaille la compilation et les modules."
+      "text": "Il reste l'écran du bas."
+    },
+    {
+      "speaker": "A",
+      "text": "Lui, il est tactile. Il sert pour la souris, les touches, les réglages et une page de mesures. Le jeu garde l'écran du haut."
+    },
+    {
+      "speaker": "B",
+      "text": "Antoine a tout bâti ça ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Pas tout, c'est un fork. La diffusion vient de Moonlight, et zoeyjodon l'a amenée sur la 3DS. Antoine a retravaillé ce qu'il y a autour : les menus, la recherche du PC sur le réseau, un profil par ordinateur et de nouvelles façons de cadrer l'image."
+    },
+    {
+      "speaker": "B",
+      "text": "N'importe quelle 3DS fait l'affaire ?"
+    },
+    {
+      "speaker": "A",
+      "text": "La New 3DS peut décoder la vidéo avec son matériel. Les anciens modèles passent par le processeur, à beaucoup moins d'images par seconde. Et la console doit déjà accepter les applications maison."
     }
   ],
-  "audio_hash": "029e953254582538",
-  "duration_seconds": 68,
-  "source_hash": "d30fad51fa8044e3"
+  "audio_hash": "0b0b08e4984df8a3",
+  "duration_seconds": 98,
+  "source_hash": "8426f5c67801a921"
 }

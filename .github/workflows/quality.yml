@@ -62,7 +62,8 @@ jobs:
             404.html \
             linktree/index.html
 
-  en-fr-parity:
+  generated-files:
+    # Pages, résumé data, audio and films must match the files they are generated from.
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -78,20 +79,29 @@ jobs:
       - name: Validate CV data schema
         run: python scripts/verify/validate_cv_data.py
 
-      - name: EN/FR HTML parity
-        run: python scripts/verify/check_en_fr_parity.py
+      - name: CV pages match data/cv-page.yaml and the template
+        run: python scripts/build/build_cv_page.py --check
 
-      - name: Generated LaTeX matches data/cv.yaml
-        run: python scripts/build/generate_cv.py --check
+      - name: Resume data and LaTeX sections
+        run: |
+          python scripts/build/build_resume.py --check
+          python scripts/build/generate_cv.py --check
+
+      - name: Agent home page matches data/aeo.yaml
+        run: python scripts/build/build_agent_home.py --check
 
       - name: Design tokens in sync
         run: python scripts/build/sync_design_tokens.py --check
 
-      - name: Regenerate AEO pages (check committed output)
+      - name: Podcasts and project films match their pages
         run: |
-          python scripts/build/generate_aeo_content.py --all
-          python scripts/html/sync_index_html.py
-          git diff --exit-code index-en.html index-fr.html index.html
+          python scripts/build/generate_podcasts.py --check
+          python scripts/build/generate_project_videos.py --check
+
+      - name: Script tests
+        run: |
+          pip install pytest
+          pytest scripts/tests -q --ignore-glob="*test_repository_*" # those run in repository-documentation.yml
 
   project-docs-structure:
     runs-on: ubuntu-latest
@@ -115,11 +125,14 @@ jobs:
         working-directory: hugo
         run: hugo --minify -d public
 
-      - name: Repository notes structure tests
+      - name: Project data, project pages and links
         run: CV_NOTES_SITE=hugo/public node --test scripts/verify/repository-notes.test.mjs scripts/verify/blog-links.test.mjs
 
+      - name: Page descriptions
+        run: python3 scripts/verify/verify_meta_descriptions.py --blog hugo/public
+
   frontend-e2e:
-    # Playwright checks for the blog chrome, SEO tags, dynamic tables, motion and reading tools.
+    # Playwright on the CV and the blog, in English and French, desktop and phone (tools/ux-audit/E2E-PLAN.md).
     runs-on: ubuntu-latest
     env:
       HUGO_ENV: production
@@ -149,11 +162,9 @@ jobs:
 
       - name: Build, serve and test the site
         working-directory: tools/ux-audit
-        run: node scripts/run-local-e2e.mjs e2e/enhancements.spec.ts
-
-      - name: LaTeX CV PDFs (pages, text, links, margins)
-        working-directory: tools/ux-audit
-        run: npx playwright test --config playwright.e2e.config.ts e2e/cv-pdf.spec.ts
+        run: |
+          npm run test:unit
+          npm test
 
       - name: Upload report
         if: failure()

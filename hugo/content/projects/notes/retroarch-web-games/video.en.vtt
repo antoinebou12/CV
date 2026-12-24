@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script a7674451a4a1bc16
+
+00:00:00.500 --> 00:00:02.350
+A retro game player in your browser
+
+00:00:03.620 --> 00:00:09.151
+Setting up a retro emulator on one computer is fine, until everyone in the house wants it on theirs.
+
+00:00:09.471 --> 00:00:14.990
+This Docker image puts the web version of RetroArch on one machine, and the others only need a browser.
+
+00:00:16.260 --> 00:00:22.347
+Scripts fetch the RetroArch web player and folders of games, then pack them into one Docker image.
+
+00:00:22.667 --> 00:00:27.712
+When the container starts, it lists its files, and a small web server sends the player to your browser.
+
+00:00:28.982 --> 00:00:32.348
+Open the page, choose a system, load a game and play.
+
+00:00:32.668 --> 00:00:35.771
+Host it once at home for every computer on your network.
+
+00:00:36.091 --> 00:00:38.793
+Run it on an ARM machine as well as on a regular PC.
+
+00:00:40.063 --> 00:00:48.702
+Two warnings. The image weighs about 10 gigabytes, and the project is now archived, so treat it as an example that no longer gets updates.

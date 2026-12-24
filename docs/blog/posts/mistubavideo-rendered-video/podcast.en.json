@@ -1,80 +1,76 @@
 {
-  "title": "Turning simulation data into video",
+  "title": "Shoot the scene again, without the actors",
   "lines": [
     {
       "speaker": "A",
-      "text": "A physics simulation produces numbers: where bodies moved, which patches of a surface changed. How do you turn that into a movie you can actually watch?"
+      "text": "A film director would love this. You shoot a scene once, and afterwards you can move the camera, change the lights, and shoot it again, as many times as you want."
     },
     {
       "speaker": "B",
-      "text": "I guess you need something that draws it."
+      "text": "Without calling the actors back? Sign me up."
     },
     {
       "speaker": "A",
-      "text": "That's MistubaVideo. It takes simulation exports and renders them into images and video with Mitsuba 3, a renderer that traces light paths for realistic pictures."
+      "text": "That's what Antoine's tool does for simulations. It's called MistubaVideo, and yes, there's a typo in the name. It's built on a renderer called Mitsuba."
     },
     {
       "speaker": "B",
-      "text": "Why separate the drawing from the simulation?"
+      "text": "I respect a project that keeps its typo. So what's the problem it solves?"
     },
     {
       "speaker": "A",
-      "text": "Because once you record the simulation, you can change the camera or the lighting without running it again. It's like filming a play once and then editing from every angle."
+      "text": "A simulation that runs live has to cut corners on the light. For a presentation, you want the same motion with realistic light. Without this, you'd rerun the physics each time you changed the camera angle."
     },
     {
       "speaker": "B",
-      "text": "So what goes in?"
+      "text": "So he separates the two."
     },
     {
       "speaker": "A",
-      "text": "Two routes. A batch renderer handles a sequence of O B J mesh files, and FFmpeg stitches the frames into a video or a GIF. The second route is a helper called mitsuba-video, which replays recorded body poses and surface fields, such as wear on a material."
+      "text": "Yes. The simulation records where each object is at each moment. The renderer replays that recording and takes its time. It follows random paths of light through every pixel, the way light really bounces around a room."
     },
     {
       "speaker": "B",
-      "text": "What's a surface field?"
+      "text": "That sounds slow."
     },
     {
       "speaker": "A",
-      "text": "A picture laid over a surface, mapped on a flat atlas, that says how much each region changed. The helper reads a manifest, a small file listing bodies, meshes, materials, poses and field images. Another simulator can write that same format."
+      "text": "It can be, so there are three quality levels. The preview uses sixteen light samples per pixel. The final version uses sixty-four times as many, on a full HD image. You check the framing on the cheap one, and you save the expensive one for the end."
     },
     {
       "speaker": "B",
-      "text": "And then for each frame?"
+      "text": "Like a storyboard before the shoot."
     },
     {
       "speaker": "A",
-      "text": "It applies the recorded poses, blends the base material with the affected one using the field, and renders the scene. It can add a heatmap, a panel showing the atlas, and a chart of covered area, then encodes an MP4."
+      "text": "Exactly. And he also made each frame faster. When he measured where the time went, tracing the light turned out to be a small part. Most of it went into preparing the surfaces, so he taught it to redo only the pieces that had changed. Frames went from one point three seconds to half a second."
     },
     {
       "speaker": "B",
-      "text": "Is it easy to try?"
+      "text": "What did he need it for in the first place?"
     },
     {
       "speaker": "A",
-      "text": "Three commands. Inspect checks the input, preview checks the framing, and render makes the frames. There are quality presets named preview, draft and paper."
+      "text": "His thesis is about surfaces that wear out. The shape stays the same and the scratches grow, so the renderer blends a clean material into a worn one, spot by spot. It can place a heat map next to the picture too."
     },
     {
       "speaker": "B",
-      "text": "What comes out?"
+      "text": "Does it only work with his simulator?"
     },
     {
       "speaker": "A",
-      "text": "Beauty images, composite frames, a C S V of field area, and a config file with the settings and timings, so a video can be reproduced later. Linear E X R frames are optional."
+      "text": "Not anymore. Any program can write the recording it reads, and it comes with a small example, a cube thrown through the air, so you can try it right away."
     },
     {
       "speaker": "B",
-      "text": "And it's tested?"
+      "text": "Lights, camera, cube."
     },
     {
       "speaker": "A",
-      "text": "The package has pytest tests for transforms, material blending, the O B J and M T L readers, and the manifest."
-    },
-    {
-      "speaker": "B",
-      "text": "So a recording becomes a clear, repeatable video. The full write-up has the pipeline diagram."
+      "text": "That's the pitch. The written article has two test renders and the three commands to film that cube yourself."
     }
   ],
-  "source_hash": "db281342de23c51b",
-  "audio_hash": "79db28b461f61ca5",
-  "duration_seconds": 134
+  "audio_hash": "f743d923f6dcdcf4",
+  "duration_seconds": 130,
+  "source_hash": "6edcec4ae1c80dea"
 }

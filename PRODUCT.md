@@ -20,29 +20,26 @@ Each page keeps one visual system for documentation pages, then follows that rep
 
 ## Operating Context
 
-Pages are generated in the Hugo site under `hugo/` and published with the CV blog. English and French notes share `hugo/data/repository_notes.json`, `repository_analysis.json`, `repository_handbooks.json`, `repository_api_guides.json`, and `repository_profiles.json`. Facts that are not in those files or in a named source file are not added.
+Pages are generated in the Hugo site under `hugo/` and published with the CV blog. English and French notes share `hugo/data/project_catalog.yaml`, `project_use_cases.json`, `repository_notes.json`, `repository_analysis.json`, `repository_handbooks.json`, `repository_api_guides.json`, and `repository_profiles.json`. Facts that are not in those files or in a named source file are not added.
 
 ## Capabilities and Constraints
 
-- Fixed opening order on every project page: title, technology badges, GitHub Linguist language percentages, introduction, Getting Started.
-- After that, README excerpts stay in their extracted order, then features, architecture, optional workflow, API, deployment, and developer references.
-- Language percentages come from measured language bytes. If GitHub reports none, the page says so.
+- Every project page keeps the same order: name and one-line summary, film, audio, what you can do with it, how to run it, how it is built, links.
+- README chapters, API contracts and language percentages are in the Markdown version of the page. Percentages come from measured language bytes.
 - API permissions distinguish a check found in a handler from a role name that appears only in a README.
 - Example passwords from a README stay labeled as local-development samples.
-- Docker pages show services, published ports, volumes, and network mode only from Compose or the README. `depends_on` is startup order, not readiness.
-- Workflow steppers and algorithm panels render only when a profile records verified steps or a verified problem statement.
-- The catalog lists every repository in static HTML. Search, language filters, and sorting run in the browser without a search service.
+- Services, published ports, volumes, and network mode come only from Compose or the README. `depends_on` is startup order, not readiness.
+- The projects list has every published project in static HTML. Search and groups run in the browser without a search service.
 - Inferred and still open: whether employers or collaborators are the primary audience. The page job above is taken from the requested redesign.
 
 ## Brand Commitments
 
-Bilingual EN/FR copy. Shared spine tokens in `design/tokens.json` (focus, accent, spacing) sync into CV and Hugo; density differs by surface. Blog posts keep the journal theme (Fraunces, Open Sans, cream and teal). Project pages with `repository_note` and the projects catalog use the documentation shell from DESIGN.md (system UI, panel cards, ChitUI-preview palette; no Fraunces). Agents follow `.cursor/skills/project-docs/SKILL.md` when editing those pages. Playwright UX gates live under `tools/ux-audit/`.
+Bilingual EN/FR copy. Shared tokens in `design/tokens.json` feed the CV and the blog; the rules are in DESIGN.md. Agents follow `.cursor/skills/project-docs/SKILL.md` when editing project pages. Browser tests live under `tools/ux-audit/`.
 
 ## Evidence on Hand
 
-- Repository note template: `hugo/layouts/shortcodes/repository-note.html`
-- Catalog: `hugo/layouts/projects/list.html`
-- Shell styles: `hugo/assets/repository-notes.css`, `hugo/assets/projects-directory.css`
+- Project page: `hugo/layouts/projects/single.html`, `hugo/assets/project.css`
+- Projects list: `hugo/layouts/projects/list.html`, `hugo/assets/catalog.css`
 - Linguist bytes and install excerpts: `hugo/data/repository_analysis.json`
 - TCH099 routes and handlers inspected at commit `a7323c88b2ae6c12d89ef685c6a4cf4325218afc`, including `routes.php`, `docker-compose.yml`, and `api/utils/utils.php`
 - ChitUI README commands: virtualenv setup, `python main.py`, port `54780`, and `docker run --net=host`
@@ -58,4 +55,4 @@ Bilingual EN/FR copy. Shared spine tokens in `design/tokens.json` (focus, accent
 
 ## Accessibility & Inclusion
 
-Project pages and the catalog target WCAG AA contrast for text, keyboard access to diagram controls, tabs, steppers, and filters, and a text alternative for every architecture diagram. Information is not conveyed by color alone.
+Project pages and the catalog target WCAG AA contrast for text, keyboard access to diagram controls and filters, and a text alternative for every architecture diagram. Information is not conveyed by color alone.

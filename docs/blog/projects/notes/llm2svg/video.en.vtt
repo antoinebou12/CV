@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 408b02bfff41c501
+
+00:00:00.500 --> 00:00:02.436
+When a language model picks up a pencil
+
+00:00:03.706 --> 00:00:11.805
+A language model writes text, and an SVG picture is text, so a model can draw. Drawing well is another story.
+
+00:00:12.125 --> 00:00:17.211
+These Python tools load descriptions and drawings, and check each one against strict rules.
+
+00:00:18.481 --> 00:00:24.296
+The checker looks at the size, then at every element, and refuses anything that is not on its list.
+
+00:00:24.616 --> 00:00:29.558
+That stops hidden scripts, outside addresses and pictures tucked inside the picture.
+
+00:00:30.828 --> 00:00:33.704
+Find out why a generated file breaks the rules.
+
+00:00:34.024 --> 00:00:36.662
+Look at a set of drawings before training a model.
+
+00:00:36.982 --> 00:00:40.062
+See what a careful program accepts, and what it turns away.
+
+00:00:41.332 --> 00:00:46.670
+The task comes from pranavAL's repository. My fork brings the tools, and you bring the model.

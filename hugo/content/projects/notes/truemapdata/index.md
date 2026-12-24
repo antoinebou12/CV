@@ -1,120 +1,195 @@
 ---
-title: "TrueMapData: height maps for metrology and graphics"
+title: "TrueMapData: read, measure and export surface height maps"
 date: 2026-10-24T12:00:00-04:00
-description: "TrueMapData reads TrueMap and GelSight height maps, processes them and exports visual, surface and mesh-oriented results."
-lastmod: 2026-11-06T02:00:00-05:00
+lastmod: 2026-12-23
+description: "A Python library and command line that reads TrueMap and GelSight height maps, measures wear and exports them for 3D graphics."
 translationKey: repository-note-truemapdata
 repository_note: "TrueMapData"
+docs: true
+mermaid: true
 ---
 
-# TrueMapData
+## Why it exists
 
-TrueMapData is a Python library and `tmd-process` CLI for TrueMap and GelSight height maps, maintained under [ETSim](https://github.com/ETSim). It reads surface captures as NumPy arrays and provides analysis and graphics export. Facts below come from the repository README and guides as read for the [companion article]({{< ref "/posts/truemapdata-height-maps/index.md" >}}).
+A profilometer or a GelSight sensor does not give you a photo. It gives you a height at every point of a small patch of surface: a coin, a sheet of paper, the scar left after rubbing two parts together. TrueMap saves these as `.tmd` files, a binary format that general tools do not open.
 
-## Overview
+TrueMapData turns such a file into a NumPy array, the everyday grid of numbers in Python. From there it serves two readers of the same surface. Someone studying tribology, the science of friction and wear, wants roughness and lost material. Someone doing graphics wants normal maps and meshes built from a real surface.
 
-**Why it exists.** One surface representation that serves metrology work and graphics assets such as displacement maps or meshes.
+{{< usecases >}}
 
-**Best fit.** Inspecting measured surfaces, comparing captures over time (wear), and exporting normal maps, displacement maps or meshes with physical scale preserved.
+## Turn a real surface in your browser
 
-## Getting started
+These are measured surfaces from the repository. Turn one, drag a cross-section across it and read its roughness values; the panel also writes the matching Python for the library.
 
-**Package.** TrueMapData is on PyPI as [`truemapdata`](https://pypi.org/project/truemapdata/) (MIT, Python 3.8 or later). The latest release on PyPI is 1.0.5; the repository's `pyproject.toml` is already at 1.0.6. There is no .NET or NuGet package: the library is Python only, and the import name is `tmd`.
+{{< demo "heightmap" >}}
 
-```bash
-pip install truemapdata
-```
+## What a .tmd file holds
 
-The extras pull in optional features. Each one is declared in `pyproject.toml`:
+The layout is short. A text header and a comment come first, then the width and height of the grid, then the physical length of the patch in millimetres and two offsets, and finally one 32-bit number per point, row after row. A 400 by 400 capture is therefore 160,000 heights, or 640,000 bytes.
 
-| Extra | Adds | Use it for |
+The older version 1 layout has no offsets. Version 2 files do not all put the dimensions at the same byte, so the reader tries the likely positions.
+
+{{< walk lang="python" file="tmd/utils/utils.py" url="https://github.com/ETSim/TrueMapData/blob/9ccfd7015c5b260d03df2795314c56ed629ac741/tmd/utils/utils.py#L570-L601" >}}
+# With offsets, read row by row
+if px_off_x != 0 or px_off_y != 0:
+    full_width = width + px_off_x
+    full_height = height + px_off_y
+    height_map = np.zeros((full_height, full_width), dtype=np.float32)
+
+    # Read each row and position with offset
+    for y in range(height):
+        row_data = f.read(width * 4)
+        if len(row_data) != width * 4:
+            if debug:
+                print(f"Warning: Row {y} - Expected {width * 4} bytes, got {len(row_data)}")
+            row_data = row_data.ljust(width * 4, b"\0")
+
+        row_floats = np.frombuffer(row_data, dtype=np.float32)
+        height_map[y + px_off_y, px_off_x:px_off_x + width] = row_floats
+
+    return height_map
+else:
+    # No offset, read as a block
+    height_data = f.read(width * height * 4)
+
+    if len(height_data) < width * height * 4:
+        if debug:
+            print(f"Warning: Expected {width * height * 4} bytes, got {len(height_data)}")
+        height_data = height_data.ljust(width * height * 4, b"\0")
+    elif len(height_data) > width * height * 4:
+        if debug:
+            print("Warning: Extra data detected. Trimming.")
+        height_data = height_data[:width * height * 4]
+
+    return np.frombuffer(height_data, dtype=np.float32).reshape((height, width))
+===
+2-5 | An offset means the measured patch does not start at the corner, so make a larger grid of zeros.
+8-13 | Read one row of 4-byte numbers. A truncated file is padded instead of crashing.
+15-16 | Read the raw bytes as floats and drop them into place.
+19-30 | The usual case: read the whole block at once, pad or trim it to the expected size.
+32 | Give the flat list its shape: rows by columns.
+{{< /walk >}}
+
+## Roughness, in four points
+
+Take four heights in micrometres: 2, 2, 2 and 6. Their mean is 3, so they sit at -1, -1, -1 and +3 from it.
+
+| Number | Meaning | Here |
 | --- | --- | --- |
-| `viz` | PyVista, ipywidgets, Kaleido | 3D views and static Plotly export |
-| `mesh` | trimesh, pygltflib, numpy-stl | STL, OBJ, PLY and glTF export |
-| `advanced` | Polyscope, scikit-image, Open3D | Interactive viewer and image processing |
-| `roughness` | Surfalize (GPL-3.0, Python 3.10+) | ISO 25178 areal roughness; kept out of `full` because of its licence |
-| `full` | dev, docs, viz, mesh and advanced, plus pandas and nbformat | Working on the library itself |
+| Sa | Average distance from the mean | 1.5 µm |
+| Sq | Root mean square of those distances | 1.73 µm |
+| Sz | Lowest point to highest point | 4 µm |
+
+Sq is larger than Sa because one tall point weighs more. The standard areal values (ISO 25178) come from the optional Surfalize package.
+
+## From file to picture
+
+{{< sequence title="Loading a capture and using it" >}}
+actors: You | TMD | File reader | NumPy array
+You -> TMD: `TMD.load("capture.tmd")`
+TMD -> File reader: Which version is this?
+File reader -> File reader: Reads header, size and lengths
+File reader -> NumPy array: Fills the float32 grid
+NumPy array --> TMD: Heights and metadata
+TMD --> You: One surface object
+You -> TMD: Plot, crop, filter or export
+TMD -> NumPy array: Reads or copies the heights
+{{< /sequence >}}
+
+## How it is put together
+
+{{< diagram "architecture" "Every feature starts from the same height grid, so the file format is handled in one place." >}}
+
+Besides reading, the package draws heat maps, profiles and 3D surfaces; derives normal, displacement and ambient occlusion maps; writes STL, OBJ, PLY, glTF and USD meshes; applies a surface to a template model at its real scale; and looks for pits, peaks and scratches.
+
+![Matplotlib 3D surface of a 200 by 200 height map with normalised heights](images/readme-3d-surface.png "README example: a 3D surface of a 200 × 200 height map with normalised heights.")
+
+![Height profile along row 100, from 0 to 10 mm](images/readme-x-profile.png "README example: the cross-section at row 100, with the horizontal axis in millimetres.")
+
+## Measuring wear
+
+Scan a sample, rub it, scan it again. Where the second surface is lower, material is gone. Say three points lost 2, 1 and 0 µm and each point stands for a 10 by 10 µm square. The volume removed is (2 + 1 + 0) × 10 × 10 = 300 µm³.
+
+{{< walk lang="python" file="tmd/sequence/wear_analysis.py" url="https://github.com/ETSim/TrueMapData/blob/9ccfd7015c5b260d03df2795314c56ed629ac741/tmd/sequence/wear_analysis.py#L251-L271" >}}
+def positive_loss_volume(
+    z_ref: np.ndarray,
+    z_i: np.ndarray,
+    dx: float,
+    dy: float,
+    *,
+    valid_mask: Optional[np.ndarray] = None,
+) -> Tuple[float, np.ndarray]:
+    ref = np.asarray(z_ref, dtype=np.float64)
+    cur = np.asarray(z_i, dtype=np.float64)
+    if ref.shape != cur.shape:
+        raise ValueError("z_ref and z_i must have the same shape")
+    loss = ref - cur
+    finite = np.isfinite(loss) & np.isfinite(ref) & np.isfinite(cur)
+    if valid_mask is not None:
+        finite &= np.asarray(valid_mask, dtype=bool)
+    pos = np.clip(loss, 0.0, None)
+    pos = np.where(finite, pos, 0.0)
+    volume = float(np.sum(pos) * float(dx) * float(dy))
+    out_loss = np.where(finite, loss, np.nan)
+    return volume, out_loss
+===
+1-4 | The first scan, a later one, and the spacing between points in each direction.
+11-12 | Two scans of different sizes cannot be subtracted.
+13 | Positive means the later surface is lower.
+14-16 | Ignore missing values, and points you masked out.
+17-19 | Keep only lost material, then add it up times the area of one point.
+20-21 | Return the volume and the full loss map, to see where it happened.
+{{< /walk >}}
+
+The subtraction is only fair if the two scans line up. The package can shift or register them first, by phase correlation or by matching features, and a poor alignment shows up as false wear.
+
+## Install and use
+
+You need Python 3.8 or later. The package is called `truemapdata` and you import it as `tmd`. Install it from GitHub for now: version 1.0.5 on PyPI fails on import, because a module is missing from it.
 
 ```bash
-pip install "truemapdata[mesh,viz]"
-pip install "truemapdata[roughness]"
+git clone https://github.com/ETSim/TrueMapData
+cd TrueMapData
+pip install . PyWavelets          # PyWavelets is needed too
+pip install ".[mesh,viz]"         # meshes and 3D views
+pip install ".[roughness]"        # ISO 25178, Python 3.10+
 ```
-
-Installing the package adds two commands, `tmd-process` (the full toolkit) and `tmd-wear` (the wear subset).
-
-**A first script.** This example follows `tests/core/test_tmd.py`, so it runs without a capture file: it builds a height map in memory, saves it in the TMD v2 format, reads it back and looks at it.
 
 ```python
 import numpy as np
 from tmd import TMD
 
-# A 200 x 200 grid of heights, 0.05 mm between samples
 y, x = np.mgrid[0:200, 0:200]
 heights = (np.sin(x / 25) * np.cos(y / 30)).astype(np.float32)
 
-surface = TMD(heights, {"comment": "synthetic", "resolution_x": 0.05, "resolution_y": 0.05})
-path = surface.save("synthetic.tmd")            # version 2 by default, returns the .tmd path
+surface = TMD(heights, {"x_length": 10.0, "y_length": 10.0})
+path = surface.save("synthetic.tmd")
 
 loaded = TMD.load(path)
-print(loaded.shape)                              # (200, 200)
-print(loaded.dimensions)                         # width and height in physical units: 10.0 x 10.0
-print(loaded.stats["min"], loaded.stats["max"])  # computed on first access
-
-patch = loaded.crop(50, 50, 64, 64)              # x_start, y_start, width, height
-small = loaded.resize(100, 100)
+print(loaded.shape, loaded.metadata["x_length"])
+patch = loaded.crop(50, 50, 64, 64)
 ```
 
-`TMD.load` raises `FileNotFoundError` or `TMDProcessingError` for a missing file, and `dimensions` multiplies the grid size by `resolution_x` and `resolution_y` from the metadata (1.0 when they are missing). With a real capture, replace the synthetic grid with `TMD.load("capture.tmd")`. The repository tracks sample captures for this: TrueMap files in `examples/v1/` and `examples/v2/` (a dime, a step height, coins, paper, and in v2 a laser marking and a Vickers indentation) and three GelSight captures in `examples/gelsight/` taken after 0, 150 and 300 mm of sliding at 100 g.
-
-**From the command line.** The README's wear examples run on those fixtures:
+I adapted this from the repository's tests and did not run it. The install also adds two commands, `tmd-process` for everything and `tmd-wear` for the wear tools:
 
 ```bash
 tmd-process visualize basic examples/v2/Dime.tmd
 tmd-wear bearing curve examples/gelsight/circle_0mm_100g_heightmap_linear_detrend.tmd --json
-tmd-wear volume-series examples/gelsight/circle_0mm_100g_heightmap_linear_detrend.tmd \
-  tests/fixtures/gelsight_wear_volume_second_frame.tmd --json
 ```
 
-The first wear command prints the bearing (Abbott–Firestone) curve of one capture; the second compares captures of the same grid and reports the loss against the first one (`z_ref - z_i`, positive where the surface went down).
+The repository holds sample captures, including three GelSight ones taken after 0, 150 and 300 mm of sliding.
 
-![Matplotlib 3D surface of a 200 by 200 height map with normalised heights](images/readme-3d-surface.png "README example: the 3D surface plot of a 200 × 200 height map with normalised heights.")
+## Access and licences
 
-![Height profile along row 100, from 0 to 10 mm](images/readme-x-profile.png "README example: the X cross-section at row 100, with the horizontal axis in millimetres.")
+It works on local files and needs no account or network once installed. It writes images, meshes and converted files where you ask. The demo above opens your own file in the browser only; it is not uploaded.
 
-## Features and components
+The library is MIT. The roughness extra installs Surfalize, which is GPL-3.0, so it is kept out of the `full` extra: check that before shipping it inside your own product.
 
-| Area | Content |
-| --- | --- |
-| File format | `.tmd` header, spatial metadata and a `float32` row-major height grid; legacy v1 and TrueMap v6-style v2 formats, with checks for alternate v2 headers |
-| Visualisation | 2D heatmap, 3D surface, row and column profiles, contours, file comparisons; Matplotlib, Plotly HTML, optional Polyscope |
-| Derived maps | Normal maps, displacement maps, apply-on-mesh with a template OBJ/MTL using template bounds, `mm_per_pixel` and capture dimensions for tiling |
-| Metrology | ISO 25178 areal roughness through Surfalize (optional) |
-| Wear | `tmd-wear` commands: volume series, scratch evolution, slip-axis heuristics, roughness trajectories; translation alignment and OpenCV/SIFT registration, including normals-driven registration |
-| Pipeline tools | Filters, defect detection, sequence export, compression |
+## Limits to know
 
-## Architecture
+- If a file cannot be parsed, the low-level reader logs an error and returns a grid of zeros. Check the values before trusting a measurement.
+- `TMD.dimensions` multiplies the grid size by `resolution_x` and `resolution_y`, which a loaded file does not set. For the physical size of a capture, read `x_length` and `y_length` in its metadata.
+- Volumes need the point spacing in both directions, and heights in consistent units.
+- The pictures on this page are repository examples, not research results.
 
-```mermaid
-flowchart TB
-  Capture["TrueMap or GelSight capture"] --> Read["Height grid and spatial metadata"]
-  Read --> Inspect["Heatmap, profile or 3D surface"]
-  Inspect --> Metrics["Roughness and surface metrics"]
-  Inspect --> Maps["Normal and displacement maps"]
-  Inspect --> Mesh["Mesh export and template texturing"]
-```
-
-## Constraints and checks
-
-- Roughness describes one capture; wear compares captures over time and needs the same grid and in-plane region before heights are subtracted.
-- Loss convention: `reference height − current height`; positive loss means the current surface is lower. Physical volume also needs the pixel spacing in both directions.
-- Registration errors or inconsistent height units change wear results.
-- The README figures are repository examples with normalised heights, not thesis measurements.
-
-## Links
-
-- [Repository](https://github.com/ETSim/TrueMapData)
-- [PyPI package `truemapdata`](https://pypi.org/project/truemapdata/)
-- [`tests/core/test_tmd.py`](https://github.com/ETSim/TrueMapData/blob/main/tests/core/test_tmd.py), the source of the usage example
-- [Documentation](https://etsim.github.io/TrueMapData/)
-- [Binary format guide](https://github.com/ETSim/TrueMapData/blob/main/docs/user-guide/working-with-tmd-files.md) · [Sequential wear analysis](https://github.com/ETSim/TrueMapData/blob/main/docs/user-guide/sequential-wear-analysis.md)
-- [MistubaVideo]({{< ref "/projects/notes/mistubavideo/index.md" >}}) renders the recorded surface fields this tooling measures
+The [documentation site](https://etsim.github.io/TrueMapData/) covers the [binary format](https://github.com/ETSim/TrueMapData/blob/main/docs/user-guide/working-with-tmd-files.md) and the command line, the package is on [PyPI](https://pypi.org/project/truemapdata/), and a [companion article]({{< ref "/posts/truemapdata-height-maps/index.md" >}}) tells how it grew.

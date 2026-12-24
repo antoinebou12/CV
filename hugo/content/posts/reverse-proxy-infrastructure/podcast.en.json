@@ -1,76 +1,68 @@
 {
-  "title": "One front door for every site: a reverse proxy",
+  "title": "One small server at the front door",
   "lines": [
     {
       "speaker": "A",
-      "text": "Think of a hotel front desk. Every guest comes through one door, and the desk decides which room they go to. Antoine runs a front desk like that for his websites, using Caddy."
+      "text": "Ten cents a day. That's what Antoine paid for the machine that greeted every visitor to his websites."
     },
     {
       "speaker": "B",
-      "text": "So Caddy is the front desk?"
+      "text": "Ten cents? What do you get for that?"
     },
     {
       "speaker": "A",
-      "text": "Right. It's a reverse proxy running in Docker on a small DigitalOcean server, with Cloudflare DNS in front. Visitors hit one address, and Caddy routes each hostname to the right application."
+      "text": "One of the smallest servers Amazon rents, with half a gigabyte of memory. It ran Caddy, a web server that works as a receptionist. Visitors arrive at one door, and it sends each of them to the right site. It also handles the security certificates by itself."
     },
     {
       "speaker": "B",
-      "text": "How does the server get built?"
+      "text": "So the receptionist also renews the locks."
     },
     {
       "speaker": "A",
-      "text": "In two layers. Terraform creates the infrastructure: the server, its cloud firewall, and the Cloudflare DNS records for the main domain and a wildcard. Then Ansible configures everything on the machine."
+      "text": "Pretty much. And Antoine wanted a visitor log without paying for a monitoring product. So every night, a script sent the day's records to Amazon's log service, a query pulled out who had come by, and a second step worked out roughly where in the world they were."
     },
     {
       "speaker": "B",
-      "text": "How do those two talk to each other?"
+      "text": "And then he could see it all on a dashboard?"
     },
     {
       "speaker": "A",
-      "text": "Terraform writes its results to a file, and the Ansible playbook reads it. There's even a flag that says Terraform owns the DNS records, so there's one clear owner per record."
+      "text": "Requests, errors, traffic, all on one page. That was the spring of 2024."
     },
     {
       "speaker": "B",
-      "text": "And what does Ansible set up?"
+      "text": "You said that was the first version."
     },
     {
       "speaker": "A",
-      "text": "In order: system basics like firewall and fail2ban, a CrowdSec security engine, then the Caddy container itself. Before each new configuration goes in, the current Caddyfile is backed up with a timestamp, and the newest five are kept. Afterwards, Caddy validates the file using the same custom image that runs in production."
+      "text": "Right. The first one was set up by hand. For the second, he described the whole server in files. One tool, Terraform, creates the machine and its internet addresses. Another, Ansible, installs everything on it."
     },
     {
       "speaker": "B",
-      "text": "What's in the Caddy configuration?"
+      "text": "Like a recipe instead of a finished cake."
     },
     {
       "speaker": "A",
-      "text": "Reusable snippets. One writes a rotated JSON log per site. One adds security headers and compression. One returns a quick 404 for scanner favourites like dot env, dot git and WordPress paths, before they ever reach an application."
+      "text": "Nice. If the cake falls on the floor, you bake it again. There's a neat detail in there too. Both tools could edit the same address records, so one of them leaves a note saying \"these are mine\", and the other reads it and keeps its hands off."
     },
     {
       "speaker": "B",
-      "text": "Any neat tricks?"
+      "text": "I know a few roommates who could use that."
     },
     {
       "speaker": "A",
-      "text": "Two. First, several hostnames front static GitHub Pages projects, with a snippet that rewrites paths and headers. Second, Docker normally bypasses the UFW firewall for published ports, so a small systemd unit adds rules in the DOCKER-USER chain to keep only the intended ports open."
+      "text": "Then in the fall of 2026 he read through the whole thing and wrote down the order he wants a deployment to follow. Write the new settings next to the old ones, test them with the exact software that will run them, and only then swap."
     },
     {
       "speaker": "B",
-      "text": "What about checking on it afterwards?"
+      "text": "So if the test fails, the sites just carry on."
     },
     {
       "speaker": "A",
-      "text": "A single command downloads the Caddy logs, and a Python script turns the JSON access logs into a PDF report with status codes, latency percentiles and hourly traffic."
-    },
-    {
-      "speaker": "B",
-      "text": "So the takeaway?"
-    },
-    {
-      "speaker": "A",
-      "text": "Split the job: Terraform for what exists, Ansible for how it's set up, Caddy for who goes where. The full write-up has the deployment diagram."
+      "text": "Exactly, on the old settings. That's the idea to take away: test first, then replace. The full article has the queries and the short script that does it."
     }
   ],
-  "source_hash": "ad2b8f21dca3619a",
-  "audio_hash": "75287b14d98a5de3",
-  "duration_seconds": 141
+  "audio_hash": "6446e47fa5cfd9c5",
+  "duration_seconds": 117,
+  "source_hash": "e7da106a79b95f1d"
 }

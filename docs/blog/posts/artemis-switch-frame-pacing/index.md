@@ -1,61 +1,92 @@
-# Artemis Switch: following a frame from the network to the screen
+# Where a streamed frame waits on a Nintendo Switch
 
-> Inside Artemis Switch: Moonlight transport, NVDEC, deko3d, frame pacing and the telemetry that makes streaming delays easier to diagnose.
+> Following a video frame from my PC to a Nintendo Switch, the pacing bug I wrote myself, and what a 400x240 New 3DS screen makes you give up.
 
 - HTML page: https://antoineboucher.info/CV/blog/posts/artemis-switch-frame-pacing/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/artemis-switch-frame-pacing/index.md
 - Published: 2026-10-20
-- Updated: 2026-10-20
-- Tags: Nintendo Switch, C++, Graphics, Homebrew
-- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)A stream can report a healthy bitrate and still feel late. **Artemis Switch** is my Moonlight-Switch fork for Nintendo Switch, focused on the path between receiving a frame and presenting it. The useful question is not just “how fast is the decoder?” but “where did this frame wait?”
+- Updated: 2026-12-24
+- Tags: Nintendo Switch, Nintendo 3DS, C++, Graphics, Homebrew
+- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-## A client with a clear boundary
 
-Artemis builds on **XITRIX/Moonlight-Switch**: Borealis for the interface, the Moonlight/GameStream protocol for transport, FFmpeg/NVDEC for decoding, and deko3d for Switch presentation. Sunshine and Apollo remain PC hosts. Host administration stays in their own interfaces.
 
-This distinction matters when debugging. A wrong virtual-display mode is a host issue; a growing decoded-frame queue belongs to the client. The repository documents host integrations, but that is not evidence that every host/device combination has passed hardware validation.
+On August 10, 2026, two days after I forked Moonlight-Switch, I was streaming my PC to a Nintendo Switch and opened the performance panel. Receiving a frame took 1.07 ms and decoding it 1.02 ms. Rendering took 15.54 ms, nearly all of the 16.7 ms a frame lasts at 60 frames per second. The panel could not say where a frame had been waiting, so I followed one from the network to the screen, and later tried the same trip on a much smaller console.
 
-## The frame pipeline
+![Artemis-Switch performance panel: bitrate 12.0 Mbps, full Wi-Fi signal, receive 1.07 ms, decode 1.02 ms, render 15.54 ms](https://antoineboucher.info/CV/blog/posts/artemis-switch-frame-pacing/images/artemis-performance.png "The panel on August 10, 2026, in the middle of a stream.")
 
-```mermaid
-flowchart TD
-  H["PC host: Sunshine or Apollo"] --> N["Moonlight / GameStream transport"]
-  N --> D["FFmpeg / NVDEC decode"]
-  D --> Q["Decoded-frame queue"]
-  Q --> S["Deadline and freshness selection"]
-  S --> R["deko3d presentation"]
-  R --> P["Switch display"]
-  T["FramePipelineTelemetry"] -. measures .-> D
-  T -. measures .-> Q
-  T -. measures .-> R
+## What was already there
+
+Most of the machine is not mine. [Moonlight-Switch](https://github.com/XITRIX/Moonlight-Switch), by XITRIX, already had the interface, the Moonlight streaming protocol, hardware video decoding and a renderer. The PC end is Sunshine or Apollo, which capture the desktop and send it as compressed video.
+
+My first contribution was a small one to that project. In March 2026 it no longer compiled with the current Switch toolchain, and [pull request #286](https://github.com/XITRIX/Moonlight-Switch/pull/286) fixed it in four files: arithmetic on untyped pointers, a deprecated FFmpeg call, and an `#elif` with no condition that should have been an `#else`. It was merged two days later.
+
+[Artemis-Switch](https://antoineboucher.info/CV/blog/projects/notes/artemis-switch/), my fork, started in August. It adds scaling and sharpening for the Switch screen, saved stream profiles and a menu that opens over the stream to send keyboard shortcuts to the PC. It had 46 stars on GitHub as of December 2026.
+
+![Artemis-Switch quick menu listing keyboard, window shortcuts, host shortcuts, server commands and mouse](https://antoineboucher.info/CV/blog/posts/artemis-switch-frame-pacing/images/artemis-quick-menu.png "The menu over the stream: moving a window on the PC without leaving the couch.")
+
+## Four timestamps per frame
+
+A decoded frame does not go straight to the screen. It enters a short queue, and the renderer picks one when it is ready to draw. The panel measured both sides of that queue and nothing inside it.
+
+Why have a queue at all? Wi-Fi delivers frames unevenly, while the screen wants one at a steady beat. A short wait hides the difference, and it is also a delay between your thumb and the picture. Deciding how long to hold each frame is called frame pacing.
+
+Two days after that screenshot I merged a telemetry change that marks each frame four times: when its data has arrived, when it is decoded, when it is picked, and when it is drawn. The time between decoded and picked is the wait I could not see before. The panel now shows it next to the others, with the total from arrival to drawing. That total covers the Switch only. The PC's encoding, the trip over Wi-Fi and the screen itself come on top.
+
+*Diagram: The four marks and the time between them. The wait in the queue is the part nobody could see before.*
+
+The same change rebuilt the low-latency mode around two rules. Show only the newest frame, and hold it until a deadline computed from how long drawing has recently taken.
+
+## The newest frame that never arrived
+
+Each rule was sensible. Together, in the order I had written them, they could freeze the picture.
+
+The code first threw away everything but the newest frame, then checked whether that frame's deadline had come. Suppose a frame is waiting and is almost due. Another one arrives. The waiting frame is dropped, and the new one has a later deadline, so nothing is shown yet. Then another arrives. Frames keep coming in, and the screen keeps showing an old one.
+
+The [fix](https://github.com/antoinebou12/Artemis-Switch/blob/main/app/src/streaming/LowLatencyFrameSelection.hpp), on September 16, swaps the two steps. The oldest frame's deadline decides when something may be shown, and only then does the queue skip ahead to the newest:
+
+```cpp
+// Comments shortened
+const bool backlogged = queue.size() - 1 > targetBufferedFrames;
+if (!backlogged && now < queue.front().timeEstimate - lead) {
+    return false;            // not yet: keep every frame
+}
+while (queue.size() > 1) {   // due: skip to the newest
+    dropFrame(queue.front());
+    queue.pop_front();
+}
+return true;
 ```
 
-This is a simplified reading of the streaming code, not a claim about measured end-to-end input latency.
+Here are both orders side by side, with made-up round numbers: a frame arrives every 17 ms and is due 20 ms after it arrives.
 
-## The subtle part: when to discard old frames
+| Time | What happens | Drop first, then check | Check first, then drop |
+| --- | --- | --- | --- |
+| 0 ms | Frame A arrives, due at 20 | Waits for 20 | Waits for 20 |
+| 17 ms | Frame B arrives, due at 37 | Drops A, waits for 37 | Keeps A and B |
+| 20 ms | A is due | Nothing to show, A is gone | Shows B, the newest |
+| 34 ms | Frame C arrives, due at 54 | Drops B, waits for 54 | Keeps C |
+| 51 ms | Frame D arrives, due at 71 | Drops C, waits for 71 | Keeps C and D |
+| 54 ms | C is due | Nothing to show, C is gone | Shows D, the newest |
 
-[`LowLatencyFrameSelection.hpp`](https://github.com/antoinebou12/Artemis-Switch/blob/main/app/src/streaming/LowLatencyFrameSelection.hpp) checks the **oldest frame’s deadline before advancing to the newest frame**. Once the queue is eligible, it discards older frames and favors freshness. A backlog can bypass the ordinary gate so a stalled renderer catches up.
+With the first order, the screen is always 20 ms away from showing something.
 
-Why preserve that oldest deadline? If the gate follows the newest arriving frame, its deadline can keep moving forward. The queue receives frames, yet presentation starves. This small policy is more informative than a generic “low latency” label.
+If too many frames pile up, the deadline is ignored so that a stalled renderer can catch up. A test now plays that exact sequence at 60 and at 30 frames per second, with a simulated clock. I should have written it before the feature, since it needs neither a console nor a network. What I still do not have is a before-and-after latency measurement taken on a real Switch.
 
-## Measure stages separately
+## The same stream on a 400x240 screen
 
-[`FramePipelineTelemetry.hpp`](https://github.com/antoinebou12/Artemis-Switch/blob/main/app/src/streaming/FramePipelineTelemetry.hpp) records decode timing, queue wait, client pipeline timing, render and GPU submission cost, actual video bitrate, and first-packet/decode/present milestones. It uses a monotonic clock and protects shared state with a mutex.
+The New Nintendo 3DS is where this stops being comfortable. [Artemis-N3DS](https://antoineboucher.info/CV/blog/projects/notes/artemis-n3ds/) is my fork of [zoeyjodon's moonlight-N3DS](https://github.com/zoeyjodon/moonlight-N3DS), which is the version most people should look at first. The New 3DS has a hardware H.264 decoder. The original 3DS has to decode in software and drops frames for it.
 
-“Client pipeline” begins after network completion in this implementation. It does **not** include every host encoding, network transit, display scanout, and controller delay.
+The top screen is 400 by 240 pixels, so the low-latency profile asks the PC for exactly that, at 60 frames per second and 1 Mbps. The Switch capture above was running at 12. A menu drawn over the picture would hide most of it, so the video keeps the top screen and everything else moves to the bottom one: gamepad, mouse, keyboard, zoom and statistics. That screen has a cost too. Redrawing text takes time away from video, so it is refreshed far less often than the picture. When the console falls behind, stale frames are skipped, the same choice as on the Switch.
 
-The README also describes Fit/Fill/Stretch presentation, FSR-style upscaling, RCAS sharpening, named stream profiles, and a performance overlay. These are controls to investigate tradeoffs, not a universal FPS promise.
+## When the game runs on the handheld
 
-## What I would compare on hardware
+The next step was to leave the PC out. [sm64coopdx](https://github.com/coop-deluxe/sm64coopdx), by the Coop Deluxe Team, is an online co-op version of the Super Mario 64 PC port. The multiplayer engine and its Lua mods are their work. [My fork](https://antoineboucher.info/CV/blog/projects/notes/sm64coopdx-switch-n3ds/) adds the layer that talks to the console, for the Switch and then the New 3DS: drawing, controls, sound and threads. It contains no game data, so you need your own legal copy of the North American ROM.
 
-Keep the host, scene, resolution, and network fixed. Compare queue wait and present intervals with pacing options changed one at a time. Then test handheld and docked presentation separately. A lower average with worse spikes may still feel worse.
+The best bug of the project was on the 3DS. The installed version died at startup with "Citro3D could not start", Citro3D being the graphics library. The emulators ran it. So did the same program started from the Homebrew Launcher. The cause was one setting in the package, which asked for the memory layout of the original 3DS: 64 MB, of which the game already filled about 63. There was nothing left for graphics. Emulators ignore that setting and the launcher supplies its own, so only a real console could show the problem. Version 0.0.3 asks for the New 3DS layout, 124 MB, and a test now checks the package.
 
-The project remains active. Its README explicitly separates portable tests and release builds from **device validation**. Read the [installation and status notes](https://github.com/antoinebou12/Artemis-Switch#installation) before treating a compile result as a gameplay result.
+On most graphics chips, a game can run a small program of its own to colour every pixel. That program is called a pixel shader, and many effects depend on it.
 
-## Source trail
+The graphics chip has no programmable pixel shaders, so the renderer translates the game's common effects into the fixed stages the chip offers, and counts the draws it cannot reproduce instead of hiding them. The target is a steady 30 frames per second. My own port notes still say not to call it playable until it gets through a list of checks on a real console, from sound that never cuts out to a 30-minute session without memory growth.
 
-- [Repository and screenshots](https://github.com/antoinebou12/Artemis-Switch)
-- [Frame selection policy](https://github.com/antoinebou12/Artemis-Switch/blob/main/app/src/streaming/LowLatencyFrameSelection.hpp)
-- [Pipeline telemetry](https://github.com/antoinebou12/Artemis-Switch/blob/main/app/src/streaming/FramePipelineTelemetry.hpp)
-- [Earlier handheld project overview](https://antoineboucher.info/CV/blog/posts/handheld-streaming-homebrew/)

@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "A bulletin board for good links"
+  goal:
+    - "A good link shared in a chat is gone by the next morning."
+    - "This web app from 2015 gives a group one place to post them, preview them and say what they think."
+  parts: ["Member", "Rails app", "Database"]
+  how:
+    - "A member posts an address with a title, and the app saves it under that person's name."
+    - "Readers see a preview card, vote with a thumb and leave a comment."
+  uses:
+    - { label: "Share a find", say: "Post a link or a file for the group." }
+    - { label: "Find it again", say: "Search the posts instead of scrolling through a chat." }
+    - { label: "Study a classic", say: "Read how a Rails app decides who may edit a post." }
+  close: "It was built in July 2015 to learn Rails. Keep it for reading, not for hosting."
+fr:
+  tagline: "Un babillard pour les bons liens"
+  goal:
+    - "Un bon lien partagé dans une conversation est perdu dès le lendemain."
+    - "Cette application web de 2015 donne à un groupe un endroit où les publier, les prévisualiser et donner son avis."
+  parts: ["Membre", "Application Rails", "Base de données"]
+  how:
+    - "Un membre publie une adresse avec un titre, et l'application l'enregistre à son nom."
+    - "Les autres voient une carte d'aperçu, votent avec le pouce et laissent un commentaire."
+  uses:
+    - { label: "Partager une trouvaille", say: "Publiez un lien ou un fichier pour le groupe." }
+    - { label: "La retrouver", say: "Cherchez dans les publications au lieu de remonter une conversation." }
+    - { label: "Étudier un classique", say: "Lisez comment une application Rails décide qui peut modifier une publication." }
+  close: "Elle a été faite en juillet 2015 pour apprendre Rails. Elle se lit bien, mais ne l'hébergez pas."

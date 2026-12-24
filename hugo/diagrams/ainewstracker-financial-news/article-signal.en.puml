@@ -1,0 +1,10 @@
+start
+:Every fifth price bar,\nread the recent articles;
+if (Enough of them\nclearly positive?) then (yes)
+  :Buy;
+elseif (Enough of them\nclearly negative?) then (yes)
+  :Sell;
+else (no)
+  :Do nothing;
+endif
+stop

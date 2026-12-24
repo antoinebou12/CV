@@ -1,67 +1,56 @@
 {
-  "title": "WearSurfacesDatasets : comment les surfaces changent en s’usant",
+  "title": "Le folioscope du carton qui s’use",
   "lines": [
     {
+      "speaker": "B",
+      "text": "C’est quoi, ces images ? On dirait toujours le même bout de carton."
+    },
+    {
       "speaker": "A",
-      "text": "Frottez un morceau de carton avec du papier abrasif, un peu plus à chaque passage, et numérisez-le entre deux. Au bout d’un moment, vous avez un film d’une surface qui change lentement."
+      "text": "Regarde-les dans l’ordre, vite. C’est un folioscope. La surface perd son relief sous tes yeux."
     },
     {
       "speaker": "B",
-      "text": "On dirait un folioscope des dégâts."
+      "text": "Ah oui. C’est étrangement triste."
     },
     {
       "speaker": "A",
-      "text": "C’est exactement ça, et c’est ce que publie WearSurfacesDatasets. C’est le jeu de données public de la recherche de maîtrise d’Antoine à l’ÉTS sur l’usure dans l’espace texture : des textures de surface capturées par un capteur GelSight pendant des essais d’usure contrôlés, classées par matériau, grain abrasif, charge et distance de glissement."
+      "text": "Chaque image est une vraie numérisation. L’échantillon frotte sur du papier abrasif, sur le banc d’essai d’Antoine. On le retire à une distance fixée, un capteur enregistre son relief, et il y retourne. Il y a 20 séquences, dont du carton, de la mousse, du bois et du plastique imprimé."
     },
     {
       "speaker": "B",
-      "text": "À qui ça sert ?"
+      "text": "Pour quoi faire ?"
     },
     {
       "speaker": "A",
-      "text": "Aux chercheurs en rendu et en tribologie qui ont besoin de vraies progressions d’usure. Dans la recherche, il sert à comparer les motifs d’usure simulés à la microgéométrie mesurée."
+      "text": "Pour vérifier les simulations. Un ordinateur peut dessiner une rayure très convaincante qu’aucun matériau ne ferait. Il faut du vrai pour comparer. Ces données appuient la recherche de maîtrise d’Antoine, et elles visent les gens en infographie et en étude de l’usure."
     },
     {
       "speaker": "B",
-      "text": "Qu’est-ce qu’il y a dedans, concrètement ?"
+      "text": "Mais on ne replace jamais l’échantillon pile au même endroit."
     },
     {
       "speaker": "A",
-      "text": "Chaque état mesuré contient plusieurs cartes de la surface : hauteur, normales, bump, déplacement, occlusion ambiante et ombrage. Elles existent en deux formats, des fichiers Parquet pour la consultation et des archives WebDataset pour la lecture en flux. L’index répertorie vingt chronologies d’usure."
+      "text": "Jamais. Il revient un peu décalé, un peu tourné. Le code cherche donc de petits détails présents dans deux numérisations, puis il déplace et tourne l’une jusqu’à ce qu’ils coïncident. Il garde le mouvement qui met le plus de détails d’accord."
     },
     {
       "speaker": "B",
-      "text": "Vingt chronologies de quoi ?"
+      "text": "Comme deux calques contre une fenêtre."
     },
     {
       "speaker": "A",
-      "text": "Du carton sous cinq charges de dix à deux cents grammes, de la mousse, du MDF avec des trajets en cercle et en ligne, du PLA à plusieurs grains, du bois tendre, et des références de papier abrasif non usé, du grain quarante au grain deux cent quarante."
+      "text": "C’est ça. Ensuite, dans la visionneuse, tu glisses un curseur et la surface s’use."
     },
     {
       "speaker": "B",
-      "text": "Mais des captures prises entre deux passages ne s’alignent pas parfaitement, non ?"
+      "text": "Et tout ça a été mesuré ?"
     },
     {
       "speaker": "A",
-      "text": "C’est pour ça que le dépôt inclut des outils d’alignement. Ils recalent chaque séquence en deux passes, recadrent la zone commune à toutes les images et peuvent ajouter des images intermédiaires par interpolation. Ils peuvent même extrapoler des normal maps futures avec un modèle, mais ce sont des productions du modèle, pas des mesures."
-    },
-    {
-      "speaker": "B",
-      "text": "Et je peux regarder ça sans rien installer ?"
-    },
-    {
-      "speaker": "A",
-      "text": "Il y a une visionneuse WebGPU qui lit les fichiers Parquet directement dans le navigateur. On choisit une séquence, on la charge, on l’aligne au besoin, puis on fait défiler la distance de glissement ou on appuie sur Play et on regarde la surface changer."
-    },
-    {
-      "speaker": "B",
-      "text": "C’est donc un accéléré de l’usure qu’on peut parcourir."
-    },
-    {
-      "speaker": "A",
-      "text": "Oui. Il y a aussi une présentation PowerPoint pour chaque série d’essais. Les captures viennent du banc de glissement partagé dans WearMachine : le banc produit l’usure et ce jeu de données la conserve. La page écrite détaille toute l’organisation des données."
+      "text": "Les numérisations, oui. Mais les outils peuvent aussi combler les trous ou deviner la suite. Avant de citer un chiffre, vérifie que la distance a bien été mesurée. La page explique comment lire les noms de dossiers."
     }
   ],
-  "audio_hash": "5b000bd305fd4dc8",
-  "duration_seconds": 146
+  "audio_hash": "100ea8568bb1e73d",
+  "duration_seconds": 100,
+  "source_hash": "be156d35d6ce34af"
 }

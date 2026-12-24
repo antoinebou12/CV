@@ -1,36 +1,68 @@
 {
-  "title": "Blender avec les fichiers dans le nuage",
+  "title": "Il n'y a pas de dossiers dans le nuage",
   "lines": [
     {
       "speaker": "A",
-      "text": "Les ressources 3D s'accumulent vite. Quelques scènes, et le disque est plein de modèles qu'on utilise de temps en temps."
+      "text": "Je vais briser une illusion. Dans le nuage, les dossiers n'existent pas."
     },
     {
       "speaker": "B",
-      "text": "Alors on les met où ?"
+      "text": "Pardon ? Les miens sont super bien rangés !"
     },
     {
       "speaker": "A",
-      "text": "Dans du stockage objet. Le fork bloc d'Antoine est une extension qui relie Blender directement à Amazon S3 ou MinIO, avec Boto3, pour que les assets n'occupent plus le disque local."
+      "text": "Dans un stockage comme Amazon S3, les fichiers sont tous dans un gros contenant, avec un nom à rallonge. « Accessoires, barre oblique, chaises, barre oblique, chêne », c'est un seul nom."
     },
     {
       "speaker": "B",
-      "text": "Et dans Blender, ça donne quoi ?"
+      "text": "Mais je les vois, mes dossiers."
     },
     {
       "speaker": "A",
-      "text": "L'extension transforme les longues clés d'objets en arborescence. On navigue dans les dossiers, on choisit une ressource, elle est téléchargée, puis Blender l'importe."
+      "text": "Parce qu'un programme les dessine pour toi. C'est ce que fait bloc, dans la barre latérale de Blender, le logiciel 3D. Il découpe chaque nom aux barres obliques et en fait un arbre qu'on peut ouvrir."
     },
     {
       "speaker": "B",
-      "text": "Et l'auteur d'origine garde son crédit ?"
+      "text": "Et une fois l'arbre ouvert ?"
     },
     {
       "speaker": "A",
-      "text": "Oui, le fork conserve le crédit du projet Blender-Cloud-Storage. C'est une petite extension Python sous GPL 3. La page écrite donne tout le détail."
+      "text": "On cherche, on télécharge, ou on importe un modèle directement dans la scène. On peut aussi envoyer son fichier Blender dans l'autre sens."
+    },
+    {
+      "speaker": "B",
+      "text": "Fini de fouiller dans les téléchargements pour retrouver la bonne chaise."
+    },
+    {
+      "speaker": "A",
+      "text": "C'est pour ça que ça existe : pour les artistes qui se partagent des modèles. Et sans Amazon, ça marche aussi avec MinIO, un serveur qui parle le même langage et qu'on peut faire tourner chez soi."
+    },
+    {
+      "speaker": "B",
+      "text": "Pendant que la liste charge, Blender gèle ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Non. La demande au réseau se fait à part, et le résultat arrive quand il est prêt. On continue à travailler."
+    },
+    {
+      "speaker": "B",
+      "text": "C'est l'idée d'Antoine ?"
+    },
+    {
+      "speaker": "A",
+      "text": "L'extension vient de MrKuros, pour S3. Antoine en a fait un fork, avec MinIO, plusieurs connexions enregistrées, l'arbre avec recherche et l'importation dans la scène."
+    },
+    {
+      "speaker": "B",
+      "text": "Un conseil avant de l'essayer ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Le bouton pour supprimer ne demande pas de confirmation. Donne-lui une clé qui ouvre un seul contenant."
     }
   ],
-  "audio_hash": "0e3dce87dce23f68",
-  "duration_seconds": 49,
-  "source_hash": "e6831e3819e206c9"
+  "audio_hash": "ab5dd56e5f5f74ea",
+  "duration_seconds": 101,
+  "source_hash": "133d8031ac4bdd03"
 }

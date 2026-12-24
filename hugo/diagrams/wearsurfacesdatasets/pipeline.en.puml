@@ -1,0 +1,8 @@
+start
+:Read the normal maps of one sequence;
+:Find matching points between scans;
+:Estimate shift and rotation;
+:Refine in a second pass;
+:Move every map the same way;
+:Cut the area all frames cover;
+stop

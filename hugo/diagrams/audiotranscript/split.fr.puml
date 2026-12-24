@@ -1,0 +1,12 @@
+start
+:Mesurer le volume moyen\ndu fichier (dBFS);
+:Seuil = moyenne + décalage\n(-14 par défaut);
+:Trouver les passages calmes\nd'au moins 500 ms;
+:Couper là, garder jusqu'à 500 ms\nde silence autour de chaque morceau;
+while (reste un morceau ?) is (oui)
+  :L'enregistrer en WAV;
+  :L'envoyer à la reconnaissance;
+  :Ajouter le texte;
+endwhile (non)
+:Afficher le texte complet;
+stop

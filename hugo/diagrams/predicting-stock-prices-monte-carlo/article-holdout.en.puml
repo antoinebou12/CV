@@ -1,0 +1,9 @@
+database "Prices before 2023" as past
+database "Prices of 2023\nlocked away" as real
+component "Average move\nand volatility" as m
+component "1,000 simulated\nyears" as sim
+component "Comparison" as c
+past -down-> m
+m -down-> sim
+sim -down-> c
+real -down--> c

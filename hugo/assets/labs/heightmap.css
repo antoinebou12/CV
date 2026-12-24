@@ -1,0 +1,34 @@
+/* Measured surface viewer (partials/labs/heightmap.html). */
+.hm-stage { margin-top: 1rem; overflow: hidden; border-radius: 6px; }
+.demo .hm-grip { position: absolute; top: 0; left: 0; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; touch-action: none; cursor: move; }
+.hm-grip::before { content: ""; position: absolute; inset: 13px; border: 2px solid #10181f; border-radius: 50%; background: #ff9b61; }
+.hm-grip[data-grip="m"]::before { inset: 15px; border-radius: 3px; }
+.demo .hm-grip:is(:hover, :active)::before { background: #fff; }
+.demo .hm-grip:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
+.hm canvas:focus-visible, .hm-plot:focus-visible, .hm-code pre:focus-visible { outline: 3px solid var(--spine-focus, var(--brand-accent)); outline-offset: -3px; }
+.hm-scale { display: flex; align-items: center; gap: .75rem; margin-top: 1rem; font-variant-numeric: tabular-nums; }
+.hm-ramp { flex: 1; max-width: 22rem; height: 12px; border-radius: 3px; }
+.hm-plot { touch-action: pan-y; cursor: crosshair; }
+.hm-path { fill: none; stroke: var(--lab-b); stroke-width: 2; stroke-linejoin: round; }
+.hm-cross line { stroke: var(--text-muted); }
+.hm-cross circle { fill: var(--surface-1); stroke: var(--text-strong); stroke-width: 2.5; }
+.hm:not(.is-running) canvas { cursor: pointer; }
+.hm .hm-read { min-height: 3.4em; margin-top: .75rem; font-weight: 600; }
+.hm-numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1.25rem 2rem; }
+.hm-numbers dt { font-weight: 700; }
+.hm-numbers dt + dd { font: 600 1.7rem/1.2 var(--type-display); font-variant-numeric: tabular-nums; }
+.hm-numbers dd + dd { color: var(--text-muted); font-size: .9375rem; line-height: 1.45; }
+.hm .hm-code { margin: 1rem 0 0; box-shadow: none !important; }
+.hm .hm-code pre { margin: 0; padding: 1rem 1.1rem !important; overflow-x: auto; color: #e7f0f8; font-size: .9rem; line-height: 1.6; white-space: pre; }
+.hm .hm-code pre::before { content: none; }
+.hm-code mark { background: rgb(255 155 97 / 22%); color: inherit; }
+.hm-code .c { color: #a9b8c6; } .hm-code .s { color: #a5dcae; } .hm-code .k { color: #9ec9ff; } .hm-code .n { color: #ffb98f; }
+.hm code::before, .hm code::after { content: none; }
+.hm-api { padding-left: 1.2rem !important; list-style: disc; }
+.hm-api li + li { margin-top: .35rem; }
+.hm-api + p { margin-top: 1rem !important; }
+.hm-file { display: block; font-weight: 600; }
+.hm-file input { display: block; width: 100%; min-height: 44px; margin-top: .5rem; font: inherit; font-weight: 400; }
+.hm-file input::file-selector-button { min-height: 44px; margin-right: 1rem; padding: 0 1.1rem; border: 1px solid var(--text-muted); border-radius: 22px; background: none; color: inherit; font: inherit; cursor: pointer; }
+@media (hover: none) { .demo-controls .hm-mouse { display: none; } }
+@media (max-width: 640px) { .hm-stage .demo-canvas { aspect-ratio: 1; } }

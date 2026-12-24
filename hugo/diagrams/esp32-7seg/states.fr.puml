@@ -1,0 +1,13 @@
+state "Arrêtée" as S
+state "Décompte" as C
+state "Chronomètre" as W
+state "En pause" as P
+[*] --> S
+S --> C : start
+S --> W : start (stopwatch)
+C --> P : pause
+W --> P : pause
+P --> C : start\n(nouvelle tâche)
+C --> S : stop
+W --> S : stop
+P --> S : stop

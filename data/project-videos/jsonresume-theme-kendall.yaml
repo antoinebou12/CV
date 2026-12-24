@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Write the résumé once, dress it later"
+  goal:
+    - "Redesigning a résumé usually means retyping it, and retyping it means new mistakes."
+    - "With JSON Resume, the facts live in one data file, and a theme like this one turns them into a page."
+  parts: ["Résumé data", "Theme", "Template", "Web page"]
+  how:
+    - "The theme prepares the data first, splitting dates and noting which sections have content."
+    - "A simple template then places everything on one page, ready to print."
+  uses:
+    - { label: "Preview yours", say: "Give it your data file and see the page in your browser." }
+    - { label: "Print a PDF", say: "Print the page from the browser." }
+    - { label: "Change the look", say: "Switch themes later, and keep every word." }
+  close: "The theme is the work of M. Adam Kendall and contributors. My copy changes one line, and I am proud of that line."
+fr:
+  tagline: "Écrire le CV une fois, l'habiller après"
+  goal:
+    - "Refaire l'apparence d'un CV, c'est souvent le retaper, et le retaper, c'est ajouter des fautes."
+    - "Avec JSON Resume, les faits restent dans un fichier de données, et un thème comme celui-ci en fait une page."
+  parts: ["Données du CV", "Thème", "Gabarit", "Page web"]
+  how:
+    - "Le thème prépare d'abord les données. Il découpe les dates et note quelles sections ont du contenu."
+    - "Un gabarit tout simple place ensuite le tout sur une page, prête à imprimer."
+  uses:
+    - { label: "Voir le vôtre", say: "Donnez-lui votre fichier et regardez la page dans le navigateur." }
+    - { label: "Sortir un PDF", say: "Imprimez la page à partir du navigateur." }
+    - { label: "Changer d'allure", say: "Changez de thème plus tard, sans perdre un mot." }
+  close: "Le thème est l'œuvre de M. Adam Kendall et de ses contributeurs. Ma copie change une ligne, et j'en suis fier."

@@ -1,0 +1,16 @@
+left to right direction
+database "Descriptions\net SVG d’exemple" as d
+component "Chargeur et jeu" as lo
+component "Validateur" as v
+component "Analyseur" as an
+component "Modèle\n(à écrire)" as m #line.dashed
+component "Rendu\ncairosvg" as r
+component "Note de similarité\n(à écrire)" as s #line.dashed
+d --> lo
+lo --> v
+d --> an
+an --> v
+lo ..> m
+m ..> v
+v ..> r
+r ..> s

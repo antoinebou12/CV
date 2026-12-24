@@ -1,60 +1,76 @@
 {
-  "title": "D'une surface mesurée à une ressource utilisable",
+  "title": "Une pièce de dix cents en chiffres",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imagine qu'on scanne une surface métallique si finement que chaque rayure apparaît comme une minuscule colline ou une vallée. Qu'est-ce qu'on fait de toutes ces hauteurs ?"
+      "text": "Imagine une pièce de monnaie vue de si près qu'elle ressemble à une chaîne de montagnes. Chaque lettre devient une falaise. C'est ce que donne un numériseur de surface."
     },
     {
       "speaker": "B",
-      "text": "On les regarde, j'imagine. Ou on en fait un modèle 3D."
+      "text": "Un paysage de pièce de monnaie. Et on fait quoi avec ça?"
     },
     {
       "speaker": "A",
-      "text": "Les deux, et c'est TrueMapData. Cette bibliothèque Python lit les captures de surface TrueMap et GelSight, expose leurs hauteurs sous forme de tableaux NumPy, et offre des outils d'analyse et d'export graphique à partir de la même représentation."
+      "text": "C'est là qu'en était Antoine au début de 2025. Il étudiait l'usure des surfaces, et ses numérisations arrivaient dans un format particulier. Il voulait de simples grilles de nombres à manipuler en Python. Il a écrit un lecteur, et le lecteur est devenu une bibliothèque, TrueMapData."
     },
     {
       "speaker": "B",
-      "text": "Qu'est-ce qu'il y a dans un de ces fichiers de capture ?"
+      "text": "Lire un fichier, c'est vraiment un projet?"
     },
     {
       "speaker": "A",
-      "text": "Un fichier point t m d contient un en-tête, des métadonnées spatiales et une grille de hauteurs en float32, rangées ligne par ligne. La bibliothèque lit l'ancien format v1 et le format v2 de type TrueMap v6. Les métadonnées gardent la taille physique du scan, donc la grille conserve son échelle réelle."
+      "text": "Ça le devient, parce que le format a deux versions, et que certaines rangent leurs dimensions à des endroits un peu différents. La bibliothèque démêle ça pour tout le monde."
     },
     {
       "speaker": "B",
-      "text": "Comme une carte topographique d'un tout petit morceau de matériau."
+      "text": "Et une fois le fichier ouvert?"
     },
     {
       "speaker": "A",
-      "text": "Tout à fait. Et on peut l'explorer : carte de chaleur 2D, surface 3D, profils par ligne ou colonne, courbes de niveau et comparaisons entre fichiers. Matplotlib produit des figures statiques, Plotly enregistre une vue HTML interactive, et Polyscope, en option, ouvre une fenêtre d'inspection 3D."
+      "text": "Tu as les hauteurs, et tu as l'échelle. L'échelle compte tout autant. Une photo de surface peut avoir n'importe quelle taille. Une mesure, elle, sait que cette bosse est à deux millimètres de l'autre, et la bibliothèque garde ça du début à la fin."
     },
     {
       "speaker": "B",
-      "text": "Et les ressources graphiques, elles arrivent d'où ?"
+      "text": "Donne-moi une raison concrète de m'en soucier."
     },
     {
       "speaker": "A",
-      "text": "De la même grille de hauteurs, on dérive des cartes normales, qui décrivent l'orientation locale pour l'éclairage, et des cartes de déplacement, qui portent la hauteur elle-même. On peut aussi exporter des maillages en STL, OBJ, glTF ou USD, et appliquer les textures sur un modèle gabarit, en utilisant les millimètres par pixel du scan pour régler le pavage."
+      "text": "Tu numérises un petit morceau de cuir et tu en recouvres une chaise en 3D. La bibliothèque se sert de la taille réelle pour calculer combien de fois le motif se répète. Sinon, tu te retrouves avec un pore géant sur l'accoudoir."
     },
     {
       "speaker": "B",
-      "text": "Et le côté métrologie ?"
+      "text": "Ha! Et pour sa recherche sur l'usure?"
     },
     {
       "speaker": "A",
-      "text": "La rugosité passe par Surfalize pour les paramètres surfaciques ISO 25178. L'analyse d'usure compare des captures dans le temps : elle aligne les images par translation ou par recalage OpenCV et SIFT, soustrait les hauteurs, puis donne la perte de volume, l'évolution des rayures et les trajectoires de rugosité."
+      "text": "Là, il compare deux numérisations du même endroit, avant et après le frottement. La hauteur d'avant, moins celle d'après. Ce qui reste, c'est ce qui a disparu."
     },
     {
       "speaker": "B",
-      "text": "Une seule bibliothèque, du scan brut au maillage prêt pour un jeu ou au rapport d'usure."
+      "text": "Comme une pesée avant et après, mais à chaque point."
     },
     {
       "speaker": "A",
-      "text": "Oui. Les figures de surface et de profil de l'article viennent des exemples du README du projet. L'article complet a le schéma, les commandes à essayer et les liens vers les guides."
+      "text": "C'est une bonne image. Il faut d'abord bien aligner les deux, parce que l'échantillon ne revient jamais exactement à la même place. La bibliothèque peut le faire en associant de petits détails visuels de l'une à l'autre."
+    },
+    {
+      "speaker": "B",
+      "text": "On peut essayer sans laboratoire?"
+    },
+    {
+      "speaker": "A",
+      "text": "Oui, le projet contient des numérisations d'exemple, dont une pièce de dix cents. Le paquet est publié pour Python, et les mêmes données peuvent devenir un graphique, une texture ou un maillage à imprimer."
+    },
+    {
+      "speaker": "B",
+      "text": "De la pièce de monnaie à la montagne imprimée."
+    },
+    {
+      "speaker": "A",
+      "text": "Pourquoi pas. L'article écrit montre une surface et une coupe à travers elle, avec quelques lignes de code pour charger une première numérisation."
     }
   ],
-  "source_hash": "efed41269374f045",
-  "audio_hash": "57e6ba082ea6a260",
-  "duration_seconds": 138
+  "audio_hash": "62f4170eceb6b130",
+  "duration_seconds": 143,
+  "source_hash": "b73e0f986ebadba8"
 }

@@ -1,0 +1,39 @@
+RetroArch in plain JavaScript: source and changes
+=================================================
+
+retroarch.js is RetroArch 1.9.14 with the Gearboy 3.4.0 core. Both are free
+software under the GNU General Public License, version 3 or later, and come
+WITHOUT ANY WARRANTY. The licence text is in COPYING.txt in this folder.
+
+RetroArch: Copyright (C) 2010-2014 Hans-Kristian Arntzen, 2011-2021 Daniel De
+Matteis and contributors. Gearboy: Copyright (C) 2012 Ignacio Sanchez.
+
+Starting point
+  The official web build of the libretro project, unchanged:
+  https://buildbot.libretro.com/stable/1.9.14/emscripten/RetroArch.7z
+  files gearboy_libretro.js and gearboy_libretro.wasm (built 5 December 2021)
+
+Source code
+  RetroArch, tag v1.9.14, commit 06a2367:
+  https://github.com/libretro/RetroArch/tree/v1.9.14
+  Gearboy, version 3.4.0. The build does not record its commit; this is the last
+  one before the build date, 14da785:
+  https://github.com/drhelius/Gearboy/tree/14da785758e6bc7d3c4535319c0cc7eb8d9fd0a8
+  Build file: Makefile.emscripten in the RetroArch repository
+
+Changes made for this page (23 December 2026)
+  1. The WebAssembly module was translated to JavaScript with wasm2js from
+     binaryen 134 (npm package "binaryen").
+  2. convert.mjs, in this folder, joined it with the loader and changed four
+     lines of the loader: keyboard events, the canvas, the audio clock and the
+     frame clock are now supplied by the page.
+  3. The result was minified with esbuild 0.28.2.
+
+  wasm2js gearboy_libretro.wasm -O2 --all-features -o gearboy.w2.js
+  node convert.mjs gearboy_libretro.js gearboy.w2.js retroarch.full.js
+  esbuild retroarch.full.js --minify --target=es2020 --outfile=retroarch.js
+
+libbet.gb is the unmodified release file of Libbet and the Magic Floor 0.08,
+Copyright 2002, 2012 Martin Korth, 2018, 2024 Damian Yerrick, zlib licence
+(LICENSE-libbet.txt):
+https://github.com/pinobatch/libbet/releases/tag/v0.08

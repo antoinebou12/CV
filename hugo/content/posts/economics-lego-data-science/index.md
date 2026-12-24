@@ -1,172 +1,86 @@
 ---
-post_kind: article
-title: Economics of LEGO Sets with Data Science
+title: "Following the price of a 1965 LEGO set with Python"
 date: 2024-05-30T12:00:00-04:00
-lastmod: 2026-11-05T12:00:00-05:00
-description: "Rebrickable trends, BrickEconomy prices, Playwright scraping, and a humble regression on classic set 001-1 — narrative with charts, code in LegosTracker."
-images:
-  - images/featured.png
+lastmod: 2026-12-24T09:00:00-05:00
+description: "I scraped resale prices for a 1965 LEGO gears set and fitted a line to them, then looked closely at what the data points were."
 translationKey: economics-lego-data-science
-tags:
-  - LEGO
-  - Data Science
-  - Pandas
-  - Scraping
-  - Playwright
-  - Data Visualization
-  - Scikit-learn
-canonicalURL: "https://medium.com/@antoine.boucher012/economics-of-lego-sets-with-data-science-a4ca07d613fb"
+topic: ai-data
+post_kind: article
+tags: ["LEGO", "Data Science", "Pandas", "Scraping", "Playwright"]
+images: ["images/set-001-1-regression.png"]
+image_alt: "Scatter plot of the value of LEGO set 001-1 from 1965 to 2024 with a straight trend line extended to 2030"
+show_hero: false
 ---
 
-I collect LEGO and write Python, so I merged **Rebrickable** exports with a **BrickEconomy** scraper to see how sets and themes evolved, and whether a simple model could follow the resale price of a classic set like **001-1**. The notebooks and scraper live in **[AlgoETS/LegosTracker](https://github.com/AlgoETS/LegosTracker)**.
+I collect LEGO and I write Python, so sooner or later I was going to ask what an old box is worth and whether a model could follow its price. I built a scraper, picked a set of gears from 1965 and drew a trend line to 2030. The line is easy to draw. Finding out what the points under it represent took longer, and it changed how I read the chart.
 
 <!--more-->
 
-## Data sources
+## A catalogue that keeps growing
 
-| Dataset | What it gives you |
-|---------|-------------------|
-| **Rebrickable CSVs** | sets, themes, parts, colors, inventories: good for counts and joins |
-| **BrickEconomy (scraped)** | value history and sealed-price ranges that Rebrickable does not ship |
+I started with [Rebrickable](https://rebrickable.com/downloads/), which publishes its whole catalogue as CSV files: sets, themes, parts, colours. Counting sets by year takes one line of pandas.
 
-Rebrickable publishes `sets.csv`, `themes.csv`, `parts.csv`, `colors.csv` and the inventory tables. The schema below is how they join.
+![Bar chart of LEGO sets per year from 1949 to 2024, rising from a few dozen to more than 1,100](images/sets-by-year.png "Sets released per year in the Rebrickable catalogue. 2024 was still in progress.")
 
-![Rebrickable tables and their keys](images/img-001.png)
+The count climbs from the late 1990s and passes 1,000 a year around 2020. Star Wars is the largest theme by far, with about 900 sets, ahead of Friends at a little under 600. The boxes get bigger too: the average set hovered around 100 pieces for decades and reached 300 in 2023.
 
-## Sets over the decades
+A catalogue says what exists. It has no idea what people pay for a sealed box thirty years later.
 
-Grouping `sets` by `year` gives two trends:
+## The prices were hiding in a script
 
-```python
-sets.groupby('year')['name'].nunique().plot(kind='bar')
-plt.title("The Numbers of Sets by Year")
-plt.show()
+[BrickEconomy](https://www.brickeconomy.com) estimates exactly that, set by set, with a price history drawn as a chart. There is no table to copy. The points are written into a script inside the page, ready for Google Charts to draw.
 
-parts_by_year = sets[['year', 'num_parts']].groupby('year', as_index=False).mean()
-parts_by_year.plot(x='year', y='num_parts', color="purple")
-plt.title("Average Number of Parts by Year")
-plt.show()
-```
+![Browser source view of a page script, with rows of dates and prices in Canadian dollars passed to a chart](images/price-history-script.png "The price history of a set, inside the script that draws its chart.")
 
-1. The **number of sets** per year climbs steeply after the late 1990s and passes 1,000 in recent years.
-2. The **average part count** per set rises too, from under 100 for most of the 1970s and 1980s to around 300 at the peak.
+So I wrote a small scraper with Playwright. It opens the page in a real browser, reads the script tags and parses the rows. That is slower than a plain request, but it sees the page as a visitor does. I ran it on nine old sets and saved the results as CSV files.
 
-![Number of sets released per year](images/img-002.png)
+## Forty-three pieces from 1965
 
-![Average parts per set by year](images/img-003.png)
+Set 001-1 is called Gears. It came out in 1965 under the Samsonite brand, with 43 pieces and a retail price of 6.68 Canadian dollars. Its history is long, which made it a good candidate for a model.
 
-## Themes that dominate the catalog
+![BrickEconomy page for set 001 LEGO Samsonite Gears, with scattered sale prices, a value of C$265.03 and a retail price of C$6.68](images/set-001-1-page.png "The page for set 001-1.")
 
-Count sets per `theme_id`, join `themes`, keep top-level themes (no `parent_id`) and plot the ten largest:
+My script stripped the currency symbols and renamed the column "USD Value". The site had been showing me Canadian dollars all along. The label is still wrong on my charts.
 
-```python
-set_themes = sets["theme_id"].value_counts()
-set_themes = pd.DataFrame({"id": set_themes.index, "count": set_themes.values})
-set_themes = pd.merge(set_themes, themes, on="id")
-set_themes_no_parent = set_themes[pd.isnull(set_themes["parent_id"])]
-set_themes_top_10 = set_themes_no_parent.sort_values(by=["count"], ascending=False)[:10]
-top_10 = set_themes_top_10["count"]
-top_10.index = set_themes_top_10["name"]
-top_10.plot.bar(color="gold", rot=30)
-```
-
-![Top 10 themes by number of sets](images/img-004.png)
-
-Star Wars leads by a wide margin, followed by Friends, Gear, Ninjago, Bionicle and Technic. Gear and Service Packs are a reminder that the catalog counts more than buildable sets.
-
-## Why scrape BrickEconomy?
-
-Rebrickable answers **what exists**. It does not say **what people pay on the secondary market**. BrickEconomy shows value estimates, growth forecasts and sales trends per set, so I wrote a scraper with **Playwright**, **asyncio**, **pydantic** models for validation, and **aiohttp**.
-
-![What BrickEconomy publishes for a set: value, growth forecast, sales trend](images/img-005.png)
-
-```bash
-pip install playwright pydantic aiohttp pandas scikit-learn matplotlib
-playwright install
-```
-
-The price history is not in the HTML table. It sits in an inline script that feeds a Google Charts `DataTable`, so `parse_history` reads the `<script>` tags and parses the rows out of it.
-
-![The inline chart script that holds the price history](images/img-006.png)
-
-The full `LegoAPI` class (navigation, `parse_history`, `parse_set`, CSV writing) is in the repository and the [Medium original](https://medium.com/@antoine.boucher012/economics-of-lego-sets-with-data-science-a4ca07d613fb).
-
-## Price history for set 001-1
-
-Set 001-1, the 1965 Samsonite Gears set, is a good test case: long history and enough resale activity to plot.
-
-![BrickEconomy page for 001-1 Samsonite Gears](images/img-007.png)
-
-The scraper writes two files per set. `001-1_history.csv` holds dated values with annotations such as the release, and `001-1_new.csv` holds monthly value ranges for sealed copies.
-
-![001-1_history.csv: dated values and annotations](images/img-009.png)
-
-![001-1_new.csv: monthly value ranges](images/img-008.png)
-
-Cleaning removes duplicates, strips currency symbols, parses dates and drops zero values:
-
-```python
-df_0011.drop_duplicates(inplace=True)
-df_0011['Currency Value'] = df_0011['Currency Value'].fillna(0)
-df_0011['Currency Value'] = df_0011['Currency Value'].str.replace('[^\d.]', '', regex=True)
-df_0011['Currency Value'] = pd.to_numeric(df_0011['Currency Value'], errors='coerce')
-df_0011.drop(['Value', 'Status'], axis=1, inplace=True)
-df_0011['Date'] = pd.to_datetime(df_0011['Date'], errors='coerce')
-df_0011.rename(columns={'Currency Value': 'USD Value', 'Description': 'Set Description'}, inplace=True)
-df_0011['USD Value'] = df_0011['USD Value'].fillna(0)
-df_0011 = df_0011[df_0011['USD Value'] != 0]
-```
-
-One caveat: BrickEconomy displayed Canadian dollars for my session (`C$` in the raw values), and the notebook renames the column to `USD Value` anyway. Read the axis below as Canadian dollars.
-
-![Notebook output: lowest and highest priced sets, average price](images/img-010.png)
-
-## Linear regression as a humble forecast
-
-The model is a plain linear regression of value against the date, with a projection to 2030:
+Then came the model, a plain linear regression of value against date:
 
 ```python
 X = df_0011['Date'].map(pd.Timestamp.toordinal).values.reshape(-1, 1)
 y = df_0011['USD Value'].values
-
 model = LinearRegression().fit(X, y)
-
-future_dates = pd.date_range('2008-12-31', '2030-12-31', freq='Y')
-future_dates_ordinal = future_dates.map(pd.Timestamp.toordinal).values.reshape(-1, 1)
-future_predictions = model.predict(future_dates_ordinal)
 ```
 
-![Linear regression of set 001-1 with future predictions](images/img-011.png)
+![Scatter plot of set 001-1 values with a red regression line and a green dashed projection to 2030](images/set-001-1-regression.png "The trend for set 001-1. The axis says USD, the values are Canadian dollars.")
 
-It is not a trading signal. It is a way to ask simple questions: does the trend dominate, do the residuals cluster by era, and how far off are the recent spikes above 600? Plotting the gain between observations makes those spikes obvious.
+The line gains about C$6.60 a year and reaches roughly C$379 at the end of 2030. It explains 60% of the variation. It also claims that the set was worth minus C$55 the year it came out, which is a good reminder of what a straight line knows about toys.
 
-![Gain over time and value over time for 001-1](images/img-012.png)
+The 60% needs a word. Imagine guessing the same average price for every date and adding up the squares of your errors. Using the line instead removes 60% of that total. It says how close the line passes to the points it was given. It says nothing about whether those points are right, or about any year after the last one.
 
-## When not to trust this analysis
+## What the points really were
 
-| Pitfall | Effect |
-|---------|--------|
-| Scraper breakage | Missing months look like price crashes |
-| Survivorship in the sets table | Discontinued sets skew counts |
-| Linear model on hype sets | Residuals explode |
-| Treating resale as MSRP | A different economic story |
+Looking at the file again, two things bother me more than the line.
 
-## Takeaway
+The first is the last point, the highest one on the chart, at C$622.66. It is dated August 2024, and I had scraped the page in February. The row is marked "Estimate": it is the site's own forecast, and I had fed it to my model as if somebody had paid it.
 
-LEGO data is messy fun: good for **pandas practice**, **async scraping discipline**, and remembering that secondary prices are sentiment plus plastic, not fundamentals.
+The second is the spacing. From 1974 to 2006 there is exactly one value per year, always on the first of December. Real sales of a rare box do not keep such a schedule. Those points look like estimates too, so my regression was largely describing somebody else's model.
 
-## Related posts
+From 2007 the calendar has two dates a year, June 1 and December 1. The same file also holds a few values on ordinary days, and those are the ones that look like sales. Put side by side, the two kinds don't tell the same story:
 
-- [Vector databases / movie embeddings]({{< ref "/posts/vector-databases-similar-movies/index.md" >}}): another teaching dataset story
-- [MarketWatch Python]({{< ref "/posts/marketwatch-python-trading/index.md" >}}): different market, same curiosity
+| On the regular calendar | On an ordinary day nearby |
+| --- | --- |
+| June 1, 2016: C$266.51 | June 28, 2016: C$67.50 |
+| June 1, 2018: C$370.14 | March 22, 2018: C$108.00 |
+| December 1, 2019: C$403.92 | January 22, 2020: C$202.50 |
+| December 1, 2020: C$270.35 | January 21, 2021: C$243.00 |
 
-## References
+In June 2016 the value on the calendar was about four times the other one, less than a month apart. The gap narrows later. Two more ordinary days, both in late 2023, simply repeat the C$597 the site showed me in February, so even that column needs a second look. The file doesn't say what shape each box was in, so I can't say which column is closer to the truth. I can say that one line through both is an average of two different things.
 
-- [Rebrickable downloads](https://rebrickable.com/downloads/)
-- [BrickEconomy](https://www.brickeconomy.com)
-- [AlgoETS/LegosTracker](https://github.com/AlgoETS/LegosTracker)
-- [Exploring LEGO History (GitHub inspiration)](https://github.com/hevalhazalkurt/exploring_the_data_of_LEGO_history)
+The current value is just as fragile. My February file says C$597. On the page I captured for the article, the same sealed set is worth C$265. The set had not changed. The estimate had.
 
----
+## If I did it again
 
-*Originally published on [Medium](https://medium.com/@antoine.boucher012/economics-of-lego-sets-with-data-science-a4ca07d613fb).*
+I would keep only the rows with irregular dates, the ones that look like sales, and accept having about ten points instead of eighty. I would store the currency beside each amount, and scrape the same page every month, since the movement of the estimate tells more about the method than any single reading. And I would leave set 001-1 out of my retirement plans.
+
+{{< diagram "article-rows" "Two questions to ask each row before it reaches the model." >}}
+
+The notebooks and the scraper are in [LegosTracker]({{< ref "/projects/notes/legostracker/index.md" >}}). The catalogue charts were inspired by a [project on the history of LEGO](https://github.com/hevalhazalkurt/exploring_the_data_of_LEGO_history), and an earlier version of this article ran on [Medium](https://medium.com/@antoine.boucher012/economics-of-lego-sets-with-data-science-a4ca07d613fb).

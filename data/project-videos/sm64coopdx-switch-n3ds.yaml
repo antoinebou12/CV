@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Super Mario 64 with friends, on Switch"
+  goal:
+    - "Super Mario 64 was made for one player, yet a community PC version lets friends run around the castle together."
+    - "This unofficial fork brings that co-op version to the Switch, with a New 3DS version still in progress."
+  parts: ["Your own ROM", "Shared game code", "Console layer", "Online or local play"]
+  how:
+    - "The game reads its content from a ROM that you supply, then runs the same code as the co-op version it is based on."
+    - "A console layer handles the picture and the buttons, while the network part connects you to other players."
+  uses:
+    - { label: "Join friends online", say: "Pick a public lobby, or type a password to enter a private one." }
+    - { label: "Play side by side", say: "Find Switch consoles nearby and play over local wireless." }
+    - { label: "Try the 3DS build", say: "If you write code, the New 3DS version compiles, and it needs testing on a real console." }
+  close: "You bring the ROM, and the console has to accept homebrew. The red cap is optional."
+fr:
+  tagline: "Super Mario 64 entre amis, sur Switch"
+  goal:
+    - "Super Mario 64 se jouait seul, mais une version PC de la communauté permet d'y jouer à plusieurs."
+    - "Ce fork non officiel amène cette version coopérative sur la Switch, avec une version New 3DS encore en chantier."
+  parts: ["Votre propre ROM", "Code commun du jeu", "Couche console", "En ligne ou local"]
+  how:
+    - "Le jeu lit son contenu dans une ROM que vous fournissez, puis roule avec le code de la version coopérative."
+    - "Une couche propre à la console gère l'image et les boutons, et la partie réseau vous relie aux autres."
+  uses:
+    - { label: "Rejoindre des amis", say: "Choisissez un salon public, ou tapez le mot de passe d'un salon privé." }
+    - { label: "Jouer côte à côte", say: "Repérez les Switch à proximité et jouez en sans-fil local." }
+    - { label: "Essayer la version 3DS", say: "Si vous programmez, compilez la version New 3DS, encore à tester sur une vraie console." }
+  close: "La ROM vient de vous, et la console doit accepter les applications maison. La casquette rouge est facultative."

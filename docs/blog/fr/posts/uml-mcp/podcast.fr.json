@@ -1,76 +1,80 @@
 {
-  "title": "uml-mcp : demandez un diagramme à votre assistant",
+  "title": "Une phrase, un diagramme",
   "lines": [
     {
       "speaker": "A",
-      "text": "On écrit une phrase dans le chat, et un diagramme de séquence propre apparaît. C'est ce que permet uml-mcp, le projet libre d'Antoine."
+      "text": "Imaginez : vous écrivez une seule phrase dans un chat. Montre-moi un utilisateur qui se connecte, avec un cache et une base de données. Quelques secondes plus tard, un beau diagramme de séquence apparaît, avec toutes ses flèches."
     },
     {
       "speaker": "B",
-      "text": "Comment l'assistant dessine-t-il des diagrammes ?"
+      "text": "Sans déplacer une seule boîte à la souris ?"
     },
     {
       "speaker": "A",
-      "text": "Par MCP, le Model Context Protocol, qui permet à un assistant d'appeler de vrais outils. uml-mcp est un serveur d'outils de diagrammes : l'assistant écrit la source en Mermaid, PlantUML ou un autre format pris en charge, et le serveur renvoie une image et des liens utiles."
+      "text": "Pas une. C'est ce qu'Antoine voulait. À l'école, on partageait ses idées en UML, et il en avait assez de pousser des rectangles dans Lucidchart. Il lui a fallu à peu près trois ans et quatre versions."
     },
     {
       "speaker": "B",
-      "text": "L'assistant est l'architecte et uml-mcp l'imprimerie."
+      "text": "Quatre versions de la même idée. Il a commencé par quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Image parfaite. L'architecte remet un croquis sous forme de texte, et l'imprimerie rend le plan."
+      "text": "Par un formulaire. Un gabarit avec quatre champs : le type de diagramme, les éléments, le but et l'outil. Une fois rempli, ChatGPT arrête de deviner. Sauf qu'on récupère encore du texte, et qu'il faut le transformer en image soi-même."
     },
     {
       "speaker": "B",
-      "text": "Il y a quoi à l'intérieur ?"
+      "text": "Donc l'étape suivante, c'est que ChatGPT dessine."
     },
     {
       "speaker": "A",
-      "text": "Cinq outils documentés : générer un diagramme, générer une image, valider la source, lister les types disponibles et en rendre plusieurs d'un coup. Avec Kroki, ça couvre environ trente-sept types."
+      "text": "C'est ça. En avril 2023, il crée un plugin. Le modèle écrit le diagramme en texte, le plugin l'envoie à un moteur de rendu, et l'image revient dans la conversation. Il y a même un enregistrement du lendemain, alors que tout tournait encore sur son ordinateur."
     },
     {
       "speaker": "B",
-      "text": "Comment fonctionnent les liens modifiables ?"
+      "text": "Et les gens s'en sont servis ?"
     },
     {
       "speaker": "A",
-      "text": "Pour Mermaid, le code construit un petit état JSON, le compresse avec zlib et l'encode en base64 compatible URL. Cet état alimente à la fois un lien d'image et un lien modifiable mermaid point live. Il choisit aussi le bon point d'accès pour le SVG ou pour le PNG, le JPEG et le WebP."
+      "text": "Ils sont arrivés avec la version suivante. Quand OpenAI est passé aux GPT personnalisés, il en a publié un sur le GPT Store, UML Diagram Expert. En octobre 2025, il dépassait les vingt-cinq mille conversations."
     },
     {
       "speaker": "B",
-      "text": "Pourquoi MCP plutôt que les outils précédents ?"
+      "text": "C'est beaucoup de diagrammes. Pourquoi continuer, alors ?"
     },
     {
       "speaker": "A",
-      "text": "Antoine avait commencé avec un plugin de diagrammes pour ChatGPT et des modèles AIPRM. Les deux fonctionnent, mais il voulait des outils natifs : activer un serveur une fois, appeler generate UML depuis l'agent, et enregistrer le fichier Mermaid et le SVG à côté d'un article. MCP est cette couche. Même idée que le plugin, autre hôte."
+      "text": "Parce que son code et sa documentation sont dans un éditeur, et que le GPT, lui, vivait dans ChatGPT. Il a donc construit uml-mcp. M C P, c'est une prise commune qui permet à n'importe quel assistant compatible d'utiliser les mêmes outils. Une seule prise au mur, au lieu d'un fil différent pour chaque appareil."
     },
     {
       "speaker": "B",
-      "text": "Et l'installation dans Cursor ?"
+      "text": "Et l'assistant reçoit quoi en se branchant ?"
     },
     {
       "speaker": "A",
-      "text": "On installe depuis le dépôt GitHub, on ajoute le serveur aux paramètres MCP de Cursor, puis on demande un type précis, par exemple une séquence Mermaid avec un utilisateur, React, FastAPI et Postgres. Il y a aussi un point d'accès hébergé et un site de documentation."
+      "text": "Cinq outils. Il peut dessiner, vérifier la source, consulter la liste des types ou traiter tout un lot. La version un point quatre couvrait quarante-six sortes de diagrammes. Et la réponse contient un lien pour modifier la source, alors une petite retouche prend une minute."
     },
     {
       "speaker": "B",
-      "text": "Quelque chose pour l'exploitation ?"
+      "text": "Ça, c'est pratique. On n'est jamais pris avec une image figée."
     },
     {
       "speaker": "A",
-      "text": "Une commande admin, des métriques et un bac à sable Kroki, pour voir facilement ce que fait le moteur de rendu."
+      "text": "Il a aussi amené l'idée dans ComfyUI, l'éditeur de nœuds connu pour la génération d'images. Le diagramme y devient un bloc parmi les autres."
     },
     {
       "speaker": "B",
-      "text": "Où est-il utilisé ?"
+      "text": "Et le projet principal, il se porte bien ?"
     },
     {
       "speaker": "A",
-      "text": "Antoine s'en sert dans tout son blog pour les schémas de pipelines et de parcours. L'article complet a un diagramme de séquence du flux et un lien vers la page du projet."
+      "text": "En décembre 2026, il compte cent douze étoiles sur GitHub, et d'autres personnes y ont contribué. L'ancien plugin confie maintenant ses dessins au nouveau serveur. La boucle est bouclée."
+    },
+    {
+      "speaker": "B",
+      "text": "Et c'est encore un humain qui vérifie que les flèches disent vrai. L'article complet montre l'enregistrement et les images de chaque étape."
     }
   ],
-  "source_hash": "5fe9dcc9fc1a459d",
-  "audio_hash": "1ac6c2e3d0db5ade",
-  "duration_seconds": 145
+  "audio_hash": "1efa203286a8f944",
+  "duration_seconds": 179,
+  "source_hash": "1b655c4a15d91680"
 }

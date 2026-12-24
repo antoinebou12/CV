@@ -1,0 +1,11 @@
+artifact "One CI/CD template" as t
+rectangle "Team 1\nrepository" as a
+rectangle "Team 2\nrepository" as b
+rectangle "... about twenty\nin all" as c
+component "GitLab runners" as r
+t -down-> a
+t -down-> b
+t -down-> c
+a -down-> r
+b -down-> r
+c -down-> r

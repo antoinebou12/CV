@@ -1,35 +1,72 @@
-# Démos CodePen (collection)
+# Refaire mes CodePen de 2017 sans jQuery
 
-> Intégrations CodePen live de l’ère jQuery/vanilla (~2016–2017) : formulaires, widgets, getDisplayMedia, tableau noir Canvas et vague Three.js.
+> Vers 2017, j'ai appris le frontal en faisant de petits essais : un tableau noir, une vague de cubes, un compte à rebours. J'en ai refait six pour cette page, et la plupart des bibliothèques ne servaient plus à rien.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/posts/codepen-demos-antoinebou13/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/codepen-demos-antoinebou13/index.md
 - Publié: 2017-01-10
-- Mis à jour: 2026-05-23
-- Tags: CodePen, Frontend, JavaScript, CSS, Canvas, Three.js, WebGL, JQuery, HTML, WebRTC
-- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)CodePen, c’était mon **carnet de labo public** avant ce blog Hugo — aperçu instantané, commentaires et forks sans déployer. Voici des **intégrations CodePen live** de l’ère jQuery et vanilla (~2016–2017) : petits labos UI, puis deux démos plus longues (Canvas et Three.js). Chaque carte reprend le **titre du pen** — pas seulement le slug. Forkez sur CodePen pour adapter.
+- Mis à jour: 2026-12-24
+- Tags: CodePen, Frontend, JavaScript, Canvas, HTML
+- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-## Expériences UI et formulaires
 
-## Widgets à la jQuery
 
-## API navigateur
+Avant d'avoir un site, j'avais [CodePen](https://codepen.io/antoinebou13). On écrit à gauche, quelque chose bouge à droite, et personne ne vous parle de déploiement. Vers 2016 et 2017, c'est comme ça que j'ai appris le frontal, une petite idée à la fois.
 
-## Démos plus fournies
+Je voulais que ces essais vivent aussi ici. Au lieu de les intégrer, j'en ai réécrit six pour voir ce qu'il reste d'utile dans l'ancien code.
 
-## Tous les pens (liens rapides)
+## Une vague de cubes
 
-| Pen | CodePen |
-|-----|---------|
-| Formulaire d’inscription | [BMdzwx](https://codepen.io/antoinebou13/pen/BMdzwx) |
-| Console terminal | [JxrqQx](https://codepen.io/antoinebou13/pen/JxrqQx) |
-| En-tête fixe + ancres | [ZEENwWB](https://codepen.io/antoinebou13/pen/ZEENwWB) |
-| Barre d’étapes | [byVQKJ](https://codepen.io/antoinebou13/pen/byVQKJ) |
-| Plage de dates | [jjzxER](https://codepen.io/antoinebou13/pen/jjzxER) |
-| Minuteur | [xMXNyy](https://codepen.io/antoinebou13/pen/xMXNyy) |
-| Capture d’écran | [qzQpYg](https://codepen.io/antoinebou13/pen/qzQpYg) |
-| Tableau noir Canvas | [MLEdxr](https://codepen.io/antoinebou13/pen/MLEdxr) |
-| Vague Three.js | [rNoqVOj](https://codepen.io/antoinebou13/pen/rNoqVOj) |
+C'était le plus ambitieux. L'original utilisait Three.js, avec la souris, le clavier et même une manette. Une grille de cubes monte et descend selon le sinus de sa distance au centre.
 
-D’anciens articles détaillés sur certaines de ces idées ont été regroupés ici ; les alias du site pointent toujours vers cette page.
+Le nouveau dessine sur un simple canevas 2D. Il fait tourner chaque coin avec deux rotations, trie les cubes de l'arrière vers l'avant et les peint dans cet ordre. Pour 484 cubes, ça suffit. Pour une vraie scène, je reprendrais Three.js sans hésiter.
+
+Un canevas 2D ignore tout de la profondeur. C'est une feuille de papier, et ce qu'on peint en dernier couvre le reste. L'ordre compte donc : si on peint un cube lointain après un cube proche, il apparaît par-dessus. On appelle ça l'algorithme du peintre, parce qu'un peintre fait pareil : le ciel d'abord, l'arbre ensuite.
+
+*Schéma : Tout recommence à chaque image. C'est le tri qui donne de la profondeur à un canevas plat.*
+
+## Un tableau noir
+
+Choisissez une craie, dessinez, déposez une image, enregistrez le résultat. Souris, doigt et stylet demandaient autrefois trois séries d'événements. Les événements de pointeur couvrent maintenant les trois, et un stylet envoie aussi sa pression.
+
+## Un compte à rebours
+
+La première version enlevait une seconde à chaque battement. Les navigateurs ralentissent les minuteries des onglets en arrière-plan, alors elle prenait du retard. Celle-ci garde l'heure de fin et calcule ce qui reste. Elle demeure juste même si l'onglet s'endort.
+
+Prenons un compte à rebours de cinq minutes, et supposons que le navigateur ne laisse passer que 20 battements par minute quand l'onglet est caché :
+
+| Moment | En comptant les battements | En lisant l'heure |
+| --- | --- | --- |
+| Départ | 5:00 | 5:00 |
+| Après une minute devant vous | 4:00 | 4:00 |
+| Après une autre minute, onglet caché | 3:40 | 3:00 |
+
+Le premier a maintenant 40 secondes de retard et ne les rattrapera jamais. Le second peut manquer autant de battements qu'on veut. Au prochain, il regarde l'heure et affiche la bonne valeur.
+
+## Un petit terminal
+
+L'ancien ne faisait que recopier votre texte dans une fausse invite. Maintenant, il répond un peu. Tapez `aide`.
+
+## Les étapes d'un formulaire
+
+jQuery déplaçait la ligne colorée d'une étape à l'autre. Des compteurs CSS dessinent maintenant les numéros, et un seul attribut, `aria-current`, indique où vous êtes, autant au style qu'à un lecteur d'écran.
+
+`aria-current="step"` est une petite note dans la page qui veut dire *vous êtes ici*. Un lecteur d'écran, le logiciel qui lit une page à voix haute pour les personnes qui ne la voient pas, le dit en arrivant à cette étape.
+
+## Montrer son écran
+
+Partager un écran demandait autrefois une extension. Avec `getDisplayMedia`, c'est un seul appel, et le navigateur vous demande quelle fenêtre montrer. L'aperçu reste sur votre appareil.
+
+## Ceux que j'ai laissés sur CodePen
+
+- [Un sélecteur de dates](https://codepen.io/antoinebou13/pen/jjzxER) avec départ, retour et nombre de nuits
+- [Un formulaire d'inscription](https://codepen.io/antoinebou13/pen/BMdzwx), de mon époque Bootstrap
+- [Un en-tête fixe](https://codepen.io/antoinebou13/pen/ZEENwWB) avec des liens vers chaque section
+
+## Ce qui a changé depuis
+
+Les six démos tiennent dans un seul script, sans bibliothèque. Ça en dit plus sur les navigateurs que sur moi : ils ont absorbé ce que faisaient jQuery et ses extensions.
+
+Ce qui me manque, c'est la vitesse. Une idée après le souper, quelque chose à l'écran dix minutes plus tard. J'essaie encore de travailler comme ça, et [la suite de l'histoire](https://antoineboucher.info/CV/blog/fr/posts/software-engineering-journey/) commence avec la même habitude.
+

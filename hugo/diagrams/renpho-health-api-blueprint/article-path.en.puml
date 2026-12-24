@@ -1,0 +1,11 @@
+node "At home" {
+  component "Scale" as scale
+  component "Phone app" as phone
+  component "hass_renpho\nthe integration" as integ
+  component "Home Assistant\ncharts and history" as ha
+}
+cloud "Renpho servers" as cloud
+scale --> phone : weigh-in
+phone --> cloud : sent and stored
+integ --> cloud : asks every\n10 minutes
+integ --> ha : sensors

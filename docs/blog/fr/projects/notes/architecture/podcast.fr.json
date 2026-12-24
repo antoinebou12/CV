@@ -1,36 +1,60 @@
 {
-  "title": "Un schéma réseau qu'on peut modifier",
+  "title": "La carte à lire avant de débrancher",
   "lines": [
     {
       "speaker": "A",
-      "text": "Et si le schéma de ton réseau maison était un fichier qu'on peut vraiment modifier, plutôt qu'une image dont plus personne n'a la source ?"
+      "text": "Attends, débranche pas ça tout de suite. Sais-tu ce qui passe par cette boîte-là ?"
     },
     {
       "speaker": "B",
-      "text": "Ça me rappelle tous les schémas dont j'ai perdu l'original."
+      "text": "C'est moi qui l'ai installée ! Il y a six mois. Donc, non."
     },
     {
       "speaker": "A",
-      "text": "Antoine a justement un dépôt pour ça. Il garde un schéma d'infrastructure domestique en sources PlantUML et draw dot io, puis en exporte des versions HTML et image."
+      "text": "C'est l'histoire de bien des labos maison. Un petit serveur loué, une boîte de stockage, quelques conteneurs, puis un jour on ne sait plus qui parle à qui. Antoine, lui, s'est dessiné une carte."
     },
     {
       "speaker": "B",
-      "text": "Donc les sources sont la référence, et les images en sortent ?"
+      "text": "Au crayon ?"
     },
     {
       "speaker": "A",
-      "text": "Exactement. C'est un petit flux documentaire : on modifie la source, on régénère, et tout le monde peut consulter le résultat sans lancer d'application. Le tout sous licence MIT."
+      "text": "En texte. Il décrit ses machines et leurs liens dans un fichier, et un outil appelé PlantUML en fait un schéma. Il a aussi gardé une deuxième version, placée à la main dans un logiciel de dessin."
     },
     {
       "speaker": "B",
-      "text": "Pratique pour documenter une installation maison."
+      "text": "Pourquoi se donner la peine deux fois ?"
     },
     {
       "speaker": "A",
-      "text": "C'est l'idée. Le dépôt est archivé aujourd'hui, et la page écrite donne le détail."
+      "text": "Chaque façon a son avantage. Avec le texte, on voit facilement ce qui a changé d'une version à l'autre, mais c'est l'ordinateur qui place les boîtes. À la main, on obtient l'allure qu'on veut, sauf que les changements se lisent mal."
+    },
+    {
+      "speaker": "B",
+      "text": "Et qu'est-ce qu'on voit sur cette carte ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Un seul chemin qui arrive d'Internet. La demande passe d'abord chez Cloudflare, qui joue au portier. Ensuite, un petit serveur loué, puis un tunnel privé jusqu'à la maison."
+    },
+    {
+      "speaker": "B",
+      "text": "La maison n'a donc pas de porte directe sur la rue."
+    },
+    {
+      "speaker": "A",
+      "text": "C'est ce que montre le schéma. Le dépôt est archivé : c'est une photo du labo en 2022 et 2023, pas de ce qui tourne maintenant."
+    },
+    {
+      "speaker": "B",
+      "text": "Il reste quoi à en tirer, alors ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Un bon exemple pour documenter ses propres serveurs. Et un conseil : avant de publier une carte pareille, on enlève les adresses, les noms de comptes et les versions exactes."
     }
   ],
-  "audio_hash": "5a4e9ae262cc1d63",
-  "duration_seconds": 49,
-  "source_hash": "678da4a3bc59661b"
+  "audio_hash": "274434c10a9cc84e",
+  "duration_seconds": 99,
+  "source_hash": "75b3334dda1ffacb"
 }

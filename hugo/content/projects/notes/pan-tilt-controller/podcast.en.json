@@ -1,36 +1,60 @@
 {
-  "title": "Steering a camera with the keyboard",
+  "title": "A neck you steer with the arrow keys",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imagine aiming a precision camera mount just by pressing keys. That's what this small controller does."
+      "text": "Shake your head to say no. Now nod to say yes. You've just done a pan and a tilt."
     },
     {
       "speaker": "B",
-      "text": "What's it talking to?"
+      "text": "I feel like a security camera."
     },
     {
       "speaker": "A",
-      "text": "A Directed Perception PTU-46, a pan-tilt unit that points a camera left, right, up and down."
+      "text": "That's the idea. A pan-tilt unit is a motorized neck for a camera. This one listens on a serial cable, and it understands tiny messages: two letters and a number. \"P P one hundred\" means go to pan position one hundred."
     },
     {
       "speaker": "B",
-      "text": "And how do the keys become motion?"
+      "text": "I'd get tired of typing that."
     },
     {
       "speaker": "A",
-      "text": "Antoine wrote a desktop interface in Python with Qt. It listens for keyboard input and turns it into commands sent over a serial connection with pyserial."
+      "text": "That's why this project exists. In 2017, Antoine wrapped those messages in a small window. You type a position or press the arrow keys, and the program writes the message for you."
     },
     {
       "speaker": "B",
-      "text": "Simple chain."
+      "text": "What happens when I press the right arrow?"
     },
     {
       "speaker": "A",
-      "text": "Keys, interface, serial commands, motors. The repository is archived now, and the written page has the details."
+      "text": "The program keeps the target in memory. It adds five, builds the new message, and sends it down the cable. Press again, five more. It's a very short conversation, and a good first look at how software talks to hardware."
+    },
+    {
+      "speaker": "B",
+      "text": "Does the unit answer?"
+    },
+    {
+      "speaker": "A",
+      "text": "The window has a log for its replies. But the program only remembers the position it asked for. It doesn't check where the neck really is."
+    },
+    {
+      "speaker": "B",
+      "text": "So it trusts the motor."
+    },
+    {
+      "speaker": "A",
+      "text": "Completely. And the unit resets as soon as the window opens, so clear the space first, and keep the power switch close."
+    },
+    {
+      "speaker": "B",
+      "text": "Could I use it today?"
+    },
+    {
+      "speaker": "A",
+      "text": "It's archived, it's for Windows, and it needs an old version of Python. Take it as a record of how to speak to this particular unit, and a starting point if you want to rewrite it."
     }
   ],
-  "audio_hash": "934ef01dba883c46",
-  "duration_seconds": 40,
-  "source_hash": "e9bfa9aa8f010ac9"
+  "audio_hash": "13f2013a15b4930c",
+  "duration_seconds": 86,
+  "source_hash": "58897f347d3aa8a6"
 }

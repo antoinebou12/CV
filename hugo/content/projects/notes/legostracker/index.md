@@ -1,76 +1,148 @@
 ---
-title: "LegosTracker: LEGO catalog data and set price history"
+title: "LegosTracker: track LEGO set prices over time"
 date: 2026-11-05T12:00:00-05:00
-description: "LegosTracker combines Rebrickable catalog exports, a Playwright scraper for BrickEconomy prices and notebooks that model LEGO set values."
+lastmod: 2026-12-23
+description: "A scraper, a catalog export and notebooks that record how LEGO set prices move over the years, for collectors and data learners."
 translationKey: repository-note-legostracker
 repository_note: "LegosTracker"
+docs: true
+mermaid: true
 ---
 
-# LegosTracker
+## Why it exists
 
-<div class="repo-status-row"><span class="repo-badge kind">Notebooks and data</span></div>
+A LEGO set leaves the store and keeps a price. Some sets cost more on the second-hand market years later, others less. To see that, you need two things: a list of what exists, and the price of each set at different dates.
 
-<div class="repo-tech-badges"><span class="tag tool">Python</span><span class="tag tool">Jupyter</span><span class="tag tool">Playwright</span><span class="tag tool">Pydantic</span><span class="tag tool">pandas</span><span class="tag tool">scikit-learn</span><span class="tag tool">Matplotlib</span><span class="tag tool">BeautifulSoup</span></div>
+LegosTracker is a data project from [AlgoÉTS](https://github.com/AlgoETS), the student algorithmic trading club at ÉTS, which I led. It takes the list from the Rebrickable catalog exports and the prices from the BrickEconomy website, then explores them in notebooks. It is for collectors and for people learning data science on a friendly subject. The article [Economics of LEGO Sets with Data Science]({{< ref "/posts/economics-lego-data-science/index.md" >}}) tells the story with charts. Nothing here says what a set will be worth.
 
-LegosTracker is an AlgoÉTS data project that looks at LEGO sets as a market: the Rebrickable catalog says which sets, parts and themes exist, and a BrickEconomy scraper adds the prices sets fetch over time. It is meant for collectors and data science readers who want to explore the catalog or test simple price models on one set. The article [Economics of LEGO Sets with Data Science]({{< ref "/posts/economics-lego-data-science/index.md" >}}) tells the story with charts.
+{{< usecases >}}
 
-## Overview {#overview}
+![Database tables for LEGO sets, inventories, parts, colours, minifigures and themes, joined by lines](images/schema.webp "How the Rebrickable tables fit together.")
 
-`brickeconomy.py` reads set numbers from `set_list.txt` and drives a visible Chromium window with Playwright. For each set it searches BrickEconomy, opens the matching page and extracts the chart rows embedded in the page script: the value history goes to `<set>_history.csv` and, when present, the four-band price series to `<set>_new.csv`. It then reads the details, pricing, quick buy, predictions, facts and subtheme panels into Pydantic models and appends them to `lego_sets.csv`. `brickeconomy.ipynb` holds the same code with the install commands.
+## Following a price: a small example
 
-`general.ipynb` loads the Rebrickable tables in `datasets/` (colors, inventories, parts, sets, themes and their links) and plots grouped counts. `analyse.ipynb` cleans the scraped `data/lego_sets.csv` and the `data/001-1_*.csv` files for the 1965 set 001-1, fits linear and gradient boosting regressions on the price history, projects them to 2030, runs a Monte Carlo simulation on log returns and charts yearly gains and the four price bands. `price.ipynb` takes a personal `mycollection.csv`, looks up retail and current values on BrickEconomy with requests and BeautifulSoup, and writes `updated_mycollection.csv`.
+The history file of set 001-1, released in 1965, holds 67.50 Canadian dollars on 28 June 2016 and 108.00 on 22 March 2018.
 
-## Getting started {#installation}
+- The change is 108 / 67.5 = 1.60, so 60% more.
+- Those dates are about 1.73 years apart. The steady yearly rate that gives the same result is 1.60 to the power 1 / 1.73, about 1.31, or 31% a year.
+- The *log return* is ln(1.60), about 0.47. Data work often uses it because log returns add up: two steps in a row are just their sum.
 
-`brickeconomy.ipynb` installs the scraper dependencies:
+Two points make a rate, not a trend. That is why the project keeps every point it can find.
 
-```shell
-pip install playwright asyncio pydantic aiohttp
+## What works today
+
+| Piece | What it does | State |
+| --- | --- | --- |
+| `brickeconomy.py` | Saves each set's value history and detail panels | Depends on the site's current HTML |
+| `general.ipynb` | Charts counts from the Rebrickable tables | Works on the saved export |
+| `analyse.ipynb` | Cleans prices, fits models, draws price bands | Models one set, 001-1 |
+| `price.ipynb` | Updates the values of a personal collection file | Reads only the first table of a search page |
+
+The scraped data covers nine sets. There is no requirements file; dependencies come from `!pip install` cells. I did not run the scraper for this page, so I cannot say whether the site still has the same layout.
+
+## From a set number to a CSV file
+
+{{< sequence title="Scraping one set" >}}
+actors: You | Scraper | BrickEconomy | CSV files
+You -> Scraper: Put set numbers in `set_list.txt`
+Scraper -> BrickEconomy: Searches the number in a visible browser
+BrickEconomy --> Scraper: A list of matching sets
+Scraper -> BrickEconomy: Opens the matching page
+BrickEconomy --> Scraper: Page with chart data in a script
+Scraper -> Scraper: Extracts the dated rows
+Scraper -> CSV files: Writes the history file
+Scraper -> CSV files: Appends the set details
+CSV files --> You: Data for the notebooks
+{{< /sequence >}}
+
+## How it is put together
+
+{{< diagram "architecture" "Prices come from a website and the catalog from a download. The two meet only in the notebooks." >}}
+
+`brickeconomy.ipynb` holds the same scraper as the script, with the install commands.
+
+## Reading the data behind a chart
+
+The page draws its price chart with JavaScript, so the numbers sit inside a script as `data.addRows([...])`. The scraper reads that text instead of the picture.
+
+{{< walk lang="python" file="brickeconomy.py" url="https://github.com/AlgoETS/LegosTracker/blob/c24d7e7693e838f9fd3888dd566926e7dea1fd7d/brickeconomy.py#L99-L123" >}}
+pattern = r"data\.addRows\((\[.*?\]\));"
+matches = re.findall(pattern, desired_script_content, re.DOTALL)
+if matches:
+    history_data = matches[0].replace("\n", "").replace("null", "'null'")
+
+    history_entries = []
+    pattern_date = re.compile(r"new Date\((\d+), (\d+), (\d+)\), (\d+\.?\d*), '([^']*)', '([^']*)'(?:, '([^']*)')?(?:, '([^']*)')?")
+
+    for match in pattern_date.finditer(history_data):
+        year, month, day = map(int, match.groups()[:3])
+        month += 1
+        date = datetime(year, month, day)
+        value = match.group(4)
+        currency_value = match.group(5)
+        status = match.group(6) if match.group(6) else None
+        description = match.group(7) if match.group(7) else None
+        history_entries.append(
+            HistoryEntry(
+                date=date,
+                number=value,
+                tooltip=currency_value,
+                annotation=status,
+                annotationText=description,
+            )
+        )
+===
+1 | Finds the block of rows that feeds the chart.
+2 | `DOTALL` lets the match cross line breaks.
+4 | Removes line breaks and quotes `null`, so the next pattern can read it.
+7 | One row: a JavaScript date, a number, two texts and two optional texts.
+10-11 | JavaScript counts months from 0. Without the added 1, every price would land a month early.
+13-14 | The plotted number and its label, such as `C$67.50`.
+17-25 | Each row becomes a `HistoryEntry`. Pydantic checks the types: a text that is not a number raises an error.
+{{< /walk >}}
+
+If the page has a second block, the scraper saves it too, with four price lines. The notebooks label them lowest, medium, above average and highest.
+
+## What the notebooks do with it
+
+`analyse.ipynb` draws three kinds of curve from the history of set 001-1:
+
+- A **linear regression** fits one straight line through the points, then extends it to 2030.
+- A **gradient boosting** model adds many small decision trees. It follows the past closely, but beyond the last date a tree can only repeat a value it already saw.
+- A **Monte Carlo** run draws random future steps from the average and spread of past log returns. It runs five paths over three days here.
+
+These are exercises in how each method behaves, not forecasts. One set and a few dozen points cannot support more. Two details to know: the notebook renames the `C$` values to "USD Value" without converting them, and it treats unevenly spaced points as if they were regular daily steps.
+
+## Run it
+
+These steps come from the repository. I did not run them again for this page.
+
+```bash
+pip install playwright pydantic aiohttp pandas matplotlib seaborn scikit-learn
 playwright install
 python brickeconomy.py
 ```
 
-The script writes its CSV files in the current directory; `analyse.ipynb` reads them from `data/`. The notebooks need pandas, NumPy, Matplotlib, seaborn and scikit-learn (installed by the first cell of `analyse.ipynb`), plus requests and BeautifulSoup for `price.ipynb`:
+The script writes its CSV files in the current folder, but the notebooks read them from `data/`, so move them first. Then open `jupyter notebook`. `price.ipynb` also needs `requests` and `beautifulsoup4`.
 
-```shell
-pip install pandas matplotlib seaborn scikit-learn numpy
-jupyter notebook
-```
+## Access it needs
 
-## Repository guide {#reader-guide}
+| It uses | For | What to be careful about |
+| --- | --- | --- |
+| Network to BrickEconomy | Prices | Read the site's terms, and keep requests few |
+| A visible Chromium window | The scraper | It will not run as is on a server without a screen |
+| Local CSV files | Data and results | `lego_sets.csv` is emptied at every start |
+| `mycollection.csv` | Your own sets and purchase prices | It is personal. Keep your copy out of a public repository |
 
-- `brickeconomy.py` is the Playwright scraper for BrickEconomy set pages.
-- `set_list.txt` lists the set numbers to scrape (001-1 to 0016-1 and 002-1).
-- `data/` holds scraped output: `lego_sets.csv` and one `_history.csv` per set, plus `001-1_new.csv`.
-- `datasets/` holds the Rebrickable exports as CSV and `.csv.gz`; the README documents their columns, and `images/downloads_schema_v3.webp` shows the schema.
-- `general.ipynb` explores the Rebrickable catalog.
-- `analyse.ipynb` cleans scraped prices and models the history of set 001-1.
-- `price.ipynb` updates the values of the sets in `mycollection.csv`.
+No account and no key are needed.
 
-## Features {#features}
+## Limits and lessons
 
-- scrape BrickEconomy value history, price bands and set panels for a list of sets;
-- explore Rebrickable colors, inventories, parts, sets and themes;
-- compare scraped prices across sets (lowest, highest, average);
-- fit linear and gradient boosting regressions on a set's price history and project them;
-- simulate future prices with a Monte Carlo model on log returns;
-- update the current value of a personal collection.
+A scraper is tied to page selectors: when a search returns no link, the script stops with an error. The catalog files are a dated snapshot, and no script refreshes them.
 
-## Limits {#limits}
+## Where to look in the code
 
-- There is no requirements file; dependencies come from `!pip install` cells in the notebooks.
-- The scraper depends on BrickEconomy's page structure and CSS selectors, runs a visible browser and stops with an error when a search returns no link.
-- Output files are written in the working directory, not in `data/`, so they must be moved before running `analyse.ipynb`.
-- The scraped data covers nine sets; the price models work on a single set (001-1) and are illustrations, not forecasts.
-- `price.ipynb` reads only the first table of the BrickEconomy search page and defines a `TAX_RATE` constant that it never uses.
-- The Rebrickable exports are a dated snapshot; the repository has no script to refresh them.
-
-## Sources {#sources}
-
-- [GitHub repository](https://github.com/AlgoETS/LegosTracker)
-- [README](https://github.com/AlgoETS/LegosTracker/blob/main/README.md)
-- [`brickeconomy.py`](https://github.com/AlgoETS/LegosTracker/blob/main/brickeconomy.py)
-- [`analyse.ipynb`](https://github.com/AlgoETS/LegosTracker/blob/main/analyse.ipynb)
-- [`general.ipynb`](https://github.com/AlgoETS/LegosTracker/blob/main/general.ipynb)
-- [`price.ipynb`](https://github.com/AlgoETS/LegosTracker/blob/main/price.ipynb)
-- [Exploring the data of LEGO history](https://github.com/hevalhazalkurt/exploring_the_data_of_LEGO_history), linked from the README
+- [`analyse.ipynb`](https://github.com/AlgoETS/LegosTracker/blob/main/analyse.ipynb): cleaning, models and price bands.
+- [`general.ipynb`](https://github.com/AlgoETS/LegosTracker/blob/main/general.ipynb): the catalog tables.
+- [`price.ipynb`](https://github.com/AlgoETS/LegosTracker/blob/main/price.ipynb): the collection update.
+- [Exploring the data of LEGO history](https://github.com/hevalhazalkurt/exploring_the_data_of_LEGO_history), cited in the README.

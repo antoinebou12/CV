@@ -1,0 +1,18 @@
+start
+:A log event reaches the sink;
+if (Below the minimum level?) then (yes)
+  :Drop it;
+  stop
+endif
+:Map the Serilog level to a Sentry level;
+if (Tracing on? (default)) then (yes)
+  :Open a transaction and a child span;
+endif
+:Copy properties to tags and extras;
+:Add a breadcrumb;
+if (Exception attached?) then (yes)
+  :Capture the exception;
+else (no)
+  :Capture the message template;
+endif
+stop

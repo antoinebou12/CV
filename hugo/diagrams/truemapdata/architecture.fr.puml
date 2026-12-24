@@ -1,0 +1,14 @@
+left to right direction
+file "Fichier .tmd" as f
+component "Lecteur" as r
+database "Grille de hauteurs\net métadonnées" as g
+component "Graphiques et profils" as v
+component "Rugosité et usure" as m
+component "Cartes de texture" as t
+component "Maillages 3D" as o
+f --> r
+r --> g
+g --> v
+g --> m
+g --> t
+g --> o

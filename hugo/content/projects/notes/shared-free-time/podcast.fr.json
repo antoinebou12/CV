@@ -1,0 +1,72 @@
+{
+  "title": "T’es libre quand ?",
+  "lines": [
+    {
+      "speaker": "B",
+      "text": "« T’es libre quand ? » « Mardi ? » « Je peux pas. Jeudi ? » « Avant trois heures. » Cette conversation-là, je l’ai eue mille fois."
+    },
+    {
+      "speaker": "A",
+      "text": "Et le plus drôle, c’est que les deux réponses existent déjà. Elles sont dans deux calendriers. Le projet d’Antoine les pose simplement l’un sur l’autre."
+    },
+    {
+      "speaker": "B",
+      "text": "Comme deux feuilles de papier calque."
+    },
+    {
+      "speaker": "A",
+      "text": "C’est exactement ça. Chaque semaine devient sept colonnes de 48 cases, une par demi-heure. Une case est occupée ou libre. Si la même case est vide sur les deux feuilles, tu as trouvé ton café."
+    },
+    {
+      "speaker": "B",
+      "text": "Mais mes cours ne commencent pas à la demie. J’en ai un à neuf heures dix."
+    },
+    {
+      "speaker": "A",
+      "text": "Alors il remplit toutes les cases qu’il touche. De neuf heures dix à dix heures cinq, ça prend trois cases, de neuf heures à dix heures trente."
+    },
+    {
+      "speaker": "B",
+      "text": "Je perds quelques minutes, donc."
+    },
+    {
+      "speaker": "A",
+      "text": "Peut-être. Mais il ne te propose jamais un moment déjà pris, et c’est cette promesse-là qui compte."
+    },
+    {
+      "speaker": "B",
+      "text": "Il faut lui donner le mot de passe de mon calendrier ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Non. Tu exportes un fichier de ton calendrier, tu choisis ce fichier, et il ne voit rien d’autre. La version web lit les deux fichiers, donne la réponse, et son code ne les enregistre pas."
+    },
+    {
+      "speaker": "B",
+      "text": "Il y a une version web, et quoi d’autre ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Trois portes pour la même pièce. Une fenêtre où tu cliques des cases, une petite page web, et une commande pour les gens qui vivent dans un terminal. Elles partagent la même grille, donc elles sont toujours d’accord."
+    },
+    {
+      "speaker": "B",
+      "text": "Il a ça depuis longtemps ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Il l’a commencé en 2018, avec une grille à remplir à la main. Puis il y est revenu en 2026 pour lui apprendre à lire de vrais calendriers."
+    },
+    {
+      "speaker": "B",
+      "text": "Et la réponse, c’est une liste ? Lundi, de treize heures à quinze heures trente ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Voilà. Les cases voisines sont réunies, donc tu lis des heures, pas des petits carrés. La page montre tout le chemin, d’un événement jusqu’à un après-midi libre."
+    }
+  ],
+  "source_hash": "8b4d29f2b43df34c",
+  "audio_hash": "ac49bf37140b6ac5",
+  "duration_seconds": 124
+}

@@ -1,0 +1,20 @@
+left to right direction
+actor "Client de l'API" as client
+rectangle "Application Spring Boot" {
+  component "Filtre JWT\net rôles" as auth
+  component "Contrôleurs" as ctl
+  component "Services" as svc
+}
+database "MinIO ou S3\nfichiers" as s3
+database "MongoDB\ncomptes et fiches" as mongo
+component "Docker Engine" as docker
+component "Caddy" as caddy
+component "Hôtes SSH" as ssh
+client --> auth
+auth --> ctl
+ctl --> svc
+svc --> s3
+svc --> mongo
+svc --> docker
+svc --> caddy
+svc --> ssh

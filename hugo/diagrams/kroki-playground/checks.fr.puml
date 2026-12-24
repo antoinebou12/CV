@@ -1,0 +1,21 @@
+start
+:GET ou POST;
+if (Type de diagramme fourni et connu ?) then (non)
+  :400;
+  stop
+endif
+if (Source de plus de 512 000 caractères ?) then (oui)
+  :400;
+  stop
+endif
+if (Format permis pour ce type ?) then (non)
+  :400;
+  stop
+endif
+:Encoder et demander à Kroki;
+if (Kroki a répondu correctement ?) then (oui)
+  :JSON avec les données en base64;
+else (non)
+  :502;
+endif
+stop

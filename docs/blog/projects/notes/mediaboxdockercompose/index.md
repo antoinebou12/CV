@@ -1,112 +1,157 @@
-# MediaBoxDockerCompose: A media stack connected by volumes and networks
+# MediaBoxDockerCompose: a home media server in one file
 
-> MediaBoxDockerCompose brings several homelab services together in Docker Compose. Its architecture lives mainly in service definitions, shared…
+> A Docker Compose file that starts a home media server with library managers, players and admin tools, for someone running it on their own machine.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/mediaboxdockercompose/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/mediaboxdockercompose/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/MediaBoxDockerCompose
-- License: MIT
-- Inspected revision: 57d930a836819f7fd3a3421ee5ece5efe3e41778
+- Created: 2020-05-02. Last activity: 2023-09-19
+- Commits: 41. Stars: 11. License: MIT
+- Languages: 
 
-## Summary
 
-MediaBoxDockerCompose brings several homelab services together in Docker Compose. Service definitions, shared filesystem paths and network connections describe how they work together.
 
-**Why it exists:** Comprehensive GitOps container stack combining WireGuard VPN tunnel networking with 15+ homelab automation services.
+## Two dozen programs, one command
 
-**Best fit:** Automated, isolated private cloud media server with remote access and encrypted traffic routing.
+A home media server is rarely one program. One plays the library, another organizes series, a third handles subtitles, a fourth shows how busy the machine is. Installing each by hand means twenty sets of dependencies and twenty ways to update.
 
-## Use cases
+Docker puts each program in its own box, called a container, with everything it needs inside. Compose is the list of boxes: which image to run, which folders to share and which ports to open. This repository is that list, so `docker-compose up -d` starts the whole set. Use it with media you have the right to keep.
 
-Docker Compose stack for a home media server: download automation, Plex/Jellyfin, admin tools and a Caddy proxy.
+## What is in the box
 
-- **Start the media stack** (Homelab admin, Docker host): docker-compose.yml defines about twenty containers that share PUID, PGID, TZ and ROOT from .env; docker-compose up -d starts them all.
-- **Automate media downloads** (Homelab admin, Docker host): Sonarr, Radarr, Lidarr and Bazarr handle TV, movies, music and subtitles, fed by Jackett, Prowlarr or NZBHydra2 and sent to Deluge or NZBGet, all under ${ROOT}.
-- **Watch or request media** (Media viewer, Docker host): Plex (port 32400) and Jellyfin (port 8096) serve the library; Ombi and Jellyseerr take requests and Tautulli reports Plex activity.
-- **Monitor and browse the host** (Homelab admin, Docker host): Netdata (port 19999) shows host metrics, FileBrowser gives web file access and Dashmachine (port 5000) is a start page configured by dashmachine/config.ini.
-- **Publish services via Caddy** (Homelab admin): caddy/Caddyfile maps subdomains such as sonarr.{$DOMAIN} to local ports with logging, rate limiting, an IP allowlist and basic auth taken from caddy/.env.
-- **Add optional extras** (Homelab admin, Docker host): Separate compose files under extra/ add Samba shares, a WireGuard access server and Portainer; whisper/docker-compose.yml runs a Whisper ASR web service on port 9000.
+| Role | Services |
+| --- | --- |
+| Library managers | Sonarr (series), Radarr (movies), Lidarr (music), Readarr (books), Bazarr (subtitles), Whisparr, CouchPotato |
+| Indexers and download clients | Jackett, Prowlarr, NZBHydra2, Deluge, NZBGet |
+| Players and requests | Plex, Jellyfin, Ombi, Jellyseerr, Tautulli |
+| Library tools | Tdarr (conversion), Stash (organizer) |
+| Administration | Netdata, FileBrowser, Dashmachine |
+| Optional files | Portainer, Samba, WireGuard under `extra/`, a Whisper speech-to-text service |
 
-### Scenario: Bring up a TV and movie server on one machine
+The file collects ready-made images, mostly from LinuxServer and Hotio. My part is the wiring: the folders, ports, users and the reverse proxy configuration. It is a personal setup, last changed in 2023, and some of these projects have moved on or stopped since.
 
-1. Install Docker and Docker Compose, then clone the repository.
-2. Edit .env: set TZ, PUID, PGID, ROOT (for example /media/MediaBox) and PLEX_CLAIM.
-3. Run docker-compose up -d from the repository root.
-4. Open Prowlarr on port 9696 and Sonarr on port 8989 to connect indexers and the download client.
-5. Point Plex (port 32400) or Jellyfin (port 8096) at the completed folders under ROOT and start watching.
+## The wiring
 
-## Verified technologies
+*Diagram: Every arrow that ends in the folder is a volume mount. The folder is what turns separate containers into one system.*
 
-- Docker Compose — docker-compose.yml multi-service stack
-- WireGuard VPN — Secure VPN tunnel integration
-- Whisper AI — Automated audio transcription worker
-- Portainer — Container management interface
+## One disk folder, several names
 
-## Getting started (repository commands, not run here)
+A container cannot see your disk unless a folder is mounted into it, and it may see that folder under another name. Think of one room with a different sign on each door.
 
-### README.md · Usage
+*Diagram: Three containers, three names, the same files on the host. A wrong mount is the usual reason a file exists for one app and not for the next.*
+
+**From a request to the screen**
+
+```text
+actors: You | Ombi | Radarr | Download client | Plex
+You -> Ombi: Ask for a title
+Ombi -> Radarr: Adds it to the wanted list
+Radarr -> Download client: Hands over the job
+Download client -> Download client: Saves into `downloads`
+Radarr -> Radarr: Renames and files it under `movies`
+Plex -> Plex: Finds the new file
+You -> Plex: Press play
+```
+
+These links are not in the Compose file. You make them once in each app's web page, giving addresses and access keys.
+
+## Reading one service
+
+[docker-compose.yml](https://github.com/antoinebou12/MediaBoxDockerCompose/blob/57d930a836819f7fd3a3421ee5ece5efe3e41778/docker-compose.yml#L76-L90)
+
+```yaml
+radarr:
+    container_name: radarr
+    image: 'linuxserver/radarr:latest'
+    restart: unless-stopped
+    ports:
+        - '7878:7878'
+    environment:
+        - 'PUID=${PUID}'
+        - 'PGID=${PGID}'
+        - 'TZ=${TZ}'
+    volumes:
+        - '/etc/localtime:/etc/localtime:ro'
+        - '${ROOT}/config/radarr:/config'
+        - '${ROOT}/complete/movies:/movies'
+        - '${ROOT}/downloads:/downloads'
+```
+
+- Lines 2-3: Which container, from which image. `latest` follows new releases, so an update can surprise you.
+- Lines 4: Restarts after a crash or a reboot, unless you stopped it.
+- Lines 5-6: `host:container`. Opens Radarr's web page to your network.
+- Lines 7-10: The user and group that own the files it writes, and the time zone, all from `.env`.
+- Lines 12-15: The mounts: clock (read-only), its settings, the movie library and the download folder.
+
+Because `/movies` and `/downloads` are two separate mounts, Linux cannot hard-link a file from one to the other, so filing a movie means copying it. Mounting one common parent folder avoids that.
+
+## Watching the machine
+
+Most services only need their folders. A monitoring tool needs to look at the host itself.
+
+[docker-compose.yml](https://github.com/antoinebou12/MediaBoxDockerCompose/blob/57d930a836819f7fd3a3421ee5ece5efe3e41778/docker-compose.yml#L248-L258)
+
+```yaml
+ports:
+    - '19999:19999'
+cap_add:
+    - SYS_PTRACE
+security_opt:
+    - 'apparmor:unconfined'
+volumes:
+    - '/etc/passwd:/host/etc/passwd:ro'
+    - '/etc/group:/host/etc/group:ro'
+    - '/proc:/host/proc:ro'
+    - '/sys:/host/sys:ro'
+```
+
+- Lines 1-2: The dashboard port.
+- Lines 3-4: Lets Netdata inspect other processes.
+- Lines 5-6: Turns off the AppArmor safety profile for this container.
+- Lines 7-11: Read-only views of the host's users, processes and hardware.
+
+Read-only still means readable: the dashboard shows a lot about the machine to anyone who opens it.
+
+## Run it
+
+You need Linux, Docker and Compose. Edit `.env` first: `ROOT` is where everything is stored, `PUID` and `PGID` are your user's numbers from `id`, `TZ` is your time zone.
 
 ```bash
-docker-compose up -d
+git clone https://github.com/antoinebou12/MediaBoxDockerCompose
+cd MediaBoxDockerCompose
+touch /media/MediaBox/config/filebrowser/database.db
+docker compose config
+docker compose up -d
 ```
 
+I did not run these for this page. The `touch` line creates the FileBrowser database file first (adjust the path to your `ROOT`); otherwise Docker makes a folder with that name. `docker compose config` checks the file without starting anything. Starting a few services at a time is easier to debug.
 
-### Docker
+## Access and what to change first
 
-```bash
-docker-compose up -d
-```
+| Grant | Who has it | Why it matters |
+| --- | --- | --- |
+| Published ports on all interfaces | Most services | Plain HTTP, reachable by your whole network |
+| Host network | Deluge, NZBGet, Bazarr | They use the machine's network directly, with every port they open |
+| The whole `ROOT` folder | FileBrowser | It can change or delete everything, settings included |
+| Extra inspection rights | Netdata | See above |
+| Docker socket | Portainer (extra) | In practice, full control of the host |
+| Network administration | WireGuard (extra) | It creates a VPN interface |
+| Guest read and write share | Samba (extra) | No password needed to change files |
 
-## Features and components
+Change every default password on first start, and replace the ones written in the repository's sample files. Do not forward these ports on your router. For remote access, a VPN is the safer door.
 
-- **Service roles** — The compose file includes download clients and media-management services such as Deluge, Jackett, Sonarr and Radarr. Each container has its own image and configuration. README service links should be distinguished from services actually enabled in Compose.
-- **Persistent paths** — Volume mappings connect container paths to host storage. A path used by one service must agree with the path seen by another when files move between them. Networking and persistence solve different integration problems.
+## Rough edges
 
-## Architecture
+- The Caddy file, a reverse proxy that gives each service a subdomain with a password, is not started by Compose. It uses rate limit and cache directives that a standard Caddy build does not include.
+- The Caddy file points Tautulli at port 8181 while Compose publishes it on 8063, and the README gives another NZBGet port than the proxy uses.
+- Jellyseerr is mapped to port 8097 inside the container; its usual port is 5055, so I expect this one to need a fix.
+- Among the extras, Portainer collides with Whisper on port 9000 and with WireGuard on port 8000.
 
-Components and connections verified in the repository.
-
-- Compose service definitions → Download containers
-- Compose service definitions → Media-management containers
-- Download containers → Shared host storage
-- Media-management containers → Shared host storage
-
-```mermaid
-flowchart LR
-  n0["Compose service definitions"]
-  n1["Download containers"]
-  n2["Media-management containers"]
-  n3["Shared host storage"]
-  n0 --> n1
-  n0 --> n2
-  n1 --> n3
-  n2 --> n3
-```
-
-**One path through the code:** Choose one service and compare its mounted download and library paths with the service that consumes them. Then check its network and port settings. Two healthy containers can still disagree about where a file exists.
-
-## Compose services
-
-| Service | Runtime | Ports | Depends on |
-| --- | --- | --- | --- |
-| plex | plexinc/pms-docker | 32400:32400 |  |
-| wireguard | linuxserver/wireguard | 51820:51820/udp |  |
-| whisper | local build / compose | 9000:9000 |  |
-| portainer | portainer/portainer-ce | 9443:9443 |  |
-| samba | dperson/samba | 139:139, 445:445 |  |
-
-## Constraints and checks
-
-Image tags and external services age independently. Review credentials, published ports and host permissions before starting this personal stack elsewhere.
-
-## Files to read
-
-- [docker-compose.yml](https://github.com/antoinebou12/MediaBoxDockerCompose/blob/master/docker-compose.yml)
-- [README.md](https://github.com/antoinebou12/MediaBoxDockerCompose/blob/master/README.md)
+For a fresh setup with an install script, see [another-install-script](https://github.com/antoinebou12/another-install-script).
 
 

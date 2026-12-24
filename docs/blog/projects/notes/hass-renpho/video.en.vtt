@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 85052cc6789c00ed
+
+00:00:00.500 --> 00:00:03.004
+Your bathroom scale, inside Home Assistant
+
+00:00:04.274 --> 00:00:08.159
+You step on the scale in the morning, and the number stays in a phone app you rarely open.
+
+00:00:08.479 --> 00:00:12.262
+This integration brings it into Home Assistant, with the rest of the house.
+
+00:00:13.532 --> 00:00:17.771
+Your weigh-in goes from the scale to the Renpho app, and from there to Renpho's cloud.
+
+00:00:18.091 --> 00:00:24.828
+At the interval you choose, Home Assistant signs in, picks up what's new and turns each measurement into a sensor.
+
+00:00:26.098 --> 00:00:30.670
+Put your weight on a dashboard, in kilos or pounds, with body fat beside it.
+
+00:00:30.990 --> 00:00:34.880
+Pick the right person when several people use the same account.
+
+00:00:35.200 --> 00:00:38.322
+Take another route if Renpho's server blocks your address.
+
+00:00:39.592 --> 00:00:46.632
+It depends on Renpho's older app and cloud, so it lasts as long as they do. This version is a fork of someone else's integration.

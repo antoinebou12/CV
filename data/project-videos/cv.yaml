@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "One set of facts, many shapes of résumé"
+  goal:
+    - "A recruiter wants a PDF, a phone wants a web page, and a program wants data. In two languages, that is a lot of copies to keep in step."
+    - "This repository writes the facts once, and builds this whole site from them."
+  parts: ["Data files", "Scripts", "Hugo and LaTeX", "Website"]
+  how:
+    - "Scripts turn the data into web pages, PDFs and files a program can read."
+    - "Another script checks the result, and refuses to publish if something is missing."
+  uses:
+    - { label: "Read it your way", say: "Get the same résumé as a page, a PDF or plain text." }
+    - { label: "Study the build", say: "See how a bilingual site can run with no server of its own." }
+    - { label: "Borrow an idea", say: "Before publishing, it checks that every linked project is really public." }
+  close: "You are watching a video on the site, about the site. We will stop there."
+fr:
+  tagline: "Les mêmes faits, plusieurs formes de CV"
+  goal:
+    - "Un recruteur veut un PDF, un téléphone veut une page web, un programme veut des données. En deux langues, ça fait beaucoup de copies à garder d'accord."
+    - "Ce dépôt écrit les faits une seule fois, et construit tout le site à partir de là."
+  parts: ["Données", "Scripts", "Hugo et LaTeX", "Site web"]
+  how:
+    - "Des scripts transforment les données en pages web, en PDF et en fichiers lisibles par un programme."
+    - "Un autre vérifie le résultat, et refuse de publier s'il manque quelque chose."
+  uses:
+    - { label: "Lire à votre façon", say: "Le même CV existe en page web, en PDF et en texte simple." }
+    - { label: "Étudier la mécanique", say: "Voyez comment un site bilingue peut fonctionner sans serveur à lui." }
+    - { label: "Emprunter une idée", say: "Avant de publier, il vérifie que chaque projet en lien est vraiment public." }
+  close: "Vous regardez une vidéo sur le site, qui parle du site. On va s'arrêter là."

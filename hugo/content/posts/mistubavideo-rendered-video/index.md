@@ -1,83 +1,78 @@
 ---
 project_docs: mistubavideo
-story_kind: introduction
-title: "MistubaVideo: rendering simulation recordings with Mitsuba"
+title: "Filming a simulation after it has finished"
 date: 2026-10-24T12:00:00-04:00
-description: "From recorded body poses and surface fields to rendered frames, heatmaps and video."
+lastmod: 2026-12-24T09:00:00-05:00
+description: "MistubaVideo replays recorded simulations through the Mitsuba 3 path tracer, and profiling it cut the time per frame from 1.3 s to 0.5 s."
 translationKey: mistubavideo-rendered-video
-tags: [Mitsuba, Video]
+topic: graphics
+tags: [Mitsuba, Video, Python, Computer Graphics]
 post_kind: article
-mermaid: true
 images: ["images/roughconductor.png"]
+image_alt: "Dark, brushed-metal test object on a curved stand, lit from above"
 show_hero: false
 ---
 
-MistubaVideo turns simulation exports into images and video with Mitsuba 3. Its batch renderer handles OBJ sequences; the `mitsuba-video` helper replays recorded body poses and surface fields such as wear.
+A simulation that runs in real time looks like it runs in real time. A paper or a talk calls for the same motion with realistic light, and nobody wants to rerun the physics every time the camera moves. MistubaVideo is the tool I built for that: record once, then film as often as needed.
 
 <!--more-->
 
-## Where rendering fits
+## From a folder of OBJ files to a recording
 
-A simulation computes motion and changes to surfaces. The renderer reads those outputs to show where bodies moved, which regions of the UV atlas changed, and how the material appearance evolves. Rendering a recording lets you change the camera or lighting without repeating the simulation.
+The first version, in March 2025, did one job. It took a folder of numbered OBJ files, one per time step, rendered each of them with [Mitsuba 3](https://www.mitsuba-renderer.org/) and joined the images into a video with FFmpeg. (The repository name has had a typo in it since that first day. It is Mitsuba.)
 
-`python main.py multi --folder exports` renders an OBJ sequence. Camera views, resolution and samples per pixel control the output; FFmpeg assembles the images into video or GIF. The field renderer adds per-frame transforms and textures.
+That works for shapes that move. It could not show the subject of [my thesis]({{< ref "/posts/thesis-wear-texture-space/index.md" >}}), where the shape stays the same and the surface changes. In October 2026 I added a second renderer that reads a different kind of input: one mesh per object, the position of each object at each frame, and a small image that says how worn each point of its surface is. For every frame, it places the objects, mixes a clean and a worn material according to that image, and lets Mitsuba trace the light.
 
-{{< figure src="images/roughconductor.png" alt="A rough-conductor material rendered with Mitsuba." caption="Existing material illustration from the project report. It illustrates shading, without representing a wear-simulation result." >}}
+{{< diagram "article-record-once" "The physics runs once, at the top. Everything below the recording can be done again without it." >}}
 
-## The render helper
+The small wear image works like a dimmer switch. Where its value is low, the renderer shows the clean material. Where it is high, it shows the worn one, and in between it mixes the two. As the values rise from frame to frame, the wear appears.
 
-| Stage | Data |
-| --- | --- |
-| Input | Meshes, materials, recorded poses and surface fields |
-| Processing | Source adapter, material blend and Mitsuba rendering |
-| Output | Rendered frames, area CSV, settings and MP4 |
+![A dark object with a rough metallic finish, with soft highlights along its edges](images/roughconductor.png "A rough metal rendered in Mitsuba. Wear is shown by blending from one material of this kind to another.")
 
-The `mitsuba-video` package accepts a versioned manifest or a TextureFriction recording through a source adapter. A manifest describes bodies, meshes, materials, poses and field images. `ManifestWriter` lets another simulator export this format.
+It can also place a heat map and a chart of the covered area next to the picture. The chart counts the surface itself, including the parts the camera does not see.
 
-For each selected frame, the helper applies recorded poses, blends base and affected materials using the surface field, and renders the scene. It can add a heatmap, a UV-atlas panel and a covered-area chart before encoding an MP4.
+## Three quality levels, one habit
 
-```mermaid
-flowchart TD
-  subgraph Inputs[Simulation output]
-    R[TextureFriction recording]
-    M[Manifest: meshes, poses and fields]
-  end
-  subgraph Helper[mitsuba-video helper]
-    A[Source adapter]
-    B[Apply poses and blend materials]
-    C[Mitsuba 3 path tracing]
-    D[Atlas panel and area chart]
-  end
-  R --> A
-  M --> A
-  A --> B --> C --> D
-  D --> E[Frame images and MP4]
-```
+Path tracing sends many random light paths through each pixel, and the image gets cleaner as you send more. That makes it easy to burn an afternoon on a video with a bad camera angle. The presets exist to avoid it.
 
-Start with `inspect` to check the input and `preview` to check framing. `render` produces the sequence; `encode` changes video assembly using existing frames. Quality presets include `preview`, `draft` and `paper`.
+A *sample* is one of those paths. With too few, neighbouring pixels disagree and the picture looks grainy, like a photo taken in the dark. The last preset uses 16 times as many samples per pixel as the first, on 4 times as many pixels.
+
+| Preset | Resolution | Samples per pixel | What I check |
+| --- | --- | ---: | --- |
+| `preview` | 960 × 540 | 16 | Framing and motion |
+| `draft` | 1280 × 720 | 64 | The whole sequence |
+| `paper` | 1920 × 1080 | 256 | The final render |
+
+A `paper` frame traces 64 times as many samples as a `preview` frame. Rendering and encoding are also separate commands, so changing the frame rate does not mean rendering again:
 
 ```bash
-mitsuba-video inspect path/to/manifest.json
-mitsuba-video preview path/to/manifest.json
-mitsuba-video render path/to/manifest.json -q preview
+mitsuba-video fixture output/demo --kind cube-throw --frames 24
+mitsuba-video render output/demo -q preview --look plain --no-encode
+mitsuba-video encode output/demo/render_plain --fps 40 --hold 0
 ```
 
-## Reading the output
+The first line generates a small example, a cube thrown through the air, so the tool can be tried without any simulator. If a long render is interrupted, `--resume` picks up the finished frames and refuses to mix them with different settings.
 
-Outputs include beauty images, composite frames, a field-area CSV and `render_config.json` with settings and timings. Linear EXR frames are optional. The chart measures the recorded field's covered area. It does not measure the visible area of the rendered object.
+![A white box and a smaller grey box in a dim room with a green wall and a red wall](images/spotlight.png "A lighting test. Lights and cameras belong to the renderer, so they can change without touching the recording.")
 
-Keep display settings with the render when comparing videos: changing the heatmap range can make the same field look different.
+## The path tracer was innocent
 
-{{< figure src="images/spotlight.png" alt="Mitsuba spotlight illustration from the project report." caption="Existing lighting illustration from the report. Scene lighting and the recorded surface field are separate inputs." >}}
+When a path tracer is slow, the light simulation is the obvious suspect. Profiling a recording of twenty cubes on a plate said otherwise. A frame took 1.3 seconds, and only 0.19 of it was spent tracing light. The rest went into preparing textures: every frame rebuilt the full surface of the plate, even when one scratch had changed. Startup took about 25 seconds, mostly because the same images were decoded several times.
 
-## Sources and tests
+The fix was to do less. The surface is now divided into tiles and only those that changed are blended again, with a test that checks the result is identical to a full rebuild. Images are decoded once and shared. The same scene went to 0.50 seconds per frame, and startup to about 6 seconds.
 
-The package documents pytest tests for transforms, material blending, OBJ and MTL readers, and the manifest schema and writer. A measured coverage percentage is not supplied here.
+What that means for a video of 240 frames, ten seconds at 24 frames per second:
 
-[Render-helper documentation](https://github.com/ETSim/MistubaVideo/tree/main/packages/mitsuba_video).
+| | Before | After |
+| --- | ---: | ---: |
+| Startup | about 25 s | about 6 s |
+| One frame | 1.3 s | 0.50 s |
+| 240 frames, startup included | about 5 min 40 s | about 2 min |
 
-Implementation: [source interface](https://github.com/ETSim/MistubaVideo/blob/main/packages/mitsuba_video/src/mitsuba_video/source.py), [material blending](https://github.com/ETSim/MistubaVideo/blob/main/packages/mitsuba_video/src/mitsuba_video/blend.py).
+The last row is arithmetic from the two others. I did not time it separately.
 
-The [project documentation]({{< ref "/projects/notes/mistubavideo/index.md" >}}) provides the source link and terminology.
+## Letting go of my own format
 
-- [MistubaVideo on GitHub](https://github.com/ETSim/MistubaVideo)
+The last big change, in November 2026, was to remove my simulator from the renderer. The code that reads my recordings moved into a plugin. The core now accepts a documented manifest, which any program can write from Python, and OpenUSD scenes, and it treats wear as one possible quantity among others. Temperature or damage work the same way.
+
+It made the tool easier to test and gives it a chance of being useful to someone who has never heard of my thesis. The [project page]({{< ref "/projects/notes/mistubavideo/index.md" >}}) has the overview, and the [repository](https://github.com/ETSim/MistubaVideo) has a notebook that starts from the cube.

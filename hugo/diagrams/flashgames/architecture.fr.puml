@@ -1,0 +1,8 @@
+left to right direction
+actor "Joueur" as p
+component "index.html\nmenu et cadre" as page
+component "Ruffle\ndepuis unpkg" as ruffle
+folder "Trois fichiers .swf" as swf
+p --> page
+page --> ruffle
+ruffle --> swf

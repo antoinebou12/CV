@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: How bet size changes the result
+  goal:
+    - You can have the odds on your side and still lose your money, simply by staking too much.
+    - Kelly RM, a research project from the AlgoÉTS club, studies the formula that links the odds to the size of the bet.
+  parts: [Price history, RSI backtest, Odds per stock, Kelly fraction]
+  how:
+    - One notebook takes a price history and backtests a strategy based on the RSI, a momentum indicator.
+    - The simulated trades give estimated odds per stock, and the formula turns them into a Kelly fraction.
+  uses:
+    - { label: Play the coin game, say: "Watch four betting styles face the same coin, in a pure simulation." }
+    - { label: Find the limit, say: "See typical growth drop to zero when the stake is twice the Kelly amount." }
+    - { label: Compare two periods, say: "Check whether the odds hold up on prices the strategy never saw." }
+  close: The formula is exact, but the odds you feed it are estimates. Keep this one for learning.
+fr:
+  tagline: Voir ce que change la taille d'une mise
+  goal:
+    - On peut avoir les probabilités de son bord et perdre son argent quand même, juste en misant trop.
+    - Kelly RM, un projet de recherche du club AlgoÉTS, étudie la formule qui relie les chances à la taille de la mise.
+  parts: [Historique des prix, Backtest du RSI, Chances par action, Fraction de Kelly]
+  how:
+    - Un carnet prend un historique de prix et passe au backtest une stratégie basée sur le RSI.
+    - Les opérations simulées donnent des chances estimées par action, et la formule en tire une fraction de Kelly.
+  uses:
+    - { label: Lancer la pièce, say: "Regardez quatre façons de miser affronter la même pièce, en pure simulation." }
+    - { label: Trouver la limite, say: "Voyez la croissance typique tomber à zéro au double de Kelly." }
+    - { label: Comparer deux périodes, say: "Vérifiez si les chances tiennent sur des prix jamais vus." }
+  close: La formule est exacte, mais les chances qu'on lui donne sont des estimations. À garder pour apprendre.

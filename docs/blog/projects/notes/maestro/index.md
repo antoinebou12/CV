@@ -1,127 +1,163 @@
-# Maestro: Sheet music through an external conversion pipeline
+# Maestro: from a page of sheet music to a MIDI file
 
-> This Maestro fork connects a React upload interface to a Spring backend and external music-conversion tools. Turning a score image into MIDI passes…
+> A team web app that reads a scanned score with Audiveris and returns a MIDI file, with my fork's work on containers, CI and the backend.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/maestro/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/maestro/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/Maestro
-- License: AGPL-3.0
-- Inspected revision: 6dca488e6e0e6bc444d3e57d6d3d62bad4ca4783
+- Created: 2024-08-14. Last activity: 2024-08-19. Fork of MaestroETS/PFE008
+- Commits: 147. Stars: 0. License: AGPL-3.0
+- Languages: Java 47%, TypeScript 32%, Python 16%, Dockerfile 3%, HTML 1%
 
-## Summary
 
-This Maestro fork connects a React upload interface to a Spring backend and external music-conversion tools. Turning a score image into MIDI passes through an optical-recognition stage and an intermediate score representation.
 
-**Why it exists:** Optical Music Recognition (OMR) pipeline translating sheet music scans into MIDI score sequences.
+## Hearing a score you cannot play
 
-**Best fit:** Digitization of physical sheet music for playback and editing.
+A picture of sheet music is silent. To hear it, someone has to read the notes and type them into a music program. Maestro tries to do that reading for you: upload a PDF, PNG or JPG, say how fast it should go, and get back a MIDI file, which is a list of notes and timings that music software can play.
 
-## Use cases
+It is meant for a musician or a student with a printed or scanned page and no patience for retyping. The hard part is optical music recognition, the reading of symbols from an image. The project does not invent it. It calls [Audiveris](https://github.com/Audiveris/audiveris), an existing open source engine, and builds a web application around it.
 
-Web app that turns a scanned music sheet (PDF, PNG, JPG) into a MIDI file, with optional tempo overrides.
+![Maestro web page: a box to drop a music sheet, and options for tempo and measure](https://antoineboucher.info/CV/blog/projects/notes/maestro/images/app.webp "The app: drop a music sheet, choose the tempo, get a MIDI file.")
 
-- **Upload a music sheet** (Musician): The React form in maestro-app/src/pages/MusicSheetUploadForm/MusicSheetUploadForm.tsx takes a dropped file and a MIDI file name, then useMaestroClient.ts checks GET /health before posting to /convert.
-- **Set tempos per measure** (Musician): The form keeps a list of tempo, measure and force entries (default 120 at measure 1) and sends it as the JSON field tempos.
-- **Recognize notes with Audiveris** (Audiveris OMR engine): POST /convert in ConvertController.java checks the file (10 MB limit, PDF/JPG/PNG signature) and AudiverisController.java runs Audiveris in batch mode to export a .mxl file.
-- **Convert MusicXML to MIDI** (music21 (Python)): backend/src/main/MxlToMidi.py loads the .mxl with music21, applies dynamics and the requested tempo marks, and writes the .mid file.
-- **Download the MIDI file** (Musician): The backend returns the .mid as an attachment and the frontend saves it with js-file-download; input and output folders are cleaned three seconds later.
-- **Switch English or French** (Musician): LanguageSwitcher.tsx toggles i18next between en-US and fr-CA, using the strings in maestro-app/public/locales/.
+## Who made what
 
-### Scenario: Turn a PDF score into a MIDI file locally
+Maestro started as a final-year project at ÉTS, in the [team repository](https://github.com/MaestroETS/PFE008), by JereDacosta, Alfech, CharliePoncsak, PrimePhil and XJeanson. This page describes their application.
 
-1. Copy the Audiveris bin and lib folders into backend/audiveris/dist as backend/README.md explains.
-2. Start both services with docker-compose up -d (backend on port 8080, frontend on port 3000).
-3. Open localhost:3000, drop a PDF score and enter a MIDI file name.
-4. Add a tempo row, for example 90 at measure 1, and submit the form.
-5. The backend runs Audiveris, then MxlToMidi.py, and the browser downloads the .mid file.
+My fork adds commits from August 2024: separate container images for the frontend and the backend, a Compose file, a CI workflow, and changes to the upload controller, its tests, the MIDI script, the browser client and the backend guide.
 
-## Languages (GitHub Linguist bytes)
+## From picture to notes
 
-| Language | % |
-| --- | ---: |
-| Java | 47.34 |
-| TypeScript | 32.3 |
-| Python | 16.02 |
-| Dockerfile | 3.14 |
-| HTML | 1 |
-| Shell | 0.2 |
+**One conversion**
 
-## Getting started (repository commands, not run here)
+```text
+actors: Musician | Web page | Server | Audiveris | music21
+Musician -> Web page: Drops a score and sets tempos
+Web page -> Server: Sends file and tempos
+Server -> Server: Checks size and real file type
+Server -> Audiveris: Reads the picture
+Audiveris --> Server: MusicXML, the score as data
+Server -> music21: Turns it into MIDI, adds tempos
+music21 --> Server: MIDI file
+Server --> Web page: File download
+```
 
-### README.md · Getting Started
+*Diagram: The browser page only talks to the server. The server runs two other programs and passes files between them.*
+
+| Part | Built with |
+| --- | --- |
+| Web page | React and TypeScript, in English and French |
+| Server | Java 22 and Spring Boot, built with Gradle |
+| Score reading | Audiveris, run as a command |
+| MIDI writing | Python 3.12 and [music21](https://www.music21.org/) |
+
+## Do not trust the file name
+
+[backend/src/main/java/PFE008/backend/ConvertController.java](https://github.com/antoinebou12/Maestro/blob/6dca488e6e0e6bc444d3e57d6d3d62bad4ca4783/backend/src/main/java/PFE008/backend/ConvertController.java#L57-L71)
+
+```java
+// Check file size (under 10MB)
+if (multipartFile.getSize() > 10485760) { // 10MB
+    return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+            .body("File is too large. The maximum allowed file size is 10MB.");
+}
+
+// Check the file signature
+if (!FileUtil.isValidFile(multipartFile)) {
+    return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+            .body("Invalid file type. Accepted file types are: PDF, JPG, JPEG, PNG.");
+}
+
+// Save input file
+String fileExtension = "." + StringUtils.getFilenameExtension(multipartFile.getOriginalFilename());
+Path filePath = FileUtil.saveFile(fileExtension, multipartFile, "In");
+```
+
+- Lines 1-5: Files over 10 MB are refused before any heavy work.
+- Lines 7-11: The type is read from the first bytes of the file, so renaming a file does not fool the check.
+- Lines 13-15: The file is saved under a random eight-character name, so two uploads do not collide.
+
+## Tempo without overwriting the composer
+
+A score often prints its own speed. The script adds yours only where a measure has none.
+
+[backend/src/main/MxlToMidi.py](https://github.com/antoinebou12/Maestro/blob/6dca488e6e0e6bc444d3e57d6d3d62bad4ca4783/backend/src/main/MxlToMidi.py#L20-L40)
+
+```python
+def apply_tempo_to_part(part, measure_number, metronome_mark):
+    measure = part.measure(measure_number)
+    if measure and not measure.getElementsByClass(tempo.MetronomeMark):
+        measure.insert(0, metronome_mark)
+        print(f"Inserted custom tempo {metronome_mark.number} at measure {measure_number} in part {part.id}")
+
+def apply_custom_tempos(score, custom_tempos):
+    try:
+        tempo_marks = json.loads(custom_tempos)
+    except json.JSONDecodeError as e:
+        print(f"Error parsing custom tempos JSON: {e}")
+        sys.exit(1)
+
+    with ThreadPoolExecutor() as executor:
+        for mark in tempo_marks:
+            measure_number = mark.get('measure')
+            tempo_value = mark.get('tempo')
+            if measure_number is not None and tempo_value is not None:
+                metronome_mark = tempo.MetronomeMark(number=tempo_value)
+                for part in score.parts:
+                    executor.submit(apply_tempo_to_part, part, measure_number, metronome_mark)
+```
+
+- Lines 1-5: Insert a tempo mark in one measure of one instrument, unless a mark is already there.
+- Lines 7-12: The page sends a JSON list; a broken list stops the script.
+- Lines 14-21: Each entry is a measure and a speed in beats per minute, applied to every part.
+
+## Where the fork stands {#limits}
+
+I checked this by reading the code; I did not build or run it.
+
+- At its current head, my fork does not build: the controller calls `getFileAsResource` as a static method, but it is not one.
+- The MIDI script calls a function, `mxl_to_midi`, that was removed during my cleanup, so conversion would stop there.
+- The Compose file mounts the local `backend` folder over the one built inside the image, which hides the build.
+- The original team repository has neither of the first two changes. Start there.
+
+Other limits apply to both:
+
+- The server builds shell commands from values sent by the browser, and accepts requests from any web page. Keep it on your own computer and never expose it to the Internet.
+- Temporary files are removed with Windows-style paths, so they stay behind on Linux.
+- The page expects errors as JSON, but the server answers in plain text.
+- The form's force option for tempos is not used by the script.
+- Recognition depends on the scan. A crooked or handwritten page can give wrong notes, so listen before trusting it.
+
+## Try the original
+
+The team's Dockerfile gives this route. I did not run it, and its downloads may have moved since 2024.
 
 ```bash
-  git clone https://github.com/PrimePhil/PFE008
+git clone https://github.com/MaestroETS/PFE008.git
+cd PFE008
+docker build -t maestro .
+docker run -p 127.0.0.1:3000:3000 -p 127.0.0.1:8080:8080 maestro
 ```
 
-### README.md · Frontend
+Then open `http://localhost:3000`. The addresses above keep both ports on your machine.
 
-```bash
-  cd maestro-app
-```
+| Needed | Why |
+| --- | --- |
+| Docker and several gigabytes of disk | Java, Node, Python and Audiveris go into the image |
+| Internet during the build | Downloads those tools |
+| Ports 3000 and 8080 | Web page and server |
 
-### README.md · Frontend
+No account or key is needed. The license is AGPL: if you change the program and offer it to others over a network, you must share your source.
 
-```bash
-  npm install
-```
+## Sources {#sources}
 
-### README.md · Frontend
-
-```bash
-  npm run start
-```
-
-### README.md · Tests
-
-```bash
-gradle test
-```
-
-
-## Features and components
-
-- **Upload boundary** — ConvertController accepts multipart uploads at /convert. It rejects empty files, checks the 10 MiB size limit and calls a file-signature validator before saving the input. Optional tempo input travels with the conversion request.
-- **External processes** — AudiverisController builds an OS-dependent command and waits for the Audiveris process. The backend also includes MxlToMidi.py. Process startup, intermediate files and the returned download are separate failure points.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- React file upload → Spring validation
-- Spring validation → Audiveris recognition
-- Audiveris recognition → MusicXML conversion stage
-- MusicXML conversion stage → MIDI download
-
-```mermaid
-flowchart LR
-  n0["React file upload"]
-  n1["Spring validation"]
-  n2["Audiveris recognition"]
-  n3["MusicXML conversion stage"]
-  n4["MIDI download"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
-```
-
-**One path through the code:** Follow /convert into the file checks, then inspect how AudiverisController chooses its executable and output directory. A successful HTTP upload is only the start; conversion also depends on the external tool and generated files.
-
-## Constraints and checks
-
-Recognition accuracy depends on the score image and recognition engine. Shared output paths and shell commands deserve review before supporting concurrent public uploads.
-
-## Files to read
-
-- [backend/src/main/java/PFE008/backend/ConvertController.java](https://github.com/antoinebou12/Maestro/blob/main/backend/src/main/java/PFE008/backend/ConvertController.java)
-- [backend/src/main/java/PFE008/backend/AudiverisController.java](https://github.com/antoinebou12/Maestro/blob/main/backend/src/main/java/PFE008/backend/AudiverisController.java)
-- [backend/src/main/MxlToMidi.py](https://github.com/antoinebou12/Maestro/blob/main/backend/src/main/MxlToMidi.py)
-- [maestro-app/package.json](https://github.com/antoinebou12/Maestro/blob/main/maestro-app/package.json)
+- [My fork](https://github.com/antoinebou12/Maestro)
+- [Team repository](https://github.com/MaestroETS/PFE008)
+- [My changes compared with the team's](https://github.com/antoinebou12/Maestro/compare/MaestroETS:main...antoinebou12:main)
+- [Backend guide](https://github.com/antoinebou12/Maestro/blob/main/backend/README.md)
 
 

@@ -1,0 +1,8 @@
+left to right direction
+actor "Player" as p
+component "index.html\nmenu and frame" as page
+component "Ruffle\nfrom unpkg" as ruffle
+folder "Three .swf files" as swf
+p --> page
+page --> ruffle
+ruffle --> swf

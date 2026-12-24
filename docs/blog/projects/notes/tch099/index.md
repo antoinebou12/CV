@@ -1,168 +1,180 @@
-# TCH099: One PHP router for pages and API calls
+# TCH099: a small web app to learn how a team project fits together
 
-> TCH099 is a demo PHP web app with a hand-written router, a session login API, an Android client and an Azure deployment guide, documented on its own GitHub Pages site.
+> Teaching material for the TCH099 course: a PHP app with its own router, a login API, an Android client, Docker and an Azure deployment guide.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/tch099/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/tch099/index.md
 - Published: 2026-10-23
-- Updated: 2026-11-05
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/TCH099
-- License: MIT
-- Inspected revision: a7323c88b2ae6c12d89ef685c6a4cf4325218afc
+- Created: 2024-07-19. Last activity: 2025-04-10
+- Commits: 150. Stars: 1. License: MIT
+- Languages: HTML 30%, PHP 24%, Java 24%, Jupyter Notebook 9%, Shell 7%, Python 4%
 
-## Summary
 
-TCH099 is a teaching-oriented web project that combines static frontend pages with PHP API handlers. The route file makes the boundary visible: some paths return HTML files, while others dispatch to server-side scripts.
 
-**Why it exists:** Isolated multi-container environment with bridge networking, MariaDB persistence, and web interfaces.
+## A whole project small enough to read
 
-**Best fit:** Full-stack containerized database application reference.
+A first team project has many moving parts: web pages, a server, a database, a phone app and somewhere to put it all online. Reading a large framework does not show how they connect. This demo is small on purpose. You can follow one login from the button to the database row and back.
 
-## Use cases
+I wrote it as material for the TCH099 course. The app has sign-up, login and logout, a "hello world" page that greets the signed-in user, a random picture page and an admin list of accounts. An Android app talks to the same API. A [documentation site](https://antoinebou12.github.io/TCH099/), in French, walks a student team through user stories, the API, the browser developer tools, Android Studio and the Azure portal steps.
 
-PHP and MariaDB demo web app with an Android client, used to teach routing, sessions and Azure deployment.
+*Diagram: Two clients, one router. Everything that needs data goes through the same few PHP files.*
 
-- **Create an account** (Web or mobile user, MariaDB database): The signup page or SignupActivity on Android posts to /api/signup; api/signup.php calls registerUser(), which inserts the account into the Clients table created by db/1create.sql.
-- **Log in with a session** (Web or mobile user, MariaDB database): login.html and LoginActivity post the username and password to /api/login; api/login.php checks them with loginUser() and opens a PHP session, and /api/logout closes it.
-- **Show a random image** (Web or mobile user): random-image.html calls /api/random-image, which returns a cat picture URL from TheCatAPI or a thispersondoesnotexist.com URL depending on imageType.
-- **Get a greeting by language** (Web or mobile user): /api/hello-world/$langue answers with a greeting in French, English, Spanish or German, as a minimal API example.
-- **List clients as admin** (Administrator, MariaDB database): The /admin route serves admin.html only when isAdmin() is true; the page loads /api/clients, which reads the Clients table for a session whose role is admin.
+## The pieces
 
-### Scenario: Run the demo locally and reach the admin page
+| Folder or file | Role |
+| --- | --- |
+| `routes.php` | One line per route, such as `post('/api/login', 'api/login.php')` |
+| `router.php` | Matches the request to a route |
+| `frontend/pages/` | Static HTML pages that call the API with `fetch` |
+| `api/` | One script per action; shared helpers in `api/utils/utils.php` |
+| `db/` | SQL files that create the `Clients` table and a Python script that runs them |
+| `MyMobileApp/` | Android Studio project, with OkHttp keeping the session cookie |
 
-1. Fill the DB_HOST and MYSQL_* variables listed in the README, then run docker-compose up -d --build.
-2. Load the schema and seed data with python3 db/db.py, or import db/1create.sql, 2contraines.sql and 3insert.sql in phpMyAdmin on port 8060.
-3. Open http://localhost:8001/signup, create an account, then log in at /login.
-4. With an admin account, open /admin to see the Clients table loaded from /api/clients.
-5. Push to main to let .github/workflows/main_tch099antoine.yml zip the app and deploy it to the Azure Web App.
+## One login, step by step
 
-## Languages (GitHub Linguist bytes)
+**Signing in**
 
-| Language | % |
-| --- | ---: |
-| HTML | 30.29 |
-| PHP | 24.43 |
-| Java | 24.06 |
-| Jupyter Notebook | 9.1 |
-| Shell | 7.27 |
-| Python | 3.99 |
-| Dockerfile | 0.7 |
-| CSS | 0.15 |
-
-## Verified technologies
-
-- Docker Compose — docker-compose.yml
-- MariaDB — Service image mariadb:latest in docker-compose.yml
-- Azure — README and .github/workflows/README.md describe Azure deployment
-- REST API — routes.php API routes
-
-## Getting started (repository commands, not run here)
-
-### README.md · Utilisation de Docker
-
-```bash
-docker-compose up -d --build
+```text
+actors: Browser | Router | login.php | Database
+Browser -> Router: `POST /api/login` with name and password
+Router -> login.php: First matching route includes it
+login.php -> Database: Finds the user by name
+Database --> login.php: Password hash and role
+login.php -> login.php: `password_verify()`
+login.php -> login.php: Stores name, email and role in the session
+login.php --> Browser: JSON with status and redirect
+Browser -> Router: `GET /admin`
+Router --> Browser: Admin page, or 403 if not an admin
 ```
 
-### README.md · Initialisation de la base de données
+The server remembers you with a session: it keeps a note on its side and gives the browser a cookie with the note's number. The Android app has to keep that cookie too, or it would be a stranger on every call.
+
+## A router in twenty lines
+
+A framework normally hides this. Here you can see it: cut the address at each `/` and compare the pieces.
+
+[router.php](https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/router.php#L94-L115)
+
+```php
+    if (count($route_parts) != count($request_url_parts)) {
+        return;
+    }
+
+    $parameters = [];
+    for ($__i__ = 0; $__i__ < count($route_parts); $__i__++) {
+        $route_part = $route_parts[$__i__];
+        if (preg_match("/^[$]/", $route_part)) {
+            $route_part = ltrim($route_part, '$');
+            array_push($parameters, $request_url_parts[$__i__]);
+            $$route_part = $request_url_parts[$__i__];
+        } else if ($route_parts[$__i__] != $request_url_parts[$__i__]) {
+            return;
+        }
+    }
+    if (is_callable($callback)) {
+        call_user_func_array($callback, $parameters);
+        exit();
+    }
+    include_once __DIR__ . "/$path_to_include";
+    exit();
+}
+```
+
+- Lines 1-3: Different number of pieces: this route cannot match, so try the next one.
+- Lines 5-6: Walk through the pieces one by one.
+- Lines 8-11: A piece starting with `$` is a placeholder. `$$route_part` creates a PHP variable with that name, so `$langue` receives `es`.
+- Lines 12-13: A fixed piece that differs ends the attempt.
+- Lines 16-19: The route can point to a function, used for the admin check.
+- Lines 20-21: Otherwise include the file and stop. The first match wins.
+
+## Checking a password without storing it
+
+[api/utils/utils.php](https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/api/utils/utils.php#L4-L23)
+
+```php
+function loginUser($username, $password) {
+    $pdo = $GLOBALS['pdo'];
+    $stmt = $pdo->prepare('SELECT * FROM Clients WHERE username = ?');
+    $stmt->execute([$username]);
+    $user = $stmt->fetch();
+
+    if ($user && password_verify($password, $user['password'])) {
+        if (session_status() == PHP_SESSION_NONE) {
+            session_start();
+        }
+        $_SESSION['user_loggedin'] = $user['id'];
+        $_SESSION['user_details'] = [
+            'username' => $user['username'],
+            'email' => $user['email'],
+            'role' => $user['role']
+        ];
+        return true;
+    }
+    return false;
+}
+```
+
+- Lines 3-4: A prepared statement: the name is sent apart from the SQL, so it cannot change the query.
+- Lines 7: The database holds a hash, a one-way fingerprint. `password_verify` checks the typed password against it.
+- Lines 11-17: What the server remembers for the next requests. The role decides who sees the admin page.
+
+## Run it with Docker
+
+These commands come from the README; I did not run them for this page. Create a `.env` with the variables the README lists, then:
 
 ```bash
+docker compose up -d --build
 cd db
 python3 -m pip install mysql-connector-python python-dotenv
 python3 db.py
 ```
 
-### scripts/README.md · Ubuntu/Debian
+Three containers start: the web app on port 8001, MariaDB on 3306 and phpMyAdmin on 8060. Open `http://localhost:8001`.
 
-```bash
-sudo usermod -aG docker $USER
-newgrp docker  # or log out and back in
-```
+## Putting it online
 
-### scripts/README.md · Installing Docker Compose
+*Diagram: A push to main publishes two things: the app to Azure and the guide to GitHub Pages.*
 
-```bash
-sudo curl -L "https://github.com/docker/compose/releases/download/v2.20.3/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose && \
-sudo chmod +x /usr/local/bin/docker-compose
-```
+On Azure App Service, nginx serves real files and sends every other address to `routes.php`. In Docker, Apache does the same job with `.htaccess` and `router.php`. The portal's Deployment Center links the repository to the web app:
 
-### scripts/README.md · Verifying Installation
+![Azure portal Deployment Center of the course Web App, linked to the GitHub repository's main branch with GitHub Actions as build provider and PHP 8.2](https://antoineboucher.info/CV/blog/projects/notes/tch099/images/azure-deployment-center.png "From the repository's guide: source GitHub, branch main, build by GitHub Actions, PHP 8.2.")
 
-```bash
-docker --version
-docker run hello-world
-docker-compose --version
-```
+## Access and care
 
-### scripts/README.md · Automated Installation
+| It uses | For | What to know |
+| --- | --- | --- |
+| Ports 8001, 3306, 8060 | Local containers | The sample passwords are for your own machine only |
+| An Azure student account | Hosting | The workflow signs in with secrets stored in GitHub |
+| A MariaDB or MySQL database | Accounts | One `Clients` table |
+| An external cat picture API | The random image page | Needs Internet |
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/yourusername/docker-install/main/install-docker.sh -o install-docker.sh
-chmod +x install-docker.sh
-sudo ./install-docker.sh
-```
+Do not expose this demo to the public as it is.
 
+## Good exercises: what to fix
 
-## Features and components
+Reading the code turns up real mistakes, useful to discuss in class:
 
-- **Page routes** — routes.php includes router.php, maps the home and login paths to frontend files, and defines 403 and 404 pages. The /admin callback explicitly branches on isAdmin before choosing its response.
-- **API handlers** — Login, signup, logout and user_details use individual API scripts. Demonstration routes include a language parameter and random-image responses. Their handlers own request processing; the router only chooses where it goes.
+- `config.php` prints "Database connection successful." on every request, before the JSON. The pages call `response.json()`, which cannot read that.
+- `config.php` has the local database settings written in and ignores environment variables.
+- The sign-up API accepts a `role` sent by the client. A server should decide roles itself.
+- The client list returns whole rows, including password hashes. Select only what the page shows.
+- `router.php` shows PHP errors and allows any origin (`Access-Control-Allow-Origin: *`).
+- CSRF helpers, which block forged form submissions, exist but no API script calls them.
+- The README's "add a route" example uses an array format that the router does not have.
 
-## Architecture
+I found these by reading; I did not test them on a running server.
 
-Components and connections verified in the repository.
+## Sources {#sources}
 
-- Browser or mobile client → PHP router
-- PHP router → Frontend HTML page
-- PHP router → API handler
-- API handler → Application data
-
-```mermaid
-flowchart LR
-  n0["Browser or mobile client"]
-  n1["PHP router"]
-  n2["Frontend HTML page"]
-  n3["API handler"]
-  n4["Application data"]
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n3 --> n4
-```
-
-**One path through the code:** Compare GET /login with POST /api/login. The first selects a page; the second invokes authentication logic. Access checks belong on protected API operations as well as on the administrative page.
-
-## Compose services
-
-| Service | Runtime | Ports | Depends on |
-| --- | --- | --- | --- |
-| web | Build from Dockerfile | 8001:80 | db, startup order only |
-| db | mariadb:latest | 3306:3306 |  |
-| phpmyadmin | phpmyadmin/phpmyadmin | 8060:80 | db, startup order only |
-
-## API
-
-
-- `POST /api/login`
-- `POST /api/signup`
-- `POST /api/logout`
-- `GET /api/user_details`
-- `GET /api/clients`
-- `GET /admin`
-- `GET, POST /api/hello-world/$langue`
-- `GET, POST /api/random-image`
-
-## Constraints and checks
-
-A route-level demonstration is not a full security review. Session handling, database queries and deployment secrets need separate inspection before public hosting.
-
-## Files to read
-
-- [routes.php](https://github.com/antoinebou12/TCH099/blob/main/routes.php)
-- [router.php](https://github.com/antoinebou12/TCH099/blob/main/router.php)
-- [README.md](https://github.com/antoinebou12/TCH099/blob/main/README.md)
+- [Documentation site](https://antoinebou12.github.io/TCH099/)
+- [README](https://github.com/antoinebou12/TCH099/blob/main/README.md)
+- [`router.php`](https://github.com/antoinebou12/TCH099/blob/main/router.php)
+- [`api/utils/utils.php`](https://github.com/antoinebou12/TCH099/blob/main/api/utils/utils.php)
+- [`docker-compose.yml`](https://github.com/antoinebou12/TCH099/blob/main/docker-compose.yml)
 
 

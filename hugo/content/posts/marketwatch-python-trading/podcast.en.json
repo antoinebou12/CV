@@ -1,68 +1,68 @@
 {
-  "title": "A Python client for a stock game",
+  "title": "A robot that played the stock market game",
   "lines": [
     {
       "speaker": "A",
-      "text": "What if you could run a stock-trading game from a Python script, with no real money at stake? That's what Antoine's small package, marketwatch, lets you do."
+      "text": "There's a free game online where you trade real stocks with pretend money. You join, you buy, you sell, you climb the leaderboard. Now imagine you'd like a program to play it for you."
     },
     {
       "speaker": "B",
-      "text": "A stock game? Like paper trading?"
+      "text": "Sure. I'd look for the door marked developers."
     },
     {
       "speaker": "A",
-      "text": "Exactly. MarketWatch runs a virtual stock game, and Antoine wanted to automate the chores in it. So he published a client on PyPI. Install it with pip, log in with your username and password, and you can list your games, check a price like Apple's, and more."
+      "text": "There wasn't one. MarketWatch, the site that runs the game, has no public way for programs to talk to it. So in March 2023, Antoine Boucher built his own door: a Python package, simply called marketwatch."
     },
     {
       "speaker": "B",
-      "text": "What can it actually do?"
+      "text": "How do you talk to a site that isn't expecting you?"
     },
     {
       "speaker": "A",
-      "text": "It covers watchlists, where you create, list and update symbols. It reads games and their settings. It shows your portfolio, with positions and pending orders. It places buys and sells inside the game's rules. And it can fetch the leaderboard for a game."
+      "text": "You act like a browser. The package signs in the way a person would, keeps the session going from page to page, and reads the web pages to find the numbers. He started from two earlier open source projects and turned the idea into something you install with one command."
     },
     {
       "speaker": "B",
-      "text": "Why not just poke the site with curl?"
+      "text": "And once it's installed?"
     },
     {
       "speaker": "A",
-      "text": "Because the game uses session cookies, game rules and leaderboards that change with the semester. A thin Python wrapper handles that in one place. Think of it as a remote control for the site: one login, then many buttons."
+      "text": "Three short lines. Ask for the price of Apple, show the leaderboard, buy a hundred shares in your game. The package never decides what to buy, though. It carries the order, like a waiter, and the menu choice stays yours."
     },
     {
       "speaker": "B",
-      "text": "And the design is intentionally small."
+      "text": "So people could plug in their own ideas."
     },
     {
       "speaker": "A",
-      "text": "Right. It's a class-based client, so one login serves many calls in a script. Each endpoint gets its own explicit method, which makes the code easy to search. There's no database layer and no strategy engine, just HTTP shaped like the site. Strategies belong in your own repo."
+      "text": "He sketched one himself: a small scheduled job on GitHub, set to wake up every five minutes, check nine big companies, and trade whenever a fast average crossed a slow one. All in a game, all with fake money."
     },
     {
       "speaker": "B",
-      "text": "Why did he want it documented?"
+      "text": "I like that. A trading floor that costs nothing and can't hurt anybody. Did others use it?"
     },
     {
       "speaker": "A",
-      "text": "So teammates have a clear surface: here's how you list games, instead of passing around a script that breaks. The docs live on GitHub Pages, with the login details covered."
+      "text": "The package has been downloaded more than thirty-nine thousand times, counting mirrors and automated installs. Other developers sent improvements too."
     },
     {
       "speaker": "B",
-      "text": "Where does it fit with his other work?"
+      "text": "And today?"
     },
     {
       "speaker": "A",
-      "text": "It pairs naturally with his backtesting projects. BatchBacktesting runs strategies on historical data, and this client lets you try ideas inside a live game, handy for small bots and screening."
+      "text": "The site changed its sign-in and now asks for proof that you're human, so the project had its run of a bit more than a year and is archived. The code stays open for anyone who wants to see how a client like that is put together."
     },
     {
       "speaker": "B",
-      "text": "So the takeaway is a tidy wrapper that turns a game into something scriptable."
+      "text": "What would he tell someone starting one tomorrow?"
     },
     {
       "speaker": "A",
-      "text": "That's it. The write-up has the links to PyPI, the docs and the source on GitHub."
+      "text": "Look for an official door first. And keep the part that reads public prices separate from the part that signs in, so each can live its own life. The written article tells the whole story, with the code."
     }
   ],
-  "source_hash": "65cb446cc6b5ea30",
-  "audio_hash": "b4377caa27c1f9a5",
-  "duration_seconds": 122
+  "audio_hash": "12eef82a669e7c90",
+  "duration_seconds": 121,
+  "source_hash": "34b52fa64bace535"
 }

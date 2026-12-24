@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script b70b49b94bb9a685
+
+00:00:00.500 --> 00:00:02.914
+Point a motorized mount with the arrow keys
+
+00:00:04.184 --> 00:00:10.272
+This motorized mount turns left and right like a head saying no, and up and down like a head saying yes.
+
+00:00:10.592 --> 00:00:17.389
+It only listens to short typed commands, so this project from 2017 puts a small window in front of it.
+
+00:00:18.659 --> 00:00:22.889
+Each press of an arrow adds or removes five steps from the target position.
+
+00:00:23.209 --> 00:00:26.701
+The window writes the command on the serial cable, and the mount turns.
+
+00:00:27.971 --> 00:00:30.344
+Nudge the mount left, right, up or down.
+
+00:00:30.664 --> 00:00:33.135
+Type directly to the mount from a text prompt.
+
+00:00:33.455 --> 00:00:35.765
+See how a few letters on a cable can move a motor.
+
+00:00:37.035 --> 00:00:41.868
+The program remembers where it asked the mount to go. Whether the mount agreed is between the two of them.

@@ -1,0 +1,14 @@
+left to right direction
+component "Web app\nReact" as web
+actor "Coding agent" as agent
+component "API and MCP\nFastify" as api
+component "Worker\ndurable jobs" as worker
+database "PostgreSQL\npgvector" as db
+cloud "AI providers\nincl. local Ollama" as ai
+cloud "Git hosts" as git
+web --> api
+agent --> api
+api --> db
+worker --> db
+worker --> ai
+api --> git

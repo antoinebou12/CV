@@ -1,0 +1,14 @@
+start
+:Read one event;
+if (Marked as "free"?) then (yes)
+  :Ignore it;
+  stop
+endif
+if (All day?) then (yes)
+  :Fill the whole day;
+else (no)
+  :Move it to the chosen time zone;
+  :Fill every half hour it touches;
+endif
+:Next event, then compare the two weeks;
+stop

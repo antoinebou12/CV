@@ -1,10 +1,109 @@
 ---
-title: "LLM2SVG : Analyser les données avant de parler de modèle"
+title: "LLM2SVG : des outils pour étudier des dessins écrits par des modèles"
 date: 2026-10-23T12:00:00-04:00
-description: "Ce fork LLM2SVG contient des outils de données SVG et une structure d’évaluation. L’implémentation permet d’examiner exemples et contraintes, sans…"
+lastmod: 2026-12-23
+description: "Des utilitaires Python qui chargent des descriptions et des dessins SVG, les vérifient selon des règles strictes et les analysent avant l'entraînement."
 translationKey: repository-note-llm2svg
 repository_note: "LLM2SVG"
+docs: true
 mermaid: true
 ---
 
-{{< repository-note >}}
+## Le problème
+
+Le SVG est une image écrite en texte : `<circle cx="50" cy="50" r="40"/>` dessine un cercle. Un modèle de langage écrit du texte, il peut donc dessiner. Bien le faire est plus difficile : le fichier peut être invalide, trop gros, ou ne ressembler en rien à la demande.
+
+La tâche ici est de transformer une courte description, comme « a starlit night over snow-covered peaks », en SVG. Elle vient avec des règles de concours : au plus 10 000 octets, seulement les éléments autorisés, aucune image intégrée ou externe, et une note selon la proximité entre l'image rendue et le texte.
+
+La description de la tâche vient de [pranavAL/LLM2SVG](https://github.com/pranavAL/LLM2SVG). Mon fork ajoute le dossier de données et les utilitaires Python. Il ne contient pas de modèle.
+
+{{< usecases >}}
+
+## Ce qu'il contient
+
+| Partie | Rôle |
+| --- | --- |
+| `data/train` | 15 descriptions avec 52 dessins d'exemple faits avec plusieurs modèles |
+| `svg_constraints.py` | Refuse un fichier qui enfreint les règles |
+| `data_loader.py`, `svg_dataset.py` | Associent chaque description à ses dessins, prêts pour PyTorch |
+| `svg_analyzer.py` | Compte les tailles et les éléments, et fait un rapport par modèle source |
+| `text_parser.py` | Repère les couleurs, les formes et les matières d'une description |
+| `svg_utils.py` | Construit des formes simples et rend le SVG en PNG avec cairosvg |
+
+{{< diagram "architecture" "Les boîtes pleines existent dans le dépôt. Les pointillées, le modèle et la notation, restent à écrire." >}}
+
+## Le gardien à l'entrée
+
+On ne peut pas se fier à un fichier généré. Il pourrait contenir un script, appeler une adresse web ou cacher une image. Le validateur vérifie d'abord la taille, analyse le XML avec `defusedxml`, qui refuse les attaques XML connues, puis examine chaque élément selon une liste d'autorisations : tout ce qui n'est pas nommé est refusé.
+
+{{< walk lang="python" file="utils/svg_constraints.py" url="https://github.com/antoinebou12/LLM2SVG/blob/a8337761b49bbdcbac24f58c6adc5f17d1ac2a07/utils/svg_constraints.py#L193-L221" >}}
+# Check elements and attributes
+for element in tree.iter():
+    # Check for disallowed elements
+    tag_name = element.tag.split('}')[-1]
+    if tag_name not in elements:
+        raise ValueError(f'Disallowed element: {tag_name}')
+
+    # Check attributes
+    for attr, attr_value in element.attrib.items():
+        # Check for disallowed attributes
+        attr_name = attr.split('}')[-1]
+        if (
+            attr_name not in self.allowed_elements[tag_name]
+            and attr_name not in self.allowed_elements['common']
+        ):
+            raise ValueError(f'Disallowed attribute: {attr_name}')
+
+        # Check for embedded data
+        if 'data:' in attr_value.lower():
+            raise ValueError('Embedded data not allowed')
+        if ';base64' in attr_value:
+            raise ValueError('Base64 encoded content not allowed')
+
+        # Check that href attributes are internal references
+        if attr_name == 'href':
+            if not attr_value.startswith('#'):
+                raise ValueError(
+                    f'Invalid href attribute in <{tag_name}>. Only internal references (starting with "#") are allowed. Found: "{attr_value}"'
+                )
+===
+2 | On parcourt chaque élément du dessin.
+4-6 | On enlève l'espace de noms XML, puis on refuse toute balise absente de la liste.
+9-16 | Chaque attribut doit être permis pour cette balise ou pour toutes.
+18-22 | Aucune donnée cachée dans une valeur.
+24-29 | Un lien ne peut viser que l'intérieur du même fichier.
+{{< /walk >}}
+
+## Charger un exemple
+
+{{< sequence title="Lire un élément d'entraînement" >}}
+actors: Votre code | SVGDataset | Chargeur | Validateur
+Votre code -> SVGDataset: Donne-moi l'élément 0
+SVGDataset -> Chargeur: Description et chemin du dessin
+Chargeur --> SVGDataset: Les deux
+SVGDataset -> Validateur: Ce SVG respecte-t-il les règles ?
+Validateur --> SVGDataset: Oui, ou une erreur
+SVGDataset --> Votre code: Description et SVG
+{{< /sequence >}}
+
+Quand un dessin échoue, le jeu de données affiche pourquoi et rend un `<svg></svg>` vide. Attention : un exemple vide peut se glisser dans l'entraînement sans qu'on le remarque.
+
+## Le faire tourner
+
+Il n'y a pas de fichier de dépendances. Le code importe PyTorch, pandas, matplotlib, `defusedxml` et `cairosvg`. Le chemin de données par défaut des classes de chargement désigne l'ordinateur de l'auteur : passez le vôtre.
+
+```python
+from utils.svg_dataset import SVGDataset
+
+dataset = SVGDataset(split="train", data_dir="data")
+print(len(dataset), dataset[0]["description"])
+```
+
+J'ai écrit ceci à partir des signatures des classes, sans le lancer. Tout se passe sur des fichiers locaux, sans compte, clé ni réseau.
+
+## Les limites
+
+- Le README montre `from model import Model`, mais il n'y a pas de `model.py`.
+- La note de similarité qu'il décrit, avec un modèle SigLIP, n'est pas programmée.
+- Le test intégré d'un fichier trop gros utilise 6 000 caractères, sous la limite de 10 000 octets : cet exemple n'échoue pas comme annoncé.
+- Le dépôt n'a pas de fichier de licence.

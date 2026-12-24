@@ -1,0 +1,53 @@
+{{- $fr := eq .Lang "fr" -}}{{- $colon := cond $fr " :" ":" -}}
+{{- $alt := cond $fr "Le modèle 3D de l’appartement, murs coupés bas et meubles en blocs de couleur." "The 3D model of the apartment, with walls cut low and furniture as coloured blocks." -}}
+<div class="demo solid not-prose" data-lab="apartment" data-src="{{ "labs/apartment/plan.json" | relURL }}" hidden>
+  <div class="solid-stage">
+    <canvas class="demo-canvas" tabindex="0" role="application" aria-describedby="apt-keys" aria-label="{{ if $fr }}Appartement numérisé en 3D{{ else }}Scanned apartment in 3D{{ end }}"></canvas>
+    <div class="solid-labels" data-labels aria-hidden="true"></div>
+    <span class="solid-dot" data-walker hidden aria-hidden="true"></span>
+    <span class="solid-tip" data-tip hidden aria-hidden="true"></span>
+    <button type="button" class="solid-cover" data-go>
+      <img class="solid-light" src="{{ "labs/apartment/poster.webp" | relURL }}" width="1200" height="750" alt="{{ $alt }}" loading="lazy">
+      <img class="solid-dark" src="{{ "labs/apartment/poster-dark.webp" | relURL }}" width="1200" height="750" alt="{{ $alt }}" loading="lazy">
+      <span>{{ if $fr }}Entrer dans l’appartement{{ else }}Open the apartment{{ end }}</span>
+    </button>
+  </div>
+  <p class="demo-say" data-out role="status">{{ if $fr }}Le vrai balayage de janvier 2024. Ouvrez-le pour déplacer les meubles.{{ else }}The real scan from January 2024. Open it to move the furniture.{{ end }}</p>
+  <div data-live hidden>
+    <div class="solid-one" data-one hidden>
+      <button type="button" data-turn>{{ if $fr }}Tourner d’un quart{{ else }}Turn a quarter{{ end }}</button>
+      <button type="button" class="solid-arrow" data-step="-1,0" aria-label="{{ if $fr }}Déplacer à gauche{{ else }}Move left{{ end }}">←</button>
+      <button type="button" class="solid-arrow" data-step="0,1" aria-label="{{ if $fr }}Déplacer vers le haut{{ else }}Move up{{ end }}">↑</button>
+      <button type="button" class="solid-arrow" data-step="0,-1" aria-label="{{ if $fr }}Déplacer vers le bas{{ else }}Move down{{ end }}">↓</button>
+      <button type="button" class="solid-arrow" data-step="1,0" aria-label="{{ if $fr }}Déplacer à droite{{ else }}Move right{{ end }}">→</button>
+      <button type="button" data-restore>{{ if $fr }}Remettre celui-ci{{ else }}Put this one back{{ end }}</button>
+    </div>
+    <p class="demo-row">
+      <button type="button" data-play></button>
+      <button type="button" data-top></button>
+      <button type="button" data-zoom="1.3">{{ if $fr }}Zoom avant{{ else }}Zoom in{{ end }}</button>
+      <button type="button" data-zoom="0.77">{{ if $fr }}Zoom arrière{{ else }}Zoom out{{ end }}</button>
+      <button type="button" data-reset>{{ if $fr }}Vue de départ{{ else }}Reset the view{{ end }}</button>
+      <button type="button" data-back disabled>{{ if $fr }}Tout remettre en place{{ else }}Put everything back{{ end }}</button>
+    </p>
+    <div class="demo-controls">
+      <label>{{ if $fr }}Balayage{{ else }}Scan{{ end }}{{ $colon }} <output data-scanout></output><input type="range" data-scan min="0" max="100" step="1" value="100"></label>
+      <label>{{ if $fr }}Hauteur des murs{{ else }}Wall height{{ end }}{{ $colon }} <output data-cutout></output><input type="range" data-cutwall min="0.1" max="3.2" step="0.1" value="1.3"></label>
+      <label>{{ if $fr }}Meuble{{ else }}Piece{{ end }}<select data-piece><option value="">{{ if $fr }}Aucun{{ else }}None{{ end }}</option></select></label>
+      <div>
+        <label class="demo-check"><input type="checkbox" data-dims> {{ if $fr }}Distances du balayage{{ else }}Distances from the scan{{ end }}</label>
+        <label class="demo-check"><input type="checkbox" data-measure> {{ if $fr }}Mesurer entre deux points{{ else }}Measure between two points{{ end }}</label>
+      </div>
+    </div>
+    <ul class="solid-key">
+      <li><i data-swatch="seat"></i>{{ if $fr }}Divans et chaises{{ else }}Sofas and chairs{{ end }}</li>
+      <li><i data-swatch="table"></i>Tables</li>
+      <li><i data-swatch="bed"></i>{{ if $fr }}Lit{{ else }}Bed{{ end }}</li>
+      <li><i data-swatch="store"></i>{{ if $fr }}Rangement{{ else }}Storage{{ end }}</li>
+      <li><i data-swatch="other"></i>{{ if $fr }}Électroménagers, télé, toilette{{ else }}Appliances, TV, toilet{{ end }}</li>
+      <li><i data-swatch="bad"></i>{{ if $fr }}Ne rentre pas{{ else }}Does not fit{{ end }}</li>
+    </ul>
+    <p class="solid-note">{{ if $fr }}La règle : un meuble ne rentre pas s’il chevauche un mur ou un autre meuble de plus de 3 cm. Une chaise peut glisser sous une table. Les tailles viennent du téléphone et sont approximatives. Un carré au sol mesure 1 m.{{ else }}The rule: a piece does not fit when it overlaps a wall or another piece by more than 3 cm. A chair may slide under a table. Sizes come from the phone and are approximate. One square on the floor is 1 m.{{ end }}</p>
+    <p class="solid-note" id="apt-keys">{{ if $fr }}Au clavier, dans l’image : N choisit le meuble suivant, les flèches le déplacent (plus loin avec Maj), R le tourne, Échap le lâche. Sans meuble choisi, les flèches tournent la vue, et + et − changent le zoom.{{ else }}With the keyboard, inside the picture: N picks the next piece, the arrows move it (further with Shift), R turns it, Escape lets go. With nothing picked, the arrows turn the view, and + and − zoom.{{ end }}</p>
+  </div>
+</div>

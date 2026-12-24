@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Point a motorized mount with the arrow keys"
+  goal:
+    - "This motorized mount turns left and right like a head saying no, and up and down like a head saying yes."
+    - "It only listens to short typed commands, so this project from 2017 puts a small window in front of it."
+  parts: ["Arrow keys", "Python window", "Serial cable", "Mount"]
+  how:
+    - "Each press of an arrow adds or removes five steps from the target position."
+    - "The window writes the command on the serial cable, and the mount turns."
+  uses:
+    - { label: "Aim with the keys", say: "Nudge the mount left, right, up or down." }
+    - { label: "Send a command", say: "Type directly to the mount from a text prompt." }
+    - { label: "Learn serial control", say: "See how a few letters on a cable can move a motor." }
+  close: "The program remembers where it asked the mount to go. Whether the mount agreed is between the two of them."
+fr:
+  tagline: "Orienter un support motorisé avec les flèches"
+  goal:
+    - "Ce support motorisé tourne de gauche à droite comme une tête qui dit non, et de haut en bas comme une tête qui dit oui."
+    - "Il n'écoute que de courtes commandes tapées, alors ce projet de 2017 place une petite fenêtre devant lui."
+  parts: ["Flèches", "Fenêtre Python", "Câble série", "Support"]
+  how:
+    - "Chaque appui sur une flèche ajoute ou retire cinq pas à la position visée."
+    - "La fenêtre écrit la commande sur le câble série, et le support tourne."
+  uses:
+    - { label: "Viser au clavier", say: "Déplacez un peu le support à gauche, à droite, en haut ou en bas." }
+    - { label: "Envoyer une commande", say: "Parlez directement au support depuis une invite de texte." }
+    - { label: "Comprendre le port série", say: "Voyez comment quelques lettres sur un câble font bouger un moteur." }
+  close: "Le programme retient où il a demandé au support d'aller. Savoir s'il a obéi, c'est entre eux deux."

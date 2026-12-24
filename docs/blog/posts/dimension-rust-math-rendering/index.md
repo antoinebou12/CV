@@ -1,61 +1,64 @@
-# Dimension: connecting Rust mathematics to a renderer
+# Dimension, a graphics stack in Rust built from the matrix up
 
-> Inside my Dimension workspace: matrix storage, numerical methods, scene transforms and a wgpu renderer for native and web targets.
+> My Rust workspace for learning graphics from the ground up: a math library, a wgpu renderer, physics and kinematics that run in the browser.
 
 - HTML page: https://antoineboucher.info/CV/blog/posts/dimension-rust-math-rendering/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/dimension-rust-math-rendering/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-24
 - Tags: Rust, Graphics, Linear Algebra, Wgpu
-- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)Dimension is my Rust workspace for mathematics and graphics experiments. The useful starting point is `mathlib`: it exposes matrix storage, numerical solvers and the transformations that the rendering crate uses on the CPU.
+- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-![Project architecture](https://antoineboucher.info/CV/blog/posts/dimension-rust-math-rendering/images/renderer-architecture.png)
 
-## Architecture
 
-```mermaid
-flowchart LR
-  Geometry["Geometry"] --> Math["CPU transforms<br/>mathlib"]
-  Math --> Scene["Scene and cameras"]
-  Scene --> Render["wgpu renderer"]
-  Render --> Native["Native window"]
-  Render --> Web["Web canvas"]
-```
+Graphics code leans on linear algebra libraries that most of us trust without looking inside. Dimension is where I look inside. It is a Rust workspace that starts with how a matrix is stored in memory and ends with a robot arm you can drag around in a browser tab, using the same code all the way.
 
-The application supplies geometry and transforms. The scene layer organizes entities and cameras; the rendering layer prepares the GPU work for a native window or web canvas. This is the rendering path, not a claim that every numerical operation runs on the GPU.
+## It started as a math library
 
-[Open the component-by-component code walkthrough](https://antoineboucher.info/CV/blog/projects/notes/dimension/).
+The first commit is from 2 February 2026, and for a few days there was only `mathlib`: vectors, matrices and ways to store them. A dense matrix keeps every number. A sparse one keeps the few that are not zero, by row or by column, and that choice decides which operations will be fast long before anything appears on screen.
 
-## Try it in the browser
+Some arithmetic shows why. Take a table of 1,000 rows and 1,000 columns where only 3,000 cells are not zero. Dense storage writes down a million numbers, almost all of them zeros. Storing it by row keeps the 3,000 values, the column of each one, and where each row begins, for about 7,000 numbers in all. Reading a whole row is then quick. Reading a whole column means searching through every row, and storage by column exists for that case.
 
-The same crates compile to WebAssembly, and the repository publishes each demo as a static page. Pick one below and press start: it runs in your browser, with nothing to install.
+Then came the classic decompositions (LU, Cholesky, SVD), root finding, numerical integration, noise, and the 4×4 transforms that graphics depends on. Established libraries do all of this. Writing them here means every step can be opened and followed.
 
-Render | https://antoinebou12.github.io/Dimension/render/ | A cube, a tetrahedron and a cylinder drawn by the wgpu renderer, with a transform gizmo and object picking.
+## Giving the numbers something to draw
+
+Within two weeks the workspace had other crates. `render` draws with [wgpu](https://wgpu.rs/), which speaks to the graphics card through Vulkan, Metal, DirectX or WebGPU depending on where it runs. It uses `mathlib` for everything on the CPU side: camera, projection, and the position of each object relative to its parent.
+
+That parent relationship is a tree. Move a shoulder and the elbow, the wrist and the hand follow, because each one stores its position relative to the joint above it. The same tree type from `mathlib` serves two crates: `render` uses it for scenes, and `kinematics` uses it for arms.
+
+![Blue spheres linked by a line, the last ones near an orange cube, and a second chain of green spheres](https://antoineboucher.info/CV/blog/posts/dimension-rust-math-rendering/images/kinematics-demo.webp "The kinematics demo in a browser. The blue chain bends to reach the orange target; a menu switches between solvers.")
+
+Kinematics is where the math pays off visibly. Going from joint angles to the position of a hand is multiplication. Going from the position you want back to the joint angles is a problem with many answers, or none, and I implemented several solvers to compare how they behave: FABRIK, which drags the chain back and forth until it fits, and others based on derivatives.
+
+Two rods of length 1, joined at an elbow and with the shoulder at `(0, 0)`, are enough to see it. Point the first one up and the second one right, and the hand is at `(1, 1)`. There is one answer, found by adding. Now start from the hand. Which pose reaches `(1, 1)`? Up then right works, and so does right then up. For a target at `(3, 0)` there is no pose at all, because two rods of length 1 never reach that far.
+
+*Diagram: FABRIK repeats two pulls, one from each end, until the hand is close enough to the target.*
+
+The loop also stops after a set number of rounds. If the target is out of reach, the solver stretches the chain straight toward it, which is as close as it can get.
+
+The `physics` crate follows the same idea with particles, rigid bodies and soft bodies, all handled by a single position-based solver called XPBD.
+
+## The browser as a test bench
+
+Because Rust compiles to WebAssembly, each demo is also a static web page, rebuilt from the repository. Anyone with a link can try the current state of the code. You can start them here.
+
+*WebAssembly* is a compact format for programs that every recent browser can run, whatever language they were written in. The page downloads the compiled code and runs it on your own computer, so there is nothing to install.
+
+Render | https://antoinebou12.github.io/Dimension/render/ | A cube, a tetrahedron and a cylinder, with a transform gizmo and object picking.
+Kinematics | https://antoinebou12.github.io/Dimension/kinematics/ | Two arms solved with inverse kinematics. Right-drag to move the target.
 Geometry | https://antoinebou12.github.io/Dimension/geometry/ | Mesh demos from the geometry crate.
-Mathlib | https://antoinebou12.github.io/Dimension/mathlib/ | Linear algebra, graphs, optimization, noise, transforms and camera maths from mathlib.
+Mathlib | https://antoinebou12.github.io/Dimension/mathlib/ | Linear algebra, graphs, optimisation, noise, transforms and camera maths.
 Embeddings | https://antoinebou12.github.io/Dimension/mathlib/recommendation/ | Text embeddings reduced to 3D with PCA. Click a point to see similar documents.
 
-The repository also publishes a [kinematics demo](https://antoinebou12.github.io/Dimension/kinematics/) (a three-joint arm solved with inverse kinematics) and a [physics demo](https://antoinebou12.github.io/Dimension/physics/) (rigid bodies with XPBD). Both need a browser with WebGPU and open in their own tab.
+The [physics demo](https://antoinebou12.github.io/Dimension/physics/), where you can drop spheres, boxes and a block of jelly, opens better in its own tab.
 
-## Start with the storage
+Keeping the platform code apart from the scene and the math is what makes this possible. The same scene opens in a native window or a web canvas, and only a thin layer knows which.
 
-[`mathlib/src/lib.rs`](https://github.com/antoinebou12/Dimension/blob/main/mathlib/src/lib.rs) exports dense storage alongside sparse formats such as CRS and CCS. The public API also includes matrix and vector types, matrix views and submatrices. Those choices matter before a renderer draws anything: they determine how a caller represents and passes its data.
+## What I would do next
 
-The same entry point exposes LU, Cholesky and SVD decompositions, plus root finding and numerical integration. Optional GPU functionality sits behind a feature flag. The presence of an executor abstraction is a design choice, not a measured speedup; I have not included performance comparisons here.
+The code has benchmarks and an optional path that runs matrix work on the GPU, but I have not published numbers, so I make no promise about speed. That is the next step: fixed input sizes, named hardware, and a comparison with an established crate such as nalgebra.
 
-## Follow a transform into the scene
+Dimension is exploratory code, a workshop for building small versions of big things. Its physics crate shares a subject with [my research on contact and wear](https://antoineboucher.info/CV/blog/posts/thesis-wear-texture-space/), at a size that fits in a browser tab. The [project page](https://antoineboucher.info/CV/blog/projects/notes/dimension/) walks through the code, and the [source is on GitHub](https://github.com/antoinebou12/Dimension).
 
-[`render/src/lib.rs`](https://github.com/antoinebou12/Dimension/blob/main/render/src/lib.rs) describes a wgpu renderer that uses `mathlib` for CPU transforms and camera mathematics. Its exports include `World`, `EntityId`, `Transform`, cameras and render targets.
-
-The scene represents parent-child relationships with a tree. A local transform therefore belongs to a hierarchy: moving a parent changes the context in which its children are rendered. Serialization is optional and enabled through the `serde` feature.
-
-The platform layer supports native windows and WebAssembly canvas targets. Keeping platform code apart from scene and numerical code gives those targets shared building blocks, although it does not prove identical behavior on every GPU or browser.
-
-## Read the workspace, not only the README
-
-The root [`Cargo.toml`](https://github.com/antoinebou12/Dimension/blob/main/Cargo.toml) lists crates for rendering, geometry, collision, kinematics, physics, networking, parsing and neural work alongside `mathlib`. The README still focuses on the mathematics crate. I use the manifest and module entry points to understand the current structure.
-
-This is exploratory code. Performance comparisons would need a reproducible benchmark with its input size and target hardware.
-
-[Browse Dimension on GitHub](https://github.com/antoinebou12/Dimension).

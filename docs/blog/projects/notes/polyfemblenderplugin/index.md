@@ -1,41 +1,176 @@
-# PolyFEMBlenderPlugin: PolyFEM simulations from a Blender scene
+# PolyFEMBlenderPlugin: run PolyFEM from a Blender scene
 
-> Blender 4.2 add-on that exports meshes and physics settings to a PolyFEM JSON file, runs PolyFEM through Docker and imports the results.
+> A Blender add-on that turns selected objects into a PolyFEM simulation, runs the solver and brings the deformed shapes back as animation.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/polyfemblenderplugin/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/polyfemblenderplugin/index.md
 - Published: 2026-11-05
-- Updated: 2026-11-05
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/ETSim/PolyFEMBlenderPlugin
-- Inspected revision: 70794d3107843eeaa55210ff899d1f86a9ba5cf5
+- Created: 2024-10-01. Last activity: 2024-11-05
+- Commits: 71. Stars: 3. License: MIT
+- Languages: Python 100%
 
 
-## Use cases
 
-Blender add-on that turns a scene into a PolyFEM JSON setup and runs the simulation from Blender.
+## Why it exists
 
-- **Assign FEM materials** (Simulation user): The Apply Material operator stores Young's modulus, Poisson's ratio and density on the selected objects from a preset list such as Steel or Aluminum.
-- **Create PolyFEM JSON** (Simulation user): Create PolyFEM JSON exports each mesh and writes geometry, materials, contact, time, boundary-condition, solver and output blocks to one JSON file.
-- **Tetrahedralize with TetWild** (Simulation user, Docker images): With the MSH export type, the object is written as STL and converted to .msh by the yixinhu/tetwild image or a local TetWild executable.
-- **Run the simulation** (Simulation user, Docker images, PolyFEM solver): Run PolyFem Simulation calls docker run antoinebou12/polyfem --json with the project folder mounted on /data, or a local PolyFEM executable, in a background thread.
-- **Import results as animation** (Simulation user, PolyFEM solver): Render Animation reads step_*.vtu files, adds the solution displacement, converts each step to OBJ with meshio and keyframes its visibility.
-- **Pull solver images** (Simulation user, Docker images): The Pull Docker Image buttons check that Docker is installed and run docker pull for the configured TetWild or PolyFEM image.
+The finite element method (FEM) cuts a solid into many small pieces and computes how each one bends and pushes on its neighbours. [PolyFEM](https://polyfem.github.io/) is a solver for this. It takes its instructions from a JSON file written by hand, along with mesh files.
 
-### Scenario: Simulate a contact scene and play it back in Blender
+Blender is where people already build and arrange shapes. This add-on closes the gap: select objects, choose materials and settings in a panel, and it writes the files, starts the solver and reloads the result. It was written for simulation work at an ÉTS lab, for people who prepare scenes in Blender and solve them elsewhere. The README calls it experimental.
 
-1. Install the zipped polyfem folder through Edit > Preferences > Add-ons and enable PolyFem.
-2. In Properties > Physics > PolyFEM, choose Docker execution and pull antoinebou12/polyfem and yixinhu/tetwild.
-3. Select the meshes, apply a material preset and set contact, time step and end time.
-4. Click Create JSON Configuration to write the meshes and the JSON file to the export path.
-5. Click Run PolyFem Simulation, then Render Animation to import the step_*.vtu results as keyframed meshes.
+## What you set in the panel
 
-## Languages (GitHub Linguist bytes)
+The **PolyFem** panel sits in the Physics tab of Blender's Properties editor.
 
-| Language | % |
-| --- | ---: |
-| Python | 100 |
+| Choice | What it means |
+| --- | --- |
+| Material | Stiffness (E), how much it bulges sideways (ν) and density (ρ), from presets such as steel or copper, or your own values |
+| Mesh format | Surface files (STL, OBJ), or a filled mesh of tetrahedra (MSH) made with TetWild |
+| Contact | `dhat`, the distance where surfaces start to push, a friction coefficient and `epsv` |
+| Time | Total duration, step size and integrator |
+| Execution | Docker, or a PolyFEM program already installed |
+
+A tetrahedron is a pyramid with four triangular faces. A surface mesh is only the skin of an object, and elasticity needs the inside too: that is the job of TetWild. For contact, PolyFEM relies on the IPC method, described on the [ipc-toolkit page](https://antoineboucher.info/CV/blog/projects/notes/ipc-toolkit/).
+
+## One run, start to finish
+
+**From selected objects to animation**
+
+```text
+actors: You | Add-on | TetWild | PolyFEM
+You -> Add-on: Create the JSON file
+Add-on -> TetWild: Fill this surface with tetrahedra
+TetWild --> Add-on: A volume mesh
+Add-on -> Add-on: Writes meshes and settings to JSON
+You -> Add-on: Run the simulation
+Add-on -> PolyFEM: Starts it with the folder mounted
+PolyFEM --> Add-on: One `step_*.vtu` file per time step
+You -> Add-on: Render the animation
+Add-on -> Add-on: Converts each step and keyframes it
+```
+
+## How the pieces fit
+
+*Diagram: Blender only prepares and displays. The heavy computation runs in separate programs that share a folder with it.*
+
+The exchange happens through files. That keeps the add-on small: it does not link to PolyFEM, and you can rerun the same JSON from a terminal. The price is that both sides must agree on paths and formats.
+
+## Running a solver without freezing Blender
+
+A simulation can take minutes. The add-on starts it in a background thread and collects messages in a queue that Blender reads on a timer.
+
+[polyfem/operators/run_polyfem.py](https://github.com/ETSim/PolyFEMBlenderPlugin/blob/70794d3107843eeaa55210ff899d1f86a9ba5cf5/polyfem/operators/run_polyfem.py#L100-L130)
+
+```python
+def run_docker_simulation(self, json_input, export_path):
+    container_name = "polyfem_simulation"
+    command = [
+        'docker', 'run', '--rm', '--name', container_name,
+        '-v', f'{export_path}:/data',
+        'antoinebou12/polyfem',
+        '--json', f'/data/{os.path.basename(json_input)}'
+    ]
+    self.execute_command(command)
+
+def run_executable_simulation(self, json_input, export_path, executable_path):
+    if not os.path.isfile(executable_path):
+        self.report_queue.put(('ERROR', f"Executable not found at path: {executable_path}"))
+        return
+
+    command = [executable_path, '--json', json_input, '--output', export_path]
+    self.execute_command(command)
+
+def execute_command(self, command):
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, check=True)
+        self.report_queue.put(('INFO', f"Command Output:\n{result.stdout}"))
+        if result.stderr:
+            self.report_queue.put(('WARNING', f"Warnings:\n{result.stderr}"))
+        self.report_queue.put(('INFO', "PolyFem simulation completed successfully."))
+    except subprocess.CalledProcessError as e:
+        self.report_queue.put(('ERROR', f"Command failed with error:\n{e.stderr}"))
+    except FileNotFoundError:
+        self.report_queue.put(('ERROR', "Command not found. Please ensure it is available in the system's PATH."))
+    except Exception as e:
+        self.report_queue.put(('ERROR', f"Unexpected error:\n{e}"))
+```
+
+- Lines 2-7: The container is removed when it ends. Your export folder appears inside it as `/data`.
+- Lines 7: Only the file name is passed, so the JSON must be in the export folder.
+- Lines 11-14: A local program needs no container. Check that it exists first.
+- Lines 20: Wait for the program and capture what it prints.
+- Lines 21-24: Send output and warnings to the queue. The thread never touches Blender's interface.
+- Lines 25-30: Turn a failure into a message a user can act on.
+
+## Bringing the shape back
+
+PolyFEM writes, for each point, how far it moved. The new position is the original one plus that vector.
+
+[polyfem/operators/run_polyfem.py](https://github.com/ETSim/PolyFEMBlenderPlugin/blob/70794d3107843eeaa55210ff899d1f86a9ba5cf5/polyfem/operators/run_polyfem.py#L408-L428)
+
+```python
+def get_triangle_cells(self, mesh, scale_factor=1.0):
+    """Extract triangle cells and apply deformation."""
+    solution_vectors = mesh.point_data.get("solution")
+    points = mesh.points
+
+    if solution_vectors is not None:
+        deformed_points = points + scale_factor * solution_vectors
+    else:
+        self.report_queue.put(('WARNING', "No 'solution' data found, using original points."))
+        deformed_points = points
+
+    triangles = []
+    for cell_block in mesh.cells:
+        if cell_block.type == "triangle":
+            triangles.extend(cell_block.data.tolist())
+        elif cell_block.type == "tetra":
+            triangles.extend(self.get_tetra_faces(cell_block.data))
+        elif cell_block.type == "hexahedron":
+            triangles.extend(self.get_hexa_faces(cell_block.data))
+        elif cell_block.type == "quad":
+            triangles.extend(self.get_quad_faces(cell_block.data))
+```
+
+- Lines 3-4: The solver stores the displacement under the name `solution`.
+- Lines 6-10: Add it to the rest position. Without it, show the shape unmoved and say so.
+- Lines 12-21: Blender draws surfaces, so solid cells are reduced to their faces.
+
+Each step becomes its own object. The add-on then shows one per frame by switching visibility, which plays back as an animation on Blender's timeline.
+
+## Install and run
+
+You need Blender 4.2 or later and, for the default mode, Docker. The manifest lists Windows 64-bit as the only platform. Pull the two images, as the README says:
+
+```bash
+docker pull yixinhu/tetwild:latest
+docker pull antoinebou12/polyfem:latest
+```
+
+Then zip the `polyfem` folder and install it through **Edit > Preferences > Add-ons > Install**. The `docs` folder also holds older built zips. Releases of the package are built by a GitHub workflow with `blender --command extension build`. I did not run these steps for this page.
+
+## What it touches on your computer
+
+| Access | Why | Be aware |
+| --- | --- | --- |
+| Your files | Exports meshes and JSON, reads results | Choose an empty export folder |
+| Docker | Runs TetWild and PolyFEM | Docker has wide rights on your machine, and `latest` images change over time |
+| Network | Pulls images; installs `meshio` with pip when the add-on registers | It adds a Python package to Blender's user folder |
+| A local program | Executable mode | It runs whatever path you give it |
+
+## Limits
+
+- The README lists crashes with complex geometry and mesh export edge cases as known issues.
+- FBX and glTF appear in the export menu, but the operator refuses them.
+- The Docker container has a fixed name, so two simulations cannot run at once.
+- The README describes a panel in the 3D viewport sidebar; the code puts it in the Physics tab.
+- The `LICENSE` file and the manifest say MIT, while the README still mentions GPL-3.0.
+- There are no tests.
+
+The last change to the repository dates from November 2024.
 
 

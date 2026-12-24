@@ -1,0 +1,16 @@
+file "CV data\none file, two languages" as data
+file "Articles and\nproject pages" as text
+component "CV scripts" as scripts
+component "Hugo" as hugo
+artifact "Web CV\nand plain text" as web
+artifact "PDF CV" as pdf
+artifact "Blog" as blog
+folder "One website" as site
+data --> scripts
+text --> hugo
+scripts --> web
+scripts --> pdf
+hugo --> blog
+web --> site
+pdf --> site
+blog --> site

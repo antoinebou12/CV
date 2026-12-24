@@ -1,0 +1,18 @@
+start
+:Un événement arrive au puits;
+if (Sous le niveau minimal ?) then (oui)
+  :L'ignorer;
+  stop
+endif
+:Traduire le niveau Serilog en niveau Sentry;
+if (Traçage actif ? (par défaut)) then (oui)
+  :Ouvrir une transaction et une étendue;
+endif
+:Copier les propriétés en étiquettes et extras;
+:Ajouter un fil d'Ariane;
+if (Exception jointe ?) then (oui)
+  :Envoyer l'exception;
+else (non)
+  :Envoyer le gabarit du message;
+endif
+stop

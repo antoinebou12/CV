@@ -24,15 +24,15 @@ Replace enterprise consulting prompts with prompts aligned to public content:
 
 | Artifact | Path |
 |----------|------|
-| Snippet lead | `index-en.html` / `index-fr.html` (`.aeo-lead.aeo-agent-only` at end of `<main>`) |
+| Snippet lead | `index-en.html` / `index-fr.html` (`.aeo-agent-only`) |
 | Freshness | `article:modified_time`, `<time datetime>` |
-| Source data | `data/aeo.yaml` (`lead`, `lastUpdated`, …) → `python scripts/build/generate_aeo_content.py --all` (CV patches only; no About HTML pages) |
+| Source data | `data/aeo.yaml` (`lead`, `lastUpdated`, …) → `python scripts/build/build_cv_page.py` and `python scripts/build/build_agent_home.py` |
 
 ## After deploy
 
-1. Merge to `main` and wait for the GitHub Actions deploy workflow (runs `generate_aeo_content.py` and `generate_person_jsonld.py`).
+1. [Publish](local-publishing.md) and wait for GitHub Pages.
 2. Purge Cloudflare cache (`/CV/`, `/.well-known/*`, `/llms.txt`, `/robots.txt`).
-3. Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\verify-agent-ready-production.ps1 -SitePrefix /CV` — all checks should pass.
+3. Run `powershell -NoProfile -ExecutionPolicy Bypass -File scripts\ci\verify-agent-ready-production.ps1 -SitePrefix /CV` — all checks should pass.
 4. Re-run **AEO Readiness** on the tracker URL.
 
 Until step 1–2 complete, production may still return **404** for `/.well-known/api-catalog` and stale `llms.txt` (missing `resume.md` links).

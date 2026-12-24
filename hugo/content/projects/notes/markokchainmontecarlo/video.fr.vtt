@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 939010298b6bac06
+
+00:00:00.500 --> 00:00:02.752
+Mille trajectoires simulées pour une seule action
+
+00:00:04.022 --> 00:00:08.989
+Personne ne peut vous montrer le cours de l'an prochain, mais un ordinateur peut dessiner mille façons d'y arriver.
+
+00:00:09.309 --> 00:00:15.180
+Ces carnets du club AlgoÉTS le font pour Apple, puis testent une stratégie bâtie sur les simulations.
+
+00:00:16.450 --> 00:00:22.034
+L'historique d'Apple avant 2023 alimente un modèle Monte Carlo, qui tire des trajectoires au hasard.
+
+00:00:22.354 --> 00:00:29.367
+Une chaîne de Markov prend un autre chemin, en sautant d'une tranche de prix à l'autre, et un backtest compare la stratégie à l'achat conservé.
+
+00:00:30.637 --> 00:00:34.924
+Tracez les trajectoires sur 364 jours et regardez l'éventail s'ouvrir.
+
+00:00:35.244 --> 00:00:37.834
+Comptez combien de fois une tranche de prix en suit une autre.
+
+00:00:38.154 --> 00:00:42.179
+Essayez la stratégie avant 2023, puis sur la période mise de côté.
+
+00:00:43.449 --> 00:00:49.288
+Tout ça reste de la simulation et du backtest. Un modèle nourri au passé connaît surtout le passé.

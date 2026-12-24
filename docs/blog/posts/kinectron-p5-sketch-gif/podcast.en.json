@@ -1,76 +1,72 @@
 {
-  "title": "Clap your hands and fireworks appear",
+  "title": "Detecting claps and raised hands with a Kinect in p5.js",
   "lines": [
     {
       "speaker": "A",
-      "text": "Clap your hands in front of a sensor and fireworks burst on screen. Raise a hand and bubbles float up. That's the sketch Antoine built for a creative-coding class."
+      "text": "You stand in front of a screen, you clap, and fireworks go off where your hands met. That was the plan for a class project."
     },
     {
       "speaker": "B",
-      "text": "How does the computer know you clapped?"
+      "text": "I'm already in. How does the computer know I clapped?"
     },
     {
       "speaker": "A",
-      "text": "A Kinect v2 camera tracks your body as a skeleton of twenty-five joints. A tool called Kinectron streams those joints into the browser, where p5 dot js draws each joint as a dot."
+      "text": "There's a Kinect, the depth camera, and it sees your body as twenty-five dots. A small server called Kinectron sends those dots to a web page, and the page draws them with p5, a library for creative coding."
     },
     {
       "speaker": "B",
-      "text": "So it's like a stick figure made of dots."
+      "text": "So the page never sees me. It just sees dots."
     },
     {
       "speaker": "A",
-      "text": "Exactly. And every frame, the sketch asks six simple questions: are the hands clapping, is the hand above the hips, are both hands above the head, and so on. Each question is a tiny function that compares joint positions."
+      "text": "Right. And then each gesture is one small question. A clap is: are the two hands closer than five percent of the picture? Both hands raised is: are they above the head?"
     },
     {
       "speaker": "B",
-      "text": "What does clapping look like to a computer?"
+      "text": "Oh, that's nice and simple. There are six of those, right?"
     },
     {
       "speaker": "A",
-      "text": "Just distance. Positions come in as numbers between zero and one, so when the two hands get closer than a small fraction of the frame, that's a clap, and fifty firework particles pop out at the right hand."
+      "text": "Six. And adding one meant writing a tiny function and adding one word to a list. The program finds the function by its name."
     },
     {
       "speaker": "B",
-      "text": "What about the other gestures?"
+      "text": "What's the tricky part, then?"
     },
     {
       "speaker": "A",
-      "text": "A hand above the hips releases bubbles that rise. A hand below sends stars falling. The sketch even prints the names of the gestures it detects at the top of the canvas, which makes a great live demo."
+      "text": "Time! You clap once, but the sensor sees your hands together for several frames in a row. So the program has to remember that this clap already counted. In his first version the memory got wiped on the next frame, so if you held your hands together, you got fireworks again and again."
     },
     {
       "speaker": "B",
-      "text": "And no Kinect on hand?"
+      "text": "Which, as a spectator, I wouldn't complain about."
     },
     {
       "speaker": "A",
-      "text": "There's a recorded mode. The sketch replays a saved skeleton file frame by frame, and adds Stop and Play buttons, so you can demo it anywhere."
+      "text": "The other one I like: raise one arm and lower the other. Is that \"hand up\" or \"hand down\"? It's both, and the program happily says both. In the recording you can see three labels on one pose."
     },
     {
       "speaker": "B",
-      "text": "Then there's the GIF part."
+      "text": "So it's not wrong, it just doesn't know what you meant."
     },
     {
       "speaker": "A",
-      "text": "One button calls saveGif, which records five seconds of the canvas and downloads it as a GIF. Perfect for sharing a class project."
+      "text": "Exactly. And the most useful idea in the project has no gestures in it at all. He recorded a skeleton to a file, so he could replay the same movement over and over, without walking back to the camera each time."
     },
     {
       "speaker": "B",
-      "text": "I heard something about a smart device."
+      "text": "That's smart. You change one number and watch the same clap again."
     },
     {
       "speaker": "A",
-      "text": "A fun side experiment. A clap can send a request to a small Node server that uses a library called tuyapi to switch a smart device on the local network on or off. Clap on, clap off."
+      "text": "And the same page can save itself as an animation, which is how the picture at the top of the article was made."
     },
     {
       "speaker": "B",
-      "text": "So the takeaway?"
-    },
-    {
-      "speaker": "A",
-      "text": "Skeleton data plus a handful of simple rules gets you an interactive piece quickly. The full tutorial has every step and the code."
+      "text": "So if you're building anything that reacts to people, record somebody first, then tune it. Go watch the little dot person clap, it's right there in the article."
     }
   ],
-  "source_hash": "d559b4551707e899",
-  "audio_hash": "a9df695ba8e4cd0f",
-  "duration_seconds": 118
+  "audio_hash": "1ac49a2613028c0f",
+  "duration_seconds": 124,
+  "source_hash": "732aa5c7e3bba375"
 }

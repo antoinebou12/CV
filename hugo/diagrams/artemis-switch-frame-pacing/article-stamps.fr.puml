@@ -1,0 +1,9 @@
+component "1. Données arrivées" as a
+component "2. Décodée" as b
+queue "Courte file" as q
+component "3. Choisie" as c
+component "4. Dessinée" as d
+a --> b : décodage
+b --> q : l'attente commence
+q --> c : l'attente finit
+c --> d : dessin

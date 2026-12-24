@@ -1,80 +1,76 @@
 {
-  "title": "De la simulation à la vidéo",
+  "title": "Reprendre la scène sans rappeler les acteurs",
   "lines": [
     {
       "speaker": "A",
-      "text": "Une simulation physique produit des nombres : où les corps se sont déplacés, quelles zones d'une surface ont changé. Comment en faire un film qu'on peut regarder ?"
+      "text": "Un cinéaste adorerait ça. Tu tournes une scène une fois, puis tu déplaces la caméra, tu changes l'éclairage, et tu recommences autant que tu veux."
     },
     {
       "speaker": "B",
-      "text": "Je suppose qu'il faut quelque chose qui dessine tout ça."
+      "text": "Sans rappeler les acteurs? Je signe où?"
     },
     {
       "speaker": "A",
-      "text": "C'est MistubaVideo. Il prend les exports d'une simulation et les transforme en images et en vidéo avec Mitsuba 3, un moteur de rendu qui suit les chemins de la lumière pour des images réalistes."
+      "text": "C'est ce que fait l'outil d'Antoine pour les simulations. Il s'appelle MistubaVideo, et oui, il y a une coquille dans le nom. Il s'appuie sur un moteur de rendu qui s'appelle Mitsuba."
     },
     {
       "speaker": "B",
-      "text": "Pourquoi séparer le dessin de la simulation ?"
+      "text": "J'ai du respect pour un projet qui garde sa coquille. Il règle quel problème?"
     },
     {
       "speaker": "A",
-      "text": "Parce qu'une fois la simulation enregistrée, on peut changer la caméra ou l'éclairage sans la relancer. C'est comme filmer une pièce une fois, puis monter depuis tous les angles."
+      "text": "Une simulation en direct doit couper les coins ronds sur la lumière. Pour une présentation, tu veux le même mouvement avec un éclairage réaliste. Et tu n'as pas envie de refaire toute la physique chaque fois que tu changes d'angle."
     },
     {
       "speaker": "B",
-      "text": "Qu'est-ce qu'on lui donne ?"
+      "text": "Il sépare donc les deux."
     },
     {
       "speaker": "A",
-      "text": "Deux voies. Un moteur par lots traite une séquence de fichiers de maillage O B J, et FFmpeg assemble les images en vidéo ou en GIF. La deuxième voie, c'est un module nommé mitsuba-video, qui rejoue les poses enregistrées des corps et les champs de surface, comme l'usure d'un matériau."
+      "text": "C'est ça. La simulation enregistre où se trouve chaque objet à chaque instant. Le moteur rejoue l'enregistrement et prend son temps. Il suit des trajets de lumière au hasard dans chaque pixel, un peu comme la lumière rebondit pour vrai dans une pièce."
     },
     {
       "speaker": "B",
-      "text": "C'est quoi, un champ de surface ?"
+      "text": "Ça doit être long."
     },
     {
       "speaker": "A",
-      "text": "Une image posée sur la surface, dépliée dans un atlas à plat, qui dit à quel point chaque région a changé. Le module lit un manifeste, un petit fichier qui liste corps, maillages, matériaux, poses et images de champs. Un autre simulateur peut écrire ce même format."
+      "text": "Ça peut l'être. Il y a donc trois niveaux de qualité. L'aperçu utilise seize échantillons de lumière par pixel. La version finale en demande soixante-quatre fois plus, sur une image en pleine HD. On vérifie le cadrage sur la version légère, et on garde la lourde pour la fin."
     },
     {
       "speaker": "B",
-      "text": "Et pour chaque image ?"
+      "text": "Comme un scénarimage avant le tournage."
     },
     {
       "speaker": "A",
-      "text": "Il applique les poses enregistrées, mélange le matériau de base avec le matériau affecté selon le champ, puis fait le rendu. Il peut ajouter une carte de chaleur, un panneau d'atlas et une courbe de surface couverte, puis encoder un MP4."
+      "text": "Exactement. Il a aussi accéléré chaque image. En mesurant où passait le temps, il a vu que la lumière en prenait une petite part. Le gros allait à la préparation des surfaces. Maintenant, l'outil refait seulement les morceaux qui ont changé. Une image est passée d'une seconde et trois dixièmes à une demi-seconde."
     },
     {
       "speaker": "B",
-      "text": "C'est simple à essayer ?"
+      "text": "Pourquoi en avait-il besoin, au départ?"
     },
     {
       "speaker": "A",
-      "text": "Trois commandes. Inspect vérifie les entrées, preview vérifie le cadrage, et render produit les images. Il y a des préréglages de qualité nommés preview, draft et paper."
+      "text": "Son mémoire porte sur les surfaces qui s'usent. La forme reste pareille et les rayures grandissent. Le moteur passe donc d'un matériau propre à un matériau usé, endroit par endroit. Il peut même afficher une carte de chaleur à côté."
     },
     {
       "speaker": "B",
-      "text": "Qu'est-ce qu'on obtient ?"
+      "text": "Et ça marche seulement avec son simulateur?"
     },
     {
       "speaker": "A",
-      "text": "Les images de la scène, des images composites, un C S V de surface couverte, et un fichier de configuration avec les paramètres et les temps de calcul, pour refaire une vidéo plus tard. Les images E X R linéaires sont optionnelles."
+      "text": "Plus maintenant. N'importe quel programme peut écrire l'enregistrement qu'il lit. Et il vient avec un petit exemple, un cube lancé dans les airs, pour essayer tout de suite."
     },
     {
       "speaker": "B",
-      "text": "Et c'est testé ?"
+      "text": "Lumière, caméra, cube."
     },
     {
       "speaker": "A",
-      "text": "Le paquet a des tests pytest pour les transformations, le mélange de matériaux, les lecteurs O B J et M T L, et le manifeste."
-    },
-    {
-      "speaker": "B",
-      "text": "Un enregistrement devient donc une vidéo claire et reproductible. L'article complet a le schéma du pipeline."
+      "text": "C'est bien résumé. L'article écrit montre deux rendus d'essai et les trois commandes pour filmer ce cube soi-même."
     }
   ],
-  "source_hash": "a323fc43e7b7e461",
-  "audio_hash": "abceec9d512abacb",
-  "duration_seconds": 146
+  "audio_hash": "82039cad676301ae",
+  "duration_seconds": 151,
+  "source_hash": "a6cf345f67f66528"
 }

@@ -1,0 +1,16 @@
+left to right direction
+file "Raw capture\n.raw file" as raw
+file "Points file\njson/points.json" as pts
+component "Folder watcher" as w
+component "Colour sorting" as c
+component "Clipping check" as clip
+component "Gamma estimate" as g
+component "Vignette fix\nbrightness map .npy" as v
+component "Histogram\nPlotly service" as h
+raw --> w
+pts --> c
+w --> c
+c --> clip
+c --> g
+w --> v
+w --> h

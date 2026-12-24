@@ -1,76 +1,76 @@
 {
-  "title": "Refaire un portfolio pour qu'il forme un seul lieu",
+  "title": "Moins de pages, de meilleures histoires",
   "lines": [
     {
       "speaker": "A",
-      "text": "Un CV, un blog et un tas de notes de projet peuvent ressembler à trois sites différents. La refonte Hugo d'Antoine les fait sentir comme un seul."
+      "text": "Vous voulez corriger un petit détail sur votre site web. Et vous devez le retrouver dans trois articles différents."
     },
     {
       "speaker": "B",
-      "text": "Comment faire sans que toutes les pages se ressemblent ?"
+      "text": "Trois ? Pourquoi trois ?"
     },
     {
       "speaker": "A",
-      "text": "Avec un canevas commun et des proportions différentes selon la page. Un fond bleu ardoise et une surface claire relient le tout, le vert sarcelle marque les liens et les actions utiles, et la police Fraunces porte les titres. Le CV met d'abord son nom, son portrait et le bouton PDF. Un article a une colonne de lecture confortable. Une note de projet a la place pour des commandes et des schémas."
+      "text": "Parce que vous avez raconté la même chose trois fois. C'était le blogue d'Antoine en décembre 2026 : cinquante-neuf articles, et plusieurs racontaient la même histoire."
     },
     {
       "speaker": "B",
-      "text": "Une seule identité, trois sortes de pièces."
+      "text": "Comment on se rend là ?"
     },
     {
       "speaker": "A",
-      "text": "Joli. Côté technique, le blog est passé au thème Hugo Paper, et Antoine maîtrise les surcharges. Une correction de template profite à tous les articles. L'en-tête regroupe le type de contenu, la date, le temps de lecture et les sujets, et les longs articles ont un sommaire repliable."
+      "text": "Une bonne idée à la fois. En 2022, il a mis son CV dans un format qui s'appelle JSON Resume. Tout le CV tient dans un fichier structuré, et un thème l'habille. On change les vêtements sans toucher à la personne."
     },
     {
       "speaker": "B",
-      "text": "Et l'anglais et le français ?"
+      "text": "C'est bien rangé, ça."
     },
     {
       "speaker": "A",
-      "text": "Les articles jumeaux partagent une clé de traduction, avec un sélecteur de langue dans l'en-tête du site."
+      "text": "Oui, mais autour, l'ancien site utilisait quatre séries d'outils, et une seule publiait toute seule. En 2024, il est donc reparti avec Hugo, qui transforme de simples fichiers texte en pages web."
     },
     {
       "speaker": "B",
-      "text": "Et les pages plus techniques ?"
+      "text": "Et ça a réglé le problème ?"
     },
     {
       "speaker": "A",
-      "text": "Les fiches de dépôt ont leur propre section : l'article suit une idée à travers le code, tandis que la fiche contient les commandes d'installation et les références. Le catalogue propose la recherche et des filtres combinables, avec des boutons séparés pour la documentation et GitHub."
+      "text": "Il avait la recherche et les menus dès le premier jour. Puis en 2026, il est allé plus loin. Le CV, les articles et les pages de projets sont maintenant au même endroit, en français et en anglais, avec un seul design. S'il améliore le haut d'un article, tous les articles en profitent."
     },
     {
       "speaker": "B",
-      "text": "J'ai vu qu'il y avait des schémas."
+      "text": "Donc ajouter une page est devenu facile."
     },
     {
       "speaker": "A",
-      "text": "Les diagrammes Mermaid s'ajustent d'abord à l'espace disponible, avec zoom, taille réelle, plein écran et export SVG. On examine une étiquette sans faire défiler la page de côté."
+      "text": "Très facile. Et c'est comme ça qu'on se rend à cinquante-neuf. Alors il a regroupé. Les textes sur un même sujet sont devenus une seule histoire, racontée dans l'ordre, et le blogue est descendu à trente-sept. Les anciens liens mènent toujours au bon endroit."
     },
     {
       "speaker": "B",
-      "text": "Comment garder les modifications cohérentes ?"
+      "text": "J'aurais du mal à couper autant dans mes propres textes."
     },
     {
       "speaker": "A",
-      "text": "Avec des compétences de dépôt, des règles écrites pour les changements récurrents. L'une connaît les pages canoniques du CV, une autre les templates Hugo et les dossiers bilingues, et une troisième définit la structure des fiches et les preuves nécessaires pour une affirmation technique."
+      "text": "Il a surtout fusionné. Les pages de projets ont eu droit au même ménage : ce que ça fait, à quoi ça ressemble, où trouver le code."
     },
     {
       "speaker": "B",
-      "text": "Et pour publier ?"
+      "text": "Et si je veux en essayer un ?"
     },
     {
       "speaker": "A",
-      "text": "Tout reste dans git. Il construit le site en production localement, vérifie les modes clair et sombre, les petits et grands écrans, les liens de langue et les images, puis publie le site statique."
+      "text": "Vous appuyez sur démarrer, et ça tourne dans la page. Il y a même une collection de vieux jeux Flash dans cet article."
     },
     {
       "speaker": "B",
-      "text": "Donc : une identité, plusieurs façons de lire."
+      "text": "Bon, mon après-midi est fini."
     },
     {
       "speaker": "A",
-      "text": "Voilà. L'article complet contient le schéma d'architecture et les notes de design."
+      "text": "L'idée à garder est simple : avoir moins d'endroits où le même fait est écrit. L'article raconte le reste, et oui, les jeux sont dedans."
     }
   ],
-  "source_hash": "47faa56ad999a902",
-  "audio_hash": "8a15088eb851c5d8",
-  "duration_seconds": 144
+  "audio_hash": "52533ae73d400bb6",
+  "duration_seconds": 130,
+  "source_hash": "40b5fafd677f70a2"
 }

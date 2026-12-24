@@ -1,59 +1,60 @@
 {
-  "title": "Combien miser ? La réponse de Kelly",
+  "title": "La pièce qui vous avantage et vous fait perdre",
   "lines": [
     {
       "speaker": "A",
-      "text": "Vous gagnez un pari une fois sur deux, et il rapporte une fois et demie la mise. Quelle part de votre argent faut-il miser à chaque tour ? Trop peu, et vous laissez de la croissance sur la table. Trop, et vous pouvez perdre même si les chances jouent pour vous."
+      "text": "Je vous propose un jeu. Une pièce normale. Face, vous gagnez une fois et demie votre mise. Pile, vous perdez la mise. Vous misez quelle part de votre argent à chaque lancer ?"
     },
     {
       "speaker": "B",
-      "text": "Ça paraît à l’envers. Il y a vraiment une réponse ?"
+      "text": "Le jeu est en ma faveur ? Alors quarante pour cent."
     },
     {
       "speaker": "A",
-      "text": "Oui, c’est le critère de Kelly. Il fixe la taille de la mise à partir de deux choses : la probabilité de gain et le rapport de gain. Kelly_RM est un dépôt de recherche d’AlgoÉTS qui permet de voir cette règle à l’œuvre."
+      "text": "Après dix lancers, le résultat typique, c'est environ quatre-vingt-deux pour cent de votre argent de départ."
     },
     {
       "speaker": "B",
-      "text": "La voir comment ?"
+      "text": "J'ai perdu à un jeu qui m'avantage !"
     },
     {
       "speaker": "A",
-      "text": "D’abord avec un jeu de pile ou face. Une pièce biaisée, des mises répétées, et quatre joueurs côte à côte. Le premier mise la fraction de Kelly. Le deuxième attend dix lancers, puis mise selon la fréquence observée. Le troisième mise un montant fixe. Et le dernier mise gros après trois piles d’affilée."
+      "text": "Parce que les gains et les pertes se multiplient. Quand on perd la moitié, il faut doubler pour revenir. Le critère de Kelly est une formule qui cherche la bonne part. Ici, elle répond un sixième."
     },
     {
       "speaker": "B",
-      "text": "Et que devient le joueur Kelly ?"
+      "text": "Et avec un sixième ?"
     },
     {
       "speaker": "A",
-      "text": "Dans l’exemple du carnet, avec cinq cents dollars au départ et dix lancers, la fraction de Kelly vaut un sixième. La première mise est donc d’environ quatre-vingt-trois dollars. La croissance est d’environ deux pour cent par lancer."
+      "text": "Le résultat typique est d'environ un virgule vingt-trois fois votre argent. Misez le double de cette part, et vous revenez à votre point de départ."
     },
     {
       "speaker": "B",
-      "text": "Et si on mise plus que ça ?"
+      "text": "D'où vient ce jeu ?"
     },
     {
       "speaker": "A",
-      "text": "C’est la surprise. À deux fois la fraction de Kelly, la croissance tombe à zéro. Au-delà, la richesse fond avec le temps, alors que chaque lancer a pourtant une espérance positive."
+      "text": "D'un dépôt d'AlgoÉTS, le club étudiant de trading algorithmique de l'ÉTS qu'Antoine a dirigé. Le code a été ajouté par yokogally, et les commits d'Antoine y font le ménage. Quatre joueurs simulés y misent, chacun avec son habitude."
     },
     {
       "speaker": "B",
-      "text": "Ensuite, on passe aux vrais marchés ?"
+      "text": "Lequel est le plus intéressant ?"
     },
     {
       "speaker": "A",
-      "text": "Oui. Un deuxième carnet télécharge des historiques de prix, utilise les trois premières années pour optimiser une stratégie RSI titre par titre, puis met les données inédites de côté. À partir des transactions, il calcule la probabilité de gain de chaque titre ainsi que la taille de ses gains et de ses pertes, et il les injecte dans la formule de Kelly."
+      "text": "Celui qui ne connaît pas les chances. Il regarde dix lancers sans miser, fait une estimation, puis applique la formule. S'il a vu une série chanceuse, il mise trop gros."
     },
     {
       "speaker": "B",
-      "text": "Donc les pièces d’abord, les transactions ensuite."
+      "text": "Ça ressemble pas mal à la vraie vie."
     },
     {
       "speaker": "A",
-      "text": "Exactement. Le jeu de pile ou face se présente comme le code d’accompagnement d’une vidéo sur le critère de Kelly, ce qui en fait une entrée en douceur. La page écrite contient le tableau de croissance et le parcours du titre jusqu’à la fraction de Kelly."
+      "text": "Un deuxième carnet essaie la formule sur des transactions passées, où les chances sont toujours une estimation. Prenez ça comme une façon d'étudier les probabilités. Ce n'est pas un conseil de placement."
     }
   ],
-  "audio_hash": "4f32269dc270b1b7",
-  "duration_seconds": 131
+  "audio_hash": "b0617b5a3e11dca8",
+  "duration_seconds": 100,
+  "source_hash": "b4f6ae9cbbc06084"
 }

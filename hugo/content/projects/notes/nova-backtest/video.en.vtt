@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script b5041b3f3ee7d73c
+
+00:00:00.500 --> 00:00:02.809
+Replay a rule on yesterday's prices
+
+00:00:04.079 --> 00:00:07.687
+A trading rule always sounds brilliant when you explain it to a friend.
+
+00:00:08.007 --> 00:00:13.562
+This library replays the rule on past prices, trade by trade, and shows what would have happened.
+
+00:00:14.832 --> 00:00:20.750
+It downloads price candles, and your rule marks where to enter, where to stop and where to take the gain.
+
+00:00:21.070 --> 00:00:26.193
+A signal is filled at the next candle, so the rule cannot use a price it has not seen yet.
+
+00:00:27.463 --> 00:00:30.733
+Follow how a program finds the end of every trade.
+
+00:00:31.053 --> 00:00:33.888
+See which statistics come out, and what each one means.
+
+00:00:34.208 --> 00:00:37.158
+Understand why peeking at the future ruins a test.
+
+00:00:38.428 --> 00:00:44.777
+NovaLabs wrote it, and this is an archived fork. It describes the past. The future has not been consulted.

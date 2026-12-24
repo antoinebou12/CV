@@ -1,0 +1,16 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo" data-lab="spiral" hidden>
+  <canvas class="demo-canvas demo-canvas--tall" tabindex="0" role="img" aria-label="{{ if $fr }}Spirale de nombres en trois dimensions. Les flèches la tournent, plus et moins changent le zoom.{{ else }}Spiral of numbers in three dimensions. Arrow keys turn it, plus and minus zoom.{{ end }}"></canvas>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Nombre d’entiers{{ else }}How many integers{{ end }}<input type="range" data-n min="200" max="30000" step="200" value="6000"></label>
+    <label data-arms>{{ if $fr }}Éclairer un bras{{ else }}Light up one arm{{ end }} : <output data-armno>{{ if $fr }}aucun{{ else }}none{{ end }}</output><input type="range" data-arm min="-1" max="43" step="1" value="-1"></label>
+    <label class="demo-check"><input type="checkbox" data-primes> {{ if $fr }}Nombres premiers seulement{{ else }}Primes only{{ end }}</label>
+    <fieldset><legend>{{ if $fr }}Angle entre deux entiers{{ else }}Angle between two integers{{ end }}</legend>
+      <label class="demo-check"><input type="radio" name="angle" value="rad" checked> {{ if $fr }}1 radian{{ else }}1 radian{{ end }}</label>
+      <label class="demo-check"><input type="radio" name="angle" value="gold"> {{ if $fr }}Angle d’or, 137,508°{{ else }}Golden angle, 137.508°{{ end }}</label>
+      <label class="demo-check"><input type="radio" name="angle" value="phi"> {{ if $fr }}Nombre d’or, 1,61803 rad{{ else }}Golden ratio, 1.61803 rad{{ end }}</label>
+    </fieldset>
+    <p class="demo-row"><button type="button" data-spin></button><button type="button" data-zoom="1.25">{{ if $fr }}Agrandir{{ else }}Zoom in{{ end }}</button><button type="button" data-zoom="0.8">{{ if $fr }}Réduire{{ else }}Zoom out{{ end }}</button></p>
+  </div>
+</div>

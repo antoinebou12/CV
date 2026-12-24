@@ -1,0 +1,12 @@
+left to right direction
+rectangle "Envoi sur main" as G
+rectangle "Étape de build\nzip sans MyMobileApp" as B
+rectangle "Étape de déploiement" as DJ
+cloud "Azure Web App\nnginx + PHP 8.2" as AZ
+rectangle "Flux Pages" as PW
+cloud "GitHub Pages\ndocs/" as GP
+G --> B
+B --> DJ
+DJ --> AZ
+G --> PW
+PW --> GP

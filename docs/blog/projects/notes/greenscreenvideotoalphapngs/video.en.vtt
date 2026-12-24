@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script ecf5a80c9319294b
+
+00:00:00.500 --> 00:00:03.200
+Green-screen video in, transparent frames out
+
+00:00:04.470 --> 00:00:08.053
+You filmed someone in front of a green sheet, and now you only want the person.
+
+00:00:08.373 --> 00:00:13.587
+This command-line tool removes the green and gives you images with a truly transparent background.
+
+00:00:14.857 --> 00:00:19.418
+Give it a file or a YouTube link, and it cuts the video into numbered frames.
+
+00:00:19.738 --> 00:00:26.860
+It then checks how close each pixel is to the green, erases the matches, and saves pictures, a GIF or a video.
+
+00:00:28.130 --> 00:00:33.427
+Load the transparent frames in Lens Studio and they become a 2D animation for your lens.
+
+00:00:33.747 --> 00:00:37.011
+Turn the same frames into a GIF that sits on any background.
+
+00:00:37.331 --> 00:00:40.935
+Or pack them into a single video that keeps its transparency.
+
+00:00:42.205 --> 00:00:47.748
+By default, it takes its green from a pixel in the corner of the image. Keep your lamp out of that corner.

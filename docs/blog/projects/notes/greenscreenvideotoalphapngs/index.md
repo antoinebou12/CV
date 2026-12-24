@@ -1,123 +1,129 @@
-# GreenScreenVideotoAlphaPNGs: A transparent-frame production pipeline
+# GreenScreenVideotoAlphaPNGs: cut a green screen out of a video
 
-> GreenScreenVideotoAlphaPNGs separates video acquisition, frame extraction and chroma keying from final encoding. RGBA PNG frames are an intermediate…
+> A Python command line that turns green screen footage into transparent PNG frames, then into a GIF or a video, for AR lenses and editing.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/greenscreenvideotoalphapngs/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/greenscreenvideotoalphapngs/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/GreenScreenVideotoAlphaPNGs
-- License: MIT
-- Inspected revision: b487e51f3c702aee2b21f0149727c3cb2708f09a
+- Created: 2019-02-14. Last activity: 2026-04-16
+- Commits: 7. Stars: 1. License: MIT
+- Languages: C++ 58%, Python 32%, JavaScript 8%
 
-## Summary
 
-GreenScreenVideotoAlphaPNGs separates video acquisition, frame extraction and chroma keying from final encoding. RGBA PNG frames are an intermediate output that can feed either the GIF path or an alpha-capable video codec.
 
-**Why it exists:** OpenCV color-keying pipeline converting chroma-key green videos to RGBA alpha PNG sequences.
+## Why it exists
 
-**Best fit:** Asset preparation for augmented reality (Snapchat Lens Studio, Spark AR).
+Someone films a dancing dog in front of a green sheet and wants the dog alone, floating over a live camera view. Tools for augmented reality, such as Snapchat's Lens Studio, can play an animation made of images, as long as the background of each image is transparent.
 
-## Use cases
+This project does that conversion. A *PNG* image can carry a fourth value for every pixel, called alpha, that says how opaque it is. Red, green, blue and alpha give *RGBA*.
 
-A Python CLI that turns green-screen video into transparent PNG frames, GIFs or alpha .mov files for Lens Studio.
+## Three commands
 
-- **Download footage from a URL** (AR lens creator, YouTube (yt-dlp)): greenscreen convert accepts a YouTube URL; convert.py calls download_video() and download_audio() from download.py, which use yt-dlp.
-- **Split a video into frames** (AR lens creator, ffmpeg): frames.py writes numbered PNGs (0.png, 1.png…) with ffmpeg, or with OpenCV when --no-ffmpeg is passed.
-- **Key out the green background** (AR lens creator): chroma.py computes a YCbCr distance from the key color (pixel 1,1 by default, tolerance 50–130) and writes RGBA PNGs into a sibling *_alpha folder.
-- **Build a transparent GIF** (AR lens creator, ffmpeg): greenscreen gif <dir> uses numpngw and the optional APNGLib extension by default, or an ffmpeg palette with --fast-ffmpeg; the GIF is written next to the folder.
-- **Encode an alpha .mov** (AR lens creator, ffmpeg): greenscreen video <dir> --fps 30 encodes the PNG sequence to Videogen-<stamp>.mov with the qtrle or prores_4444 codec.
+**From a video to a transparent animation**
 
-### Scenario: From a green-screen clip to a Lens Studio animation
+```text
+actors: You | greenscreen | yt-dlp | ffmpeg
+You -> greenscreen: `convert` a link or a video file
+greenscreen -> yt-dlp: Download it, if it is a link
+greenscreen -> ffmpeg: Cut it into numbered PNG frames
+greenscreen -> greenscreen: Makes the green transparent
+greenscreen --> You: A folder ending in `_alpha`
+You -> greenscreen: `gif` or `video` on that folder
+greenscreen -> ffmpeg: Encode
+greenscreen --> You: A GIF or a `.mov`
+```
 
-1. Run bash install.sh (or .\install.ps1 on Windows), then uv run greenscreen --help.
-2. Run uv run greenscreen convert clip.mp4 to extract frames into clip/ and keyed frames into clip_alpha/.
-3. Outputs that start with the clip name are moved into project_clip/ unless --no-project-dir is set.
-4. Run uv run greenscreen gif project_clip/clip_alpha --fast-ffmpeg to get a transparent GIF without APNGLib.
-5. In Lens Studio, use Resources → Add New → 2D animation from files and pick the *_alpha PNGs.
+The frames stay on disk between steps. You can open them, delete a bad one or retouch it, then encode again without repeating the rest.
 
-## Languages (GitHub Linguist bytes)
+*Diagram: Every output starts from the same folder of transparent frames.*
 
-| Language | % |
-| --- | ---: |
-| C++ | 57.96 |
-| Python | 32.32 |
-| JavaScript | 7.93 |
-| PowerShell | 0.94 |
-| Shell | 0.85 |
+## How a pixel is judged green
 
-## Getting started (repository commands, not run here)
+The program converts each frame to YCbCr. This splits a colour into brightness (Y) and two colour values (Cb and Cr). Ignoring Y means a shadow on the green sheet, darker but still green, is judged like the rest.
 
-### README.md · Quick start (uv)
+It takes the pixel near the top left corner as the reference green, then measures how far each pixel's colour is from it. Below 50 the pixel is fully removed, from 130 up it is fully kept, and in between it is partly transparent. A pixel at distance 90 is halfway, so half opaque. That band is what keeps edges such as hair from looking cut with scissors.
+
+[src/greenscreen/chroma.py](https://github.com/antoinebou12/GreenScreenVideotoAlphaPNGs/blob/b487e51f3c702aee2b21f0149727c3cb2708f09a/src/greenscreen/chroma.py#L12-L26)
+
+```python
+def _alpha_from_cb_cr(
+    cb: np.ndarray,
+    cr: np.ndarray,
+    cb_key: float,
+    cr_key: float,
+    tola: float,
+    tolb: float,
+) -> np.ndarray:
+    """Return uint8 alpha 0–255: 0 = keyed (transparent), 255 = opaque."""
+    temp = np.sqrt(((cb_key - cb) ** 2 + (cr_key - cr) ** 2).astype(np.float64))
+    z = np.zeros_like(temp, dtype=np.float64)
+    z[temp >= tolb] = 1.0
+    mid = (temp >= tola) & (temp < tolb)
+    z[mid] = (temp[mid] - tola) / (tolb - tola)
+    return (255.0 * z).astype(np.uint8)
+```
+
+- Lines 1-7: The colour values of every pixel, those of the key colour, and two limits: start and end of the soft band.
+- Lines 10: The distance between two colours, computed for the whole picture at once with NumPy.
+- Lines 11-12: Start fully transparent, then make far colours fully opaque.
+- Lines 13-14: In the band, the opacity grows in a straight line.
+- Lines 15: Scale to the 0 to 255 range of an image.
+
+Transparency alone would leave a green fringe around the subject. The second step also subtracts some of the key colour, more where the pixel is more transparent.
+
+[src/greenscreen/chroma.py](https://github.com/antoinebou12/GreenScreenVideotoAlphaPNGs/blob/b487e51f3c702aee2b21f0149727c3cb2708f09a/src/greenscreen/chroma.py#L52-L62)
+
+```python
+alpha_mask = _alpha_from_cb_cr(cb, cr, float(cb_key), float(cr_key), tola, tolb)
+invert_mask = Image.fromarray(np.uint8(255 - alpha_mask), mode="L")
+
+color_mask = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+all_green = Image.new("YCbCr", (w, h), tuple(key_color))
+color_mask.paste(all_green, invert_mask)
+
+rgba = in_data.convert("RGBA")
+cleaned = ImageChops.subtract(rgba, color_mask)
+out_path.parent.mkdir(parents=True, exist_ok=True)
+cleaned.save(out_path, "PNG")
+```
+
+- Lines 1-2: Build the mask, then flip it: high where the background shows.
+- Lines 4-6: A layer of pure key colour, present only through that mask.
+- Lines 8-9: Subtracting it removes the green tint, and lowers alpha by the same mask.
+- Lines 10-11: Save the frame as a PNG with transparency.
+
+## Install and run
+
+You need Python 3.12 or newer, and `ffmpeg` is strongly advised. From the README, with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-.\install.ps1
-uv run greenscreen --help
+bash install.sh                 # Windows: .\install.ps1
+uv run greenscreen convert clip.mp4
+uv run greenscreen gif --fast-ffmpeg <folder>_alpha
+uv run greenscreen video <folder>_alpha --fps 30
 ```
 
-### README.md · Quick start (uv)
+I did not run these for this page. The default GIF method uses APNGLib, a small C++ extension that needs libpng and zlib to compile. The install script skips it, so use `--fast-ffmpeg` unless you built it. The old script names, such as `GreenVideotoAlphaPNGs.py`, still work and call the same commands.
 
-```bash
-bash install.sh
-uv run greenscreen --help
-```
+The video uses the QuickTime Animation codec, which keeps transparency, at the price of large files.
 
-### README.md · APNGLib (optional C++ extension)
+## What it needs
 
-```bash
-$env:SKIP_APNGLIB='1'; uv sync --extra dev
-```
+It reads your video and writes folders in the current directory; `convert` also moves files whose names start with the video's name into a `project_` folder, so run it in an empty directory. It needs the network only for links. There is no account and nothing to host. Download only videos you have the right to use.
 
-### README.md · APNGLib (optional C++ extension)
+## Limits
 
-```bash
-$env:SKIP_APNGLIB='0'; uv sync --extra dev
-```
+- The top left corner must show the green background.
+- The two distances are fixed in the command line.
+- Green clothing disappears with the sheet, and uneven lighting can leave patches.
+- With a link, the sound is saved beside the frames as an MP3; the video output has no audio track.
+- A GIF knows only fully transparent or fully opaque pixels, so soft edges are lost there.
 
-
-## Features and components
-
-- **Conversion stage** — The Typer convert command delegates to run_convert. It accepts a local video or URL and can prefer FFmpeg or force OpenCV extraction. The chroma module handles pixel transparency separately from acquisition.
-- **Encoding choices** — gif and video take a directory of PNG frames. The GIF path offers an FFmpeg palette option; video accepts qtrle or prores_4444. Encoding is a new stage, so frame rate and format can change without repeating acquisition.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- Video file or URL → Frame extraction
-- Frame extraction → Chroma key
-- Chroma key → RGBA PNG sequence
-- RGBA PNG sequence → GIF encoder
-- RGBA PNG sequence → Alpha video encoder
-
-```mermaid
-flowchart LR
-  n0["Video file or URL"]
-  n1["Frame extraction"]
-  n2["Chroma key"]
-  n3["RGBA PNG sequence"]
-  n4["GIF encoder"]
-  n5["Alpha video encoder"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
-  n3 --> n5
-```
-
-**One path through the code:** Follow cmd_convert into run_convert, then reuse its PNG output for cmd_video. Preserving the intermediate frames makes it easier to inspect matte edges before compression obscures them.
-
-## Constraints and checks
-
-Codec availability depends on the installed FFmpeg build. GIF transparency and video alpha have different capabilities and should not be treated as equivalent.
-
-## Files to read
-
-- [src/greenscreen/cli.py](https://github.com/antoinebou12/GreenScreenVideotoAlphaPNGs/blob/master/src/greenscreen/cli.py)
-- [src/greenscreen/chroma.py](https://github.com/antoinebou12/GreenScreenVideotoAlphaPNGs/blob/master/src/greenscreen/chroma.py)
-- [src/greenscreen/video_pipeline.py](https://github.com/antoinebou12/GreenScreenVideotoAlphaPNGs/blob/master/src/greenscreen/video_pipeline.py)
+The repository also keeps a Lens Studio project template for placing the result in a lens.
 
 

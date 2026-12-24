@@ -56,9 +56,9 @@ docker-compose up -d
 
 ### HTML Resume (`index-en.html`, `index-fr.html`)
 
-1. Open `index-en.html` (English) or `index-fr.html` (French) in your editor
-2. Make changes to content, structure, or styling
-3. Refresh your browser to see changes
+1. Edit `data/cv-page.yaml` (text), `templates/cv-page.html.j2`, `css/cv-page.css` or `js/cv-page.js`
+2. Run `python scripts/build/build_cv_page.py`; the HTML files are generated, so do not edit them
+3. Refresh your browser
 
 ### LaTeX CV (`cv-en/resume.tex`, `cv-fr/resume.tex`)
 

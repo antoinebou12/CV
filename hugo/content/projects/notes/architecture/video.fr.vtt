@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script b1e6602c897f6a60
+
+00:00:00.500 --> 00:00:02.833
+Un labo maison, dessiné avant de l'oublier
+
+00:00:04.103 --> 00:00:09.292
+Un labo maison grandit une machine à la fois, et six mois plus tard, personne ne sait plus qui parle à qui.
+
+00:00:09.612 --> 00:00:14.455
+Ce dépôt archivé garde la carte du mien, tel qu'il était en 2022 et 2023.
+
+00:00:15.725 --> 00:00:20.071
+Sur la carte, un visiteur passe par Cloudflare, puis par un petit serveur loué.
+
+00:00:20.391 --> 00:00:24.999
+Un tunnel privé amène la demande jusqu'à la maison, et la réponse refait le chemin inverse.
+
+00:00:26.269 --> 00:00:31.275
+Voyez un exemple complet de C4, une façon de dessiner un système à plusieurs niveaux de zoom.
+
+00:00:31.595 --> 00:00:36.677
+Le même labo existe en texte, avec PlantUML, et en dessin, avec draw.io.
+
+00:00:36.997 --> 00:00:39.681
+Reprenez la structure pour décrire vos propres machines.
+
+00:00:40.951 --> 00:00:45.884
+Dessinez la carte avant de débrancher quelque chose. Après, c'est un peu tard.

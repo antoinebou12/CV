@@ -1,32 +1,60 @@
 {
-  "title": "RawAnalyser: reading a camera sensor",
+  "title": "What the sensor saw before the photo",
   "lines": [
     {
       "speaker": "A",
-      "text": "What does a camera sensor actually record, before any editing touches it?"
+      "text": "Your camera's sensor has never taken a photo. It has only ever taken a grid of numbers."
     },
     {
       "speaker": "B",
-      "text": "RawAnalyser is Antoine's Python tool for looking at exactly that, on raw camera frames."
+      "text": "My vacation album disagrees."
     },
     {
       "speaker": "A",
-      "text": "What does it measure?"
+      "text": "The photo comes later. The sensor counts light, one number per pixel. Then the camera cooks those numbers into colour and contrast. If the ingredients are off, no recipe fully saves the dish."
     },
     {
       "speaker": "B",
-      "text": "Clipping, per-channel values, gamma and vignetting. It computes clipping histograms and dynamic range, then turns them into diagnostic plots."
+      "text": "And someone has to taste the ingredients."
     },
     {
       "speaker": "A",
-      "text": "And how do you tell it where to look?"
+      "text": "That's RawAnalyser, a set of Python scripts Antoine started in 2017 for people who tune cameras. You save a capture in a folder, the script notices it, and a report comes out."
     },
     {
       "speaker": "B",
-      "text": "You choose regions of the image in a JSON file, so the analysis targets the patches you care about. It's a hands-on way to understand sensor data. The written page walks through the plots."
+      "text": "What does it check?"
+    },
+    {
+      "speaker": "A",
+      "text": "Whether the shadows were crushed to black, whether the highlights hit the ceiling, whether the gray squares of a test chart step the way they should, and whether the corners are darker than the middle."
+    },
+    {
+      "speaker": "B",
+      "text": "Hit the ceiling?"
+    },
+    {
+      "speaker": "A",
+      "text": "On this sensor, a pixel counts from zero to one thousand twenty-three. Past that, more light changes nothing. The detail up there is gone."
+    },
+    {
+      "speaker": "B",
+      "text": "And colour? You said it was only counting."
+    },
+    {
+      "speaker": "A",
+      "text": "Each pixel sits under a tiny filter, red, green or blue, in squares of four. There are two greens in each square, because our eyes are most sensitive to green. So the first job is sorting the numbers by colour."
+    },
+    {
+      "speaker": "B",
+      "text": "I'd never have guessed the two greens."
+    },
+    {
+      "speaker": "A",
+      "text": "The page goes through that sorting step by step. The tool itself needs an old version of Python, so treat it as a quick check on a test bench, and leave certified measurements to certified equipment."
     }
   ],
-  "audio_hash": "2fef1644821d4d5d",
-  "duration_seconds": 37,
-  "source_hash": "f0783269f744cbe7"
+  "audio_hash": "1b3f5eb7f757fe12",
+  "duration_seconds": 90,
+  "source_hash": "84266e297cfedfc4"
 }

@@ -1,60 +1,76 @@
 {
-  "title": "From a measured surface to a usable asset",
+  "title": "A ten-cent coin, in numbers",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imagine scanning a metal surface so finely that you can see every scratch as a tiny hill or valley. What do you do with all those heights?"
+      "text": "Picture a coin so close up that it looks like a mountain range. Every letter is a cliff. That's what a surface scanner gives you."
     },
     {
       "speaker": "B",
-      "text": "Look at them, I suppose. Maybe turn them into a 3D model."
+      "text": "A landscape of a coin. And what do you do with it?"
     },
     {
       "speaker": "A",
-      "text": "Both, and that's TrueMapData. This Python library reads surface captures from TrueMap and GelSight, exposes their heights as NumPy arrays, and gives you tools for analysis and graphics export from the same representation."
+      "text": "That's where Antoine was in early 2025. He was studying how surfaces wear, and his scans came in a special file format. He wanted plain grids of numbers he could work with in Python, so he wrote a reader. It grew into a library called TrueMapData."
     },
     {
       "speaker": "B",
-      "text": "What's inside one of these capture files?"
+      "text": "Is reading a file really a project?"
     },
     {
       "speaker": "A",
-      "text": "A dot t m d file holds a header, spatial metadata and a grid of heights stored as float32 values, row by row. It reads both the older v1 format and the TrueMap v6-style v2 format. The metadata keeps the physical scan size, so the grid never loses its real-world scale."
+      "text": "It becomes one, because the file has two versions, and some of them hide their dimensions in slightly different places. The library sorts that out so nobody else has to."
     },
     {
       "speaker": "B",
-      "text": "So it's like a topographic map of a tiny patch of material."
+      "text": "And once it's open?"
     },
     {
       "speaker": "A",
-      "text": "Exactly that. And you can explore it: a 2D heatmap, a 3D surface, row and column profiles, contour lines, and comparisons between files. Matplotlib makes static plots, Plotly saves an interactive HTML view, and optional Polyscope opens a 3D inspection window."
+      "text": "You have the heights, and you have the scale. The scale matters just as much. A photo of a surface can be any size. A measurement knows that this bump is two millimetres from that one, and the library keeps that all the way through."
     },
     {
       "speaker": "B",
-      "text": "Then where do the graphics assets come in?"
+      "text": "Give me an example of why I'd care."
     },
     {
       "speaker": "A",
-      "text": "From the same height grid, it derives normal maps, which describe local orientation for lighting, and displacement maps, which carry the height itself. It can also export meshes in formats like STL, OBJ, glTF and USD, and apply textures to a template model using the scan's millimeters per pixel to set the tiling."
+      "text": "Say you scan a small sample of leather and wrap it around a 3D chair. The library uses the real size to work out how many times the pattern repeats, so you don't end up with one giant pore on the armrest."
     },
     {
       "speaker": "B",
-      "text": "And the metrology side?"
+      "text": "Ha. Okay. And for his research on wear?"
     },
     {
       "speaker": "A",
-      "text": "Roughness analysis uses Surfalize for the ISO 25178 areal parameters. Wear analysis compares captures over time: it aligns frames with translation or OpenCV and SIFT registration, subtracts the heights, and reports volume loss, scratch evolution and roughness trajectories."
+      "text": "There, he compares two scans of the same spot, before and after rubbing. Height before, minus height after. What's left is what disappeared."
     },
     {
       "speaker": "B",
-      "text": "So one library, from raw scan to a game-ready mesh or a wear report."
+      "text": "Like weighing something before and after, but at every point."
     },
     {
       "speaker": "A",
-      "text": "Yes. The surface and profile figures in the post come from the project's own README examples. The full write-up has the diagram, the commands to try, and links to the guides."
+      "text": "Nice way to put it. The trick is lining up the two scans first, because the sample never goes back in exactly the same place. The library can do that by matching small visual details between the two."
+    },
+    {
+      "speaker": "B",
+      "text": "Can someone try this without a lab?"
+    },
+    {
+      "speaker": "A",
+      "text": "Yes, there are sample scans in the project, including a dime. It's published on the Python package index, and the same data can become a graph, a texture for a renderer or a mesh you could print."
+    },
+    {
+      "speaker": "B",
+      "text": "From a coin to a printed mountain range."
+    },
+    {
+      "speaker": "A",
+      "text": "You could. The written article shows a surface and one slice through it, with a few lines of code to load your first scan."
     }
   ],
-  "source_hash": "645f4fc3f84f4f7b",
-  "audio_hash": "ec80e181c5b19ca0",
-  "duration_seconds": 133
+  "audio_hash": "88a4fdbeca3c99fb",
+  "duration_seconds": 123,
+  "source_hash": "f72e0887fc6f58b3"
 }

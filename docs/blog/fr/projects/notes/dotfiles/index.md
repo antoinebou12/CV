@@ -1,96 +1,124 @@
-# .dotfiles : Un environnement shell en scripts
+# dotfiles : préparer une nouvelle machine Linux
 
-> Ces dotfiles regroupent la configuration de shell et d’éditeur que j’utilisais sur plusieurs machines. L’installateur transforme ces préférences en…
+> Des scripts shell qui installent Vim, Zsh, tmux et des outils de développement sur une machine neuve, pour ne plus le faire à la main.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/dotfiles/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/dotfiles/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/.dotfiles
-- Licence: MIT
-- Révision inspectée: 52ff3c19bdebfbebf1d9e320fff199044bdf5e13
+- Créé: 2021-02-27. Dernière activité: 2023-12-15
+- Commits : 21. Étoiles : 2. Licence : MIT
+- Langages : Shell 100%
 
-## Résumé
 
-Ces dotfiles regroupent la configuration de shell et d’éditeur que j’utilisais sur plusieurs machines. L’installateur gère les paquets, les fichiers de configuration et les projets externes.
 
-**Pourquoi il existe:** Installateur idempotent multi-distribution supportant apt, dnf, pacman avec configuration modulaire Zsh et Vim.
+## Le problème de la machine neuve
 
-**Cas d’usage:** Reproduction instantanée d'un environnement shell optimisé sur tout système Unix.
+Un nouvel ordinateur ou une machine virtuelle arrive vide. On passe ensuite une soirée à installer l'éditeur, le thème du shell, le multiplexeur de terminal et les langages habituels. Les **dotfiles** sont les fichiers de réglages dont le nom commence par un point, comme `.vimrc` ; on les garde dans un dépôt pour que la soirée devienne une commande.
 
-## Cas d’utilisation
+Celui-ci contient un installateur, un désinstallateur, un script de mise à jour et un petit script pour le message de connexion. Il couvre Vim (avec [amix/vimrc](https://github.com/amix/vimrc)), Oh My Zsh, tmux, puis Python, Java, Node, .NET, Go, Rust, Docker, kubectl, les outils en ligne de commande d'AWS et d'Azure, JupyterLab et des outils réseau.
 
-Scripts Bash qui installent, mettent à jour et retirent un environnement shell Linux : vimrc, Oh My Zsh, tmux, outils.
-
-- **Installer la config vim** (Développeur, Projets en amont): La fonction install_vimrc d’install.sh installe vim et git, clone amix/vimrc dans ~/.vim_runtime et lance son installateur ; edit_vimrc place NERDTree à gauche et affiche les numéros de ligne.
-- **Configurer Oh My Zsh et tmux** (Développeur, Projets en amont): install_oh_my_zsh télécharge l’installateur officiel d’Oh My Zsh avec wget ; edit_oh_my_zsh change le thème et écrit un thème d’invite minimal ; install_tmux écrit un ~/.tmux.conf complet.
-- **Installer des outils de dev** (Développeur, Outil apt/dnf/pacman): bash install.sh <option> lance un installateur (Python, JDK, nvm, .NET, Go, Rust, Docker, kubectl, AWS CLI, Azure CLI, JupyterLab, outils réseau) ; install_package lit /etc/os-release pour choisir apt-get, pacman, dnf, yum ou brew.
-- **Mettre à jour scripts et vimrc** (Développeur, Projets en amont): update.sh définit update_install_script (git pull puis bash install.sh) et update_vimrc (git pull --rebase dans ~/.vim_runtime puis update_plugins.py) ; le fichier ne fait que les définir, il faut donc le sourcer.
-- **Désinstaller avec sauvegarde** (Développeur, Outil apt/dnf/pacman): uninstall.sh copie ~/.vimrc et ~/.tmux.conf en fichiers .backup avant de les supprimer, puis purge JDK, Python, Rust, Go, Jupyter, AWS CLI, Azure CLI et nvm ; lancé avec bash, il appelle chaque fonction l’une après l’autre.
-- **Afficher neofetch au login** (Développeur, Outil apt/dnf/pacman): motd/motd.sh installe neofetch avec apt-get s’il manque et écrit /etc/update-motd.d/10-neofetch pour afficher le résumé du système dans la bannière de connexion.
-
-### Scénario : Préparer une machine Ubuntu neuve
-
-1. Cloner le dépôt et lancer bash install.sh sans option pour afficher la liste de usage().
-2. Lancer bash install.sh install_vimrc pour installer vim et git et cloner amix/vimrc dans ~/.vim_runtime.
-3. Lancer bash install.sh install_oh_my_zsh puis install_tmux pour obtenir zsh et un ~/.tmux.conf prêt.
-4. Lancer bash install.sh install_docker : le script récupère get.docker.com et Docker Compose 1.29.2.
-5. Sur un serveur, lancer motd/motd.sh en root pour voir neofetch à chaque connexion SSH.
-
-## Langages (octets GitHub Linguist)
-
-| Langage | % |
-| --- | ---: |
-| Shell | 100 |
-
-## Démarrage (commandes du dépôt, non exécutées ici)
-
-### README.md · Installation
+## Lancer une étape
 
 ```bash
-bash install.sh
-source install.sh
-install_vimrc
+git clone https://github.com/antoinebou12/.dotfiles.git
+cd .dotfiles
+bash install.sh help              # list the options
+bash install.sh install_vimrc     # run one
 ```
 
+Je n'ai pas exécuté les scripts pour cette page. Lisez-les d'abord : ils utilisent `sudo`.
 
-## Fonctions et composants
+**Installer la configuration Vim**
 
-- **Installation des paquets** — install.sh lit la distribution dans /etc/os-release, puis choisit apt, pacman, dnf ou yum. exec_root regroupe les commandes nécessitant des privilèges élevés. L’installation des paquets et les changements de configuration se trouvent donc dans le même script.
-- **Configuration de l’éditeur et du shell** — Le parcours Vim installe amix/vimrc et applique des réglages locaux, dont les numéros de ligne et la position de l’arborescence. D’autres fonctions installent Oh My Zsh. update.sh et uninstall.sh proposent des points d’entrée de maintenance distincts.
-
-## Architecture
-
-Composants et connexions vérifiés dans le dépôt.
-
-- install.sh → Détection de la distribution
-- Détection de la distribution → Paquets système
-- Paquets système → Configuration Vim et Zsh
-
-```mermaid
-flowchart LR
-  n0["install.sh"]
-  n1["Détection de la distribution"]
-  n2["Paquets système"]
-  n3["Configuration Vim et Zsh"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
+```text
+actors: Vous | install.sh | Gestionnaire | GitHub
+Vous -> install.sh: `bash install.sh install_vimrc`
+install.sh -> install.sh: Lit `/etc/os-release`
+install.sh -> Gestionnaire: Installe `vim` et `git`
+install.sh -> GitHub: Clone amix/vimrc dans `~/.vim_runtime`
+install.sh -> install.sh: Lance l'installateur de ce projet
+install.sh --> Vous: Ajoute `alias vi=vim` une seule fois
 ```
 
-**Un parcours dans le code:** Suivez install_vimrc depuis sa demande de paquets jusqu’au clonage externe, puis aux modifications dans ~/.vim_runtime. Ce parcours distingue les fichiers modifiés par l’installateur de ceux fournis par un autre projet.
+## Un script, plusieurs distributions
 
-## Limites et points à vérifier
+Les distributions Linux ne s'entendent pas sur la façon d'installer un logiciel : `apt-get`, `pacman`, `dnf`, `yum`. Une fonction cache la différence.
 
-Le script modifie des fichiers personnels et exécute des commandes privilégiées. Sauvegardez votre configuration et inspectez chaque fonction avant de l’exécuter sur une machine actuelle.
+*Schéma : Le fichier /etc/os-release décide du gestionnaire de paquets.*
 
-## Fichiers à lire
+[install.sh](https://github.com/antoinebou12/.dotfiles/blob/52ff3c19bdebfbebf1d9e320fff199044bdf5e13/install.sh#L53-L87)
 
-- [install.sh](https://github.com/antoinebou12/.dotfiles/blob/main/install.sh)
-- [update.sh](https://github.com/antoinebou12/.dotfiles/blob/main/update.sh)
-- [uninstall.sh](https://github.com/antoinebou12/.dotfiles/blob/main/uninstall.sh)
+```bash
+install_package(){
+    echo "apt install $@"
+    dist_check
+    if [ "$DISTRO" == "ubuntu" ] || [ "$DISTRO" == "debian" ] || [ "$DISTRO" == "raspbian" ]; then
+        for var in "$@"; do
+            exec_root "apt-get -qq install -y $var" >/dev/null
+        done
+        return 0
+    fi
+    if [ "$DISTRO" == "arch" ]; then
+        for var in "$@"; do
+            exec_root "pacman -Syu --noconfirm $var" >/dev/null
+        done
+        return 0
+    fi
+    if [ "$DISTRO" = 'fedora' ]; then
+        for var in "$@"; do
+            exec_root "dnf install -y $var" >/dev/null
+        done
+        return 0
+    fi
+    if [ "$DISTRO" == "centos" ] || [ "$DISTRO" == "redhat" ]; then
+        for var in "$@"; do
+            exec_root "yum install -y $var" >/dev/null
+        done
+        return 0
+    fi
+    if [ "$OSTYPE" == "Darwin" ]; then
+        for var in "$@"; do
+            exec_root "brew install -q -y $var" > /dev/null
+        done
+        return 0
+    fi
+    return 1
+}
+```
+
+- Lignes 3 : Remplit `DISTRO` à partir de `/etc/os-release`, le fichier où Linux dit qui il est.
+- Lignes 4-9 : Debian, Ubuntu et Raspberry Pi OS partagent `apt-get`. La boucle installe un nom à la fois.
+- Lignes 10-15 : Arch utilise `pacman`. `-Syu` met aussi à jour tout le système, plus que demandé.
+- Lignes 28-33 : Prévu pour macOS, mais `dist_check` a déjà arrêté le script, puisque macOS n'a pas de `/etc/os-release`.
+- Lignes 34 : Tout le reste : signaler l'échec.
+
+La fonction `exec_root` qu'elle appelle n'ajoute `sudo` que si vous n'êtes pas déjà administrateur.
+
+## Des pièges à connaître
+
+Ils sont réels et faciles à comprendre.
+
+- **Sourcer n'est pas exécuter.** Le README dit de `source` les scripts. Sourcer `install.sh` sans option affiche l'aide et ferme votre shell. Sourcer `uninstall.sh` lance toutes les suppressions d'un coup.
+- **Le désinstallateur est radical.** Exécuter `uninstall.sh` retire Java, Go, Rust, les outils infonuagiques et Node, en plus des réglages de l'éditeur. Seuls les fichiers de Vim et de tmux sont sauvegardés.
+- **Des documents en ligne sans guillemets.** Le thème zsh et `.tmux.conf` sont écrits avec `<< EOF` : le shell remplace les `$variables` pendant l'écriture. `<< 'EOF'` les garderait en texte.
+- **Les réglages tmux supposent leur cadre.** La plupart des lignes suivent le format d'Oh my tmux!, que le script n'installe pas.
+- **`update.sh` ne fait que définir des fonctions** : l'exécuter ne fait rien ; il faut le sourcer et en appeler une.
+- **Des versions figées en 2021**, comme Go 1.16.5 et .NET 3.1, tous deux hors support.
+
+## Les accès nécessaires
+
+| Il utilise | Pour | À savoir |
+| --- | --- | --- |
+| `sudo` | Installer et retirer des paquets | Lancez-le comme votre utilisateur et laissez-le demander |
+| Des téléchargements | Oh My Zsh, nvm, rustup, Docker et d'autres | Plusieurs envoient un script téléchargé directement au shell : vous faites confiance à l'éditeur chaque fois |
+| Votre dossier personnel | `.vimrc`, `.zshrc`, `.tmux.conf`, `.bashrc` | `.tmux.conf` est écrasé |
+| `/etc/update-motd.d` | `motd/motd.sh`, qui affiche des informations système à la connexion | Exige les droits d'administrateur |
+
+Essayez-le dans une machine virtuelle ou un conteneur jetable avant une machine qui compte.
 
 

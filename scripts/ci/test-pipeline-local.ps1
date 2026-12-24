@@ -18,15 +18,15 @@ pip install -r requirements-ci.txt -q
 python scripts\tests\test_merge_root_sitemap.py
 if ($LASTEXITCODE -ne 0) { throw 'test_merge_root_sitemap failed' }
 
-Write-Step 'Quality: cv.yaml, EN/FR parity, generate --check'
+Write-Step 'Quality: cv.yaml and generated files'
 python scripts\verify\validate_cv_data.py
 if ($LASTEXITCODE -ne 0) { throw 'validate_cv_data failed' }
-python scripts\verify\check_en_fr_parity.py
-if ($LASTEXITCODE -ne 0) { throw 'check_en_fr_parity failed' }
-python scripts\build\generate_cv.py --check
-if ($LASTEXITCODE -ne 0) { throw 'generate_cv --check failed' }
+foreach ($script in @('build_cv_page.py', 'build_resume.py', 'generate_cv.py', 'build_agent_home.py', 'generate_podcasts.py', 'generate_project_videos.py')) {
+    python "scripts/build/$script" --check
+    if ($LASTEXITCODE -ne 0) { throw "$script --check failed (run it without --check, then commit the result)" }
+}
 
-Write-Step 'Node: Hugo theme CSS (deploy.yml)'
+Write-Step 'Node: Hugo theme CSS'
 Push-Location hugo
 npm ci
 if ($LASTEXITCODE -ne 0) { throw 'npm ci failed' }
@@ -34,15 +34,9 @@ npm run build:css
 if ($LASTEXITCODE -ne 0) { throw 'npm run build:css failed' }
 Pop-Location
 
-Write-Step 'Resume artifacts (Markdown, JSON-LD, JSON Resume)'
+Write-Step 'Resume artifacts (Markdown, JSON Resume)'
 python scripts\build\render_resume_md.py --all
 if ($LASTEXITCODE -ne 0) { throw 'render_resume_md failed' }
-python scripts\build\generate_aeo_content.py --all
-if ($LASTEXITCODE -ne 0) { throw 'generate_aeo_content failed' }
-python scripts\html\sync_index_html.py --check
-if ($LASTEXITCODE -ne 0) { throw 'sync_index_html --check failed' }
-python scripts\build\generate_person_jsonld.py --all
-if ($LASTEXITCODE -ne 0) { throw 'generate_person_jsonld failed' }
 Copy-Item -Force data\resume.en.json resume.json
 Copy-Item -Force data\resume.fr.json resume-fr.json
 
@@ -57,7 +51,7 @@ foreach ($f in @('index.html', 'index-en.html', 'index-fr.html', '404.html', 're
 Get-ChildItem -Path (Join-Path $RepoRoot '*') -File -Include *.png, *.jpg, *.jpeg, *.ico, *.webmanifest, *.xml |
     ForEach-Object { Copy-Item $_.FullName $Site }
 if (Test-Path 'antoine.jpeg') { Copy-Item 'antoine.jpeg' $Site }
-foreach ($d in @('css', 'linktree', 'papers')) {
+foreach ($d in @('css', 'js', 'images', 'linktree', 'papers')) {
     if (Test-Path $d) { Copy-Item -Recurse $d (Join-Path $Site $d) }
 }
 
@@ -77,7 +71,7 @@ if (Test-Path 'favicon.ico') {
     Copy-Item 'favicon.ico' (Join-Path $Site 'blog\favicon.ico') -Force
 }
 
-# Promote agent-ready assets (deploy.yml)
+# Promote agent-ready assets
 New-Item -ItemType Directory -Path (Join-Path $Site '.well-known') -Force | Out-Null
 $blog = Join-Path $Site 'blog'
 foreach ($pair in @(
@@ -148,7 +142,7 @@ python scripts\verify\verify_deploy_build.py --site-dir $Site --repo $Repo --rep
 if ($LASTEXITCODE -ne 0) { throw 'verify_deploy_build failed' }
 
 Write-Step 'verify_meta_descriptions.py'
-python scripts\verify\verify_meta_descriptions.py
+python scripts\verify\verify_meta_descriptions.py --blog (Join-Path $Site 'blog')
 if ($LASTEXITCODE -ne 0) { throw 'verify_meta_descriptions failed' }
 
 if (-not $SkipCompile) {

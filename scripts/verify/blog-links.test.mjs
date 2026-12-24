@@ -1,71 +1,63 @@
+// Reads the built blog and checks its links. CV_NOTES_SITE=<folder> chooses the build (default: _site/blog).
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, posix, resolve } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
-// Crawls the built blog for local hrefs/srcs that point at nothing. Shared page-bundle
-// resources, lowercase project slugs and renamed assets have all broken links before;
-// this keeps the published tree self-consistent regardless of baseURL.
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const site = resolve(root, process.env.CV_NOTES_SITE || '_site/blog');
-const home = readFileSync(resolve(site, 'index.html'), 'utf8');
-const canonical = home.match(/<link[^>]+rel=["']?canonical["']?[^>]+href=["']?([^"'\s>]+)/i)
-  || home.match(/href=["']?([^"'\s>]+)["']?[^>]+rel=["']?canonical/i);
-assert.ok(canonical, 'home page declares a canonical URL');
-const base = new URL(canonical[1]);
-const prefix = base.pathname.replace(/\/$/, '');
-const attr = /(?:href|src)=(?:"([^"]*)"|'([^']*)'|([^"'\s>]+))/g;
-const skip = /^(?:https?:(?!\/\/)|mailto:|tel:|data:|javascript:|#|\$\{|'|&)/;
+const files = readdirSync(site, { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => /\.(html|md)$/.test(f));
+const cache = new Map();
+const read = file => { if (!cache.has(file)) cache.set(file, readFileSync(join(site, file), 'utf8')); return cache.get(file); };
+const decode = text => text.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(n)).replace(/&#x([\da-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+  .replaceAll('&quot;', '"').replaceAll('&amp;', '&');
+const canonical = read('index.html').match(/<link[^>]+rel=["']?canonical["']?[^>]*>/i)?.[0].match(/href=["']?([^"'\s>]+)/)?.[1];
+assert.ok(canonical, 'the home page declares its address');
+const home = new URL(canonical);
+const ids = file => new Set([...read(file).matchAll(/\bid=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)].map(m => decode(m[1] ?? m[2] ?? m[3])));
 
-function* htmlFiles(dir) {
-  for (const name of readdirSync(dir)) {
-    const full = join(dir, name);
-    if (statSync(full).isDirectory()) yield* htmlFiles(full);
-    else if (name.endsWith('.html') || name.endsWith('.md')) yield full;
-  }
+/** File behind an address of the blog, null for an address elsewhere, undefined when nothing is there. */
+function find(url) {
+  if (url.origin !== home.origin || !url.pathname.startsWith(home.pathname)) return null;
+  let file = decodeURIComponent(url.pathname.slice(home.pathname.length));
+  if (existsSync(join(site, file)) && statSync(join(site, file)).isDirectory()) file = join(file, 'index.html').replaceAll('\\', '/');
+  return existsSync(join(site, file)) ? file : undefined;
 }
 
-function target(pageUrl, raw) {
-  let url = raw.trim();
-  if (url.startsWith(base.origin)) url = url.slice(base.origin.length) || '/';
-  if (!url || skip.test(url) || url.startsWith('//')) return null;
-  if (/^https?:\/\//.test(url)) return null;
-  const path = url.split('#')[0].split('?')[0];
-  if (!path) return null;
-  let sitePath;
-  if (path.startsWith('/')) {
-    if (prefix && !(path === prefix || path.startsWith(prefix + '/'))) return null; // outside the blog tree
-    sitePath = prefix ? path.slice(prefix.length) || '/' : path;
-  } else {
-    const abs = posix.resolve(posix.dirname(pageUrl), decodeURIComponent(path));
-    if (prefix && !abs.startsWith(prefix + '/')) return null;
-    sitePath = prefix ? abs.slice(prefix.length) : abs;
-  }
-  return decodeURIComponent(sitePath);
-}
-
-test('every local link and asset reference in the built blog resolves to a file', () => {
-  const broken = new Map();
+test('every link, image and anchor leads somewhere', () => {
+  const broken = [];
   let checked = 0;
-  for (const file of htmlFiles(site)) {
-    const rel = '/' + posix.relative(site, file).split('\\').join('/');
-    const pageUrl = posix.join(prefix || '/', rel);
-    const html = readFileSync(file, 'utf8');
-    // Markdown twins are read by agents at their own URL: every site link in them must resolve too.
-    const refs = file.endsWith('.md')
-      ? [...html.matchAll(/\]\(((?:https?:\/\/|\/|\.\/)[^)\s]+)\)/g)].map(m => [m[1]])
-      : [...html.matchAll(attr)].map(m => [m[1] ?? m[2] ?? m[3] ?? '']);
-    for (const [raw] of refs) {
-      const sitePath = target(pageUrl, raw);
-      if (sitePath === null) continue;
-      checked += 1;
-      let full = resolve(site, '.' + sitePath);
-      if (existsSync(full) && statSync(full).isDirectory()) full = join(full, 'index.html');
-      if (!existsSync(full)) broken.set(rel, [...(broken.get(rel) || []), raw]);
+  for (const file of files) {
+    const base = new URL(file.replace(/index\.html$/, ''), home);
+    // Agents read the Markdown versions on their own: links in them must work too.
+    const links = file.endsWith('.md') ? [...read(file).matchAll(/\]\(((?:https?:\/\/|\/|\.\/)[^)\s]+)\)/g)].map(m => m[1])
+      : [...read(file).replace(/<script\b(?![^>]*\bsrc=)[\s\S]*?<\/script>/g, '').replace(/<(pre|code)\b[\s\S]*?<\/\1>/g, '').matchAll(/\s(?:href|src)=(?:"([^"]*)"|'([^']*)'|([^"'\s>]+))/g)].map(m => m[1] ?? m[2] ?? m[3]);
+    for (const link of new Set(links.map(decode))) {
+      let url;
+      try { url = new URL(link, base); } catch { broken.push(`${file}: ${link} (not an address)`); continue; }
+      const target = find(url);
+      if (target === null) continue;
+      checked++;
+      if (!target) broken.push(`${file}: ${link}`);
+      else if (url.hash.length > 1 && target.endsWith('.html') && file.endsWith('.html') && !ids(target).has(decodeURIComponent(url.hash.slice(1)))) broken.push(`${file}: ${link} (no such anchor)`);
     }
   }
-  assert.ok(checked > 1000, `crawled ${checked} references`);
-  const report = [...broken].map(([page, refs]) => `${page}\n    ${[...new Set(refs)].join('\n    ')}`).join('\n');
-  assert.equal(broken.size, 0, `pages with broken local references:\n${report}`);
+  assert.ok(checked > 1000, `only ${checked} links found`);
+  assert.deepEqual(broken, []);
+});
+
+test('old addresses redirect to the page that replaced them', () => {
+  const content = resolve(root, 'hugo/content');
+  const problems = [];
+  for (const file of readdirSync(content, { recursive: true }).map(f => f.replaceAll('\\', '/')).filter(f => f.endsWith('.md'))) {
+    const head = readFileSync(join(content, file), 'utf8').split(/^---\s*$/m)[1] || '';
+    const block = head.match(/^aliases:\s*(\[.*\]|(?:\n\s*-\s*.*)+)/m)?.[1] || '';
+    for (const [, alias] of block.matchAll(/(\/[^"',\]\s]+)/g)) {
+      const wanted = file.endsWith('.fr.md') && !alias.startsWith('/fr/') ? `/fr${alias}` : alias;
+      const page = join(site, wanted, wanted.endsWith('.html') ? '' : 'index.html');
+      if (!existsSync(page) || (!/http-equiv=["']?refresh/i.test(readFileSync(page, 'utf8')))) problems.push(`${file}: ${wanted}`);
+    }
+  }
+  assert.deepEqual(problems, []);
 });

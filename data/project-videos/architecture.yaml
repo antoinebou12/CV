@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "A home lab, drawn before it is forgotten"
+  goal:
+    - "A home lab grows one machine at a time, and six months later nobody remembers what talks to what."
+    - "This archived repository holds the map of mine, as it was in 2022 and 2023."
+  parts: ["Visitor", "Cloudflare", "Rented server", "Home"]
+  how:
+    - "On the map, a visitor goes through Cloudflare, then through a small rented server."
+    - "A private tunnel carries the request home, and the answer comes back the same way."
+  uses:
+    - { label: "Learn C4", say: "See a full example of C4, a way to draw systems at several zoom levels." }
+    - { label: "Compare two tools", say: "The same lab exists as text, in PlantUML, and as a drawing, in draw.io." }
+    - { label: "Document yours", say: "Borrow the structure to describe your own machines." }
+  close: "Draw the map before you unplug something. After is a bit late."
+fr:
+  tagline: "Un labo maison, dessiné avant de l'oublier"
+  goal:
+    - "Un labo maison grandit une machine à la fois, et six mois plus tard, personne ne sait plus qui parle à qui."
+    - "Ce dépôt archivé garde la carte du mien, tel qu'il était en 2022 et 2023."
+  parts: ["Visiteur", "Cloudflare", "Serveur loué", "Maison"]
+  how:
+    - "Sur la carte, un visiteur passe par Cloudflare, puis par un petit serveur loué."
+    - "Un tunnel privé amène la demande jusqu'à la maison, et la réponse refait le chemin inverse."
+  uses:
+    - { label: "Apprendre C4", say: "Voyez un exemple complet de C4, une façon de dessiner un système à plusieurs niveaux de zoom." }
+    - { label: "Comparer deux outils", say: "Le même labo existe en texte, avec PlantUML, et en dessin, avec draw.io." }
+    - { label: "Documenter le vôtre", say: "Reprenez la structure pour décrire vos propres machines." }
+  close: "Dessinez la carte avant de débrancher quelque chose. Après, c'est un peu tard."

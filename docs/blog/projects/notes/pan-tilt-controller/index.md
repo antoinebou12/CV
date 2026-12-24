@@ -1,86 +1,136 @@
-# Pan-Tilt-Controller: Keyboard input to serial motor commands
+# Pan-Tilt-Controller: aim a motorized mount from the keyboard
 
-> This archived pan-tilt controller connects a desktop interface to a serial-controlled positioning unit. The implementation mixes a Qt event loop with…
+> Small Python 2 tools that steer a PTU-46-17.5 pan-tilt unit over a serial port, from a window, the arrow keys or a text prompt.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/pan-tilt-controller/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/pan-tilt-controller/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/Pan-Tilt-Controller
-- Inspected revision: b565efdf9d3fc83096d18c667b6d7a7e21383377
+- Created: 2017-04-24. Last activity: 2018-07-08 (archived)
+- Commits: 13. Stars: 2. License: -
+- Languages: Python 100%
 
-## Summary
 
-This archived pan-tilt controller connects a desktop interface to a serial-controlled positioning unit. The implementation mixes a Qt event loop with pyserial commands and keeps the requested pan and tilt positions in global state.
 
-**Why it exists:** Serial interface and motion control daemon for Directed Perception PTU-46 precision pan-tilt robotic camera units.
+## A motorized neck for a camera
 
-**Best fit:** Automated camera positioning for computer vision experiments.
+A pan-tilt unit is a motorized mount: pan turns it left and right like shaking your head, tilt moves it up and down like nodding. The one here is a PTU-46-17.5, and it takes short text commands over a serial cable. `pp100` means "go to pan position 100", `tp0` means "go to tilt position 0".
 
-## Use cases
+Typing those by hand gets old quickly. This 2017 project wraps them in a small window.
 
-Python 2 desktop and command-line tools that drive a PTU-46-17.5 pan-tilt unit over a serial port.
+## Three ways in
 
-- **Initialize the unit on start** (PTU-46-17.5 unit): On start, pantiltcontroller.py opens COM3 at 9600 baud and sends speed, acceleration, reset, home position and pan and tilt limit commands (pxu1500, pnu-1000, tnu-850, txu585).
-- **Move to a pan/tilt position** (Lab operator, PTU-46-17.5 unit): The PyQt5 window in pantiltcontroller.py has Pan and Tilt fields; OK sends pp<value> and tp<value> and shows the unit's reply in a log box.
-- **Jog with arrows or buttons** (Lab operator, PTU-46-17.5 unit): The Control menu (Ctrl+O) opens a dialog whose arrow buttons, and the keyboard arrow keys, move pan or tilt by 5 positions per press.
-- **Return to home position** (Lab operator, PTU-46-17.5 unit): The Reset button sends pp0 and tp0 and sets the stored positions back to zero.
-- **Send raw serial commands** (Lab operator, PTU-46-17.5 unit): PTC-command.py is a prompt that forwards each typed line (for example r, pnu 1000, pp0) to the unit and prints the reply until exit is typed.
+| Program | What it is |
+| --- | --- |
+| `pantiltcontroller.py` | The main window, written with PyQt5: two number fields, OK, Reset, a reply log and an arrow-button dialog (Ctrl+O) |
+| `PTC-command.py` | A prompt that forwards each typed line and prints the answer |
+| `old/PTC.py` | An earlier screen made with Kivy |
 
-### Scenario: Point the pan-tilt unit at a target
+*Diagram: All three programs end at the same serial port, and only one can hold it at a time.*
 
-1. Connect the PTU-46-17.5 to COM3 (the port is hard-coded) on a Windows PC with Python 2.7, pyserial, PyQt5 and pywin32.
-2. Run python pantiltcontroller.py; the script sets limits and moves the unit to 0,0.
-3. Type 500 in Pan and -200 in Tilt, then click OK.
-4. Open Control, Control and fine-tune with the arrow keys in steps of 5.
-5. Click Reset to bring the unit back to home.
+## One press, one small move
 
-## Languages (GitHub Linguist bytes)
+**Pressing the right arrow**
 
-| Language | % |
-| --- | ---: |
-| Python | 100 |
-
-## Features and components
-
-- **Interface events** — pantiltcontroller.py imports PyQt5 and installs a key event filter. Arrow keys and buttons adjust a position variable, then build a pp or tp command. This differs from the older framework description in the README.
-- **Device initialization** — The module opens COM3 at 9600 baud and writes initialization commands at import time. The UI therefore has an immediate hardware dependency, before a user selects a port or confirms movement.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- Qt key or button event → Requested position state
-- Requested position state → Serial command string
-- Serial command string → pyserial connection
-- pyserial connection → Pan-tilt hardware
-
-```mermaid
-flowchart LR
-  n0["Qt key or button event"]
-  n1["Requested position state"]
-  n2["Serial command string"]
-  n3["pyserial connection"]
-  n4["Pan-tilt hardware"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
+```text
+actors: You | Window | Serial port | Pan-tilt unit
+Window -> Serial port: Opens COM3 and sends setup commands
+Serial port -> Pan-tilt unit: Reset, speeds, limits, home
+You -> Window: Press the right arrow
+Window -> Window: Adds 5 to the pan target
+Window -> Serial port: `pp5`
+Serial port -> Pan-tilt unit: Turns to position 5
 ```
 
-**One path through the code:** Follow one arrow-key branch from positionPan or positionTilt to ser.write. The variable records the command target, not independently measured physical position.
+The program remembers the position it asked for. It does not read back where the unit really is.
 
-## Constraints and checks
+## The arrow keys
 
-Do not import or run this script against attached hardware without reviewing startup motion, travel limits and emergency-stop behavior. It also uses Python 2-era syntax.
+An "event filter" lets a program look at every key press before the normal widgets do.
 
-## Files to read
+[pantiltcontroller.py](https://github.com/antoinebou12/Pan-Tilt-Controller/blob/b565efdf9d3fc83096d18c667b6d7a7e21383377/pantiltcontroller.py#L51-L72)
 
-- [pantiltcontroller.py](https://github.com/antoinebou12/Pan-Tilt-Controller/blob/master/pantiltcontroller.py)
-- [PTC-command.py](https://github.com/antoinebou12/Pan-Tilt-Controller/blob/master/PTC-command.py)
-- [README.md](https://github.com/antoinebou12/Pan-Tilt-Controller/blob/master/README.md)
+```python
+if event.type() == QEvent.KeyPress:
+    #print(event.key())
+    if event.key()== 16777235:  # QtCore.Qt.Key_Escape is a value that equates to what the operating system passes to python from the keyboard when the escape key is pressed.
+        #print 'up'
+        positionTilt = int(positionTilt + 5)
+        #print 'tp' + str(positionTilt) + '\r\n'
+        ser.write('tp' + str(positionTilt) + '\r\n')
+    elif event.key() == 16777237:
+        #print 'down'
+        positionTilt = int(positionTilt - 5)
+        #print 'tp' + str(positionTilt) + '\r\n'
+        ser.write('tp' + str(positionTilt) + '\r\n')
+    elif event.key() == 16777234:
+        #print 'left'
+        positionPan = int(positionPan - 5)
+        #print 'pp' + str(positionPan) + '\r\n'
+        ser.write('pp' + str(positionPan) + '\r\n')
+    elif event.key() == 16777236:
+        #print 'right'
+        positionPan = int(positionPan + 5)
+        #print 'pp' + str(positionPan) + '\r\n'
+        ser.write('pp' + str(positionPan) + '\r\n')
+```
+
+- Lines 1: Only key presses are handled.
+- Lines 3-7: 16777235 is Qt's number for the up arrow: the tilt target grows by 5 and is sent as `tp`.
+- Lines 8-12: Down arrow: the target shrinks by 5.
+- Lines 13-17: Left arrow does the same for pan, with `pp`.
+- Lines 18-22: Right arrow adds 5 to pan.
+
+One thing to watch: the on-screen buttons are wired the other way for tilt. The up button subtracts 5 while the up key adds 5. Test which way the unit moves before trusting either.
+
+## Typing a position
+
+[pantiltcontroller.py](https://github.com/antoinebou12/Pan-Tilt-Controller/blob/b565efdf9d3fc83096d18c667b6d7a7e21383377/pantiltcontroller.py#L192-L204)
+
+```python
+def buttonClick(self, button):
+    global positionPan
+    global positionTilt
+    if button ==  self.ok:
+        panText = self.pan.text()
+        tiltText = self.tilt.text()
+        panInput = str('pp' + panText)
+        tiltInput = str('tp' + tiltText)
+        ser.write(panInput + '\r\n')
+        ser.write(tiltInput + '\r\n')
+        positionPan = panText
+        positionTilt = tiltText
+        self.textBox()
+```
+
+- Lines 4-7: Glues the letters `pp` or `tp` to whatever was typed. Nothing checks that it is a number.
+- Lines 8-9: Sends each command with the end-of-line the unit expects.
+- Lines 10-11: Remembers the typed values, but as text: an arrow key pressed right after should fail, because it adds a number to them.
+- Lines 13: Reads the reply after a one second wait and adds it to the log.
+
+## Running it
+
+This is old, Windows-only code. It needs Python 2.7, pyserial, PyQt5 and pywin32 (used to size the window). The README still lists Kivy, which only the old version uses. The port is fixed to COM3, so change it in the source if yours differs.
+
+```bash
+python pantiltcontroller.py
+python PTC-command.py
+```
+
+These are the README's commands. I did not run them, and the packaged download it mentions is not in the repository.
+
+## Before you plug in motors
+
+- The window moves the hardware as soon as it starts: it resets the unit and sends it home before you click anything. Clear the space around it first.
+- Soft limits are sent at startup, but the two programs disagree: tilt from -850 to 585 in the window, -900 to 900 in the prompt, with slightly different command names.
+- The README's example labels the pan limits the other way round from the code. Check the unit's manual before typing limit commands.
+- There is no stop button. Keep the power switch within reach.
+- The program needs no network and no account, only access to the serial port.
+
+The repository is archived, so treat it as a record of how to talk to this unit, and a starting point if you port it to Python 3, where serial writes need bytes.
 
 

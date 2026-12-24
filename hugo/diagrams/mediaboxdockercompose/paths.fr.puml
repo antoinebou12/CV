@@ -1,0 +1,9 @@
+folder "ROOT/downloads" as d
+folder "ROOT/complete/movies" as m
+component "Client de téléchargement\nvoit /downloads" as c
+component "Radarr\nvoit /downloads et /movies" as r
+component "Plex\nvoit /data/movies" as p
+c -down-> d : écrit
+r -up-> d : lit
+r -down-> m : y classe
+p -up-> m : lit

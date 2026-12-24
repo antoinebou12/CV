@@ -1,134 +1,178 @@
 ---
-title: "AINewsTracker : analyser l’actualité financière et la backtester"
+title: "AINewsTracker : noter le ton des nouvelles financières"
 date: 2026-10-24T12:00:00-04:00
-description: "AINewsTracker combine collecte d’actualités financières, analyse par IA et backtesting dans une application web Python."
+lastmod: 2026-12-23
+description: "Un service FastAPI d'AlgoÉTS qui collecte des nouvelles boursières, les étiquette positives, négatives ou neutres et les sert à d'autres programmes."
 translationKey: repository-note-ainewstracker
 repository_note: "AINewsTracker"
+docs: true
 mermaid: true
 ---
 
-# AINewsTracker
+## Pourquoi ce projet
 
-<div class="repo-status-row"><span class="repo-badge kind">API web</span><span class="repo-badge api">API</span><span class="repo-badge docker">Docker</span></div>
+Un club de trading sait écrire des stratégies qui regardent les prix. Les nouvelles sont plus difficiles, parce que c'est du texte. Pour tester une idée comme « que se passe-t-il après une série de mauvaises manchettes ? », un programme a besoin de chaque manchette traduite en nombres, avec sa date.
 
-<div class="repo-tech-badges"><span class="tag tool">Python</span><span class="tag tool">FastAPI</span><span class="tag tool">MongoDB</span><span class="tag tool">Redis</span><span class="tag tool">Poetry</span><span class="tag tool">Pytest</span></div>
+AINewsTracker est la tentative d'AlgoÉTS. AlgoÉTS est le club étudiant de trading algorithmique de l'ÉTS, que j'ai dirigé. Le README donne comme but le backtest de l'influence des nouvelles financières sur la bourse. Aujourd'hui, le projet réalise surtout la première moitié de ce but : collecter, étiqueter, ranger et servir.
 
-AINewsTracker collecte des actualités financières, analyse le texte des articles et expose les données obtenues avec FastAPI. Un parcours distinct utilise les informations enregistrées pour des backtests historiques.
+{{< usecases >}}
 
-[Code source](https://github.com/AlgoETS/AINewsTracker) · [Documentation publiée](https://algoets.github.io/AINewsTracker/) · [GitDiagram interactif](https://gitdiagram.com/algoets/ainewstracker) · [English]({{< ref "/projects/notes/ainewstracker/index.md" >}})
+## Traduire une phrase en trois nombres
 
-## Aperçu {#overview}
+Le modèle de sentiment est [FinBERT](https://huggingface.co/ProsusAI/finbert), un modèle de langue entraîné sur des textes financiers. Un modèle général peut lire « l'action a moins baissé que prévu » comme une mauvaise nouvelle à cause du mot « baissé ». Un modèle qui a vu beaucoup de phrases financières a de meilleures chances.
 
-`app/main.py` assemble le service, enregistre les groupes de routes et configure le cache Redis. Le traitement des actualités passe par un service, les mesures de texte et le dépôt d’articles avant d’atteindre MongoDB.
+FinBERT donne trois notes brutes, une par étiquette. La fonction softmax les change en probabilités dont la somme est 1 : on prend l'exponentielle de chaque note, puis on divise par le total. Avec des notes inventées de 2,0, -0,5 et 1,0 :
 
-L’article associé, [Suivre l’actualité financière avec AINewsTracker]({{< ref "/posts/ainewstracker-financial-news/index.fr.md" >}}), suit ce parcours depuis un flux entrant jusqu’à l’article enregistré.
+| Étiquette | Note brute | Exponentielle | Probabilité |
+| --- | --- | --- | --- |
+| positive | 2,0 | 7,39 | 0,69 |
+| negative | -0,5 | 0,61 | 0,06 |
+| neutral | 1,0 | 2,72 | 0,25 |
 
-## Démarrage {#installation}
+Le total des exponentielles est 10,71, et 7,39 / 10,71 donne 0,69. L'article est étiqueté positif avec un score de 0,69.
 
-```shell
+Ce score dit à quel point le modèle est sûr de son étiquette. Il ne dit pas de combien un prix va bouger. Une étiquette de sentiment n'est pas un conseil de placement.
+
+{{< walk lang="python" file="app/core/services/metrics.py" url="https://github.com/AlgoETS/AINewsTracker/blob/74a8366f5c19e352277a74381559e310e9cf959c/app/core/services/metrics.py#L107-L128" >}}
+def analyze_sentiment(self, text: str) -> Dict[str, Any]:
+    inputs = self.sentiment_tokenizer.encode_plus(
+        text,
+        add_special_tokens=True,
+        truncation=True,
+        max_length=512,
+        padding="longest",
+        return_tensors="pt",
+    ).to(device)
+    outputs = self.sentiment_model(
+        inputs["input_ids"],
+        token_type_ids=inputs["token_type_ids"],
+        attention_mask=inputs["attention_mask"],
+    )
+    logits = outputs.logits
+    probabilities = torch.softmax(logits, dim=1).tolist()[0]
+    logger.info(f"Probabilities: {probabilities}")
+    return {
+        "positive": probabilities[0],
+        "negative": probabilities[1],
+        "neutral": probabilities[2],
+    }
+===
+2-9 | Le texte est découpé en jetons, de petits morceaux de mots. Au-delà de 512 jetons, tout est coupé : seul le début d'un long article est lu.
+10-14 | Un seul passage dans le réseau.
+15-16 | Softmax, le calcul fait à la main plus haut.
+18-22 | L'ordre des trois étiquettes est celui du modèle. Les trois nombres sont conservés, pas seulement le gagnant.
+{{< /walk >}}
+
+## D'un fil de nouvelles à la base de données
+
+Le parcours qui remplit correctement les données part d'une route d'amorçage. Elle demande des nouvelles boursières à Financial Modeling Prep et garde les cinq premiers articles.
+
+{{< sequence title="Amorcer la collection de nouvelles" >}}
+actors: Vous | API | Fournisseur | FinBERT | MongoDB
+Vous -> API: `POST /seed/seed_news`
+API --> Vous: « Seeding news in background »
+API -> Fournisseur: Dernières nouvelles, avec votre clé
+Fournisseur --> API: Titre, texte, lien, symbole boursier
+API -> FinBERT: Texte d'un article
+FinBERT --> API: Trois probabilités
+API -> API: Ajoute identifiant, heures UTC et modèle
+API -> MongoDB: Insère ou met à jour, selon le lien
+{{< /sequence >}}
+
+Deux détails méritent d'être repris. L'identifiant d'un article est une empreinte SHA-256 de son lien, et l'enregistrement est un « upsert » sur ce lien : relancer l'amorçage ne crée pas de doublons. Chaque fiche retient aussi le modèle et la version qui l'ont étiquetée, ce qui permet de distinguer les anciennes étiquettes des nouvelles.
+
+## Comment c'est construit
+
+{{< diagram "architecture" "Suivez les flèches vers MongoDB : l'amorçage écrit, et /v1/articles ne fait que lire." >}}
+
+`TextMetrics` charge aussi un deuxième modèle pour repérer les symboles boursiers, un troisième pour résumer, et spaCy pour relever les noms d'organisations. L'amorçage n'utilise que FinBERT et prend le symbole fourni par le service de nouvelles.
+
+## Lire les résultats page par page
+
+Un autre programme interroge `GET /v1/articles`, filtré par symbole et par période, avec un jeton secret. Le texte brut des articles n'est pas envoyé. Les résultats arrivent par pages avec un curseur, un signet qui veut dire « continuer après cet article ». Compter les pages (« les lignes 101 à 150 ») sauterait ou répéterait des éléments quand de nouveaux articles arrivent entre deux demandes.
+
+{{< walk lang="python" file="app/core/repo/article.py" url="https://github.com/AlgoETS/AINewsTracker/blob/74a8366f5c19e352277a74381559e310e9cf959c/app/core/repo/article.py#L49-L78" >}}
+filters = [
+    {"article_id": {"$exists": True, "$ne": None}},
+    {"published_at": {"$exists": True, "$ne": None}},
+    {"ingested_at": {"$exists": True, "$ne": None}},
+    {"sentiment_probabilities": {"$exists": True, "$ne": None}},
+]
+if symbols:
+    filters.append({"tickers": {"$in": symbols}})
+if from_time is not None:
+    filters.append({"published_at": {"$gte": from_time}})
+if to_time is not None:
+    filters.append({"published_at": {"$lt": to_time}})
+if cursor_published_at is not None and cursor_article_id is not None:
+    filters.append(
+        {
+            "$or": [
+                {"published_at": {"$gt": cursor_published_at}},
+                {
+                    "published_at": cursor_published_at,
+                    "article_id": {"$gt": cursor_article_id},
+                },
+            ]
+        }
+    )
+
+cursor = collection.find({"$and": filters}).sort(
+    [("published_at", 1), ("article_id", 1)]
+)
+articles = await cursor.to_list(length=limit + 1)
+return [Article(**article) for article in articles]
+===
+1-6 | Seuls les articles traités au complet sont servis. Les fiches venues d'anciens parcours, sans ces champs, restent cachées.
+7-12 | `from` est inclus et `to` ne l'est pas : deux périodes voisines ne partagent jamais un article.
+13-24 | Le signet : une date plus récente, ou la même date et un identifiant plus grand. L'identifiant départage les articles publiés à la même seconde.
+26-28 | Le même ordre que le signet, et une ligne de plus. Cette ligne indique à la route s'il existe une page suivante.
+{{< /walk >}}
+
+## Ce qui marche et ce qui ne marche pas
+
+J'ai lu le code pour ce tableau ; je ne l'ai pas exécuté.
+
+| Partie | État |
+| --- | --- |
+| Amorçage et étiquetage des nouvelles boursières | Parcours complet |
+| `/v1/articles` pour d'autres programmes | Complet, avec des tests dans le dépôt |
+| Routes `/news` pour RSS, GNews et les flux nommés | Inachevées. Elles transmettent des valeurs de la mauvaise forme, et l'une appelle une méthode qui n'existe pas |
+| `/articles/{id}/score` | Lit un champ `score` que le modèle d'article n'a pas |
+| Backtest | Une classe de stratégie fondée sur le sentiment est écrite, mais elle n'est pas branchée à l'application |
+| `/health` | Appelle des vérifications asynchrones sans les attendre : on ne peut pas s'y fier pour détecter une base arrêtée |
+
+L'ébauche de stratégie montre l'intention. À chaque cinquième barre de prix, elle lit les nouvelles d'une entreprise et compte les articles nettement positifs et nettement négatifs. Prenons cinq scores de 0,7, 0,2, -0,6, 0,8 et 0,5, un seuil de 0,3 et une part exigée de 0,5. Trois articles sur cinq sont nettement positifs. Cela fait 0,6, plus que 0,5 : la règle demanderait un achat. C'est un exemple de règle, pas une stratégie reconnue comme rentable, et même un bon backtest ne promettrait rien pour l'avenir.
+
+## Lancer le service
+
+Il faut Python 3.10 (le projet exclut la 3.11), Poetry et un MongoDB en marche. Les commandes viennent du README.
+
+```bash
 cp .env.example .env
 pip install poetry
-poetry shell
 poetry install
 poetry run pytest
 poetry run uvicorn app.main:app --reload
 ```
 
-La documentation FastAPI est disponible à `http://localhost:8000/api/v1/docs` selon le guide du projet. Avec Docker :
+La page interactive de l'API se trouve ensuite à `http://localhost:8000/api/v1/docs`. Le premier démarrage télécharge les modèles, ce qui prend du temps et de l'espace disque. Une carte graphique est facultative.
 
-```shell
-docker-compose up --build
-```
+Avec Docker, `docker-compose up --build` démarre l'API, MongoDB et Redis. Le fichier Compose n'indique pas à l'API où se trouve MongoDB : pointez d'abord `MONGODB_URL` vers le service `mongo` dans `.env`. Le dossier `deploy/` propose une variante avec Prometheus.
 
-## Guide du dépôt {#reader-guide}
+## Accès et prudence
 
-- `app/main.py` crée l’application, enregistre les routes et configure le cache.
-- `app/routers/` définit les routes des actualités, articles, entreprises, utilisateurs, données initiales et stratégies.
-- `app/core/services/` contient le traitement des actualités et les mesures de texte.
-- `app/core/repo/` contient les opérations de persistance regroupées par domaine.
-- `app/models/` définit les enregistrements acceptés et retournés.
-- `app/seed/` charge les entreprises et actualités depuis des sources externes.
-- `app/core/trading/strategy.py` traite les demandes de stratégie.
+| Il faut | Pour | À surveiller |
+| --- | --- | --- |
+| Une clé Financial Modeling Prep (`FMP_API_KEY`) | Les nouvelles boursières | Gardez-la dans `.env`. Les routes `/news` reçoivent les clés dans l'adresse, que les journaux conservent |
+| `AINEWSTRACKER_SERVICE_TOKEN` | `/v1/articles` | Sans lui, la route répond 503 |
+| MongoDB, Redis | Stockage et cache | Les fichiers Compose publient leurs ports avec des mots de passe d'exemple. Changez-les |
+| `SECRET_KEY` | Les jetons de connexion | Le code contient une valeur par défaut. Mettez toujours la vôtre |
 
-## Fonctions {#features}
+Les routes d'amorçage, d'articles et d'entreprises ne demandent aucune connexion : quiconque peut les joindre peut les appeler, et l'API accepte les requêtes de n'importe quelle origine web. Faites-la tourner sur votre machine ou derrière une passerelle, pas ouverte sur Internet. Les fils et les API de nouvelles ont aussi leurs conditions d'utilisation.
 
-- ingérer des actualités depuis RSS, GNews et des flux configurés;
-- analyser le sentiment, les sujets et l’attribution de tickers;
-- gérer les articles, entreprises, actualités et utilisateurs;
-- amorcer les données d’entreprises et d’actualités;
-- exécuter des stratégies pour une ou plusieurs entreprises;
-- fonctionner avec Poetry ou Docker Compose.
+## La suite
 
-## Architecture {#architecture}
+La liste du README garde des éléments ouverts : comptes avec rôles, davantage de tests, pagination des routes de flux, abonnements avec courriels, plusieurs langues, mises à jour en direct par WebSockets et sauvegardes de la base.
 
-Cette vue résume les frontières d’exécution vérifiées par GitDiagram. Le [diagramme interactif complet](https://gitdiagram.com/algoets/ainewstracker) développe le modèle et relie les composants à leur code.
-
-```mermaid
-flowchart TD
-  Client(("Client API")) --> App["Application FastAPI<br/>app/main.py"]
-  App --> Routes["Routes<br/>app/routers/"]
-  Routes --> News["Traitement des actualités<br/>app/core/services/news.py"]
-  News --> Metrics["Mesures de texte<br/>app/core/services/metrics.py"]
-  News --> Repos["Dépôts<br/>app/core/repo/"]
-  Routes --> Repos
-  Repos --> Mongo[("MongoDB<br/>app/core/database/db.py")]
-  App --> Redis[("Cache Redis<br/>app/core/database/db.py")]
-  Sources{{"Sources financières"}} --> Seeders["Amorçage<br/>app/seed/"]
-  Seeders --> News
-  Routes --> Strategy["Stratégie<br/>app/core/trading/strategy.py"]
-```
-
-| Frontière | Responsabilité | Preuve |
-| :-- | :-- | :-- |
-| Application | Cycle FastAPI, enregistrement des routes et cache | `app/main.py` |
-| Interface HTTP | Routes des actualités, articles, entreprises, utilisateurs, données initiales et stratégies | `app/routers/` |
-| Analyse | Traitement des flux et mesures de texte | `app/core/services/news.py`, `app/core/services/metrics.py` |
-| Données | Modèles Article, Company, News et User | `app/models/` |
-| Persistance | Opérations MongoDB regroupées par domaine | `app/core/repo/` |
-| Opérations | Amorçage des données et exécution de stratégies | `app/seed/`, `app/core/trading/strategy.py` |
-
-## Contrat API {#api-contract}
-
-| Domaine | Opérations documentées |
-| :-- | :-- |
-| Actualités | Créer et lire; récupérer RSS, GNews et les entrées d’un flux |
-| Articles | Créer, lister, lire et supprimer; consulter le score d’un article |
-| Entreprises | Créer, lister et rechercher par ticker |
-| Stratégies | Exécuter une stratégie pour une entreprise ou une liste soumise |
-
-Le document OpenAPI de l’application en cours d’exécution fait autorité pour les schémas exacts.
-
-## Déploiement {#deployment}
-
-Le dépôt contient un `Dockerfile` à la racine, un `docker-compose.yml` de développement et un répertoire `deploy/`. L’ordre des dépendances Compose est un ordre de démarrage, pas une garantie de disponibilité.
-
-## Structure du code {#code-structure}
-
-```text
-app/
-├── main.py
-├── core/{database,repo,services,telemetry,trading}/
-├── models/
-├── routers/
-└── seed/
-tests/
-deploy/
-monitoring/
-```
-
-## Limites {#constraints}
-
-- Les scores de sentiment et sujets sont des données d’analyse, pas des conseils financiers ni une preuve de causalité.
-- Les backtests historiques ne garantissent pas les résultats futurs.
-- Les flux et API externes ont leurs propres identifiants, disponibilités et conditions d’utilisation.
-- Les routes peuvent changer; le code et le document OpenAPI actuels ont priorité.
-
-## Sources {#source-files}
-
-- [Dépôt GitHub](https://github.com/AlgoETS/AINewsTracker)
-- [Documentation du projet](https://algoets.github.io/AINewsTracker/)
-- [Architecture GitDiagram](https://gitdiagram.com/algoets/ainewstracker)
-- [`app/main.py`](https://github.com/AlgoETS/AINewsTracker/blob/main/app/main.py)
-- [`app/routers/news.py`](https://github.com/AlgoETS/AINewsTracker/blob/main/app/routers/news.py)
-- [`app/core/services/news.py`](https://github.com/AlgoETS/AINewsTracker/blob/main/app/core/services/news.py)
-- [`app/core/services/metrics.py`](https://github.com/AlgoETS/AINewsTracker/blob/main/app/core/services/metrics.py)
+L'article associé, [Suivre l'actualité financière avec AINewsTracker]({{< ref "/posts/ainewstracker-financial-news/index.fr.md" >}}), suit une nouvelle à travers le service.

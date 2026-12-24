@@ -1,0 +1,11 @@
+component "Kinect v2" as k
+component "Kinectron" as s
+artifact "Squelette enregistré\nfichier JSON" as j
+rectangle "Un corps : 25 articulations" as b
+component "Six fonctions de gestes" as g
+rectangle "Feux d'artifice, bulles,\nnom du geste" as o
+k -down-> s
+s -down-> b : en direct
+j -down-> b : en reprise
+b -down-> g
+g -down-> o

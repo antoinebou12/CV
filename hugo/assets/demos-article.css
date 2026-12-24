@@ -1,0 +1,29 @@
+/* The unused id raises these rules above the theme, whose selectors are boosted. */
+/* Shader player and small demos inside articles */
+:is(#d#d#d#d, .shader), :is(#d#d#d#d, .pen) { margin: 1.75rem 0; }
+:is(#d#d#d#d, .shader) canvas { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 6px; background: #10181f; touch-action: pan-y; }
+:is(#d#d#d#d, .shader-bar), :is(#d#d#d#d, .pen-bar) { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem; margin-top: .75rem; }
+:is(#d#d#d#d, .shader-bar) a { margin-left: auto; display: inline-flex; align-items: center; min-height: 44px; }
+:is(#d#d#d#d, .shader) button, :is(#d#d#d#d, .pen) button { min-height: 44px; padding: 0 1.1rem; border: 1px solid var(--surface-border); border-radius: 22px; background: none; color: inherit; font: inherit; cursor: pointer; }
+:is(#d#d#d#d, .shader) button:hover, :is(#d#d#d#d, .pen) button:hover { border-color: var(--brand-accent); }
+:is(#d#d#d#d, .shader) :is([data-play], [aria-pressed="true"]), :is(#d#d#d#d, .pen) .pen-main { background: var(--brand-accent); border-color: var(--brand-accent); color: var(--surface-1); font-weight: 700; }
+:is(#d#d#d#d, .shader-say):empty { display: none; }
+:is(#d#d#d#d, .shader-say) { margin: .5rem 0 0; font-weight: 600; }
+:is(#d#d#d#d, .shader) summary { display: flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--brand-accent); cursor: pointer; }
+:is(#d#d#d#d, .shader) textarea:not([hidden]) { display: block; width: 100%; padding: 1rem; border: 1px solid var(--surface-border); border-radius: 6px; background: #10181f; color: #dcebea; font: 14px/1.55 var(--type-code, monospace); white-space: pre; resize: vertical; margin-bottom: .75rem; }
+:is(#d#d#d#d, .pen) canvas { display: block; width: 100%; border-radius: 6px; touch-action: none; }
+:is(#d#d#d#d, .pen) p { margin: .75rem 0 0; }
+:is(#d#d#d#d, .pen) :is(input[type="number"], input[type="text"]) { min-height: 44px; padding: 0 .75rem; border: 1px solid var(--text-muted); border-radius: 6px; background: var(--surface-1); color: inherit; font: inherit; max-width: 100%; }
+:is(#d#d#d#d, .pen) input[type="number"] { width: 6rem; }
+:is(#d#d#d#d, .pen) input[type="color"] { width: 44px; height: 44px; padding: 2px; border: 1px solid var(--surface-border); border-radius: 6px; background: none; }
+:is(#d#d#d#d, .pen) label { display: inline-flex; align-items: center; gap: .6rem; }
+:is(#d#d#d#d, .pen-time) { font: 600 clamp(3rem, 12vw, 6rem)/1 var(--type-display); font-variant-numeric: tabular-nums; margin: 0 !important; }
+:is(#d#d#d#d, .pen-term) { padding: 1.1rem 1.25rem; border-radius: 6px; background: #10181f; color: #8fe0d6; font: 1rem/1.7 var(--type-code, monospace); overflow-wrap: anywhere; min-height: 9rem; }
+:is(#d#d#d#d, .pen-term)::after { content: ""; display: inline-block; width: .55em; height: 1.1em; vertical-align: text-bottom; background: currentColor; }
+:is(#d#d#d#d, .pen-steps) { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0 0 1rem !important; padding: 0 !important; list-style: none !important; text-align: center; counter-reset: s; }
+:is(#d#d#d#d, .pen-steps) li { position: relative; margin: 0; padding: 0; counter-increment: s; }
+:is(#d#d#d#d, .pen-steps) li::before { content: counter(s); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin: 0 auto .4rem; border-radius: 50%; border: 2px solid var(--surface-border); background: var(--surface-1); font-weight: 700; position: relative; z-index: 1; }
+:is(#d#d#d#d, .pen-steps) li + li::after { content: ""; position: absolute; top: 1.2rem; right: 50%; width: 100%; height: 3px; background: var(--surface-border); }
+:is(#d#d#d#d, .pen-steps) .done::before, :is(#d#d#d#d, .pen-steps) li[aria-current]::before { background: var(--brand-accent); border-color: var(--brand-accent); color: var(--surface-1); }
+:is(#d#d#d#d, .pen-steps) .done + li::after { background: var(--brand-accent); }
+:is(#d#d#d#d, .pen) video { display: block; width: 100%; aspect-ratio: 16/9; border-radius: 6px; background: #10181f; }

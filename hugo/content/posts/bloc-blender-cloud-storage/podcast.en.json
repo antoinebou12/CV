@@ -1,60 +1,76 @@
 {
-  "title": "Browsing the cloud from inside Blender",
+  "title": "A warehouse in the sidebar",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imagine you're modeling in Blender, and your whole asset library lives in a cloud bucket. What if you could browse it like a folder, without leaving the program?"
+      "text": "You're building a room in Blender and you need a stool. You know you have one. It's in the cloud, behind a web page, a download folder and an import menu."
     },
     {
       "speaker": "B",
-      "text": "That sounds handy. Is that what Antoine built?"
+      "text": "By then I've forgotten what the stool was for."
     },
     {
       "speaker": "A",
-      "text": "He took an existing add-on, credited the original author, and explored it in his fork called bloc. It adds a panel inside Blender for browsing files stored in Amazon S3 or MinIO, which is a self-hosted alternative."
+      "text": "So picture a panel on the side of the window. You unfold a folder, you see the stool, you click, and it's in your scene."
     },
     {
       "speaker": "B",
-      "text": "Okay, but cloud storage doesn't really have folders, right?"
+      "text": "That's the thing Antoine made?"
     },
     {
       "speaker": "A",
-      "text": "Right, it only has long names, called keys. Think of a name like models slash chairs slash oak dot O B J. The add-on splits that name on the slashes and builds a nested tree, so the panel shows real-looking folders you can open and close."
+      "text": "He made his version of it. Another developer, MrKuros, had already written an add-on that shows Amazon's cloud storage inside Blender. In January 2025, Antoine made his own copy, kept the credit, and extended it over three days."
     },
     {
       "speaker": "B",
-      "text": "Clever. And how do you pick which cloud to talk to?"
+      "text": "Extended it how?"
     },
     {
       "speaker": "A",
-      "text": "A connection object holds the provider, the endpoint, the bucket and the region. You can save several connections in the preferences and switch the active one. The artist stays in Blender, and the add-on turns each click into the right storage request."
+      "text": "He added MinIO. It's storage software you can host on your own machine, and it speaks the same language as Amazon's. So your library can live in a big data centre or on a box in the closet, and Blender doesn't mind. You can save several connections and choose from a menu."
     },
     {
       "speaker": "B",
-      "text": "What about finding things in a big library?"
+      "text": "What does cloud storage look like from the inside? Is it just folders?"
     },
     {
       "speaker": "A",
-      "text": "There's fuzzy search. It scores file names and path pieces, puts exact matches first, and has filters for scenes, meshes, images and materials. Typos still find your file."
+      "text": "Here's the surprising part. There are no folders. A file called props, slash, chairs, slash, stool is one long name. The add-on cuts the name at each slash and draws the folders itself, because that's what people expect to see."
     },
     {
       "speaker": "B",
-      "text": "And when you click an asset?"
+      "text": "So the folders are a polite illusion."
     },
     {
       "speaker": "A",
-      "text": "It downloads to a temporary spot, then Blender's own importer opens it. Formats like S T L, O B J, P L Y and U S D are supported. There's also an option to upload the current blend file back to the bucket."
+      "text": "A useful one. Then there's the waiting. If you ask a distant server for a list and just sit there, the whole Blender window freezes. So the request happens in the background, and when the list arrives, it's handed to the main program, which updates the panel."
     },
     {
       "speaker": "B",
-      "text": "So it's a bridge between a graphics tool and a platform service."
+      "text": "Like sending someone to the warehouse while you keep serving customers."
     },
     {
       "speaker": "A",
-      "text": "Exactly the mix Antoine enjoys. The full write-up has the diagram of the browse and import paths."
+      "text": "Exactly that. And it goes both ways: one button sends the file you're working on back up to the storage."
+    },
+    {
+      "speaker": "B",
+      "text": "What kinds of models can it bring in?"
+    },
+    {
+      "speaker": "A",
+      "text": "The common ones, including the ones used for 3D printing. It looks at the file type and calls the right importer for you."
+    },
+    {
+      "speaker": "B",
+      "text": "I could get used to that."
+    },
+    {
+      "speaker": "A",
+      "text": "His one piece of advice is about keys: give the add-on a key that opens a single bucket and nothing else. The article explains how the panel works, and where the original project is, since it has kept growing too."
     }
   ],
-  "source_hash": "37e0f8d302b9eed7",
-  "audio_hash": "03b9397782c61f4f",
-  "duration_seconds": 106
+  "audio_hash": "9a38921257b337c0",
+  "duration_seconds": 126,
+  "source_hash": "1e19f86858edcbd9"
 }

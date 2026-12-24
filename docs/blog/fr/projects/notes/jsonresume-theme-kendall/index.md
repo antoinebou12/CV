@@ -1,113 +1,113 @@
-# jsonresume-theme-kendall : D’un document JSON au modèle de CV
+# jsonresume-theme-kendall : un fichier de données, une page de CV
 
-> Ce fork du thème Kendall JSON Resume transforme un CV structuré en HTML. Le moteur prépare les champs de présentation, puis utilise un modèle Mustache…
+> Un fork du thème Kendall pour JSON Resume, qui transforme un CV écrit sous forme de données en une page Web imprimable.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/jsonresume-theme-kendall/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/jsonresume-theme-kendall/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/jsonresume-theme-kendall
-- Licence: MIT
-- Révision inspectée: d1401cef84466c09cb84f8752c185fc96e3f5c6e
+- Créé: 2023-03-30. Dernière activité: 2024-04-05. Fork de LinuxBozo/jsonresume-theme-kendall
+- Commits : 59. Étoiles : 0. Licence : MIT
+- Langages : JavaScript 56%, CSS 44%
 
-## Résumé
 
-Ce fork du thème Kendall JSON Resume transforme un CV structuré en HTML. Le moteur prépare les champs de présentation, puis utilise un modèle Mustache avec les styles écran et impression.
 
-**Pourquoi il existe:** Thème CV minimaliste parfait pour l'impression avec balisage sémantique schema.org.
+## Le contenu d'un côté, l'apparence de l'autre
 
-**Cas d’usage:** Génération automatique de CV à partir de fichiers JSON structurés.
+[JSON Resume](https://jsonresume.org/) est un format commun : emplois, études et compétences vont dans un fichier nommé `resume.json`. Un **thème** est le programme qui en fait une page. C'est comme verser le même texte dans un autre formulaire imprimé : on change de thème, on garde le contenu.
 
-## Cas d’utilisation
+## Qui a fait quoi
 
-Un thème JSON Resume qui transforme resume.json en page HTML Bootstrap avec Mustache et des icônes FontAwesome.
+Le thème est l'œuvre de M. Adam Kendall ([LinuxBozo](https://github.com/LinuxBozo/jsonresume-theme-kendall)), avec l'aide de contributeurs comme JaredCubilla, dbkaplun, atomfrede, anthu et mchelen. Il utilise Bootstrap pour la mise en page et Font Awesome pour les icônes.
 
-- **Rendre resume.json en HTML** (Auteur du CV, resume-cli): index.js exporte render(), qui prépare l’objet CV puis remplit resume.template avec Mustache, en intégrant style.css et print.css.
-- **Prévisualiser en local** (Auteur du CV, resume-cli): Le README lance resume serve --theme . depuis le dossier du thème et ouvre l’aperçu sur http://localhost:4000.
-- **Afficher photo ou Gravatar** (Auteur du CV, Gravatar): Si basics.image est absent, render() construit une URL Gravatar à partir de basics.email avec le paquet gravatar.
-- **Associer profils et icônes** (Auteur du CV): Chaque réseau de basics.profiles reçoit une classe FontAwesome, avec des cas particuliers comme stackoverflow, gitlab et keybase.
-- **Imprimer une copie propre** (Auteur du CV): print.css est injecté comme style media="print" ; il masque la photo et retire les URL affichées après les liens.
+Ma copie change une ligne, en avril 2023 : dans la section des études, l'année de fin est écrite avant l'année de début. Tout le reste décrit ici vient d'eux.
 
-### Scénario : Prévisualiser un CV avec le thème Kendall
+## Ce qui se passe au rendu
 
-1. Installer l’outil avec npm install -g resume-cli.
-2. Créer et remplir resume.json avec resume init.
-3. Lancer npm install dans le dossier du thème pour obtenir mustache, lodash et gravatar.
-4. Lancer resume serve --theme . et ouvrir http://localhost:4000.
-5. Vérifier que seules les sections remplies (work, education, skills…) apparaissent, puis imprimer depuis le navigateur.
+**De resume.json à une page**
 
-## Langages (octets GitHub Linguist)
-
-| Langage | % |
-| --- | ---: |
-| JavaScript | 55.76 |
-| CSS | 44.24 |
-
-## Démarrage (commandes du dépôt, non exécutées ici)
-
-### README.md · Install the command line
-
-```bash
-sudo npm install -g resume-cli
+```text
+actors: Vous | resume-cli | Thème | Gabarit
+Vous -> resume-cli: `resume serve --theme .`
+resume-cli -> Thème: Transmet les données de `resume.json`
+Thème -> Thème: Découpe les dates, choisit icônes et photo
+Thème -> Thème: Marque chaque section qui a du contenu
+Thème -> Gabarit: Les données et les deux feuilles de style
+Gabarit --> Thème: Le HTML terminé
+Thème --> resume-cli: Une page HTML
+resume-cli --> Vous: Aperçu sur le port 4000
 ```
 
-### README.md · Install npm packages
+*Schéma : Le code prépare les données ; le gabarit ne fait que les placer.*
 
-```bash
-sudo npm install
+## Un gabarit qui ne réfléchit pas
+
+La page est écrite avec Mustache, un langage de gabarits volontairement simple. Il sait répéter un bloc, le montrer ou le cacher, mais pas tester une condition ni découper une date. Le JavaScript fait donc ce travail d'abord et laisse des valeurs toutes prêtes.
+
+[index.js](https://github.com/antoinebou12/jsonresume-theme-kendall/blob/d1401cef84466c09cb84f8752c185fc96e3f5c6e/index.js#L106-L128)
+
+```javascript
+if (resumeObject.work && resumeObject.work.length) {
+    resumeObject.workBool = true;
+    _.each(resumeObject.work, function(w){
+        if (w.startDate) {
+            w.startDateYear = (w.startDate || "").substr(0,4);
+            w.startDateMonth = getMonth(w.startDate || "");
+
+        }
+        if(w.endDate) {
+            w.endDateYear = (w.endDate || "").substr(0,4);
+            w.endDateMonth = getMonth(w.endDate || "");
+        } else {
+            w.endDateYear = 'Present'
+        }
+        if (w.highlights) {
+            if (w.highlights[0]) {
+                if (w.highlights[0] != "") {
+                    w.boolHighlights = true;
+                }
+            }
+        }
+    });
+}
 ```
 
-### README.md · Serve theme
+- Lignes 1-2 : Un drapeau dit « il y a au moins un emploi » : le gabarit peut afficher le titre de la section une fois, ou pas du tout.
+- Lignes 3 : Chaque emploi est préparé de la même façon.
+- Lignes 4-8 : `2021-05-01` devient `May ` et `2021`. Le mois est trouvé à partir des sixième et septième caractères.
+- Lignes 9-14 : Sans date de fin, l'emploi est en cours : la page écrit Present.
+- Lignes 15-21 : Les points de liste ne s'affichent que si le premier n'est pas vide.
+
+La même idée revient pour le bénévolat, les études, les prix et les publications. Cela répète un peu de code, et garde le gabarit facile à lire pour qui veut seulement changer l'apparence.
+
+## L'utiliser
+
+Il faut Node.js et l'outil en ligne de commande de JSON Resume. Ces commandes suivent le README ; je ne les ai pas exécutées.
 
 ```bash
+git clone https://github.com/antoinebou12/jsonresume-theme-kendall.git
+cd jsonresume-theme-kendall
+npm install
+npm install -g resume-cli
 resume serve --theme .
 ```
 
-### README.md · Serve theme
+Placez votre `resume.json` dans le dossier, ou créez-en un avec `resume init`. Attention : `--theme kendall` chargerait le thème publié, pas cette copie. Pour garder un PDF, imprimez la page depuis le navigateur : une deuxième feuille de style cache la photo et les adresses des liens.
 
-```bash
-Preview: http://localhost:4000
-Press ctrl-c to stop
-```
+## Les accès nécessaires
 
+| Il utilise | Pour | À savoir |
+| --- | --- | --- |
+| Votre `resume.json` | Le contenu | La page montre tout ce que vous y mettez : retirez ce qui doit rester privé |
+| Gravatar | Une photo quand aucune n'est donnée | La page interroge Gravatar avec une empreinte de votre courriel |
+| Deux réseaux de diffusion publics | Bootstrap et Font Awesome | Il faut Internet pour un bel affichage |
 
-## Fonctions et composants
+## Les limites
 
-- **Préparation des données** — index.js associe les réseaux aux icônes, formate les dates et prépare les indicateurs de sections optionnelles. Il choisit aussi une image explicite ou Gravatar. Cette logique adapte les données au modèle.
-- **Modèle et styles** — resume.template contient la structure HTML; style.css et print.css distinguent écran et impression. La transformation des données et la mise en page peuvent être examinées séparément.
-
-## Architecture
-
-Composants et connexions vérifiés dans le dépôt.
-
-- CV JSON → Préparation dans render
-- Préparation dans render → Modèle Mustache
-- Modèle Mustache → HTML et styles écran ou impression
-
-```mermaid
-flowchart LR
-  n0["CV JSON"]
-  n1["Préparation dans render"]
-  n2["Modèle Mustache"]
-  n3["HTML et styles écran ou impression"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-```
-
-**Un parcours dans le code:** Suivez startDate vers les champs de mois et d’année. Le moteur modifie l’objet fourni; un appelant qui le réutilise doit tenir compte des données de présentation ajoutées.
-
-## Limites et points à vérifier
-
-Les anciennes dépendances et les champs attendus demandent une vérification. Un JSON valide ne garantit pas une mise en page imprimée correcte.
-
-## Fichiers à lire
-
-- [index.js](https://github.com/antoinebou12/jsonresume-theme-kendall/blob/master/index.js)
-- [resume.template](https://github.com/antoinebou12/jsonresume-theme-kendall/blob/master/resume.template)
-- [print.css](https://github.com/antoinebou12/jsonresume-theme-kendall/blob/master/print.css)
+Les noms de mois et des mots comme « Present » sont seulement en anglais. Le thème vise la version 1.0.0 du format de CV, et il n'y a aucun test.
 
 

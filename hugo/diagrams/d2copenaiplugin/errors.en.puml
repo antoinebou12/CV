@@ -1,0 +1,17 @@
+start
+:Request arrives;
+if (Known language, code 1 to 100,000 characters?) then (no)
+  :Answer 422;
+  stop
+endif
+if (UML-MCP address set?) then (yes)
+  :Ask UML-MCP, 30 seconds at most;
+else (no)
+  :Call the renderer directly;
+endif
+if (Got a diagram link?) then (yes)
+  :Answer url, content, playground;
+else (no)
+  :Answer 502, no silent retry elsewhere;
+endif
+stop

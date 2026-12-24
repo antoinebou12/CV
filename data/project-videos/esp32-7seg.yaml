@@ -1,0 +1,31 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+image: images/featured.png
+en:
+  tagline: A countdown timer you control over Wi-Fi
+  goal:
+    - "You're timing a talk, and the phone on the table goes dark just when everyone wants to know the time left."
+    - "This project puts the countdown on a seven-segment display and keeps the controls in your hand."
+  parts: [Browser or Android app, Your Wi-Fi, ESP32 board, Seven-segment display]
+  how:
+    - "You press start in a web page or in the Android app, and the request travels over your Wi-Fi."
+    - "A small ESP32 board receives it, runs the timer and lights up the digits."
+  uses:
+    - { label: Run a countdown, say: "Set five minutes, press start, and pause when someone asks a question." }
+    - { label: Use the stopwatch, say: "Count up instead, to find out how long something really takes." }
+    - { label: Show your own digits, say: "Send any minutes and seconds, and the display shows them right away." }
+  close: "The wiring is up to you. For the Wi-Fi password, the board opens its own little network the first time and asks you."
+fr:
+  tagline: Une minuterie qui se pilote par Wi-Fi
+  goal:
+    - "Vous chronométrez un exposé, et l'écran du cellulaire s'éteint juste quand tout le monde veut savoir le temps qui reste."
+    - "Ce projet met le compte à rebours sur un afficheur à sept segments et vous laisse les commandes en main."
+  parts: [Navigateur ou appli Android, Votre Wi-Fi, Carte ESP32, Afficheur sept segments]
+  how:
+    - "Vous appuyez sur départ dans une page web ou dans l'application Android, et la demande passe par votre Wi-Fi."
+    - "Une petite carte ESP32 la reçoit, fait tourner la minuterie et allume les chiffres."
+  uses:
+    - { label: Lancer une minuterie, say: "Réglez cinq minutes, lancez le décompte et mettez-le en pause pendant une question." }
+    - { label: Prendre le chrono, say: "Comptez vers le haut, pour savoir combien de temps ça prend vraiment." }
+    - { label: Afficher ses chiffres, say: "Envoyez des minutes et des secondes, et l'afficheur les montre aussitôt." }
+  close: "Le câblage, c'est votre affaire. Pour recevoir le mot de passe du Wi-Fi, la carte ouvre d'abord son propre petit réseau."

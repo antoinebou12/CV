@@ -1,126 +1,181 @@
 ---
-title: "Salary : explorer les guides salariaux et les données de salaires au Canada"
+title: "Salary : comparer la paie canadienne à partir des guides salariaux"
 date: 2026-11-05T12:00:00-05:00
-description: "Salary extrait des guides salariaux canadiens en PDF et les salaires du Guichet-Emplois avec Python, puis compare la paie par poste, province et région."
-lastmod: 2026-11-06T00:30:00-05:00
+lastmod: 2026-12-23
+description: "Des scripts et carnets Python qui extraient les tableaux des guides salariaux canadiens en PDF et comparent les postes par région et niveau."
 translationKey: repository-note-salary
 repository_note: "Salary"
+docs: true
+mermaid: true
 ---
 
-# Salary
+## Pourquoi ce projet
 
-<div class="repo-status-row"><span class="repo-badge kind">Analyse de données</span><span class="repo-badge api">API</span><span class="repo-badge docker">Docker</span></div>
+« Combien gagne un architecte infonuagique à Montréal ? » La réponse se trouve souvent dans un guide salarial : un long PDF où une firme de recrutement imprime, pour chaque région, un tableau de postes et de fourchettes. On peut lire un tableau. On ne peut pas le trier, le filtrer ni mettre deux régions côte à côte.
 
-<div class="repo-tech-badges"><span class="tag tool">Python</span><span class="tag tool">pandas</span><span class="tag tool">Polars</span><span class="tag tool">PyPDF2</span><span class="tag tool">Jupyter</span><span class="tag tool">FastAPI</span><span class="tag tool">BeautifulSoup</span><span class="tag tool">pre-commit</span></div>
+Salary est un projet de données d'[AlgoÉTS](https://github.com/AlgoETS), le club étudiant de trading algorithmique de l'ÉTS, que j'ai dirigé. Une autre personne, mrBlackHat777, y a aussi des commits. Il transforme des guides en PDF et des tableaux de salaires fédéraux (CSV) en tableaux de données, puis compare les postes entre provinces, régions et niveaux d'expérience. Le README annonce un but de plus, un modèle qui prédit le salaire selon la région, l'expérience et la scolarité. Ce modèle n'est pas encore dans le dépôt.
 
-Salary est un projet de données d’AlgoÉTS sur la rémunération au Canada. Il transforme des guides salariaux de firmes de recrutement (PDF) et des tableaux de salaires fédéraux (CSV) en tableaux de données, puis compare les postes entre provinces, régions et niveaux d’expérience. Il sert à voir, par exemple, comment un architecte infonuagique est payé d’une région à l’autre, et intéressera aussi ceux qui veulent extraire des tableaux de rapports PDF.
+{{< usecases >}}
 
-## Aperçu {#overview}
+## Lire une fourchette : un petit exemple
 
-L’extraction des PDF repose sur un script par édition de guide. `src/pdf_salary_scraper_2023_1.py` et `src/pdf_salary_scraper_2024_1.py` lisent un guide de `data/pdf/` avec PyPDF2, suivent la province et la région courantes à partir de listes de noms fixes, séparent chaque ligne en un titre de poste et trois fourchettes (junior, intermédiaire et senior) et enregistrent le résultat en pickle dans `data/pickle/`. `src/pdf.py` est un essai antérieur avec PyMuPDF qui étiquette le texte selon la taille de police pour repérer les titres.
+Un guide donne une fourchette par niveau. Pour comparer deux lignes, on prend le milieu. Voici les chiffres du guide 2023 pour un architecte infonuagique à Montréal, en milliers de dollars par an :
 
-`src/wages_in_time.py` charge les fichiers du Guichet-Emplois `data/csv/wage_2012.csv` à `wage_2022.csv` avec Polars, harmonise les noms de colonnes d’une année à l’autre, met la table combinée en cache dans `data/pickle/wages.pkl` et affiche les postes les mieux payés par année ainsi que les postes d’ingénierie les mieux payés par province. `src/stackoverflow_scraper.py` récupère le tableau des salaires du sondage Stack Overflow 2022.
+| Niveau | Fourchette imprimée | Milieu |
+| --- | --- | --- |
+| Débutant | 99,1 à 125,0 | (99,1 + 125,0) / 2 = 112,05 |
+| Intermédiaire | 112,2 à 143,1 | 127,65 |
+| Senior | 127,6 à 160,0 | 143,8 |
 
-L’analyse se fait dans `sandbox/salary_exploration_2023.ipynb` et `sandbox/salary_exploration_2024.ipynb`, avec des versions des mêmes fonctions dans `src/analyse.py` : séparer les fourchettes, calculer les moyennes par niveau, classer les postes, filtrer l’ingénierie et le Québec, comparer un poste entre régions et provinces et trouver les postes aux plus grands écarts régionaux. `api/app.py` expose les pickles 2023 et 2024 en JSON avec FastAPI, et `web/` contient deux pages HTML statiques.
+Senior divisé par débutant donne 143,8 / 112,05, environ 1,28 : un milieu senior supérieur d'environ 28 % au milieu débutant. La *médiane* fait l'étape suivante. Elle trie de nombreux milieux et prend celui du centre, de sorte qu'une valeur bizarre ne la déplace pas beaucoup.
 
-## Résultats du guide 2023 {#results}
+## Ce qui marche aujourd'hui
 
-Le dépôt conserve le texte brut du guide 2023 (le README cite Randstad comme source) dans `sandbox/output/output.txt` : une ligne par cellule de tableau, marquée du niveau de titre d’où elle vient. Relire ce fichier en gardant les en-têtes de tableau, au lieu de supposer que chaque ligne est débutant / intermédiaire / senior, donne les chiffres ci-dessous. Tous les montants sont ceux du guide, en milliers de dollars par an, et chaque chiffre est la médiane des milieux de fourchette (pour « 75.0 - 90.0 », le milieu vaut 82,5). L’article associé, [Ce que dit un guide salarial canadien quand on lit bien ses tableaux]({{< ref "/posts/salary-guide-2023-results/index.md" >}}), raconte la même analyse avec plus de contexte.
+| Élément | Rôle | État |
+| --- | --- | --- |
+| Scripts d'extraction 2023 et 2024 | Lisent un guide avec PyPDF2, suivent province et région, enregistrent un pickle | Produisent des fichiers, avec des erreurs d'analyse (plus bas) |
+| `src/pdf.py` | Essai antérieur avec PyMuPDF qui étiquette le texte par taille de police | Essai |
+| `src/wages_in_time.py` | Réunit les fichiers de salaires 2012 à 2022 du Guichet-Emplois | Écrit pour une ancienne version de Polars |
+| `src/stackoverflow_scraper.py` | Lit le tableau des salaires du sondage Stack Overflow 2022 | Petit et à part |
+| Carnets de `sandbox/` | Classent les postes, filtrent l'ingénierie et le Québec, comparent les régions | Sorties enregistrées |
+| `api/app.py` | Sert les données 2023 et 2024 en JSON | Deux routes |
+| Modèle de prédiction | Le but du README | Pas écrit |
 
-**Ce que contient le fichier.**
+## D'une page PDF à un tableau
+
+{{< sequence title="Extraire le guide 2023" >}}
+actors: Vous | Script | Guide PDF | Fichier pickle
+Vous -> Script: Lancez l'extraction 2023
+Script -> Guide PDF: Extrait le texte page par page
+Guide PDF --> Script: Des lignes de texte en minuscules
+Script -> Script: Retient la province et la région vues
+Script -> Script: Sépare chaque ligne en poste et nombres
+Script -> Fichier pickle: Enregistre une ligne par poste
+Vous -> Fichier pickle: Ouvrez-le dans un carnet
+Fichier pickle --> Vous: Des données à trier et comparer
+{{< /sequence >}}
+
+## Comment c'est construit
+
+Il n'y a pas de programme central. Chaque script lit des fichiers de `data/`, écrit un pickle (un objet Python sauvegardé), et les carnets comme l'API lisent ces pickles.
+
+{{< diagram "architecture" "Les fichiers pickle sont le point de rencontre : les scripts les écrivent, les carnets et l'API les lisent." >}}
+
+## Découper une ligne de texte
+
+Le texte d'un PDF n'a pas de cellules. Une rangée arrive comme une seule chaîne, par exemple `administrative assistant43.6 - 56.449.9 - 61.355.2 - 66.7`. Ce code la redécoupe en un poste et trois fourchettes.
+
+{{< walk lang="python" file="src/pdf_salary_scraper_2023_1.py" url="https://github.com/AlgoETS/Salary/blob/40b10f4d6a2a6670400b960c2476d9b7e494eaa1/src/pdf_salary_scraper_2023_1.py#L54-L81" >}}
+regex = r"^(\D+)(.*)$"
+
+# Extract job title
+match = re.match(regex, line)
+job_title = match.group(1).strip()
+
+# Split remaining numbers
+numbers = match[2]
+
+# 14.25 - 18.0 16.0 - 21.0 18.0 -21.0
+pattern = r'(\d+\.\d+)\s*-\s*(\d+\.\d+)'
+
+# Find all matches of the pattern in the line
+numbers = re.findall(pattern, numbers)
+
+if len(numbers) == 3:
+    entry_range = numbers[0][0] + "-" + numbers[1][1]
+    mid_range = numbers[1][0] + "-" + numbers[1][1]
+    senior_range = numbers[2][0] + "-" + numbers[2][1]
+elif (len(numbers) == 4):
+    continue
+#print(f"job: {job_title}, entry: {entry_range}, mid: {mid_range}, senior: {senior_range}")
+data['job'].append(job_title)
+data['entry'].append(entry_range)
+data['mid'].append(mid_range.strip())
+data['senior'].append(senior_range.strip())
+data['province'].append(current_province)
+data['region'].append(current_region)
+===
+1 | Le motif coupe au premier chiffre : les lettres à gauche, les nombres à droite.
+4-5 | La partie gauche est le titre du poste.
+8 | La partie droite est tout ce qui suit.
+11 | Une fourchette, ce sont deux nombres décimaux autour d'un tiret, avec ou sans espaces.
+14 | Toutes les fourchettes de la ligne, dans l'ordre.
+16-19 | Trois fourchettes : débutant, intermédiaire et senior. La ligne 17 est fautive : elle termine la première avec le maximum de la deuxième.
+20-21 | Les lignes à quatre fourchettes sont sautées.
+23-28 | Ajoute la rangée. Avec moins de trois fourchettes, les valeurs de la ligne précédente resservent.
+{{< /walk >}}
+
+La ligne 17 a des conséquences. Pour l'architecte infonuagique de Montréal, la fourchette débutant devient 99,1 à 143,1. Son milieu vaut 121,1 au lieu de 112,05 : toute analyse du salaire débutant tirée de ce fichier lit trop haut.
+
+## Ce que montre une seconde lecture du guide 2023
+
+Le dépôt garde aussi le texte brut du guide 2023, que le README attribue à Randstad, dans `sandbox/output/output.txt`. Le relire en conservant les en-têtes, au lieu de supposer que chaque rangée est débutant, intermédiaire et senior, donne des chiffres plus propres. L'article [Ce que dit un guide salarial canadien quand on lit bien ses tableaux]({{< ref "/posts/salary-guide-2023-results/index.fr.md" >}}) raconte cette analyse avec plus de contexte. Les montants sont en milliers de dollars par an, en médianes des milieux de fourchette.
 
 | Décompte | Lignes |
 | --- | --- |
-| Lignes avec des fourchettes de salaire | 19 387 |
-| Dans des tableaux débutant / intermédiaire / senior | 17 915 |
-| Dans des tableaux par années d’expérience (1, 3, 5, 10 ans) | 760 |
-| Dans des tableaux par chiffre d’affaires (10 M$, 100 M$, 1 000 M$) | 677 |
-| Doublons exacts (même emploi, région et province) | 3 607 |
-| Fourchettes cassées (haut au-delà de trois fois le bas, ou sous le bas) | 3 |
-| Lignes emploi-région propres restantes | 14 305 |
+| Lignes avec des fourchettes | 19 387 |
+| Dans des tableaux débutant, intermédiaire et senior | 17 915 |
+| Dans des tableaux par années d'expérience | 760 |
+| Dans des tableaux par chiffre d'affaires | 677 |
+| Doublons exacts (même poste, région et province) | 3 607 |
+| Fourchettes cassées | 3 |
+| Lignes poste et région propres restantes | 14 305 |
 
-Les 1 437 lignes des tableaux par expérience et par chiffre d’affaires concernent la finance et les RH. Les scripts d’extraction les lisent comme débutant, intermédiaire et senior : c’est ainsi qu’un chef de la direction financière d’une entreprise de 1 000 M$ de chiffre d’affaires (594,1 k$ en haut de fourchette) devient un salaire « senior » dans les carnets. Parmi les lignes propres, les 1 242 de la famille soutien industriel sont des taux horaires (19,8 $, 22,3 $ et 24,9 $ de l’heure selon le niveau) ; elles sont donc séparées des 13 063 lignes annuelles, qui couvrent 371 emplois dans 57 régions.
+Au moins 35 lignes n'entrent dans aucun de ces trois types de tableaux. Les 1 437 lignes des tableaux par expérience et par chiffre d'affaires concernent la finance et les RH. Lues comme débutant, intermédiaire et senior, elles transforment un chef des finances d'une très grande entreprise (594,1 k$ en haut) en salaire « senior ». Parmi les lignes propres, 1 242 sont des taux horaires ; elles sont donc séparées des 13 063 lignes annuelles, qui couvrent 371 postes dans 57 régions.
 
-**Niveaux.** Le milieu médian vaut 66,2 k$ au niveau débutant, 75,9 k$ au niveau intermédiaire et 86,8 k$ au niveau senior. Le pas entre niveaux est très régulier : pour l’emploi médian, le salaire senior vaut 1,30 fois le salaire débutant, et 80 % des lignes se situent entre 1,22 et 1,36.
+Le milieu médian vaut 66,2 k$ au niveau débutant, 75,9 k$ au niveau intermédiaire et 86,8 k$ au niveau senior. Pour le poste médian, le salaire senior vaut 1,30 fois le salaire débutant.
 
-![Diagramme en barres horizontales du salaire intermédiaire médian par famille d’emplois : technologies 97,2 k$, ingénierie 81,8 k$, marketing 81,7 k$, ressources humaines 76,5 k$, fabrication 75,3 k$, ventes 64,7 k$, santé 57,0 k$, soutien administratif 54,8 k$, expérience client 54,8 k$](images/pay-by-job-family-fr.svg "Salaire intermédiaire médian par famille d’emplois dans le guide 2023. Les emplois technos se situent environ 15 k$ au-dessus de l’ingénierie et du marketing.")
+![Diagramme en barres horizontales du salaire intermédiaire médian par famille d'emplois : technologies 97,2 k$, ingénierie 81,8 k$, marketing 81,7 k$, ressources humaines 76,5 k$, fabrication 75,3 k$, ventes 64,7 k$, santé 57,0 k$, soutien administratif 54,8 k$, expérience client 54,8 k$](images/pay-by-job-family-fr.svg "Salaire intermédiaire médian par famille d'emplois dans le guide 2023.")
 
-**Provinces.** L’Alberta a le milieu intermédiaire médian le plus élevé (85,2 k$), suivie de la Colombie-Britannique (81,8 k$) et de la Saskatchewan (78,4 k$) ; le Québec (71,4 k$) et l’Île-du-Prince-Édouard (70,3 k$) ferment la marche. Ces médianes mélangent les emplois que chaque région liste, et le Québec compte à lui seul 16 régions, la plupart hors de Montréal : l’écart vient donc en partie des emplois et des lieux comptés, pas seulement du salaire pour un même emploi.
+![Diagramme en barres horizontales du salaire intermédiaire médian par province, de l'Alberta à 85,2 k$ à l'Île-du-Prince-Édouard à 70,3 k$](images/pay-by-province-fr.svg "Par province. Les postes listés varient d'une province à l'autre : comparez un même poste avant de conclure.")
 
-![Diagramme en barres horizontales du salaire intermédiaire médian par province, de l’Alberta à 85,2 k$ à l’Île-du-Prince-Édouard à 70,3 k$](images/pay-by-province-fr.svg "Salaire intermédiaire médian par province. Les emplois listés varient d’une province à l’autre : comparez un même emploi d’une ville à l’autre avant de conclure.")
+Comparer un même poste d'une ville à l'autre retire ce mélange. Un développeur full stack intermédiaire est à 112,4 k$ à Montréal, 120,2 k$ dans le Grand Toronto, 115,1 k$ dans le Grand Vancouver et 111,7 k$ à Calgary. Un analyste de centre d'assistance intermédiaire est à 61,6 k$ à Montréal contre 78,7 k$ dans le Grand Toronto.
 
-**Un même emploi, quatre villes.** Comparer un seul emploi entre régions retire l’effet de composition. Pour les développeurs et les architectes, les quatre métropoles sont à moins d’environ 10 % les unes des autres : un développeur full stack intermédiaire est à 112,4 k$ à Montréal, 120,2 k$ dans le Grand Toronto, 115,1 k$ dans le Grand Vancouver et 111,7 k$ à Calgary, et le poste DevOps (développement) est le mieux payé à Montréal, à 110,0 k$. L’exception est le soutien : un analyste de centre d’assistance intermédiaire est à 61,6 k$ à Montréal contre 78,7 k$ dans le Grand Toronto.
+![Diagramme en barres groupées du salaire intermédiaire de sept postes technos à Montréal, dans le Grand Toronto, le Grand Vancouver et à Calgary](images/tech-pay-by-city-fr.svg "Sept postes technos dans quatre métropoles. La paie des développeurs est proche d'une ville à l'autre ; celle du soutien, non.")
 
-![Diagramme en barres groupées du salaire intermédiaire de sept emplois technos à Montréal, dans le Grand Toronto, le Grand Vancouver et à Calgary](images/tech-pay-by-city-fr.svg "Milieux intermédiaires de sept emplois technos dans quatre métropoles. Les salaires des développeurs sont proches d’une ville à l’autre ; ceux du soutien, non.")
+Parmi les postes listés dans au moins 25 régions, les médianes intermédiaires les plus hautes sont directeur des opérations (190,4 k$), directeur du commerce électronique (159,7 k$) et directeur de construction (153,6 k$). En technologie, le directeur des TI mène (151,8 k$), suivi du responsable technique (143,1 k$).
 
-**Emplois les mieux payés.** Parmi les emplois listés dans au moins 25 régions, les milieux intermédiaires médians les plus élevés sont directeur des opérations (190,4 k$), directeur du commerce électronique (159,7 k$), directeur de construction (153,6 k$), directeur de fabrication (153,3 k$) et directeur de l’approvisionnement (152,3 k$). Côté technologies, viennent en tête directeur des TI (151,8 k$), responsable technique (143,1 k$) et architecte d’applications (132,2 k$).
+## Un piège dans le carnet de comparaison
 
-**Ce que montre plutôt le carnet de comparaison.** `sandbox/compare_2023_to_2024.ipynb` compare directement les fichiers pickle 2023 et 2024. Son graphique des salaires maximums place « receptionist (bilingual) » à 713 k$, la ligne cassée du comté de Simcoe, et affiche les mêmes 713 k$ pour 2024, parce que les listes de minimums et de maximums 2024 lisent leur valeur senior dans `df_sorted_2023`. Dans le pickle 2024, `entry_max` a exactement la même moyenne (94,67) et le même écart-type que `mid_max`, signe d’une fourchette débutant assemblée avec les mauvais nombres. Le guide 2024 est aussi en français (`ingénieur·e chimiste`) alors que celui de 2023 est en anglais : on ne peut pas apparier les emplois des deux années par leur titre.
+`sandbox/compare_2023_to_2024.ipynb` affiche 713 k$ comme salaire maximal de « receptionist (bilingual) » pour les deux années. La valeur 2023 vient d'une ligne cassée. Celle de 2024 apparaît parce que les listes 2024 du carnet lisent leur valeur senior dans le tableau 2023. De plus, le guide 2024 est en français et celui de 2023 en anglais : les titres de postes ne s'apparient pas.
 
-![Graphique en barres du carnet, salaires maximums 2023 et 2024, avec 713 k$ pour les deux années au niveau senior](images/notebook-max-salaries.png "Le graphique enregistré dans le carnet : les deux barres senior montrent la valeur aberrante de 713 k$, celle de 2024 à cause d’un copier-coller du tableau 2023.")
+![Graphique en barres du carnet, salaires maximums 2023 et 2024, avec 713 k$ pour les deux années au niveau senior](images/notebook-max-salaries.png "Les deux barres senior montrent la même valeur aberrante, celle de 2024 à cause d'un copier-coller.")
 
-## Démarrage {#installation}
+Un graphique ne vaut que l'analyse de texte qui l'alimente. Une valeur pareille est une raison d'ouvrir le PDF.
 
-Le README donne ces étapes :
+## Le lancer
+
+Ces étapes viennent du dépôt. Je ne les ai pas relancées pour cette page. Partez de la racine, car les scripts utilisent des chemins comme `data/pdf/2023_salary_guide.pdf`.
 
 ```bash
 pip install -r requirements.txt
-python src/pdf.py
+python src/pdf_salary_scraper_2023_1.py
 jupyter notebook
 ```
 
-Lancez les scripts d’extraction depuis la racine du dépôt, car ils utilisent des chemins comme `data/pdf/2023_salary_guide.pdf` :
-
-```bash
-python src/pdf_salary_scraper_2023_1.py
-python src/wages_in_time.py
-```
-
-`api/setup.md` décrit le déploiement de l’API avec Docker et Vercel ; en local, on peut la démarrer avec uvicorn depuis le répertoire `api/` :
+Il manque à `requirements.txt` PyMuPDF, Polars et BeautifulSoup, que certains scripts importent. Le README nomme aussi deux scripts qui n'existent pas sous ces noms. Pour l'API :
 
 ```bash
 cd api
 uvicorn app:app --reload
 ```
 
-## Guide du dépôt {#reader-guide}
+Démarrez-la depuis `api/` : elle lit les pickles par `../data`. Les fichiers Docker et Vercel ne concordent pas avec cette arborescence (le Dockerfile appelle `unicorn`, Compose publie un autre port) ; prévoyez de les corriger avant d'héberger.
 
-- `src/pdf_salary_scraper_2023_1.py` et `src/pdf_salary_scraper_2024_1.py` extraient les guides 2023 et 2024 (le README indique Randstad comme source) ; les scripts `_2` et `generic_wip` en sont des variantes sous forme de fonctions.
-- `src/wages_in_time.py` combine les tableaux de salaires 2012 à 2022 du Guichet-Emplois.
-- `src/stackoverflow_scraper.py` récupère le tableau des salaires du sondage Stack Overflow.
-- `src/analyse.py` et `src/utils.py` regroupent les fonctions d’analyse et de pickle ; `src/__init__.py` liste provinces et régions.
-- `sandbox/` contient les carnets d’exploration 2023 et 2024 et une comparaison 2023-2024.
-- `data/pdf/`, `data/csv/`, `data/pickle/` et `data/geo/` contiennent les guides de plusieurs firmes de recrutement, les tableaux de salaires, les pickles extraits et des fichiers de formes des provinces ; `data/csv/README.md` décrit les colonnes des salaires.
-- `api/` contient l’application FastAPI, le Dockerfile, le fichier Compose et les notes de déploiement.
-- `web/index.html` présente des résultats 2023 en texte statique ; `web/job_search.html` est une maquette de formulaire de recherche.
+## Les accès nécessaires
 
-## Fonctionnalités {#features}
+| Il utilise | Pour | À surveiller |
+| --- | --- | --- |
+| Des fichiers locaux de `data/` | Guides, tableaux, résultats | Le dépôt est volumineux |
+| Des fichiers pickle | Partager les données entre étapes | Charger un pickle peut exécuter du code. Ne chargez que des fichiers sûrs ou produits par vous |
+| Le réseau | L'extraction Stack Overflow | Une page publique |
+| Un port HTTP | L'API | Aucune connexion demandée, et tout site peut l'appeler (CORS ouvert) |
 
-- extraire poste, province, région et fourchettes junior, intermédiaire et senior des guides salariaux en PDF ;
-- réunir onze années de tableaux de salaires du Guichet-Emplois dans un seul tableau Polars ;
-- classer les postes selon le salaire maximal, au total, par année, par province et pour l’ingénierie ;
-- comparer un poste entre régions et provinces et trouver les plus grands écarts régionaux ;
-- récupérer les salaires du sondage Stack Overflow ;
-- servir les guides 2023 et 2024 extraits en JSON avec FastAPI.
+Les guides salariaux appartiennent aux firmes qui les publient. Lisez leurs conditions avant de réutiliser leurs tableaux.
 
-## Limites {#limits}
+## Où regarder dans le code
 
-- Le README annonce un modèle de prédiction des salaires selon la région, l’expérience et la scolarité ; le dépôt contient du code d’extraction et d’exploration, mais aucun modèle.
-- Les commandes du README nomment `src/pdf_salary_scraper.py` et un `stackoverflow_scraper.py` à la racine, qui n’existent pas sous ces noms.
-- `requirements.txt` omet PyMuPDF, Polars et BeautifulSoup, que les scripts importent ; `src/wages_in_time.py` utilise une ancienne API de Polars.
-- La province et la région viennent du premier nom d’une liste fixe trouvé n’importe où sur la page, la fourchette junior joint le bas de la première paire au haut de la deuxième, et les lignes à quatre fourchettes sont ignorées. Le README et `web/index.html` donnent une réceptionniste bilingue à 713 000 $ comme salaire le plus élevé de 2023, signe d’erreurs d’extraction.
-- `src/wages_in_time.py` annualise les salaires horaires avec 40 × 45 heures dans une fonction et 45 × 45 dans une autre, et signale les fichiers 2017 et 2018 comme mal formatés.
-- Les fichiers de déploiement se contredisent : `vercel.json` construit un `app.py` à la racine alors que l’application est `api/app.py`, le Dockerfile lance `unicorn` sur le port 8000 alors que Compose publie le port 5000, et l’API lit les pickles par des chemins relatifs `../data`.
-- `src/test.py` importe des fonctions qui n’existent pas, et `setup.py` pointe encore vers un répertoire de paquet `code` avec une description héritée d’un gabarit.
-
-## Sources {#sources}
-
-- [Dépôt GitHub](https://github.com/AlgoETS/Salary)
-- [README](https://github.com/AlgoETS/Salary/blob/main/README.md)
-- [`src/pdf_salary_scraper_2024_1.py`](https://github.com/AlgoETS/Salary/blob/main/src/pdf_salary_scraper_2024_1.py)
-- [`src/wages_in_time.py`](https://github.com/AlgoETS/Salary/blob/main/src/wages_in_time.py)
-- [`sandbox/salary_exploration_2023.ipynb`](https://github.com/AlgoETS/Salary/blob/main/sandbox/salary_exploration_2023.ipynb)
-- [`sandbox/compare_2023_to_2024.ipynb`](https://github.com/AlgoETS/Salary/blob/main/sandbox/compare_2023_to_2024.ipynb)
-- [`sandbox/output/output.txt`](https://github.com/AlgoETS/Salary/blob/main/sandbox/output/output.txt)
-- [`api/app.py`](https://github.com/AlgoETS/Salary/blob/main/api/app.py)
-- [`data/csv/README.md`](https://github.com/AlgoETS/Salary/blob/main/data/csv/README.md)
+- [`src/pdf_salary_scraper_2024_1.py`](https://github.com/AlgoETS/Salary/blob/main/src/pdf_salary_scraper_2024_1.py) : l'extraction 2024.
+- [`src/wages_in_time.py`](https://github.com/AlgoETS/Salary/blob/main/src/wages_in_time.py) : les salaires dans le temps. Il annualise un taux horaire avec 40 × 45 heures dans une fonction et 45 × 45 dans une autre.
+- [`src/analyse.py`](https://github.com/AlgoETS/Salary/blob/main/src/analyse.py) : classements et comparaisons.
+- [`data/csv/README.md`](https://github.com/AlgoETS/Salary/blob/main/data/csv/README.md) : les colonnes des salaires.

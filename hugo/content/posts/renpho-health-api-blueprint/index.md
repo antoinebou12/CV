@@ -1,238 +1,97 @@
 ---
-post_kind: article
-project_docs: hass-renpho
-story_kind: introduction
-title: "Renpho scale, Home Assistant, reverse-engineering the API, and a weight forecast"
-date: 2021-10-10T10:00:00-04:00
-lastmod: 2026-11-05T12:00:00-05:00
-description: "Forking hass_renpho for Home Assistant — old Renpho app API, APKLeaks, Lovelace dashboards, proxy quirks, a pandas + LSTM notebook that forecasts weight from the export, and habits that keep bio-impedance useful."
+title: "Getting my bathroom scale into Home Assistant"
+date: 2023-09-14T12:00:00-04:00
+lastmod: 2026-12-24T09:00:00-05:00
+description: "I took over a dormant Home Assistant integration for Renpho scales, dug through the app's API, and built a weight forecast that was wrong."
 translationKey: renpho-health-api-blueprint
+project_docs: hass-renpho
+post_kind: article
+topic: platform
 tags:
-  - Health
+  - Home Assistant
   - API
   - Reverse Engineering
-  - Home Assistant
-  - Home Automation
+  - Health
 images:
-  - images/featured.jpeg
+  - images/lovelace-dashboard.jpeg
+image_alt: "Home Assistant dashboard with weight, body fat, muscle and water readings from a Renpho scale"
+show_hero: false
 ---
 
-I wanted scale readings in **Home Assistant** next to the rest of my apartment automations — not another siloed health app. That turned into maintaining **[hass_renpho](https://github.com/antoinebou12/hass_renpho)** (a fork of the quiet community integration), running **APKLeaks** on the Android client, a Lovelace board I still open when training or sleep changes, and a notebook that tries to forecast weight from the exported history.
+My bathroom scale measures much more than weight, and all of it was locked in a phone app. I wanted those readings in Home Assistant, next to the rest of my apartment. Getting them there meant adopting an integration nobody was working on, reading what an Android app says to its server, and finally trying to predict my own weight, badly.
 
 <!--more-->
 
-## Why not only the Renpho app
+## Someone had already opened the door
 
-A **Renpho** scale with bio-impedance spits out more than weight — BMI, BMR, body age, fat and muscle estimates, water, protein, visceral-fat indices, and a pile of resistance fields per limb if you pull the full payload. Useful only if the numbers live where you already look: history graphs, automations, and the same **[homelab]({{< ref "/posts/home-networking-evolution/index.md" >}})** mindset as everything else self-hosted at home.
+A Renpho scale sends a small current through your body and estimates body fat, muscle and water from the resistance. The numbers go to Renpho's servers, and there is no public documentation for getting them back.
 
-## Inspiration (without the cult)
+{{< diagram "article-path" "The path of one reading. It leaves the apartment and comes back, because the integration talks to Renpho's servers and never to the scale." >}}
 
-Personal tracking, for me, started around the same time people were talking about Bryan Johnson’s **“Blueprint”** push for self-quantification. I am not selling a protocol — the point was simpler: **trends over time**, same conditions, don’t panic on one morning spike. The photo below is mood board energy, not medical advice.
+Neil Allen had solved the hard part. [The first of two posts](https://neilgaryallen.dev/blog/reverse-engineering-the-renpho-app) explains how to run the app in an Android emulator, watch its encrypted traffic through a proxy, and replay the login. [The second](https://neilgaryallen.dev/blog/renpho-to-home-assistant) turns that into a Home Assistant component.
 
-![Self-quantification mood board — inspiration for tracking habits, not a product endorsement](./images/blueprint.jpg)
+By September 2023 the project had gone quiet, and I needed more values than it exposed. I forked it as [hass_renpho](https://github.com/antoinebou12/hass_renpho) and added most of the missing ones within ten days, while keeping in touch with the original maintainer.
 
-## Where hass_renpho came from
+## Reading what the app says
 
-Neil Allen’s write-ups — [reverse-engineering the Renpho app](https://neilgaryallen.dev/blog/reverse-engineering-the-renpho-app) and [Renpho → Home Assistant](https://neilgaryallen.dev/blog/renpho-to-home-assistant) — did the hard thinking first. The community repo **[neilzilla/hass-renpho](https://github.com/neilzilla/hass-renpho)** wrapped that into a Home Assistant custom component.
+An app like this one asks its server for data through an API: a set of web addresses, and rules for what to send and what comes back. When the maker does not document it, the app itself is the best clue.
 
-When activity slowed and I needed more entities exposed, I forked to **[antoinebou12/hass_renpho](https://github.com/antoinebou12/hass_renpho)**. The README is honest about constraints:
-
-> This integration targets the **older Renpho app** cloud API. Newer app versions may not work; treat it as a hobby integration, not a supported product.
-
-There is a small **API explorer** at [hass-renpho.vercel.app/docs](https://hass-renpho.vercel.app/docs) if you want to poke the JSON with your own credentials before touching HA.
-
-### What the fork actually does
-
-- Logs into Renpho’s cloud (`renpho.qnclouds.com`) with email/password (same as the phone app).
-- Polls on a **`refresh`** interval you set in YAML or the UI.
-- Exposes **sensors** for weight, composition, metabolic estimates, device metadata, and optional girth/goals when the account has them.
-- Optional **`proxy`** URL when your home IP is throttled or blocked but the app works on cellular data.
-
-I kept talking with the original maintainer when it made sense — share payload shapes, avoid duplicate fixes, keep one integration useful for anyone else with a scale in the closet.
-
-## Install path I used
-
-1. **[HACS](https://hacs.xyz/)** on Home Assistant (or copy `custom_components/renpho` from the repo).
-2. Drop credentials in **`configuration.yaml`** (legacy platform style in my fork):
-
-```yaml
-renpho:
-  email: you@example.com
-  password: !secret renpho_password
-  refresh: 600  # seconds between polls — logging in here can log you out of the app
-  # proxy: http://127.0.0.1:8080  # optional — only this integration’s traffic
-
-sensor:
-  - platform: renpho
-```
-
-3. Restart HA, confirm entities appear, then build Lovelace.
-
-**Heads-up:** polling logs you into the cloud API; Renpho may kick your phone session. I picked a **600s** refresh so I was not hammering login on every automation tick.
-
-## Metrics the integration surfaces
-
-The fork documents dozens of fields. In practice I watch a smaller set in Lovelace; the rest are there if you automate or debug.
-
-| Group | Examples | Units |
-|-------|----------|-------|
-| **Core** | weight, BMI, body fat, water, muscle, bone | kg, % |
-| **Shape** | waistline, hip, stature | cm |
-| **Metabolic** | BMR, protein | kcal/day, % |
-| **Age** | body age | years |
-| **Visceral / subcutaneous** | visfat, subfat | level, % |
-| **Device** | scale name, MAC, model, timezone | strings |
-| **Bio-impedance raw** | resistance per limb (20 kHz / 100 kHz style fields) | ohms |
-
-Full tables live in the **[repo README](https://github.com/antoinebou12/hass_renpho#supported-metrics)** — handy when APKLeaks shows a new key and you need a matching sensor.
-
-The raw measurement records behind those sensors carry more than the table. Each weigh-in in my export has segment fields (`bodyfat_*` and `sinew_*` for each arm, each leg and the trunk), separate `left_weight` / `right_weight`, two sets of per-segment resistances named `resistance20_*` and `resistance100_*`, plus `heart_rate`, `cardiac_index`, `body_shape` and a `score`. Girth comes from a separate list with one `*_value` / `*_unit` pair per site (neck, shoulder, chest, waist, abdomen, hip, arm, thigh, calf, left and right variants, waist-to-hip ratio) and a few custom slots. Goals are a third list: one record per girth type with initial, goal and finish values and their timestamps.
-
-## When the cloud API fights your network
-
-Residential or datacenter egress sometimes fails against Renpho’s cloud even when the official app works on LTE. Symptoms: auth errors, empty lists, random HTTP failures in HA logs.
-
-Mitigations from the README:
-
-1. **VPN on the HA host** — change egress IP for everything on that machine.
-2. **`proxy` in config** — only Renpho traffic goes through your HTTP/SOCKS proxy (credentials pass through that path — use something you trust).
-
-I document this because it burned an evening that looked like “broken integration” but was really **IP reputation**.
-
-## Reverse engineering with APKLeaks
-
-Renpho does not ship a public API PDF. Next step: see what the **Android APK** calls.
-
-**[APKLeaks](https://github.com/dwisiswant0/apkleaks)** scans the package for strings — hosts, paths, keys — without a full decompile session:
+To find what was missing, I needed the list of addresses the app calls. [APKLeaks](https://github.com/dwisiswant0/apkleaks) scans an Android package for strings that look like web addresses and keys, without decompiling the whole thing by hand:
 
 ```bash
 pip install apkleaks
-git clone https://github.com/dwisiswant0/apkleaks
-cd apkleaks && pip install -r requirements.txt
-apkleaks -f /path/to/renpho.apk -o renpho-leaks.txt
+apkleaks -f renpho.apk -o renpho-leaks.txt
 ```
 
-I matched leaked URLs and parameter names to the JSON fields the integration already mapped, then filled gaps when Lovelace showed `unknown` for a new key after an app update.
+I compared its output with the data the integration already understood and filled in the gaps. The answer from the server turned out to be generous. One weigh-in contains fat and muscle estimates for each arm, each leg and the trunk, two series of raw resistance values, and a heart rate field. Tape measurements and goals come from two other lists. The integration turns the useful ones into sensors that Home Assistant can chart and react to.
 
-Further reading:
+Two problems had nothing to do with parsing. Logging in from Home Assistant logs you out of the phone app, so I set the refresh to once every ten minutes rather than every few seconds. And one evening the integration looked broken when the code was fine: Renpho's servers were turning away my home connection, while the phone worked over cellular data. I added a proxy option that applies only to this integration.
 
-- [APKLeaks on GitHub](https://github.com/dwisiswant0/apkleaks)
-- [White Oak Security — APKLeaks overview](https://www.whiteoaksecurity.com/blog/apkleaks-discover-leaks-within-apk-files/)
+This is the usual price of an interface nobody promised you. It targets the older Renpho app, and the README now warns of reports that it no longer works at all.
 
-Treat anything you extract as an **unstable contract** — store updates break custom integrations; that is the hobby tax.
+## The dashboard I kept
 
-## Lovelace dashboards
+![Home Assistant dashboard with a list of vital statistics, a weight history chart, and gauges for body fat, muscle and water](images/lovelace-dashboard.jpeg "The dashboard in September 2023.")
 
-Two views I actually use: vitals + history, then girth/goals when Renpho syncs them.
+The dashboard shows a small part of what is available. Weight history has the most space, the body composition gauges sit beside it, and anything I would not act on can be hidden.
 
-![Home Assistant Lovelace — Renpho weight history, body-composition gauges, and supporting entity rows](./images/lovelace-metrics.png)
+It also taught me to distrust a single reading. Clothes alone can move the number by about a kilogram. I weigh myself at the same time of day, in similar clothes, and I look at the slope over weeks. The body composition figures are estimates from a consumer device, useful for a trend and not for a diagnosis.
 
-Weight trend at the top, composition gauges in the middle, “extra” metrics as entities you can hide if they noise you out.
+## A forecast that went wrong four ways
 
-![Home Assistant Lovelace — Renpho girth measurements and body goals from the cloud account](./images/lovelace-girth.png)
+With the history out of the app, I was curious to see what a model would make of it. I wrote a notebook that predicts weight from past weigh-ins, starting with a straight line, then a random forest, then a small neural network of a kind made for sequences, an LSTM.
 
-Girth and goals only matter if your Renpho profile has them; otherwise this panel stays empty and that is fine.
+The last one looked serious. I let a tuner try five configurations, it chose 52 units, and I rolled the winner forward one step at a time for 365 steps. The result was a curve one year long. When I went back over the notebook, I found four reasons not to believe it.
 
-## Forecasting weight from the export
-
-Once the history was out of the app, I wanted to see what a model would make of it. The notebook is plain **pandas**, **scikit-learn**, **TensorFlow/Keras** and **keras-tuner**. It models **weight only**: the girth and goal lists are loaded but never used as features.
-
-### Preparing the series
-
-1. Save the raw JSON lists returned by the API (measurements, girth, girth goals) to local files and load the measurements into a DataFrame.
-2. Keep one user ID. Records carry a per-user ID, so a shared scale does not mix people.
-3. Parse `created_at` (a string with a UTC offset), sort by it, drop the timezone to avoid mismatches when comparing and plotting dates, and add an ordinal date column for the regression baselines.
-
-### Two baselines
-
-- **Linear regression** on the ordinal date: a trend line extended 30 days past the last reading, with the next-day and +30-day values highlighted on the plot.
-- **Random forest** (100 trees) on degree-2 polynomial features of the date, with a daily prediction curve for the following month.
-
-Both use `train_test_split` with a random shuffle, which is the wrong split for a time series (see the limits below).
-
-### The LSTM
-
-Weights are scaled to 0–1 with `MinMaxScaler`, then cut into sliding windows: the previous `look_back` readings are the input, the next reading is the target.
+The network never saw a sequence. This line prepares the last 30 readings:
 
 ```python
-def create_dataset(dataset, look_back=1):
-    X, Y = [], []
-    for i in range(len(dataset) - look_back - 1):
-        X.append(dataset[i:(i + look_back), 0])
-        Y.append(dataset[i + look_back, 0])
-    return np.array(X), np.array(Y)
-
-X, Y = create_dataset(scaled_weights, look_back=30)
 X = np.reshape(X, (X.shape[0], 1, X.shape[1]))   # (samples, 1 timestep, 30 features)
 ```
 
-The first model is small on purpose: `LSTM(4)` then `Dense(1)`, mean squared error, Adam, batch size 1, up to 100 epochs with early stopping on the training loss (patience 2). The split is chronological this time, the first 67% for training and the rest for testing. Predictions are scaled back to kilograms before computing train and test RMSE.
+An LSTM reads a series one step after the other. I had handed it all 30 readings as a single step, so the part of the model that remembers had nothing to remember. The two dimensions should be swapped.
 
-The second pass widens the window to 60 readings and lets **keras-tuner** pick the number of units and the learning rate:
+A step was not a day. The model learned from one weigh-in to the next, however far apart they were, and I drew its forecast as one step per day. I should have built a daily series first.
 
-```python
-def build_model(hp):
-    model = Sequential()
-    model.add(LSTM(units=hp.Int('units', min_value=4, max_value=64, step=4),
-                   input_shape=(1, look_back)))
-    model.add(Dense(1))
-    model.compile(loss='mean_squared_error',
-                  optimizer=Adam(hp.Choice('learning_rate', values=[1e-2, 1e-3, 1e-4])))
-    return model
+The test was not a test either. For the two simpler models I had shuffled the dates before splitting them, so they were graded on days that sat between days they already knew. For the network, the tuner picked its favourite using the same data I then used to judge it.
 
-tuner = kt.RandomSearch(build_model, objective='val_loss',
-                        max_trials=5, executions_per_trial=3)
-```
+Picture ten weigh-ins, numbered in order.
 
-Five trials ran, each averaged over three executions, with early stopping on validation loss (patience 5). The best configuration was 52 units at a learning rate of 1e-3, and the only trial at 1e-4 scored worst. The winning model is rebuilt, refit, and then rolled forward one step at a time for 365 steps: each prediction is appended to the window and the oldest value drops off.
+| How they are split | The model learns from | It is tested on |
+| --- | --- | --- |
+| Shuffled, as I did | 1, 2, 4, 5, 7, 8, 10 | 3, 6, 9 |
+| Cut by date | 1 to 7 | 8, 9, 10 |
 
-### Limits I would fix today
+Guessing weigh-in 6 is easy when you have seen 5 and 7: aim for the middle. A real forecast never gets to see 7.
 
-- **Random splits on a time series.** The linear and random-forest baselines shuffle dates, so the test set sits between training points. Use a chronological split or `TimeSeriesSplit` (imported in the notebook, never used).
-- **Trees do not extrapolate.** A random forest predicts averages of training targets, so past the last date its “forecast” is a flat line. Polynomial features of a single date do not change that.
-- **Steps are weigh-ins, not days.** A window of 30 is the last 30 readings, whatever days they fell on, yet the forecast is plotted one step per day. Resample to a daily series first.
-- **The LSTM never sees a sequence.** With input shape `(1, look_back)` the window is one timestep with 30 or 60 features, so the recurrence does nothing. `(look_back, 1)` is the shape that makes it read the window in order.
-- **Scaler fitted before the split**, and the tuner uses the test set as its validation set, so no data is left that the model selection never touched.
-- **A 365-step recursive forecast compounds its own errors.** Past a few weeks, read it as a shape, not a number.
+And a year was far too long. Each prediction became an input for the next one, so a small error in the first week was still being fed back in at the end of the year.
 
-None of this replaces the habits table below: consistent weigh-ins matter more to the curve than the model on top of it.
+Suppose each step leans only 0.01 kg too high. Nobody would notice on the first day. After 365 steps the curve is 3.65 kg off, and that is if the error does not grow along the way.
 
-## Context outside HA
+The random forest failed in a more visible way. It can only answer with averages of values it has already seen, so past the last weigh-in its forecast is a flat line. At least a flat line does not pretend.
 
-Renpho is one input. I still mirror activity and food elsewhere (**Google Health**, **MyFitnessPal**) so scale readings sit next to movement and calories, not alone in a vacuum.
+## What I would keep
 
-### Habits that kept the series usable
+I would keep the sensors, the history and the habit. For the forecast I would go back to the straight line, on daily values, tested on the most recent weeks, and I would not draw it past a month. If a more complicated model cannot beat that, it has no reason to be there.
 
-| Habit | Why |
-|-------|-----|
-| **Same time of day** | Mornings, similar hydration — otherwise you are comparing apples to soup |
-| **Clothing constant** | ~1 kg swing is normal noise, not “fat overnight” |
-| **Trends over weeks** | Bio-impedance composition lags reality; react to slopes |
-| **Hide gauges you ignore** | If you do not act on visceral fat %, remove the card |
-
-This started as a technical side project and became a steady habit: enough signal to notice when training or sleep changes show up in weight and energy, not enough precision for clinic decisions.
-
-## When not to do this
-
-- You need **clinical** body composition — consumer scales estimate, they do not diagnose.
-- You cannot run the **legacy app/API** path the integration expects.
-- You will not maintain a fork when Renpho changes the app — budget breakage.
-- Daily fat % will ruin your mood — curate the dashboard ruthlessly.
-- You plan to share exports. A raw measurement record carries birthday, gender, height, a user ID and the scale’s MAC address next to the body values; strip those before anything leaves your machine.
-
-## Repo links (quick)
-
-| Resource | URL |
-|----------|-----|
-| My fork | [github.com/antoinebou12/hass_renpho](https://github.com/antoinebou12/hass_renpho) |
-| Upstream lineage | [github.com/neilzilla/hass-renpho](https://github.com/neilzilla/hass-renpho) |
-| API docs / playground | [hass-renpho.vercel.app/docs](https://hass-renpho.vercel.app/docs) |
-| Original RE blog | [neilgaryallen.dev — Renpho series](https://neilgaryallen.dev/blog/reverse-engineering-the-renpho-app) |
-
-## Related posts
-
-- [Home networking evolution]({{< ref "/posts/home-networking-evolution/index.md" >}}) — same “own your infra” thread
-- [MediaBox homelab notes]({{< ref "/posts/mediabox-homelab-docker-catalog/index.md" >}}) — another self-hosted stack at home
-- [Economics of LEGO with data science]({{< ref "/posts/economics-lego-data-science/index.md" >}}) — another dataset curiosity project
-
-If you self-host health data, what actually stuck — Home Assistant, Grafana, or phone-only apps? The gadget is rarely the hard part; fitting the routine is.
+One last precaution if you do something similar. A raw export contains your birthday, your height, your account number and the scale's hardware address next to every measurement. Remove those before you share a notebook. The readings themselves live on [my homelab]({{< ref "/posts/home-networking-evolution/index.md" >}}), which is where I wanted them in the first place.

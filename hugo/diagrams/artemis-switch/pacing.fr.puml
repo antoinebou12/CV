@@ -1,0 +1,13 @@
+start
+:L'écran demande une image;
+if (Une image attend-elle ?) then (oui)
+  if (Arriéré, ou plus vieille image due ?) then (oui)
+    :Jeter les images plus vieilles;
+    :Afficher la plus récente;
+  else (non)
+    :Garder l'image précédente;
+  endif
+else (non)
+  :Garder l'image précédente;
+endif
+stop

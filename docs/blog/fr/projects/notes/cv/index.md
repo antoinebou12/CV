@@ -1,149 +1,125 @@
-# CV : Un dépôt, plusieurs parcours de publication
+# CV : un seul dépôt pour un CV bilingue et un blogue de projets
 
-> Ce site réunit des CV HTML bilingues, des données structurées, des pages À propos générées, des PDF LaTeX et un blog Hugo. La compilation rassemble ces…
+> Le code de ce site : un CV bilingue en pages Web, en PDF et en JSON, et un blogue Hugo qui documente mes dépôts publics.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/cv/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/cv/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/CV
-- Licence: MIT
-- Révision inspectée: 2fdf469a3056498868554d59661713206d435b7b
+- Créé: 2026-01-06. Dernière activité: 2026-12-22
+- Commits : 372. Étoiles : 1. Licence : MIT
+- Langages : JavaScript 36%, HTML 20%, Mermaid 14%, Python 11%, CSS 11%, TypeScript 3%
 
-## Résumé
 
-Ce site réunit des CV bilingues, des données structurées, des PDF LaTeX et un blog Hugo. Un script local compile et valide le CV et le blog, puis les publie ensemble depuis docs/ sur main.
 
-**Pourquoi il existe:** Portfolio et CV statique bilingue haute performance avec schémas AEO, CI/CD et zéro dépendance runtime.
+## Pourquoi ce dépôt
 
-**Cas d’usage:** Présentation professionnelle et vitrine technique d'ingénierie logicielle.
+Un CV existe sous plusieurs formes à la fois. Un recruteur veut un PDF. Un téléphone veut une page Web. Un programme veut du JSON. En deux langues, cela fait beaucoup de copies des mêmes faits, et des copies finissent par diverger.
 
-## Cas d’utilisation
+Ce dépôt les garde ensemble, à côté d'un blogue qui contient des articles et une page pour chacun de mes projets publics. Vous lisez l'une de ces pages. L'objectif écrit pour les pages de projet : qu'une personne puisse dire ce que fait un logiciel, à qui il sert et comment le démarrer.
 
-Source d'antoineboucher.info/CV : CV HTML bilingue, PDF LaTeX, CV en JSON et blogue Hugo avec une page par projet.
+## Ce qu'il publie
 
-- **Mettre à jour le CV** (Propriétaire du site): Le propriétaire modifie index-en.html et index-fr.html, data/resume.*.json et data/cv.yaml ; scripts/build/generate_cv.py produit les fichiers LaTeX skills.tex à partir du YAML.
-- **Compiler les CV en PDF** (Propriétaire du site): python build_cv.py build --all compile cv-en/resume.tex et cv-fr/resume.tex avec XeLaTeX dans une image Docker.
-- **Rafraîchir les pages projets** (Propriétaire du site): scripts/build/repository_docs.py lit les dépôts publics sans exécuter leur code et écrit hugo/data/repository_*.json, que le shortcode repository-note affiche sous hugo/content/projects/notes/<slug>/.
-- **Publier le site** (Propriétaire du site, GitHub Pages): scripts/deploy/publish_site.py lance build_docs.py (Hugo avec HUGO_ENV=production, fusion du sitemap, vérifications), check_public_repos.py et les tests des notes, puis, avec --publish, valide docs/ et pousse main.
-- **Lire le CV (EN ou FR)** (Recruteur ou lecteur, GitHub Pages): GitHub Pages sert /CV/index-en.html et /CV/index-fr.html, les PDF sous /CV/cv-en/ et /CV/cv-fr/, ainsi que /CV/resume.json ou /CV/resume.md pour la lecture machine.
-- **Parcourir blogue et projets** (Recruteur ou lecteur, GitHub Pages): Le site Hugo est publié sous /CV/blog/ et /CV/blog/fr/, avec une version Markdown de chaque page, et llms.txt, robots.txt et sitemap.xml copiés à la racine.
+| Ce que vous voyez | D'où cela vient |
+| --- | --- |
+| Pages Web du CV, en français et en anglais | `data/cv-page.yaml`, transformé en `index-fr.html` et `index-en.html` |
+| CV en PDF | Fichiers LaTeX de `cv-fr/` et `cv-en/`, compilés avec XeLaTeX |
+| `resume.json` et `resume.md` | `data/cv-page.yaml`, par `data/resume.fr.json` et `data/resume.en.json` |
+| Blogue, recettes et pages de projet | `hugo/`, construit avec Hugo |
+| `llms.txt`, copie Markdown de chaque page du blogue, plan du site | Générés pendant la construction |
 
-### Scénario : Publier une mise à jour du CV
+La dernière ligne vise les programmes qui lisent des sites, comme les assistants IA : ils reçoivent du texte simple, sans la mise en page.
 
-1. Modifier le poste dans index-en.html et index-fr.html, ainsi que data/resume.en.json et data/resume.fr.json.
-2. Lancer python build_cv.py build --all pour régénérer cv-en/resume.pdf et cv-fr/resume.pdf.
-3. Lancer python scripts/deploy/publish_site.py pour construire le CV et le blogue dans un dossier temporaire, les valider et mettre à jour docs/.
-4. Vérifier docs/ en local, valider les changements de source, puis relancer le script avec --publish pour valider docs/ et pousser main.
-5. Attendre que GitHub Pages (main, /docs) traite la poussée, puis vérifier https://antoineboucher.info/CV/.
+Les emplois et les projets sont écrits une seule fois, dans les fichiers `data/cv-page*.yaml`, et des scripts en tirent les pages Web, le JSON et le LaTeX. Des scripts vérifient que le français et l'anglais restent alignés et que les fichiers générés sont à jour. L'orthographe et les liens ne donnent que des avertissements.
 
-## Langages (octets GitHub Linguist)
+## Comment les morceaux s'emboîtent
 
-| Langage | % |
-| --- | ---: |
-| JavaScript | 36.98 |
-| HTML | 34.21 |
-| Python | 10.17 |
-| TeX | 8.19 |
-| CSS | 7.68 |
-| PowerShell | 0.99 |
-| Shell | 0.72 |
-| Batchfile | 0.54 |
-| Mermaid | 0.39 |
-| Go Template | 0.1 |
-| Jinja | 0.04 |
+Des scripts transforment quelques fichiers sources dans les formats ci-dessus. Hugo construit le blogue. Une dernière étape rassemble le tout dans `docs/`, le dossier que GitHub Pages sert.
 
-## Démarrage (commandes du dépôt, non exécutées ici)
+*Schéma : Les sources à gauche, les générateurs au centre et un seul dossier publié à droite.*
 
-### README.md · Hugo blog (Paper)
+## Publier une modification
+
+Il n'y a pas de serveur de déploiement. Je publie depuis mon ordinateur avec une seule commande, et le script s'arrête à la première erreur.
+
+**D'une modification au site en ligne**
+
+```text
+actors: Auteur | Publication | Construction | GitHub
+Auteur -> Publication: `publish_site.py --publish`
+Publication -> GitHub: Récupère `main`, vérifie qu'on est à jour
+Publication -> Construction: Construit tout le site
+Construction -> Construction: Copie, lance Hugo dans un dossier temporaire
+Construction -> Construction: Vérifie le résultat et le plan du site
+Construction --> Publication: `docs/` mis à jour
+Publication -> GitHub: Chaque dépôt cité est-il public ?
+GitHub --> Publication: Oui, vérifié sans connexion
+Publication -> GitHub: Valide `docs/` et pousse
+GitHub --> Auteur: Pages sert la nouvelle version
+```
+
+La vérification des dépôts est un détail utile. Un lien vers un dépôt privé fonctionne sur ma machine parce que j'y suis connecté. Le script interroge GitHub sans identifiants, donc il voit ce qu'un visiteur voit.
+
+## Retirer ce qui n'existe plus
+
+Une construction qui ne fait que copier les nouveaux fichiers laisse les anciens en ligne pour toujours : une page renommée, une image supprimée. Cette fonction fait le ménage sans toucher aux dossiers écrits à la main.
+
+[scripts/deploy/build_docs.py](https://github.com/antoinebou12/CV/blob/ea392c6cac5747ed445dc228f13d99e464297bd4/scripts/deploy/build_docs.py#L90-L106)
+
+```python
+def prune_generated(site):
+    """Delete files under the generated directories (blog/, css/, .well-known/, ...) that this
+    build no longer produces, so superseded bundles, renamed pages and deleted images stop
+    being served. Directories the build does not create, such as docs/development/, are untouched."""
+    removed = 0
+    for directory in (path for path in site.iterdir() if path.is_dir()):
+        published = DEST / directory.name
+        if not published.is_dir():
+            continue
+        for old in sorted(published.rglob("*"), reverse=True):
+            relative = old.relative_to(DEST)
+            if old.is_file() and not (site / relative).exists():
+                old.unlink()
+                removed += 1
+            elif old.is_dir() and not any(old.iterdir()):
+                old.rmdir()
+    return removed
+```
+
+- Lignes 6 : Ne regarde que les dossiers produits par la nouvelle construction. `docs/development/` n'en fait pas partie, il n'est donc jamais visité.
+- Lignes 7-9 : Un dossier jamais publié n'a rien à nettoyer.
+- Lignes 10 : L'ordre inversé présente le contenu d'un dossier avant le dossier lui-même, qui peut ainsi être vidé d'abord.
+- Lignes 11-14 : Un fichier publié sans équivalent dans la construction neuve est périmé. Il est supprimé et compté.
+- Lignes 15-16 : Les dossiers vides partent aussi.
+
+## L'exécuter chez soi
+
+Il faut Python, Node, Hugo extended et Git, plus Docker pour les PDF. Ces commandes viennent du README.
 
 ```bash
-cd hugo/themes/paper
-npm ci
-npm run build:css
-cd ../..
-hugo server -D
+git clone --recurse-submodules https://github.com/antoinebou12/CV.git
+cd CV
+pip install -r requirements-ci.txt
+cd hugo && hugo server -D          # preview the blog
+cd .. && python build_cv.py build --all   # build both PDFs
 ```
 
-### README.md · Building CVs
+Le sous-module est le thème Paper de nanxiaobei, sur lequel le blogue est bâti. Pour héberger votre propre copie, servez le dossier `docs/` comme des fichiers statiques ; ici, GitHub Pages le sert depuis la branche `main`.
 
-```bash
-python build_cv.py build --language en
-python build_cv.py build --all
-python build_cv.py build --all --parallel
-python build_cv.py build --language en --output ./output/cv.pdf
-python build_cv.py build --language en --clean
-python build_cv.py build --language en --verbose
-python build_cv.py build --all --ci
-```
+## Les accès nécessaires
 
-### README.md · LaTeX CVs
+| Il utilise | Pour | À savoir |
+| --- | --- | --- |
+| Le droit de pousser dans le dépôt | Publier | Seule l'option `--publish` écrit sur GitHub |
+| Docker | Compiler le LaTeX | Aucune installation TeX locale requise |
+| Le réseau | Polices, mise à jour des données, vérification des liens | Le site publié n'est fait que de fichiers statiques |
+| Une connexion GitHub avec `gh` | La page des étoiles | Facultatif |
+| Une clé d'API Anthropic | Rédiger de nouveaux scripts de balado | Facultatif ; les voix viennent d'edge-tts |
 
-```bash
-python build_cv.py build --language en
-```
-
-### helm/cv-stack/README.md · Installation
-
-```bash
-helm install cv-stack ./helm/cv-stack
-helm install cv-stack ./helm/cv-stack -f my-values.yaml
-helm install cv-stack ./helm/cv-stack --namespace cv-stack --create-namespace
-```
-
-### tools/medium-mirror/README.md · Setup
-
-```bash
-cd tools/medium-mirror
-npm install
-npx playwright install chromium
-```
-
-
-## Fonctions et composants
-
-- **Sources du contenu** — data/resume.en.json et resume.fr.json contiennent le CV lisible par machine. Les pages index HTML restent les sources de leur mise en page. data/aeo.yaml produit les pages À propos, tandis que Hugo gère les articles Markdown et les notes de projets.
-- **Assemblage et vérification** — build_docs.py prépare les pages et ressources, compile Hugo sous le chemin du blog, fusionne le sitemap et vérifie le déploiement avant de copier vers docs. Cette préparation empêche une compilation échouée d’écraser l’arbre publié.
-
-## Architecture
-
-Composants et connexions vérifiés dans le dépôt.
-
-- JSON du CV et données AEO → CV et À propos générés
-- CV et À propos générés → Compilation de production préparée
-- CV HTML et PDF LaTeX → Compilation de production préparée
-- Markdown Hugo → Compilation de production préparée
-- Compilation de production préparée → Site statique dans docs
-
-```mermaid
-flowchart LR
-  n0["JSON du CV et données AEO"]
-  n1["CV et À propos générés"]
-  n2["CV HTML et PDF LaTeX"]
-  n3["Markdown Hugo"]
-  n4["Compilation de production préparée"]
-  n5["Site statique dans docs"]
-  n0 --> n1
-  n1 --> n4
-  n2 --> n4
-  n3 --> n4
-  n4 --> n5
-```
-
-**Un parcours dans le code:** Suivez une modification du blog depuis hugo/content vers Hugo, puis vers le dossier de préparation du déploiement. Le CV suit un autre parcours: modifier un JSON ne réécrit pas automatiquement toutes les sections HTML ou LaTeX manuelles.
-
-## Limites et points à vérifier
-
-Les sorties françaises et anglaises nécessitent des vérifications de parité. Une compilation locale réussie reste distincte du push et de la vérification du déploiement public.
-
-## Fichiers à lire
-
-- [scripts/deploy/build_docs.py](https://github.com/antoinebou12/CV/blob/main/scripts/deploy/build_docs.py)
-- [scripts/build/render_resume_md.py](https://github.com/antoinebou12/CV/blob/main/scripts/build/render_resume_md.py)
-- [scripts/build/generate_aeo_content.py](https://github.com/antoinebou12/CV/blob/main/scripts/build/generate_aeo_content.py)
-- [hugo/hugo.toml](https://github.com/antoinebou12/CV/blob/main/hugo/hugo.toml)
+Le flux GitHub Actions qui compile les PDF a le droit d'écriture pour les enregistrer dans le dépôt. Les contrôles de qualité ne font que lire.
 
 

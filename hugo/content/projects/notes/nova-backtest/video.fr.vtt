@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script c32ed07686f353ad
+
+00:00:00.500 --> 00:00:02.380
+Rejouer une règle sur les prix d'hier
+
+00:00:03.650 --> 00:00:07.469
+Une règle de transaction semble toujours brillante quand on l'explique à un ami.
+
+00:00:07.789 --> 00:00:13.395
+Cette bibliothèque la rejoue sur des prix passés, transaction par transaction, et montre ce qui serait arrivé.
+
+00:00:14.665 --> 00:00:19.396
+Elle télécharge les prix, et votre règle marque où entrer, où s'arrêter et où prendre le gain.
+
+00:00:19.716 --> 00:00:25.314
+Un signal est exécuté au pas de temps suivant, et la règle ne peut donc pas utiliser un prix qu'elle n'a pas encore vu.
+
+00:00:26.584 --> 00:00:29.414
+Suivez comment un programme trouve la fin de chaque transaction.
+
+00:00:29.734 --> 00:00:32.977
+Voyez quelles statistiques en sortent, et ce que chacune veut dire.
+
+00:00:33.297 --> 00:00:35.789
+Comprenez pourquoi regarder le futur fausse un essai.
+
+00:00:37.059 --> 00:00:44.502
+NovaLabs l'a écrite, et ceci est un fork archivé. Elle décrit le passé. Le futur n'a pas été consulté.

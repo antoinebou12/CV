@@ -1,40 +1,60 @@
 {
-  "title": "A resume theme made for print",
+  "title": "One résumé, many outfits",
   "lines": [
     {
       "speaker": "A",
-      "text": "Your resume as a data file, and the page just appears. That's the promise of JSON Resume."
+      "text": "You've laid out your résumé three different ways, and now your new job has to be added three times."
     },
     {
       "speaker": "B",
-      "text": "This project is Antoine's fork of the Kendall theme for JSON Resume. It turns structured resume data into a clean HTML page."
+      "text": "I feel seen. What's the way out?"
     },
     {
       "speaker": "A",
-      "text": "What makes this theme stand out?"
+      "text": "Keep the content and the look apart. JSON Resume is a shared format where your jobs, studies and skills live in one data file. A theme is the program that turns that file into a page."
     },
     {
       "speaker": "B",
-      "text": "It's minimalist and built to print well, with schema.org markup so the content stays meaningful to machines too."
+      "text": "So changing the look means changing the theme."
     },
     {
       "speaker": "A",
-      "text": "And how does it work inside?"
+      "text": "Exactly, like pouring the same text into a different printed form. This one is the Kendall theme, by M. Adam Kendall and several contributors. Antoine keeps a fork."
     },
     {
       "speaker": "B",
-      "text": "A small renderer prepares the fields for presentation, then hands them to a Mustache template with separate styles for screen and print. The original author is credited."
+      "text": "What did he change?"
     },
     {
       "speaker": "A",
-      "text": "It's tiny, just JavaScript and CSS, under the MIT license."
+      "text": "One line. In the education section, the end year comes before the start year. Everything else is theirs, and it has a nice idea inside."
     },
     {
       "speaker": "B",
-      "text": "A good example of a small, focused tool. See the page for the details."
+      "text": "Which is?"
+    },
+    {
+      "speaker": "A",
+      "text": "The page template is deliberately simple. It can repeat a block, show it or hide it, but it can't cut up a date. So the code does the thinking first and hands over finished values."
+    },
+    {
+      "speaker": "B",
+      "text": "Like a cook who chops everything before service."
+    },
+    {
+      "speaker": "A",
+      "text": "Right. A job with no end date arrives already labelled \"Present\". If a section has nothing in it, its title never shows up. Someone who only wants to change the look can read the template without digging through logic."
+    },
+    {
+      "speaker": "B",
+      "text": "And if I need a PDF?"
+    },
+    {
+      "speaker": "A",
+      "text": "Print the page from your browser. A second style sheet hides the photo and the link addresses. One limit: the month names, and that word \"Present\", only come in English."
     }
   ],
-  "audio_hash": "2ba8dc879a6d6d3f",
-  "duration_seconds": 49,
-  "source_hash": "d9eafff73d83dc0e"
+  "audio_hash": "cdf54ff6c91c2471",
+  "duration_seconds": 90,
+  "source_hash": "c8e340558548ac9f"
 }

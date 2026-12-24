@@ -1,89 +1,35 @@
 ---
-post_kind: article
-title: "Similarité entre films et recherche vectorielle"
-date: 2026-04-13T12:00:00-04:00
-lastmod: 2026-11-05T12:00:00-05:00
-mermaid: true
-description: "Récit pédagogique : kNN pgvector en SQL, vecteurs denses et creux Qdrant sur MovieLens derrière une application FastAPI, puis RAG LangChain + Ollama sur le même catalogue."
+title: "Trouver des films similaires, et ce que cache un score"
+date: 2024-05-14T16:55:00-04:00
+lastmod: 2026-12-24T09:00:00-05:00
+description: "Cinq encodeurs de texte, 631 films, PostgreSQL et Qdrant : pourquoi un score de 0,8 peut ne rien dire, et ce que MovieLens encode vraiment."
 translationKey: vector-databases-similar-movies
-images:
-  - images/featured.png
+post_kind: article
+topic: ai-data
+images: ["images/gradio-matrix-results.png"]
+image_alt: "Page de recherche listant les films proches de The Matrix : ses deux suites à environ 75 et 73 %, puis The Mummy à 56 %"
+aliases:
+  - /posts/dense-sparse-vectors-qdrant-movielens/
+  - /posts/rag-movies-pgvector-langchain-ollama/
 tags:
   - PostgreSQL
   - pgvector
   - Qdrant
-  - Python
   - Embeddings
   - RAG
-  - Machine Learning
-canonicalURL: "https://medium.com/@antoine.boucher012/using-vector-databases-to-find-similar-movies-algorithm-part-1-f14a244bb23d"
-aliases:
-  - /posts/dense-sparse-vectors-qdrant-movielens/
-  - /posts/rag-movies-pgvector-langchain-ollama/
 ---
 
-J’ai enseigné un fil « trouver des films comme celui-ci » qui n’a pas arrêté de grandir : des **embeddings dans PostgreSQL**, la même idée dans **Qdrant** avec deux sens différents du vecteur, puis **récupération + LLM local** ancrés sur les mêmes lignes. Cette page raconte le parcours ; les notebooks et les animations sont dans [AlgoETS/SimilityVectorEmbedding](https://github.com/AlgoETS/SimilityVectorEmbedding) (voir aussi la [page du projet]({{< ref "/projects/notes/similityvectorembedding/index.fr.md" >}})). La partie 2 s’appuie aussi sur le projet FastAPI d’enseignement que j’ai construit pour servir les parcours Qdrant.
+Quand je cherche des films proches de *La Matrice*, mon notebook répond avec ses deux suites, à 75 % et 73 %, puis *La Momie*, à 56 %. Le classement se tient. Les pourcentages sont plus difficiles à défendre, et comprendre ce qu’ils voulaient dire est devenu la partie la plus utile d’un projet d’enseignement que j’ai monté pour AlgoÉTS sur la recherche vectorielle.
 
 <!--more-->
 
-{{< repo_snapshot "AlgoETS/SimilityVectorEmbedding" >}}
+## Un film devient une ligne de texte
 
-## Les démonstrations originales
+Les [notebooks](https://github.com/AlgoETS/SimilityVectorEmbedding) partent d’un catalogue de 631 films. Pour chacun, je réunis le titre, l’année, les genres, la distribution, la réalisation et le résumé en un seul texte, qu’un encodeur transforme en vecteur. Deux films se ressemblent quand leurs vecteurs pointent presque dans la même direction : c’est ce que mesure la similarité cosinus.
 
-Les trois animations ci-dessous proviennent du README du projet. Elles montrent les interfaces et les étapes enregistrées, pas des mesures de latence actuelles.
+Un vecteur est une liste de nombres, qu’on peut imaginer comme une flèche. La similarité cosinus ne regarde que l’angle entre deux flèches. Elle vaut 1 quand elles pointent du même côté et 0 quand elles sont à angle droit. Un score de 75 % n’est donc pas une probabilité, et il ne veut pas dire que les trois quarts des deux films se ressemblent. Il dit à quel point l’angle est petit entre deux textes, tels qu’un encodeur précis les lit.
 
-{{< figure src="images/demo-gradio.gif" alt="Démonstration animée de l’interface Gradio de recherche de films" caption="Interface Gradio : explorer des films similaires." loading="lazy" >}}
-
-{{< figure src="images/gradio-movie-search.png" alt="Interface Gradio Movie Similarity Search avec Matrix comme requête" caption="Capture Gradio — recherche sur un titre." loading="lazy" >}}
-
-{{< figure src="images/demo-embeddings.gif" alt="Démonstration animée de génération des embeddings" caption="Génération des représentations vectorielles avec Sentence Transformers." loading="lazy" >}}
-
-{{< figure src="images/tsne-embeddings.png" alt="Embeddings de films visualisés avec t-SNE, colorés par cluster" caption="t-SNE des embeddings — structure des clusters en 2D." loading="lazy" >}}
-
-{{< figure src="images/demo-qdrant.gif" alt="Démonstration animée de recherche de films avec Qdrant" caption="Recherche et recommandations dans le parcours Qdrant." loading="lazy" >}}
-
-{{< figure src="images/superman-graph.jpg" alt="Graphe de Superman et films similaires avec nœuds genres et casting" caption="Vue graphe : voisinage de Superman, genres et centralité du casting." loading="lazy" >}}
-
-## Ce que les notebooks construisent réellement
-
-Dans [`postgres/1.create_table.ipynb`](https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/postgres/1.create_table.ipynb), le texte combine titre, année, genres, acteurs, réalisateur, résumé et pays. Le notebook compare **cinq configurations de modèles** : BART, GTE, MiniLM-L12, RoBERTa et e5-large. C’est un inventaire du code, pas un classement de qualité.
-
-[`qdrant/0.simple.ipynb`](https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/qdrant/0.simple.ipynb) crée une collection de **384 dimensions**, utilise la distance cosinus et écrit les points par lots de **100**. La taille doit correspondre au modèle choisi. Le notebook recrée la collection : il faut en tenir compte avant de l’exécuter sur une base existante.
-
-```mermaid
-flowchart TD
-  J["movies.json : métadonnées"] --> T["Texte combiné et prétraité"]
-  T --> E["Encodeur choisi"]
-  E --> N["Normalisation"]
-  N --> P["PostgreSQL / pgvector"]
-  N --> Q["Qdrant : collection de vecteurs"]
-  R["Requête encodée avec le même modèle"] --> P
-  R --> Q
-  P --> K["Voisins proches"]
-  Q --> K
-  K --> G["Interface et explication"]
-```
-
-Ce schéma remplace une capture d’architecture par une source Mermaid modifiable. Il décrit le parcours dense commun aux notebooks, sans fusionner les espaces vectoriels de modèles différents.
-
-
-## La question derrière les trois parties
-
-Un système de recommandation cache souvent trois questions différentes :
-
-1. **Langage des synopsis** — « des films dans l’esprit de cette description ».
-2. **Chevauchement des goûts** — « des utilisateurs qui notent comme vous ».
-3. **Explication** — « pourquoi ces titres ? », à partir du texte que l’utilisateur a écrit.
-
-Les parties 1 à 3 répondent à ces questions. Les mélanger sans nommer le type de vecteur, c’est comme ça que les démos trompent.
-
-## Partie 1 — PostgreSQL, pgvector et SQL transparent
-
-### Construire le catalogue
-
-On part d’un JSON de films structuré ([`movies.json`](https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/movies.json) dans le dépôt du cours). On concatène titre, année, genres, distribution et résumé ; on encode avec Sentence Transformers (MiniLM, GTE, etc.) ; on stocke des colonnes `vector` typées à côté des champs relationnels.
-
-Pourquoi **pgvector** ? Les vecteurs restent à côté d’un SQL qu’on connaît déjà. Les opérateurs de distance (`<=>` cosinus, `<->` L2) transforment le kNN en `ORDER BY … LIMIT`.
+J’ai rangé les vecteurs dans PostgreSQL avec pgvector, à côté des colonnes ordinaires. Chercher des voisins restait ainsi du simple SQL (version allégée) :
 
 ```sql
 SELECT title,
@@ -96,147 +42,74 @@ ORDER BY similarity DESC
 LIMIT 10;
 ```
 
-Changez le nom de colonne selon le modèle : le cours garde plusieurs colonnes `embedding_*` pour comparer les voisinages côte à côte.
+Pour enseigner, c’était mieux qu’une API opaque. Quand un voisin semblait absurde, on pouvait ouvrir la ligne, lire le texte encodé et comprendre pourquoi.
 
-### Ce que les étudiants apprennent ici
+<figure class="article-figure">
+<video controls muted loop playsinline preload="metadata" width="1546" height="1006" style="width:100%;height:auto" aria-label="Enregistrement de la page de recherche : une recherche sur The Matrix, puis sur The Matrix et The Mummy ensemble, puis sur les deux mêmes films pondérés par des notes">
+  <source src="../../../posts/vector-databases-similar-movies/images/gradio-search.mp4" type="video/mp4">
+</video>
+<figcaption>Un film, puis deux, puis deux avec des notes qui tirent les résultats vers <em>La Momie</em>.</figcaption>
+</figure>
 
-- Normaliser les embeddings pour le cosinus.
-- Comment le choix de l’encodeur déplace le sens de « similaire » (BART, MiniLM, e5-large).
-- Que la transparence du SQL vaut mieux qu’une API opaque quand on débogue de mauvais voisins.
+## Cinq encodeurs, cinq sens du même 0,8
 
-### Ce que la partie 1 a mesuré
+J’ai gardé une colonne de vecteurs par modèle pour comparer BART, GTE, MiniLM, RoBERTa et e5-large sur le même catalogue. Pour le film le plus proche des *Incroyable* (*The Incredibles*), BART plaçait *Histoire de jouets* en tête, GTE et MiniLM choisissaient *Là-haut*, RoBERTa *Gang de requins* et e5-large *L’ère de glace*. Tous sont des films d’animation familiaux, et les graphiques des meilleurs résultats se ressemblaient presque trait pour trait.
 
-La distance cosinus compare l’angle entre deux vecteurs, la distance euclidienne (L2) l’écart entre leurs extrémités. Un document court et un document long sur le même sujet pointent dans la même direction mais n’ont pas la même longueur : c’est pourquoi le cosinus est le choix par défaut pour les embeddings de texte.
+La différence est apparue quand j’ai tracé le score de tous les films du catalogue, au lieu des meilleurs seulement.
 
-![Projection de trois documents en 3D : angle cosinus et distance euclidienne](images/img-001.png)
+![Histogramme des scores cosinus de BART pour The Incredibles, la plupart des films entre 0,85 et 0,93](images/scores-bart.png "BART : presque tous les films dépassent 0,8 par rapport à The Incredibles.")
 
-Pour *Les Indestructibles* (*The Incredibles*), l’article Medium classait les films les plus proches selon cinq encodeurs (BART, GTE, MiniLM, RoBERTa, e5-large) et quatre mesures : similarité cosinus, distance L2, produit scalaire et distance de Jaccard. Le panneau cosinus :
+![Histogramme des scores cosinus de MiniLM pour The Incredibles, étalés de 0,1 à 0,75](images/scores-minilm.png "MiniLM : les mêmes films, étalés de 0,1 à 0,75. L’échelle horizontale est différente.")
 
-![Similarité cosinus des meilleurs résultats pour The Incredibles, un panneau par encodeur](images/img-002.png)
+BART donne un score élevé à presque tout. Une règle comme « garder les films au-dessus de 0,8 » renverrait la quasi-totalité du catalogue. Avec MiniLM, la même règle ne renvoie rien, car son meilleur résultat se situe autour de 0,75. Un score n’a de sens que par rapport à la distribution de l’encodeur qui l’a produit. Un seuil se choisit donc sur cette distribution, un modèle à la fois.
 
-Les barres des meilleurs résultats se ressemblent toutes. Les distributions de scores sur tout le catalogue, elles, diffèrent, et en disent plus sur chaque encodeur que les classements :
+| Encodeur | Scores dans le catalogue | « Au-dessus de 0,8 » renvoie | « Au-dessus de 0,5 » renvoie |
+| --- | --- | --- | --- |
+| BART | Environ 0,80 à 0,93 | Presque tout | Tout |
+| e5-large | Environ 0,68 à 0,87 | Seulement le haut de son échelle | Tout |
+| MiniLM | Environ 0,1 à 0,75 | Rien | Plus de la moitié des films |
 
-![BART : scores tassés entre 0,85 et 0,93](images/img-007.png)
+Le rang voyage mieux que le score. « Les dix films les plus proches » veut dire la même chose avec tous les encodeurs, même quand « au-dessus de 0,8 » change de sens.
 
-![GTE : scores centrés autour de 0,57](images/img-008.png)
+## MovieLens ne contenait aucun synopsis
 
-![MiniLM : scores étalés de 0,1 à 0,75](images/img-009.png)
+La deuxième partie passait à Qdrant et aux jeux de données MovieLens, derrière une petite application FastAPI. Je décrivais la recherche dense comme un moyen de « trouver des films dans l’esprit de cette description ». Puis j’ai regardé ce qui était encodé. Dans le jeu 1M, c’était le titre et les genres ; dans le jeu 100K, le titre et la date de sortie. Aucun résumé nulle part. La recherche rapprochait des noms et des étiquettes, et rien dans l’interface ne le disait.
 
-![RoBERTa : scores centrés autour de 0,75](images/img-010.png)
+Le côté des notes était plus intéressant. Chaque utilisateur devient un vecteur creux, avec une valeur par film noté, et une recherche renvoie les 20 utilisateurs aux goûts les plus proches. En additionnant leurs notes pour les films que vous n’avez pas vus, on obtient une recommandation sans entraîner de modèle. Les notes sont centrées avant d’être stockées, si bien qu’un film détesté perd des points.
 
-![e5-large : scores tassés entre 0,70 et 0,86](images/img-011.png)
+*Creux* veut dire presque vide. Personne ne note tous les films, alors la base ne garde que les quelques positions qui ont une valeur.
 
-BART donne un score élevé à presque tous les films : un seuil comme « similarité supérieure à 0,8 » garde quasiment tout le catalogue. MiniLM étale le même catalogue sur une plage bien plus large, ce qui rend ses classements plus faciles à couper. Un score n’a de sens que par rapport à la distribution de son propre encodeur.
+{{< sequence title="De vos notes à cinq films" >}}
+actors: Vous | Application web | Qdrant
+Vous -> Application web: Des notes pour des films déjà vus
+Application web -> Qdrant: Qui note les films comme ça ?
+Qdrant --> Application web: Les 20 personnes les plus proches, avec leurs notes
+Application web -> Application web: Additionne leurs notes, film par film
+Application web -> Application web: Écarte les films que vous avez notés
+Application web --> Vous: Les cinq meilleurs totaux
+{{< /sequence >}}
 
-Le code des graphiques et les autres mesures de distance sont dans la [partie 1 sur Medium](https://medium.com/@antoine.boucher012/using-vector-databases-to-find-similar-movies-algorithm-part-1-f14a244bb23d) et dans les notebooks `postgres/` du dépôt.
+En relisant ce code plus tard, j’ai vu que je n’avais pas centré la requête. Le formulaire envoie des notes brutes de 1 à 5 : une seule étoile reste donc un nombre positif, qui vous rapproche des gens qui ont *aimé* le film. La correction consiste à faire passer la requête par la même normalisation que les données stockées. Rien ne plante et cinq titres reviennent quand même : c’est pour ça que l’erreur passe facilement inaperçue.
 
-## Partie 2 — Qdrant, MovieLens, dense et creux
+Prenons un film auquel vous avez donné une seule étoile. Les notes stockées vont de -1 (détesté) à 1 (adoré), et deux personnes se rapprochent quand le produit de leurs nombres est positif.
 
-Même « similarité dans l’espace vectoriel », **sens** différent. On commence par le notebook `qdrant/0.simple.ipynb`, puis on passe au projet FastAPI d’enseignement, qui charge MovieLens 100K (1 682 films, 943 utilisateurs) et MovieLens 1M (3 883 films, 6 040 utilisateurs) dans Qdrant, avec trois collections par jeu de données :
+| Votre note d’une étoile | Face à quelqu’un qui a adoré (1) | Face à quelqu’un qui a détesté (-1) |
+| --- | --- | --- |
+| Envoyée telle quelle : 1 | 1 × 1 = 1, plus proche de vous | 1 × -1 = -1, plus loin |
+| Centrée d’abord : -1 | -1 × 1 = -1, plus loin | -1 × -1 = 1, plus proche de vous |
 
-| Collection | Type de vecteur | Ce qui est encodé | Question |
-|------------|-----------------|-------------------|----------|
-| `<dataset>_movies` | Dense, 384 dimensions, cosinus | 1M : titre + genres. 100K : titre + date de sortie | « Des titres qui ressemblent à cette requête » |
-| `<dataset>_ratings` | **Creux**, nommé `ratings` : id film → note normalisée | Un point par utilisateur | « Des utilisateurs aux goûts qui se recoupent » |
-| `<dataset>_users` | Dense, 384 dimensions | Genre, âge et profession en texte. 1M garde quatre vecteurs nommés (un par attribut plus un combiné) | « Des utilisateurs au profil semblable » |
+La première ligne est ce que faisait mon formulaire. Il vous envoyait vers les mauvaises personnes.
 
-Deux détails changent la lecture des résultats :
+## Un modèle local sur les mêmes lignes
 
-- **Les vecteurs de films MovieLens ne contiennent pas de synopsis.** Ils encodent le titre et les genres (1M) ou le titre et la date de sortie (100K). La recherche dense est donc plus proche d’une correspondance titre et genre que du « langage des synopsis ». Seul le petit chargeur du `movies.json` français encode synopsis, distribution, réalisateur et scénaristes.
-- **Les notes sont centrées avant de devenir des valeurs creuses.** Le chargeur 1M les transforme en scores z (on soustrait la moyenne, on divise par l’écart type). Le chargeur 100K ramène l’échelle 1–5 entre −1 et 1. Un film détesté devient une valeur négative plutôt qu’une petite valeur positive.
+Le dernier notebook place un modèle de langage devant la base. Il encode une question, récupère les films les plus proches en SQL et transmet les lignes à Llama 2 13B avec LangChain et Ollama. La sortie enregistrée montre où ça casse : LangChain ne reconnaît pas le type de colonne `vector`, le modèle écrit parfois du SQL que pgvector refuse, et les plus gros modèles dépassent le délai.
 
-### Comment l’encodeur est branché
+Cette façon de faire s’appelle la génération augmentée par récupération, ou RAG. Le programme cherche d’abord quelques faits, puis demande au modèle de rédiger une réponse à partir d’eux, un peu comme un examen à livre ouvert.
 
-Le projet charge `sentence-transformers/all-MiniLM-L6-v2` avec `transformers` de Hugging Face et fait la moyenne de la dernière couche cachée, ce qui donne 384 dimensions. Ce n’est pas la configuration MiniLM-L12 des notebooks PostgreSQL : les vecteurs des deux parties ne sont pas interchangeables. Avant l’encodage, le texte passe en minuscules, la ponctuation est retirée et les mots vides anglais de NLTK sont supprimés. Une requête doit suivre le même prétraitement, sinon son vecteur s’éloigne de ceux qui sont stockés.
+J’ai laissé ces erreurs dans le notebook. Elles montrent que la récupération peut fonctionner alors que la génération échoue, et que chacune demande sa propre vérification.
 
-### Filtrage collaboratif avec une recherche creuse
+## Lire l’entrée avant le score
 
-Le parcours par notes n’entraîne aucun modèle. Il transforme vos notes en requête creuse, demande à Qdrant les 20 utilisateurs les plus proches, puis additionne leurs notes pour les films que vous n’avez pas notés :
+Si je redonnais cet atelier, je commencerais par deux exercices : afficher le texte exact envoyé à l’encodeur, puis tracer l’histogramme de tous les scores. À eux deux, ils prennent quelques lignes de Python et auraient révélé autant les synopsis absents que le 0,8 vide de sens. La [page du projet]({{< ref "/projects/notes/similityvectorembedding/index.fr.md" >}}) détaille toute la chaîne, y compris les versions BM25 et Neo4j.
 
-```python
-query = rest.NamedSparseVector(name="ratings", vector=to_vector(user_ratings))
-results = client.search(collection_name=f"{dataset}_ratings",
-                        query_vector=query, with_vectors=True, limit=20)
-
-movie_scores = defaultdict(float)
-for user in results:
-    ratings = user.vector["ratings"]
-    for movie_id, rating in zip(ratings.indices, ratings.values):
-        if movie_id not in user_ratings:
-            movie_scores[movie_id] += rating
-
-top_5 = sorted(movie_scores.items(), key=lambda x: x[1], reverse=True)[:5]
-```
-
-Les cinq identifiants sont ensuite convertis en titres en parcourant la collection `_movies`. Comme les notes stockées sont centrées, un voisin qui a détesté un film fait baisser son score.
-
-### L’application web autour
-
-L’application FastAPI affiche une seule page Jinja2. On choisit un jeu de données (MovieLens 100K ou 1M) et un mode :
-
-- **By Ratings** : une autocomplétion (alimentée par un point d’accès `/movie_names` qui parcourt la collection de films) construit une liste de paires `titre:note`. Le serveur convertit les titres en identifiants et lance la recherche creuse ci-dessus.
-- **By Title/Genre** : le texte libre est prétraité, encodé avec MiniLM et envoyé à une recherche dense sur `<dataset>_movies`. Les cinq premiers résultats reviennent avec leurs genres et leurs scores.
-
-`/recommendations` exige une session. On se connecte avec un compte local ou par OAuth GitHub ou Google, et les choix sont enregistrés dans MongoDB. Docker Compose démarre l’application avec Qdrant, MongoDB et Redis. Le client Qdrant passe de préférence par gRPC.
-
-### Les pièges trouvés en relisant le code
-
-- **La requête et les notes stockées n’ont pas la même échelle.** Le formulaire envoie des notes brutes de 1 à 5, alors que les vecteurs stockés sont centrés. Une note d’une étoile reste positive dans la requête : elle attire vers les utilisateurs qui ont *aimé* ce film. La correction : appliquer à la requête la même normalisation que le chargeur.
-- **La table titre → identifiant vient d’un seul parcours de 10 000 points**, refait à chaque requête. Ça couvre les deux catalogues MovieLens, mais un catalogue plus gros serait tronqué sans avertissement.
-- **Certaines pièces sont de l’échafaudage, pas encore des fonctionnalités.** Le client Redis est créé, mais rien n’est mis en cache. Les jeux de données IMDb peuvent être chargés dans MongoDB, mais aucune route n’appelle la fonction d’enrichissement. Les recommandations par profil démographique (les vecteurs nommés de `_users`) n’existent que dans la démo du chargeur 1M, pas dans l’API. Les tests importent encore une fonction qui n’existe plus.
-
-Rien de tout ça ne casse la leçon : les parcours dense et creux répondent à des questions différentes, et le code rend la différence visible.
-
-## Partie 3 — RAG avec LangChain + Ollama
-
-On réutilise les lignes pgvector comme **preuves** :
-
-```mermaid
-flowchart LR
-  Q[Question] --> E[Embedding de la question]
-  E --> SQL[kNN en SQL]
-  SQL --> Rows[Meilleurs films]
-  Rows --> LLM[Ollama via LangChain]
-  LLM --> A[Réponse ancrée]
-```
-
-Chaîne : `HuggingFaceEmbeddings` → tri SQL par `<=>` sur `embedding_MiniLM` → prompt qui contient le schéma et les lignes récupérées → `Ollama(model="llama2:13b-chat")`.
-
-La sortie enregistrée du notebook est instructive parce qu’elle échoue poliment :
-
-- LangChain avertit sur le type de colonne `vector` qu’il ne connaît pas.
-- Le LLM génère parfois du SQL qui n’est pas du pgvector valide.
-- Les gros modèles tombent en **timeout** sous la charge.
-
-Le RAG, ce n’est pas « encoder et oublier » : il faut de la validation, des modèles plus petits ou une récupération hybride.
-
-Notebook : `postgres/3.LLMS.ipynb`.
-
-## Quand éviter cette pile
-
-| Situation | Meilleure voie |
-|-----------|----------------|
-| Utilisateur sans aucune note | Métadonnées denses seulement |
-| Filtrage collaboratif creux à l’échelle du milliard | Pile de filtrage collaboratif dédiée, pas un Qdrant de démo |
-| Recommandations à partir des synopsis sur MovieLens | Ajouter d’abord le texte des synopsis : ici, les vecteurs MovieLens n’encodent que titres et genres ou dates |
-| Latence sous 10 ms à très fort débit | Base vectorielle gérée + réglages |
-| Besoin légal de citations exactes | RAG + vérification des citations, pas un LLM brut |
-
-## Bilan
-
-**Encoder → stocker → plus proches voisins**, trois fois, avec trois sens de « voisin ». La partie 3 apprend l’humilité : un générateur s’éloigne du SQL exécutable si on ne le contraint pas.
-
-## Articles liés
-
-- [Snowflake Data-for-Breakfast]({{< ref "/posts/snowflake-data-for-breakfast/index.fr.md" >}}) — raconter un entrepôt de données
-- [Expérimentation avec des indicateurs techniques]({{< ref "/posts/experimentation-indicateurs-backtesting/index.fr.md" >}}) — un autre fil AlgoETS
-
-## Références
-
-- [AlgoETS/SimilityVectorEmbedding](https://github.com/AlgoETS/SimilityVectorEmbedding)
-- [Medium — partie 1](https://medium.com/@antoine.boucher012/using-vector-databases-to-find-similar-movies-algorithm-part-1-f14a244bb23d)
-- [pgvector](https://github.com/pgvector/pgvector) · [Documentation Qdrant](https://qdrant.tech/documentation/)
-
----
-
-*Publié d’abord sur [Medium](https://medium.com/@antoine.boucher012/using-vector-databases-to-find-similar-movies-algorithm-part-1-f14a244bb23d) ; cette page fusionne les parties 1 à 3.*
+Une version antérieure de la première partie a paru sur [Medium](https://medium.com/@antoine.boucher012/using-vector-databases-to-find-similar-movies-algorithm-part-1-f14a244bb23d), en anglais.

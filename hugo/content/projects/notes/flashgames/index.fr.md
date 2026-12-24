@@ -1,10 +1,100 @@
 ---
-title: "FlashGames : Une page statique autour d’un lecteur Flash"
+title: "FlashGames : mes jeux faits à 12 ans, de nouveau jouables"
 date: 2026-10-23T12:00:00-04:00
-description: "FlashGames conserve de petits jeux Flash dans une collection web. La page choisit un SWF et héberge Ruffle. Le fichier du jeu et l’interface HTML qui…"
+lastmod: 2026-12-23
+description: "Trois petits jeux Flash que j'ai faits vers 12 ans, ramenés à la vie dans les navigateurs d'aujourd'hui avec l'émulateur Ruffle. Aucun plugiciel requis."
 translationKey: repository-note-flashgames
 repository_note: "FlashGames"
+docs: true
 mermaid: true
 ---
 
-{{< repository-note >}}
+## Une boîte de vieux dessins, sauf qu'ils bougent
+
+Certaines personnes retrouvent leurs dessins d'enfance dans une boîte. Moi, j'ai retrouvé des jeux. Je les ai faits vers 12 ans, en 2010, pour une activité parascolaire, à l'époque où le web débordait de petits jeux Flash.
+
+Puis Flash Player a été abandonné à la fin de 2020, et les navigateurs ont cessé de lire ces fichiers. Cette page les remet à l'écran. Le README la dédie à mon moi de 12 ans.
+
+## À vous de jouer
+
+La [collection](https://antoinebou12.github.io/FlashGames/) compte trois jeux :
+
+| Jeu | Ce qu'on fait | Commandes |
+| --- | --- | --- |
+| [Tag](https://antoinebou12.github.io/FlashGames/#tag) | Poursuivre sans se faire toucher | Flèches et barre d'espace |
+| [Ricochet Kill](https://antoinebou12.github.io/FlashGames/#ricochet_kill) | Faire rebondir les tirs sur les murs jusqu'aux cibles | Souris |
+| [Ballon](https://antoinebou12.github.io/FlashGames/#ballon) | Réagir à temps avec les ballons | Flèches |
+
+Deux des fichiers portent encore leur acte de naissance : ils disent avoir été faits avec Adobe Flash Professional CS5 en novembre 2010.
+
+## Comment un vieux fichier fonctionne aujourd'hui
+
+Un fichier `.swf` est un paquet fermé : dessins, sons et code ActionScript. [Ruffle](https://ruffle.rs/) est un émulateur Flash Player écrit par d'autres en Rust et compilé pour le navigateur. Il ouvre le paquet et le joue : je n'ai donc eu aucun jeu à réécrire.
+
+{{< sequence title="Ouvrir un jeu à partir d'un lien" >}}
+actors: Vous | Page | Ruffle | Fichier du jeu
+Vous -> Page: Ouvre un lien qui finit par `#tag`
+Page -> Ruffle: Crée un lecteur
+Page -> Ruffle: Lui donne l'adresse du jeu
+Ruffle -> Fichier du jeu: Télécharge le `.swf`
+Fichier du jeu --> Ruffle: Dessins, sons, code
+Ruffle --> Vous: Le jeu, comme en 2010
+{{< /sequence >}}
+
+{{< diagram "architecture" "Une page web, un lecteur emprunté et trois vieux fichiers." >}}
+
+## Les quelques lignes qui le font
+
+Tout le site tient dans un seul fichier HTML. Voici la partie qui démarre un jeu.
+
+{{< walk lang="javascript" file="index.html" url="https://github.com/antoinebou12/FlashGames/blob/7ee14ee2c3029c3b797d22f7594d04c4c900441c/index.html#L154-L183" >}}
+const container = document.getElementById("swfContainer");
+container.innerHTML = ''; // Clear the container
+
+// Create a new Ruffle player
+const ruffle = window.RufflePlayer.newest();
+const player = ruffle.createPlayer();
+
+// Set player attributes - larger game size
+player.style.width = "100%";
+player.style.height = "800px";
+
+container.appendChild(player);
+
+// Add event listeners for player
+player.addEventListener("loadeddata", () => {
+    hideLoading();
+});
+
+player.addEventListener("error", (e) => {
+    hideLoading();
+    alert("Error loading game: " + e.detail.error);
+});
+
+// Load the SWF file
+player.load({
+    url: gameData.url,
+    allowScriptAccess: true,
+    quality: "high",
+    wmode: "direct"
+});
+===
+1-2 | Vider le cadre, pour arrêter le jeu précédent.
+4-6 | Demander à Ruffle son lecteur le plus récent.
+8-12 | Lui faire prendre toute la largeur et le placer dans la page.
+14-22 | Cacher le cercle de chargement quand c'est prêt, ou montrer l'erreur.
+24-30 | Donner l'adresse du fichier et le laisser jouer.
+{{< /walk >}}
+
+Le `#tag` à la fin de l'adresse permet à la page de retenir le jeu voulu : on peut envoyer un ami directement dessus.
+
+## Le lancer chez vous
+
+```bash
+git clone https://github.com/antoinebou12/FlashGames.git
+cd FlashGames
+```
+
+Ouvrez `index.html`. Il faut quand même Internet : la page charge Ruffle depuis un serveur de paquets public et les jeux depuis le site publié.
+
+Aucun compte ni aucune donnée ne sont demandés. Une chose à savoir si vous réutilisez le code : il laisse les fichiers de jeu parler à la page (`allowScriptAccess`) et prend la version de Ruffle la plus récente. C'est correct pour mes trois jeux, pas pour les fichiers d'inconnus.

@@ -1,52 +1,69 @@
-# IPC Toolkit: collision and friction inside a simulation
+# From a broken GPU build to anisotropic friction in IPC Toolkit
 
-> How IPC Toolkit supplies collision detection, distance derivatives and friction calculations to a simulation.
+> Five merged pull requests to a C++ contact library, from a two-line build fix in 2024 to direction-dependent friction in 2026.
 
 - HTML page: https://antoineboucher.info/CV/blog/posts/ipc-toolkit-contact-library/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/ipc-toolkit-contact-library/index.md
 - Published: 2026-10-24
-- Updated: 2026-10-24
-- Tags: C++, Simulation, Open Source
-- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)IPC Toolkit is a C++ library for contact calculations. It provides collision detection, distance derivatives and friction potentials. The application supplies the time-stepping loop and solver.
+- Updated: 2026-12-24
+- Tags: C++, Simulation, Friction, Open Source
+- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-## Where it fits
 
-A simulation passes collision geometry and vertex motion to the contact library. The diagram follows that query through broad-phase candidates and narrow-phase continuous collision detection (CCD), then back to the application.
 
-![Contact query flow from an external simulation through broad-phase candidates and narrow-phase continuous collision detection to the result](https://antoineboucher.info/CV/blog/posts/ipc-toolkit-contact-library/images/architecture.png)
+In September 2024 I tried to build IPC Toolkit with GPU support on Windows, and it did not compile. The fix was two lines. Nineteen months later the same library merged my model for friction that depends on direction, after a review that changed how I understood the problem.
 
-## What it computes
+[IPC Toolkit](https://github.com/ipc-sim/ipc-toolkit) is a C++ library, with Python bindings, that answers the hard questions of contact in a simulation: will these two triangles collide during this step, how strongly should they push apart, how much should friction resist? The application keeps its own solver and time loop. I came to it from my [thesis on surface wear](https://antoineboucher.info/CV/blog/posts/thesis-wear-texture-space/), which needs a good answer to the friction question.
 
-The routines cover several parts of contact handling:
+## Two missing lines
 
-| Area | Available calculations |
-| --- | --- |
-| Collision detection | Broad- and narrow-phase continuous collision detection. |
-| Distance | Distance derivatives for edges and triangles. |
-| Contact barriers | Barrier functions and derivatives, distance barrier potentials, and adaptive barrier stiffness. |
-| Friction | Smooth or lagged dissipative friction potentials. |
+The GPU version of the collision check used two values, a tolerance and an iteration limit, that were never declared. [My first pull request](https://github.com/ipc-sim/ipc-toolkit/pull/123) hard-coded them. The maintainer, Zachary Ferguson, asked me to use the library's own default constants instead, and merged it the next day.
 
-IPC Toolkit is not a complete physics engine. The upstream project points to PolyFEM and Rigid IPC as complete simulation implementations that use the library.
+The same day I sent a fix to [Scalable CCD](https://github.com/Continuous-Collision-Detection/Scalable-CCD/pull/5), the GPU library underneath, because its Windows CUDA build was given a compiler flag it does not accept.
 
-## My contributions
+Hard-coded defaults are a debt, though. Someone who asked for a finer tolerance got it on the CPU and silently lost it on the GPU. In January 2026 I came back to those lines and [made the GPU path read the caller's settings](https://github.com/ipc-sim/ipc-toolkit/pull/208), with a test to prove it. That one was merged in forty minutes.
 
-The fork at [antoinebou12/ipc-toolkit](https://github.com/antoinebou12/ipc-toolkit) is where I stage changes before proposing them upstream. The pull requests below are the public record (GitHub, retrieved 2026-11-05); status is as GitHub reports it.
+## The changes that did not land
 
-| Pull request | Opened | Status |
-| --- | --- | --- |
-| [ipc-sim/ipc-toolkit #210 — Anisotropic friction](https://github.com/ipc-sim/ipc-toolkit/pull/210) | 2026-02 | Merged 2026-04-16 |
-| [ipc-sim/ipc-toolkit #208 — Option to pass parameters to the Scalable CCD narrow phase](https://github.com/ipc-sim/ipc-toolkit/pull/208) | 2026-01 | Merged 2026-01-26 |
-| [ipc-sim/ipc-toolkit #144 — Draft adhesion documentation](https://github.com/ipc-sim/ipc-toolkit/pull/144) | 2024-11 | Merged 2024-12-11 |
-| [ipc-sim/ipc-toolkit #139 — Static and kinetic coefficients in the tangential collision force](https://github.com/ipc-sim/ipc-toolkit/pull/139) | 2024-11 | Closed without merge |
-| [ipc-sim/ipc-toolkit #128 — Pairwise kinetic and static friction for different materials](https://github.com/ipc-sim/ipc-toolkit/pull/128) | 2024-11 | Closed without merge |
-| [Continuous-Collision-Detection/Scalable-CCD #5 — Remove `-fpic` for the Windows CUDA build (vcpkg)](https://github.com/Continuous-Collision-Detection/Scalable-CCD/pull/5) | 2024-09 | Merged 2024-09-27 |
-| [Continuous-Collision-Detection/Scalable-CCD #6 — Multiple CUDA version tests](https://github.com/Continuous-Collision-Detection/Scalable-CCD/pull/6) | 2024-09 | Closed without merge |
+November 2024 was more ambitious. I opened a pull request for friction coefficients that depend on the pair of materials, with build changes mixed in. It grew too wide, the library moved to version 1.4 under it, and I restarted with a narrower one on static and kinetic coefficients. That one went stale too. The maintainer had worked out the mathematics for a smooth transition between the two coefficients and shipped it in a separate pull request.
 
-Two staging pull requests remain open on the fork: [#3 — extract tolerance and max iterations from TightInclusionCCD for GPU CCD](https://github.com/antoinebou12/ipc-toolkit/pull/3) and [#4 — anisotropic friction](https://github.com/antoinebou12/ipc-toolkit/pull/4), the branch behind upstream #210.
+What did land that month was smaller and more useful to the next person. My research office kept moving desks, and I wanted a development environment that did not depend on one machine. So I added [a dev container](https://github.com/ipc-sim/ipc-toolkit/pull/136), with a compiler, CMake presets and formatting hooks, tested in GitHub Codespaces. I also wrote [the first draft of the documentation on adhesion](https://github.com/ipc-sim/ipc-toolkit/pull/144).
 
-The thread through these changes is friction that depends on direction and material pair, which is what my thesis work on surface wear needed from the contact model, plus the GPU continuous-collision-detection path (Scalable CCD) that the Windows build and the parameter pass-through unblocked.
+## Friction with a grain
 
-## Read the code and build instructions
+Wood does not resist the same way along the grain and across it. Neither does brushed metal or woven cloth. The usual model gives one coefficient per contact, whatever the direction.
 
-The [project documentation](https://antoineboucher.info/CV/blog/projects/notes/ipc-toolkit/) covers the repository structure. Use the [upstream README](https://github.com/ipc-sim/ipc-toolkit) for build instructions and the [contributor fork](https://github.com/antoinebou12/ipc-toolkit) for changes in that fork.
+The technical word for friction that changes with direction is *anisotropic*. The usual kind, the same whichever way you turn, is *isotropic*.
+
+![Two peanut-shaped curves: static friction reaches 0.8 along the horizontal axis and 0.4 along the vertical one, kinetic friction 0.6 and 0.3](https://antoineboucher.info/CV/blog/posts/ipc-toolkit-contact-library/images/direction-dependent-friction.png "Effective friction for every sliding direction, computed from the formula and the example values in the library's documentation. Further from the centre means more friction.")
+
+[Pull request #210](https://github.com/ipc-sim/ipc-toolkit/pull/210) gives each contact one coefficient per tangent direction and combines them following the [matchstick model](https://doi.org/10.1111/cgf.13885) published in 2019. In C++ it looks like this:
+
+```cpp
+for (size_t i = 0; i < tangential_collisions.size(); ++i) {
+    tangential_collisions[i].mu_s_aniso = Eigen::Vector2d(0.8, 0.4);
+    tangential_collisions[i].mu_k_aniso = Eigen::Vector2d(0.6, 0.3);
+}
+```
+
+The first pair of numbers is static friction, which holds things still. The second is kinetic friction, which slows them once they move. Press two surfaces together with 10 N and, before anything slides, they resist with up to 8 N along the first direction, 4 N along the second and about 6.3 N at 45 degrees.
+
+## A PDF in the review
+
+I opened it in February 2026 and the welcome was warm. Then the review got to the mathematics. My extra terms made the gradient stop matching the friction force.
+
+The maintainer wrote a PDF to explain why. The library derives friction from a potential, a single function whose slope gives the force. When the coefficient itself depends on the sliding direction, the force field has curl, and no potential can produce it exactly. I had not considered that case at all, and said so.
+
+A picture helps. Think of the potential as a hilly landscape and of the force as the slope under your feet. In a landscape, any walk that returns to its starting point ends at the height where it began. Now build one from the numbers above. Walk one step out in the direction where friction is 0.8, and you climb 0.8. Follow a quarter circle around your starting point: friction pulls straight back to the centre, never sideways, so you climb nothing. Walk one step back in along the direction where friction is 0.4, and you come down 0.4. You are where you started, and 0.4 too high. No landscape can do that.
+
+The suggestion was to do what the library already does with normal forces: compute the direction-dependent coefficient once from the previous state, hold it fixed while the solver evaluates forces and derivatives, then refresh it. It is an approximation, and it keeps every quantity consistent. I rewrote the change that way in April. Some of the commits on my branch are the maintainer's: simplified code, documentation, a check that the gradient really is the opposite of the force. The pull request was merged on 16 April 2026, with 53 commits, a notebook with the derivation, and more lines of tests than of library code.
+
+*Diagram: The coefficient changes between two solves and never during one, so the force and its derivatives describe the same landscape.*
+
+## What I would tell someone starting
+
+Begin with the build. A two-line fix gets you a working copy, a first review and a sense of what the maintainers care about. Keep one idea per pull request; my wide one is the one that died. And show the difficult change while it can still be rewritten. My first version of anisotropic friction ran, had tests and was wrong in a way I could not see alone.
+
+The current version of the model works in 3D simulations only, with 2D contacts still isotropic. The [project page](https://antoineboucher.info/CV/blog/projects/notes/ipc-toolkit/) has a map of the code.
+

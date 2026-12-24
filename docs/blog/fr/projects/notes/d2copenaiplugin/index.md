@@ -1,151 +1,140 @@
-# D2COpenAIPlugin : Acheminer le texte vers les moteurs de diagrammes
+# D2COpenAIPlugin : des liens de diagrammes pour ChatGPT
 
-> D2COpenAIPlugin est un service FastAPI de diagrammes avec un manifeste de plugin et une interface OpenAPI. L’implémentation choisit un parcours…
+> Un petit service web qui transforme du PlantUML, du Mermaid, du D2 ou une source Kroki en liens de diagramme pour un GPT ou une application ChatGPT.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/d2copenaiplugin/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/d2copenaiplugin/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/D2COpenAIPlugin
-- Licence: MIT
-- Révision inspectée: 7d15ee155d5f392b1d90192dc2e21ec479a6291a
+- Créé: 2023-04-25. Dernière activité: 2026-12-21
+- Commits : 206. Étoiles : 9. Licence : MIT
+- Langages : Python 100%
 
-## Résumé
 
-D2COpenAIPlugin est un service FastAPI de diagrammes avec un manifeste de plugin et une interface OpenAPI. L’implémentation choisit un parcours PlantUML, Mermaid ou Kroki selon le langage demandé.
 
-**Pourquoi il existe:** Plugin ChatGPT officiel avec spécification OpenAPI pour convertir des descriptions en diagrammes.
+## Pourquoi ce projet
 
-**Cas d’usage:** Intégration ChatGPT pour architectes et développeurs logiciels.
+ChatGPT sait écrire du code de diagramme, mais ne peut pas à lui seul en faire une image. Ce service, nommé Diagram2Code, reçoit le code et rend trois choses : un lien vers l'image, la source, et un lien vers un éditeur pour continuer le travail.
 
-## Cas d’utilisation
+Il est né en 2023 comme greffon de la boutique de greffons de ChatGPT. Ce mode d'installation a disparu ; il sert maintenant deux plus récents : les Actions d'un GPT personnalisé et les applications qui parlent le Model Context Protocol (MCP). Le vieux manifeste et ses adresses répondent toujours.
 
-Backend FastAPI de plugin ChatGPT qui transforme du code PlantUML, Mermaid, D2 ou Kroki en liens de diagramme.
+![Réponse de ChatGPT avec l'extension : un diagramme de séquence, puis ses étapes en liste numérotée](https://antoineboucher.info/CV/blog/projects/notes/d2copenaiplugin/images/chat.webp "L'extension à l'œuvre dans ChatGPT, pendant les tests en local.")
 
-- **Obtenir un lien PlantUML** (Client plugin ChatGPT, Moteurs de rendu): POST /generate_diagram avec lang plantuml encode le code pour le serveur PlantUML public (thème blueprint par défaut) et renvoie url, content et playground.
-- **Ouvrir Mermaid dans l’éditeur** (Client plugin ChatGPT, Moteurs de rendu): Pour lang mermaid, mermaid/mermaid.py construit un état d’éditeur encodé (thème dark par défaut) et renvoie des liens vers Mermaid Live Editor.
-- **Rendre D2 ou un type Kroki** (Client plugin ChatGPT, Moteurs de rendu): Les alias D2 et chaque langage de KROKI_LANGUAGE_SUPPORT passent par generate_kroki_diagram (kroki/kroki.py) et renvoient un lien SVG.
-- **Servir le manifeste** (Client plugin ChatGPT): app.py sert /.well-known/ai-plugin.json, /openapi.yaml, /openapi.json, /logo.png et /.well-known/privacy.txt pour qu’un client ChatGPT puisse charger le plugin.
-- **Lancer et tester en local** (Développeur): uvicorn app:app sert l’API sur le port 5003 avec la documentation à / ; test_app.py couvre les points d’accès en CI, et vercel.json envoie chaque chemin vers app.py.
+## Ce qu'on peut en faire
 
-### Scénario : Brancher le plugin à ChatGPT en local
+- Donner à un GPT personnalisé un moyen de dessiner, en important un fichier de schéma. Le GPT du dépôt est l'[expert en diagrammes UML](https://chatgpt.com/g/g-B1Bfoq5qh-uml-diagram-creation-expert).
+- Brancher un client MCP sur `/mcp/` et appeler le seul outil, `generate_diagram`.
+- Appeler l'API HTTP depuis son propre script.
 
-1. Créer un virtualenv, lancer pip install -r requirements-dev.txt puis python -m pytest.
-2. Démarrer l’API avec uvicorn app:app --host 127.0.0.1 --port 5003.
-3. Dans ChatGPT, choisir Develop your own plugin et saisir localhost:5003 pour charger /.well-known/ai-plugin.json.
-4. Demander un diagramme de séquence ; ChatGPT appelle POST /generate_diagram avec lang plantuml.
-5. L’API renvoie l’URL de l’image et un lien d’essai que ChatGPT montre à l’utilisateur.
+Les champs sont les mêmes dans les trois cas :
 
-## Langages (octets GitHub Linguist)
+| Champ | Sens |
+| --- | --- |
+| `lang` | `plantuml`, `mermaid`, `d2`, `graphviz` ou un autre langage Kroki. `mermaidjs`, `d2lang` et `terrastruct` sont aussi acceptés |
+| `type` | Le genre de diagramme, par exemple `class` ou `sequence` |
+| `code` | La source, jusqu'à 100 000 caractères |
+| `theme` | Facultatif |
 
-| Langage | % |
-| --- | ---: |
-| Python | 100 |
+## D'une conversation à un lien
 
-## Démarrage (commandes du dépôt, non exécutées ici)
+**Un GPT personnalisé demande un diagramme**
 
-### README.md · Quick start
-
-```bash
-git clone https://github.com/antoinebou12/D2COpenAIPlugin.git
-cd D2COpenAIPlugin
-python -m venv .venv
+```text
+actors: Vous | ChatGPT | Diagram2Code | uml-mcp
+Vous -> ChatGPT: « Dessine la connexion »
+ChatGPT -> ChatGPT: Écrit du PlantUML
+ChatGPT -> Diagram2Code: `POST /generate_diagram`
+Diagram2Code -> Diagram2Code: Valide les champs
+Diagram2Code -> uml-mcp: `generate_uml` par MCP, en SVG
+uml-mcp --> Diagram2Code: Liens de l'image et de l'éditeur
+Diagram2Code --> ChatGPT: `url`, `content`, `playground`
+ChatGPT --> Vous: L'image et un lien pour la modifier
 ```
 
-### README.md · Quick start
+## Une fonction derrière deux portes
 
-```bash
-.\.venv\Scripts\Activate.ps1
+*Schéma : Les deux entrées finissent dans la même fonction : elles ne peuvent pas diverger.*
+
+Pensez à un commerce avec une porte d'entrée et une porte de côté qui mènent au même comptoir. La route HTTP et l'outil MCP appellent tous deux `render_diagram`. Depuis la version 2.0, cette fonction confie le travail à [uml-mcp](https://github.com/antoinebou12/uml-mcp), le serveur de diagrammes d'Antoine, sauf si on règle `UML_MCP_URL` sur une chaîne vide. Elle utilise alors les anciens adaptateurs : le serveur PlantUML public, mermaid.ink ou Kroki.
+
+*Schéma : Une mauvaise demande reçoit un 422, un moteur en échec un 502.*
+
+## Parler MCP comme client
+
+Le service est un serveur MCP pour ChatGPT et, en même temps, un client MCP de uml-mcp. Cette fonction est tout le pont entre les deux contrats.
+
+[uml_backend.py](https://github.com/antoinebou12/D2COpenAIPlugin/blob/1cc81d3c75af3a841439ed6ad0b79181fa25e757/uml_backend.py#L18-L43)
+
+```python
+async def generate_with_uml_mcp(lang: str, diagram_type: str, code: str, theme: str) -> dict:
+    # UML-MCP uses PlantUML type keys and language keys for other renderers.
+    kind = diagram_type if lang == "plantuml" else lang
+    arguments = {"diagram_type": kind, "code": code, "output_format": "svg"}
+    if theme:
+        arguments["theme"] = theme
+    with anyio.fail_after(30):
+        async with streamable_http_client(backend_url()) as (read, write):
+            async with ClientSession(read, write) as session:
+                await session.initialize()
+                result = await session.call_tool("generate_uml", arguments)
+    if result.is_error:
+        raise ValueError("UML-MCP rejected diagram generation")
+    payload = result.structured_content
+    if not payload:
+        for block in result.content:
+            if block.type == "text":
+                try:
+                    payload = json.loads(block.text)
+                except (ValueError, TypeError):
+                    continue
+                if isinstance(payload, dict):
+                    break
+    if not isinstance(payload, dict) or payload.get("error") or not payload.get("url"):
+        raise ValueError("UML-MCP returned no diagram URL")
+    return {"url": payload["url"], "content": code, "playground": payload.get("playground") or ""}
 ```
 
-### README.md · Quick start
+- Lignes 2-3 : Les deux projets nomment les diagrammes différemment. Pour PlantUML, la clé utile est le `type` ; pour le reste, c'est le langage.
+- Lignes 4-6 : La demande que uml-mcp comprend, toujours en SVG.
+- Lignes 7-11 : Ouvre une session MCP neuve par demande et appelle un outil. L'échange entier a 30 secondes.
+- Lignes 12-13 : Un refus devient une erreur, que l'appelant change en 502.
+- Lignes 14-23 : Préfère la réponse structurée ; de vieux serveurs n'envoient parfois que du JSON en texte.
+- Lignes 24-26 : Vérifie qu'il y a un lien, puis renvoie les trois mêmes champs qu'avant, avec votre source comme `content`.
+
+## Le lancer et l'héberger
+
+Il faut Python 3.12 ou plus récent. Ces commandes sont celles du README ; je ne les ai pas lancées pour cette page.
 
 ```bash
-source .venv/bin/activate
-```
-
-### README.md · Quick start
-
-```bash
-pip install -r requirements-dev.txt
-python -m pytest
+uv venv --python 3.14
+uv pip install -r requirements-dev.txt
 uvicorn app:app --host 127.0.0.1 --port 5003
 ```
 
-### README.md · Quick start
+La documentation de l'API s'affiche à la racine, et `/health` indique le moteur utilisé. Une copie de production tourne sur Vercel à [openai-uml-plugin.vercel.app](https://openai-uml-plugin.vercel.app) ; `vercel.json` envoie tous les chemins à `app.py`. Sur un autre domaine, réglez `PUBLIC_BASE_URL` sur votre adresse HTTPS : elle remplit l'adresse du serveur dans le schéma et la liste des noms d'hôte acceptés par le point MCP.
 
-```bash
-python app.py
-```
+Pour un GPT personnalisé, importez `/openapi.json` dans les réglages des Actions et choisissez aucune authentification. Le schéma est produit par le code en marche : il correspond au modèle de la demande.
 
-### plantuml/README.md · Installation
+## Les accès nécessaires et les précautions
 
-```bash
-pip install plantumlapi
-```
+| Il utilise | Pour | À savoir |
+| --- | --- | --- |
+| HTTPS sortant | Les moteurs | Votre source va à uml-mcp, ou à PlantUML, mermaid.ink ou Kroki en mode direct |
+| Aucune clé, aucun compte | Les appelants | L'API est ouverte à quiconque connaît l'adresse |
+| Origines permises | Les navigateurs | ChatGPT et localhost seulement ; c'est une règle de navigateur, pas un mot de passe |
+| Le port 5003 | En local | Lié à `127.0.0.1` par défaut |
 
-### plantuml/README.md · Command Line Usage
+N'envoyez ni secrets ni architecture privée à un service de diagrammes public. Le texte de confidentialité du dépôt date de mars 2024 et ne nomme pas uml-mcp.
 
-```bash
-usage: plantuml.py [-h] [-o OUT] [-s SERVER] filename [filename ...]
-Generate images from PlantUML defined files using PlantUML server
-positional arguments: 
-  filename            file(s) to generate images from
-optional arguments: 
-  -h, --help          show this help message and exit 
-  -o OUT, --out OUT   directory to put the files into 
-  -s SERVER, --server SERVER 
-                      server to generate from; defaults to plantuml.com 
-```
+## Limites
 
-
-## Fonctions et composants
-
-- **Modèle de requête** — DiagramRequest contient lang, type, code et theme. Des validations contrôlent le langage et la longueur de la source. /generate_diagram rejette les champs manquants avant de choisir un moteur et de construire les liens de résultat et d’édition.
-- **Adaptateurs de rendu** — PlantUML utilise son client dédié, Mermaid construit un état d’éditeur et les alias D2 passent au moteur d2 de Kroki. Les autres langages utilisent le registre Kroki. Les adaptateurs isolent les conventions de liens et d’encodage.
-
-## Architecture
-
-Composants et connexions vérifiés dans le dépôt.
-
-- Requête structurée → Modèle et route FastAPI
-- Modèle et route FastAPI → Adaptateur PlantUML
-- Modèle et route FastAPI → Encodeur d’état Mermaid
-- Modèle et route FastAPI → Adaptateur Kroki
-- Adaptateur PlantUML → Liens de résultat et d’édition
-- Encodeur d’état Mermaid → Liens de résultat et d’édition
-- Adaptateur Kroki → Liens de résultat et d’édition
-
-```mermaid
-flowchart LR
-  n0["Requête structurée"]
-  n1["Modèle et route FastAPI"]
-  n2["Adaptateur PlantUML"]
-  n3["Encodeur d’état Mermaid"]
-  n4["Adaptateur Kroki"]
-  n5["Liens de résultat et d’édition"]
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n1 --> n4
-  n2 --> n5
-  n3 --> n5
-  n4 --> n5
-```
-
-**Un parcours dans le code:** Comparez les branches PlantUML et D2 dans app.py. Elles partagent le modèle d’entrée, mais utilisent des adaptateurs distincts. La validation de type journalise une valeur invalide sans lever d’erreur; elle diffère donc du contrôle strict du langage.
-
-## Limites et points à vérifier
-
-Le manifeste décrit le format d’intégration d’origine. Sa présence ne prouve ni la disponibilité actuelle dans un produit tiers ni la confidentialité d’un rendu distant.
-
-## Fichiers à lire
-
-- [app.py](https://github.com/antoinebou12/D2COpenAIPlugin/blob/main/app.py)
-- [kroki/kroki.py](https://github.com/antoinebou12/D2COpenAIPlugin/blob/main/kroki/kroki.py)
-- [mermaid/mermaid.py](https://github.com/antoinebou12/D2COpenAIPlugin/blob/main/mermaid/mermaid.py)
+- Un lien renvoyé ne prouve pas que l'image se dessinera ; un moteur peut ne la tracer qu'à l'ouverture du lien.
+- En mode direct, le thème n'agit que sur Mermaid.
+- Le dossier `D2/`, avec un binaire de 15 Mo, est une ancienne façon d'encoder le D2. Le service ne l'importe plus : le D2 passe par les deux autres routes.
+- Les tests remplacent les moteurs dans la plupart des cas : un résultat vert dit que le contrat tient, pas que les services publics sont en ligne.
 
 

@@ -1,0 +1,21 @@
+abstract class BaseGame {
+  play_game(g)
+  kelly_bet(p, b)
+  {abstract} _strategy(flips, W)
+}
+class Kelly {
+  bets f* of wealth
+}
+class KellyWithAnEstimate {
+  guesses p after 10 flips
+}
+class ConstantDollar {
+  same amount each flip
+}
+class BetLikeADummy {
+  bets big after 3 tails
+}
+BaseGame <|-- Kelly
+BaseGame <|-- KellyWithAnEstimate
+BaseGame <|-- ConstantDollar
+BaseGame <|-- BetLikeADummy

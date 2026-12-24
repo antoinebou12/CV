@@ -1,0 +1,19 @@
+left to right direction
+rectangle "web (React)" {
+  component "Écran de jeu\n/phil" as game
+  component "Liste de mots\ndans le code" as list
+  component "Comptes et\nadministration" as pages
+}
+rectangle "api" {
+  component "Services\nGraphQL" as gql
+  component "Prisma" as prisma
+}
+database "PostgreSQL" as db
+component "Script de données" as seed
+cloud "Dictionnaires en ligne" as dict
+game --> list
+pages --> gql
+gql --> prisma
+prisma --> db
+seed --> dict
+seed --> db

@@ -1,52 +1,60 @@
 {
-  "title": "ipc-toolkit: the collision part of a simulator",
+  "title": "Contact, friction and the grain of wood",
   "lines": [
     {
       "speaker": "A",
-      "text": "When two objects touch in a physics simulation, somebody has to figure out exactly where and how. ipc-toolkit is the library that answers that."
+      "text": "Drop a cloth on a table in a physics program. Nothing in the equations of motion tells it to stop, so it slides right through."
     },
     {
       "speaker": "B",
-      "text": "Is it a whole simulator?"
+      "text": "Somebody has to write the rule that says \"table\"."
     },
     {
       "speaker": "A",
-      "text": "No, and that's the design. It provides geometric building blocks for contact-aware simulation. Your own simulation keeps control of time stepping and the solve loop, and calls the library for collision questions."
+      "text": "That's what I P C Toolkit does. It's a library in C plus plus and Python for people who write simulators. It finds which surfaces are close, and how hard they should push apart."
     },
     {
       "speaker": "B",
-      "text": "What kind of questions?"
+      "text": "How does it decide how hard?"
     },
     {
       "speaker": "A",
-      "text": "It handles collision meshes, a broad-phase step that quickly finds which pieces might touch, and continuous collision detection, which catches a hit that happens between two frames. It also provides contact-related energies and friction."
+      "text": "Picture two magnets that only repel when they're nearly touching. Far apart, nothing happens. As the gap shrinks, the cost climbs toward infinity. A solver looks for the lowest cost, so it can never choose to touch."
     },
     {
       "speaker": "B",
-      "text": "Why does that matter?"
+      "text": "Is this Antoine's library?"
     },
     {
       "speaker": "A",
-      "text": "The project describes itself as a friction and contact toolkit for robust computer graphics and finite element simulation. Clean boundaries make it easy to drop into someone else's solver."
+      "text": "No. It belongs to the I P C Sim project and its authors, with Zachary Ferguson as maintainer. Antoine works from a fork, and five of his pull requests were merged into the original."
     },
     {
       "speaker": "B",
-      "text": "What's Antoine's connection?"
+      "text": "Which one should I remember?"
     },
     {
       "speaker": "A",
-      "text": "This is a fork, with the upstream project credited. It's mostly C plus plus, built with CMake, with a Python layer and tests in Catch2."
+      "text": "Friction with a direction. Wood resists differently along the grain and across it. His model gives each contact two coefficients, one per direction, and blends them as an ellipse."
     },
     {
       "speaker": "B",
-      "text": "A focused library, then."
+      "text": "Give me numbers."
     },
     {
       "speaker": "A",
-      "text": "Yes. The full page lays out the library boundary in more detail."
+      "text": "Say zero point eight one way and zero point four the other. Slide halfway between the two, and the surface behaves like zero point six three. That change went through a long review, and some of its commits are the maintainer's."
+    },
+    {
+      "speaker": "B",
+      "text": "So the library handles all the physics now?"
+    },
+    {
+      "speaker": "A",
+      "text": "Only contact. Your program still owns time, mass and the solver, and you still choose the distances and stiffness. The page has a worked table if you want to see that cost climb."
     }
   ],
-  "audio_hash": "5883329be7172954",
-  "duration_seconds": 72,
-  "source_hash": "c02acfeb9f4e52cc"
+  "audio_hash": "80836900419c4c26",
+  "duration_seconds": 99,
+  "source_hash": "76e6259a21fb9356"
 }

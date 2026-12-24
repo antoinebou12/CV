@@ -1,0 +1,1775 @@
+{
+ "checked": "2026-12-23",
+ "repositories": {
+  ".dotfiles": {
+   "url": "https://github.com/antoinebou12/.dotfiles",
+   "created": "2021-02-27",
+   "pushed": "2023-12-15",
+   "stars": 2,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 21,
+   "my_commits": 21,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "Shell",
+     100
+    ]
+   ]
+  },
+  "AINewsTracker": {
+   "url": "https://github.com/AlgoETS/AINewsTracker",
+   "created": "2023-05-26",
+   "pushed": "2026-11-26",
+   "stars": 25,
+   "forks": 5,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 83,
+   "my_commits": 57,
+   "people": 5,
+   "others": [
+    "umar-sdq",
+    "mrBlackHat777",
+    "makh1102",
+    "MatthieuHanania"
+   ],
+   "releases": 0,
+   "languages": [
+    [
+     "Python",
+     89
+    ],
+    [
+     "Shell",
+     8
+    ],
+    [
+     "Dockerfile",
+     3
+    ]
+   ]
+  },
+  "another-install-script": {
+   "url": "https://github.com/antoinebou12/another-install-script",
+   "created": "2020-01-10",
+   "pushed": "2026-12-09",
+   "stars": 3,
+   "forks": 3,
+   "archived": false,
+   "fork_of": null,
+   "license": "GPL-3.0",
+   "commits": 87,
+   "my_commits": 68,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "Shell",
+     94
+    ],
+    [
+     "Dockerfile",
+     3
+    ],
+    [
+     "Python",
+     3
+    ]
+   ]
+  },
+  "antoinebou12": {
+   "url": "https://github.com/antoinebou12/antoinebou12",
+   "created": "2020-09-07",
+   "pushed": "2026-10-27",
+   "stars": 2,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "GPL-3.0",
+   "commits": 300,
+   "my_commits": 86,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": []
+  },
+  "architecture": {
+   "url": "https://github.com/antoinebou12/architecture",
+   "created": "2022-08-16",
+   "pushed": "2023-07-09",
+   "stars": 1,
+   "forks": 0,
+   "archived": true,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 13,
+   "my_commits": 13,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "HTML",
+     100
+    ]
+   ]
+  },
+  "Artemis-N3DS": {
+   "url": "https://github.com/antoinebou12/Artemis-N3DS",
+   "created": "2026-08-27",
+   "pushed": "2026-10-18",
+   "stars": 0,
+   "forks": 1,
+   "archived": false,
+   "fork_of": "zoeyjodon/moonlight-N3DS",
+   "license": "GPL-3.0",
+   "commits": 942,
+   "my_commits": 100,
+   "people": 37,
+   "others": [
+    "irtimmer",
+    "cgutman",
+    "zoeyjodon",
+    "hhromic",
+    "tomblind",
+    "TheChoconut"
+   ],
+   "releases": 0,
+   "languages": [
+    [
+     "C++",
+     76
+    ],
+    [
+     "C",
+     16
+    ],
+    [
+     "CMake",
+     4
+    ],
+    [
+     "Makefile",
+     3
+    ]
+   ]
+  },
+  "Artemis-Switch": {
+   "url": "https://github.com/antoinebou12/Artemis-Switch",
+   "created": "2026-08-08",
+   "pushed": "2026-12-22",
+   "stars": 46,
+   "forks": 6,
+   "archived": false,
+   "fork_of": "XITRIX/Moonlight-Switch",
+   "license": "GPL-3.0",
+   "commits": 665,
+   "my_commits": 149,
+   "people": 11,
+   "others": [
+    "XITRIX",
+    "Azkali",
+    "luizfbalves",
+    "DDinghoya",
+    "Pianist13r",
+    "Takumi-trbl"
+   ],
+   "releases": 5,
+   "languages": [
+    [
+     "C++",
+     54
+    ],
+    [
+     "C",
+     31
+    ],
+    [
+     "Java",
+     5
+    ],
+    [
+     "Python",
+     3
+    ],
+    [
+     "CMake",
+     3
+    ],
+    [
+     "Objective-C++",
+     2
+    ]
+   ]
+  },
+  "AudioTranscript": {
+   "url": "https://github.com/antoinebou12/AudioTranscript",
+   "created": "2023-04-07",
+   "pushed": "2023-12-15",
+   "stars": 1,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 6,
+   "my_commits": 6,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "Python",
+     100
+    ]
+   ]
+  },
+  "AuthLaravel": {
+   "url": "https://github.com/antoinebou12/AuthLaravel",
+   "created": "2023-04-08",
+   "pushed": "2023-12-15",
+   "stars": 1,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": null,
+   "commits": 15,
+   "my_commits": 15,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "PHP",
+     54
+    ],
+    [
+     "TypeScript",
+     35
+    ],
+    [
+     "Blade",
+     11
+    ]
+   ]
+  },
+  "BatchBacktesting": {
+   "url": "https://github.com/AlgoETS/BatchBacktesting",
+   "created": "2023-03-29",
+   "pushed": "2026-11-26",
+   "stars": 3,
+   "forks": 4,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 41,
+   "my_commits": 39,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "HTML",
+     100
+    ]
+   ]
+  },
+  "bloc": {
+   "url": "https://github.com/antoinebou12/bloc",
+   "created": "2025-01-07",
+   "pushed": "2025-01-09",
+   "stars": 1,
+   "forks": 0,
+   "archived": false,
+   "fork_of": "MrKuros/Blender-Cloud-Storage",
+   "license": "GPL-3.0",
+   "commits": 36,
+   "my_commits": 10,
+   "people": 2,
+   "others": [
+    "MrKuros"
+   ],
+   "releases": 0,
+   "languages": [
+    [
+     "Python",
+     100
+    ]
+   ]
+  },
+  "ChitUI": {
+   "url": "https://github.com/antoinebou12/ChitUI",
+   "created": "2025-05-01",
+   "pushed": "2025-05-04",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": "jangrewe/ChitUI",
+   "license": null,
+   "commits": 9,
+   "my_commits": 0,
+   "people": 2,
+   "others": [
+    "jangrewe",
+    "hanimayahi"
+   ],
+   "releases": 0,
+   "languages": [
+    [
+     "JavaScript",
+     49
+    ],
+    [
+     "HTML",
+     25
+    ],
+    [
+     "Python",
+     23
+    ],
+    [
+     "CSS",
+     4
+    ]
+   ]
+  },
+  "ComfyUI-UML": {
+   "url": "https://github.com/antoinebou12/ComfyUI-UML",
+   "created": "2026-02-23",
+   "pushed": "2026-12-05",
+   "stars": 4,
+   "forks": 3,
+   "archived": false,
+   "fork_of": null,
+   "license": null,
+   "commits": 47,
+   "my_commits": 2,
+   "people": 1,
+   "others": [],
+   "releases": 2,
+   "languages": [
+    [
+     "Python",
+     51
+    ],
+    [
+     "JavaScript",
+     46
+    ],
+    [
+     "HTML",
+     3
+    ]
+   ]
+  },
+  "CV": {
+   "url": "https://github.com/antoinebou12/CV",
+   "created": "2026-01-06",
+   "pushed": "2026-12-22",
+   "stars": 1,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 372,
+   "my_commits": 2,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "JavaScript",
+     36
+    ],
+    [
+     "HTML",
+     20
+    ],
+    [
+     "Mermaid",
+     14
+    ],
+    [
+     "Python",
+     11
+    ],
+    [
+     "CSS",
+     11
+    ],
+    [
+     "TypeScript",
+     3
+    ]
+   ]
+  },
+  "D2COpenAIPlugin": {
+   "url": "https://github.com/antoinebou12/D2COpenAIPlugin",
+   "created": "2023-04-25",
+   "pushed": "2026-12-21",
+   "stars": 9,
+   "forks": 1,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 206,
+   "my_commits": 158,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "Python",
+     100
+    ]
+   ]
+  },
+  "DasherControl": {
+   "url": "https://github.com/antoinebou12/DasherControl",
+   "created": "2021-03-10",
+   "pushed": "2026-05-22",
+   "stars": 8,
+   "forks": 1,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 131,
+   "my_commits": 131,
+   "people": 1,
+   "others": [],
+   "releases": 1,
+   "languages": [
+    [
+     "Rust",
+     47
+    ],
+    [
+     "Vue",
+     44
+    ],
+    [
+     "JavaScript",
+     4
+    ],
+    [
+     "Shell",
+     3
+    ],
+    [
+     "Dockerfile",
+     2
+    ]
+   ]
+  },
+  "Dimension": {
+   "url": "https://github.com/antoinebou12/Dimension",
+   "created": "2026-02-02",
+   "pushed": "2026-12-20",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 15,
+   "my_commits": 1,
+   "people": 2,
+   "others": [
+    "Gourganator"
+   ],
+   "releases": 0,
+   "languages": [
+    [
+     "Rust",
+     64
+    ],
+    [
+     "JavaScript",
+     32
+    ],
+    [
+     "HTML",
+     3
+    ]
+   ]
+  },
+  "donneesqc-mcp": {
+   "url": "https://github.com/antoinebou12/donneesqc-mcp",
+   "created": "2026-07-16",
+   "pushed": "2026-11-10",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": "Stefen-Taime/donneesqc-mcp",
+   "license": "MIT",
+   "commits": 14,
+   "my_commits": 0,
+   "people": 1,
+   "others": [
+    "Stefen-Taime"
+   ],
+   "releases": 0,
+   "languages": [
+    [
+     "Python",
+     97
+    ],
+    [
+     "HTML",
+     3
+    ]
+   ]
+  },
+  "ESP32-7SEG": {
+   "url": "https://github.com/antoinebou12/ESP32-7SEG",
+   "created": "2024-02-13",
+   "pushed": "2026-12-16",
+   "stars": 1,
+   "forks": 1,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 30,
+   "my_commits": 24,
+   "people": 1,
+   "others": [],
+   "releases": 1,
+   "languages": [
+    [
+     "Kotlin",
+     58
+    ],
+    [
+     "C++",
+     40
+    ],
+    [
+     "C",
+     2
+    ]
+   ]
+  },
+  "FlashGames": {
+   "url": "https://github.com/antoinebou12/FlashGames",
+   "created": "2023-10-14",
+   "pushed": "2025-04-10",
+   "stars": 2,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 21,
+   "my_commits": 21,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "HTML",
+     100
+    ]
+   ]
+  },
+  "GithubSimpleFileDownloader": {
+   "url": "https://github.com/antoinebou12/GithubSimpleFileDownloader",
+   "created": "2019-04-21",
+   "pushed": "2022-09-29",
+   "stars": 3,
+   "forks": 0,
+   "archived": true,
+   "fork_of": null,
+   "license": null,
+   "commits": 7,
+   "my_commits": 7,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "JavaScript",
+     98
+    ],
+    [
+     "CSS",
+     2
+    ]
+   ]
+  },
+  "GreenScreenVideotoAlphaPNGs": {
+   "url": "https://github.com/antoinebou12/GreenScreenVideotoAlphaPNGs",
+   "created": "2019-02-14",
+   "pushed": "2026-04-16",
+   "stars": 1,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 7,
+   "my_commits": 5,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "C++",
+     58
+    ],
+    [
+     "Python",
+     32
+    ],
+    [
+     "JavaScript",
+     8
+    ]
+   ]
+  },
+  "hass_renpho": {
+   "url": "https://github.com/antoinebou12/hass_renpho",
+   "created": "2023-09-05",
+   "pushed": "2026-06-08",
+   "stars": 14,
+   "forks": 0,
+   "archived": false,
+   "fork_of": "neilzilla/hass-renpho",
+   "license": null,
+   "commits": 262,
+   "my_commits": 245,
+   "people": 2,
+   "others": [
+    "neilzilla"
+   ],
+   "releases": 8,
+   "languages": [
+    [
+     "Python",
+     100
+    ]
+   ]
+  },
+  "HDR-10bpp-Display-Test": {
+   "url": "https://github.com/antoinebou12/HDR-10bpp-Display-Test",
+   "created": "2018-06-07",
+   "pushed": "2024-03-02",
+   "stars": 13,
+   "forks": 1,
+   "archived": false,
+   "fork_of": null,
+   "license": null,
+   "commits": 18,
+   "my_commits": 18,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "Python",
+     98
+    ],
+    [
+     "Shell",
+     2
+    ]
+   ]
+  },
+  "ipc-toolkit": {
+   "url": "https://github.com/antoinebou12/ipc-toolkit",
+   "created": "2024-09-24",
+   "pushed": "2026-04-16",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": "ipc-sim/ipc-toolkit",
+   "license": "MIT",
+   "commits": 756,
+   "my_commits": 5,
+   "people": 11,
+   "others": [
+    "zfergus",
+    "Huangzizhou",
+    "danielepanozzo",
+    "maxpaik16",
+    "iiiian",
+    "DannyKaufman"
+   ],
+   "releases": 0,
+   "languages": [
+    [
+     "C++",
+     94
+    ],
+    [
+     "CMake",
+     3
+    ],
+    [
+     "Python",
+     2
+    ]
+   ]
+  },
+  "jsonresume-theme-kendall": {
+   "url": "https://github.com/antoinebou12/jsonresume-theme-kendall",
+   "created": "2023-03-30",
+   "pushed": "2024-04-05",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": "LinuxBozo/jsonresume-theme-kendall",
+   "license": "MIT",
+   "commits": 59,
+   "my_commits": 1,
+   "people": 7,
+   "others": [
+    "LinuxBozo",
+    "JaredCubilla",
+    "dbkaplun",
+    "atomfrede",
+    "anthu",
+    "mchelen"
+   ],
+   "releases": 0,
+   "languages": [
+    [
+     "JavaScript",
+     56
+    ],
+    [
+     "CSS",
+     44
+    ]
+   ]
+  },
+  "Kelly_RM": {
+   "url": "https://github.com/AlgoETS/Kelly_RM",
+   "created": "2023-07-05",
+   "pushed": "2026-11-26",
+   "stars": 1,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 15,
+   "my_commits": 9,
+   "people": 2,
+   "others": [
+    "yokogally"
+   ],
+   "releases": 0,
+   "languages": [
+    [
+     "Jupyter Notebook",
+     98
+    ],
+    [
+     "Python",
+     2
+    ]
+   ]
+  },
+  "kroki-playground": {
+   "url": "https://github.com/antoinebou12/kroki-playground",
+   "created": "2024-03-31",
+   "pushed": "2026-12-05",
+   "stars": 0,
+   "forks": 1,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 96,
+   "my_commits": 94,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "TypeScript",
+     98
+    ]
+   ]
+  },
+  "LegosTracker": {
+   "url": "https://github.com/AlgoETS/LegosTracker",
+   "created": "2024-02-27",
+   "pushed": "2026-11-26",
+   "stars": 1,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 15,
+   "my_commits": 15,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "Jupyter Notebook",
+     99
+    ],
+    [
+     "Python",
+     1
+    ]
+   ]
+  },
+  "linkshare": {
+   "url": "https://github.com/antoinebou12/linkshare",
+   "created": "2017-04-30",
+   "pushed": "2022-09-29",
+   "stars": 2,
+   "forks": 0,
+   "archived": true,
+   "fork_of": null,
+   "license": null,
+   "commits": 20,
+   "my_commits": 4,
+   "people": 2,
+   "others": [
+    "NoobCodeMan"
+   ],
+   "releases": 0,
+   "languages": [
+    [
+     "Ruby",
+     55
+    ],
+    [
+     "HTML",
+     20
+    ],
+    [
+     "CSS",
+     13
+    ],
+    [
+     "JavaScript",
+     12
+    ]
+   ]
+  },
+  "LLM2SVG": {
+   "url": "https://github.com/antoinebou12/LLM2SVG",
+   "created": "2025-03-07",
+   "pushed": "2025-03-08",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": "pranavAL/LLM2SVG",
+   "license": null,
+   "commits": 5,
+   "my_commits": 2,
+   "people": 2,
+   "others": [
+    "pranavAL"
+   ],
+   "releases": 0,
+   "languages": [
+    [
+     "Python",
+     100
+    ]
+   ]
+  },
+  "Maestro": {
+   "url": "https://github.com/antoinebou12/Maestro",
+   "created": "2024-08-14",
+   "pushed": "2024-08-19",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": "MaestroETS/PFE008",
+   "license": "AGPL-3.0",
+   "commits": 147,
+   "my_commits": 62,
+   "people": 6,
+   "others": [
+    "JereDacosta",
+    "Alfech",
+    "CharliePoncsak",
+    "PrimePhil",
+    "XJeanson"
+   ],
+   "releases": 0,
+   "languages": [
+    [
+     "Java",
+     47
+    ],
+    [
+     "TypeScript",
+     32
+    ],
+    [
+     "Python",
+     16
+    ],
+    [
+     "Dockerfile",
+     3
+    ],
+    [
+     "HTML",
+     1
+    ]
+   ]
+  },
+  "marketwatch": {
+   "url": "https://github.com/antoinebou12/marketwatch",
+   "created": "2023-03-23",
+   "pushed": "2026-03-03",
+   "stars": 20,
+   "forks": 7,
+   "archived": true,
+   "fork_of": null,
+   "license": "Apache-2.0",
+   "commits": 239,
+   "my_commits": 134,
+   "people": 3,
+   "others": [
+    "torrresagus",
+    "r128w"
+   ],
+   "releases": 13,
+   "languages": [
+    [
+     "Python",
+     78
+    ],
+    [
+     "Jupyter Notebook",
+     13
+    ],
+    [
+     "Jinja",
+     8
+    ],
+    [
+     "Dockerfile",
+     1
+    ]
+   ]
+  },
+  "MarkokChainMonteCarlo": {
+   "url": "https://github.com/AlgoETS/MarkokChainMonteCarlo",
+   "created": "2023-11-21",
+   "pushed": "2026-11-26",
+   "stars": 2,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 11,
+   "my_commits": 11,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "Jupyter Notebook",
+     93
+    ],
+    [
+     "HTML",
+     7
+    ]
+   ]
+  },
+  "MediaBoxDockerCompose": {
+   "url": "https://github.com/antoinebou12/MediaBoxDockerCompose",
+   "created": "2020-05-02",
+   "pushed": "2023-09-19",
+   "stars": 11,
+   "forks": 1,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 41,
+   "my_commits": 40,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": []
+  },
+  "MistubaVideo": {
+   "url": "https://github.com/ETSim/MistubaVideo",
+   "created": "2025-03-03",
+   "pushed": "2026-11-14",
+   "stars": 1,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 28,
+   "my_commits": 8,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "Python",
+     98
+    ],
+    [
+     "Jupyter Notebook",
+     2
+    ]
+   ]
+  },
+  "nova-backtest": {
+   "url": "https://github.com/antoinebou12/nova-backtest",
+   "created": "2023-04-04",
+   "pushed": "2024-04-07",
+   "stars": 0,
+   "forks": 0,
+   "archived": true,
+   "fork_of": "dasya2837/nova-backtest",
+   "license": "MIT",
+   "commits": 619,
+   "my_commits": 3,
+   "people": 4,
+   "others": [
+    "bryansx",
+    "AriiTahiti",
+    "MaelitoP"
+   ],
+   "releases": 0,
+   "languages": [
+    [
+     "Python",
+     100
+    ]
+   ]
+  },
+  "novatorem": {
+   "url": "https://github.com/antoinebou12/novatorem",
+   "created": "2020-09-07",
+   "pushed": "2026-09-03",
+   "stars": 1,
+   "forks": 0,
+   "archived": false,
+   "fork_of": "novatorem/novatorem",
+   "license": "Unlicense",
+   "commits": 141,
+   "my_commits": 3,
+   "people": 9,
+   "others": [
+    "GalexY727",
+    "novatorem",
+    "AlexandrosAlexiou",
+    "EthanShoham",
+    "lizzykerrigan",
+    "johnpc"
+   ],
+   "releases": 0,
+   "languages": [
+    [
+     "Python",
+     82
+    ],
+    [
+     "Jinja",
+     16
+    ],
+    [
+     "HTML",
+     2
+    ]
+   ]
+  },
+  "nxsand": {
+   "url": "https://github.com/antoinebou12/nxsand",
+   "created": "2026-05-27",
+   "pushed": "2026-06-21",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": null,
+   "commits": 30,
+   "my_commits": 2,
+   "people": 1,
+   "others": [],
+   "releases": 1,
+   "languages": [
+    [
+     "C++",
+     80
+    ],
+    [
+     "GLSL",
+     10
+    ],
+    [
+     "Python",
+     4
+    ],
+    [
+     "PowerShell",
+     3
+    ],
+    [
+     "Makefile",
+     2
+    ]
+   ]
+  },
+  "Pan-Tilt-Controller": {
+   "url": "https://github.com/antoinebou12/Pan-Tilt-Controller",
+   "created": "2017-04-24",
+   "pushed": "2018-07-08",
+   "stars": 2,
+   "forks": 0,
+   "archived": true,
+   "fork_of": null,
+   "license": null,
+   "commits": 13,
+   "my_commits": 13,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "Python",
+     100
+    ]
+   ]
+  },
+  "PolyFEMBlenderPlugin": {
+   "url": "https://github.com/ETSim/PolyFEMBlenderPlugin",
+   "created": "2024-10-01",
+   "pushed": "2024-11-05",
+   "stars": 3,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 71,
+   "my_commits": 69,
+   "people": 1,
+   "others": [],
+   "releases": 2,
+   "languages": [
+    [
+     "Python",
+     100
+    ]
+   ]
+  },
+  "RawAnalyser": {
+   "url": "https://github.com/antoinebou12/RawAnalyser",
+   "created": "2017-04-27",
+   "pushed": "2023-12-15",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": null,
+   "commits": 29,
+   "my_commits": 29,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "Python",
+     100
+    ]
+   ]
+  },
+  "retroarch-web-games": {
+   "url": "https://github.com/antoinebou12/retroarch-web-games",
+   "created": "2020-08-27",
+   "pushed": "2026-03-05",
+   "stars": 59,
+   "forks": 16,
+   "archived": true,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 151,
+   "my_commits": 140,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "HTML",
+     47
+    ],
+    [
+     "JavaScript",
+     24
+    ],
+    [
+     "Python",
+     14
+    ],
+    [
+     "Shell",
+     12
+    ],
+    [
+     "Dockerfile",
+     4
+    ]
+   ]
+  },
+  "ReviewHelper": {
+   "url": "https://github.com/antoinebou12/ReviewHelper",
+   "created": "2026-11-10",
+   "pushed": "2026-12-22",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 13,
+   "my_commits": 1,
+   "people": 1,
+   "others": [],
+   "releases": 1,
+   "languages": [
+    [
+     "HTML",
+     71
+    ],
+    [
+     "Python",
+     17
+    ],
+    [
+     "TypeScript",
+     10
+    ],
+    [
+     "CSS",
+     2
+    ]
+   ]
+  },
+  "Salary": {
+   "url": "https://github.com/AlgoETS/Salary",
+   "created": "2023-02-24",
+   "pushed": "2026-11-26",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 50,
+   "my_commits": 45,
+   "people": 2,
+   "others": [
+    "mrBlackHat777"
+   ],
+   "releases": 0,
+   "languages": [
+    [
+     "HTML",
+     51
+    ],
+    [
+     "Jupyter Notebook",
+     48
+    ]
+   ]
+  },
+  "Serilog.Sinks.SentrySDK": {
+   "url": "https://github.com/antoinebou12/Serilog.Sinks.SentrySDK",
+   "created": "2023-06-05",
+   "pushed": "2026-12-21",
+   "stars": 2,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 267,
+   "my_commits": 120,
+   "people": 1,
+   "others": [],
+   "releases": 9,
+   "languages": [
+    [
+     "C#",
+     98
+    ],
+    [
+     "PowerShell",
+     2
+    ]
+   ]
+  },
+  "SimilityVectorEmbedding": {
+   "url": "https://github.com/AlgoETS/SimilityVectorEmbedding",
+   "created": "2024-05-06",
+   "pushed": "2026-11-26",
+   "stars": 1,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 41,
+   "my_commits": 41,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "Jupyter Notebook",
+     100
+    ]
+   ]
+  },
+  "Simulateur": {
+   "url": "https://github.com/AlgoETS/Simulateur",
+   "created": "2024-06-17",
+   "pushed": "2026-11-26",
+   "stars": 2,
+   "forks": 1,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 92,
+   "my_commits": 58,
+   "people": 4,
+   "others": [
+    "oli3161",
+    "raphelSct",
+    "Meilky"
+   ],
+   "releases": 1,
+   "languages": [
+    [
+     "Jupyter Notebook",
+     57
+    ],
+    [
+     "Python",
+     31
+    ],
+    [
+     "HTML",
+     12
+    ]
+   ]
+  },
+  "sm64coopdx-switch-N3DS": {
+   "url": "https://github.com/antoinebou12/sm64coopdx-switch-N3DS",
+   "created": "2026-08-19",
+   "pushed": "2026-10-18",
+   "stars": 4,
+   "forks": 1,
+   "archived": false,
+   "fork_of": "coop-deluxe/sm64coopdx",
+   "license": null,
+   "commits": 5374,
+   "my_commits": 206,
+   "people": 144,
+   "others": [
+    "AgentXLP",
+    "Isaac0-dev",
+    "fgsfdsfgs",
+    "PeachyPeachSM64",
+    "djoslin0",
+    "vrmiguel"
+   ],
+   "releases": 3,
+   "languages": [
+    [
+     "C",
+     83
+    ],
+    [
+     "C++",
+     11
+    ],
+    [
+     "Lua",
+     4
+    ],
+    [
+     "Python",
+     1
+    ]
+   ]
+  },
+  "Spec-Driven-Helper": {
+   "url": "https://github.com/antoinebou12/Spec-Driven-Helper",
+   "created": "2026-11-10",
+   "pushed": "2026-11-10",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 2,
+   "my_commits": 1,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "TypeScript",
+     95
+    ],
+    [
+     "CSS",
+     4
+    ]
+   ]
+  },
+  "Sport-Arbitrage": {
+   "url": "https://github.com/AlgoETS/Sport-Arbitrage",
+   "created": "2024-07-04",
+   "pushed": "2024-07-04",
+   "stars": 1,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 23,
+   "my_commits": 23,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "JavaScript",
+     38
+    ],
+    [
+     "Jupyter Notebook",
+     33
+    ],
+    [
+     "HTML",
+     26
+    ],
+    [
+     "CSS",
+     3
+    ]
+   ]
+  },
+  "SpringBootFilesUploader": {
+   "url": "https://github.com/antoinebou12/SpringBootFilesUploader",
+   "created": "2022-01-15",
+   "pushed": "2023-12-15",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 12,
+   "my_commits": 11,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "Kotlin",
+     100
+    ]
+   ]
+  },
+  "switch-wifi": {
+   "url": "https://github.com/antoinebou12/switch-wifi",
+   "created": "2026-08-09",
+   "pushed": "2026-08-10",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 14,
+   "my_commits": 10,
+   "people": 1,
+   "others": [],
+   "releases": 1,
+   "languages": [
+    [
+     "C++",
+     87
+    ],
+    [
+     "CMake",
+     8
+    ],
+    [
+     "Python",
+     5
+    ]
+   ]
+  },
+  "TCH099": {
+   "url": "https://github.com/antoinebou12/TCH099",
+   "created": "2024-07-19",
+   "pushed": "2025-04-10",
+   "stars": 1,
+   "forks": 1,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 150,
+   "my_commits": 150,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "HTML",
+     30
+    ],
+    [
+     "PHP",
+     24
+    ],
+    [
+     "Java",
+     24
+    ],
+    [
+     "Jupyter Notebook",
+     9
+    ],
+    [
+     "Shell",
+     7
+    ],
+    [
+     "Python",
+     4
+    ]
+   ]
+  },
+  "TradingViewBuilder": {
+   "url": "https://github.com/AlgoETS/TradingViewBuilder",
+   "created": "2023-04-23",
+   "pushed": "2026-11-26",
+   "stars": 4,
+   "forks": 2,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 26,
+   "my_commits": 26,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": []
+  },
+  "TrueMapData": {
+   "url": "https://github.com/ETSim/TrueMapData",
+   "created": "2025-03-08",
+   "pushed": "2026-12-18",
+   "stars": 1,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 117,
+   "my_commits": 52,
+   "people": 1,
+   "others": [],
+   "releases": 6,
+   "languages": [
+    [
+     "Jupyter Notebook",
+     94
+    ],
+    [
+     "Python",
+     6
+    ]
+   ]
+  },
+  "uml-mcp": {
+   "url": "https://github.com/antoinebou12/uml-mcp",
+   "created": "2025-04-01",
+   "pushed": "2026-12-23",
+   "stars": 112,
+   "forks": 29,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 589,
+   "my_commits": 205,
+   "people": 5,
+   "others": [
+    "jannahopp",
+    "Gourganator",
+    "tangi-vass",
+    "ProjectBay"
+   ],
+   "releases": 7,
+   "languages": [
+    [
+     "Python",
+     92
+    ],
+    [
+     "TypeScript",
+     5
+    ],
+    [
+     "JavaScript",
+     2
+    ]
+   ]
+  },
+  "uml-skill": {
+   "url": "https://github.com/antoinebou12/uml-skill",
+   "created": "2026-04-14",
+   "pushed": "2026-04-22",
+   "stars": 0,
+   "forks": 1,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 9,
+   "my_commits": 5,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "Python",
+     100
+    ]
+   ]
+  },
+  "WearBlender": {
+   "url": "https://github.com/ETSim/WearBlender",
+   "created": "2025-07-25",
+   "pushed": "2025-09-18",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 19,
+   "my_commits": 19,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": []
+  },
+  "WearMachine": {
+   "url": "https://github.com/ETSim/WearMachine",
+   "created": "2025-02-24",
+   "pushed": "2026-12-10",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 26,
+   "my_commits": 24,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "C++",
+     100
+    ]
+   ]
+  },
+  "WearSurfacesDatasets": {
+   "url": "https://github.com/ETSim/WearSurfacesDatasets",
+   "created": "2025-04-02",
+   "pushed": "2026-08-31",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 61,
+   "my_commits": 47,
+   "people": 2,
+   "others": [
+    "AlexandreMercierAubin"
+   ],
+   "releases": 0,
+   "languages": [
+    [
+     "Python",
+     100
+    ]
+   ]
+  },
+  "WearTrailsExperiments": {
+   "url": "https://github.com/ETSim/WearTrailsExperiments",
+   "created": "2025-08-22",
+   "pushed": "2025-10-27",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 17,
+   "my_commits": 17,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "HTML",
+     100
+    ]
+   ]
+  },
+  "WordsEnigma": {
+   "url": "https://github.com/antoinebou12/WordsEnigma",
+   "created": "2022-06-18",
+   "pushed": "2024-04-05",
+   "stars": 0,
+   "forks": 0,
+   "archived": false,
+   "fork_of": "UFOKEK/WordsEnigma",
+   "license": "Unlicense",
+   "commits": 28,
+   "my_commits": 28,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "TypeScript",
+     97
+    ],
+    [
+     "CSS",
+     2
+    ]
+   ]
+  },
+  "Workshop1": {
+   "url": "https://github.com/AlgoETS/Workshop1",
+   "created": "2023-09-07",
+   "pushed": "2026-11-26",
+   "stars": 3,
+   "forks": 0,
+   "archived": false,
+   "fork_of": null,
+   "license": "MIT",
+   "commits": 50,
+   "my_commits": 50,
+   "people": 1,
+   "others": [],
+   "releases": 0,
+   "languages": [
+    [
+     "Jupyter Notebook",
+     100
+    ]
+   ]
+  }
+ }
+}

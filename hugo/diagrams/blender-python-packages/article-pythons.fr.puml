@@ -1,0 +1,12 @@
+component "pip install meshio\ndans un terminal" as cmd
+component "Le script ci-dessous" as s
+rectangle "Le Python de l'ordinateur" {
+  folder "Son dossier de paquets" as f1
+}
+rectangle "Blender" {
+  folder "scripts/modules" as f2
+  component "Le Python de Blender" as bp
+}
+cmd -down-> f1
+s -down-> f2
+bp -up-> f2 : regarde ici

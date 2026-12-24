@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Five letters, six tries, in French"
+  goal:
+    - "Word games like Wordle are fun, but the English list is not much help when you think in French."
+    - "WordsEnigma brings the same idea to French words, with a team called UFOKEK."
+  parts: ["Your guess", "Word list", "Colours"]
+  how:
+    - "The page first checks that your guess is a real word."
+    - "It marks the exact letters first, then the ones found elsewhere, so a double letter is never counted twice."
+  uses:
+    - { label: "Play a round", say: "Find a five-letter word in six tries." }
+    - { label: "Study the colours", say: "See why a repeated letter makes this harder than it looks." }
+    - { label: "Look behind it", say: "Explore the accounts and the word pages, built with RedwoodJS." }
+  close: "This is my copy, and the team's version went further. The accents were a whole other enigma."
+fr:
+  tagline: "Cinq lettres, six essais, en français"
+  goal:
+    - "Les jeux comme Wordle sont amusants, mais la liste anglaise n'aide pas beaucoup quand on pense en français."
+    - "WordsEnigma reprend l'idée avec des mots français, pour une équipe nommée UFOKEK."
+  parts: ["Votre essai", "Liste de mots", "Couleurs"]
+  how:
+    - "La page vérifie d'abord que votre essai est un vrai mot."
+    - "Elle marque les lettres exactes en premier, puis celles qui sont ailleurs, pour ne jamais compter une lettre deux fois."
+  uses:
+    - { label: "Jouer une partie", say: "Trouvez un mot de cinq lettres en six essais." }
+    - { label: "Étudier les couleurs", say: "Voyez pourquoi une lettre répétée complique tout." }
+    - { label: "Regarder derrière", say: "Explorez les comptes et les pages de mots, faits avec RedwoodJS." }
+  close: "Ceci est ma copie, et la version de l'équipe est allée plus loin. Une énigme à la fois."

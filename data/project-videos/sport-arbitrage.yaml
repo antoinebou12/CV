@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: The math behind two disagreeing bookmakers
+  goal:
+    - Two betting sites rarely see a match the same way, and sometimes their odds leave a small gap.
+    - This calculator from the AlgoÉTS club checks whether the gap exists, and shows the arithmetic.
+  parts: [Odds from two sites, Sum of inverses, Stake split, Result card]
+  how:
+    - You type the odds from two sites, and the page adds up the inverse of each one.
+    - When that sum falls below one, it shows a result card with a stake split that pays the same on either side.
+  uses:
+    - { label: Check a pair, say: "See whether two sets of odds leave a gap or not." }
+    - { label: Add a draw, say: "Switch to three outcomes when a match can end level." }
+    - { label: Redo the math, say: "Follow the same formulas in a Python notebook with sample odds." }
+  close: The page calls the profit guaranteed, and that is only true on paper. It knows nothing about odds that move or bets that get refused.
+fr:
+  tagline: Le calcul derrière deux cotes en désaccord
+  goal:
+    - Deux sites de paris voient rarement un match du même œil, et parfois leurs cotes laissent un petit écart.
+    - Cette calculatrice du club AlgoÉTS vérifie si l'écart existe, et montre l'arithmétique derrière.
+  parts: [Cotes de deux sites, Somme des inverses, Partage de la mise, Fiche de résultat]
+  how:
+    - Vous entrez les cotes de deux sites, et la page additionne l'inverse de chacune.
+    - Si la somme passe sous un, une fiche affiche un partage de la mise qui rapporte autant d'un bord que de l'autre.
+  uses:
+    - { label: Vérifier une paire, say: "Voyez si deux séries de cotes laissent un écart ou non." }
+    - { label: Ajouter la nulle, say: "Passez à trois issues quand un match peut finir à égalité." }
+    - { label: Refaire le calcul, say: "Suivez les mêmes formules dans un carnet Python avec des cotes d'exemple." }
+  close: La page parle de profit garanti, et ce n'est vrai que sur papier. Elle ignore tout des cotes qui bougent et des paris refusés.

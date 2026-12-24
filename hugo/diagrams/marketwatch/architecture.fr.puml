@@ -1,0 +1,21 @@
+left to right direction
+actor "Votre script" as you
+rectangle "marketwatch" {
+  component "Serveur de cartes\nFastAPI et gabarits Jinja" as cards
+  component "MarketWatchGame\nune partie, appels plus courts" as game
+  component "MarketWatch\nsession, connexion, lecture des pages" as core
+  component "Types d'ordres\net erreurs" as types
+}
+cloud "marketwatch.com" {
+  artifact "Pages des actions" as stock
+  artifact "Pages des parties" as games
+  artifact "API d'ordres" as api
+}
+you --> game
+you --> core
+cards --> core
+game --> core
+core ..> types
+core --> stock
+core --> games
+core --> api

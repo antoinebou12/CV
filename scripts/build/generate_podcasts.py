@@ -52,11 +52,11 @@ API_URL = os.environ.get("PODCAST_API_URL", "https://api.anthropic.com/v1/messag
 
 
 def bundles() -> list[Path]:
-    """Post bundles, top-level project pages and repository notes."""
+    """Articles and project pages. The interactive demo pages have no episode."""
     found = []
-    for parent in (CONTENT / "posts", CONTENT / "projects", CONTENT / "projects" / "notes"):
+    for parent in (CONTENT / "posts", CONTENT / "projects" / "notes"):
         for d in sorted(parent.iterdir()):
-            if d.is_dir() and d.name != "notes" and (d / "index.md").exists():
+            if (d / "index.md").exists():
                 found.append(d)
     return found
 

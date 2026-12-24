@@ -1,32 +1,60 @@
 {
-  "title": "Ten-bit color on a Linux screen",
+  "title": "A staircase or a slope",
   "lines": [
     {
       "speaker": "A",
-      "text": "Most screens show eight bits per color channel. What happens when you give them ten?"
+      "text": "Look at a grey gradient on your screen, from black to white. Is it a smooth slope, or do you see steps?"
     },
     {
       "speaker": "B",
-      "text": "That's what this small experiment explores. Antoine loads image data into a GTK drawing area through Cairo."
+      "text": "If I squint, there are bands. Like a staircase."
     },
     {
       "speaker": "A",
-      "text": "And the trick is in the pixel format?"
+      "text": "An ordinary screen signal has 256 levels of grey. Stretch them over a wide window and each step gets several pixels wide. With ten bits instead of eight, you get 1024 levels, and the staircase starts to look like a ramp."
     },
     {
       "speaker": "B",
-      "text": "Yes. A script called Viewer3 makes it explicit: each channel sample is masked and packed into one thirty-two-bit number, then used to build an RGB thirty surface."
+      "text": "So I buy an HDR monitor and it's solved."
     },
     {
       "speaker": "A",
-      "text": "So you see exactly how ten-bit pixels are laid out."
+      "text": "That's the trap. The application, the graphics system, the driver, the cable and the screen all have to agree. If one of them falls back to eight bits, you may never be told."
     },
     {
       "speaker": "B",
-      "text": "Right, and it's a handy way to test color banding and brightness curves on Linux display servers. The Python code is short, which makes it easy to read. The written page walks through it."
+      "text": "So how do I find out?"
+    },
+    {
+      "speaker": "A",
+      "text": "Antoine wrote a small Python test for Linux. It draws a ten-bit gradient in a window, and you look. Smooth ramp, good sign. Bands, something in the chain isn't following."
+    },
+    {
+      "speaker": "B",
+      "text": "What's tricky about drawing a gradient?"
+    },
+    {
+      "speaker": "A",
+      "text": "Fitting three colours in one number. Picture three numbers of three digits written side by side, to make a single number of nine digits. Red goes on the left, green in the middle, blue on the right. The program does that for every pixel."
+    },
+    {
+      "speaker": "B",
+      "text": "And the measuring instrument is my eyes."
+    },
+    {
+      "speaker": "A",
+      "text": "Yes, and that's the limit. It checks precision, so it says nothing about brightness or colour calibration."
+    },
+    {
+      "speaker": "B",
+      "text": "Who needs this?"
+    },
+    {
+      "speaker": "A",
+      "text": "Someone setting up a Linux machine with that kind of monitor. Save your work first, because the test restarts the graphical session."
     }
   ],
-  "audio_hash": "98d88efc00e70577",
-  "duration_seconds": 42,
-  "source_hash": "8fc46134f2f7243d"
+  "audio_hash": "e01988fe92eca708",
+  "duration_seconds": 90,
+  "source_hash": "0684db73fdaf426f"
 }

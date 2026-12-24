@@ -1,115 +1,144 @@
-# AuthLaravel: Sessions, roles and Inertia pages
+# AuthLaravel: a lab on logins, roles and sessions
 
-> AuthLaravel is an access-control learning project with a Laravel backend and Vue pages delivered through Inertia. The route definitions show how…
+> A Laravel and React lab for a security course: sign up, sign in with a limit on attempts, reset a password and show an admin page.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/authlaravel/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/authlaravel/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/AuthLaravel
-- Inspected revision: 2ec4e5d4367341fa789c0027d17ecd43ba80cf01
+- Created: 2023-04-08. Last activity: 2023-12-15
+- Commits: 15. Stars: 1. License: -
+- Languages: PHP 54%, TypeScript 35%, Blade 11%
 
-## Summary
 
-AuthLaravel is an access-control learning project with a Laravel backend and Vue pages delivered through Inertia. The route definitions show how authenticated users reach their dashboard and how administrators receive a different view.
 
-**Why it exists:** Clean Laravel authentication template implementing JWT, session management, and role-based policies.
+## A security lab
 
-**Best fit:** Secure boilerplate foundation for Laravel API and web applications.
+This is lab 5 of the course GTI619. The assignment, copied in the README, asks for an application with three roles (administrator, residential customer representative, business customer representative), safe passwords, safe sessions and protection against mass guessing.
 
-## Use cases
+Think of a building. **Authentication** is the badge check at the door. **Authorization** is which rooms that badge opens. **A session** is the visitor sticker you wear so nobody asks for your badge at every door. The project is a place to practise all three.
 
-Laravel 10 and React (Inertia) lab app for ÉTS GTI619 on roles, login throttling and password flows.
+## What works and what does not
 
-- **Register an account** (Registered user): RegisteredUserController stores a new user with email, username, phone and password; the form is resources/js/Pages/Auth/Register.tsx.
-- **Log in with throttling** (Registered user, Administrator): LoginRequest locks an email and IP pair after 5 failed attempts and records login_attempts, browser, OS, IP and last_login on the user row.
-- **Reset a forgotten password** (Registered user, Mailpit (dev mail)): The forgot-password routes send a reset link by email; in the Sail stack, Mailpit catches it and shows it on port 8025.
-- **Change profile and password** (Registered user): PUT /password goes to PasswordController, and /profile lets the user edit, update or delete the account through ProfileController.
-- **View all users as admin** (Administrator): /admin uses the AdminAuthenticated middleware, and /dashboard renders AdminDashboard.tsx with every user’s email, roles and permissions when the role is roles:admin; other roles get the plain dashboard.
+It started from Laravel Breeze, the official sign-in starter, with React pages written in TypeScript and delivered through Inertia. On top of that, the code adds roles, a record of each connection and a usage limit.
 
-### Scenario: Run the lab and test role-based access
+| Feature | State in the code |
+| --- | --- |
+| Register, sign in, sign out, reset and change a password | Present |
+| Email verification before the dashboard | Present |
+| Admin page that lists the accounts | Present |
+| Lock after 5 failed attempts for one email and address | Present |
+| Residential and business customer lists | Not built; only the role names exist |
+| Two-factor authentication | Database columns and a panel, no check of any code |
+| Password rules (capitals, digits, symbols) | Written, but not applied |
+| reCAPTCHA on the registration form | Shown in the page, not checked by the server |
 
-1. From AuthLaravel/, run ./vendor/bin/sail up -d to start the app with MariaDB, Redis and Mailpit.
-2. Run ./vendor/bin/sail artisan migrate and db:seed to create the admin, user, residential and business accounts.
-3. Open http://localhost/login and sign in as admin@example.com to see the user table on the dashboard.
-4. Sign in as user@example.com and open /admin; the middleware sends the user back to the dashboard.
-5. Use Forgot password and read the reset email in Mailpit at http://localhost:8025.
+The password line is worth a look. The settings are returned as a plain list, while Laravel expects a rule object there and ignores anything else. Only its default minimum of 8 characters applies. A security setting can look right and do nothing, so it needs a test that tries a weak password.
 
-## Languages (GitHub Linguist bytes)
+## Signing in
 
-| Language | % |
-| --- | ---: |
-| PHP | 53.63 |
-| TypeScript | 35.05 |
-| Blade | 10.93 |
-| JavaScript | 0.37 |
-| CSS | 0.02 |
+**One login request**
 
-## Getting started (repository commands, not run here)
+```text
+actors: Browser | Login request | Laravel Auth | Database
+Browser -> Login request: Email or username and password
+Login request -> Login request: Too many tries for this email and IP?
+Login request -> Database: Records attempt, browser, system, IP
+Login request -> Laravel Auth: Checks the password
+Laravel Auth -> Database: Compares with the stored bcrypt hash
+Laravel Auth --> Login request: Right or wrong
+Login request -> Database: Right: resets the attempt counter
+Login request --> Browser: New session ID, then the dashboard
+```
 
-### AuthLaravel/README.md · Steps
+The new session ID matters. Without it, someone who planted a known session before you signed in could ride along after. That trick is called session fixation.
+
+## How it is put together
+
+Laravel decides who may see what, then hands React the data for one page. There is no separate public API between them.
+
+*Diagram: Every request passes through routes and middleware before any controller or page.*
+
+## Slowing down guessing
+
+A password can be guessed by trying many of them. This method runs before each check.
+
+[AuthLaravel/app/Http/Requests/Auth/LoginRequest.php](https://github.com/antoinebou12/AuthLaravel/blob/2ec4e5d4367341fa789c0027d17ecd43ba80cf01/AuthLaravel/app/Http/Requests/Auth/LoginRequest.php#L71-L101)
+
+```php
+public function ensureIsNotRateLimited(): void
+{
+
+    $user = User::where("email", $this->input('email'))->first();
+    if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
+        // $user = User::where("email", $this->input('email'))->orWhere("username", $this->input('username'))->first();
+        if ($user) {
+            $user->login_attempts++;
+            $user->browser = $this->getBrowser( $this->header('User-Agent') );
+            $user->os = $this->getOS( $this->header('User-Agent') );
+            $user->ip = $this->ip();
+            $user->last_login = now();
+            $user->save();
+        }
+        return;
+    }
+    if ($user) {
+        $user->login_attempts++;
+    }
+
+    event(new Lockout($this));
+
+    $seconds = RateLimiter::availableIn($this->throttleKey());
+
+    throw ValidationException::withMessages([
+        'email' => trans('auth.throttle', [
+            'seconds' => $seconds,
+            'minutes' => ceil($seconds / 60),
+        ]),
+    ]);
+}
+```
+
+- Lines 4: Finds the account by email, to keep a trace on it.
+- Lines 5: The limiter counts failures per key: the typed email plus the visitor's address. Under five, the request continues.
+- Lines 7-13: Every try on a known account records who knocked: browser, system, address and time.
+- Lines 21: Announces a lockout, so other code could send an alert.
+- Lines 23-30: Refuses with the number of seconds left to wait.
+
+One detail: the time is stored as `last_login` even when the password turns out to be wrong. It records the last attempt, which is a different thing. The lookup also uses the email only: a sign-in by username leaves no trace, and all usernames tried from one address share one counter.
+
+## Run it
+
+The repository has the application in the `AuthLaravel/` subfolder. You need PHP 8.1 or newer, Composer, Node and Docker. The commands below follow the README and the project files; I did not run them for this page.
 
 ```bash
+cd AuthLaravel
+composer install
+npm install
+cp .env.example .env
 ./vendor/bin/sail up -d
-npm build
-./vendor/bin/sail artisan migrate
-./vendor/bin/sail artisan db:seed
-http://localhost/login
-email: http://localhost:8025
+./vendor/bin/sail artisan key:generate
+./vendor/bin/sail artisan migrate --seed
+npm run dev
 ```
 
-### README.md · Steps
+The seeder creates one demo account per role with the same weak password. Keep it on your own machine.
 
-```bash
-./vendor/bin/sail up -d
-npm build
-./vendor/bin/sail artisan migrate
-./vendor/bin/sail artisan db:seed
-http://localhost/login
-email: http://localhost:8025
-```
+## Access it needs
 
+| It uses | For | What to know |
+| --- | --- | --- |
+| Ports 80 and 5173 | Web app and Vite | Set by the Sail Compose file |
+| MariaDB and Redis | Accounts and services | Their ports are published too, 3306 and 6379 |
+| Mailpit, port 8025 | Reading the emails the app sends | A development mailbox, nothing leaves your machine |
+| reCAPTCHA | Registration form | A Google service |
 
-## Features and components
+## Before anyone reuses it
 
-- **Routes and middleware** — The dashboard route uses auth and verified middleware, then tests the user’s admin role. The admin branch loads users and renders AdminDashboard; other users receive Dashboard. The /admin route has its own middleware declaration.
-- **Pages and account actions** — Inertia connects server-side route decisions to frontend pages. Profile editing delegates to ProfileController, while password-reset routes use Laravel’s password broker. Authentication and page selection are related but separate operations.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- Browser request → Laravel middleware
-- Laravel middleware → Role and route logic
-- Role and route logic → Inertia response
-- Inertia response → Vue page
-
-```mermaid
-flowchart LR
-  n0["Browser request"]
-  n1["Laravel middleware"]
-  n2["Role and route logic"]
-  n3["Inertia response"]
-  n4["Vue page"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
-```
-
-**One path through the code:** Compare /dashboard with /admin in routes/web.php. Both select an administrative page, but their middleware differs. Authorization should be checked on the underlying data operations as well as on page navigation.
-
-## Constraints and checks
-
-This is coursework, not a security certification. The routes alone do not prove that every controller operation enforces the intended role model.
-
-## Files to read
-
-- [AuthLaravel/routes/web.php](https://github.com/antoinebou12/AuthLaravel/blob/main/AuthLaravel/routes/web.php)
-- [AuthLaravel/composer.json](https://github.com/antoinebou12/AuthLaravel/blob/main/AuthLaravel/composer.json)
-- [AuthLaravel/package.json](https://github.com/antoinebou12/AuthLaravel/blob/main/AuthLaravel/package.json)
+This is coursework, not a base for a real site. Besides the gaps above, debug code should come out and the admin page should send only the fields it shows.
 
 

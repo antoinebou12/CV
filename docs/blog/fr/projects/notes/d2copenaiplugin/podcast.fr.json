@@ -1,40 +1,60 @@
 {
-  "title": "Du texte aux diagrammes pour ChatGPT",
+  "title": "Le greffon qui a survécu à sa boutique",
   "lines": [
     {
       "speaker": "A",
-      "text": "Décris un diagramme en texte simple et reçois une image. C'était l'idée d'un plugin ChatGPT sur lequel Antoine a travaillé."
+      "text": "Il y a des projets qui durent plus longtemps que leur magasin. Celui-ci est né en 2023, comme greffon pour la boutique de ChatGPT."
     },
     {
       "speaker": "B",
-      "text": "D2COpenAIPlugin est un petit service FastAPI avec un manifeste de plugin et une description OpenAPI, pour que ChatGPT sache l'appeler."
+      "text": "Elle a fermé, cette boutique-là."
     },
     {
       "speaker": "A",
-      "text": "Et les images viennent d'où ?"
+      "text": "On n'installe plus rien de cette façon, en effet. Mais le service répond encore. Il s'appelle Diagram2Code, et il part d'un petit agacement : ChatGPT sait écrire le code d'un diagramme, mais pas en faire une image à lui seul."
     },
     {
       "speaker": "B",
-      "text": "De moteurs de diagrammes existants. Le service regarde le langage demandé et choisit le bon chemin : PlantUML, Mermaid ou Kroki."
+      "text": "On reste donc avec un tas de texte."
     },
     {
       "speaker": "A",
-      "text": "Donc une sorte d'aiguillage."
+      "text": "Avec ce service, on envoie le texte et on récupère trois choses : un lien vers l'image, la source, et un lien vers un éditeur pour continuer."
     },
     {
       "speaker": "B",
-      "text": "Sympathique, en plus. Un seul point d'entrée, plusieurs moteurs, et l'appelant n'a pas à savoir lequel a dessiné."
+      "text": "Comment on survit à la fermeture de son magasin ?"
     },
     {
       "speaker": "A",
-      "text": "Tout est en Python, sous licence MIT."
+      "text": "On ouvre d'autres portes. Antoine en a fait deux : une pour les GPT personnalisés, et une pour les applications qui parlent M C P, une façon commune de brancher des outils à un assistant."
     },
     {
       "speaker": "B",
-      "text": "Un bel exemple de service léger qui relie un assistant de conversation à de vrais outils. La page complète donne le détail."
+      "text": "Deux portes, c'est deux fois plus d'entretien, non ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Pas ici. Imagine un commerce avec une porte d'entrée et une porte de côté. À l'intérieur, il y a un seul comptoir. Les deux portes mènent à la même fonction, donc elles ne peuvent pas se contredire."
+    },
+    {
+      "speaker": "B",
+      "text": "Et derrière le comptoir, qui dessine ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Un autre de ses projets, le serveur UML M C P. Le service lui transmet la commande. Il est donc serveur pour ChatGPT, et client du serveur de diagrammes."
+    },
+    {
+      "speaker": "B",
+      "text": "Je peux lui confier les plans secrets de l'entreprise ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Non. Le texte passe par un service public. Garde ça pour des schémas que tu montrerais à tout le monde."
     }
   ],
-  "audio_hash": "7d5c1287bcf01add",
-  "duration_seconds": 53,
-  "source_hash": "ee48856fcab9e955"
+  "audio_hash": "9f30d8ccb2b07b2d",
+  "duration_seconds": 98,
+  "source_hash": "dda1fa956ab426b3"
 }

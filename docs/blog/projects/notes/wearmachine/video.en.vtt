@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script c7088a7cb9f9cd7a
+
+00:00:00.500 --> 00:00:02.479
+Parts to build a small wear bench
+
+00:00:03.749 --> 00:00:09.780
+Rub ten samples by hand and you get ten different results, because no arm pushes the same way twice.
+
+00:00:10.100 --> 00:00:16.067
+This bench drags them over sandpaper with a motor, under a weight you choose, and the files to build it are here.
+
+00:00:17.337 --> 00:00:22.043
+You type a distance, and the Arduino makes the motor pull the sample back and forth.
+
+00:00:22.363 --> 00:00:27.305
+Then the sample goes under a surface scanner, and you start again to see how the wear grows.
+
+00:00:28.575 --> 00:00:31.141
+Send the ready-made files to a 3D printer.
+
+00:00:31.461 --> 00:00:36.087
+Open the solid models in your CAD software and change a dimension for your own samples.
+
+00:00:36.407 --> 00:00:40.824
+Test with 10 grams, 1 kilogram, or one of the five weights in between.
+
+00:00:42.094 --> 00:00:48.067
+The scanner itself is a commercial product, so it isn't in the files. The sandpaper is easier to find.

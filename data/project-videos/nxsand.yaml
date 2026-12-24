@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "A falling-sand toy for the Switch"
+  goal:
+    - "Some games have no goal at all: you drop sand, add water, and lose an hour watching what happens."
+    - "NXSand is that kind of sandbox, made for a Switch that runs homebrew, with a version for your computer too."
+  parts: ["Touch or buttons", "Grid of materials", "Rules on the GPU", "Picture on screen"]
+  how:
+    - "Your finger or the controller paints materials into a big grid."
+    - "At each step the graphics chip applies the rules to that grid, decides what falls and what reacts, then draws the result."
+  uses:
+    - { label: "Mix materials", say: "Pour water on lava and you get stone, with a bit of smoke." }
+    - { label: "Save your world", say: "Keep up to three worlds and come back to them later." }
+    - { label: "Spare the battery", say: "Choose a lighter setting on the go, or better quality when the console is plugged in." }
+  close: "There is no score and no ending. That is rather the point."
+fr:
+  tagline: "Un bac à sable de particules sur Switch"
+  goal:
+    - "Certains jeux n'ont aucun but : on verse du sable, on ajoute de l'eau, et une heure disparaît à regarder."
+    - "NXSand est un bac à sable de ce genre, pour une Switch qui accepte les applications maison, avec une version pour ordinateur."
+  parts: ["Tactile ou boutons", "Grille de matériaux", "Règles sur le GPU", "Image à l'écran"]
+  how:
+    - "Votre doigt ou la manette peint des matériaux dans une grande grille."
+    - "À chaque étape, la puce graphique applique les règles à cette grille, décide de ce qui tombe et de ce qui réagit, puis dessine le résultat."
+  uses:
+    - { label: "Mélanger les matériaux", say: "Versez de l'eau sur la lave et vous obtenez de la pierre, avec un peu de fumée." }
+    - { label: "Sauvegarder son monde", say: "Gardez jusqu'à trois mondes et retrouvez-les plus tard." }
+    - { label: "Ménager la batterie", say: "Prenez un réglage léger en déplacement, ou une meilleure qualité quand la console est branchée." }
+  close: "Il n'y a ni pointage ni fin. C'est un peu l'idée."

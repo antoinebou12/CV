@@ -1,62 +1,49 @@
 ---
 name: project-docs
-description: Use when editing Hugo project pages, the projects catalog, repository-note templates, repository_profiles, repository_api_guides, or project documentation CSS/JS. Enforces the ChitUI-preview documentation shell, verified-content rules, and section order.
+description: Use when editing Hugo project pages, the projects list, project films or audio, the repository-note template, or the repository data files. Covers page order, where each fact comes from, and what must not be invented.
 ---
 
-# Project documentation pages
+# Project pages
 
-## When to use
+One page per public project: `hugo/content/projects/notes/<slug>/index.md` and `index.fr.md`. Every folder must appear once in `hugo/data/project_catalog.yaml`, or the build stops.
 
-Editing `hugo/layouts/shortcodes/repository-note.html`, project partials, `hugo/layouts/projects/list.html`, `hugo/assets/repository-notes.css`, `hugo/assets/projects-directory.css`, `hugo/data/repository_*.json`, or bilingual `content/projects/notes/**`.
+- Layout: `hugo/layouts/projects/single.html`, styles in `hugo/assets/project.css`.
+- A page whose Markdown is `{{< repository-note >}}` is written from data. Any other page is written by hand and keeps the same header and end.
+- The page is short. The long technical notes are in its Markdown version (`single.context.md`, `partials/context/project-brief.md`).
 
-## Visual system
+## Order
 
-- Scope the shell under `.repo-doc` (notes) and `.repo-directory` (catalog). Blog posts keep the journal theme.
-- Tokens and components are in root `DESIGN.md`. Prefer a MkDocs-like reading layout: TOC + ~65ch content, hairline rules, definition lists for features, Mermaid behind `<details>`.
-- Dark defaults: `--bg #0a1019`, `--panel #111c2a`, `--text #edf4fb`, `--muted #c2d0de`, `--accent #6fdbd0`. Light muted stays ≥4.5:1 on `--bg`.
-- Set `color` on every text node from `--text` or `--muted`. Never rely on inherited prose colors.
-- Use Fraunces only for project and catalog titles, system UI for body text, and monospace for commands. Do not dump language-bar label text into the track.
+1. Name, one-line summary, facts (language, stars, licence, fork, archived), link to the code and the demo
+2. Film, then audio episode
+3. What you can do with it, with one example
+4. Run it
+5. How it is built: diagram, parts, one path through the code, limits
+6. Read more: articles, technical notes, source files
 
-## Required section order
+## Data
 
-1. Title (one `h1`, first in the hero panel)
-2. Status chips (kind / fork / API / Docker — metadata, not display type)
-3. Technology badges
-4. Language percentages (Linguist bytes)
-5. Introduction / overview
-6. Getting Started (`#installation`)
-7. README excerpts (`#reader-guide`)
-8. Features
-9. Architecture (`#architecture`) — Context / Components / Deployment when data exists; Mermaid at 100%
-10. Optional workflow (`#workflow`) only if `repository_profiles.workflow` exists
-11. API (`#api-contract`) only if an API guide exists
-12. Deployment when Compose/Docker evidence exists (table + topology Mermaid from `services`)
-13. Algorithm (`#algorithm`) only if `repository_profiles.algorithm` exists
-14. Code structure, limits, sources
+| File in `hugo/data/` | Holds |
+| --- | --- |
+| `project_catalog.yaml` | Featured projects, groups, merged pull requests |
+| `project_use_cases.json` | Summary, uses, example (`docs/development/project-use-cases.md`) |
+| `repository_notes.json` | Introduction, parts, diagram, path through the code, limits, sources |
+| `repository_analysis.json` | Languages, installation commands, types |
+| `repository_handbooks.json`, `repository_api_guides.json`, `repository_profiles.json` | README chapters, endpoints, Docker |
+| `project_demos.json` | Live demo address |
 
-Keep test anchors: `languages`, `overview`, `installation`, `architecture`, `api-contract`, `code-structure`, `constraints`, `source-files`.
+Film scripts are in `data/project-videos/<slug>.yaml`.
 
 ## Content rules
 
-- Follow the repository README structure; enrich with source-verified details.
-- Omit empty API, algorithm, or workflow sections.
-- Permission claims name the handler check. README role labels alone are not enough.
-- Local-dev passwords stay labeled as samples.
-- `depends_on` is startup order, not readiness.
-- Do not invent language percentages, ports, benchmarks, or live demos.
+- Facts come from the README or the source, and the page names the file.
+- A permission claim names the check in the handler. A role in a README is not enough.
+- Local passwords are labelled as samples. `depends_on` is a start order, not readiness.
+- Do not invent language percentages, ports, benchmarks or live demos.
+- Every text exists in English and French.
 
-## Data sources
+## Verify
 
-- `repository_notes.json` — intro, parts, nodes, edges, limits, sources
-- `repository_analysis.json` — languages, installation, types
-- `repository_handbooks.json` — README chapters
-- `repository_api_guides.json` — endpoints and access wording
-- `repository_profiles.json` — badges, Compose services, Docker commands, workflow steps
-
-## Verification
-
-- Hugo build succeeds.
-- Light and dark: readable text, no page-level horizontal overflow at 390 / 768 / 1280.
-- Getting Started appears above architecture; diagrams start at 100% and provide Fit, zoom, fullscreen, and SVG export controls.
-- Catalog search and language filters work without a search service.
-- Run `CV_NOTES_SITE=hugo/public node --test scripts/verify/repository-notes.test.mjs` after a local Hugo build when changing structure.
+```bash
+cd tools/ux-audit && npm test -- e2e/projects.spec.ts
+CV_NOTES_SITE=tmp/e2e-site/blog node --test scripts/verify/repository-notes.test.mjs   # from the repository root
+```

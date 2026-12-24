@@ -1,0 +1,9 @@
+database "Prix d'avant 2023" as past
+database "Prix de 2023\nsous clé" as real
+component "Mouvement moyen\net volatilité" as m
+component "1 000 années\nsimulées" as sim
+component "Comparaison" as c
+past -down-> m
+m -down-> sim
+sim -down-> c
+real -down--> c

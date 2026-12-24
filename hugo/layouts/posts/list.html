@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{- $fr := eq .Lang "fr" -}}{{- $i := cond $fr 1 0 -}}
+{{- $listed := slice -}}{{- range hugo.Data.post_topics }}{{ $listed = $listed | append .posts }}{{ end -}}
+{{- range where site.RegularPages "Section" "posts" -}}
+  {{- if not (in $listed (path.Base .File.Dir)) }}{{ errorf "article %s is missing from data/post_topics.yaml" .File.Path }}{{ end -}}
+{{- end }}
+<article class="catalog not-prose">
+  <header>
+    <h1>{{ .Title }}</h1>
+    <p class="catalog-lead">{{ .Description }}</p>
+    <nav class="post-topics" aria-label="{{ if $fr }}Sujets{{ else }}Topics{{ end }}">{{ range hugo.Data.post_topics }}<a href="#{{ .id }}">{{ index .label $i }}</a>{{ end }}</nav>
+  </header>
+  {{ range hugo.Data.post_topics }}
+  <section aria-labelledby="{{ .id }}">
+    <h2 id="{{ .id }}">{{ index .label $i }}</h2>
+    <ul class="post-rows">
+      {{- $pages := slice -}}
+      {{- range .posts }}{{ with site.GetPage (printf "/posts/%s" .) }}{{ $pages = $pages | append . }}{{ else }}{{ errorf "unknown article %s in post_topics.yaml" . }}{{ end }}{{ end -}}
+      {{- range sort $pages "Date" "desc" }}{{ partial "post-row.html" . }}{{ end }}
+    </ul>
+  </section>
+  {{ end }}
+</article>
+{{ end }}

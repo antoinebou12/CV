@@ -1,0 +1,19 @@
+left to right direction
+actor "MCP client" as client
+node "Your computer" {
+  component "uml-mcp\nover stdio" as local
+}
+node "Docker Compose or Helm" {
+  component "uml-mcp\nport 8000" as docker
+  component "Kroki containers" as dk
+}
+cloud "Vercel" {
+  component "uml-mcp\nno sign-in" as hosted
+}
+cloud "kroki.io" as public
+client --> local
+client --> docker
+client --> hosted
+docker --> dk
+local --> public
+hosted --> public

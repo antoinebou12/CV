@@ -1,44 +1,60 @@
 {
-  "title": "LLM2SVG: looking closely at SVG data",
+  "title": "A strict doorman for machine-made drawings",
   "lines": [
     {
       "speaker": "A",
-      "text": "Ask an AI for a vector drawing and you get SVG code. But is that code actually valid, and what does good SVG look like?"
+      "text": "\"A starlit night over snow-covered peaks.\" Now draw that, using only text."
     },
     {
       "speaker": "B",
-      "text": "That's what this project looks into?"
+      "text": "Text? No pencil, no pixels?"
     },
     {
       "speaker": "A",
-      "text": "Yes. This LLM2SVG fork gathers SVG dataset utilities and an evaluation-oriented scaffold. It's a place to inspect examples and understand the constraints of the format."
+      "text": "That's what an SVG file is. You write \"circle, here, this big\", and the computer draws it. A language model writes text, so in theory it can draw too."
     },
     {
       "speaker": "B",
-      "text": "And the prompting side?"
+      "text": "And in practice?"
     },
     {
       "speaker": "A",
-      "text": "The project describes a structured prompt framework plus a Python validator, aimed at getting crisp, valid SVG illustrations out of language model answers."
+      "text": "The file might be broken, far too big, or look nothing like snowy peaks. The task comes from a project called LLM2SVG, by pranavAL. Antoine's fork adds a data folder and the Python tools to study such drawings before training anything."
     },
     {
       "speaker": "B",
-      "text": "So check first, claim later."
+      "text": "What sort of data?"
     },
     {
       "speaker": "A",
-      "text": "I like that way of putting it. It's all Python, a small codebase, with the upstream project credited."
+      "text": "Fifteen descriptions with fifty-two example drawings, made with several models. So you can compare how each one handled the same request."
     },
     {
       "speaker": "B",
-      "text": "Handy if you want to understand SVG data before building on it."
+      "text": "And the tools?"
     },
     {
       "speaker": "A",
-      "text": "Exactly. The written page walks through it."
+      "text": "The one I like is the doorman. A generated file can't be trusted. It could hold a script, call a web address, or hide a photo inside. So the validator checks the size, then walks through every element of the drawing with a guest list in hand."
+    },
+    {
+      "speaker": "B",
+      "text": "So it looks for the bad guests?"
+    },
+    {
+      "speaker": "A",
+      "text": "The other way around. It only knows the good ones. Any element that isn't on the list is refused, even if nobody ever thought of it as a threat. And a link can only point somewhere inside the same drawing."
+    },
+    {
+      "speaker": "B",
+      "text": "That's a rule I could reuse elsewhere."
+    },
+    {
+      "speaker": "A",
+      "text": "It works well for any file you didn't write yourself. Just know what this repository is: preparation. The model and the scoring still have to be written, and the page marks them with dashed boxes."
     }
   ],
-  "audio_hash": "87742f5a11e108d6",
-  "duration_seconds": 51,
-  "source_hash": "fd97dfed5c12de48"
+  "audio_hash": "a0c8a7707ace2862",
+  "duration_seconds": 96,
+  "source_hash": "d57b274e779d3bca"
 }

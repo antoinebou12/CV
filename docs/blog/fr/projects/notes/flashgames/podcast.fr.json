@@ -1,40 +1,68 @@
 {
-  "title": "Garder en vie de petits jeux Flash",
+  "title": "Des jeux dans la boîte à souvenirs",
   "lines": [
     {
       "speaker": "A",
-      "text": "Tu te souviens des petits jeux de navigateur du début des années 2010 ? La plupart ont disparu avec Flash."
+      "text": "Il y a du monde qui retrouve ses dessins d'enfance dans une vieille boîte. Antoine, lui, a retrouvé des jeux vidéo."
     },
     {
       "speaker": "B",
-      "text": "FlashGames, c'est la façon d'Antoine de garder jouables certaines de ses créations. Une petite collection de jeux ActionScript avec leurs ressources."
+      "text": "Des jeux qu'il avait gardés ?"
     },
     {
       "speaker": "A",
-      "text": "Mais les navigateurs ont abandonné Flash. Comment ça tourne ?"
+      "text": "Des jeux qu'il avait faits ! Il avait environ douze ans, en 2010, et c'était pour une activité parascolaire. Le web débordait de petits jeux Flash à l'époque."
     },
     {
       "speaker": "B",
-      "text": "Avec Ruffle, un lecteur Flash qui fonctionne dans le navigateur. La page choisit un fichier de jeu et le confie à Ruffle."
+      "text": "J'y ai laissé quelques après-midis de devoirs."
     },
     {
       "speaker": "A",
-      "text": "Donc le jeu et la page sont séparés."
+      "text": "Mais à la fin de 2020, Flash Player a été abandonné. Les navigateurs ont cessé de lire ces fichiers. Les jeux existaient encore, et plus personne ne pouvait y jouer."
     },
     {
       "speaker": "B",
-      "text": "Oui, le fichier du jeu et le HTML autour restent deux éléments distincts, ce qui garde le tout simple. C'est une page statique, sous licence MIT, avec un lien pour jouer en ligne."
+      "text": "Il a donc tout refait à neuf."
     },
     {
       "speaker": "A",
-      "text": "Une petite capsule temporelle sur laquelle on peut cliquer."
+      "text": "Même pas. Un jeu Flash, c'est un paquet fermé avec les dessins, les sons et le code. Il existe un projet nommé Ruffle, écrit par d'autres, qui sait ouvrir ce paquet dans le navigateur et le jouer."
     },
     {
       "speaker": "B",
-      "text": "Exactement. La page complète explique les composants."
+      "text": "Ce sont les vrais fichiers, alors."
+    },
+    {
+      "speaker": "A",
+      "text": "Les mêmes qu'en 2010. Antoine a fait la page autour : elle demande un lecteur à Ruffle, lui donne le jeu, et c'est parti."
+    },
+    {
+      "speaker": "B",
+      "text": "On joue à quoi ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Il y en a trois. Dans Tag, on poursuit sans se faire toucher. Dans Ricochet Kill, on fait rebondir ses tirs sur les murs. Dans Ballon, il faut réagir au bon moment."
+    },
+    {
+      "speaker": "B",
+      "text": "Je veux défier ma sœur."
+    },
+    {
+      "speaker": "A",
+      "text": "Envoie-lui le lien du jeu, elle va tomber directement dessus. Pas de compte, rien à installer."
+    },
+    {
+      "speaker": "B",
+      "text": "C'est un beau cadeau à se faire à soi-même."
+    },
+    {
+      "speaker": "A",
+      "text": "Justement, il a dédié le projet au petit gars de douze ans qu'il était."
     }
   ],
-  "audio_hash": "14870904887e9728",
-  "duration_seconds": 55,
-  "source_hash": "807353bdff2985c7"
+  "audio_hash": "3bdbbb3d53dbf8db",
+  "duration_seconds": 96,
+  "source_hash": "774d5c261f4e0d30"
 }

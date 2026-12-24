@@ -1,0 +1,9 @@
+component "LLM Prompt Engine" as pe
+component "LLM Call\nOllama ou une API en ligne" as call
+component "UML Code Assistant\nles deux en un" as assist
+component "UML Render\nimage, fichier, lien" as render
+component "Diagram Viewer URL\nliens de visionneuse" as view
+pe -right-> call : invite
+call -down-> render : code_input
+assist -right-> render : code_input
+render -right-> view : kroki_url

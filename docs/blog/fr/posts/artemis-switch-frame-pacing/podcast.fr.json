@@ -1,67 +1,72 @@
 {
-  "title": "Suivre une image du réseau jusqu'à l'écran",
+  "title": "Où attend une image diffusée vers une Nintendo Switch",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imagine un stream avec un très bon débit, mais qui donne quand même l'impression d'arriver en retard. Les chiffres sont beaux, et tes pouces ne sont pas d'accord. Alors, où est passé le temps ?"
+      "text": "Imaginez un jeu de PC affiché sur une Nintendo Switch, en Wi-Fi. La console reçoit une image en une milliseconde environ, la décode en une autre, et ensuite le rendu en prend plus de quinze."
     },
     {
       "speaker": "B",
-      "text": "Celui-là est vicieux. Si tout a l'air rapide, par où commencer ?"
+      "text": "À soixante images par seconde, on en a à peu près seize et demie. Tout le budget y passe, donc."
     },
     {
       "speaker": "A",
-      "text": "C'est la question derrière Artemis Switch, le fork de Moonlight-Switch d'Antoine pour la Nintendo Switch. Il s'intéresse au trajet entre la réception d'une image et son affichage : où cette image a-t-elle attendu ?"
+      "text": "Oui, et les chiffres à l'écran ne disaient pas où une image avait attendu. Alors il en a suivi une, du réseau jusqu'à l'affichage."
     },
     {
       "speaker": "B",
-      "text": "Donc le PC fait le gros du travail, et la Switch montre le résultat ?"
+      "text": "Il ne part pas de zéro, d'ailleurs. La base, c'est Moonlight-Switch, un projet à code ouvert fait par quelqu'un d'autre."
     },
     {
       "speaker": "A",
-      "text": "Voilà. Un PC avec Sunshine ou Apollo envoie le jeu via le protocole Moonlight. Sur la Switch, la vidéo est décodée avec FFmpeg et NVDEC, arrive dans une file d'images, puis deko3d, la couche graphique, l'affiche. Tout ce qui suit cette file relève du client, ce qui aide à savoir à qui appartient un accroc."
+      "text": "Tout à fait. La diffusion, le décodage matériel, l'interface, c'était déjà là. Il leur a envoyé un petit correctif pour que ça compile avec les outils du moment, fusionné en deux jours, puis il a lancé sa propre version, Artemis-Switch."
     },
     {
       "speaker": "B",
-      "text": "C'est comme une cuisine de resto : les plats sortent, patientent au passe, puis le serveur les amène à table."
+      "text": "Et comment on suit une image ?"
     },
     {
       "speaker": "A",
-      "text": "Bonne image, et le passe, c'est là que se joue la partie astucieuse. Quand les images s'accumulent, le client choisit lesquelles garder. Il vérifie d'abord l'échéance de la plus ancienne. Une fois l'affichage autorisé, il libère les anciennes et montre la plus récente."
+      "text": "On la marque quatre fois : quand elle arrive, quand elle est décodée, quand elle est choisie, quand elle est dessinée. Entre « décodée » et « choisie », il y a du temps passé dans une file, et personne ne le voyait."
     },
     {
       "speaker": "B",
-      "text": "Pourquoi la plus ancienne plutôt que la plus récente ?"
+      "text": "Puis il ajoute deux règles : toujours montrer l'image la plus récente, et attendre le bon moment. Ça me paraît sensé."
     },
     {
       "speaker": "A",
-      "text": "Si l'échéance suivait toujours la dernière arrivée, elle reculerait sans arrêt : les images entreraient, mais aucune ne serait présentée. En gardant celle de la plus ancienne, l'écran continue d'avancer, et un retard accumulé permet de contourner l'attente."
+      "text": "Ça l'est, mais l'ordre compte. Si on jette la vieille image avant de regarder l'heure, la nouvelle n'est jamais tout à fait due. Une autre arrive, et on recommence à attendre. On inverse les deux étapes, et l'image coule."
     },
     {
       "speaker": "B",
-      "text": "Et comment on sait que ça marche ?"
+      "text": "Donc la plus ancienne décide du moment, et ensuite on saute à la plus récente. C'est joli, ça vaudrait pour bien des files d'attente."
     },
     {
       "speaker": "A",
-      "text": "Un module de télémétrie mesure chaque étape : le décodage, l'attente en file, le rendu, la soumission GPU, le débit réel et le temps jusqu'aux premières étapes du stream. Une horloge monotone encadre ces mesures."
+      "text": "Et maintenant un test rejoue exactement cette situation, avec une fausse horloge. Pas besoin de console ni de réseau."
     },
     {
       "speaker": "B",
-      "text": "Au lieu d'un seul chiffre de latence flou, on a une chronologie par image."
+      "text": "Ensuite, il amène la même idée sur une New 3DS. Là, l'écran du haut fait quatre cents pixels sur deux cent quarante."
     },
     {
       "speaker": "A",
-      "text": "Exactement. Le README décrit aussi les modes Fit, Fill et Stretch, un agrandissement de type FSR, RCAS, des profils nommés et des panneaux de diagnostic. On garde le même serveur, la même scène et le même réseau, on change une option à la fois, et on compare l'attente et les intervalles, en portable puis en docké."
+      "text": "Alors on demande au PC exactement cette taille, et on donne tout l'écran du haut à l'image. La manette, le clavier, les statistiques, tout le reste descend sur l'écran tactile."
     },
     {
       "speaker": "B",
-      "text": "Une bonne habitude pour n'importe quel pipeline."
+      "text": "Et la dernière étape, c'est de se passer complètement du PC."
     },
     {
       "speaker": "A",
-      "text": "Oui : plutôt que de demander si le décodeur est rapide, on demande où chaque image a attendu. L'article complet a le schéma et les liens vers le code."
+      "text": "Oui, avec une version coopérative de Super Mario 64, là encore bâtie sur le moteur d'une autre équipe. Sur une vraie 3DS, ça refusait de démarrer, et tous les émulateurs disaient que tout allait bien. Le paquet demandait la mémoire de l'ancienne console, 64 mégaoctets, et le jeu en prenait déjà presque tout."
+    },
+    {
+      "speaker": "B",
+      "text": "Un seul réglage, et seule la vraie machine pouvait le dire. On laisse la plus vieille image donner l'heure, et on essaie toujours sur la console. L'article montre le code, et la capture d'où tout est parti."
     }
   ],
-  "audio_hash": "dfe967527ed351bc",
-  "duration_seconds": 153
+  "audio_hash": "fb1b9de215fef51a",
+  "duration_seconds": 165,
+  "source_hash": "d6715d48c60f5db5"
 }

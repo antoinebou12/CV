@@ -1,0 +1,17 @@
+left to right direction
+actor "Browser" as web
+rectangle "ChitUI on your computer" {
+  component "Flask pages\nand upload" as http
+  component "Socket.IO\nlive events" as sio
+  component "Printer manager" as mgr
+  database "SQLite\nusers, settings" as db
+}
+component "Resin printer" as prn
+web --> http
+web <--> sio
+http --> mgr
+sio --> mgr
+http --> db
+mgr --> prn : UDP discovery
+mgr <--> prn : WebSocket commands
+mgr --> prn : HTTP file parts

@@ -1,0 +1,10 @@
+left to right direction
+[*] --> initialized
+initialized --> created
+created --> published
+published --> ongoing : start
+ongoing --> stopped : pause
+stopped --> ongoing : resume
+stopped --> finished : end
+ongoing --> finished : time is up
+finished --> [*]

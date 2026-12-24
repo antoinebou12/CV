@@ -1,0 +1,9 @@
+state "Closed: call Kroki" as closed
+state "Open: skip Kroki,\ngo to mermaid.ink" as open
+state "Trial: call Kroki again" as trial
+[*] --> closed
+closed --> closed : success
+closed --> open : 2 failures in a row
+open --> trial : 60 s later
+trial --> closed : success
+trial --> open : one more failure

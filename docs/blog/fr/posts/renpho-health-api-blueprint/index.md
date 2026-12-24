@@ -1,227 +1,90 @@
-# Balance Renpho, Home Assistant, rétro-ingénierie de l’API et prévision du poids
+# Brancher mon pèse-personne à Home Assistant
 
-> Fork de hass_renpho pour Home Assistant — API de l’ancienne app Renpho, APKLeaks, tableaux Lovelace, soucis de proxy, un notebook pandas + LSTM qui prévoit le poids à partir de l’export, et les habitudes qui rendent la bio-impédance utile.
+> J’ai repris une intégration Home Assistant endormie pour les balances Renpho, fouillé l’API de l’application et bâti une prévision de poids ratée.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/posts/renpho-health-api-blueprint/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/renpho-health-api-blueprint/index.md
-- Publié: 2021-10-10
-- Mis à jour: 2026-11-05
-- Tags: Health, API, Reverse Engineering, Home Assistant, Home Automation
-- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)Je voulais les pesées dans **Home Assistant**, à côté du reste des automations de l’appartement — pas une app santé isolée de plus. Ça a mené à maintenir **[hass_renpho](https://github.com/antoinebou12/hass_renpho)** (fork d’une intégration communautaire devenue silencieuse), à passer **APKLeaks** sur le client Android, à un tableau Lovelace que j’ouvre encore quand l’entraînement ou le sommeil bougent, et à un notebook qui essaie de prévoir le poids à partir de l’historique exporté.
+- Publié: 2023-09-14
+- Mis à jour: 2026-12-24
+- Tags: Home Assistant, API, Reverse Engineering, Health
+- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-## Pourquoi pas seulement l’app Renpho
 
-Une balance **Renpho** à bio-impédance sort bien plus que le poids — IMC, métabolisme de base (BMR), âge corporel, estimations de graisse et de muscle, eau, protéines, indices de graisse viscérale, et une pile de résistances par membre si vous récupérez tout le JSON. Utile seulement si les chiffres vivent là où vous regardez déjà : historiques, automations, et le même esprit **[lab maison](https://antoineboucher.info/CV/blog/fr/posts/home-networking-evolution/)** que tout le reste auto-hébergé.
 
-## Inspiration (sans l’effet de mode)
+Mon pèse-personne mesure bien plus que le poids, et tout était enfermé dans une application mobile. Je voulais ces mesures dans Home Assistant, à côté du reste de mon appartement. Pour y arriver, j’ai adopté une intégration sur laquelle plus personne ne travaillait, lu ce qu’une application Android raconte à son serveur, puis essayé de prédire mon propre poids. Plutôt mal.
 
-Le suivi personnel, pour moi, a commencé à peu près quand tout le monde parlait du **« Blueprint »** de Bryan Johnson et de l’auto-quantification. Je ne vends aucun protocole — l’idée était plus simple : **des tendances dans le temps**, dans les mêmes conditions, sans paniquer sur un pic un matin. La photo ci-dessous, c’est l’ambiance, pas un conseil médical.
+## Quelqu’un avait déjà ouvert la porte
 
-![Tableau d’inspiration sur l’auto-quantification — habitudes de suivi, pas une recommandation de produit](https://antoineboucher.info/CV/blog/posts/renpho-health-api-blueprint/images/blueprint.jpg)
+Une balance Renpho fait passer un faible courant dans le corps et estime la masse grasse, les muscles et l’eau à partir de la résistance. Les chiffres partent vers les serveurs de Renpho, et aucune documentation publique n’explique comment les récupérer.
 
-## D’où vient hass_renpho
+*Schéma : Le trajet d’une mesure. Elle sort de l’appartement et y revient, parce que l’intégration parle aux serveurs de Renpho et jamais à la balance.*
 
-Les articles de Neil Allen — [rétro-ingénierie de l’app Renpho](https://neilgaryallen.dev/blog/reverse-engineering-the-renpho-app) et [Renpho → Home Assistant](https://neilgaryallen.dev/blog/renpho-to-home-assistant) — ont fait le gros du travail. Le dépôt communautaire **[neilzilla/hass-renpho](https://github.com/neilzilla/hass-renpho)** a emballé ça dans un composant personnalisé Home Assistant.
+Neil Allen avait réglé le plus difficile. [Le premier de deux articles](https://neilgaryallen.dev/blog/reverse-engineering-the-renpho-app) explique comment exécuter l’application dans un émulateur Android, observer son trafic chiffré à travers un proxy et rejouer la connexion. [Le second](https://neilgaryallen.dev/blog/renpho-to-home-assistant) en fait un composant Home Assistant.
 
-Quand l’activité a ralenti et qu’il me fallait plus d’entités, j’ai forké vers **[antoinebou12/hass_renpho](https://github.com/antoinebou12/hass_renpho)**. Le README est franc sur les limites :
+En septembre 2023, le projet s’était endormi, et j’avais besoin de plus de valeurs qu’il n’en exposait. J’en ai fait un fork, [hass_renpho](https://github.com/antoinebou12/hass_renpho), et j’ai ajouté la plupart de celles qui manquaient en dix jours, tout en restant en contact avec le responsable d’origine.
 
-> Cette intégration vise l’API cloud de l’**ancienne app Renpho**. Les versions récentes de l’app peuvent ne pas fonctionner ; c’est une intégration de loisir, pas un produit supporté.
+## Lire ce que dit l’application
 
-Il existe un petit **explorateur d’API** sur [hass-renpho.vercel.app/docs](https://hass-renpho.vercel.app/docs) si vous voulez tester le JSON avec vos propres identifiants avant de toucher à HA.
+Une application comme celle-ci demande ses données à un serveur par une API : un ensemble d’adresses web, avec des règles sur ce qu’on envoie et ce qui revient. Quand le fabricant ne la documente pas, l’application elle-même est le meilleur indice.
 
-### Ce que fait vraiment le fork
-
-- Connexion au cloud Renpho (`renpho.qnclouds.com`) avec courriel et mot de passe (comme l’app mobile).
-- Interrogation selon un intervalle **`refresh`** défini en YAML ou dans l’interface.
-- **Capteurs** pour le poids, la composition, les estimations métaboliques, les métadonnées de l’appareil, et les mensurations / objectifs si le compte en a.
-- URL **`proxy`** optionnelle quand l’IP de la maison est ralentie ou bloquée alors que l’app marche en données cellulaires.
-
-J’ai continué d’échanger avec le mainteneur d’origine quand c’était utile — partager les formes de payloads, éviter les correctifs en double, garder une intégration utile pour tous ceux qui ont une balance dans le placard.
-
-## Installation que j’ai suivie
-
-1. **[HACS](https://hacs.xyz/)** sur Home Assistant (ou copier `custom_components/renpho` depuis le dépôt).
-2. Mettre les identifiants dans **`configuration.yaml`** (style plateforme historique dans mon fork) :
-
-```yaml
-renpho:
-  email: vous@exemple.com
-  password: !secret renpho_password
-  refresh: 600  # secondes entre deux interrogations — se connecter ici peut déconnecter l’app
-  # proxy: http://127.0.0.1:8080  # optionnel — seulement le trafic de cette intégration
-
-sensor:
-  - platform: renpho
-```
-
-3. Redémarrer HA, vérifier que les entités apparaissent, puis construire Lovelace.
-
-**Attention :** l’interrogation vous connecte à l’API cloud ; Renpho peut fermer la session du téléphone. J’ai choisi un `refresh` de **600 s** pour ne pas marteler la connexion à chaque déclenchement d’automation.
-
-## Métriques exposées par l’intégration
-
-Le fork documente des dizaines de champs. En pratique, j’en surveille un sous-ensemble dans Lovelace ; le reste sert si vous automatisez ou déboguez.
-
-| Groupe | Exemples | Unités |
-|--------|----------|--------|
-| **Base** | poids, IMC, graisse corporelle, eau, muscle, os | kg, % |
-| **Silhouette** | tour de taille, hanches, stature | cm |
-| **Métabolisme** | BMR, protéines | kcal/jour, % |
-| **Âge** | âge corporel | ans |
-| **Viscéral / sous-cutané** | visfat, subfat | niveau, % |
-| **Appareil** | nom de la balance, MAC, modèle, fuseau horaire | texte |
-| **Bio-impédance brute** | résistance par membre (champs de type 20 kHz / 100 kHz) | ohms |
-
-Les tableaux complets sont dans le **[README du dépôt](https://github.com/antoinebou12/hass_renpho#supported-metrics)** — pratique quand APKLeaks révèle une nouvelle clé et qu’il faut le capteur correspondant.
-
-Les enregistrements bruts derrière ces capteurs vont plus loin que le tableau. Chaque pesée de mon export a des champs par segment (`bodyfat_*` et `sinew_*` pour chaque bras, chaque jambe et le tronc), un `left_weight` / `right_weight` séparé, deux séries de résistances par segment nommées `resistance20_*` et `resistance100_*`, plus `heart_rate`, `cardiac_index`, `body_shape` et un `score`. Les mensurations viennent d’une liste séparée avec une paire `*_value` / `*_unit` par zone (cou, épaules, poitrine, taille, abdomen, hanches, bras, cuisse, mollet, variantes gauche et droite, rapport taille-hanches) et quelques emplacements personnalisés. Les objectifs forment une troisième liste : un enregistrement par type de mensuration, avec valeurs initiale, cible et finale et leurs horodatages.
-
-## Quand l’API cloud se bat avec votre réseau
-
-L’IP de sortie résidentielle ou de centre de données échoue parfois face au cloud Renpho alors que l’app officielle marche en LTE. Symptômes : erreurs d’authentification, listes vides, échecs HTTP aléatoires dans les journaux de HA.
-
-Pistes du README :
-
-1. **VPN sur l’hôte HA** — change l’IP de sortie de tout ce qui tourne sur cette machine.
-2. **`proxy` dans la config** — seul le trafic Renpho passe par votre proxy HTTP/SOCKS (les identifiants transitent par ce chemin — utilisez quelque chose de confiance).
-
-J’en parle parce que ça m’a coûté une soirée qui ressemblait à une « intégration cassée » mais qui était en fait une question de **réputation d’IP**.
-
-## Rétro-ingénierie avec APKLeaks
-
-Renpho ne publie pas de PDF d’API. Étape suivante : voir ce que l’**APK Android** appelle.
-
-**[APKLeaks](https://github.com/dwisiswant0/apkleaks)** cherche des chaînes dans le paquet — hôtes, chemins, clés — sans session de décompilation complète :
+Pour trouver ce qui manquait, il me fallait la liste des adresses que l’application appelle. [APKLeaks](https://github.com/dwisiswant0/apkleaks) cherche dans un paquet Android les chaînes qui ressemblent à des adresses web ou à des clés, sans qu’on ait à tout décompiler à la main :
 
 ```bash
 pip install apkleaks
-git clone https://github.com/dwisiswant0/apkleaks
-cd apkleaks && pip install -r requirements.txt
-apkleaks -f /chemin/vers/renpho.apk -o renpho-leaks.txt
+apkleaks -f renpho.apk -o renpho-leaks.txt
 ```
 
-J’ai fait correspondre les URL et noms de paramètres trouvés aux champs JSON que l’intégration mappait déjà, puis comblé les trous quand Lovelace affichait `unknown` pour une nouvelle clé après une mise à jour de l’app.
+J’ai comparé le résultat avec les données que l’intégration comprenait déjà, et j’ai comblé les trous. La réponse du serveur s’est révélée généreuse. Une seule pesée contient des estimations de gras et de muscle pour chaque bras, chaque jambe et le tronc, deux séries de résistances brutes et un champ de fréquence cardiaque. Les mesures au ruban et les objectifs viennent de deux autres listes. L’intégration transforme les valeurs utiles en capteurs que Home Assistant peut mettre en graphique et surveiller.
 
-Pour aller plus loin :
+Deux problèmes n’avaient rien à voir avec la lecture des données. Se connecter depuis Home Assistant déconnecte l’application du téléphone ; j’ai donc réglé l’actualisation à une fois toutes les dix minutes plutôt qu’à quelques secondes. Et un soir, l’intégration semblait brisée alors que le code allait bien : les serveurs de Renpho refusaient ma connexion résidentielle, tandis que le téléphone fonctionnait sur le réseau cellulaire. J’ai ajouté une option de proxy qui ne s’applique qu’à cette intégration.
 
-- [APKLeaks sur GitHub](https://github.com/dwisiswant0/apkleaks)
-- [White Oak Security — présentation d’APKLeaks](https://www.whiteoaksecurity.com/blog/apkleaks-discover-leaks-within-apk-files/)
+C’est le prix habituel d’une interface que personne ne vous a promise. L’intégration vise l’ancienne application Renpho, et le README avertit maintenant que, selon certains, elle ne fonctionne plus du tout.
 
-Considérez tout ce que vous extrayez comme un **contrat instable** — les mises à jour de l’app cassent les intégrations maison ; c’est la taxe du loisir.
+## Le tableau de bord que j’ai gardé
 
-## Tableaux Lovelace
+![Tableau de bord Home Assistant avec une liste de statistiques, un graphique de l’historique du poids et des jauges de masse grasse, de muscle et d’eau](https://antoineboucher.info/CV/blog/posts/renpho-health-api-blueprint/images/lovelace-dashboard.jpeg "Le tableau de bord en septembre 2023.")
 
-Deux vues que j’utilise vraiment : signes vitaux et historique, puis mensurations et objectifs quand Renpho les synchronise.
+Le tableau de bord montre une petite partie de ce qui est disponible. L’historique du poids occupe le plus de place, les jauges de composition corporelle sont à côté, et tout ce qui ne me ferait rien changer peut être masqué.
 
-![Lovelace Home Assistant — historique du poids Renpho, jauges de composition corporelle et lignes d’entités](https://antoineboucher.info/CV/blog/posts/renpho-health-api-blueprint/images/lovelace-metrics.png)
+Il m’a aussi appris à me méfier d’une mesure isolée. Les vêtements peuvent à eux seuls déplacer le chiffre d’environ un kilogramme. Je me pèse à la même heure, habillé à peu près pareil, et je regarde la pente sur plusieurs semaines. Les chiffres de composition corporelle sont les estimations d’un appareil grand public, utiles pour une tendance et non pour un diagnostic.
 
-Tendance du poids en haut, jauges de composition au milieu, métriques « extra » en entités que vous pouvez masquer si elles font du bruit.
+## Une prévision ratée de quatre façons
 
-![Lovelace Home Assistant — mensurations Renpho et objectifs corporels depuis le compte cloud](https://antoineboucher.info/CV/blog/posts/renpho-health-api-blueprint/images/lovelace-girth.png)
+Une fois l’historique sorti de l’application, j’étais curieux de voir ce qu’un modèle en ferait. J’ai écrit un notebook qui prédit le poids à partir des pesées passées, d’abord avec une droite, puis avec une forêt aléatoire, puis avec un petit réseau de neurones conçu pour les séquences, un LSTM.
 
-Les mensurations et objectifs ne comptent que si votre profil Renpho en contient ; sinon ce panneau reste vide, et c’est très bien.
+Ce dernier avait l’air sérieux. J’ai laissé un outil d’optimisation essayer cinq configurations, il a retenu 52 unités, et j’ai fait avancer le modèle gagnant un pas à la fois pendant 365 pas. Le résultat : une courbe d’un an. En relisant le notebook, j’ai trouvé quatre raisons de ne pas y croire.
 
-## Prévoir le poids à partir de l’export
-
-Une fois l’historique sorti de l’app, je voulais voir ce qu’un modèle en ferait. Le notebook utilise simplement **pandas**, **scikit-learn**, **TensorFlow/Keras** et **keras-tuner**. Il ne modélise que **le poids** : les listes de mensurations et d’objectifs sont chargées mais jamais utilisées comme variables.
-
-### Préparer la série
-
-1. Enregistrer les listes JSON brutes renvoyées par l’API (pesées, mensurations, objectifs) dans des fichiers locaux et charger les pesées dans un DataFrame.
-2. Garder un seul identifiant d’utilisateur. Les enregistrements portent un identifiant par utilisateur, donc une balance partagée ne mélange pas les personnes.
-3. Convertir `created_at` (une chaîne avec décalage UTC), trier dessus, retirer le fuseau horaire pour éviter les incohérences en comparant et en traçant les dates, et ajouter une colonne de date ordinale pour les modèles de référence.
-
-### Deux modèles de référence
-
-- **Régression linéaire** sur la date ordinale : une droite de tendance prolongée 30 jours après la dernière pesée, avec les valeurs du lendemain et à +30 jours mises en évidence sur le graphique.
-- **Forêt aléatoire** (100 arbres) sur des variables polynomiales de degré 2 de la date, avec une courbe de prédiction quotidienne pour le mois suivant.
-
-Les deux utilisent `train_test_split` avec un mélange aléatoire, ce qui n’est pas le bon découpage pour une série temporelle (voir les limites plus bas).
-
-### Le LSTM
-
-Les poids sont ramenés entre 0 et 1 avec `MinMaxScaler`, puis découpés en fenêtres glissantes : les `look_back` pesées précédentes forment l’entrée, la pesée suivante est la cible.
+Le réseau n’a jamais vu de séquence. Cette ligne prépare les 30 dernières mesures :
 
 ```python
-def create_dataset(dataset, look_back=1):
-    X, Y = [], []
-    for i in range(len(dataset) - look_back - 1):
-        X.append(dataset[i:(i + look_back), 0])
-        Y.append(dataset[i + look_back, 0])
-    return np.array(X), np.array(Y)
-
-X, Y = create_dataset(scaled_weights, look_back=30)
 X = np.reshape(X, (X.shape[0], 1, X.shape[1]))   # (échantillons, 1 pas de temps, 30 variables)
 ```
 
-Le premier modèle est volontairement petit : `LSTM(4)` puis `Dense(1)`, erreur quadratique moyenne, Adam, taille de lot 1, jusqu’à 100 époques avec arrêt anticipé sur la perte d’entraînement (patience 2). Cette fois, le découpage est chronologique : les premiers 67 % pour l’entraînement, le reste pour le test. Les prédictions sont remises en kilogrammes avant de calculer la RMSE d’entraînement et de test.
+Un LSTM lit une série un pas après l’autre. Je lui avais donné les 30 mesures en un seul pas, si bien que la partie du modèle qui se souvient n’avait rien à retenir. Il faut inverser les deux dimensions.
 
-La deuxième passe élargit la fenêtre à 60 pesées et laisse **keras-tuner** choisir le nombre d’unités et le taux d’apprentissage :
+Un pas n’était pas un jour. Le modèle apprenait à passer d’une pesée à la suivante, peu importe le temps écoulé entre les deux, et je traçais sa prévision à raison d’un pas par jour. J’aurais dû construire d’abord une série quotidienne.
 
-```python
-def build_model(hp):
-    model = Sequential()
-    model.add(LSTM(units=hp.Int('units', min_value=4, max_value=64, step=4),
-                   input_shape=(1, look_back)))
-    model.add(Dense(1))
-    model.compile(loss='mean_squared_error',
-                  optimizer=Adam(hp.Choice('learning_rate', values=[1e-2, 1e-3, 1e-4])))
-    return model
+Le test n’en était pas un non plus. Pour les deux modèles plus simples, j’avais mélangé les dates avant de les séparer : ils étaient évalués sur des jours situés entre des jours qu’ils connaissaient déjà. Pour le réseau, l’outil d’optimisation choisissait son favori avec les mêmes données que j’utilisais ensuite pour le juger.
 
-tuner = kt.RandomSearch(build_model, objective='val_loss',
-                        max_trials=5, executions_per_trial=3)
-```
+Imaginons dix pesées, numérotées dans l’ordre.
 
-Cinq essais ont tourné, chacun moyenné sur trois exécutions, avec arrêt anticipé sur la perte de validation (patience 5). La meilleure configuration : 52 unités avec un taux d’apprentissage de 1e-3, et le seul essai à 1e-4 a obtenu le pire score. Le modèle gagnant est reconstruit, réentraîné, puis déroulé pas à pas sur 365 pas : chaque prédiction est ajoutée à la fenêtre et la valeur la plus ancienne en sort.
+| Façon de les séparer | Le modèle apprend avec | On le teste sur |
+| --- | --- | --- |
+| Mélangées, comme je l’ai fait | 1, 2, 4, 5, 7, 8, 10 | 3, 6, 9 |
+| Coupées par date | 1 à 7 | 8, 9, 10 |
 
-### Les limites que je corrigerais aujourd’hui
+Deviner la pesée 6 est facile quand on a vu la 5 et la 7 : il suffit de viser le milieu. Une vraie prévision ne voit jamais la 7.
 
-- **Découpage aléatoire sur une série temporelle.** La régression linéaire et la forêt aléatoire mélangent les dates, donc le jeu de test se retrouve entre des points d’entraînement. Utilisez un découpage chronologique ou `TimeSeriesSplit` (importé dans le notebook, jamais utilisé).
-- **Les arbres n’extrapolent pas.** Une forêt aléatoire prédit des moyennes de cibles vues à l’entraînement : après la dernière date, sa « prévision » est une ligne plate. Des variables polynomiales d’une seule date n’y changent rien.
-- **Les pas sont des pesées, pas des jours.** Une fenêtre de 30, ce sont les 30 dernières pesées, peu importe les jours, alors que la prévision est tracée à un pas par jour. Rééchantillonnez d’abord en série quotidienne.
-- **Le LSTM ne voit jamais de séquence.** Avec une entrée de forme `(1, look_back)`, la fenêtre est un seul pas de temps avec 30 ou 60 variables, donc la récurrence ne sert à rien. C’est la forme `(look_back, 1)` qui lui fait lire la fenêtre dans l’ordre.
-- **Normalisation ajustée avant le découpage**, et le tuner utilise le jeu de test comme validation : il ne reste aucune donnée que la sélection de modèle n’a pas touchée.
-- **Une prévision récursive sur 365 pas accumule ses propres erreurs.** Au-delà de quelques semaines, lisez-la comme une forme, pas comme un chiffre.
+Et un an, c’était beaucoup trop long. Chaque prédiction servait d’entrée à la suivante, donc une petite erreur de la première semaine était encore réinjectée à la fin de l’année.
 
-Rien de tout ça ne remplace le tableau d’habitudes plus bas : des pesées régulières comptent plus pour la courbe que le modèle posé dessus.
+Supposons que chaque pas vise seulement 0,01 kg trop haut. Personne ne le remarquerait le premier jour. Après 365 pas, la courbe se trompe de 3,65 kg, et encore, si l’erreur ne grossit pas en chemin.
 
-## Contexte hors HA
+La forêt aléatoire a échoué de façon plus visible. Elle ne peut répondre que par des moyennes de valeurs déjà vues ; après la dernière pesée, sa prévision est donc une ligne plate. Au moins, une ligne plate ne fait pas semblant.
 
-Renpho n’est qu’une source. Je suis encore l’activité et l’alimentation ailleurs (**Google Health**, **MyFitnessPal**) pour que les pesées soient à côté du mouvement et des calories, pas seules dans le vide.
+## Ce que je garderais
 
-### Habitudes qui ont gardé la série exploitable
+Je garderais les capteurs, l’historique et l’habitude. Pour la prévision, je reviendrais à la droite, sur des valeurs quotidiennes, testée sur les semaines les plus récentes, et je ne la tracerais pas au-delà d’un mois. Si un modèle plus compliqué ne fait pas mieux, il n’a pas sa place.
 
-| Habitude | Pourquoi |
-|----------|----------|
-| **Même moment de la journée** | Le matin, hydratation semblable — sinon on compare des pommes et de la soupe |
-| **Vêtements constants** | ~1 kg d’écart, c’est du bruit normal, pas « du gras en une nuit » |
-| **Tendances sur des semaines** | La composition estimée par bio-impédance suit la réalité avec du retard ; réagir aux pentes |
-| **Masquer les jauges ignorées** | Si vous n’agissez pas sur le % de graisse viscérale, retirez la carte |
+Une dernière précaution si vous faites quelque chose de semblable. Un export brut contient votre date de naissance, votre taille, votre numéro de compte et l’adresse matérielle de la balance à côté de chaque mesure. Retirez-les avant de partager un notebook. Quant aux mesures, elles vivent dans [mon homelab](https://antoineboucher.info/CV/blog/fr/posts/home-networking-evolution/), là où je les voulais au départ.
 
-C’était un projet technique en parallèle, c’est devenu une habitude stable : assez de signal pour voir quand l’entraînement ou le sommeil se reflètent dans le poids et l’énergie, pas assez de précision pour des décisions cliniques.
-
-## Quand s’abstenir
-
-- Vous avez besoin d’une composition corporelle **clinique** — une balance grand public estime, elle ne diagnostique pas.
-- Vous ne pouvez pas utiliser le chemin **ancienne app / API** qu’attend l’intégration.
-- Vous ne maintiendrez pas de fork quand Renpho changera l’app — prévoyez la casse.
-- Le % de graisse quotidien va gâcher votre humeur — épurez le tableau sans pitié.
-- Vous comptez partager des exports. Un enregistrement brut contient la date de naissance, le sexe, la taille, un identifiant d’utilisateur et l’adresse MAC de la balance à côté des valeurs corporelles ; retirez-les avant que quoi que ce soit quitte votre machine.
-
-## Liens du dépôt (rapide)
-
-| Ressource | URL |
-|-----------|-----|
-| Mon fork | [github.com/antoinebou12/hass_renpho](https://github.com/antoinebou12/hass_renpho) |
-| Lignée amont | [github.com/neilzilla/hass-renpho](https://github.com/neilzilla/hass-renpho) |
-| Docs API / bac à sable | [hass-renpho.vercel.app/docs](https://hass-renpho.vercel.app/docs) |
-| Blog de rétro-ingénierie d’origine | [neilgaryallen.dev — série Renpho](https://neilgaryallen.dev/blog/reverse-engineering-the-renpho-app) |
-
-## Articles liés
-
-- [Évolution du réseau maison](https://antoineboucher.info/CV/blog/fr/posts/home-networking-evolution/) — même fil « maîtriser son infra »
-- [Notes homelab MediaBox](https://antoineboucher.info/CV/blog/fr/posts/mediabox-homelab-docker-catalog/) — une autre pile auto-hébergée à la maison
-- [Économie des LEGO avec la science des données](https://antoineboucher.info/CV/blog/fr/posts/economics-lego-data-science/) — un autre projet de curiosité sur des données
-
-Si vous auto-hébergez des données de santé, qu’est-ce qui a vraiment tenu — Home Assistant, Grafana, ou les apps mobiles seules ? Le gadget est rarement la partie difficile ; c’est la routine qui l’est.

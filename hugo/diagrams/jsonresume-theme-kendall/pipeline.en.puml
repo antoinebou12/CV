@@ -1,0 +1,10 @@
+left to right direction
+file "resume.json" as data
+component "index.js\nprepares data" as js
+file "resume.template\nMustache" as tpl
+file "style.css and\nprint.css" as css
+file "HTML page" as html
+data --> js
+css --> js
+js --> tpl
+tpl --> html

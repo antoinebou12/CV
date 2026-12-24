@@ -1,67 +1,68 @@
 {
-  "title": "A stock market you can play with friends",
+  "title": "A stock market with one author",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imagine a stock market where the companies are made up, the news is scripted, and a team of friends is trading against yours while the prices move in front of you. That's Simulateur."
+      "text": "The companies are invented. The news is written by one person. And the prices come from a random number generator."
     },
     {
       "speaker": "B",
-      "text": "A trading game, basically. Who's it for?"
+      "text": "Sounds like a terrible place to invest."
     },
     {
       "speaker": "A",
-      "text": "Groups that want to run a market game together. It's an AlgoÉTS project built with Django. An admin prepares a scenario with fictional companies, news and events, and then teams of players trade the simulated stocks."
+      "text": "It's a great place to learn what an order is, though. It's called Simulateur, and it comes from AlgoÉTS, the student algorithmic trading club Antoine led. No real money, and no claim about real markets."
     },
     {
       "speaker": "B",
-      "text": "Where do the prices come from, if the companies aren't real?"
+      "text": "So who's in charge?"
     },
     {
       "speaker": "A",
-      "text": "From a price engine. Every tick, it takes the last price of each stock and asks a noise model for a new candle: open, high, low and close. The admin picks the model, like Brownian motion, which is a random wander, or Perlin noise, which drifts in smooth waves, or a Monte Carlo model that averages a hundred simulated paths."
+      "text": "An admin writes the scenario: companies, teams, news, events. The players join a team, watch the prices move, and buy or sell."
     },
     {
       "speaker": "B",
-      "text": "And the players see those candles live?"
+      "text": "And how does a made-up price move?"
     },
     {
       "speaker": "A",
-      "text": "Yes. Each candle is saved, then pushed over WebSockets through Django Channels and Redis to the game dashboard, along with news, events and triggers. The chart redraws as the data arrives, and there's a feed of transactions next to it."
+      "text": "In small steps. By default, every ten seconds, the server takes the last price and asks a noise model for the next one. The simplest kind just adds a small random nudge, with no memory of what came before."
     },
     {
       "speaker": "B",
-      "text": "What can a player do?"
+      "text": "Like someone wandering around a parking lot."
     },
     {
       "speaker": "A",
-      "text": "Buy and sell within a portfolio balance, then follow holdings and performance. There are leaderboards for players and teams, and team captains can invite others with a join link."
+      "text": "Pretty much. Another model, Perlin noise, is smoother. The price drifts in waves instead of jumping. The admin picks which one the game uses."
     },
     {
       "speaker": "B",
-      "text": "And the person running the game?"
+      "text": "And everyone sees it at the same time?"
     },
     {
       "speaker": "A",
-      "text": "They get an admin dashboard that walks through five steps: settings, companies and stocks, teams, events and a final review. A simulation moves through states, from created and published to ongoing, and the admin can pause, resume or end it with a button."
+      "text": "Each new price is saved, then pushed straight to the players' browsers. Nobody has to refresh the page."
     },
     {
       "speaker": "B",
-      "text": "Writing all those companies and news items sounds like work."
+      "text": "Writing all that fake news sounds like work."
     },
     {
       "speaker": "A",
-      "text": "It can be drafted for you. A local Ollama language model can write news, events, triggers, companies or even whole scenarios. Players can sign in with local accounts or with Google, GitHub, Microsoft and Notion."
+      "text": "You can get help. A language model running on your own machine can draft news, companies, even a full scenario."
     },
     {
       "speaker": "B",
-      "text": "So it's a whole little market in a box."
+      "text": "Could I host a public game tonight?"
     },
     {
       "speaker": "A",
-      "text": "That's a good way to put it. The full write-up has the diagrams of the price models and the live updates, plus screenshots of each dashboard."
+      "text": "I'd wait. The access rules need a review first. To learn from it, though, the page shows every screen and explains each price model."
     }
   ],
-  "audio_hash": "6b6cad46748ae787",
-  "duration_seconds": 128
+  "audio_hash": "993489be687e228c",
+  "duration_seconds": 93,
+  "source_hash": "a16495cd83cba578"
 }

@@ -1,76 +1,76 @@
 {
-  "title": "From Flash games to platform engineering",
+  "title": "From Flash games to cloud platforms and graphics research",
   "lines": [
     {
       "speaker": "A",
-      "text": "Antoine didn't start in Kubernetes. He started in browser tabs, game loops, and a makerspace that smelled like hot PLA."
+      "text": "Somewhere in Montréal, around 2010, a high school student is making small Flash games. In August 2026, the same person defends a thesis on surface wear in real-time graphics."
     },
     {
       "speaker": "B",
-      "text": "I love that. So where does the story begin?"
+      "text": "And starts an internship at La Caisse the same month, moving applications to containers on AWS. So what happens in between?"
     },
     {
       "speaker": "A",
-      "text": "Around 2010, in high school, building small browser games in Flash and learning HTML and JavaScript. Progress meant something you could click. Years later he packaged some of that nostalgia as FlashGames, running in the browser."
+      "text": "A lot of things that look like detours. Around 2017 he runs the makerspace at his college. That's 3D printers, VR headsets, and students stuck on their wiring late on a Friday."
     },
     {
       "speaker": "B",
-      "text": "Then bigger tools?"
+      "text": "There's a remote-controlled car in there too, right? The one that only steered left."
     },
     {
       "speaker": "A",
-      "text": "By college he was redoing favorites in Unity, CryEngine and Unreal. At Collégial International Sainte-Anne he managed the makerspace, with 3D printers and VR gear, and built a WiFi-controlled RC car. That's also when he got serious about the web."
+      "text": "Yeah, and that could be the firmware or a loose part, so he had to check both. Then come two summers at Algolux, an imaging company. He automates camera testing and helps build a dataset of about twelve thousand outdoor pictures."
     },
     {
       "speaker": "B",
-      "text": "What's the first professional chapter?"
+      "text": "That's a different kind of right and wrong. A game is right when it feels right. A camera test has to agree with a measurement."
     },
     {
       "speaker": "A",
-      "text": "A five-week internship at Algolux in computational imaging: Python tools, RAW color analysis, Ansible stacks. He sums up the habit it built as measure, automate, document."
+      "text": "Then he gets to ÉTS, the engineering school, and builds a hovercraft. Wooden deck, blue plastic skirt, yellow fan, and a great deal of red tape."
     },
     {
       "speaker": "B",
-      "text": "And then ÉTS?"
+      "text": "I love that this is in a software career story."
     },
     {
       "speaker": "A",
-      "text": "Where school projects stacked into a career. A capstone hovercraft with a lift fan and a 3D-printed skirt. A bachelor's from 2018 to 2023, running workshops at AlgoÉTS, the algorithmic trading club. Co-ops at Wandrian, Power Go and Intact, then full-time at IONODES on an IoT cloud platform."
+      "text": "It fits, though. Lift, thrust and electronics all have to work in the same small space. His software jobs afterwards are the same problem: train tickets and payments, supplier files in four formats, a signup flow in six steps."
     },
     {
       "speaker": "B",
-      "text": "A hovercraft teaches integration before microservices."
+      "text": "And while that's going on, he's president of the algorithmic trading club for two years. They run a paper-trading competition with more than 170 participants."
     },
     {
       "speaker": "A",
-      "text": "Ha, exactly his point. Now he's doing a master's at ÉTS on real-time rendering and surface wear with dynamic friction, which ties graphics back into the path."
+      "text": "Then he starts teaching. At Polytechnique Montréal, in the DevSecOps course, he builds the GitLab workspace that about twenty teams use at the same time."
     },
     {
       "speaker": "B",
-      "text": "What about the 2020s?"
+      "text": "Twenty teams on one setup. So one mistake in a template lands in twenty projects at once."
     },
     {
       "speaker": "A",
-      "text": "Platform, security and teaching. GitLab CI/CD, GCP, Playwright tests, DevSecOps labs at Polytechnique Montréal with GitLab templates for about twenty teams, and teaching distributed databases and mobile labs at ÉTS."
+      "text": "That's the job, half classroom and half operations. And for most of 2025, he's explaining pipelines to students while depending on his own at a cybersecurity research institute."
     },
     {
       "speaker": "B",
-      "text": "What stayed constant?"
+      "text": "Where do the graphics come back in?"
     },
     {
       "speaker": "A",
-      "text": "Backend boundaries, platforms with local dev that works, and delivery paths that are boring on purpose. His advice: follow problems where you see the whole loop, code, deploy, operate, improve."
+      "text": "With the master's. When two objects rub in a simulation, the solver works out how hard and in which direction, then usually throws that away. He keeps it, and uses it to change the texture and the friction right where they touched."
     },
     {
       "speaker": "B",
-      "text": "Nice. Where do I find the stories?"
+      "text": "And part of that went back into a shared C plus plus library, so other people can use it. That's a nice full circle from the Flash games: something on screen that reacts."
     },
     {
       "speaker": "A",
-      "text": "The full write-up has the career diagram, photos of the hovercraft and the club workshop, and links to each project."
+      "text": "What he wants next is work that keeps both halves together. The article has the photos, and yes, the hovercraft is one of them."
     }
   ],
-  "source_hash": "7d78b34ec04b733c",
-  "audio_hash": "7fda29bbb125fa46",
-  "duration_seconds": 139
+  "audio_hash": "76fc0b1f72ab3e0f",
+  "duration_seconds": 160,
+  "source_hash": "a21cdc907ff152f6"
 }

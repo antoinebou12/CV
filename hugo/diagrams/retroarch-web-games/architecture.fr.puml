@@ -1,0 +1,15 @@
+cloud "Serveur libretro" as bot
+node "Conteneur Docker" {
+  component "Script d'installation\n(à la construction)" as setup
+  component "Dossier web\nlecteur, cœurs, listes" as web
+  component "nginx" as nginx
+}
+node "Votre navigateur" {
+  component "RetroArch\nen WebAssembly" as ra
+  database "IndexedDB\nsauvegardes et fichiers" as db
+}
+bot --> setup
+setup -> web
+web -> nginx
+nginx --> ra : HTTP 8080
+ra <-> db

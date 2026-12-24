@@ -1,10 +1,116 @@
 ---
-title: "GreenScreenVideotoAlphaPNGs : Un pipeline d’images transparentes"
+title: "GreenScreenVideotoAlphaPNGs : découper le fond vert d'une vidéo"
 date: 2026-10-23T12:00:00-04:00
-description: "GreenScreenVideotoAlphaPNGs sépare acquisition vidéo, extraction des images et suppression du fond de l’encodage final. Les PNG RGBA servent de sortie…"
+lastmod: 2026-12-23
+description: "Une ligne de commande Python qui change une vidéo sur fond vert en images PNG transparentes, puis en GIF ou en vidéo, pour la réalité augmentée."
 translationKey: repository-note-greenscreenvideotoalphapngs
 repository_note: "GreenScreenVideotoAlphaPNGs"
+docs: true
 mermaid: true
 ---
 
-{{< repository-note >}}
+## Pourquoi ce projet
+
+Quelqu'un filme un chien qui danse devant un drap vert et veut le chien seul, flottant par-dessus l'image de la caméra. Les outils de réalité augmentée, comme Lens Studio de Snapchat, savent jouer une animation faite d'images, pourvu que le fond de chacune soit transparent.
+
+Ce projet fait cette conversion. Une image *PNG* peut porter pour chaque pixel une quatrième valeur, appelée alpha, qui dit à quel point il est opaque. Rouge, vert, bleu et alpha donnent le *RGBA*.
+
+{{< usecases >}}
+
+## Trois commandes
+
+{{< sequence title="D'une vidéo à une animation transparente" >}}
+actors: Vous | greenscreen | yt-dlp | ffmpeg
+Vous -> greenscreen: `convert` avec un lien ou un fichier
+greenscreen -> yt-dlp: Le télécharge, si c'est un lien
+greenscreen -> ffmpeg: Le découpe en images PNG numérotées
+greenscreen -> greenscreen: Rend le vert transparent
+greenscreen --> Vous: Un dossier qui finit par `_alpha`
+Vous -> greenscreen: `gif` ou `video` sur ce dossier
+greenscreen -> ffmpeg: Encode
+greenscreen --> Vous: Un GIF ou un `.mov`
+{{< /sequence >}}
+
+Les images restent sur le disque entre les étapes. On peut les ouvrir, en supprimer une mauvaise ou la retoucher, puis encoder de nouveau sans refaire le reste.
+
+{{< diagram "pipeline" "Toutes les sorties partent du même dossier d'images transparentes." >}}
+
+## Comment un pixel est jugé vert
+
+Le programme convertit chaque image en YCbCr. Cela sépare une couleur en luminosité (Y) et en deux valeurs de teinte (Cb et Cr). En ignorant Y, une ombre sur le drap, plus foncée mais toujours verte, est jugée comme le reste.
+
+Il prend le pixel près du coin supérieur gauche comme vert de référence, puis mesure l'écart de couleur de chaque pixel avec lui. Sous 50, le pixel est retiré ; à partir de 130, il est gardé ; entre les deux, il est partiellement transparent. Un pixel à 90 est à mi-chemin, donc à moitié opaque. C'est cette zone qui évite que les cheveux aient l'air découpés aux ciseaux.
+
+{{< walk lang="python" file="src/greenscreen/chroma.py" url="https://github.com/antoinebou12/GreenScreenVideotoAlphaPNGs/blob/b487e51f3c702aee2b21f0149727c3cb2708f09a/src/greenscreen/chroma.py#L12-L26" >}}
+def _alpha_from_cb_cr(
+    cb: np.ndarray,
+    cr: np.ndarray,
+    cb_key: float,
+    cr_key: float,
+    tola: float,
+    tolb: float,
+) -> np.ndarray:
+    """Return uint8 alpha 0–255: 0 = keyed (transparent), 255 = opaque."""
+    temp = np.sqrt(((cb_key - cb) ** 2 + (cr_key - cr) ** 2).astype(np.float64))
+    z = np.zeros_like(temp, dtype=np.float64)
+    z[temp >= tolb] = 1.0
+    mid = (temp >= tola) & (temp < tolb)
+    z[mid] = (temp[mid] - tola) / (tolb - tola)
+    return (255.0 * z).astype(np.uint8)
+===
+1-7 | Les valeurs de teinte de tous les pixels, celles de la couleur clé, et deux seuils : le début et la fin de la zone douce.
+10 | La distance entre deux couleurs, calculée pour toute l'image d'un coup avec NumPy.
+11-12 | On part d'un tout transparent, puis les couleurs éloignées deviennent opaques.
+13-14 | Dans la zone, l'opacité monte en ligne droite.
+15 | On ramène à l'échelle 0 à 255 d'une image.
+{{< /walk >}}
+
+La transparence seule laisserait une frange verte autour du sujet. La deuxième étape retire aussi une part de la couleur clé, d'autant plus que le pixel est transparent.
+
+{{< walk lang="python" file="src/greenscreen/chroma.py" url="https://github.com/antoinebou12/GreenScreenVideotoAlphaPNGs/blob/b487e51f3c702aee2b21f0149727c3cb2708f09a/src/greenscreen/chroma.py#L52-L62" >}}
+alpha_mask = _alpha_from_cb_cr(cb, cr, float(cb_key), float(cr_key), tola, tolb)
+invert_mask = Image.fromarray(np.uint8(255 - alpha_mask), mode="L")
+
+color_mask = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+all_green = Image.new("YCbCr", (w, h), tuple(key_color))
+color_mask.paste(all_green, invert_mask)
+
+rgba = in_data.convert("RGBA")
+cleaned = ImageChops.subtract(rgba, color_mask)
+out_path.parent.mkdir(parents=True, exist_ok=True)
+cleaned.save(out_path, "PNG")
+===
+1-2 | On construit le masque, puis on l'inverse : élevé là où l'on voit le fond.
+4-6 | Une couche de la couleur clé, présente seulement à travers ce masque.
+8-9 | La soustraire enlève la teinte verte et baisse l'alpha selon le même masque.
+10-11 | On enregistre l'image en PNG avec transparence.
+{{< /walk >}}
+
+## Installer et lancer
+
+Il faut Python 3.12 ou plus récent, et `ffmpeg` est fortement conseillé. D'après le README, avec [uv](https://docs.astral.sh/uv/) :
+
+```bash
+bash install.sh                 # Windows: .\install.ps1
+uv run greenscreen convert clip.mp4
+uv run greenscreen gif --fast-ffmpeg <folder>_alpha
+uv run greenscreen video <folder>_alpha --fps 30
+```
+
+Je n'ai pas lancé ces commandes pour cette page. La méthode GIF par défaut utilise APNGLib, une petite extension C++ qui demande libpng et zlib à la compilation. Le script d'installation la saute : prenez `--fast-ffmpeg` sauf si vous l'avez compilée. Les anciens noms de scripts, comme `GreenVideotoAlphaPNGs.py`, fonctionnent encore et appellent les mêmes commandes.
+
+La vidéo utilise le codec QuickTime Animation, qui conserve la transparence au prix de gros fichiers.
+
+## Ce qu'il lui faut
+
+Il lit votre vidéo et écrit des dossiers dans le répertoire courant ; `convert` déplace aussi dans un dossier `project_` les fichiers dont le nom commence par celui de la vidéo : lancez-le donc dans un répertoire vide. Le réseau ne sert que pour les liens. Il n'y a ni compte ni rien à héberger. Ne téléchargez que des vidéos que vous avez le droit d'utiliser.
+
+## Les limites
+
+- Le coin supérieur gauche doit montrer le fond vert.
+- Les deux distances sont fixes dans la ligne de commande.
+- Un vêtement vert disparaît avec le drap, et un éclairage inégal peut laisser des taches.
+- Avec un lien, le son est enregistré à côté en MP3 ; la vidéo produite n'a pas de piste audio.
+- Un GIF ne connaît que des pixels tout à fait transparents ou opaques : les bords doux s'y perdent.
+
+Le dépôt garde aussi un gabarit de projet Lens Studio pour placer le résultat dans un filtre.
