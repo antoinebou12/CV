@@ -8,6 +8,8 @@
 
 Chaque entrée renvoie à la page HTML et à sa vue Markdown (`index.md` ajouté à l’URL).
 
+- [Comment j’ai copié mes sauvegardes de GTA 6 de la Xbox à mon PC](https://antoineboucher.info/CV/blog/fr/posts/xbox-gta-6-saves-to-pc/) — [Markdown](https://antoineboucher.info/CV/blog/fr/posts/xbox-gta-6-saves-to-pc/index.md) · 2026-12-24
+  Une copie en lecture seule de mes sauvegardes de GTA 6, du nuage Xbox à mon PC, sans clé USB ni console modifiée, et comment je l’ai vérifiée.
 - [Comment fonctionne l’infrastructure de mon site](https://antoineboucher.info/CV/blog/fr/posts/infrastructure-as-code-guide/) — [Markdown](https://antoineboucher.info/CV/blog/fr/posts/infrastructure-as-code-guide/index.md) · 2026-12-24
   Le trajet d’une visite, les trois outils qui créent le serveur, ce que GitHub automatise, et une petite version à lancer chez vous.
 - [Six shaders, et les bogues qui en ont fait deux](https://antoineboucher.info/CV/blog/fr/posts/shadertoy-six-shaders/) — [Markdown](https://antoineboucher.info/CV/blog/fr/posts/shadertoy-six-shaders/index.md) · 2026-11-06
