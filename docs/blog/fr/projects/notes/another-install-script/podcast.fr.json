@@ -1,40 +1,64 @@
 {
-  "title": "Un seul menu pour tout le homelab",
+  "title": "Un serveur en cochant des cases",
   "lines": [
     {
       "speaker": "A",
-      "text": "Tu as un serveur tout neuf et une longue liste de choses à installer. Et si tu pouvais simplement les choisir dans un menu ?"
+      "text": "Antoine vient de s'acheter un petit serveur virtuel. Son plan : héberger TeamSpeak et Minecraft, point final."
     },
     {
       "speaker": "B",
-      "text": "C'est another-install-script. Un installateur shell interactif qui configure le système et déploie des conteneurs Docker depuis un menu en texte."
+      "text": "Laisse-moi deviner. Ça n'a pas été le point final."
     },
     {
       "speaker": "A",
-      "text": "Donc un menu posé sur un tas de commandes d'installation ?"
+      "text": "Il est allé fouiner dans la communauté de l'auto-hébergement. Il y a trouvé plein d'autres services à essayer, chacun avec ses propres commandes à taper."
     },
     {
       "speaker": "B",
-      "text": "Oui, et le point malin, c'est la structure. Antoine a séparé le menu des définitions de services. Ajouter un service ne veut pas dire entasser des commandes dans le script principal."
+      "text": "À la longue, ça devient répétitif."
     },
     {
       "speaker": "A",
-      "text": "Le point d'entrée reste lisible. C'est entièrement du shell ?"
+      "text": "Alors il a fait un menu, qui s'appelle « another install script ». On se branche au serveur, une fenêtre texte s'ouvre, et on coche ce qu'on veut : des notes, un gestionnaire de mots de passe, un lecteur multimédia, de la surveillance."
     },
     {
       "speaker": "B",
-      "text": "Presque. C'est surtout du shell, avec quelques éléments Docker et un peu de Python, sous licence GPL."
+      "text": "Le menu connaît tous ces services par cœur ?"
     },
     {
       "speaker": "A",
-      "text": "Donc on retient qu'un homelab se remonte en choisissant dans une liste, sans retenir les commandes."
+      "text": "Il n'en connaît aucun ! Chaque service a son dossier, avec un petit script dedans. Le menu prend le nom coché, ouvre le dossier du même nom et lance la fonction d'installation."
     },
     {
       "speaker": "B",
-      "text": "Exactement. La page complète détaille les composants et les instructions."
+      "text": "Comme au vestiaire, quand on retrouve son manteau grâce à l'étiquette."
+    },
+    {
+      "speaker": "A",
+      "text": "C'est l'image qu'il utilise. Et pour offrir un nouveau service, on ajoute un dossier. Le menu, lui, ne change pas."
+    },
+    {
+      "speaker": "B",
+      "text": "C'est pour quel genre de personne ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Quelqu'un à l'aise avec Linux, qui veut essayer des affaires sur une machine qu'on peut se permettre de réinstaller. Le script demande les droits d'administrateur, donc on lit les dossiers avant de lancer."
+    },
+    {
+      "speaker": "B",
+      "text": "Ça marche encore aujourd'hui ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Il a été testé seulement sur Ubuntu dix-huit zéro quatre, qui commence à dater. Le projet se présente comme un travail en cours, et Antoine désigne DasherControl comme successeur."
+    },
+    {
+      "speaker": "B",
+      "text": "Mais l'idée du dossier par service, elle, vieillit bien."
     }
   ],
-  "audio_hash": "cebd811793066a66",
-  "duration_seconds": 57,
-  "source_hash": "6cb821366f49910d"
+  "audio_hash": "27a919e6753367b5",
+  "duration_seconds": 101,
+  "source_hash": "4579e1890918b7ff"
 }

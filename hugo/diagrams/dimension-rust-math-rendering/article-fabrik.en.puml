@@ -1,0 +1,9 @@
+start
+repeat
+  :Put the hand on the target;
+  :Pull each rod after it,\nfrom the hand to the shoulder;
+  :Put the shoulder back\nwhere it belongs;
+  :Pull each rod after it,\nfrom the shoulder to the hand;
+repeat while (Is the hand still\ntoo far from the target?) is (yes) not (no)
+:Draw the arm;
+stop

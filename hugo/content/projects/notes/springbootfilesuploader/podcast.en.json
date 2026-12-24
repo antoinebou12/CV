@@ -1,67 +1,68 @@
 {
-  "title": "A file API that does more than upload",
+  "title": "A coat check for files",
   "lines": [
     {
       "speaker": "A",
-      "text": "Some projects are named for their first job and then quietly grow. SpringBootFilesUploader started as a way to upload files, and ended up as a small control console for a server."
+      "text": "You hand over your coat. Someone hangs it up and gives you a number. Later, you come back with the number."
     },
     {
       "speaker": "B",
-      "text": "Let's start at the beginning. What does the upload part do?"
+      "text": "And I've lost the number."
     },
     {
       "speaker": "A",
-      "text": "It's a Kotlin API built on Spring Boot. You send it a file, it puts the bytes in an S3-compatible bucket, which can be MinIO, and it stores the file's description in MongoDB. Later you ask for the file by its id and it hands it back."
+      "text": "Naturally. But that's how this project handles files. It's called Spring Boot Files Uploader, a server Antoine wrote in Kotlin. The file is the coat, and it goes into a storage service. The ticket goes into a database."
     },
     {
       "speaker": "B",
-      "text": "Why split it in two places?"
+      "text": "Why keep them apart?"
     },
     {
       "speaker": "A",
-      "text": "Each store does what it's good at. The bucket holds the heavy content under a unique folder name, and the database keeps the light information: name, extension, content type and size. That makes lookups fast and keeps downloads simple."
+      "text": "They're different jobs. The storage holds the file itself. The database remembers its name, its size, its type, and where it was hung."
     },
     {
       "speaker": "B",
-      "text": "And who's allowed to upload?"
+      "text": "What if two people send a file with the same name?"
     },
     {
       "speaker": "A",
-      "text": "Everything sits behind JWT authentication with three roles. Moderators and admins can upload, any signed-in user can download, and only an admin can create another admin account. The upload also checks the file extension against a list that covers spreadsheets, Word documents, PDFs, common images, video, audio and archives."
+      "text": "Each upload goes into its own folder with a random name, so one report doesn't overwrite the other."
     },
     {
       "speaker": "B",
-      "text": "You said it grew beyond uploads. How?"
+      "text": "The name says files, but I heard there's more in there."
     },
     {
       "speaker": "A",
-      "text": "The same application also drives Docker. Through the Docker Engine, it can list containers, create them, start, stop, restart and rename them. Moderators and admins can handle most of that, while creating and renaming is reserved for admins."
+      "text": "It grew. The same application can list Docker containers, start them and stop them, and it can run commands on other machines. So it's half coat check, half control room."
     },
     {
       "speaker": "B",
-      "text": "So a web request can start a container?"
+      "text": "Then I hope not everyone has the keys."
     },
     {
       "speaker": "A",
-      "text": "Yes. It also pings a Caddy server through its admin interface, and it can run commands on remote machines over SSH, which is restricted to admins. All of it is described in an OpenAPI page generated automatically, so you can explore the endpoints."
+      "text": "You sign in and get a signed pass, and there are three roles. The control room part is for admins."
     },
     {
       "speaker": "B",
-      "text": "It sounds like a Swiss army knife for a home server."
+      "text": "Is it something I'd use today?"
     },
     {
       "speaker": "A",
-      "text": "That's a fair picture. The code is organized in clean layers, with controllers, services and repositories, and the page lists the six controllers and what each one is allowed to do."
+      "text": "I'd read it more than run it. The last change dates from February 2022, and it belongs on a private test network. But it's a clear way to see how a file service is put together."
     },
     {
       "speaker": "B",
-      "text": "Where do I find the details?"
+      "text": "Coat, ticket, number."
     },
     {
       "speaker": "A",
-      "text": "In the written page. It has a diagram of the whole upload and download flow, the project structure and the external services it expects, with the default addresses."
+      "text": "You've got it. The page has the diagram of the whole trip, in and out."
     }
   ],
-  "audio_hash": "504a13b181f1758d",
-  "duration_seconds": 136
+  "audio_hash": "ca681c6d4d6cc91b",
+  "duration_seconds": 86,
+  "source_hash": "7b55b97f6fe1ffe4"
 }

@@ -1,0 +1,12 @@
+start
+:Open an article;
+repeat
+  :Find the first link of the main text;
+  :Open it and add one click;
+repeat while (Philosophy, or a page seen before?) is (no) not (yes)
+if (Philosophy?) then (yes)
+  :Keep the number of clicks;
+else (a circle)
+  :Note that it never arrives;
+endif
+stop

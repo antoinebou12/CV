@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate a GitHub Pages deploy tree (_site) before upload.
 
-Mirrors checks in .github/workflows/deploy.yml after Hugo build, promote, and sitemap merge.
+Run by scripts/deploy/build_docs.py after the Hugo build and the sitemap merge.
 """
 from __future__ import annotations
 

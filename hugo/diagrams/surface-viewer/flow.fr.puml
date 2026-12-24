@@ -1,0 +1,12 @@
+component "Une formule\ncollines, vagues, cercles" as f
+component "Grille de hauteurs" as g
+component "Ramenées entre\n0 et 1" as n
+component "Couleur de\nchaque point" as c
+component "Feuille de triangles\nsoulevée par la hauteur" as m
+component "Paysage\nqu’on peut tourner" as v
+f -down-> g
+g -down-> n
+n -down-> c
+c -down-> m
+g -down-> m
+m -down-> v

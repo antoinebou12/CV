@@ -1,0 +1,16 @@
+left to right direction
+actor "Navigateur" as browser
+rectangle "Laravel" {
+  component "Routes et\nintergiciels" as routes
+  component "Contrôleurs de\nconnexion et profil" as ctl
+  component "Inertia" as inertia
+}
+component "Pages React\n(TypeScript)" as pages
+database "MariaDB\ncomptes" as db
+component "Courriel\n(Mailpit en dév.)" as mail
+browser --> routes
+routes --> ctl
+ctl --> db
+ctl --> mail
+ctl --> inertia
+inertia --> pages

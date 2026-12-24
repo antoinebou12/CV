@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 // Set E2E_PDF_LINKS=1 to also HEAD-check every external link (needs network).
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..');
 const PDFS = [
-  { lang: 'en', file: 'cv-en/resume.pdf', mustContain: ['Antoine Boucher', 'Software Engineer', 'Experience', 'Education', 'Competences'] },
+  { lang: 'en', file: 'cv-en/resume.pdf', mustContain: ['Antoine Boucher', 'Software Engineer', 'Experience', 'Education', 'Skills'] },
   { lang: 'fr', file: 'cv-fr/resume.pdf', mustContain: ['Antoine Boucher', 'Ingénieur logiciel', 'Expérience', 'Formation', 'Compétences'] },
 ];
 const pdfjsDir = resolve(root, 'tools/ux-audit/node_modules/pdfjs-dist');
@@ -64,7 +64,7 @@ test.describe('LaTeX CV PDFs', () => {
       }, { maxPages: MAX_PAGES, margin: MARGIN_PT });
 
       expect(result.numPages, 'page count').toBeLessThanOrEqual(MAX_PAGES);
-      const fullText = result.pages.map(p => p.text).join(' ');
+      const fullText = result.pages.map(p => p.text).join(' ').replace(/\s+/g, ' ');
       for (const needle of pdf.mustContain) expect(fullText, `text contains ${needle}`).toContain(needle);
       expect(fullText).not.toMatch(/Page \d+ of \d+/);
       expect(fullText).not.toMatch(/\?\?|\\[a-z]+\{/); // unresolved references or raw LaTeX

@@ -1,0 +1,21 @@
+{{- /* Real code beside its explanation. The part being read is highlighted. Inner text: the code, a line "===", then
+       one note per line: "3-7 | What these lines do". Parameters: lang, file, url (link to those lines at a fixed commit). */ -}}
+{{- $fr := eq .Page.Lang "fr" -}}
+{{- $parts := split (replace .Inner "\r" "") "\n===\n" -}}
+{{- if ne (len $parts) 2 -}}{{- errorf "%s: walk needs the code, a line ===, then the notes" .Position -}}{{- end -}}
+{{- $code := trim (index $parts 0) "\n" -}}{{- $count := len (split $code "\n") -}}
+<div class="walk" data-walk>
+  <div class="walk-code" tabindex="0" role="region" aria-label="{{ .Get "file" }}">
+    <p class="walk-file">{{ with .Get "url" }}<a href="{{ . }}">{{ $.Get "file" }}</a>{{ else }}{{ .Get "file" }}{{ end }}</p>
+    {{ transform.Highlight $code (.Get "lang") }}
+  </div>
+  <ol class="walk-notes">
+    {{- range split (trim (index $parts 1) "\n ") "\n" }}
+    {{- $n := split . "|" -}}
+    {{- if lt (len $n) 2 }}{{ errorf "%s: walk note needs lines | text: %s" $.Position . }}{{ end -}}
+    {{- $r := split (strings.TrimSpace (index $n 0)) "-" -}}{{- $from := int (index $r 0) -}}{{- $to := int (index $r (sub (len $r) 1)) -}}
+    {{- if gt $to $count }}{{ errorf "%s: walk note points at line %d of %d" $.Position $to $count }}{{ end }}
+    <li data-from="{{ $from }}" data-to="{{ $to }}"><button type="button">{{ if eq $from $to }}{{ if $fr }}Ligne{{ else }}Line{{ end }} {{ $from }}{{ else }}{{ if $fr }}Lignes{{ else }}Lines{{ end }} {{ $from }}{{ if $fr }} à {{ else }} to {{ end }}{{ $to }}{{ end }}</button> {{ delimit (after 1 $n) "|" | $.Page.RenderString }}</li>
+    {{- end }}
+  </ol>
+</div>

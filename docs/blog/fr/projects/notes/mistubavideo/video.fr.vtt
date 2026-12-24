@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 1ddf7d76cd5f639f
+
+00:00:00.500 --> 00:00:02.461
+Vos simulations deviennent un vrai film
+
+00:00:03.731 --> 00:00:09.410
+Une simulation peut tourner pendant des heures et vous laisser un dossier de fichiers numérotés que personne n'a envie de regarder.
+
+00:00:09.730 --> 00:00:15.133
+MistubaVideo prend ce dossier et en tire une vidéo, avec une lumière et des matériaux réalistes.
+
+00:00:16.403 --> 00:00:20.896
+L'outil lit les formes et les positions enregistrées, puis prépare une scène pour chaque image.
+
+00:00:21.216 --> 00:00:26.336
+Mitsuba 3 suit la lumière dans chaque scène, et FFmpeg assemble les images en vidéo.
+
+00:00:27.606 --> 00:00:31.198
+Montrez le même résultat de face ou de haut, sans relancer la simulation.
+
+00:00:31.518 --> 00:00:36.555
+Faites apparaître un matériau usé là où la surface a été touchée, avec une carte de chaleur au besoin.
+
+00:00:36.875 --> 00:00:40.950
+Vérifiez le cadrage sur une version rapide avant de lancer celle de haute qualité.
+
+00:00:42.220 --> 00:00:48.480
+Et oui, deux lettres de Mitsuba ont changé de place dans le nom du projet. Les vidéos sortent bien quand même.

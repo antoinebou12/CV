@@ -5,7 +5,7 @@
 \documentclass[11pt, a4paper]{russell}
 
 % Configure page margins with geometry
-\geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.8cm, footskip=.5cm}
+\geometry{left=1.4cm, top=.8cm, right=1.4cm, bottom=1.45cm, footskip=.5cm}
 
 % Soulignements fragmentables pour métriques et emphase dans le corps
 \usepackage[normalem]{ulem}
@@ -33,8 +33,31 @@
 % \definecolor{graytext}{HTML}{5D5D5D}
 % \definecolor{lighttext}{HTML}{999999}
 
-% Set false if you don't want to highlight section with russell color
-\setbool{acvSectionColorHighlight}{true}
+% Darker, regular-weight text than the class default, so the page also reads well printed or scanned
+\definecolor{darktext}{HTML}{1A2530}
+\definecolor{text}{HTML}{222B33}
+\definecolor{graytext}{HTML}{404B55}
+\definecolor{lighttext}{HTML}{5B6670}
+\renewcommand*{\bodyfontlight}{\sourcesanspro}
+\renewcommand*{\headerpositionstyle}[1]{{\fontsize{11pt}{1em}\bodyfont\color{text} #1}}
+\renewcommand*{\headersocialstyle}[1]{{\fontsize{8.5pt}{1em}\headerfont\color{text} #1}}
+
+% Copy-paste and applicant tracking systems get the real characters (plain hyphens, dots)
+\XeTeXgenerateactualtext=1
+
+% Entry layout: title and dates share a line, space goes between entries instead of inside them.
+\setbool{acvSectionColorHighlight}{false}
+\renewcommand{\acvHeaderAfterSocialSkip}{3mm}
+\renewcommand{\cvsection}[1]{\par\vspace{2.6mm}\needspace{5\baselineskip}\noindent
+  \sectionstyle{#1}\phantomsection\ \color{sectiondivider}\leavevmode\leaders\hrule height 0.6pt\hfill\kern0pt\par\nobreak\vspace{0.6mm}}
+\setlength{\parskip}{0pt}
+\renewenvironment{cventries}{\par}{\par}
+\renewenvironment{cvparagraph}{\par\vspace{0.8mm}\noindent\paragraphstyle\fontsize{9.5pt}{12.5pt}\selectfont\ignorespaces}{\par}
+\renewenvironment{cvitems}{\begin{itemize}[leftmargin=2.2ex, topsep=0.4mm, partopsep=0pt, parsep=0pt, itemsep=0.45mm]%
+  \renewcommand{\labelitemi}{\textbullet}\fontsize{9.5pt}{11.8pt}\selectfont\color{text}}{\end{itemize}}
+\renewcommand*{\cventry}[5]{\par\needspace{4\baselineskip}\vspace{1.5mm}\noindent
+  \entrytitlestyle{#2}\hfill\entrydatestyle{#4}\par\nobreak\vspace{0.3mm}\noindent
+  \entrypositionstyle{#1}\hfill\entrylocationstyle{#3}\par\nobreak{\descriptionstyle{#5}\par}}
 
 % If you would like to change the social information separator from a pipe (|) to something else
 \renewcommand{\acvHeaderSocialSep}{\quad\textbar\quad}
@@ -47,12 +70,9 @@
 % Available options: circle|rectangle,edge/noedge,left/right
 % \photo[rectangle,edge,right]{./examples/profile}
 \name{Antoine}{Boucher, M.~Sc.}
-\position{Ingénieur logiciel --- Plateforme et infographie}
-% \address{Montréal, QC}
+\position{Ingénieur logiciel --- Full stack, DevOps et infographie}
 
-\mobile{+14384918831}
 \email{antoine@antoineboucher.info}
-% \dateofbirth{March 12st, 1998}
 \homepage{antoineboucher.info}
 \github{antoinebou12}
 \linkedin{antoineboucher12}
@@ -73,6 +93,7 @@
 
 %-------------------------------------------------------------------------------
 \begin{document}
+\setlength{\parskip}{0pt}
 
 % Print the header with above personal informations
 % Give optional argument to change alignment(C: center, L: left, R: right)
@@ -92,6 +113,7 @@
 \input{latex/summary.tex}
 \input{latex/skills.tex}
 \input{latex/experience.tex}
+\input{latex/projects.tex}
 \input{latex/education.tex}
 % Projets sélectionnés (index-fr.html seulement ; brouillon dans latex/projects.tex) :
 % \input{latex/projects.tex}

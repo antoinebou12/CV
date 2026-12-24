@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 633c090ce8b0c7bc
+
+00:00:00.500 --> 00:00:02.444
+La chanson que j'écoute, en image
+
+00:00:03.714 --> 00:00:09.611
+Un profil GitHub est une page figée. Il n'exécute aucun code, mais il peut afficher une image.
+
+00:00:09.931 --> 00:00:14.401
+Ce petit service en dessine une nouvelle à chaque demande, avec la chanson que j'écoute en ce moment.
+
+00:00:15.671 --> 00:00:19.445
+Le profil demande une image, et le serveur demande à Spotify ce qui joue.
+
+00:00:19.765 --> 00:00:25.219
+Il dessine ensuite une carte avec la pochette, le titre et de petites barres qui bougent, aux couleurs de l'album.
+
+00:00:26.489 --> 00:00:28.915
+Montrez votre musique avec une seule ligne de texte.
+
+00:00:29.235 --> 00:00:33.665
+Si Spotify refuse la connexion, la carte peut passer par Last.fm.
+
+00:00:33.985 --> 00:00:36.667
+Voyez comment une image peut bouger sans aucune vidéo.
+
+00:00:37.937 --> 00:00:43.516
+L'idée et la carte sont d'Andrew Novac et de ses contributeurs. Les chansons douteuses sont de moi.

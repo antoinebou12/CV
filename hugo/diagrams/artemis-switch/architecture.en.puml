@@ -1,0 +1,18 @@
+left to right direction
+rectangle "Nintendo Switch" {
+  component "Interface\nBorealis" as ui
+  component "Session\nMoonlight protocol" as session
+  component "Video decoder\nFFmpeg and NVDEC" as dec
+  queue "Frame queue\nand pacing" as q
+  component "Renderer\ndeko3d and filters" as gpu
+  component "Controllers\nand touch" as pad
+}
+node "Your PC" {
+  component "Streaming host\nSunshine, Apollo..." as host
+}
+ui --> session
+pad --> session
+session <--> host
+session --> dec
+dec --> q
+q --> gpu

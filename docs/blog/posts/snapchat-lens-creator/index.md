@@ -1,73 +1,63 @@
-# Snapchat Lens Creator
+# My Snapchat lenses have been played 14 million times
 
-> Snapchat lenses with millions of plays (2017-2020), Fiverr clients, a GIF-to-PNG tool, Lens Studio feedback, and 2026 Lens Insights totals.
+> I made 42 Snapchat lenses between 2017 and 2020, for fun and for Fiverr clients. They kept being played long after I stopped.
 
 - HTML page: https://antoineboucher.info/CV/blog/posts/snapchat-lens-creator/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/snapchat-lens-creator/index.md
-- Published: 2022-09-06
-- Updated: 2026-10-24
+- Published: 2023-02-16
+- Updated: 2026-12-24
 - Tags: Snapchat, Lens Studio, AR, Side Project
-- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)*Updated October 2026 with current Lens Insights figures from my LinkedIn featured post.* I started making **Snapchat lenses** for fun in **2017** and ended up with a small **Fiverr** side business, a utility other creators still use, and a phone call with Snapchat about **Lens Studio**.
+- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-## By the numbers (Lens Insights)
 
-To date, my lenses have accumulated **14.07M plays**, **20.48M views**, **712.9k shares**, **10,250 favorites**, **804 posts**, and **470 unique posters** (all-time, Lens Insights). Plays and views are not the same metric: a lens can be opened once but watched multiple times, so I look at both when a client asks whether it worked.
 
-Source for the 2026 totals: [LinkedIn featured update](https://www.linkedin.com/feed/update/urn:li:activity:7032088581389094912/).
+I made my last Snapchat lens in 2020. When I looked at the statistics in February 2023, my lenses had been played 6.21 million times. In October 2026 the same page said 14.07 million. It started in 2017 as something to do for fun, and turned into 42 lenses, a small business on Fiverr, a tool that other creators picked up and a phone call from Snapchat.
 
-Between **2017 and 2020** I shipped **42 lenses** for myself and for clients. Standouts by usage:
+![Snapchat Lens Insights in February 2023 with total plays, a daily chart and the most played lenses](https://antoineboucher.info/CV/blog/posts/snapchat-lens-creator/images/lens-insights-february-2023.png "The Lens Insights page in February 2023. The faces are mine.")
 
-| Lens | Rough plays |
-|------|-------------|
-| **Go Crazy Facetime** | ~2.9M |
-| **Face Ghosting** | ~1.2M |
-| **BIG SMILE** | ~520k |
+## Numbers that kept moving
 
-Snapchat’s audience tools also frame the ecosystem: a reported **~596M–623M** potential audience for lens users, with strong reach in **India** and the **United States**, and device mix roughly **Android (~70%)** vs **iOS (~30%)**. That split matters when you test only on your own phone.
+A play means somebody opened the lens. A view means somebody saw the result, often in a friend's snap, which is why there are more views than plays.
 
-## How I got started
+| All-time total | February 2023 | October 2026 |
+| --- | --- | --- |
+| Plays | 6.21 million | 14.07 million |
+| Views | 12.11 million | 20.48 million |
+| Shares | 616,400 | 712,900 |
+| Favourites | 6,893 | 10,250 |
 
-Lens Studio was approachable before ARKit jargon was everywhere: face tracking, simple materials, publish to Snapchat. My first lenses were jokes for friends — face swaps, exaggerated expressions — then I noticed the **metrics tab** and started treating each release like a tiny product launch (thumbnail, preview video, one clear hook).
+A few lenses carry most of it. In 2023, [Go Crazy Facetime](https://lens.snap.com/experience/5f5c0865-026f-4453-af59-b7cd592ebece) alone had about 2.93 million plays, Face Ghosting 1.24 million and [BIG SMILE](https://lens.snap.com/experience/fa538826-5448-4420-9390-b775b823eb5c) 520,000.
 
-## Fiverr workflow
+I cannot fully explain the growth since. The chart in the screenshot shows a couple of hundred plays on an ordinary day, which does not add up to nearly eight million in under four years. Some lenses may have come back in bursts, or Snapchat may count differently now.
 
-Paid work followed the same pipeline:
+The arithmetic is short. From mid-February 2023 to October 2026 there are about 1,330 days. At 200 plays a day, that makes 266,000. The real increase is 7.86 million, or close to 5,900 a day on average, about thirty times more.
 
-1. **Brief** — reference video or competitor lens, target vibe, deadline.
-2. **Prototype** — greybox in Lens Studio, send screen recording before polish.
-3. **Review cycles** — Snapchat review plus client taste (often stricter than Snapchat).
-4. **Delivery** — publish under their account or mine, depending on contract.
+The table hides a second change. Up to 2023 there were almost two views for each play. Since then the lenses gained 7.86 million plays and 8.37 million views, so nearly one for one. People may be sending the result to fewer friends, or, again, the counting may have changed.
 
-I kept a short **reject checklist** per lens: licensed audio, readable thumbnail at phone size, effect triggers on the intended face region, and a 10-second preview that shows the hook without explanation. That list saved more client arguments than any shader tweak.
+## One face, one idea
 
-Pricing stayed modest; the learning was **scope control** and **revision limits**. The worst projects were “make it viral” with no creative direction.
+The lenses that did well are easy to describe. BIG SMILE stretches your smile too far. [Old School Paint](https://lens.snap.com/experience/880efb0b-515a-4fc6-b160-5d88fc7965d0) puts your face in the window of a 1990s drawing program. [Half Life Face](https://lens.snap.com/experience/37a9a4d6-9e42-4476-af95-1327e472cf3a) and [Scared Hamster](https://lens.snap.com/experience/b32900f3-428d-45cc-bada-0a7515ce2e68) are what they sound like, and [ETS HELMET](https://lens.snap.com/experience/2ef5605f-dd55-4b48-b279-b8e22ff61263) was one for my engineering school. The links open the lenses in a browser if you allow the camera.
 
-## When review said no
+I built them in Lens Studio, Snapchat's free editor, which handles the face tracking. That left me with the idea, the drawing and the timing. I also sold the same work on Fiverr and made lenses for clients.
 
-Not every submission cleared **Snapchat review** or **client approval**. Common fails: copyrighted audio, unclear lens purpose, performance on low-end Android, or effects that trigger on the wrong face region. Each rejection became a checklist item for the next build — I kept a short notes file per lens.
+Face tracking means that the program finds the eyes, the nose and the mouth in each camera image, many times a second. When you turn your head, the drawing turns with it, and the person making the lens doesn't have to write that part.
 
-## GIF / video → PNG sequences
+Not all of them made it. Some were turned down in Snapchat's review and some by the client. I treated a refusal as practice for the next one.
 
-Lens Studio wants image sequences for many effects. I wrote a small utility to turn **GIF or video into PNG sequences** for pipeline work; other Lens Studio creators picked it up too.
+*Diagram: Most of the steps are about the idea and the drawing. The script only comes in when something has to move.*
 
-[GIF/Video to PNG for Lens Studio](https://lnkd.in/gN-DFZX7)
+## The script other creators used
 
-That tool saved more time than any single visual trick — batch export beats screenshotting frames by hand.
+Animated effects in Lens Studio are built from a sequence of PNG images with a transparent background. My source was usually a video or a GIF, sometimes shot on a green screen, and cutting that into frames by hand is slow work.
 
-## Lens Studio product feedback
+In February 2019 I wrote a Python script to do it: give it a video, and it removes the green and writes one transparent PNG per frame. I put it on GitHub as [GreenScreenVideotoAlphaPNGs](https://antoineboucher.info/CV/blog/projects/notes/greenscreenvideotoalphapngs/), and other people making lenses started using it.
 
-Snapchat called by phone to collect **Lens Studio** feedback from active creators. I shared friction I hit daily: project load times, preview fidelity vs phone, documentation gaps for shader-adjacent features. It felt good to be heard even when not every note shipped.
+A three-second clip at 30 frames per second is 90 pictures, so 90 times cutting carefully around the subject. Each PNG that comes out also stores how transparent every pixel is. Where the green was, the camera view shows through, and a dancing dog filmed in front of a sheet ends up dancing on your head.
 
-## Meta Spark next
+## A call from Snapchat
 
-I want to go deeper on **Meta Spark** for cross-platform AR. Official hub: [Spark AR / Meta Spark learn](https://spark.meta.com/spark-ar/learn/). If you have tutorials that map cleanly from a Lens Studio mental model, I am collecting recommendations.
+At some point Snapchat phoned to ask what I thought of Lens Studio, as part of collecting feedback from people who used it. I had started making lenses for fun, and here was the company asking how its own tool could be better.
 
-## Takeaway
+When I first wrote about this in 2023, I was looking at Meta Spark as the next place to try. Meta has since [closed that platform](https://spark.meta.com/blog/meta-spark-announcement/) to outside creators, along with the effects people had made on it. A later experiment used a [Kinect and p5.js](https://antoineboucher.info/CV/blog/posts/kinectron-p5-sketch-gif/) to follow the whole body, for a class. The Snapchat lenses are still running, six years after the last one.
 
-AR lenses were my first experience shipping creative work to **millions of anonymous users** with real analytics — closer to product than to portfolio art. The skills transfer elsewhere: tight loops, device testing, graceful failure when platforms change rules.
-
-## Related posts
-
-- [Diagram prompts with ChatGPT and AIPRM](https://antoineboucher.info/CV/blog/posts/chatgpt-airprm-sequence-diagrams/) — another “tooling for makers” thread
-- [Skate rack — from CAD to plywood](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/) — physical maker projects

@@ -1,68 +1,68 @@
 {
-  "title": "Ce que dit vraiment un guide salarial canadien",
+  "title": "Quatorze mille salaires bien rangés",
   "lines": [
     {
       "speaker": "A",
-      "text": "Si vous travaillez en techno au Canada, votre salaire se compare comment à l'ingénierie, ou au même poste dans une autre ville ? Antoine a cherché la réponse dans un guide salarial 2023 publié par une firme de recrutement."
+      "text": "Petit quiz. D'après un certain tableau, l'emploi le mieux payé au Canada serait celui d'une réceptionniste du comté de Simcoe. Sept cent treize mille dollars par an."
     },
     {
       "speaker": "B",
-      "text": "Les données viennent d'où ?"
+      "text": "Attends, je mets mon CV à jour."
     },
     {
       "speaker": "A",
-      "text": "D'un projet GitHub qui s'appelle Salary, où le texte du guide était déjà extrait. Dix-neuf mille trois cent quatre-vingt-sept lignes de fourchettes salariales, dans cinquante-six régions nommées. Chaque cellule était étiquetée selon son niveau de titre, ce qui lui a permis de reconstruire les tableaux d'origine."
+      "text": "Antoine Boucher, lui, est allé voir le tableau d'origine. C'était un point décimal parti se promener, et en le suivant, il a trouvé une bien meilleure façon de lire le document au complet."
     },
     {
       "speaker": "B",
-      "text": "Et les reconstruire, ça demande du soin ?"
+      "text": "Quel document ?"
     },
     {
       "speaker": "A",
-      "text": "Oui. La plupart des tableaux ont des colonnes débutant, intermédiaire et senior, mais ceux de finance et de RH sont organisés par années d'expérience ou par taille d'entreprise, et certains emplois industriels sont payés à l'heure. Lire chaque tableau selon sa propre logique, c'est ce qui rend les chiffres comparables."
+      "text": "Le guide salarial 2023 d'une firme de recrutement, pour tout le Canada. Un PDF rempli de tableaux, parfait pour chercher un emploi, pénible pour comparer cinquante-sept régions. Son projet Salary en sort les tableaux pour qu'un ordinateur puisse les comparer."
     },
     {
       "speaker": "B",
-      "text": "Une fois bien lu, le guide dit quoi ?"
+      "text": "Et les tableaux dans un PDF, ça n'en fait qu'à sa tête."
     },
     {
       "speaker": "A",
-      "text": "La technologie paie le plus. Le salaire intermédiaire médian est de quatre-vingt-dix-sept mille deux cents dollars, environ quinze mille de plus que l'ingénierie. Et en général, le salaire senior vaut environ un virgule trois fois le salaire débutant."
+      "text": "Toujours. La plupart des emplois ont trois colonnes : débutant, intermédiaire, senior. Mais pour les patrons des finances, les trois colonnes sont la taille de l'entreprise. Même forme, tout autre sens. Dès que chaque chiffre a été rangé avec le titre de sa colonne, tout s'est aligné."
     },
     {
       "speaker": "B",
-      "text": "Et entre les villes ?"
+      "text": "Comme étiqueter les restes avant de les mettre au congélateur."
     },
     {
       "speaker": "A",
-      "text": "C'est le plus intéressant. Pour un même poste de développeur ou d'architecte, Montréal, Toronto, Vancouver et Calgary sont à moins d'environ dix pour cent les unes des autres. L'écart est plus petit qu'on le pense souvent."
+      "text": "Le même principe. Il est resté quatorze mille trois cent cinq lignes propres. La technologie arrive en tête, autour de quatre-vingt-dix-sept mille dollars pour un poste intermédiaire."
     },
     {
       "speaker": "B",
-      "text": "Et entre les provinces ?"
+      "text": "Ça, je l'aurais deviné. Quelque chose de moins évident ?"
     },
     {
       "speaker": "A",
-      "text": "Là, il reste prudent. Chaque région liste ses propres emplois, donc une médiane provinciale compare des paniers d'emplois différents. L'Alberta arrive en tête, mais ça reflète surtout les postes listés."
+      "text": "La régularité des échelons. Pour l'emploi typique, le salaire senior vaut une fois virgule trois le salaire débutant, et la plupart des emplois sont tout près. Le guide semble utiliser presque la même échelle pour tout le monde."
     },
     {
       "speaker": "B",
-      "text": "Ce sont donc des fourchettes annoncées, pas des salaires réels."
+      "text": "Et les villes ? C'est la question de tous les soupers de famille."
     },
     {
       "speaker": "A",
-      "text": "Exactement. Elles montrent ce qu'affiche une firme de recrutement, ce qui reste une bonne carte du marché."
+      "text": "À emploi égal, les grandes villes se suivent de près. Pour les développeurs et les architectes, Montréal, Toronto, Vancouver et Calgary se tiennent à environ dix pour cent. Le poste DevOps est même le mieux coté à Montréal. Le vrai écart est dans le soutien, comme le centre d'assistance."
     },
     {
       "speaker": "B",
-      "text": "Ce qu'on retient ?"
+      "text": "Donc toujours demander : le même emploi que quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Comparer le même poste d'un endroit à l'autre, et lire chaque tableau comme il a été construit. L'article complet a les graphiques par famille d'emplois, par province et par ville."
+      "text": "Oui, et garder le titre avec le chiffre. Ce sont des fourchettes annoncées, alors une vraie paie peut s'en écarter. L'article complet a les trois graphiques, par famille d'emplois, par province et par ville."
     }
   ],
-  "audio_hash": "0df7ef1092851286",
-  "duration_seconds": 129,
-  "source_hash": "fb61dde9475fb00e"
+  "audio_hash": "679abf12e2a39fee",
+  "duration_seconds": 143,
+  "source_hash": "45a2d9e785bfb6c1"
 }

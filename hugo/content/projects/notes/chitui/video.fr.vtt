@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script aeee9de1f648eb58
+
+00:00:00.500 --> 00:00:02.618
+Votre imprimante résine dans le navigateur
+
+00:00:03.888 --> 00:00:10.869
+L'imprimante à résine est au sous-sol, le fichier est sur votre portable, et la clé USB commence à connaître l'escalier par cœur.
+
+00:00:11.189 --> 00:00:15.146
+ChitUI trouve l'imprimante sur votre réseau et vous donne une page pour la commander.
+
+00:00:16.416 --> 00:00:20.702
+Chaque clic dans le navigateur se rend à un petit serveur en Python, sur votre réseau.
+
+00:00:21.022 --> 00:00:24.803
+Le serveur le traduit pour l'imprimante, puis renvoie ses réponses à la page.
+
+00:00:26.073 --> 00:00:29.601
+Téléversez un modèle déjà tranché et regardez le pourcentage monter.
+
+00:00:29.921 --> 00:00:34.288
+Choisissez le fichier dans la liste de l'imprimante et lancez l'impression depuis votre chaise.
+
+00:00:34.608 --> 00:00:38.753
+Voyez où en est l'imprimante, et effacez les vieux fichiers quand la liste s'allonge.
+
+00:00:40.023 --> 00:00:49.204
+C'est une version dérivée du projet de quelqu'un d'autre, pour les imprimantes qui parlent le protocole réseau de Chitubox. Le lavage, lui, se fait encore à la main.

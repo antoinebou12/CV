@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script e8460c875b1efe24
+
+00:00:00.500 --> 00:00:02.868
+Voir ce qu'un capteur photo a vraiment capté
+
+00:00:04.138 --> 00:00:09.392
+Une image peut sembler correcte à l'écran et cacher des blancs brûlés, des noirs bouchés ou des coins sombres.
+
+00:00:09.712 --> 00:00:14.553
+RawAnalyser lit le fichier brut du capteur, avant toute retouche, et signale ces problèmes.
+
+00:00:15.823 --> 00:00:19.886
+Vous cliquez une fois sur les gris d'une mire, et le script se met à surveiller un dossier.
+
+00:00:20.206 --> 00:00:26.447
+Chaque nouvelle capture est séparée en canaux de couleur et vérifiée, puis vous recevez les alertes et une image facile à ouvrir.
+
+00:00:27.717 --> 00:00:30.890
+Voyez quel canal de couleur a touché le noir ou le blanc complet.
+
+00:00:31.210 --> 00:00:35.319
+Égalisez la lumière avec une carte de vignettage, et gardez l'image corrigée.
+
+00:00:35.639 --> 00:00:38.366
+Pointez un pixel louche et lisez sa valeur exacte.
+
+00:00:39.636 --> 00:00:46.448
+Les scripts sont écrits pour Python 2, alors ils font leur âge. La lumière, elle, n'a pas changé ses habitudes.

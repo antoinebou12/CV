@@ -1,40 +1,60 @@
 {
-  "title": "From a photo of sheet music to MIDI",
+  "title": "Reading sheet music so you don't have to",
   "lines": [
     {
       "speaker": "A",
-      "text": "Take a picture of sheet music and get a file a computer can play. That's what Maestro does."
+      "text": "Somewhere in a drawer, there's a page of sheet music you can't play. You'd just like to hear it once."
     },
     {
       "speaker": "B",
-      "text": "Antoine's fork connects a React upload page to a Spring backend and some external music conversion tools."
+      "text": "My grandmother's piano book. What are my options?"
     },
     {
       "speaker": "A",
-      "text": "How does an image become music?"
+      "text": "Retype every note into music software, or try Maestro. You give it a PDF or a picture, say how fast it should go, and you get back a MIDI file, the list of notes and timings that music programs can play."
     },
     {
       "speaker": "B",
-      "text": "In two stages. First an optical recognition step reads the score, a bit like OCR for notes. That produces an intermediate score representation, and from there the tools generate MIDI."
+      "text": "Who's behind it?"
     },
     {
       "speaker": "A",
-      "text": "So the app is mostly the glue between those steps."
+      "text": "It began as a team's final-year project at ÉTS, by JereDacosta, Alfech, CharliePoncsak, PrimePhil and XJeanson. Antoine has a fork, where he worked on the containers, the automated checks and parts of the server."
     },
     {
       "speaker": "B",
-      "text": "Right: upload, recognize, convert, download. It's Java for the backend, TypeScript for the interface and some Python for the recognition side, and the upstream project is credited."
+      "text": "And the program reads the notes by itself?"
     },
     {
       "speaker": "A",
-      "text": "A nice way to make a long pipeline feel like one button."
+      "text": "That part is done by Audiveris, an open source engine that already existed. It looks at the image and writes the score as data. Then a Python library called music21 turns that data into MIDI. Maestro is the web application that chains the two together."
     },
     {
       "speaker": "B",
-      "text": "Exactly. The full page lays out the components."
+      "text": "What if the composer already wrote a tempo on the page?"
+    },
+    {
+      "speaker": "A",
+      "text": "Good instinct. The script only adds yours in a measure that has none. The composer's marking stays."
+    },
+    {
+      "speaker": "B",
+      "text": "I like that it's polite."
+    },
+    {
+      "speaker": "A",
+      "text": "It's careful at the door, too. It reads the first bytes of a file to find out what it really is, so renaming something doesn't fool it."
+    },
+    {
+      "speaker": "B",
+      "text": "Should I try Antoine's version?"
+    },
+    {
+      "speaker": "A",
+      "text": "The page sends you to the team's original instead, because the fork doesn't build as it stands. And feed it a clean, straight scan. A crooked or handwritten page can give you wrong notes."
     }
   ],
-  "audio_hash": "ba2f779477cb7e7b",
-  "duration_seconds": 51,
-  "source_hash": "fc83a175d959660d"
+  "audio_hash": "5d2986088de30bb2",
+  "duration_seconds": 92,
+  "source_hash": "f7ee5f7a64aff3d5"
 }

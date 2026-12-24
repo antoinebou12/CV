@@ -15,6 +15,7 @@ on:
       - 'data/**'
       - 'templates/**'
       - 'scripts/build/generate_cv.py'
+      - 'scripts/build/build_resume.py'
       - '.github/workflows/compile-cv.yml'
   workflow_dispatch:
 
@@ -100,7 +101,9 @@ jobs:
         run: pip install -r requirements-ci.txt
 
       - name: Verify generated LaTeX matches data/cv.yaml
-        run: python scripts/build/generate_cv.py --check
+        run: |
+          python scripts/build/generate_cv.py --check
+          python scripts/build/build_resume.py --check
 
       - name: Build both CVs using Python script
         id: build

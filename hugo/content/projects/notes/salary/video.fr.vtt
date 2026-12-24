@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 5ae4e47b3be61223
+
+00:00:00.500 --> 00:00:02.028
+Combien paient les métiers au Canada
+
+00:00:03.298 --> 00:00:08.924
+Vous voulez savoir combien paie votre métier dans une autre province, et la réponse dort au fond d'un guide en PDF.
+
+00:00:09.244 --> 00:00:15.229
+Salary, un projet de données du club AlgoÉTS, sort ces tableaux de là pour les mettre côte à côte.
+
+00:00:16.499 --> 00:00:20.486
+Des scripts Python lisent les guides ligne par ligne, en retenant la province et la région.
+
+00:00:20.806 --> 00:00:25.525
+Il en sort des tableaux de données, que des carnets comparent et qu'une petite API peut fournir ailleurs.
+
+00:00:26.795 --> 00:00:31.411
+Prenez architecte infonuagique et classez les régions du Québec selon le salaire intermédiaire.
+
+00:00:31.731 --> 00:00:35.085
+Suivez les tableaux de salaires fédéraux de 2012 à 2022.
+
+00:00:35.404 --> 00:00:38.436
+Trouvez les métiers dont la paie change le plus d'une région à l'autre.
+
+00:00:39.706 --> 00:00:46.359
+Ces chiffres viennent de guides publiés, alors prenez-les comme un repère. Aucun tableau ne connaît votre prochaine offre.

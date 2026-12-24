@@ -1,0 +1,17 @@
+left to right direction
+actor "Personne" as person
+actor "Script" as script
+rectangle "Application Next.js" {
+  component "Page de l'éditeur\nsaisie et aperçu" as page
+  component "/api/generate-diagram" as api
+  component "lib/kroki\nencodage et validation" as lib
+}
+database "URL du navigateur\net stockage local" as store
+cloud "Kroki" as kroki
+person --> page
+script --> api
+page --> lib
+api --> lib
+page --> store
+page --> kroki
+api --> kroki

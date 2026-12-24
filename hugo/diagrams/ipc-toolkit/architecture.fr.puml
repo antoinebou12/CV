@@ -1,0 +1,16 @@
+left to right direction
+rectangle "Votre programme\npas de temps et solveur" as app
+package "IPC Toolkit" {
+  component "Maillage de collision" as mesh
+  component "Phase large\ncandidats grossiers" as broad
+  component "Distances\net CCD" as narrow
+  component "Potentiel barrière" as bar
+  component "Potentiel de frottement" as fric
+}
+app --> mesh
+mesh --> broad
+broad --> narrow
+narrow --> bar
+bar --> fric : force de contact
+bar --> app
+fric --> app

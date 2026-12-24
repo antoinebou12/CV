@@ -1,36 +1,60 @@
 {
-  "title": "Piloter une caméra au clavier",
+  "title": "Un cou motorisé au bout des flèches",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imagine pointer un support de caméra de précision rien qu'avec des touches. C'est ce que fait ce petit contrôleur."
+      "text": "Deux lettres et un nombre. C'est tout ce qu'il faut pour faire tourner la tête à cette machine."
     },
     {
       "speaker": "B",
-      "text": "Il parle à quoi ?"
+      "text": "Quelle machine ?"
     },
     {
       "speaker": "A",
-      "text": "À une PTU-46 de Directed Perception, une unité pan-tilt qui oriente une caméra à gauche, à droite, en haut et en bas."
+      "text": "Une tourelle, une sorte de cou motorisé pour une caméra. Elle tourne de gauche à droite, comme quand on fait non, et bascule de haut en bas, comme quand on fait oui. Elle reçoit ses ordres par un câble série."
     },
     {
       "speaker": "B",
-      "text": "Et comment les touches deviennent du mouvement ?"
+      "text": "Et on lui écrit à la main ?"
     },
     {
       "speaker": "A",
-      "text": "Antoine a écrit une interface de bureau en Python avec Qt. Elle écoute le clavier et le traduit en commandes envoyées par liaison série avec pyserial."
+      "text": "On peut, mais on se lasse vite. En 2017, Antoine a donc mis ces messages derrière une petite fenêtre. On entre une position ou on appuie sur les flèches du clavier, et le programme écrit le message."
     },
     {
       "speaker": "B",
-      "text": "Une chaîne simple."
+      "text": "Si j'appuie sur la flèche droite, il se passe quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Touches, interface, commandes série, moteurs. Le dépôt est archivé aujourd'hui, et la page écrite donne le détail."
+      "text": "Le programme retient une cible. Il y ajoute cinq, prépare le message et l'envoie dans le câble. Encore une pression, encore cinq. C'est une toute petite conversation, et une belle façon de voir comment un logiciel parle à un appareil."
+    },
+    {
+      "speaker": "B",
+      "text": "Et l'appareil répond ?"
+    },
+    {
+      "speaker": "A",
+      "text": "La fenêtre a un journal pour ses réponses. Mais le programme retient seulement la position demandée. Il ne vérifie pas où la tourelle se trouve pour vrai."
+    },
+    {
+      "speaker": "B",
+      "text": "Il lui fait confiance."
+    },
+    {
+      "speaker": "A",
+      "text": "Tout à fait. Et comme la tourelle se réinitialise dès l'ouverture de la fenêtre, on dégage l'espace avant et on garde l'interrupteur à portée de main."
+    },
+    {
+      "speaker": "B",
+      "text": "Ça marcherait encore ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Le projet est archivé, fait pour Windows et pour une vieille version de Python. C'est surtout la trace d'une façon de parler à cette tourelle, et un point de départ pour qui voudrait la moderniser."
     }
   ],
-  "audio_hash": "e9e60efd4a2065cb",
-  "duration_seconds": 42,
-  "source_hash": "bba817d3af6ff4e3"
+  "audio_hash": "800e7b86f1e6d829",
+  "duration_seconds": 94,
+  "source_hash": "4e5b3ed63a39d107"
 }

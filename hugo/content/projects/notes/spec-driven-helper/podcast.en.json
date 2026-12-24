@@ -1,0 +1,60 @@
+{
+  "title": "The interview before the code",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Give a coding agent a two-line idea, and it will happily build something. It'll just fill in the blanks by guessing."
+    },
+    {
+      "speaker": "B",
+      "text": "I've worked with people like that."
+    },
+    {
+      "speaker": "A",
+      "text": "The cure is to write down the design first. Who uses the system, what it has to do, what was decided, how you'll test it. The trouble is, starting from a blank page is hard."
+    },
+    {
+      "speaker": "B",
+      "text": "So nobody writes it."
+    },
+    {
+      "speaker": "A",
+      "text": "Antoine's project turns it into an interview. The application is called SDD Studio, for software design document. It has 14 modules, in English or French, and the questions change with the kind of project."
+    },
+    {
+      "speaker": "B",
+      "text": "Like a building inspector who swaps checklists."
+    },
+    {
+      "speaker": "A",
+      "text": "That's the idea. At the end you have a document you can hand to your team, and to their agents."
+    },
+    {
+      "speaker": "B",
+      "text": "Wait, the agents can read it? Can they change it?"
+    },
+    {
+      "speaker": "A",
+      "text": "They can suggest. An agent connects, reads a section, and sends a proposal. The proposal waits until a person opens it, sees the changes and accepts them. Only then does the document move to a new revision."
+    },
+    {
+      "speaker": "B",
+      "text": "And if two people edit the same thing?"
+    },
+    {
+      "speaker": "A",
+      "text": "It compares both versions with the one they started from, field by field. If both changed the same field differently, it keeps the current text and reports a conflict."
+    },
+    {
+      "speaker": "B",
+      "text": "Can I keep everything on my own machine?"
+    },
+    {
+      "speaker": "A",
+      "text": "You host it yourself, and you can mark a project local only, which blocks the cloud AI services. It's early, version 0.1. The page follows one proposal from the agent to the reviewer."
+    }
+  ],
+  "audio_hash": "032ae1a8f9770b55",
+  "duration_seconds": 90,
+  "source_hash": "fc1198a1bb7ef9e0"
+}

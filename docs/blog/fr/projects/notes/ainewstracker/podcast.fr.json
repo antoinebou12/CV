@@ -1,67 +1,68 @@
 {
-  "title": "AINewsTracker : de la manchette au backtest",
+  "title": "AINewsTracker : bonne ou mauvaise nouvelle ?",
   "lines": [
     {
       "speaker": "A",
-      "text": "Une manchette financière tombe, et quelques secondes plus tard, quelqu’un veut savoir ce que ça change pour une action. AINewsTracker est un service Python construit autour de ce moment : de la collecte des nouvelles jusqu’au test de stratégies."
+      "text": "« L'action a moins baissé que prévu. » Bonne nouvelle ou mauvaise nouvelle ?"
     },
     {
       "speaker": "B",
-      "text": "Donc c’est un lecteur de nouvelles qui réfléchit un peu ?"
+      "text": "Plutôt bonne. Mais j'ai accroché sur le mot « baissé »."
     },
     {
       "speaker": "A",
-      "text": "En quelque sorte. C’est une application web, construite avec FastAPI. Elle collecte des actualités financières, analyse le texte de chaque article et expose le résultat par une API."
+      "text": "Un programme accroche aussi. C'est le problème auquel s'attaque AINewsTracker, un projet d'AlgoETS, le club étudiant de trading algorithmique de l'ÉTS, qu'Antoine a dirigé."
     },
     {
       "speaker": "B",
-      "text": "D’où viennent les nouvelles ?"
+      "text": "Et on fait quoi avec une phrase comme celle-là ?"
     },
     {
       "speaker": "A",
-      "text": "De flux RSS, de GNews et d’autres flux qu’on configure. Il y a aussi une étape d’amorçage qui charge des entreprises et des actualités depuis des sources externes, pour que le service ait de quoi travailler."
+      "text": "On la donne à FinBERT, un modèle de langue entraîné sur des textes financiers. Il répond avec trois probabilités : positif, négatif, neutre. Le total donne toujours un."
     },
     {
       "speaker": "B",
-      "text": "Et qu’est-ce que l’analyse du texte apporte, concrètement ?"
+      "text": "Puis on garde la plus forte ?"
     },
     {
       "speaker": "A",
-      "text": "Le sentiment, les sujets, et l’attribution de tickers, donc on sait de quelles entreprises parle un article. Les articles sont enregistrés dans MongoDB, et Redis s’occupe du cache."
+      "text": "On garde les trois, avec le nom du modèle qui les a calculées. Si on change de modèle plus tard, on peut encore distinguer les vieilles étiquettes des nouvelles."
     },
     {
       "speaker": "B",
-      "text": "Comment c’est organisé à l’intérieur ?"
+      "text": "Un score élevé, ça veut dire que l'action va bouger ?"
     },
     {
       "speaker": "A",
-      "text": "Très proprement. Un fichier principal assemble le service et enregistre les groupes de routes : actualités, articles, entreprises, utilisateurs, amorçage et stratégies. Les nouvelles passent par un service de traitement, puis par des mesures de texte, puis par une couche de dépôts avant d’arriver à la base de données."
+      "text": "Non. Ça dit à quel point le modèle est sûr de son étiquette. Rien sur le prix, et ce n'est pas un conseil de placement."
     },
     {
       "speaker": "B",
-      "text": "Tu parles de stratégies. Elles arrivent où dans l’histoire ?"
+      "text": "Ça sert à qui, d'abord ?"
     },
     {
       "speaker": "A",
-      "text": "C’est la deuxième moitié. Un parcours distinct prend les informations enregistrées et lance des backtests historiques. On peut demander l’exécution d’une stratégie pour une seule entreprise, ou pour toute une liste."
+      "text": "À quelqu'un qui se demande ce qui arrive après une série de mauvaises manchettes. Pour le vérifier, il faut des nombres et des dates. Le service les prépare et les remet à d'autres programmes."
     },
     {
       "speaker": "B",
-      "text": "Donc le côté nouvelles et le côté trading partagent les mêmes données."
+      "text": "Et si la même nouvelle repasse deux fois ?"
     },
     {
       "speaker": "A",
-      "text": "Exactement. On peut créer et lire des articles, chercher une entreprise par son ticker, et même consulter le score d’un article. Le tout fonctionne avec Poetry ou avec Docker Compose, et FastAPI génère une page de documentation pour les routes."
+      "text": "Chaque article est reconnu par son lien. Sa fiche est mise à jour, sans doublon."
     },
     {
       "speaker": "B",
-      "text": "Il y a autre chose à voir dans la version écrite ?"
+      "text": "Donc on peut déjà tester une stratégie ?"
     },
     {
       "speaker": "A",
-      "text": "Oui. La page complète contient le diagramme d’architecture, et un article associé suit une nouvelle depuis le flux entrant jusqu’à l’article enregistré. À lire si on aime voir la tuyauterie."
+      "text": "Pas encore. Une première stratégie est écrite, mais elle n'est pas branchée. Ce qui est complet, c'est la première moitié : collecter, étiqueter, ranger et servir. La page refait un calcul de score à la main, pour les curieux."
     }
   ],
-  "audio_hash": "f28d3dd6d4a54853",
-  "duration_seconds": 137
+  "audio_hash": "182211f75461359a",
+  "duration_seconds": 106,
+  "source_hash": "377ae9541478b8a2"
 }

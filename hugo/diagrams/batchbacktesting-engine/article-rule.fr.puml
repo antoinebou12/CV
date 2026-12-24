@@ -1,0 +1,10 @@
+state "En attente\naucune position" as out
+state "Acheteur\nespère une hausse" as up
+state "À découvert\nespère une baisse" as down
+[*] --> out
+out --> up : l'EMA 20 passe\nau-dessus de l'EMA 80
+out --> down : l'EMA 20 passe\nsous l'EMA 80
+up --> out : stop ou objectif
+down --> out : stop ou objectif
+up --> down : croisement inverse
+down --> up : croisement inverse

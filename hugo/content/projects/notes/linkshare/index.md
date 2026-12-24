@@ -1,10 +1,105 @@
 ---
-title: "linkshare: A Rails application for shared links"
+title: "linkshare: a small social network for links"
 date: 2026-10-23T12:00:00-04:00
-description: "linkshare is an archived Rails learning project for publishing links, commenting and voting. Its routes reveal a conventional server-rendered…"
+lastmod: 2026-12-23
+description: "A Ruby on Rails app from 2015 where members share links and files, preview them, vote and comment."
 translationKey: repository-note-linkshare
 repository_note: "linkshare"
+docs: true
 mermaid: true
 ---
 
-{{< repository-note >}}
+## What it is for
+
+A group of people wants one place to drop interesting pages and see what the others think. linkshare is that bulletin board: you post a link with a title and a description, others get a preview card, give it a thumb up or down and leave a comment.
+
+The history shows it was built in July 2015, step by step: accounts, comments, votes, search, a list of who is online, then file upload. The README says it was inspired by an online tutorial, with a link previewer, an admin page and more interaction added.
+
+{{< usecases >}}
+
+![The linkshare feed, with a preview card open over one link](https://raw.githubusercontent.com/antoinebou12/linkshare/master/linkshare-feed.png)
+
+## Posting and reading a link
+
+{{< sequence title="Sharing a link" >}}
+actors: Member | Rails app | SQLite | Embedly
+Member -> Rails app: Submits title, address and description
+Rails app -> Rails app: Is this person signed in?
+Rails app -> SQLite: Saves the link under that member
+Rails app --> Member: The new link's page
+Member -> Embedly: The browser asks for a preview
+Embedly --> Member: A card with the page's picture and text
+Member -> Rails app: Thumbs up, or a comment
+Rails app -> SQLite: Records the vote or comment
+{{< /sequence >}}
+
+## What is stored
+
+Rails follows a pattern called MVC: models hold the data, controllers decide what happens, views draw the page. The models here are small, and libraries do much of the work: Devise for accounts, `acts_as_votable` for votes, CarrierWave for files, `impressionist` to count views.
+
+{{< diagram "model" "A link belongs to one member and collects comments, votes and views." >}}
+
+## Who may change a link
+
+The interesting rule is that only the author may edit or delete a link. Hiding the buttons is not enough, since anyone can type the address. The check has to be on the server.
+
+{{< walk lang="ruby" file="app/controllers/links_controller.rb" url="https://github.com/antoinebou12/linkshare/blob/2e223f99a50c07f3e60377f6c3252051b815c468/app/controllers/links_controller.rb#L1-L22" >}}
+class LinksController < ApplicationController
+  before_action :set_link, only: [:show, :edit, :update, :destroy]
+  before_action :authorized_user, only: [:edit, :update, :destroy]
+  before_filter :authenticate_user!, :except => [:index, :show]
+  impressionist actions: [:show], unique: [:session_hash]
+  # GET /links
+  # GET /links.json
+  def index
+    if params[:search]
+    @links = Link.search(params[:search]).paginate(:page => params[:page], :per_page => 5)
+    else
+    @links = Link.paginate(:page => params[:page], :per_page => 5)
+    end
+  end
+
+  # GET /links/1
+  # GET /links/1.json
+  def authorized_user
+  @link = current_user.links.find_by(id: params[:id])
+  redirect_to links_path, notice: "Not authorized to edit this link" if @link.nil?
+  end
+
+===
+2 | Loads the link for the pages that need one.
+3 | Before editing or deleting, run the ownership check.
+4 | Everything except reading requires an account.
+5 | Counts a view once per visitor session.
+18-20 | The key idea: search only among the current member's own links. Someone else's link is simply not found, so the request is turned away.
+{{< /walk >}}
+
+The order of lines 3 and 4 matters. The ownership check runs first, so a visitor who is not signed in and opens an edit address gets an error page instead of the sign-in form. The comment controller has no ownership check at all: any signed-in member can delete any comment.
+
+## Running it today
+
+This is an archive of 2015 tools: Ruby 2.2.1, Rails 4.1.5, SQLite, and a Redis server for the online indicator. Expect to need an old Ruby in a container or a version manager. I did not run these commands.
+
+```bash
+redis-server &
+bundle install
+bundle exec rake db:migrate
+bundle exec rails server -p 8080 -b 0.0.0.0
+```
+
+The admin area lives at `/admin` and is open to members whose `admin` field is set in the database. In production the app expects the environment variables `SECRET_KEY_BASE` and `REDISTOGO_URL`, which point to a hosting style popular at the time.
+
+## Access it needs
+
+| It uses | For | What to know |
+| --- | --- | --- |
+| Port 8080 | The web app | As given in the README |
+| Redis on port 6379 | Who is online | Local in development |
+| Disk, `public/uploads` | Avatars and shared files | Publicly served, no file type limit in the file uploader |
+| Embedly | Link previews | The visitor's browser contacts a third party |
+
+Do not put this on the internet as it is. These library versions have long been without security fixes.
+
+## What it teaches
+
+It is a compact example of how a social feature is assembled from parts: a relation between two models gives ownership, a library adds votes, a script from another company draws previews. The tests are mostly the empty ones Rails generates.

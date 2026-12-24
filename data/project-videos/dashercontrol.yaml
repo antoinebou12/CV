@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: One page for everything in the home lab
+  goal:
+    - Run a few services at home and you end up with a dozen tabs, a dozen ports, and no idea which container just died.
+    - DasherControl puts them on one screen that you arrange yourself.
+  parts: [Your browser, Vue dashboard, Rust API, PostgreSQL and Docker]
+  how:
+    - The page you see is a grid written in Vue, where each tile is a small app.
+    - Behind it, a server written in Rust checks who you are, saves your layout in PostgreSQL, and talks to Docker.
+  uses:
+    - { label: Pin your services, say: "Pin a service in a tile, next to a shortcut, a note or a drawing." }
+    - { label: Switch workspaces, say: "Keep one workspace for media, another for work, and jump between them." }
+    - { label: Restart a container, say: "And when something hangs, restart its container without opening a terminal." }
+  close: The built-in web terminal is still in progress, so keep your usual one within reach.
+fr:
+  tagline: Une seule page pour tout le homelab
+  goal:
+    - Hébergez quelques services à la maison et vous voilà avec douze onglets, douze ports, et aucune idée du conteneur qui vient de tomber.
+    - DasherControl les réunit sur un écran que vous organisez vous-même.
+  parts: [Votre navigateur, Tableau de bord Vue, API en Rust, PostgreSQL et Docker]
+  how:
+    - La page est une grille écrite en Vue, où chaque tuile est une petite application.
+    - Derrière, un serveur en Rust vérifie qui vous êtes, garde votre disposition dans PostgreSQL et parle à Docker.
+  uses:
+    - { label: Épingler ses services, say: "Épinglez un service dans une tuile, à côté d'un raccourci, d'une note ou d'un dessin." }
+    - { label: Changer d'espace, say: "Gardez un espace pour les médias, un autre pour le travail, et passez de l'un à l'autre." }
+    - { label: Redémarrer un conteneur, say: "Et quand quelque chose bloque, redémarrez son conteneur sans ouvrir de terminal." }
+  close: Le code est ouvert, et la grille n'attend que vos services.

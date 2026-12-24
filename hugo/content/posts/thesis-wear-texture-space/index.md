@@ -1,74 +1,72 @@
 ---
-image_alt: "Wear pipeline — contact, velocity, traction, texture integration, atlas and GelSight validation"
-post_kind: article
-title: "Master's thesis — contact–appearance coupling for wear in texture space"
+title: "Teaching a simulated surface to remember contact"
 date: 2026-08-14T14:00:00-04:00
-lastmod: 2026-09-02T16:00:00-04:00
-description: "ÉTS master's thesis on real-time surface wear in interactive simulation — frictional dissipation, GPU texture atlases, GelSight validation, WearPaper and TextureFriction."
+lastmod: 2026-12-23T12:00:00-05:00
+description: "My ÉTS master's thesis: a real-time simulation where objects show wear where they rubbed, compared with real samples worn on a bench."
 translationKey: thesis-wear-texture-space
+topic: graphics
+post_kind: article
+aliases:
+  - /posts/thesis-submitted-ets/
+  - /posts/caec-2026-optics-poster/
 tags:
   - Thesis
   - ÉTS
   - Computer Graphics
   - Friction
-  - Wear
   - GelSight
-  - OpenGL
 images:
-  - images/wear-pipeline-flow.svg
+  - images/scratched-floor.jpg
+image_alt: "Polished floor with long pale scratches running across its red half"
+image_caption: "Scratches in a floor, from the opening slides of a talk on this work. Each line marks a place where something was dragged."
 ---
 
-**Couplage contact-apparence pour l'usure de surfaces microstructurées en simulation interactive** — my ÉTS master's thesis (English abstract title: *Visual Appearance Evolution from Wear on Microstructured Surfaces in Texture Space*). Directed by **Sheldon Andrews**, defended **14 August 2026**. The core idea: give material maps a **persistent local memory** of contact. Body travel alone cannot predict where wear shows up.
+Drag a crate across the floor of a video game a hundred times and the floor stays perfect. A real floor would have a trail. My master's thesis at ÉTS closes part of that gap: it gives a simulated surface a memory of contact, so scratches appear where objects actually rubbed.
 
 <!--more-->
 
-## The gap
+## The solver knows, then forgets
 
-Real surfaces keep a trace of friction and slip. Interactive simulators usually throw that away at the end of each timestep. The contact solver already computes impulses, relative velocity, tangential traction, and dissipation — then updates rigid-body motion and stops. Material maps (albedo, roughness, normals) stay fixed unless an artist paints wear by hand.
+A physics engine works hard on every contact. It finds where two bodies touch, how fast they slide against each other, how much friction resists, and how much energy that friction burns. Then it moves the bodies and throws those numbers away before the next step.
 
-The thesis closes that loop: mechanical contact resolution feeds **texture-space** appearance evolution at the places contact actually happened.
+Meanwhile the images that give the surface its look (colour, roughness and the tiny bumps stored in a normal map) never change. If the floor should look worn, an artist paints the wear by hand.
 
-## Pipeline (one glance)
+So the information exists and the picture exists. They just never meet. The thesis connects them, under the direction of Sheldon Andrews, whose earlier work with colleagues went in the opposite direction and [used a surface's appearance to drive its friction](https://doi.org/10.1145/3480138).
 
-Sparse contacts are grouped into local patches, projected into material atlases, and reconstructed as tangential velocity, effective traction, and frictional dissipation on a GPU patch grid. Those fields drive accumulation of sliding distance, dominant direction, and wear — then progressive map updates **without global remeshing**.
+## Writing contact into a texture
 
+The obvious shortcut is to follow the object and darken its path. That fails quickly. A box resting on one edge and a box lying flat can travel the same path and touch very different parts of the floor. Distance travelled says little about where the marks belong.
 
+My method works at the scale of the contact itself. Nearby contact points are grouped into a patch, and the patch is projected onto the texture of each object. Where the two silhouettes overlap, the surfaces really touch.
 
-Source: [`wear-pipeline-flow.mmd`](./images/wear-pipeline-flow.mmd) (same chain as [GraphQuon 2025]({{< ref "/posts/graphquon-2025-university-of-toronto/index.md" >}})). The interactive implementation in **TextureFriction** adds a stricter runtime order: pre-solve FBO passes → PGS or AVBD solve → post-solve velocity/traction → sliding/wear/direction deposit → rendering.
+![A torus above a dark plane with a ring-shaped mark behind it; three small views show the torus from above, from below, and the white ring where both overlap](images/torus-contact-mask.webp "A torus sliding on a plane. The small views at right see the contact from above and below; their intersection is the area that can wear.")
 
-![Real contact mask — from simulated contact to patch grid](./images/real-contact-mask.svg)
+Inside that patch, the GPU rebuilds the sliding speed and the friction force for each small cell. Together they give the energy lost to friction, which is a good physical reason for a surface to wear. The result is added to maps that persist from frame to frame: distance slid, main direction, accumulated wear. The rendered material then changes with them, and the 3D mesh is never touched.
 
-![Traction reconstruction on the patch (WLS) — local field before texture deposit](./images/traction-reconstruction-wls.svg)
+![A ring leaving a pale trail of overlapping circles on a dark ground, with coloured lines around it](images/ring-contact-path.webp "The trail left by a ring in the simulator, with its debug lines switched on.")
 
-## Three contributions
+The simulator is a desktop application built with Qt 6 and OpenGL.
 
-1. **Dissipation-based local accumulation** — links sliding, reconstructed traction, and visual surface evolution in texture space.
-2. **Contact-to-atlas projection architecture** — patch clustering, GPU buffers, persistent material memory on a fixed mesh; sliding, direction, and wear written where overlap says contact occurred.
-3. **GelSight acquisition and comparison** — controlled wear bench captures build the **Wear Surface Texture Datasets** and calibrate simulated patterns against measured microgeometry.
+## Making real scratches to compare with
 
-## Two codebases
+A wear map can look convincing and still be wrong, so I needed real worn surfaces. The lab setup is a small abrasion bench: a sample slides back and forth against sandpaper under a known weight, then goes under a GelSight sensor, which presses a soft gel on the surface to capture its relief. Slide a bit more, scan again.
 
-| Repo | Role |
-|------|------|
-| **WearPaper** (not public) | LaTeX thesis sources, ACM article, Beamer defense slides, and canonical bibliography. |
-| **TextureFriction** (local, `E:\master\TextureFriction`) | Qt6 + OpenGL 4.3+ simulator: PGS/AVBD contact, cluster FBO passes, GPU deposition into sliding/wear/direction atlases. Build: `just build`, run: `just run-build`. See `docs/architecture/14-thesis-pipeline-and-rationale.md` in the repo. |
+![An orange disc held in a green printed holder under a camera, above a glass plate](images/gelsight-sample-capture.jpg "The capture setup, with a printed holder under the camera.")
 
-WearPaper is the **paper trail**; TextureFriction is where the loop runs at interactive rates.
+The result is a series of surfaces at increasing wear, for materials such as cardboard, foam, MDF, PLA and soft wood, with loads from 10 to 200 grams. They serve to calibrate the simulated patterns against measured relief. The [dataset is public]({{< ref "/projects/notes/wearsurfacesdatasets/index.md" >}}), and so are the [CAD files of the bench]({{< ref "/projects/notes/wearmachine/index.md" >}}). Reading and aligning the scans became a project of its own, [TrueMapData]({{< ref "/posts/truemapdata-height-maps/index.md" >}}).
 
-## Validation
+## What the tests showed
 
-Acquisitions on a reciprocal abrasion bench feed measured normal maps and staged wear progression. Public dataset: [ETSim/WearSurfacesDatasets](https://github.com/ETSim/WearSurfacesDatasets). Surface metrology tooling connects to my CV work on [**TrueMapData**](https://github.com/ETSim/TrueMapData) and **surfalize** integration.
+In the scenes I tested, the number of texture cells written by contact followed accumulated wear more closely than the distance the object travelled. The shape of the contact also changed the marks, which is exactly what a painted trail misses.
 
-## Results (snapshot)
+A cube or a torus on a plane runs at interactive speed. The cost climbs sharply when several groups of contacts have to be processed together, and that is the first thing I would work on next. The method is a model of appearance: it uses physical quantities to place and orient the marks, and it does not predict how much material a part will lose. It also depends on a clean UV layout, since the memory lives in the texture.
 
-In tested scenarios, **written texels** track cumulative wear more closely than body travel alone; contact topology changes the deposit pattern. A cube or torus on a plane stays within an **interactive budget**; cost rises sharply when several contact groups are processed together. The method is a physically motivated **appearance model**, not a full tribology simulator — limits remain around effective-field reconstruction, calibration, and UV parameterization.
+## A poster, a defence, a lot of help
 
-## Research materials
+The work was shown in pieces before it was a thesis. I presented it as [*Where to Wear?* at GraphQuon in Toronto]({{< ref "/posts/graphquon-2025-university-of-toronto/index.md" >}}) in November 2025, then as a poster at CAÉC 2026, the annual congress of student researchers, where I placed second in the Optics category.
 
-The manuscript sources, article, and defense slides live in **WearPaper**, which is not public.
+I defended the thesis on 14 August 2026 and submitted it on 10 October 2026. Its title is *Couplage contact-apparence pour l'usure de surfaces microstructurées en simulation interactive*. The manuscript is not public.
 
-## Related
+![Four people standing in front of two screens showing the thesis title slide, beside an ÉTS lectern](images/thesis-title-slide-group.webp "At ÉTS, in front of the title slide.")
 
-- [GraphQuon 2025 — Where to Wear?]({{< ref "/posts/graphquon-2025-university-of-toronto/index.md" >}}) — conference talk on the same research line
-- [Software engineering journey]({{< ref "/posts/software-engineering-journey/index.md" >}}) — ÉTS master's thread (rendering, physics, wear)
-- CV education line: *Thesis: real-time surface wear in interactive physics simulations, with dynamic friction and textures*
+Thank you to Sheldon Andrews, who supervised it, and to Paul Kry, Yinchu Liu, Loïc Nassif, Nicolas Rosset, Quoc-Minh Ton-That, Alexandre Mercier-Aubin and Mélissa Katz, who gave advice and help all the way through.

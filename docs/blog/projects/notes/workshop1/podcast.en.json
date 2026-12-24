@@ -1,67 +1,68 @@
 {
-  "title": "A first Python workshop, ending in a chart",
+  "title": "Every idea gets a job",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imagine learning Python by watching a request turn into a table, and then the table turn into a chart. Each new idea has somewhere to go."
+      "text": "There's a dull way to learn Python. You read a list of rules, then another list of rules."
     },
     {
       "speaker": "B",
-      "text": "That sounds a lot friendlier than starting with a pile of syntax."
+      "text": "And then you take up gardening."
     },
     {
       "speaker": "A",
-      "text": "That's the thinking behind Workshop1, a notebook-based Python workshop from AlgoÉTS. It's a beginner workshop, aimed at first contact with Python for finance students."
+      "text": "This workshop goes the other way. Every new idea gets a job. A web request becomes a table. The table gets a column of averages. The column becomes a line on a chart."
     },
     {
       "speaker": "B",
-      "text": "What does the path look like?"
+      "text": "A chart of what?"
     },
     {
       "speaker": "A",
-      "text": "It starts with setup, then moves through Python basics, calls to an API, cleaning and exploring data with pandas, and visualisation. The whole thing is nine Jupyter notebooks spread across six numbered folders."
+      "text": "Apple's share price. That's the final project, and it uses nearly everything from the earlier folders. It's nine notebooks, in French, made for AlgoÉTS, the student algorithmic trading club Antoine led."
     },
     {
       "speaker": "B",
-      "text": "Do I need to install anything to begin?"
+      "text": "Remind me what a notebook is."
     },
     {
       "speaker": "A",
-      "text": "No. The README links the first notebook straight into Google Colab, so you can open it in a browser. Or you can clone the repository and run Jupyter locally, and the setup notebooks walk through the environment."
+      "text": "A document where text and code take turns. You run a block, look at the result, change a number, run it again."
     },
     {
       "speaker": "B",
-      "text": "And how does it end?"
+      "text": "And that column of averages, what's in it?"
     },
     {
       "speaker": "A",
-      "text": "With a final project. A notebook takes Apple's closing prices and plots them with exponential moving averages of twelve, twenty-six, fifty, a hundred and two hundred days."
+      "text": "A moving average that trusts recent days more. Say the average is at 100 and today closes at 110. With a span of 20 days, the average only moves to about 100.95."
     },
     {
       "speaker": "B",
-      "text": "What's an exponential moving average?"
+      "text": "That's shy."
     },
     {
       "speaker": "A",
-      "text": "It's a smoothed line that follows the price, weighting recent days more. A longer one reacts more slowly, so the five curves on one chart show you fast and slow trends together."
+      "text": "It's meant to be. It follows the price, slowly. The chart shows several averages with different spans, so you can see the delay for yourself."
     },
     {
       "speaker": "B",
-      "text": "So the finale pulls the whole workshop together."
+      "text": "Does that tell me when to buy?"
     },
     {
       "speaker": "A",
-      "text": "Exactly. A request, tabular data, indicator columns and a labelled chart, all in one exercise. And the page suggests classroom checks, like keeping dates in order, handling missing values on purpose and asking why a longer average responds more slowly."
+      "text": "No. Two lines crossing doesn't prove a trade would make money."
     },
     {
       "speaker": "B",
-      "text": "What comes after that?"
+      "text": "What if the market data service is down that day?"
     },
     {
       "speaker": "A",
-      "text": "The next step is a batch experiment such as BatchBacktesting, another project in these notes. So it's a first step from zero to a real chart. The written page has the stage-by-stage table of notebooks."
+      "text": "There's a saved file of prices, so the lesson can go on. Some older cells may need an update, because those services change. And you can open the basics notebook online without installing anything. The page has the full path, folder by folder."
     }
   ],
-  "audio_hash": "bd445e46ad65f5f2",
-  "duration_seconds": 114
+  "audio_hash": "c5e11912c3dfd30c",
+  "duration_seconds": 94,
+  "source_hash": "fe4c4fa3b2684010"
 }

@@ -1,59 +1,60 @@
 {
-  "title": "How much should you bet? Kelly's answer",
+  "title": "The bet that favours you and still loses",
   "lines": [
     {
       "speaker": "A",
-      "text": "You win a bet half the time, and it pays one and a half times your stake. How much of your money should you put down each round? Too little and you leave growth on the table. Too much and you can lose even though the odds favour you."
+      "text": "Here's a coin that's on your side. It lands fair, but heads pays one and a half times your bet, and tails only costs you the bet. How much of your money goes on each flip?"
     },
     {
       "speaker": "B",
-      "text": "That sounds backwards. Is there an actual answer?"
+      "text": "It favours me, so a lot. Forty percent?"
     },
     {
       "speaker": "A",
-      "text": "There is, and it's called the Kelly criterion. It sets the bet size from two things, the probability of winning and the payoff ratio. Kelly_RM is an AlgoÉTS research repository that lets you watch the rule at work."
+      "text": "After ten flips, the typical player who does that has about eighty-two percent of what they started with."
     },
     {
       "speaker": "B",
-      "text": "Watch it how?"
+      "text": "I lost money on a coin that favours me?"
     },
     {
       "speaker": "A",
-      "text": "First with a coin-flip game. A biased coin, repeated bets, and four bettors side by side. One bets the Kelly fraction. One waits ten flips, then bets on the frequency it has observed. One bets a fixed amount. And one bets big after three tails in a row."
+      "text": "Because wins and losses multiply. Lose half, and you need to double just to get back. The Kelly criterion is a formula for the share in between too little and too much. Here it says one sixth."
     },
     {
       "speaker": "B",
-      "text": "So what happens to the Kelly bettor?"
+      "text": "And one sixth does better?"
     },
     {
       "speaker": "A",
-      "text": "In the notebook's example, with five hundred dollars to start and ten flips, the Kelly fraction works out to one sixth. So the first bet is about eighty-three dollars. Growth per flip is around two percent."
+      "text": "The typical result is about one point two three times your money. Bet double that share, and you end up right where you started."
     },
     {
       "speaker": "B",
-      "text": "And if you bet more than that?"
+      "text": "Where does this come from?"
     },
     {
       "speaker": "A",
-      "text": "That's the surprise. At twice the Kelly fraction, growth falls to zero. Beyond that, wealth shrinks over time, even though every single flip has a positive expected value."
+      "text": "A repository from AlgoÉTS, the student algorithmic trading club at ÉTS that Antoine led. A contributor, yokogally, added the code, and Antoine's own commits clear out unused files. Four simulated players bet on the coin, each with a different habit."
     },
     {
       "speaker": "B",
-      "text": "Then it moves to real markets?"
+      "text": "Do they all know the odds?"
     },
     {
       "speaker": "A",
-      "text": "Yes. A second notebook downloads price histories, uses the first three years to optimise an RSI strategy for each ticker, then keeps the unseen data apart. From the trades, it works out each ticker's win probability and the size of its wins and losses, and plugs them into the Kelly formula."
+      "text": "No, and that's my favourite one. It watches ten flips without betting, estimates the odds from what it saw, then applies the formula. If those flips were lucky, it bets too much."
     },
     {
       "speaker": "B",
-      "text": "So coins first, trades second."
+      "text": "Which sounds a lot like real life."
     },
     {
       "speaker": "A",
-      "text": "Right. The coin game is described as companion code for a video on the Kelly criterion, which makes it a gentle way in. The written page has the growth table and the flow from ticker to Kelly fraction."
+      "text": "A second notebook tries the formula on past trades, where the odds are always a guess. So take it as a way to study probability. It isn't investment advice."
     }
   ],
-  "audio_hash": "bc7cd636d84c5df2",
-  "duration_seconds": 114
+  "audio_hash": "9f3be80075263e08",
+  "duration_seconds": 89,
+  "source_hash": "1fb88059aa67f899"
 }

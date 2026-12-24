@@ -1,0 +1,32 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Play your PC games on a Switch"
+  goal:
+    - "Your gaming PC is at the desk, and tonight you would rather be on the couch."
+    - "Artemis Switch is a fork of Moonlight-Switch that shows your PC games on the console and sends your button presses back."
+  parts: ["Your gaming PC", "Home network", "Switch video decoder", "Sharpened picture"]
+  how:
+    - "The PC runs the game and sends it over the network as compressed video."
+    - "The Switch decodes that video with its own chip, then enlarges and sharpens each picture before showing it."
+  uses:
+    - { label: "Save stream profiles", say: "Keep one profile for a sharp picture, another for a weak connection, and tie each to a PC." }
+    - { label: "Fit your screen", say: "Fill the screen, zoom in, or rotate the picture when a game has an odd shape." }
+    - { label: "Find the slowdown", say: "Open the performance page during a game to see where the delay comes from." }
+  close: "You need a Switch that can run homebrew. The couch is not included either."
+  number: { value: "46", unit: "GitHub stars" }
+fr:
+  tagline: "Vos jeux PC sur une Switch"
+  goal:
+    - "Le PC de jeu est sur le bureau, et ce soir vous préférez le divan."
+    - "Artemis Switch est un fork de Moonlight-Switch qui affiche vos jeux PC sur la console et renvoie vos commandes à l'ordinateur."
+  parts: ["Votre PC de jeu", "Réseau maison", "Décodeur vidéo Switch", "Image plus nette"]
+  how:
+    - "Le PC fait tourner le jeu et l'envoie sur le réseau sous forme de vidéo compressée."
+    - "La Switch décode cette vidéo avec sa propre puce, puis agrandit et affine chaque image avant de l'afficher."
+  uses:
+    - { label: "Enregistrer des profils", say: "Gardez un profil pour une image nette, un autre pour une connexion faible, et associez chacun à un PC." }
+    - { label: "Ajuster l'image", say: "Remplissez l'écran, zoomez, ou tournez l'image quand un jeu a un format étrange." }
+    - { label: "Trouver le ralentissement", say: "Ouvrez la page de performance en pleine partie pour voir d'où vient le délai." }
+  close: "Il faut une Switch capable de lancer des applications maison. Le divan n'est pas fourni non plus."
+  number: { value: "46", unit: "étoiles GitHub" }

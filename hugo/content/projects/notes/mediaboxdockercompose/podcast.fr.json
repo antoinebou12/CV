@@ -1,40 +1,60 @@
 {
-  "title": "MediaBoxDockerCompose : un homelab dans un fichier",
+  "title": "Une pièce, trois affiches sur la porte",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imagine monter tout un serveur média maison, avec ses services d'appoint, en une seule commande."
+      "text": "« Fichier introuvable. » Pourtant il est là, sur le disque. L'autre programme le voit très bien."
     },
     {
       "speaker": "B",
-      "text": "Ça fait beaucoup de pièces. Comment restent-elles reliées ?"
+      "text": "Le genre de message qui gâche une soirée film."
     },
     {
       "speaker": "A",
-      "text": "MediaBoxDockerCompose rassemble de nombreux services de homelab avec Docker Compose. Les définitions de services, les dossiers partagés et les liens réseau décrivent comment tout fonctionne ensemble."
+      "text": "C'est le casse-tête classique d'un serveur multimédia maison. Un programme fait jouer les films, un autre classe les séries, un autre s'occupe des sous-titres. Avec Docker, chacun vit dans sa boîte, avec tout ce qu'il lui faut."
     },
     {
       "speaker": "B",
-      "text": "Et la confidentialité ? Ces piles veulent souvent un VPN."
+      "text": "Et Antoine a fait quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Un tunnel WireGuard fait partie de la conception, et la page compte plus de quinze services d'automatisation autour, dont Portainer pour la gestion et un service vocal Whisper."
+      "text": "La liste des boîtes. Un seul fichier, une seule commande, et l'ensemble démarre. Les programmes sont ceux d'autres projets. Sa part, c'est le câblage : les dossiers, les ports, les utilisateurs."
     },
     {
       "speaker": "B",
-      "text": "Donc toute l'installation vit sous forme de configuration."
+      "text": "D'où le fichier introuvable."
     },
     {
       "speaker": "A",
-      "text": "Oui, dans l'esprit GitOps : le dépôt décrit la pile, sous licence MIT."
+      "text": "Justement. Une boîte ne voit pas votre disque. Il faut lui ouvrir un dossier, et elle peut le voir sous un autre nom. Imaginez une pièce avec une affiche différente sur chaque porte."
     },
     {
       "speaker": "B",
-      "text": "La note complète détaille les volumes et les réseaux."
+      "text": "Tout le monde parle de la même pièce, sans le savoir."
+    },
+    {
+      "speaker": "A",
+      "text": "Quand les affiches sont bien posées, les boîtes séparées deviennent un seul système. On demande un titre dans une application, une autre l'ajoute à sa liste, une troisième l'enregistre, il est renommé, classé, et le lecteur le trouve."
+    },
+    {
+      "speaker": "B",
+      "text": "Elles se connaissent toutes seules ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Non, il faut les présenter une fois, dans leurs propres pages web."
+    },
+    {
+      "speaker": "B",
+      "text": "C'est encore à jour ?"
+    },
+    {
+      "speaker": "A",
+      "text": "C'est une installation personnelle, modifiée la dernière fois en 2023, et certains projets ont évolué depuis. Gardez-la sur le réseau de la maison, avec des médias que vous avez le droit de conserver."
     }
   ],
-  "audio_hash": "0e4da686781dba3c",
-  "duration_seconds": 51,
-  "source_hash": "ce087bb204a7be0b"
+  "audio_hash": "eb2a2e28ff568832",
+  "duration_seconds": 98,
+  "source_hash": "d99eb1dca678633a"
 }

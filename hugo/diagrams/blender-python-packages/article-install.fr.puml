@@ -1,0 +1,16 @@
+start
+:Ajouter scripts/modules\nau chemin d'importation;
+if (Manque-t-il un paquet ?) then (non)
+  :Rien à faire;
+  stop
+endif
+:Lancer pip comme\nprogramme séparé;
+repeat
+  :Laisser Blender travailler\nune seconde;
+repeat while (Pip travaille encore ?) is (oui) not (non)
+if (Pip a fini avec le code 0 ?) then (oui)
+  :Annoncer le succès;
+else (non)
+  :Annoncer l'échec;
+endif
+stop

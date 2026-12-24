@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script c5ca7ad6d38f7c56
+
+00:00:00.500 --> 00:00:03.416
+Lire, mesurer et afficher des surfaces numérisées
+
+00:00:04.686 --> 00:00:10.532
+Une pièce de dix cents semble presque plate, jusqu'à ce qu'un appareil relève chaque bosse et vous laisse un fichier de hauteurs.
+
+00:00:10.852 --> 00:00:15.852
+TrueMapData ouvre ce fichier en Python, pour mesurer la surface ou en faire quelque chose à regarder.
+
+00:00:17.122 --> 00:00:22.780
+Un relevé TrueMap ou GelSight devient une grille, avec une hauteur par case et l'échelle réelle gardée à côté.
+
+00:00:23.100 --> 00:00:27.959
+Cette même grille sert aux mesures d'usure et de rugosité, puis aux images et aux modèles 3D.
+
+00:00:29.229 --> 00:00:32.862
+Comparez les relevés d'un échantillon dans le temps et voyez la matière perdue.
+
+00:00:33.182 --> 00:00:35.868
+Tranchez la surface et lisez sa hauteur le long de la ligne.
+
+00:00:36.188 --> 00:00:39.373
+Faites d'une surface mesurée un modèle 3D pour votre scène.
+
+00:00:40.643 --> 00:00:47.548
+Pas d'appareil de labo à la maison ? Le dépôt contient des relevés d'exemple, et oui, la pièce de dix cents en fait partie.

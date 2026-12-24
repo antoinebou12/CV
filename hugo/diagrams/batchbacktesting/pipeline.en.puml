@@ -1,0 +1,22 @@
+left to right direction
+component "batch.ipynb\ntickers and strategy" as nb
+cloud "Wikipedia\nS&P 500 list" as wiki
+cloud "Financial Modeling Prep\ndaily prices" as fmp
+rectangle "src" {
+  component "Thread pool\none task per ticker" as pool
+  component "clean_data" as clean
+  component "backtesting.py\nBacktest" as bt
+  component "Strategy class\nfor example EMA" as strat
+}
+folder "output" {
+  file "CSV per ticker\nand per strategy" as csv
+  file "HTML charts" as html
+}
+nb --> wiki
+nb --> pool
+pool --> fmp
+pool --> clean
+clean --> bt
+strat --> bt
+bt --> csv
+bt --> html

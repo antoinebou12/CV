@@ -21,9 +21,23 @@ repos:
         files: ^(data/cv\.yaml|templates/latex/|scripts/build/generate_cv\.py)$
         pass_filenames: false
 
-      - id: en-fr-parity
-        name: EN/FR HTML parity
-        entry: python scripts/verify/check_en_fr_parity.py
+      - id: cv-page-check
+        name: build_cv_page.py --check
+        entry: python scripts/build/build_cv_page.py --check
         language: system
-        files: ^index-(en|fr)\.html$
+        files: ^(index.*\.html|data/(cv-page.*|aeo)\.yaml|templates/cv-page\.html\.j2|(css|js)/cv-page\.(css|js)|scripts/build/(build_cv_page|person_jsonld)\.py)$
+        pass_filenames: false
+
+      - id: resume-check
+        name: build_resume.py --check
+        entry: python scripts/build/build_resume.py --check
+        language: system
+        files: ^(data/(cv-page|resume).*|cv-(en|fr)/latex/.*|scripts/build/build_resume\.py)$
+        pass_filenames: false
+
+      - id: agent-home-check
+        name: build_agent_home.py --check
+        entry: python scripts/build/build_agent_home.py --check
+        language: system
+        files: ^(data/aeo\.yaml|hugo/static/agent/home\.md|scripts/build/build_agent_home\.py)$
         pass_filenames: false

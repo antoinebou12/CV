@@ -3,14 +3,11 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Playwright UX audit for CV hero + Hugo project pages",
+  "description": "Playwright tests for the CV page and the Hugo blog",
   "scripts": {
+    "test": "node scripts/run-local-e2e.mjs",
     "test:unit": "playwright test --config playwright.unit.config.js",
-    "preflight": "node scripts/preflight.mjs",
-    "capture": "node scripts/capture.mjs",
-    "test:smoke": "playwright test tests/smoke.spec.ts",
-    "test:a11y": "playwright test tests/a11y.spec.ts",
-    "test": "playwright test"
+    "serve": "node scripts/serve-e2e.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",

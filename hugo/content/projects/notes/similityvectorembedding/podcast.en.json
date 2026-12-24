@@ -1,67 +1,68 @@
 {
-  "title": "Finding films that feel alike",
+  "title": "Finding a film's neighbours with arithmetic",
   "lines": [
     {
       "speaker": "A",
-      "text": "You just watched The Matrix and you want something that feels similar. Not the same genre tag, the same feeling. How would a computer find that?"
+      "text": "Ask a friend for films like The Matrix and you'll get a list and an argument. Ask a database, and you'll get nothing."
     },
     {
       "speaker": "B",
-      "text": "I'd guess it compares keywords. Is that it?"
+      "text": "Because it only knows titles and genres?"
     },
     {
       "speaker": "A",
-      "text": "That's one way, and the project tries it too. But the main idea is different. SimilityVectorEmbedding is a set of Jupyter notebooks from AlgoÉTS that turn a movie catalog into embeddings, which are lists of numbers where similar films end up close together."
+      "text": "Right. It has no idea that two plots tell the same kind of story. So these notebooks try something else. They turn every film into a list of numbers."
     },
     {
       "speaker": "B",
-      "text": "How do you get a film down to numbers?"
+      "text": "A film as a list of numbers. Which numbers?"
     },
     {
       "speaker": "A",
-      "text": "First it builds one piece of text per film: the title, year, genres, actors, director, summary, country, language and writers. In the saved run there are 631 films. A small model called MiniLM reads that text and produces a vector of 384 numbers."
+      "text": "A text model reads the title, the summary, the cast and so on, and returns 384 of them. Think of it as an arrow. Films with related descriptions get arrows that point in nearly the same direction."
     },
     {
       "speaker": "B",
-      "text": "And then they sit in a database?"
+      "text": "So finding a similar film means measuring an angle."
     },
     {
       "speaker": "A",
-      "text": "Yes, in PostgreSQL with the pgvector extension. When you type a title, even loosely, it finds the closest real title by comparing three-letter chunks. Then it ranks every other film by cosine similarity, which is basically how much two vectors point the same way."
+      "text": "That's all it is. And it works on real records, 631 of them. For The Matrix, the saved results put its two sequels on top."
     },
     {
       "speaker": "B",
-      "text": "What do you get for The Matrix?"
+      "text": "That's reassuring. And after that?"
     },
     {
       "speaker": "A",
-      "text": "The two sequels come out on top, at about 75 and 73 percent. Then The Mummy, Speed and Con Air show up in the mid-fifties. Nine films pass the fifty percent cut-off."
+      "text": "The Mummy, Speed and Con Air, with lower scores."
     },
     {
       "speaker": "B",
-      "text": "Can you search with more than one movie?"
+      "text": "Honestly, I'd watch that marathon."
     },
     {
       "speaker": "A",
-      "text": "You can. Give it several titles and it averages their vectors, so a trilogy pulls the search toward what the three share. You can also rate the titles, and the ratings weight the mix. With The Matrix and Toy Story 2 rated high and The Lion King rated one, the query is mostly the first two."
+      "text": "You can also rate a few films, and the search blends their arrows. Give The Matrix and Toy Story 2 top marks, and Toy Story shows up beside the Matrix sequels."
     },
     {
       "speaker": "B",
-      "text": "Is it all PostgreSQL, or does it explore other tools?"
+      "text": "Who made this?"
     },
     {
       "speaker": "A",
-      "text": "It compares several. The same idea runs on Qdrant, there's a keyword version with BM25, and a Neo4j graph that links films through shared genres and people. There's also a local language model you can ask questions in plain words, and a Gradio page showing posters and scores."
+      "text": "It's from AlgoÉTS, the student algorithmic trading club Antoine led. It's for people learning vector search, and it compares the method with keywords and with a graph."
     },
     {
       "speaker": "B",
-      "text": "So it's a tour of how similarity search can work."
+      "text": "Would it handle millions of films?"
     },
     {
       "speaker": "A",
-      "text": "Exactly. The companion article tells it as a story, with the original demo animations."
+      "text": "Not this way. It checks every film one by one, which is fine for a small catalogue. The page works through the angle with just three numbers, and that's the best place to start."
     }
   ],
-  "audio_hash": "e8618fbacb1c8bb1",
-  "duration_seconds": 133
+  "audio_hash": "c44fc69ded2c6a14",
+  "duration_seconds": 95,
+  "source_hash": "c2568120c6213d4c"
 }

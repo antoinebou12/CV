@@ -1,0 +1,16 @@
+start
+:Saisir courriel, mot de passe,
+délai, kg ou lb, mandataire;
+if (Mandataire fourni ?) then (oui)
+  :Tester le mandataire;
+endif
+:Se connecter à Renpho;
+:Demander les usagers de la balance;
+if (Plus d'un ?) then (oui)
+  :Choisir un usager;
+else (non)
+  :Prendre le seul,
+ou le compte lui-même;
+endif
+:Créer l'intégration;
+stop

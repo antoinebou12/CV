@@ -1,67 +1,60 @@
 {
-  "title": "Ce que disent les guides salariaux canadiens",
+  "title": "Le salaire coincé dans un PDF",
   "lines": [
     {
       "speaker": "A",
-      "text": "Combien gagne un développeur full stack à Montréal, comparé à Calgary ? La réponse existe, mais elle dort dans des guides salariaux en PDF que personne n’a envie de lire ligne par ligne."
+      "text": "Tu veux savoir combien gagne un architecte infonuagique à Montréal. Bonne nouvelle, c’est écrit. Mauvaise nouvelle, c’est dans un PDF interminable."
     },
     {
       "speaker": "B",
-      "text": "Coincée dans un PDF. Comment on la sort de là ?"
+      "text": "Donc je lis, je plisse les yeux, et j’abandonne."
     },
     {
       "speaker": "A",
-      "text": "C’est l’idée de Salary, un projet de données du club AlgoÉTS. Il prend des guides salariaux de firmes de recrutement et des tableaux de salaires fédéraux, et il en fait des tableaux de données comparables, par poste, province, région et niveau d’expérience."
+      "text": "C’est un peu pour ça que le projet Salary existe. Il vient d’AlgoÉTS, le club étudiant de trading algorithmique qu’Antoine a dirigé, et une autre personne y a aussi contribué. Des scripts Python lisent des guides salariaux canadiens et en tirent des données qu’on peut trier."
     },
     {
       "speaker": "B",
-      "text": "Du côté des PDF, ça ressemble à quoi ?"
+      "text": "Un tableau, ça se copie-colle, non ?"
     },
     {
       "speaker": "A",
-      "text": "Un script par édition de guide. Il suit la province et la région en cours de lecture, puis découpe chaque ligne en un titre de poste et trois fourchettes : junior, intermédiaire et senior. Le résultat est enregistré pour que les carnets Jupyter puissent s’en servir."
+      "text": "Dans un PDF, il n’y a pas vraiment de tableau. Le script reçoit une longue ligne où le titre du poste est collé à ses montants. Alors il coupe au premier chiffre : les lettres d’un côté, l’argent de l’autre."
     },
     {
       "speaker": "B",
-      "text": "Et les données fédérales ?"
+      "text": "Et comme le guide donne une fourchette, on fait quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Ce sont les fichiers de salaires du Guichet-Emplois, un par année de 2012 à 2022. Un script aligne les colonnes d’une année à l’autre, assemble le tout dans une seule table et affiche les postes les mieux payés pour chaque année."
+      "text": "On prend le milieu. Pour notre architecte, dans le guide de 2023, ça donne environ 112 000 dollars en début de carrière et 144 000 au niveau senior."
     },
     {
       "speaker": "B",
-      "text": "Alors, qu’est-ce que les chiffres racontent ?"
+      "text": "Et d’une ville à l’autre ?"
     },
     {
       "speaker": "A",
-      "text": "L’article relit le guide 2023, avec des montants en milliers de dollars par an. Le salaire intermédiaire médian tourne autour de 76 000 dollars, avec environ 66 000 au départ et 87 000 au niveau senior."
+      "text": "Il faut comparer le même poste. En développement full stack, au niveau intermédiaire, c’est environ 112 000 à Montréal et 120 000 dans le Grand Toronto. Au centre d’assistance, l’écart est bien plus grand."
     },
     {
       "speaker": "B",
-      "text": "Et selon le domaine ?"
+      "text": "On peut s’y fier ?"
     },
     {
       "speaker": "A",
-      "text": "Les emplois en technologies arrivent en tête des familles d’emplois, à 97,2 k$ au niveau intermédiaire, soit environ 15 k$ au-dessus de l’ingénierie et du marketing. Côté provinces, l’Alberta a le salaire intermédiaire médian le plus élevé, à 85,2 k$."
+      "text": "Les premiers scripts lisaient mal certaines lignes. Les chiffres par ville viennent d’une seconde lecture du guide, plus soigneuse, qui garde les en-têtes des tableaux."
     },
     {
       "speaker": "B",
-      "text": "Et la ville, ça change beaucoup pour un même poste ?"
+      "text": "Et si un salaire a l’air fou ?"
     },
     {
       "speaker": "A",
-      "text": "Pour les développeurs, pas tant que ça. Un développeur full stack intermédiaire est à 112,4 k$ à Montréal, 120,2 k$ dans le Grand Toronto, 115,1 k$ dans le Grand Vancouver et 111,7 k$ à Calgary, donc à environ dix pour cent près."
-    },
-    {
-      "speaker": "B",
-      "text": "Plutôt rassurant. On peut en faire autre chose ?"
-    },
-    {
-      "speaker": "A",
-      "text": "Il y a une petite application FastAPI qui sert les guides extraits en JSON, et les carnets permettent de classer les postes et de repérer les plus grands écarts entre régions. L’article complet a les graphiques, et c’est un bon point de départ si tu dois extraire des tableaux d’un PDF."
+      "text": "Tu ouvres le PDF. La page montre les graphiques et la façon de les lire."
     }
   ],
-  "audio_hash": "c951c210ddf7712d",
-  "duration_seconds": 146
+  "audio_hash": "76c3ed7c59ed4a16",
+  "duration_seconds": 98,
+  "source_hash": "5f16ae9be6d7da91"
 }

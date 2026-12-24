@@ -1,0 +1,13 @@
+left to right direction
+component "Touch, Joy-Con\nor mouse" as in
+component "Game loop" as app
+database "Grid textures\n(ping-pong pair)" as grid
+component "Rule shaders\nMargolus passes" as sim
+component "Renderer\npalette and bloom" as draw
+artifact "Save slots\nJSON" as save
+in --> app
+app --> grid : paint
+app --> sim
+sim <--> grid
+grid --> draw
+grid <--> save

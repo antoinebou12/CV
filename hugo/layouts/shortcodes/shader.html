@@ -1,0 +1,18 @@
+{{- /* Runs a GLSL file from assets/shaders in the page. fixed="name" adds a second version to compare. */ -}}
+{{- $fr := eq .Page.Lang "fr" -}}{{- $src := .Get "src" -}}{{- $fixed := .Get "fixed" -}}{{- $title := .Get "title" -}}
+<figure class="shader not-prose" data-shader>
+  <canvas width="800" height="450" role="img" aria-label="{{ $title }}"></canvas>
+  <div class="shader-bar">
+    <button type="button" data-play>{{ if $fr }}Lancer{{ else }}Play{{ end }}</button>
+    <button type="button" data-restart>{{ if $fr }}Recommencer{{ else }}Restart{{ end }}</button>
+    {{ with $fixed }}<button type="button" data-version="0" aria-pressed="true">{{ if $fr }}Version publiée{{ else }}As published{{ end }}</button><button type="button" data-version="1" aria-pressed="false">{{ if $fr }}Version corrigée{{ else }}Fixed{{ end }}</button>{{ end }}
+    {{ with .Get "id" }}<a href="https://www.shadertoy.com/view/{{ . }}">{{ if $fr }}Original sur Shadertoy{{ else }}Original on Shadertoy{{ end }}</a>{{ end }}
+  </div>
+  <p class="shader-say" data-say role="status"></p>
+  <details><summary>{{ if $fr }}Modifier le code{{ else }}Edit the code{{ end }}</summary>
+    <textarea data-code spellcheck="false" rows="18" aria-label="{{ if $fr }}Code de {{ else }}Code of {{ end }}{{ $title }}">{{ (resources.Get (printf "shaders/%s.glsl" $src)).Content }}</textarea>
+    <button type="button" data-run>{{ if $fr }}Exécuter{{ else }}Run{{ end }}</button>
+  </details>
+  {{ with $fixed }}<textarea hidden data-fixed>{{ (resources.Get (printf "shaders/%s.glsl" .)).Content }}</textarea>{{ end }}
+</figure>
+{{- if not (.Page.Scratch.Get "shader-js") -}}{{- .Page.Scratch.Set "shader-js" true -}}{{- $js := resources.Get "shader-player.js" | minify | fingerprint }}<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>{{- end -}}

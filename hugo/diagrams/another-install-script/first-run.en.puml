@@ -1,0 +1,10 @@
+start
+:sudo bash setup.sh;
+:Choose "Installation";
+:Tick packages and tools;
+:Install them with apt or a download;
+:Create the Docker user "udocker";
+:Tick the services to run;
+:docker-compose up -d for each;
+:Open their ports, turn on the firewall;
+stop

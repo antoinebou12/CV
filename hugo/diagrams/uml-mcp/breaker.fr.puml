@@ -1,0 +1,9 @@
+state "Fermé : on appelle Kroki" as closed
+state "Ouvert : on saute Kroki,\ndirection mermaid.ink" as open
+state "Essai : on rappelle Kroki" as trial
+[*] --> closed
+closed --> closed : succès
+closed --> open : 2 échecs de suite
+open --> trial : 60 s plus tard
+trial --> closed : succès
+trial --> open : un échec de plus

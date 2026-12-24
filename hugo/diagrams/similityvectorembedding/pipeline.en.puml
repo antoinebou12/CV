@@ -1,0 +1,14 @@
+start
+:Read a film record;
+:Build one text from its fields;
+:MiniLM: one vector per token;
+:Average the tokens, ignore padding;
+:Scale the vector to length 1;
+:Store it in a VECTOR(384) column;
+:Compare the query with every film;
+if (score above 0.5?) then (yes)
+  :Keep the ten best;
+else (no)
+  :Drop the film;
+endif
+stop

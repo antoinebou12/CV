@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Diagrams as a step in your ComfyUI workflow"
+  goal:
+    - "An image model will happily paint you a castle, but ask it for a flowchart and the labels come out as soup."
+    - "These ComfyUI nodes draw real diagrams from text, on the same canvas as the rest of your workflow."
+  parts: ["Your description", "Language model", "Render node", "Diagram viewer"]
+  how:
+    - "You describe the diagram, and a language model writes its source, unless you do it yourself."
+    - "The render node sends that source to the Kroki service or draws it locally, and a viewer shows the result."
+  uses:
+    - { label: "Stay on your computer", say: "Pair a local Ollama model with local Mermaid rendering, and skip the online ones." }
+    - { label: "Bring your own source", say: "Paste the Mermaid, PlantUML or Graphviz text you already have and get an image back." }
+    - { label: "Save and share", say: "Open the viewer to zoom in, copy a link, or save the diagram to ComfyUI." }
+  close: "The words in the boxes are real words. In image generation, that is worth mentioning."
+fr:
+  tagline: "Des diagrammes dans vos flux ComfyUI"
+  goal:
+    - "Un modèle d'image vous peint un château sans broncher, mais demandez-lui un organigramme et les mots tournent en bouillie."
+    - "Ces nœuds ComfyUI tracent de vrais diagrammes à partir de texte, sur le même canevas que le reste."
+  parts: ["Votre description", "Modèle de langage", "Nœud de rendu", "Visualiseur"]
+  how:
+    - "Vous décrivez le diagramme et un modèle de langage en écrit la source, ou vous l'écrivez vous-même."
+    - "Le nœud de rendu l'envoie au service Kroki ou la dessine en local, puis un visualiseur affiche le résultat."
+  uses:
+    - { label: "Rester chez soi", say: "Combinez un modèle Ollama local et le rendu Mermaid local, et oubliez les services en ligne." }
+    - { label: "Apporter sa source", say: "Collez le texte Mermaid, PlantUML ou Graphviz que vous avez déjà, et recevez une image." }
+    - { label: "Garder et partager", say: "Dans le visualiseur, zoomez, copiez un lien ou enregistrez le diagramme dans ComfyUI." }
+  close: "Les mots dans les boîtes sont de vrais mots. En génération d'images, ça mérite d'être dit."

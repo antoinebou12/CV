@@ -1,0 +1,14 @@
+left to right direction
+file "Vidéo ou lien" as v
+folder "Images\n0.png, 1.png..." as f
+component "Incrustation" as k
+folder "Images transparentes" as a
+file "GIF" as g
+file "MOV avec alpha" as m
+component "Lens Studio" as lens
+v --> f
+f --> k
+k --> a
+a --> g
+a --> m
+a ..> lens

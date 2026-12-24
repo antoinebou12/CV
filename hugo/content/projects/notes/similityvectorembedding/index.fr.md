@@ -1,56 +1,79 @@
 ---
-title: "SimilityVectorEmbedding : trouver des films proches par recherche vectorielle"
+title: "SimilityVectorEmbedding : trouver des films proches avec des vecteurs"
 date: 2026-11-05T12:00:00-05:00
-description: "Carnets Jupyter qui vectorisent un catalogue de films et comparent pgvector, Qdrant, BM25, Neo4j et un LLM local pour trouver des films proches."
+lastmod: 2026-12-23
+description: "Des carnets Jupyter qui transforment un catalogue de films en vecteurs et comparent des façons de trouver des films proches, pour apprendre."
 translationKey: repository-note-similityvectorembedding
 repository_note: "SimilityVectorEmbedding"
+docs: true
 mermaid: true
 ---
 
-# SimilityVectorEmbedding
+## Pourquoi ce projet
 
-<div class="repo-status-row"><span class="repo-badge kind">Carnets</span><span class="repo-badge docker">Docker</span></div>
+« Des films comme The Matrix » : la demande est simple pour une personne, difficile pour une base de données. Elle sait comparer un genre ou un titre, mais ignore que deux résumés racontent le même genre d'histoire. Ce projet essaie une réponse : transformer chaque film en une liste de nombres, puis chercher les listes qui pointent dans la même direction.
 
-<div class="repo-tech-badges"><span class="tag tool">Python</span><span class="tag tool">Jupyter</span><span class="tag tool">PostgreSQL</span><span class="tag tool">pgvector</span><span class="tag tool">Qdrant</span><span class="tag tool">Neo4j</span><span class="tag tool">Sentence Transformers</span><span class="tag tool">LangChain</span><span class="tag tool">Ollama</span><span class="tag tool">Gradio</span></div>
+C'est un ensemble de carnets d'[AlgoÉTS](https://github.com/AlgoETS), le club étudiant de trading algorithmique de l'ÉTS, que j'ai dirigé. Il s'adresse à qui veut voir la recherche vectorielle sur de vraies fiches de films et la comparer aux mots-clés et à un graphe. L'article [Similarité entre films et recherche vectorielle]({{< ref "/posts/vector-databases-similar-movies/index.fr.md" >}}) raconte le même travail, avec les animations de démonstration d'origine.
 
-SimilityVectorEmbedding regroupe des carnets Jupyter qui transforment un catalogue de films en vecteurs, puis cherchent des films semblables avec plusieurs méthodes de stockage et de classement. C’est un dépôt [AlgoÉTS](https://github.com/AlgoETS) pour qui veut voir la recherche vectorielle appliquée à de vraies fiches de films. L’article [Similarité entre films et recherche vectorielle]({{< ref "/posts/vector-databases-similar-movies/index.fr.md" >}}) raconte le même travail, avec les animations de démonstration d’origine.
+{{< usecases >}}
 
-## Aperçu {#overview}
+## L'idée, avec trois nombres
 
-Chaque dossier associe un carnet à la base de données dont il a besoin. Tous lisent un fichier `movies.json` dont les fiches utilisent des clés en français (`titre`, `annee`, `genre`, `realisateur`, `role`, `synopsis` …) sous `films.film`.
+Un modèle de texte lit une description et renvoie un vecteur, une liste de nombres. Des films aux descriptions voisines reçoivent des vecteurs de directions voisines. Les vrais vecteurs ont ici 384 nombres. Imaginons-en trois, des notes inventées pour la science-fiction, les arts martiaux et l'animation :
 
-- `postgres/0.simple.ipynb` est le parcours complet le plus court : il compose un texte par film (titre, année, genres, acteurs, réalisateur, résumé, pays, langue, scénaristes), l’encode avec `sentence-transformers/all-MiniLM-L6-v2` par mean pooling, normalise les vecteurs et les insère dans une table `movies` avec une colonne `VECTOR(384)`. Le titre saisi est retrouvé avec `pg_trgm`, puis la similarité cosinus classe le reste du catalogue. Le carnet calcule aussi la moyenne de plusieurs titres, pondère des titres selon une note, trace les scores et se termine par une interface Gradio.
-- `postgres/1.create_table.ipynb` encode le même catalogue avec cinq configurations (BART, GTE, MiniLM-L12, RoBERTa et e5-large) et range une colonne de vecteurs par modèle.
-- `postgres/3.LLMS.ipynb` vectorise une question en langage naturel, lance une requête cosinus pgvector `<=>` et transmet le schéma de la table à une chaîne LangChain reliée à Ollama (`llama2:13b-chat`).
-- `qdrant/0.simple.ipynb` insère des vecteurs de 384 dimensions par lots de 100 dans une collection cosinus, l’interroge et projette les vecteurs avec t-SNE et k-means.
-- `bm25/0.bm25.ipynb` classe les films par mots-clés avec `rank_bm25`, sans vecteurs.
-- `neo4j/1.create_db.ipynb` charge films et personnes sous forme de graphe et note les voisins selon les genres, réalisateurs, scénaristes et acteurs partagés.
+| Film (notes inventées) | Vecteur |
+| --- | --- |
+| Celui que vous aimez | (3, 1, 0) |
+| Un second film d'action | (4, 1, 1) |
+| Un dessin animé | (0, 1, 3) |
 
-## Comment fonctionne la recherche {#pipeline}
+La *similarité cosinus* mesure l'angle entre deux vecteurs : on multiplie terme à terme, on additionne, puis on divise par les deux longueurs. Pour les deux premiers films, la somme vaut 3×4 + 1×1 + 0×1 = 13, les longueurs √10 et √18, et 13 / (√10 × √18) donne environ 0,97. Face au dessin animé, la somme n'est que de 1, les deux longueurs valent √10, et le score est de 0,10. La première paire pointe presque dans la même direction. La seconde est presque à angle droit.
 
-Les carnets PostgreSQL suivent une même chaîne de traitement. `postgres/0.simple.ipynb` en est la version la plus lisible ; les étapes ci-dessous le citent.
+## Ce qui marche, et ce qui ne marche pas
 
-```mermaid
-flowchart LR
-  J["movies.json<br/>631 films, clés en français"] --> P["preprocess_movie_data<br/>aplatit rôles, réalisateur, scénaristes"]
-  P --> T["Un texte par film<br/>titre année genres acteurs réalisateur<br/>synopsis pays langue scénaristes"]
-  T --> E["MiniLM-L6-v2<br/>jetons → moyenne masquée → normalisation L2"]
-  E --> DB[("Table PostgreSQL movies<br/>embedding_MiniLM VECTOR(384)")]
-  Q["Titre saisi par l’utilisateur"] --> G["similarity() de pg_trgm<br/>meilleur titre si score ≥ 0,3"]
-  G --> DB
-  DB --> V["Vecteur de requête<br/>un titre, moyenne de titres<br/>ou moyenne pondérée par les notes"]
-  V --> C["Similarité cosinus<br/>avec chaque autre film"]
-  C --> R["Garder score > 0,5<br/>trier, 10 premiers"]
-  R --> UI["Histogramme ou tableau Gradio"]
-```
+| Carnet | Ce qu'il essaie | État, d'après la lecture du code |
+| --- | --- | --- |
+| `postgres/0.simple.ipynb` | Vecteurs MiniLM dans PostgreSQL, trois recherches, une page Gradio | Le parcours le plus complet, avec résultats enregistrés |
+| `postgres/1.create_table.ipynb` | Cinq modèles rangés côte à côte | Une comparaison ; trois modèles sont agrégés moins soigneusement |
+| `postgres/2.analyse.ipynb` | Étalement des scores et autres distances | Graphiques enregistrés |
+| `postgres/3.LLMS.ipynb` | Une question en mots courants, une requête vectorielle et un LLM local | Demande qu'Ollama tourne |
+| `qdrant/0.simple.ipynb` | La même recherche dans Qdrant, avec t-SNE et k-means | Autonome |
+| `bm25/0.bm25.ipynb` | Classement par mots-clés, sans vecteurs | Une référence à comparer |
+| `neo4j/1.create_db.ipynb` | Films et personnes en graphe | Note les genres, réalisateurs, scénaristes et acteurs partagés |
 
-### 1. D’un enregistrement JSON à un texte
+Le README demande aussi un `requirements.txt` et un carnet `Similarity_Vector_Embedding.ipynb`. Aucun des deux n'est dans le dépôt.
 
-`load_movies_data` lit `films.film` dans `movies.json` ; l’exécution enregistrée charge 631 films. `preprocess_movie_data` traduit les clés françaises en clés anglaises (`titre` → title, `realisateur.__text` → director, `scenariste` → writers) et extrait les noms d’acteurs de `role[].acteur.__text`, en plaçant d’abord un rôle isolé dans une liste. `generate_embedding` assemble ensuite les champs en une chaîne par film, dans cet ordre : titre, année, genres, acteurs, réalisateur, synopsis, pays, langue, scénaristes. Les mots vides anglais de NLTK sont retirés du titre et du synopsis seulement.
+## D'un titre saisi à dix films
 
-### 2. Le plongement
+On tape les titres approximativement. L'extension `pg_trgm` de PostgreSQL trouve le titre le plus proche en comparant des groupes de trois lettres ; la recherche vectorielle ne commence qu'ensuite.
 
-Le modèle est `sentence-transformers/all-MiniLM-L6-v2`, chargé par `AutoModel` de Hugging Face. Le tokeniseur tronque chaque texte à 512 jetons et complète le lot par du remplissage. Le modèle renvoie un vecteur de 384 dimensions par jeton ; `mean_pooling` en fait la moyenne en multipliant par le masque d’attention, pour que les jetons de remplissage ne comptent pas :
+{{< sequence title="Chercher des films proches d'un titre" >}}
+actors: Lecteur | Carnet | PostgreSQL | scikit-learn
+Lecteur -> Carnet: Un titre, par exemple « The Matrix »
+Carnet -> PostgreSQL: Titre le plus proche par trigrammes
+PostgreSQL --> Carnet: Meilleur titre et son score
+Carnet -> Carnet: S'arrête si le score est sous 0,3
+Carnet -> PostgreSQL: Lit le vecteur de ce film
+Carnet -> PostgreSQL: Lit tous les films
+PostgreSQL --> Carnet: Titres, années, affiches et vecteurs
+Carnet -> scikit-learn: Similarité cosinus avec chaque autre film
+scikit-learn --> Carnet: Un score par film
+Carnet --> Lecteur: Les dix meilleurs scores au-dessus de 0,5
+{{< /sequence >}}
+
+## Comment c'est construit
+
+Chaque dossier associe un carnet à la base dont il a besoin. Tous lisent un fichier `movies.json` dont les fiches ont des clés en français (`titre`, `annee`, `genre`, `realisateur`, `synopsis` …) sous `films.film`. Le fichier contient 631 films.
+
+{{< diagram "architecture" "Toutes les approches partent du même catalogue : leurs résultats se comparent." >}}
+
+## D'une fiche à un vecteur
+
+`preprocess_movie_data` renomme les clés françaises et rassemble les noms des acteurs. `generate_embedding` colle ensuite titre, année, genres, acteurs, réalisateur, résumé, pays, langue et scénaristes en une seule chaîne. Les mots vides anglais sont retirés du titre et du résumé.
+
+{{< diagram "pipeline" "Le vecteur de chaque film est calculé une fois. Chaque recherche compare ensuite un vecteur de requête à tous les autres." >}}
+
+Le modèle `all-MiniLM-L6-v2` renvoie un vecteur par jeton (un mot ou un morceau de mot). Le carnet en fait la moyenne et saute le remplissage ajouté pour que tous les textes aient la même longueur :
 
 ```python
 token_embeddings = model_output[0]
@@ -58,105 +81,100 @@ mask = attention_mask.unsqueeze(-1).expand(token_embeddings.size()).float()
 sentence = (token_embeddings * mask).sum(1) / mask.sum(1).clamp(min=1e-9)
 ```
 
-`F.normalize(..., p=2)` ramène ensuite chaque vecteur à une longueur de 1. Après cette étape, similarité cosinus et produit scalaire donnent le même nombre.
+`F.normalize` ramène ensuite chaque vecteur à la longueur 1. Après cela, similarité cosinus et produit scalaire donnent le même nombre.
 
-### 3. La table
+Deux variantes couvrent les autres recherches. Pour plusieurs titres, la requête est la moyenne simple de leurs vecteurs. Pour des titres notés, c'est une moyenne pondérée : un film choisi reçoit `(note − 1) × 2`, les autres gardent leur note. Avec The Matrix, Toy Story 2 et The Lion King notés 100, 100 et 1, les poids sont 198, 100 et 1. La requête tient pour environ deux tiers de The Matrix et un tiers de Toy Story 2.
 
-`setup_database` active les extensions `vector`, `cube` et `pg_trgm`, supprime `movies` si elle existe et la recrée avec des colonnes simples (titre, acteurs, année, pays, langue, durée, synopsis, réalisateur, affiche), deux tableaux `TEXT[]` (genre, scénaristes) et `embedding_MiniLM VECTOR(384)`. `insert_movie` écrit chaque vecteur sous forme de littéral `'[0.01, -0.03, …]'`, que pgvector sait lire. Aucun index HNSW ou IVFFlat n’est créé : chaque recherche compare la requête à toutes les lignes, ce qui reste instantané pour 631 films.
+![Diagramme en barres des neuf films au-dessus de 50 pour cent pour The Matrix, menés par ses deux suites à environ 75 et 73 pour cent](images/similar-to-the-matrix.png "Résultat enregistré pour The Matrix : les deux suites obtiennent environ 75 % et 73 %, puis viennent The Mummy, Speed et Con Air autour de 55 %.")
 
-### 4. Trouver le film de départ
+![Diagramme en barres de la requête pondérée sur The Matrix, Toy Story 2 et The Lion King, avec Toy Story et Dinosaur près des suites de Matrix](images/similar-weighted-titles.png "Résultat de la requête notée : les suites de Matrix restent en tête, et Toy Story, Dinosaur et Hook apparaissent, car un tiers de la requête vient de Toy Story 2.")
 
-Les titres sont saisis approximativement : `get_best_matching_title` demande donc à `pg_trgm` le titre le plus proche, avec `ORDER BY similarity(title, %s) DESC LIMIT 1`. `similarity` est la part de groupes de trois lettres (trigrammes) que les deux chaînes ont en commun, de 0 à 1. Si le meilleur score est sous 0,3, la recherche s’arrête sur « No close match found ». Sinon, le carnet relit le vecteur enregistré de ce film.
+## Une base de données qui comprend les vecteurs
 
-### 5. Score et classement
+PostgreSQL n'a pas de type vecteur à lui. L'extension `pgvector` en ajoute un, et le dépôt la compile dans sa propre image.
 
-`find_similar_movies` charge le vecteur de chaque autre film et calcule `cosine_similarity(query, embeddings)` avec scikit-learn, en Python. Un film est retenu si son score dépasse 0,5, et les dix premiers sont renvoyés par ordre décroissant. Les deux variantes ne changent que le vecteur de requête :
+{{< walk lang="dockerfile" file="postgres/Dockerfile" url="https://github.com/AlgoETS/SimilityVectorEmbedding/blob/f3db0326f06dcadc56e0809fa054135f0ecacfc5/postgres/Dockerfile#L20-L35" >}}
+# Clone, build, and install pgvector
+RUN git clone https://github.com/pgvector/pgvector.git && \
+    cd pgvector && \
+    make && make install && \
+    cd .. && rm -rf pgvector
 
-- **Plusieurs titres** (`find_similar_movies_list`) : la moyenne simple des vecteurs des titres ; une trilogie oriente donc la recherche vers ce que les trois films partagent.
-- **Titres notés** (`find_similar_movies_ratings`) : une moyenne pondérée. Le film placé à `influential_index` reçoit le poids `(note − 1) × influence_factor` ; les autres gardent leur note comme poids. Dans l’exemple du carnet, The Matrix, Toy Story 2 et The Lion King notés 100, 100 et 1, les poids valent 198, 100 et 1 : la requête est faite aux deux tiers de The Matrix, au tiers de Toy Story 2 et presque pas de The Lion King.
+# Install pg_trgm extension
+RUN apt-get update && \
+    apt-get install -y postgresql-contrib && \
+    rm -rf /var/lib/apt/lists/*
 
-Les autres carnets font la même comparaison dans la base. `3.LLMS.ipynb` trie sur `1 - (embedding_MiniLM <=> query)` : l’opérateur `<=>` de pgvector renvoie la *distance* cosinus, donc un moins cette valeur donne la similarité. `2.analyse.ipynb` essaie aussi `<->` (euclidienne), `<#>` (produit scalaire négatif) et `<+>` (L1).
+# Create the extensions in the database
+COPY init-db.sh /docker-entrypoint-initdb.d/
 
-![Histogramme des neuf films au-dessus de 50 % pour The Matrix, menés par ses deux suites à environ 75 et 73 %](images/similar-to-the-matrix.png "Sortie enregistrée de `find_similar_movies` pour The Matrix : les deux suites obtiennent environ 75 % et 73 %, puis The Mummy, Speed et Con Air autour de 55 %. Neuf films passent le seuil de 0,5.")
+# Start the postgres server
+CMD ["postgres"]
+===
+2 | Télécharge le source de pgvector. Il prend le code le plus récent : deux constructions peuvent différer.
+3-5 | Compile l'extension pour le serveur, l'installe et retire le source.
+8-10 | Ajoute le paquet contrib, qui fournit `pg_trgm` pour la recherche approximative de titres.
+13 | Les scripts de ce dossier s'exécutent une fois, à la création de la base.
+16 | Démarre le serveur.
+{{< /walk >}}
 
-![Histogramme de la requête pondérée sur The Matrix, Toy Story 2 et The Lion King, où Toy Story et Dinosaur apparaissent à côté des suites de Matrix](images/similar-weighted-titles.png "Sortie enregistrée de la requête notée (poids 198, 100 et 1) : les suites de Matrix restent en tête, et Toy Story, Dinosaur et Hook apparaissent parce qu’un tiers du vecteur de requête vient de Toy Story 2.")
+Un point à vérifier : `init-db.sh` lance `CREATE EXTENSION pgvector`, alors que l'extension s'enregistre sous le nom `vector`. Je m'attends à ce que ce premier démarrage échoue ; je ne l'ai pas lancé. Les carnets créent `vector` eux-mêmes.
 
-### 6. Choisir un modèle
+## Pourquoi le choix du modèle compte
 
-`1.create_table.ipynb` enregistre cinq plongements par film côte à côte : `facebook/bart-large`, `Alibaba-NLP/gte-large-en-v1.5` et `intfloat/e5-large` par `AutoModel` (1 024 dimensions), puis `all-MiniLM-L12-v2` (384) et `nli-roberta-large` (1 024) par `SentenceTransformer`. `2.analyse.ipynb` trace ensuite, pour un film de départ, le score cosinus de tous les autres films du catalogue. L’étalement des scores compte plus que leur niveau : un modèle dont tous les scores tiennent dans une bande étroite ne peut pas séparer un film proche d’un film sans rapport avec un seuil fixe.
+`1.create_table.ipynb` range cinq vecteurs par film : BART, GTE et e5-large avec `AutoModel`, MiniLM-L12 et RoBERTa avec `SentenceTransformer`. `2.analyse.ipynb` trace le score de chaque film face à une même requête. L'étalement compte plus que le niveau : si tous les scores tiennent dans une bande étroite, un seuil fixe ne sépare pas un film proche d'un film sans rapport.
 
-![Histogramme des scores cosinus face à The Incredibles avec BART, tassés entre 0,80 et 0,93](images/cosine-distribution-bart.png "BART : presque tous les films obtiennent entre 0,80 et 0,93 face à The Incredibles. Les états cachés bruts de BART ne sont pas entraînés pour la similarité de phrases ; le seuil de 0,5 garderait tout le catalogue.")
+![Histogramme des scores cosinus face à The Incredibles avec BART, serrés entre 0,80 et 0,93](images/cosine-distribution-bart.png "BART : presque tous les films obtiennent entre 0,80 et 0,93 ; un seuil de 0,5 garderait tout le catalogue.")
 
-![Histogramme des scores cosinus face à The Incredibles avec MiniLM, étalés de 0,1 à 0,75](images/cosine-distribution-minilm.png "MiniLM : les scores s’étalent d’environ 0,1 à 0,75, ce qui permet au carnet simple d’utiliser 0,5 comme seuil.")
+![Histogramme des scores cosinus face à The Incredibles avec MiniLM, étalés de 0,1 à 0,75](images/cosine-distribution-minilm.png "MiniLM : les scores s'étalent d'environ 0,1 à 0,75, donc un seuil peut départager les films. À 0,5, il reste généreux.")
 
-![Histogramme des scores cosinus face à The Incredibles avec e5-large, entre 0,68 et 0,87](images/cosine-distribution-e5-large.png "e5-large : scores entre environ 0,68 et 0,87, une bande plus étroite que MiniLM.")
+![Histogramme des scores cosinus face à The Incredibles avec e5-large, entre 0,68 et 0,87](images/cosine-distribution-e5-large.png "e5-large : des scores d'environ 0,68 à 0,87, une bande plus étroite que MiniLM.")
 
-### 7. Regarder l’espace
+Le carnet Qdrant place les vecteurs sur un plan avec t-SNE et les regroupe avec k-means. Ce n'est qu'une image : les distances sur ce plan ne sont pas les scores cosinus de la recherche.
 
-Le carnet Qdrant range les mêmes vecteurs MiniLM de 384 dimensions dans une collection cosinus, puis les projette en deux dimensions avec t-SNE et les regroupe avec k-means. La projection n’est qu’une image : les distances d’un graphique t-SNE ne sont pas les scores cosinus utilisés pour la recherche.
+![Nuage de points t-SNE des vecteurs de films avec quelques titres étiquetés](images/tsne-qdrant.png "Projection t-SNE des vecteurs MiniLM tirée du carnet Qdrant.")
 
-![Nuage de points t-SNE des plongements de films avec quelques titres annotés](images/tsne-qdrant.png "Projection t-SNE des vecteurs MiniLM des films, tirée de `qdrant/0.simple.ipynb`.")
+La cellule Gradio réunit les trois recherches dans une page avec affiches, années et scores. Cet enregistrement vient de l'article associé.
 
-La cellule Gradio réunit les trois recherches dans une page qui affiche affiches, titres, années et scores. Cet enregistrement vient de l’article associé.
+![Démonstration animée de l'interface Gradio de recherche de films](images/demo-gradio.gif "Recherches simple, multiple et notée dans la table PostgreSQL.")
 
-![Démonstration animée de l’interface Gradio de recherche de films](images/demo-gradio.gif "Interface Gradio : recherches simple, multiple et notée sur la table PostgreSQL.")
+## Le lancer
 
-## Démarrage {#installation}
+Il faut Docker, Python et Jupyter. Ces commandes suivent le dépôt ; je ne les ai pas relancées pour cette page.
 
-Les carnets installent leurs paquets avec des cellules `!pip install`. Démarrez la base du carnet voulu, puis ouvrez Jupyter :
-
-```shell
+```bash
 git clone https://github.com/AlgoETS/SimilityVectorEmbedding.git
 cd SimilityVectorEmbedding/postgres
 docker-compose up -d
 jupyter notebook
 ```
 
-`postgres/docker-compose.yml` construit PostgreSQL avec pgvector compilé depuis les sources et `pg_trgm`, sur le port 5432. Les dossiers `qdrant/` et `neo4j/` ont chacun leur `docker-compose.yml` (Qdrant sur 6333/6334, Neo4j sur 7474/7687 avec APOC et Graph Data Science). `neo4j/install_ollama.sh` installe Ollama sous Linux pour le carnet LLM.
+Les carnets installent leurs paquets avec des cellules `!pip install`. `qdrant/` et `neo4j/` ont leurs propres fichiers Compose, et `neo4j/install_ollama.sh` installe Ollama sous Linux pour le carnet LLM. Les modèles sont téléchargés de Hugging Face à la première utilisation.
 
-## Guide du dépôt {#reader-guide}
+## Les accès nécessaires
 
-- `postgres/0.simple.ipynb` : vecteurs MiniLM, correspondance de titres, recherches simple, multiple ou pondérée, graphique en barres et interface Gradio.
-- `postgres/1.create_table.ipynb` : cinq modèles de vectorisation rangés côte à côte dans PostgreSQL.
-- `postgres/2.analyse.ipynb` : distributions des scores par modèle et comparaison des scores cosinus, euclidien, produit scalaire, Hamming et Jaccard.
-- `postgres/3.LLMS.ipynb` : vectorisation de la question, requête pgvector et invite LangChain + Ollama.
-- `postgres/pgvector-archive.ipynb` : une version antérieure, tout-en-un, du carnet d’analyse.
-- `postgres/Dockerfile`, `postgres/docker-compose.yml`, `postgres/init-db.sh` : image de la base et activation des extensions.
-- `qdrant/0.simple.ipynb`, `qdrant/docker-compose.yml` : la version Qdrant de la recherche, avec graphiques de regroupement.
-- `bm25/0.bm25.ipynb` : point de comparaison par mots-clés.
-- `neo4j/1.create_db.ipynb`, `neo4j/docker-compose.yml`, `neo4j/personnes.json` : modèle en graphe des films et des personnes.
-- `*/movies.json` : le catalogue de films, copié dans chaque dossier.
+| Il utilise | Pour | À surveiller |
+| --- | --- | --- |
+| Le port 5432 | PostgreSQL | Publié sur la machine avec `postgres/postgres` comme identifiants |
+| Les ports 6333 et 6334 | Qdrant | Aucune clé définie |
+| Les ports 7474 et 7687 | Neo4j | Le mot de passe est `password`, dans le fichier Compose |
+| Internet | Modèles, mots vides NLTK, affiches | Gros téléchargements pour les grands modèles |
+| `launch(share=True)` | La page Gradio | Ouvre un lien public vers votre machine. Mettez `False` pour un usage local |
+| Les droits administrateur | Le script Ollama | Il installe un service système et, avec une carte NVIDIA, des pilotes. Lisez-le d'abord |
 
-## Fonctionnalités {#features}
+Les carnets suppriment puis recréent la table `movies` et la collection Qdrant. Ne les pointez pas vers une base qui compte.
 
-- composer le texte à vectoriser à partir de plusieurs champs, en retirant les mots vides anglais du titre et du résumé ;
-- comparer cinq modèles Hugging Face / Sentence Transformers sur le même catalogue ;
-- stocker les vecteurs dans PostgreSQL avec pgvector et retrouver des titres approximatifs avec `pg_trgm` ;
-- chercher à partir d’un titre, de la moyenne de plusieurs titres ou d’un mélange pondéré par des notes ;
-- reprendre la même idée avec Qdrant, puis avec BM25 et un graphe Neo4j pour comparer ;
-- poser des questions à un LLM local appuyé sur la table `movies` ;
-- lire les résultats en graphiques à barres, projections t-SNE/k-means, vues de graphe et page Gradio.
+## Limites et leçons
 
-## Limites {#limits}
+- Le schéma du README montre une colonne `VECTOR(768)` ; les carnets créent des colonnes de 384 ou 1 024 dimensions.
+- Les vecteurs BART, GTE et e5 incluent le remplissage dans la moyenne, ce qui dilue les résumés courts. La fiche du modèle e5 demande aussi un préfixe `passage: ` que le carnet n'ajoute pas.
+- La recherche exclut le titre tel que tapé, mais cherche le titre le plus proche. Saisir « the matrix » en minuscules peut renvoyer The Matrix comme son propre meilleur voisin.
+- Le carnet simple lit tous les vecteurs et les note en Python. Aucun index vectoriel n'est construit. Pour 631 films, c'est correct ; pour des millions, non.
+- Il n'y a pas de tests. Les sorties enregistrées montrent des exécutions passées, pas des bancs d'essai.
 
-- Le README demande `pip install -r requirements.txt` et un carnet `Similarity_Vector_Embedding.ipynb` ; aucun des deux fichiers n’est dans le dépôt. Les dépendances viennent des cellules `!pip install`.
-- Le schéma du README montre une seule colonne `VECTOR(768)` ; les carnets créent une colonne par modèle (384 ou 1024 dimensions).
-- `postgres/init-db.sh` crée une extension nommée `pgvector`, alors que les carnets créent `vector`, le nom enregistré par pgvector.
-- Les carnets suppriment puis recréent la table `movies` et la collection Qdrant, et utilisent des identifiants locaux codés en dur (`postgres/postgres`, `neo4j/password`).
-- Le carnet LLM exige un serveur Ollama avec `llama2:13b-chat` ; la cellule Gradio appelle `launch(share=True)`, qui ouvre un lien de partage public.
-- Dans `1.create_table.ipynb`, les vecteurs BART, GTE et e5 valent `last_hidden_state.mean(dim=1)` : la moyenne inclut les jetons de remplissage, contrairement à la moyenne masquée du carnet simple, et les synopsis courts sont dilués. La fiche du modèle e5 demande aussi un préfixe `passage: ` que le carnet n’ajoute pas.
-- La recherche exclut les titres tels qu’ils ont été saisis, mais cherche le titre trouvé par correspondance approximative. Saisir « the matrix » en minuscules peut renvoyer The Matrix comme son propre meilleur résultat.
-- `0.simple.ipynb` récupère tous les vecteurs et les note en Python ; seuls les carnets d’analyse et de LLM confient le classement à pgvector. Aucun index vectoriel n’est construit.
-- Il n’y a pas de tests. Les sorties enregistrées dans les carnets montrent des exécutions passées, pas des mesures de performance.
+## Où regarder dans le code
 
-## Sources {#sources}
-
-- [Dépôt GitHub](https://github.com/AlgoETS/SimilityVectorEmbedding)
-- [README](https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/README.md)
-- [`postgres/0.simple.ipynb`](https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/postgres/0.simple.ipynb)
-- [`postgres/1.create_table.ipynb`](https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/postgres/1.create_table.ipynb)
-- [`postgres/2.analyse.ipynb`](https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/postgres/2.analyse.ipynb)
-- [`postgres/3.LLMS.ipynb`](https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/postgres/3.LLMS.ipynb)
-- [Article associé : Similarité entre films et recherche vectorielle]({{< ref "/posts/vector-databases-similar-movies/index.md" >}})
-- [`qdrant/0.simple.ipynb`](https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/qdrant/0.simple.ipynb)
-- [`neo4j/1.create_db.ipynb`](https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/neo4j/1.create_db.ipynb)
+- [`postgres/0.simple.ipynb`](https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/postgres/0.simple.ipynb) : vecteurs, titres, recherches et Gradio.
+- [`postgres/1.create_table.ipynb`](https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/postgres/1.create_table.ipynb) et [`2.analyse.ipynb`](https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/postgres/2.analyse.ipynb) : la comparaison des modèles.
+- [`postgres/3.LLMS.ipynb`](https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/postgres/3.LLMS.ipynb) : question, requête vectorielle et LangChain avec Ollama.
+- [`qdrant/0.simple.ipynb`](https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/qdrant/0.simple.ipynb) et [`neo4j/1.create_db.ipynb`](https://github.com/AlgoETS/SimilityVectorEmbedding/blob/main/neo4j/1.create_db.ipynb).

@@ -1,0 +1,13 @@
+rectangle "Dans le navigateur" {
+  component "Panneaux et dispositions" as p
+  component "Vue 3D" as v
+  component "Fichiers STL et PLY" as s
+}
+rectangle "Serveur" {
+  component "Comptes" as a
+  database "Fichiers\navec une taille limite" as f
+}
+p -right-> v : réglages
+s -up-> v
+p -down-> a : connexion
+a -right-> f

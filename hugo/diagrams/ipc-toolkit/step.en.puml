@@ -1,0 +1,9 @@
+start
+:Build normal collisions;
+:Build tangential collisions;
+:Refresh lagged friction coefficients;
+repeat
+  :Sum energies, gradients, Hessians;
+  :Solve, then limit the step with CCD;
+repeat while (converged?) is (no) not (yes)
+stop

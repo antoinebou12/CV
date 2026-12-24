@@ -4,13 +4,26 @@
 {{- $rawPk := $page.Params.post_kind | default "article" -}}
 {{- $pk := cond (eq $rawPk "conference-recap") "conference" $rawPk -}}
 {{- $isConference := and (eq $page.Section "posts") (eq $pk "conference") -}}
-{{- $isRepoNote := .Params.repository_note -}}
+{{- /* Demos placed with the demo shortcode, known once the content is rendered. Their rules live in project.css;
+       nesting them under this selector lifts them above the theme, whose selectors are boosted. */ -}}
+{{- $body := $page.Content -}}{{- $labs := $page.Scratch.Get "labs" | default slice | uniq -}}
+{{- with $labs -}}
+  {{- $css := index (last 1 (split (resources.Get "project.css").Content "/* Demos */")) 0 -}}
+  {{- range . }}{{ with resources.Get (printf "labs/%s.css" .) }}{{ $css = printf "%s\n%s" $css .Content }}{{ end }}{{ end -}}
+  {{- $css = replace $css "html.dark " "html.dark & " -}}
+  {{- $css = printf ":is(#d#d#d#d, .single-post-content) {\n%s\n.demo { margin-top: 1.75rem; }\n.demo p { margin: 0 !important; }\n.demo .demo-row { margin-top: 1rem !important; }\n}" $css -}}
+  {{- with resources.FromString (printf "labs/article-%s.css" (delimit . "-")) $css | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end -}}
+{{- end -}}
+{{- /* Diagrams, sequences and code walkthroughs share the styles of the project pages. */ -}}
+{{- $figures := or (.HasShortcode "diagram") (.HasShortcode "sequence") (.HasShortcode "walk") -}}
+{{- if and $figures (ne .Section "projects") -}}
+  {{- $css := index (split (index (split (resources.Get "project-docs.css").Content "/* Figures */") 1) "/* End of figures */") 0 -}}
+  {{- $css = printf ":is(#d#d#d#d, .single-post-content) {\n%s\n}" (replace $css ".proj " "") -}}
+  {{- with resources.FromString "article-figures.css" $css | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end -}}
+{{- end -}}
 
-<article class="{{ if $isRepoNote }}repo-doc{{ else }}journal-article{{ if $isConference }} conference-post{{ else if eq .Section "recipes" }} recipe-post{{ end }}{{ end }}">
-  <header class="{{ if $isRepoNote }}repo-doc-heading{{ else }}article-heading mb-14{{ end }}">
-    {{ if $isRepoNote }}
-    {{ with site.GetPage "/projects" }}<nav class="repo-breadcrumbs" aria-label="{{ if eq .Lang "fr" }}Fil d’Ariane{{ else }}Breadcrumb{{ end }}"><a class="article-back repo-doc-back" href="{{ .RelPermalink }}"><span aria-hidden="true">←</span> {{ if eq .Lang "fr" }}Projets{{ else }}Projects{{ end }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ $.Title }}</span></nav>{{ end }}
-    {{ else }}
+<article class="journal-article{{ if $isConference }} conference-post{{ else if eq .Section "recipes" }} recipe-post{{ end }}{{ if findRE "(?m)^## " .RawContent 1 }} has-toc-rail{{ end }}">
+  <header class="article-heading mb-14">
     {{- if eq .Section "recipes" -}}
     {{ with site.GetPage "/recipes" }}<a class="article-back" href="{{ .RelPermalink }}">← {{ if eq $.Lang "fr" }}Toutes les recettes{{ else }}All recipes{{ end }}</a>{{ end }}
     {{- else if eq .Section "projects" -}}
@@ -44,16 +57,14 @@
     {{- end -}}
     {{ with .GetTerms "tags" }}<nav class="article-topic-badges" id="article-tags" aria-label="{{ if eq $.Lang "fr" }}Sujets{{ else }}Topics{{ end }}">{{ range . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</nav>{{ end }}
     {{ partial "repository-article-guides.html" $page }}
-    {{ end }}
     {{/* Front matter description: keep for Open Graph / Twitter; do not repeat as visible lead (duplicated article intro). */}}
   </header>
-  {{- /* Project notes place the player under their own title block: repository-note.html for
-         generated notes, project-paper-shell.html for hand-written ones. */ -}}
-  {{ if not $isRepoNote }}{{ partial "podcast-player.html" $page }}{{ end }}
+  {{ partial "podcast-player.html" $page }}
 
-  {{- if and (not $isRepoNote) (ne .Params.show_hero false) -}}
+  {{- if ne .Params.show_hero false -}}
   {{- with partial "featured-image-resource.html" $page -}}
-  <figure class="{{ if $isConference }}conference-single-hero border-orange-500/25 dark:border-orange-400/30{{ else }}article-single-hero border-black/10 dark:border-white/12{{ end }} mb-10 overflow-hidden rounded-xl border bg-black/[0.03] dark:bg-white/[0.04]">
+  {{- $wide := and (ne .MediaType.SubType "svg") (ge (div (float .Width) .Height) 1.5) -}}
+  <figure class="{{ if $wide }}hero-wide {{ end }}{{ if $isConference }}conference-single-hero border-orange-500/25 dark:border-orange-400/30{{ else }}article-single-hero border-black/10 dark:border-white/12{{ end }} mb-10 overflow-hidden rounded-xl border bg-black/[0.03] dark:bg-white/[0.04]">
     {{- $hero := . -}}
     {{- if or (eq .MediaType.SubType "gif") (eq .MediaType.SubType "svg") -}}
     <img
@@ -93,34 +104,24 @@
   {{- end -}}
   {{- end -}}
 
-  <div class="{{ if $isRepoNote }}repo-doc-surface{{ else }}single-post-surface single-post-body not-prose mb-10{{ end }} min-w-0">
-    <div class="{{ if $isRepoNote }}repo-doc-prose{{ else }}single-post-prose prose prose-neutral max-w-none min-w-0 dark:prose-invert{{ end }}">
-      {{ if and (not $isRepoNote) (ge (len (findRE "(?m)^## " .RawContent)) 1) }}<details class="article-contents" data-article-toc><summary>{{ if eq .Lang "fr" }}Table des matières{{ else }}Table of contents{{ end }}</summary>{{ .TableOfContents | replaceRE "<ul>" "<ol>" | replaceRE "</ul>" "</ol>" | replaceRE `<nav id="TableOfContents">` (printf `<nav id="TableOfContents" aria-label="%s">` (cond (eq .Lang "fr") "Sur cette page" "On this page")) | safeHTML }}</details>{{ end }}
-      <section class="{{ if $isRepoNote }}repo-doc-content{{ else }}single-post-content{{ end }}" aria-labelledby="single-post-title">{{- if $isRepoNote -}}{{- $projectHTML := $page.Content | string -}}{{- if not (in .RawContent "{{< repository-note") -}}{{- $projectHTML = printf "%s%s%s%s" $projectHTML (partial "repository-paper-delivery.html" (dict "page" .)) (partial "documentation-glossary.html" (dict "page" . "context" .RawContent)) (partial "project-paper-references.html" .) -}}{{- $projectHTML = partial "project-paper-shell.html" (dict "html" $projectHTML "page" .) -}}{{- end -}}{{ partial "project-paper.html" (dict "html" $projectHTML "page" .) }}{{- else if eq .Section "projects" -}}{{- /* The page header already shows the title: drop the README-style h1 that repeats it. */ -}}{{- replaceRE `(?s)^\s*<h1[^>]*>.*?</h1>` "" $page.Content 1 | safeHTML -}}{{- else -}}{{- $page.Content -}}{{- end -}}</section>
+  <div class="single-post-surface single-post-body not-prose mb-10 min-w-0">
+    <div class="single-post-prose prose prose-neutral max-w-none min-w-0 dark:prose-invert">
+      {{ if (ge (len (findRE "(?m)^## " .RawContent)) 1) }}<details class="article-contents" data-article-toc><summary>{{ if eq .Lang "fr" }}Table des matières{{ else }}Table of contents{{ end }}</summary>{{ .TableOfContents | replaceRE "<ul>" "<ol>" | replaceRE "</ul>" "</ol>" | replaceRE `<nav id="TableOfContents">` (printf `<nav id="TableOfContents" aria-label="%s">` (cond (eq .Lang "fr") "Sur cette page" "On this page")) | safeHTML }}</details>{{ end }}
+      <section class="single-post-content" aria-labelledby="single-post-title">
+        {{- if eq .Section "projects" -}}{{- /* The page header already shows the title: drop the README-style h1 that repeats it. */ -}}{{- replaceRE `(?s)^\s*<h1[^>]*>.*?</h1>` "" $page.Content 1 | safeHTML -}}
+        {{- else -}}{{- $page.Content -}}{{- end -}}
+      </section>
     </div>
   </div>
 
   {{ if eq .Section "posts" }}{{ partial "article-references.html" . }}{{ end }}
-
-  <!-- Post Tags -->
-  {{- if and $isRepoNote .Params.tags -}}
-  <footer class="article-tags mt-12 flex flex-wrap gap-2">
-    {{- range .GetTerms "tags" -}}
-    <a
-      class="rounded-full border border-black/10 bg-black/[0.04] px-2.5 py-1 text-[11px] font-medium leading-none text-black/75 no-underline backdrop-blur-sm transition-colors hover:border-black/18 hover:bg-black/[0.07] dark:border-white/15 dark:bg-white/[0.06] dark:text-white/80 dark:hover:border-white/22 dark:hover:bg-white/[0.1]"
-      href="{{- .RelPermalink -}}"
-      >{{- .Title -}}</a
-    >
-    {{- end -}}
-  </footer>
-  {{- end -}}
 
   <!-- Post Nav -->
   {{- if not site.Params.disablePostNavigation -}}<!---->
   {{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections -}}<!---->
   {{- if and (gt (len $pages) 1) (in $pages . ) -}}
   <nav
-    class="single-post-nav mt-24 flex overflow-hidden rounded-xl bg-black/[3%] text-lg leading-[1.2]! *:flex *:w-1/2 *:items-center *:p-5 *:font-medium *:no-underline dark:bg-white/[8%] [&>*:hover]:bg-black/[2%] dark:[&>*:hover]:bg-white/[3%]"
+    aria-label="{{ if eq .Lang "fr" }}Articles voisins{{ else }}Nearby articles{{ end }}" class="single-post-nav mt-24 flex overflow-hidden rounded-xl bg-black/[3%] text-lg leading-[1.2]! *:flex *:w-1/2 *:items-center *:p-5 *:font-medium *:no-underline dark:bg-white/[8%] [&>*:hover]:bg-black/[2%] dark:[&>*:hover]:bg-white/[3%]"
   >
     {{- with $pages.Next . -}}
     <a class="ltr:pr-3 rtl:pl-3" href="{{- .Permalink -}}"
@@ -138,91 +139,16 @@
   {{- end -}}<!---->
   {{- end -}}
 
-  <!-- Comments Terminal Session -->
-  {{- $hasComments := and (not (eq .Params.comments false)) (or site.Config.Services.Disqus.Shortname site.Params.graphCommentId site.Params.giscus.repo) -}}
-  {{- if $hasComments -}}
-  <section class="terminal terminal-comments mt-20!" data-terminal role="region" aria-label="{{ if eq .Lang "fr" }}Zone de commentaires et discussions{{ else }}Comments and discussion terminal{{ end }}">
-    <div class="terminal-head">
-      <div class="terminal-dots" role="group" aria-label="{{ if eq .Lang "fr" }}Contrôles de fenêtre{{ else }}Window controls{{ end }}">
-        <button type="button" class="terminal-dot close" data-terminal-close aria-label="{{ if eq .Lang "fr" }}Fermer les commentaires{{ else }}Close comments{{ end }}" title="{{ if eq .Lang "fr" }}Fermer les commentaires{{ else }}Close comments{{ end }}"></button>
-        <button type="button" class="terminal-dot minimize" data-terminal-toggle aria-label="{{ if eq .Lang "fr" }}Réduire les commentaires{{ else }}Collapse comments{{ end }}" title="{{ if eq .Lang "fr" }}Réduire les commentaires{{ else }}Collapse comments{{ end }}" aria-expanded="true"></button>
-        <button type="button" class="terminal-dot expand" data-terminal-expand aria-label="{{ if eq .Lang "fr" }}Agrandir{{ else }}Expand{{ end }}" title="{{ if eq .Lang "fr" }}Agrandir{{ else }}Expand{{ end }}"></button>
-      </div>
-      <span class="terminal-title"><span class="terminal-prompt" aria-hidden="true">~/</span>discussions · {{ if eq .Lang "fr" }}Commentaires & retours{{ else }}Comments & feedback{{ end }}</span>
-      <button type="button" class="term-comments-close-btn" data-terminal-close>{{ if eq .Lang "fr" }}Fermer{{ else }}Close{{ end }}</button>
-    </div>
-    <div class="terminal-panel" data-terminal-panel style="padding: 1.5rem 1.25rem;">
-      {{- if site.Config.Services.Disqus.Shortname -}}
-      <div class="text-black dark:text-white" id="disqus_thread"></div>
-      <script>
-        const disqusShortname = '{{- site.Config.Services.Disqus.Shortname -}}';
-        const script = document.createElement('script');
-        script.src = 'https://' + disqusShortname + '.disqus.com/embed.js';
-        script.setAttribute('data-timestamp', +new Date());
-        document.head.appendChild(script);
-      </script>
-      {{- end -}}
-
-      {{- if site.Params.graphCommentId -}}
-      <div class="text-black dark:text-white" id="graphcomment"></div>
-      <script type="text/javascript">
-        var __semio__params = {
-          graphcommentId: '{{- site.Params.graphCommentId  -}}',
-          behaviour: {},
-        };
-        function __semio__onload() {
-          __semio__gc_graphlogin(__semio__params);
-        }
-        (function () {
-          var gc = document.createElement('script');
-          gc.type = 'text/javascript';
-          gc.async = true;
-          gc.onload = __semio__onload;
-          gc.defer = true;
-          gc.src = 'https://integration.graphcomment.com/gc_graphlogin.js?' + Date.now();
-          (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(gc);
-        })();
-      </script>
-      {{- end -}}
-
-      {{- if site.Params.giscus.repo -}}
-      <div class="giscus text-black dark:text-white"></div>
-      <script
-        src="https://giscus.app/client.js"
-        data-repo="{{- site.Params.giscus.repo -}}"
-        data-repo-id="{{- site.Params.giscus.repoId -}}"
-        data-category="{{- site.Params.giscus.category -}}"
-        data-category-id="{{- site.Params.giscus.categoryId -}}"
-        data-mapping="{{- site.Params.giscus.mapping | default (print `pathname`) -}}"
-        data-strict="{{- site.Params.giscus.strict | default (print `1`) -}}"
-        data-reactions-enabled="{{- site.Params.giscus.reactionsEnabled | default (print `0`) -}}"
-        data-emit-metadata="{{- site.Params.giscus.emitMetadata | default (print `0`) -}}"
-        data-input-position="{{- site.Params.giscus.inputPosition | default (print `top`) -}}"
-        data-theme="{{- site.Params.giscus.theme | default (print `light`) -}}"
-        data-lang="{{- site.Params.giscus.lang | default (print `en`) -}}"
-        data-loading="{{- site.Params.giscus.loading | default (print `lazy`) -}}"
-        crossorigin="anonymous"
-        async
-      ></script>
-      {{- end -}}
-    </div>
-    <p class="terminal-closed-msg" data-terminal-closed hidden>
-      {{ if eq .Lang "fr" }}Commentaires masqués.{{ else }}Comments closed.{{ end }}
-      <button type="button" class="terminal-restore" data-terminal-restore>{{ if eq .Lang "fr" }}Afficher les commentaires{{ else }}Show comments{{ end }}</button>
-    </p>
-  </section>
-  {{- end -}}
-
+  {{- range $labs }}{{ with resources.Get (printf "labs/%s.js" .) | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}{{ end }}
+  {{- if $figures }}{{ with resources.Get "project.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}{{ end }}
   <!-- mermaid -->
   {{- partial "mermaid.html" . -}}
-  {{ if and (eq .Section "posts") (not $isRepoNote) }}
+  {{ if eq .Section "posts" }}
     {{ $media := resources.Get "article-media.js" | minify | fingerprint }}
     <script src="{{ $media.RelPermalink }}" integrity="{{ $media.Data.Integrity }}" defer></script>
   {{ end }}
-  {{ if not $isRepoNote }}
     {{ $toc := resources.Get "article-toc.js" | minify | fingerprint }}
     <script src="{{ $toc.RelPermalink }}" integrity="{{ $toc.Data.Integrity }}" defer></script>
-  {{ end }}
 </article>
 
 {{- end -}}

@@ -1,0 +1,527 @@
+<!doctype html><html class="not-ready lg:text-base" style=--bg:#faf8f1;--page-bg:#faf8f1 lang=en dir=ltr><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no"><title>Spec-Driven-Helper: architecture - Antoine Boucher</title><meta name=theme-color><meta name=description content="SDD Studio is a self-hosted workspace for writing software design documents, where AI and coding agents propose and people approve."><meta name=author content="Antoine Boucher"><link rel=preload as=font type=font/woff2 crossorigin href=/CV/blog/fonts/fraunces-latin.woff2><link rel=preload as=font type=font/woff2 crossorigin href=/CV/blog/fonts/open-sans-latin.woff2><link rel=preload as=style href=/CV/blog/main-notes-bundle.min.3418901360ef11602c34e1318aafae39c53db092716c399aef38385be2a9b649.css integrity="sha256-NBiQE2DvEWAsNOExiq+uOcU9sJJxbDma7zg4W+Kptkk="><link rel=stylesheet href=/CV/blog/main-notes-bundle.min.3418901360ef11602c34e1318aafae39c53db092716c399aef38385be2a9b649.css integrity="sha256-NBiQE2DvEWAsNOExiq+uOcU9sJJxbDma7zg4W+Kptkk="><link rel=stylesheet href=/CV/blog/repository-notes.min.141778834d8e61e4daf431d86abb69f26c1fd7386ca0b9477b67c76991b5ee14.css integrity="sha256-FBd4g02OYeTa9DHYartp8mwf1zhsoLlHe2fHaZG17hQ="><link rel=stylesheet href=/CV/blog/project-bundle.min.4482490214bb2ea30a97e9b499fe45357423b35472e2b749261e9b54da5d7684.css integrity="sha256-RIJJAhS7LqMKl+m0mf5FNXQjs1Ry4rdJJh6bVNpddoQ="><link rel=stylesheet href=/CV/blog/desktop-layout.min.6054d56d930c78e7e8dbc5869f6de5e330dc0a0d9c92f30d75411c00b81f6512.css><script>(function(e){e.classList.add("js");function t(){e.classList.add("page-loaded")}document.readyState==="complete"?t():addEventListener("load",t,{once:!0}),document.addEventListener("DOMContentLoaded",function(){e.classList.add("page-parsed")},{once:!0})})(document.documentElement)</script><script defer src=/CV/blog/motion.min.df7a35296d9cb7305ad3980b6124d06d025a7b281cfd5197c3801477ad67d8dd.js integrity="sha256-33o1KW2ctzBa05gLYSTQbQJaeygc/VGXw4AUd61n2N0="></script><script defer src=/CV/blog/site-webmcp.min.028878ee259bc889c7e272c6e4ebfca1bf1e62746fcefc932d571b3cb5e9f0c7.js integrity="sha256-Aoh47iWbyInH4nLG5Ov8ob8eYnRvzvyTLVcbPLXp8Mc="></script><link rel=preload as=image href=/CV/blog/theme.svg><link rel=preload as=image href=/CV/blog/github.svg><link rel=preload as=image href=/CV/blog/linkedin.svg><link rel=preload as=image href=/CV/blog/rss.svg><script defer src=/CV/blog/highlight.min.js onload=hljs.initHighlightingOnLoad()></script><link rel=icon type=image/x-icon href=/CV/favicon.ico><link rel=apple-touch-icon href=/CV/favicon.ico><meta name=generator content="Hugo 0.160.1"><meta itemprop=name content="Spec-Driven-Helper: write the design before the code"><meta itemprop=description content="SDD Studio is a self-hosted workspace for writing software design documents, where AI and coding agents propose and people approve."><meta itemprop=datePublished content="2026-12-23T12:00:00-04:00"><meta itemprop=dateModified content="2026-12-23T00:00:00-05:00"><meta itemprop=wordCount content="1109"><meta itemprop=image content="https://antoineboucher.info/CV/images/og-card.jpg"><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://antoineboucher.info/CV/blog/","name":"Antoine Boucher","position":1},{"@type":"ListItem","item":"https://antoineboucher.info/CV/blog/projects/","name":"Projects","position":2},{"@type":"ListItem","item":"https://antoineboucher.info/CV/blog/projects/notes/spec-driven-helper/","name":"Spec-Driven-Helper: write the design before the code","position":3}]}</script><script type=application/ld+json>{"@context":"https://schema.org","@id":"https://antoineboucher.info/CV/blog/projects/notes/spec-driven-helper/#article","@type":"TechArticle","about":{"@type":"SoftwareSourceCode","author":{"@id":"https://antoineboucher.info/CV/#person","@type":"Person","name":"Antoine Boucher","sameAs":["https://github.com/antoinebou12","https://www.linkedin.com/in/antoineboucher12"],"url":"https://antoineboucher.info/CV/"},"codeRepository":"https://github.com/antoinebou12/Spec-Driven-Helper","name":"Spec-Driven-Helper","url":"https://github.com/antoinebou12/Spec-Driven-Helper"},"author":{"@id":"https://antoineboucher.info/CV/#person","@type":"Person","name":"Antoine Boucher","sameAs":["https://github.com/antoinebou12","https://www.linkedin.com/in/antoineboucher12"],"url":"https://antoineboucher.info/CV/"},"dateModified":"2026-12-23T00:00:00-05:00","datePublished":"2026-12-23T12:00:00-04:00","description":"SDD Studio is a self-hosted workspace for writing software design documents, where AI and coding agents propose and people approve.","headline":"Spec-Driven-Helper: write the design before the code","image":["https://antoineboucher.info/CV/blog/projects/notes/spec-driven-helper/video.en.webp"],"inLanguage":"en","isAccessibleForFree":true,"mainEntityOfPage":{"@id":"https://antoineboucher.info/CV/blog/projects/notes/spec-driven-helper/","@type":"WebPage"},"publisher":{"@id":"https://antoineboucher.info/CV/#person","@type":"Person","name":"Antoine Boucher","sameAs":["https://github.com/antoinebou12","https://www.linkedin.com/in/antoineboucher12"],"url":"https://antoineboucher.info/CV/"},"url":"https://antoineboucher.info/CV/blog/projects/notes/spec-driven-helper/","video":{"@type":"VideoObject","contentUrl":"https://antoineboucher.info/CV/blog/projects/notes/spec-driven-helper/video.en.mp4","description":"SDD Studio is a self-hosted workspace for writing software design documents, where AI and coding agents propose and people approve.","duration":"PT0M44S","inLanguage":"en","name":"Spec-Driven-Helper","thumbnailUrl":"https://antoineboucher.info/CV/blog/projects/notes/spec-driven-helper/video.en.webp","transcript":"Decide what to build before building it Give a coding agent a two-line idea, and it will fill the gaps with guesses. SDD Studio asks the questions first, and turns the answers into a design document your team can approve. A guided interview covers 14 modules, in English or in French. An agent can read the document and propose a change, but a person decides whether it goes in. Write down who it is for, what it must do and how to test it. Give your coding agent a clear document instead of a wish. Compare two versions field by field, and settle the conflicts. The agent suggests, a person decides. It works for software, and for pizza toppings.","uploadDate":"2026-12-23T00:00:00-05:00"},"wordCount":1109,"workTranslation":[{"@id":"https://antoineboucher.info/CV/blog/fr/projects/notes/spec-driven-helper/#article","@type":"TechArticle","inLanguage":"fr","url":"https://antoineboucher.info/CV/blog/fr/projects/notes/spec-driven-helper/"}]}</script><meta property="og:url" content="https://antoineboucher.info/CV/blog/projects/notes/spec-driven-helper/"><meta property="og:site_name" content="Antoine Boucher"><meta property="og:title" content="Spec-Driven-Helper: write the design before the code"><meta property="og:description" content="SDD Studio is a self-hosted workspace for writing software design documents, where AI and coding agents propose and people approve."><meta property="og:locale" content="en"><meta property="og:type" content="article"><meta property="article:section" content="projects"><meta property="article:published_time" content="2026-12-23T12:00:00-04:00"><meta property="article:modified_time" content="2026-12-23T00:00:00-05:00"><meta property="og:image" content="https://antoineboucher.info/CV/blog/projects/notes/spec-driven-helper/video.en.webp"><meta name=twitter:card content="summary_large_image"><meta name=twitter:image content="https://antoineboucher.info/CV/blog/projects/notes/spec-driven-helper/video.en.webp"><meta name=twitter:title content="Spec-Driven-Helper: write the design before the code"><meta name=twitter:description content="SDD Studio is a self-hosted workspace for writing software design documents, where AI and coding agents propose and people approve."><link rel=alternate type=text/markdown href=https://antoineboucher.info/CV/blog/projects/notes/spec-driven-helper/index.md title="Antoine Boucher"><link rel=canonical href=https://antoineboucher.info/CV/blog/projects/notes/spec-driven-helper/><link rel=alternate hreflang=en href=https://antoineboucher.info/CV/blog/projects/notes/spec-driven-helper/><link rel=alternate hreflang=fr href=https://antoineboucher.info/CV/blog/fr/projects/notes/spec-driven-helper/><link rel=alternate hreflang=x-default href=https://antoineboucher.info/CV/blog/projects/notes/spec-driven-helper/></head><body class="blog-site bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"><div class=page-load aria-hidden=true><span></span></div><a class=site-skip-link href=#main-content>Skip to content</a><header class=site-header data-site-header><div class=site-bar><a class=site-brand href=https://antoineboucher.info/CV/blog/>Antoine Boucher</a><div id=site-nav-panel class=nav-wrapper><nav class=site-nav-main aria-label="Site sections"><a href=/CV/blog/posts/>Posts</a><a href=/CV/blog/projects/ aria-current=true>Projects</a><a href=/CV/blog/tags/conference/>Conference</a><a href=/CV/blog/recipes/>Recipes</a><a href=/CV/blog/search/>Search</a><a class=site-cv href=https://antoineboucher.info/CV/index-en.html>CV</a></nav><nav class=site-lang-switch aria-label=Language><span aria-current=true lang=en>EN</span><a href=https://antoineboucher.info/CV/blog/fr/projects/notes/spec-driven-helper/ lang=fr hreflang=fr>FR</a></nav></div><div class=site-header-tools><button type=button class=btn-dark aria-pressed=false data-theme-switch aria-label="Dark theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"/></svg></button>
+<button type=button class=btn-menu aria-label="Open menu" aria-expanded=false aria-controls=site-nav-panel data-menu-open="Open menu" data-menu-close="Close menu"><span class=site-menu-bars aria-hidden=true><i></i><i></i></span></button></div></div><script>const htmlClass=document.documentElement.classList;setTimeout(()=>{htmlClass.remove("not-ready")},10);const btnMenu=document.querySelector(".btn-menu"),navPanel=document.getElementById("site-nav-panel");if(btnMenu){const s=btnMenu.dataset.menuOpen,o=btnMenu.dataset.menuClose,e=e=>{e?htmlClass.add("open"):htmlClass.remove("open"),btnMenu.setAttribute("aria-expanded",e?"true":"false"),btnMenu.setAttribute("aria-label",e?o:s),navPanel&&(navPanel.inert=!e&&!window.matchMedia("(min-width: 1024px)").matches),document.querySelector("main")?.toggleAttribute("inert",e),document.querySelector("footer")?.toggleAttribute("inert",e)};btnMenu.addEventListener("click",()=>{e(!htmlClass.contains("open"))}),document.addEventListener("keydown",t=>{if(t.key==="Escape"&&htmlClass.contains("open")&&(e(!1),btnMenu.focus()),t.key==="Tab"&&htmlClass.contains("open")){const e=[...document.querySelectorAll(".site-header a[href], .site-header button:not([disabled])")].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden"&&!e.closest("[inert]")),n=e[0],s=e[e.length-1];t.shiftKey&&document.activeElement===n?(t.preventDefault(),s?.focus()):!t.shiftKey&&document.activeElement===s&&(t.preventDefault(),n?.focus())}}),navPanel&&navPanel.addEventListener("click",t=>{if(t.target===navPanel){e(!1),btnMenu.focus();return}t.target.closest("a")&&e(!1)});const t=window.matchMedia("(min-width: 1024px)"),n=()=>{e(!1)};n(t),typeof t.addEventListener=="function"?t.addEventListener("change",n):typeof t.addListener=="function"&&t.addListener(n)}const metaTheme=document.querySelector('meta[name="theme-color"]'),lightBg="#faf8f1".replace(/"/g,""),themeSwitches=document.querySelectorAll("[data-theme-switch]"),setDark=e=>{metaTheme.setAttribute("content",e?"rgb(0 0 0 / 85%)":lightBg),htmlClass[e?"add":"remove"]("dark"),localStorage.setItem("dark",e),themeSwitches.forEach(t=>t.setAttribute("aria-pressed",String(e)))},darkScheme=window.matchMedia("(prefers-color-scheme: dark)");if(htmlClass.contains("dark"))setDark(!0);else{const e=localStorage.getItem("dark");setDark(e?e==="true":darkScheme.matches)}darkScheme.addEventListener("change",e=>{setDark(e.matches)}),themeSwitches.forEach(e=>{e.addEventListener("click",()=>{setDark(localStorage.getItem("dark")!=="true")})})</script></header><main id=main-content tabindex=-1 class="site-main prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) pt-14 pb-16"><article class="proj proj--docs" data-repo-shell><nav class=proj-back aria-label=Breadcrumb><a href=/CV/blog/projects/>All projects</a></nav><header class=proj-head><div class=proj-title><span class=proj-icon aria-hidden=true><svg viewBox="0 0 64 64"><path d="M12 8h30l10 10v38H12zM42 8v10h10"/><path d="M28 22h16M28 34h16M28 46h16"/><path class="a" d="M18 21l2 3 4-6M18 33l2 3 4-6"/><path class="f" d="M18 43h6v6h-6z"/></svg></span><h1 id=single-post-title>Spec-Driven-Helper</h1></div><p class=proj-lede>SDD Studio is a self-hosted workspace for writing software design documents, where AI and coding agents propose and people approve.</p><p class=proj-actions><a class=proj-btn href=https://github.com/antoinebou12/Spec-Driven-Helper>Code on GitHub</a></p><section class=proj-card aria-label="The repository at a glance"><p class="proj-state is-active">In development, last updated in November 2026.</p><dl><div><dt>Age</dt><dd>1 month</dd></div><div><dt>Commits</dt><dd><a href=https://github.com/antoinebou12/Spec-Driven-Helper/commits>2</a></dd></div><div><dt>Contributors</dt><dd><a href=https://github.com/antoinebou12/Spec-Driven-Helper/graphs/contributors>1</a></dd></div><div><dt>License</dt><dd>MIT</dd></div></dl><div class=proj-langs><div class=proj-langbar aria-hidden=true><i style=flex:95;background:#3178c6></i><i style=flex:4;background:#639></i></div><ul><li><i style=background:#3178c6 aria-hidden=true></i>TypeScript 95%</li><li><i style=background:#639 aria-hidden=true></i>CSS 4%</li></ul></div></section></header><figure class=proj-video><video controls playsinline preload=none width=1280 height=720 poster=/CV/blog/projects/notes/spec-driven-helper/video.en.webp aria-label="Project video">
+<source src=/CV/blog/projects/notes/spec-driven-helper/video.en.mp4 type=video/mp4><track kind=captions src=/CV/blog/projects/notes/spec-driven-helper/video.en.vtt srclang=en label=English></video></figure><details class="podcast-player not-prose"><summary>Listen <span>1 min 30, synthetic voices</span></summary><p class=podcast-player__title>The interview before the code</p><audio class=podcast-player__audio controls preload=none src=/CV/blog/projects/notes/spec-driven-helper/podcast.en.mp3><a href=/CV/blog/projects/notes/spec-driven-helper/podcast.en.mp3>Download the audio</a></audio><div class=podcast-player__tools><button type=button class=podcast-player__speed data-podcast-speed aria-label="Playback speed" hidden>1×</button>
+<a class=podcast-player__download href=/CV/blog/projects/notes/spec-driven-helper/podcast.en.mp3 download>Download MP3</a>
+<span class=podcast-player__meta>Script written with AI.</span></div><details class=podcast-player__transcript><summary>Transcript</summary><p><strong>Ava:</strong> Give a coding agent a two-line idea, and it will happily build something. It'll just fill in the blanks by guessing.</p><p><strong>Andrew:</strong> I've worked with people like that.</p><p><strong>Ava:</strong> The cure is to write down the design first. Who uses the system, what it has to do, what was decided, how you'll test it. The trouble is, starting from a blank page is hard.</p><p><strong>Andrew:</strong> So nobody writes it.</p><p><strong>Ava:</strong> Antoine's project turns it into an interview. The application is called SDD Studio, for software design document. It has 14 modules, in English or French, and the questions change with the kind of project.</p><p><strong>Andrew:</strong> Like a building inspector who swaps checklists.</p><p><strong>Ava:</strong> That's the idea. At the end you have a document you can hand to your team, and to their agents.</p><p><strong>Andrew:</strong> Wait, the agents can read it? Can they change it?</p><p><strong>Ava:</strong> They can suggest. An agent connects, reads a section, and sends a proposal. The proposal waits until a person opens it, sees the changes and accepts them. Only then does the document move to a new revision.</p><p><strong>Andrew:</strong> And if two people edit the same thing?</p><p><strong>Ava:</strong> It compares both versions with the one they started from, field by field. If both changed the same field differently, it keeps the current text and reports a conflict.</p><p><strong>Andrew:</strong> Can I keep everything on my own machine?</p><p><strong>Ava:</strong> You host it yourself, and you can mark a project local only, which blocks the cloud AI services. It's early, version 0.1. The page follows one proposal from the agent to the reviewer.</p></details></details><script defer src=/CV/blog/podcast-player.min.886e59367e54ba2feaa721707dc124c6b753cf425c516bb481f1b3ba0d3c3bc8.js integrity="sha256-iG5ZNn5Uui/qpyFwfcEkxrdTz0JcUWu0gfGzug08O8g="></script><nav class=proj-toc aria-label="On this page"><ul><li><a href=#why-it-exists>Why it exists</a></li><li><a href=#who-does-what>Who does what</a></li><li><a href=#what-it-does>What it does</a></li><li><a href=#an-agent-suggests-a-person-decides>An agent suggests, a person decides</a></li><li><a href=#how-it-is-put-together>How it is put together</a></li><li><a href=#merging-two-peoples-changes>Merging two people&rsquo;s changes</a></li><li><a href=#guarding-the-ai-budget>Guarding the AI budget</a></li><li><a href=#run-it>Run it</a></li><li><a href=#what-it-needs-and-what-to-watch>What it needs, and what to watch</a></li><li><a href=#limits>Limits</a></li></ul></nav><div class=proj-prose><h2 id=why-it-exists>Why it exists</h2><p>A coding agent builds what it is told. If the telling is a two-line idea, it fills the gaps with guesses. A software design document (SDD) writes those answers down first: who uses the system, what it must do, which decisions were taken and how to test them.</p><p>Writing one from a blank page is hard. The application in this repository, SDD Studio, turns it into a guided interview of 14 modules, in English or French, like a building inspector&rsquo;s checklist that changes with the kind of building. The result can be handed to a team and to their agents.</p><p><figure class=article-figure><img src=/CV/blog/projects/notes/spec-driven-helper/images/sign-in_hu_fa4dd1fc10c81f70.webp srcset="/CV/blog/projects/notes/spec-driven-helper/images/sign-in_hu_c4c39487e0d11cb5.webp 480w, /CV/blog/projects/notes/spec-driven-helper/images/sign-in_hu_71ae6f3a5b6f7b0e.webp 800w, /CV/blog/projects/notes/spec-driven-helper/images/sign-in_hu_fa4dd1fc10c81f70.webp 1200w, /CV/blog/projects/notes/spec-driven-helper/images/sign-in_hu_fa4dd1fc10c81f70.webp 1200w" sizes="(max-width: 840px) calc(100vw - 48px), 800px" width=1200 height=750 alt="SDD Studio sign-in page, with a short summary of the workflow on the left" loading=lazy decoding=async data-full=/CV/blog/projects/notes/spec-driven-helper/images/sign-in.webp><figcaption>The way in.</figcaption></figure></p><h2 id=who-does-what>Who does what</h2><figure class=uml style=--w:392px><div class=uml-view tabindex=0 role=img aria-label="Three roles. There are five account roles in all: Owner, Admin, Editor, Reviewer and Viewer."><svg width="392" height="488" aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 392 488"><g lengthAdjust="spacing"><g class="cluster"><rect x="137.07" y="7" width="241.11" height="467" fill="none" style="stroke:#b0c2d3;stroke-width:1" rx="5" ry="5"/><text x="216.127" y="21.067" fill="#000" font-size="13" textLength="82.996" font-weight="700">SDD Studio</text></g><g class="entity"><ellipse cx="257.617" cy="135.002" rx="81.587" ry="22.482" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="196.575" y="134.365" fill="#000" font-size="13" textLength="122.084">Answer the guided</text><text x="227.504" y="149.498" fill="#000" font-size="13" textLength="60.227">interview</text></g><g class="entity"><ellipse cx="257.617" cy="59.003" rx="80.117" ry="18.423" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="190.418" y="63.07" fill="#000" font-size="13" textLength="134.399">Ask AI for a proposal</text></g><g class="entity"><ellipse cx="257.619" cy="282.999" rx="70.539" ry="22.789" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="205.971" y="281.88" fill="#000" font-size="13" textLength="103.295">Accept or reject</text><text x="226.179" y="297.013" fill="#000" font-size="13" textLength="62.88">proposals</text></g><g class="entity"><ellipse cx="257.616" cy="208.999" rx="71.546" ry="16.709" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="200.456" y="213.066" fill="#000" font-size="13" textLength="114.321">Freeze a baseline</text></g><g class="entity"><ellipse cx="257.624" cy="434.001" rx="104.554" ry="24.221" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="185.206" y="430.757" fill="#000" font-size="13" textLength="144.834">Read the specification</text><text x="187.691" y="445.889" fill="#000" font-size="13" textLength="139.864">and propose changes</text></g><g class="entity"><ellipse cx="257.616" cy="358.001" rx="72.406" ry="16.881" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="199.427" y="362.068" fill="#000" font-size="13" textLength="116.378">Move board cards</text></g><g class="entity"><ellipse cx="49.537" cy="67.93" rx="8" ry="8" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><path d="M49.537 75.93v27m-13-19h26m-13 19-13 15m13-15 13 15" style="stroke:#006a62;stroke-width:.5" fill="none"/><text x="30.3" y="131.497" fill="#000" font-size="13" textLength="38.473">Editor</text></g><g class="entity"><ellipse cx="49.535" cy="226.93" rx="8" ry="8" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><path d="M49.535 234.93v27m-13-19h26m-13 19-13 15m13-15 13 15" style="stroke:#006a62;stroke-width:.5" fill="none"/><text x="19.38" y="290.497" fill="#000" font-size="13" textLength="60.309">Reviewer</text></g><g class="entity"><ellipse cx="49.535" cy="356.93" rx="8" ry="8" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><path d="M49.535 364.93v27m-13-19h26m-13 19-13 15m13-15 13 15" style="stroke:#006a62;stroke-width:.5" fill="none"/><text x="6" y="420.497" fill="#000" font-size="13" textLength="87.071">Coding agent</text></g><g class="link"><path d="M69.19 100.44c26.85 4.95 72.873 13.433 114.873 21.183" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="188.98,122.53,180.855,116.963,184.063,121.623,179.404,124.83,188.98,122.53" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M69.19 93.56C97.13 88.41 146.233 79.357 189.133 71.447" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="194.05,70.54,184.474,68.238,189.133,71.447,185.924,76.106,194.05,70.54" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M80.06 259.87C109.11 263.67 149.472 268.96 186.912 273.87" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="191.87,274.52,183.467,269.384,186.912,273.87,182.426,277.316,191.87,274.52" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M80.06 249.27c32.61-7.44 80.845-18.438 120.315-27.438" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="205.25,220.72,195.586,218.821,200.375,221.832,197.364,226.621,205.25,220.72" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M93.49 396C119.2 401.99 147.73 408.635 177.6 415.595" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="182.47,416.73,174.613,410.792,177.6,415.595,172.797,418.583,182.47,416.73" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M93.49 380.16C122.63 376.21 156.666 371.584 189.216 367.154" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="194.17,366.48,184.713,363.73,189.216,367.154,185.792,371.657,194.17,366.48" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g></g></svg></div><figcaption>Three roles. There are five account roles in all: Owner, Admin, Editor, Reviewer and Viewer.</figcaption></figure><h2 id=what-it-does>What it does</h2><div class=post-table-scroll><table><thead><tr><th>Area</th><th>In practice</th></tr></thead><tbody><tr><td data-label=Area>Interview</td><td data-label="In practice">Questions adapt to the project type and technology stack</td></tr><tr><td data-label=Area>Traceability</td><td data-label="In practice">Requirements, use cases, decisions and tests link together (<code>REQ-001</code>, <code>UC-001</code>, &mldr;)</td></tr><tr><td data-label=Area>AI help</td><td data-label="In practice">OpenAI, Anthropic, NVIDIA NIM, Claude Agent or local Ollama suggest changes as proposals</td></tr><tr><td data-label=Area>Baselines</td><td data-label="In practice">Frozen snapshots of a reviewed specification</td></tr><tr><td data-label=Area>Delivery</td><td data-label="In practice">Exports, an implementation board, Git publishing through pull requests</td></tr><tr><td data-label=Area>Agents</td><td data-label="In practice">An MCP server with tools to read, propose changes and move cards</td></tr></tbody></table></div><h2 id=an-agent-suggests-a-person-decides>An agent suggests, a person decides</h2><figure class=seq style=--n:4 data-seq><figcaption>A change proposed by a coding agent</figcaption><div class=seq-actors aria-hidden=true><span>Agent</span><span>SDD Studio</span><span>Database</span><span>Reviewer</span></div><ol class=seq-steps><li class=right style=--at:1;--span:2><span class=seq-who>Agent to SDD Studio</span>
+<span class=seq-text>Connects with a project token</span></li><li class=right style=--at:1;--span:2><span class=seq-who>Agent to SDD Studio</span>
+<span class=seq-text><code>get_section</code></span></li><li class="left reply" style=--at:1;--span:2><span class=seq-who>SDD Studio to Agent</span>
+<span class=seq-text>Current text and revision</span></li><li class=right style=--at:1;--span:2><span class=seq-who>Agent to SDD Studio</span>
+<span class=seq-text><code>propose_change</code></span></li><li class=right style=--at:2;--span:2><span class=seq-who>SDD Studio to Database</span>
+<span class=seq-text>Stores a pending proposal</span></li><li class="left reply" style=--at:1;--span:2><span class=seq-who>SDD Studio to Agent</span>
+<span class=seq-text>Proposal recorded</span></li><li class=left style=--at:2;--span:3><span class=seq-who>Reviewer to SDD Studio</span>
+<span class=seq-text>Opens the proposal</span></li><li class="right reply" style=--at:2;--span:3><span class=seq-who>SDD Studio to Reviewer</span>
+<span class=seq-text>Changes and conflicts</span></li><li class=left style=--at:2;--span:3><span class=seq-who>Reviewer to SDD Studio</span>
+<span class=seq-text>Accepts</span></li><li class=right style=--at:2;--span:2><span class=seq-who>SDD Studio to Database</span>
+<span class=seq-text>Merges into a new revision</span></li></ol></figure><p>This is the project&rsquo;s main rule. Specifications change only through revision-checked writes, and imports, AI runs and agents produce proposals.</p><h2 id=how-it-is-put-together>How it is put together</h2><figure class=uml style=--w:504px><div class=uml-view tabindex=0 role=img aria-label="The API is the part that changes specifications; the worker runs the slow AI jobs."><svg width="504" height="280" aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 504 280"><g lengthAdjust="spacing"><g class="entity"><rect x="7" y="7" width="97.707" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="84.707" y="12" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="82.707" y="14" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="82.707" y="18" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="22" y="39.067" fill="#000" font-size="13" textLength="57.707">Web app</text><text x="22" y="54.2" fill="#000" font-size="13" textLength="37.242">React</text></g><g class="entity"><ellipse cx="55.855" cy="111.07" rx="8" ry="8" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><path d="M55.855 119.07v27m-13-19h26m-13 19-13 15m13-15 13 15" style="stroke:#006a62;stroke-width:.5" fill="none"/><text x="12.32" y="174.637" fill="#000" font-size="13" textLength="87.071">Coding agent</text></g><g class="entity"><rect x="164.71" y="58" width="121.421" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="266.131" y="63" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="264.131" y="65" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="264.131" y="69" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="179.71" y="90.067" fill="#000" font-size="13" textLength="81.421">API and MCP</text><text x="179.71" y="105.2" fill="#000" font-size="13" textLength="43.196">Fastify</text></g><g class="entity"><rect x="165.22" y="153" width="120.387" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="265.607" y="158" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="263.607" y="160" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="263.607" y="164" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="180.22" y="185.067" fill="#000" font-size="13" textLength="47.023">Worker</text><text x="180.22" y="200.2" fill="#000" font-size="13" textLength="80.387">durable jobs</text></g><g class="entity"><path d="M369.31 111.5c0-10 47.492-10 47.492-10s47.493.0 47.493 10v39.266c0 10-47.493 10-47.493 10s-47.492.0-47.492-10V111.5" style="stroke:#006a62;stroke-width:.5" fill="#FFF"/><path d="M369.31 111.5c0 10 47.492 10 47.492 10s47.493.0 47.493-10" style="stroke:#006a62;stroke-width:.5" fill="none"/><text x="379.31" y="137.567" fill="#000" font-size="13" textLength="74.985">PostgreSQL</text><text x="379.31" y="152.7" fill="#000" font-size="13" textLength="57.738">pgvector</text></g><g class="entity"><path d="M354.29 205.869C356.948 198.416 362.119 199.102 366.808 203.772 370.573 196.669 377.427 195.674 381.35 203.62 385.212 197.433 389.27 196.823 393.871 202.864 396.293 197.725 400.259 196.523 404.652 200.544 408.763 194.787 413.522 195.5 417.442 200.765 420.739 194.788 427.036 193.88 430.198 200.898 434.714 194.856 438.732 195.331 442.394 201.735 447.857 196.448 452.231 196.685 455.115 204.281 458.685 198.713 464.567 197.313 468.396 204 472.211 198.104 476.757 198.072 480.156 204.399 485.601 207.151 486.904 210.883 481.852 215.272 487.521 217.705 487.776 221.993 483.912 226.219 489.271 230.532 488.829 236.642 481.7 238.75 486.228 242.651 485.475 246.612 480.178 249.064 478.5 255.352 472.995 257.008 468.374 252.193 465.007 258.83 458.823 258.483 454.932 252.763 452.56 258.395 447.953 259.131 443.714 254.883 441.481 262.959 434.558 263.056 429.577 257.795 426.146 263.475 422.397 263.908 418.006 258.827 413.621 265.484 408.226 264.651 405.01 257.709 399.584 262.966 394.351 261.14 393.033 253.802 387.855 260.032 383.94 259.262 380.596 252.1 376.139 256.972 372.172 258.41 368.087 251.698 361.99 257.79 357.865 256.588 354.289 249.131 348.304 245.565 348.515 241.638 353.491 237.331 348.709 235.686 347.326 231.284 351.976 228.093 346.929 223.874 348.147 219.67 353.169 216.486 348.279 212.22 349.184 209.081 354.29 205.869" style="stroke:#4e6070;stroke-width:.5" fill="#F0F5FA"/><text x="361.13" y="223.067" fill="#000" font-size="13" textLength="78.083">AI providers</text><text x="361.13" y="238.2" fill="#000" font-size="13" textLength="111.351">incl. local Ollama</text></g><g class="entity"><path d="M381.92 29.922C385.115 25.111 390.935 24.999 393.774 30.338 396.172 24.262 402.401 21.557 406.874 28.201 409.077 21.831 414.631 20.696 418.511 26.613c3.952-4.604 8.202-4.459 10.478 1.641C433.73 21.818 440.024 23.77 442.716 30.405 445.544 25.284 450.757 24.001 454.24 29.708 464.212 29.902 466.922 37.257 462.206 45.069 465.997 53.437 462.837 60.38 452.951 60.593 450.828 66.917 446.197 67.314 441.918 62.786 439.724 70.206 434.124 69.948 429.301 65.608 426.78 71.893 422.852 71.735 418.137 68.069 413.721 74.418 407.896 73.065 405.326 66.27 400.595 72.037 395.065 69.389 393.078 63.408 387.505 67.254 383.361 66.637 381.997 59.254 374.331 57.268 372.83 52.465 377.224 46.101 371.946 39.557 374.024 32.643 381.92 29.922" style="stroke:#4e6070;stroke-width:.5" fill="#F0F5FA"/><text x="387.93" y="48.637" fill="#000" font-size="13" textLength="57.751">Git hosts</text></g><g class="link"><path d="M104.87 51.75c18.57 5.65 35.237 10.723 54.807 16.683" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="164.46,69.89,157.016,63.441,159.677,68.433,154.685,71.094,164.46,69.89" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M99.57 126.88c19.68-6.11 38.605-11.977 60.045-18.637" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="164.39,106.76,154.609,105.61,159.615,108.243,156.982,113.25,164.39,106.76" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M286.6 101.8c26.64 6.05 52.634 11.953 77.514 17.603" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="368.99,120.51,361.099,114.616,364.114,119.403,359.328,122.418,368.99,120.51" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M286.08 166.76C312.86 159.4 339.168 152.172 364.228 145.302" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="369.05,143.98,359.313,142.502,364.228,145.302,361.428,150.217,369.05,143.98" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M286.08 196.68C305.05 200.99 321.334 204.695 340.974 209.145" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="345.85,210.25,337.956,204.36,340.974,209.145,336.189,212.162,345.85,210.25" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M286.6 74.15C314.54 67.66 342.259 61.221 367.719 55.311" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="372.59,54.18,362.919,52.319,367.719,55.311,364.728,60.111,372.59,54.18" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g></g></svg></div><figcaption>The API is the part that changes specifications; the worker runs the slow AI jobs.</figcaption></figure><p>The domain rules live in <code>packages/shared</code> and do no input or output, so the browser and the server run the same code. Two more optional services run apart: an agent runner for Claude Agent sessions in a throw-away workspace, and a PDF publisher with no network access while it renders.</p><h2 id=merging-two-peoples-changes>Merging two people&rsquo;s changes</h2><p>Suppose a file in Git was edited while someone else edited the same specification in the browser. A three-way merge compares both with the version they started from, field by field.</p><div class=walk data-walk><div class=walk-code tabindex=0 role=region aria-label=packages/shared/src/domain.ts><p class=walk-file><a href=https://github.com/antoinebou12/Spec-Driven-Helper/blob/abff462a7926e0ead1ddaa83ba40bdd62ade030d/packages/shared/src/domain.ts#L574-L600>packages/shared/src/domain.ts</a></p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-typescript data-lang=typescript><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>all</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>Set</span>([...<span style=color:#a6e22e>b</span>.<span style=color:#a6e22e>keys</span>(), ...<span style=color:#a6e22e>l</span>.<span style=color:#a6e22e>keys</span>(), ...<span style=color:#a6e22e>r</span>.<span style=color:#a6e22e>keys</span>()]);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>for</span> (<span style=color:#66d9ef>const</span> <span style=color:#a6e22e>path</span> <span style=color:#66d9ef>of</span> <span style=color:#a6e22e>all</span>) {
+</span></span><span style=display:flex><span>  <span style=color:#66d9ef>const</span> [<span style=color:#a6e22e>bv</span>, <span style=color:#a6e22e>lv</span>, <span style=color:#a6e22e>rv</span>] <span style=color:#f92672>=</span> [<span style=color:#a6e22e>b</span>.<span style=color:#66d9ef>get</span>(<span style=color:#a6e22e>path</span>), <span style=color:#a6e22e>l</span>.<span style=color:#66d9ef>get</span>(<span style=color:#a6e22e>path</span>), <span style=color:#a6e22e>r</span>.<span style=color:#66d9ef>get</span>(<span style=color:#a6e22e>path</span>)].<span style=color:#a6e22e>map</span>((<span style=color:#a6e22e>v</span>) <span style=color:#f92672>=&gt;</span> <span style=color:#a6e22e>comparable</span>(<span style=color:#a6e22e>path</span>, <span style=color:#a6e22e>v</span>));
+</span></span><span style=display:flex><span>  <span style=color:#66d9ef>if</span> (<span style=color:#a6e22e>rv</span> <span style=color:#f92672>===</span> <span style=color:#a6e22e>bv</span> <span style=color:#f92672>||</span> <span style=color:#a6e22e>rv</span> <span style=color:#f92672>===</span> <span style=color:#a6e22e>lv</span>) <span style=color:#66d9ef>continue</span>; <span style=color:#75715e>// remote unchanged, or both made the same change
+</span></span></span><span style=display:flex><span>  <span style=color:#66d9ef>if</span> (<span style=color:#a6e22e>lv</span> <span style=color:#f92672>!==</span> <span style=color:#a6e22e>bv</span>) {
+</span></span><span style=display:flex><span>    <span style=color:#a6e22e>conflicts</span>.<span style=color:#a6e22e>push</span>({ <span style=color:#a6e22e>path</span>, <span style=color:#a6e22e>base</span>: <span style=color:#66d9ef>b.get</span>(<span style=color:#a6e22e>path</span>), <span style=color:#a6e22e>current</span>: <span style=color:#66d9ef>l.get</span>(<span style=color:#a6e22e>path</span>), <span style=color:#a6e22e>yours</span>: <span style=color:#66d9ef>r.get</span>(<span style=color:#a6e22e>path</span>) });
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>continue</span>;
+</span></span><span style=display:flex><span>  }
+</span></span><span style=display:flex><span>  <span style=color:#66d9ef>const</span> <span style=color:#a6e22e>value</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>structuredClone</span>(<span style=color:#a6e22e>r</span>.<span style=color:#66d9ef>get</span>(<span style=color:#a6e22e>path</span>));
+</span></span><span style=display:flex><span>  <span style=color:#66d9ef>const</span> <span style=color:#a6e22e>parts</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>path</span>.<span style=color:#a6e22e>split</span>(<span style=color:#e6db74>&#39;.&#39;</span>);
+</span></span><span style=display:flex><span>  <span style=color:#66d9ef>if</span> (<span style=color:#a6e22e>parts</span>[<span style=color:#ae81ff>0</span>] <span style=color:#f92672>===</span> <span style=color:#e6db74>&#39;sections&#39;</span>) {
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>const</span> <span style=color:#a6e22e>s</span> <span style=color:#f92672>=</span> <span style=color:#a6e22e>sectionPatch</span>(<span style=color:#a6e22e>parts</span>[<span style=color:#ae81ff>1</span>]);
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>if</span> (<span style=color:#a6e22e>parts</span>[<span style=color:#ae81ff>2</span>] <span style=color:#f92672>===</span> <span style=color:#e6db74>&#39;answers&#39;</span>) {
+</span></span><span style=display:flex><span>      <span style=color:#75715e>// Removing an answer is not representable as a merge patch; keep local (conservative).
+</span></span></span><span style=display:flex><span>      <span style=color:#66d9ef>if</span> (<span style=color:#a6e22e>value</span> <span style=color:#f92672>!==</span> <span style=color:#66d9ef>undefined</span>) (<span style=color:#a6e22e>s</span>.<span style=color:#a6e22e>answers</span> <span style=color:#f92672>??=</span> {})[<span style=color:#a6e22e>parts</span>.<span style=color:#a6e22e>slice</span>(<span style=color:#ae81ff>3</span>).<span style=color:#a6e22e>join</span>(<span style=color:#e6db74>&#39;.&#39;</span>)] <span style=color:#f92672>=</span> <span style=color:#a6e22e>value</span> <span style=color:#66d9ef>as</span> <span style=color:#66d9ef>any</span>;
+</span></span><span style=display:flex><span>    } <span style=color:#66d9ef>else</span> (<span style=color:#a6e22e>s</span> <span style=color:#66d9ef>as</span> <span style=color:#66d9ef>any</span>)[<span style=color:#a6e22e>parts</span>[<span style=color:#ae81ff>2</span>]] <span style=color:#f92672>=</span> <span style=color:#a6e22e>value</span>;
+</span></span><span style=display:flex><span>  } <span style=color:#66d9ef>else</span> <span style=color:#66d9ef>if</span> (<span style=color:#a6e22e>parts</span>[<span style=color:#ae81ff>0</span>] <span style=color:#f92672>===</span> <span style=color:#e6db74>&#39;items&#39;</span>) {
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>if</span> (<span style=color:#a6e22e>value</span> <span style=color:#f92672>===</span> <span style=color:#66d9ef>undefined</span>) (<span style=color:#a6e22e>patch</span>.<span style=color:#a6e22e>removeItems</span> <span style=color:#f92672>??=</span> []).<span style=color:#a6e22e>push</span>(<span style=color:#a6e22e>parts</span>.<span style=color:#a6e22e>slice</span>(<span style=color:#ae81ff>1</span>).<span style=color:#a6e22e>join</span>(<span style=color:#e6db74>&#39;.&#39;</span>));
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>else</span> (<span style=color:#a6e22e>patch</span>.<span style=color:#a6e22e>items</span> <span style=color:#f92672>??=</span> []).<span style=color:#a6e22e>push</span>(<span style=color:#a6e22e>value</span> <span style=color:#66d9ef>as</span> <span style=color:#a6e22e>Item</span>);
+</span></span><span style=display:flex><span>  } <span style=color:#66d9ef>else</span> <span style=color:#66d9ef>if</span> (<span style=color:#a6e22e>parts</span>[<span style=color:#ae81ff>0</span>] <span style=color:#f92672>===</span> <span style=color:#e6db74>&#39;links&#39;</span>) {
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>if</span> (<span style=color:#a6e22e>value</span> <span style=color:#f92672>===</span> <span style=color:#66d9ef>undefined</span>) (<span style=color:#a6e22e>patch</span>.<span style=color:#a6e22e>removeLinks</span> <span style=color:#f92672>??=</span> []).<span style=color:#a6e22e>push</span>(<span style=color:#a6e22e>parts</span>.<span style=color:#a6e22e>slice</span>(<span style=color:#ae81ff>1</span>).<span style=color:#a6e22e>join</span>(<span style=color:#e6db74>&#39;.&#39;</span>));
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>else</span> (<span style=color:#a6e22e>patch</span>.<span style=color:#a6e22e>links</span> <span style=color:#f92672>??=</span> []).<span style=color:#a6e22e>push</span>(<span style=color:#a6e22e>value</span> <span style=color:#66d9ef>as</span> <span style=color:#a6e22e>Link</span>);
+</span></span><span style=display:flex><span>  } <span style=color:#66d9ef>else</span> <span style=color:#66d9ef>if</span> (<span style=color:#a6e22e>parts</span>[<span style=color:#ae81ff>0</span>] <span style=color:#f92672>===</span> <span style=color:#e6db74>&#39;customQuestions&#39;</span>) {
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>if</span> (<span style=color:#a6e22e>value</span> <span style=color:#f92672>===</span> <span style=color:#66d9ef>undefined</span>) (<span style=color:#a6e22e>patch</span>.<span style=color:#a6e22e>removeCustomQuestions</span> <span style=color:#f92672>??=</span> []).<span style=color:#a6e22e>push</span>(<span style=color:#a6e22e>parts</span>.<span style=color:#a6e22e>slice</span>(<span style=color:#ae81ff>1</span>).<span style=color:#a6e22e>join</span>(<span style=color:#e6db74>&#39;.&#39;</span>));
+</span></span><span style=display:flex><span>    <span style=color:#66d9ef>else</span> (<span style=color:#a6e22e>patch</span>.<span style=color:#a6e22e>customQuestions</span> <span style=color:#f92672>??=</span> []).<span style=color:#a6e22e>push</span>(<span style=color:#a6e22e>value</span> <span style=color:#66d9ef>as</span> <span style=color:#66d9ef>any</span>);
+</span></span><span style=display:flex><span>  } <span style=color:#66d9ef>else</span> (<span style=color:#a6e22e>patch</span> <span style=color:#66d9ef>as</span> <span style=color:#66d9ef>any</span>)[<span style=color:#a6e22e>path</span>] <span style=color:#f92672>=</span> <span style=color:#a6e22e>value</span>;
+</span></span><span style=display:flex><span>}</span></span></code></pre></div></div><ol class=walk-notes><li data-from=1 data-to=1><button type=button>Line 1</button> Every field that exists in any of the three versions.</li><li data-from=3 data-to=4><button type=button>Lines 3 to 4</button> If the incoming side did not change it, or both made the same change, there is nothing to do.</li><li data-from=5 data-to=8><button type=button>Lines 5 to 8</button> Both changed it differently: keep the local value and report a conflict.</li><li data-from=9 data-to=11><button type=button>Lines 9 to 11</button> Otherwise take the incoming value.</li><li data-from=12 data-to=16><button type=button>Lines 12 to 16</button> Answers are merged one by one; a removed answer stays, to be safe.</li><li data-from=17 data-to=26><button type=button>Lines 17 to 26</button> Lists of items, links and custom questions record additions and removals separately.</li></ol></div><h2 id=guarding-the-ai-budget>Guarding the AI budget</h2><p>Before an AI run is queued, the server checks the rules.</p><div class=walk data-walk><div class=walk-code tabindex=0 role=region aria-label=apps/api/src/ai.ts><p class=walk-file><a href=https://github.com/antoinebou12/Spec-Driven-Helper/blob/abff462a7926e0ead1ddaa83ba40bdd62ade030d/apps/api/src/ai.ts#L58-L71>apps/api/src/ai.ts</a></p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-typescript data-lang=typescript><span style=display:flex><span><span style=color:#66d9ef>await</span> <span style=color:#a6e22e>requireFeature</span>(<span style=color:#e6db74>&#39;ai&#39;</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>if</span> (<span style=color:#a6e22e>b</span>.<span style=color:#a6e22e>provider</span> <span style=color:#f92672>===</span> <span style=color:#e6db74>&#39;claude-agent&#39;</span>) <span style=color:#66d9ef>await</span> <span style=color:#a6e22e>requireFeature</span>(<span style=color:#e6db74>&#39;agentRunner&#39;</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>if</span> (<span style=color:#a6e22e>p</span>.<span style=color:#a6e22e>spec</span>.<span style=color:#a6e22e>localOnly</span> <span style=color:#f92672>&amp;&amp;</span> <span style=color:#a6e22e>b</span>.<span style=color:#a6e22e>provider</span> <span style=color:#f92672>!==</span> <span style=color:#e6db74>&#39;ollama&#39;</span>) <span style=color:#66d9ef>throw</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>HttpError</span>(<span style=color:#ae81ff>403</span>, <span style=color:#e6db74>&#39;This project permits local Ollama only&#39;</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>since</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>new</span> Date(Date.<span style=color:#a6e22e>now</span>() <span style=color:#f92672>-</span> <span style=color:#ae81ff>86400000</span>).<span style=color:#a6e22e>toISOString</span>();
+</span></span><span style=display:flex><span><span style=color:#75715e>// Conversation turns (kind &#34;chat&#34;) count toward the token budget only.
+</span></span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>used</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>await</span> <span style=color:#a6e22e>db</span>.<span style=color:#a6e22e>collection</span>(<span style=color:#e6db74>&#39;jobs&#39;</span>).<span style=color:#a6e22e>countDocuments</span>({ <span style=color:#a6e22e>projectId</span>: <span style=color:#66d9ef>p.id</span>, <span style=color:#a6e22e>createdAt</span><span style=color:#f92672>:</span> { <span style=color:#a6e22e>$gte</span>: <span style=color:#66d9ef>since</span> }, <span style=color:#a6e22e>kind</span><span style=color:#f92672>:</span> { <span style=color:#a6e22e>$ne</span><span style=color:#f92672>:</span> <span style=color:#e6db74>&#39;chat&#39;</span> } });
+</span></span><span style=display:flex><span><span style=color:#66d9ef>if</span> (<span style=color:#a6e22e>used</span> <span style=color:#f92672>&gt;=</span> <span style=color:#a6e22e>p</span>.<span style=color:#a6e22e>aiRunLimit</span>) <span style=color:#66d9ef>throw</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>HttpError</span>(<span style=color:#ae81ff>429</span>, <span style=color:#e6db74>&#39;Daily project AI run limit reached&#39;</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>const</span> <span style=color:#a6e22e>usage</span> <span style=color:#f92672>=</span> <span style=color:#66d9ef>await</span> <span style=color:#a6e22e>projectUsage</span>(<span style=color:#a6e22e>p</span>.<span style=color:#a6e22e>id</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>if</span> (<span style=color:#a6e22e>usage</span>.<span style=color:#a6e22e>tokens</span> <span style=color:#f92672>&gt;=</span> <span style=color:#a6e22e>p</span>.<span style=color:#a6e22e>aiTokenBudget</span>) <span style=color:#66d9ef>throw</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>HttpError</span>(<span style=color:#ae81ff>429</span>, <span style=color:#e6db74>&#39;Monthly project AI token budget reached&#39;</span>);
+</span></span><span style=display:flex><span><span style=color:#66d9ef>try</span> {
+</span></span><span style=display:flex><span>  <span style=color:#66d9ef>await</span> <span style=color:#a6e22e>checkCapabilities</span>(<span style=color:#a6e22e>b</span>.<span style=color:#a6e22e>provider</span>, <span style=color:#a6e22e>b</span>.<span style=color:#a6e22e>model</span>, <span style=color:#a6e22e>p</span>.<span style=color:#a6e22e>spec</span>);
+</span></span><span style=display:flex><span>} <span style=color:#66d9ef>catch</span> (<span style=color:#a6e22e>error</span>) {
+</span></span><span style=display:flex><span>  <span style=color:#66d9ef>throw</span> <span style=color:#66d9ef>new</span> <span style=color:#a6e22e>HttpError</span>(<span style=color:#a6e22e>error</span> <span style=color:#66d9ef>instanceof</span> <span style=color:#a6e22e>ProviderError</span> <span style=color:#f92672>?</span> <span style=color:#a6e22e>503</span> : <span style=color:#66d9ef>500</span>, (<span style=color:#a6e22e>error</span> <span style=color:#66d9ef>as</span> Error).<span style=color:#a6e22e>message</span>);
+</span></span><span style=display:flex><span>}</span></span></code></pre></div></div><ol class=walk-notes><li data-from=1 data-to=2><button type=button>Lines 1 to 2</button> The AI features must be switched on.</li><li data-from=3 data-to=3><button type=button>Line 3</button> A project marked local-only accepts Ollama and nothing else.</li><li data-from=4 data-to=7><button type=button>Lines 4 to 7</button> A daily limit on runs.</li><li data-from=8 data-to=9><button type=button>Lines 8 to 9</button> A monthly budget of tokens.</li><li data-from=10 data-to=14><button type=button>Lines 10 to 14</button> The model must be able to do the job; if not, the reason is returned.</li></ol></div><h2 id=run-it>Run it</h2><p>These commands come from the README; I did not run them.</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>git clone https://github.com/antoinebou12/Spec-Driven-Helper.git
+</span></span><span style=display:flex><span>cd Spec-Driven-Helper
+</span></span><span style=display:flex><span>cp .env.example .env
+</span></span><span style=display:flex><span>docker compose up -d --build
+</span></span></code></pre></div><p>Before the last command, set <code>ENCRYPTION_KEY</code> (64 hexadecimal characters), <code>BOOTSTRAP_EMAIL</code> and <code>BOOTSTRAP_PASSWORD</code> (12 characters or more) in <code>.env</code>. The application answers on <code>http://localhost:3001</code>. Add <code>--profile ollama</code> to run models in a container. For development you need Node.js 24 and pnpm: <code>corepack enable && pnpm install</code>, then <code>pnpm dev</code>.</p><h2 id=what-it-needs-and-what-to-watch>What it needs, and what to watch</h2><div class=post-table-scroll><table><thead><tr><th>Access</th><th>Detail</th></tr></thead><tbody><tr><td data-label=Access>Database</td><td data-label=Detail>PostgreSQL 17 with pgvector, started by Compose</td></tr><tr><td data-label=Access>Ports</td><td data-label=Detail>3001 for the app, 5433 for the database, both bound to localhost</td></tr><tr><td data-label=Access>Sign-in</td><td data-label=Detail>A first Owner account, or OpenID Connect and Google</td></tr><tr><td data-label=Access>Optional keys</td><td data-label=Detail>AI providers, Git hosts and tools such as Jira or Notion</td></tr><tr><td data-label=Access>Secrets</td><td data-label=Detail>Stored encrypted with your <code>ENCRYPTION_KEY</code>: back it up with the database</td></tr></tbody></table></div><p>The example database password in Compose is for local use; change it anywhere else. Cloud AI providers receive the parts of the specification you send them. A local-only project blocks them and external diagram rendering.</p><h2 id=limits>Limits</h2><ul><li>The project is at version 0.1.0; I have not run it.</li><li>A merge never deletes an answer, so removals need a manual look.</li><li>Small local models get a shortened context and can be slow on a CPU.</li></ul></div><section class=proj-section aria-labelledby=read-more><h2 id=read-more class=sr-only>Read more</h2><ul class=proj-links><li><a href=/CV/blog/projects/notes/spec-driven-helper/index.md type=text/markdown>This page as Markdown</a></li></ul><p class=proj-quiet>Updated <time datetime=2026-12-23>December 23, 2026</time></p></section><script type=module>
+  const frPage = document.documentElement.lang.startsWith('fr');
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const block = button.closest('.terminal')?.querySelector('pre, code');
+      const text = block?.innerText || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = frPage ? 'Copié' : 'Copied';
+        setTimeout(() => { button.textContent = frPage ? 'Copier' : 'Copy'; }, 1600);
+      } catch {
+        button.textContent = frPage ? 'Sélectionnez' : 'Select text';
+      }
+    });
+  });
+  document.querySelectorAll('[data-terminal]').forEach((term) => {
+    const panel = term.querySelector('[data-terminal-panel]');
+    const closed = term.querySelector('[data-terminal-closed]');
+    const toggle = term.querySelector('[data-terminal-toggle]');
+    const closeBtn = term.querySelector('[data-terminal-close]');
+    const expandBtn = term.querySelector('[data-terminal-expand]');
+    const restore = term.querySelector('[data-terminal-restore]');
+    const setCollapsed = (collapsed) => {
+      term.classList.toggle('is-collapsed', collapsed);
+      if (panel) panel.hidden = collapsed;
+      if (toggle) toggle.setAttribute('aria-expanded', String(!collapsed));
+    };
+    const setClosed = (isClosed) => {
+      term.classList.toggle('is-closed', isClosed);
+      if (panel) panel.hidden = isClosed || term.classList.contains('is-collapsed');
+      if (closed) closed.hidden = !isClosed;
+      if (toggle) toggle.disabled = isClosed;
+      if (expandBtn) expandBtn.disabled = isClosed;
+    };
+    closeBtn?.addEventListener('click', () => setClosed(true));
+    restore?.addEventListener('click', () => { setClosed(false); setCollapsed(false); });
+    toggle?.addEventListener('click', () => setCollapsed(!term.classList.contains('is-collapsed')));
+    expandBtn?.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement === term) await document.exitFullscreen();
+        else await term.requestFullscreen();
+      } catch { term.classList.toggle('is-expanded'); }
+    });
+  });
+  const shell = document.querySelector('[data-repo-shell]');
+  const pageNavigation = shell?.querySelector('.repo-sidenav-disclosure');
+  if (pageNavigation) {
+    const compact = matchMedia('(max-width: 1099px)');
+    
+    
+    const adaptNavigation = () => { pageNavigation.open = !compact.matches; pageNavigation.dataset.navAdapted = 'true'; };
+    adaptNavigation();
+    compact.addEventListener('change', adaptNavigation);
+    pageNavigation.addEventListener('click', event => {
+      if (compact.matches && event.target.closest('a')) pageNavigation.open = false;
+    });
+  }
+  if (shell) {
+    const installTabs = shell.querySelectorAll('[data-install-tabs] [data-tab]');
+    if (installTabs.length) {
+      const showInstall = (name) => {
+        installTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.tab === name)));
+        shell.querySelectorAll('[data-tab-panel]').forEach((panel) => {
+          panel.hidden = panel.dataset.tabPanel !== name;
+        });
+      };
+      showInstall('native');
+      installTabs.forEach((tab) => tab.addEventListener('click', () => showInstall(tab.dataset.tab)));
+    }
+    const archTabs = shell.querySelectorAll('[data-arch-tabs] [data-arch]');
+    if (archTabs.length) {
+      const showArch = (name) => {
+        archTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.arch === name)));
+        const titles = {
+          context: frPage ? 'Contexte système' : 'System context',
+          deployment: frPage ? 'Déploiement' : 'Deployment',
+        };
+        const title = shell.querySelector('[data-arch-title]');
+        if (title) title.textContent = titles[name] || titles.context;
+        shell.querySelectorAll('[data-arch-panel]').forEach((panel) => {
+          panel.hidden = panel.dataset.archPanel !== name;
+        });
+      };
+      showArch('context');
+      archTabs.forEach((tab) => tab.addEventListener('click', () => showArch(tab.dataset.arch)));
+    }
+    const workflow = shell.querySelector('[data-workflow]');
+    if (workflow) {
+      const raw = workflow.querySelector('[data-workflow-steps]')?.textContent || '[]';
+      let steps = [];
+      try {
+        steps = JSON.parse(raw);
+        if (typeof steps === 'string') steps = JSON.parse(steps);
+        if (!Array.isArray(steps)) steps = [];
+      } catch { steps = []; }
+      const langIndex = frPage ? 1 : 0;
+      let pos = 0;
+      const number = workflow.querySelector('[data-step-number]');
+      const title = workflow.querySelector('[data-step-title]');
+      const body = workflow.querySelector('[data-step-body]');
+      const dots = workflow.querySelector('[data-step-dots]');
+      const prev = workflow.querySelector('[data-step-prev]');
+      const next = workflow.querySelector('[data-step-next]');
+      const reset = workflow.querySelector('[data-step-reset]');
+      const paint = () => {
+        if (!steps.length) return;
+        const step = steps[pos];
+        number.textContent = (frPage ? 'ÉTAPE ' : 'STEP ') + (pos + 1) + (frPage ? ' SUR ' : ' OF ') + steps.length;
+        title.textContent = (step.title && step.title[langIndex]) || step.title?.[0] || '';
+        body.textContent = (step.body && step.body[langIndex]) || step.body?.[0] || '';
+        prev.disabled = pos === 0;
+        next.disabled = pos === steps.length - 1;
+        dots.innerHTML = steps.map((_, index) => `<span class="dot${index <= pos ? ' on' : ''}"></span>`).join('');
+      };
+      prev?.addEventListener('click', () => { if (pos > 0) { pos -= 1; paint(); } });
+      next?.addEventListener('click', () => { if (pos < steps.length - 1) { pos += 1; paint(); } });
+      reset?.addEventListener('click', () => { pos = 0; paint(); });
+      paint();
+    }
+    const navLinks = [...shell.querySelectorAll('.repo-sidenav a')];
+    const sections = navLinks
+      .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+      .filter(Boolean);
+    if (navLinks.length && sections.length && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        const current = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!current) return;
+        navLinks.forEach((link) => link.classList.toggle('active', decodeURIComponent(link.hash) === `#${current.target.id}`));
+      }, { rootMargin: '-80px 0px -55% 0px', threshold: [0, 0.15, 0.5] });
+      sections.forEach((section) => observer.observe(section));
+    }
+  }
+  for (const pre of document.querySelectorAll('.repo-note pre:not(.repo-mermaid-source), .repo-auto-docs pre:not(.repo-mermaid-source), .journal-article pre, .proj .highlight pre')) {
+    if (pre.dataset.copyReady || pre.querySelector('code.language-mermaid') || pre.closest('.terminal')) continue;
+    pre.dataset.copyReady = '1';
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'repo-copy';
+    control.textContent = frPage ? 'Copier' : 'Copy';
+    control.addEventListener('click', async () => {
+      const text = pre.querySelector('code')?.innerText || pre.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        control.textContent = frPage ? 'Copié' : 'Copied';
+      } catch {
+        control.textContent = frPage ? 'Sélectionnez le texte' : 'Select the text';
+      }
+    });
+    
+    (pre.closest('.proj .highlight') || pre).append(control);
+  }
+  const blocks = [...document.querySelectorAll('pre > code.language-mermaid')].map(block => {
+    const original = block.parentElement;
+    const sourceDisclosure = document.createElement('details');
+    sourceDisclosure.className = 'article-diagram-loading';
+    const summary = document.createElement('summary');
+    summary.textContent = frPage ? 'Chargement du diagramme · Voir la source' : 'Loading diagram · View source';
+    original.replaceWith(sourceDisclosure);
+    sourceDisclosure.append(summary, original);
+    return {
+      source: block.textContent,
+      original: sourceDisclosure,
+      lazyHost: original.closest('[data-mermaid-lazy]'),
+      imageFallback: original.closest('[data-mermaid-fallback]')?.querySelector('[data-mermaid-image-fallback]') || null,
+      figure: null,
+      container: null,
+      zoom: null,
+      painted: false,
+    };
+  });
+  
+  function makeInteractive(block, figure, downloadName) {
+    figure.className = 'post-diagram';
+    figure.tabIndex = 0;
+    figure.setAttribute('aria-label', document.documentElement.lang.startsWith('fr') ? 'Diagramme du projet' : 'Project diagram');
+    const fr = document.documentElement.lang.startsWith('fr');
+    const container = document.createElement('div');
+    container.className = 'diagram-interactive';
+    const toolbar = document.createElement('div');
+    toolbar.className = 'diagram-tools';
+    toolbar.setAttribute('role', 'group');
+    toolbar.setAttribute('aria-label', fr ? 'Commandes du diagramme' : 'Diagram controls');
+    const status = document.createElement('output');
+    status.setAttribute('aria-live', 'polite');
+    const svgElement = figure.querySelector('svg');
+    const natural = svgElement?.viewBox?.baseVal?.width || 800;
+    function resize(width, minimum = Math.min(160, natural)) {
+      block.zoom = Math.max(minimum, Math.min(Math.max(12000, natural), width));
+      svgElement.style.width = block.zoom + 'px';
+      svgElement.style.minWidth = '0';
+      svgElement.style.maxWidth = 'none';
+      svgElement.style.maxHeight = 'none';
+      status.textContent = Math.round(block.zoom / natural * 100) + '%';
+    }
+    function fit() {
+      const style = getComputedStyle(figure);
+      const available = figure.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      if (available <= 0) return;
+      resize(Math.min(natural, available), 1);
+      figure.scrollLeft = 0;
+      figure.scrollTop = 0;
+    }
+    function button(label, action, handler) {
+      const control = document.createElement('button');
+      control.type = 'button';
+      control.textContent = label;
+      control.dataset.diagramAction = action;
+      control.addEventListener('click', handler);
+      toolbar.append(control);
+      return control;
+    }
+    button(fr ? 'Réduire' : 'Zoom out', 'out', () => resize((block.zoom || natural) / 1.25));
+    button(fr ? 'Agrandir' : 'Zoom in', 'in', () => resize((block.zoom || natural) * 1.25));
+    button(fr ? 'Ajuster' : 'Fit', 'fit', fit);
+    button(fr ? '100 %' : '100%', 'actual', () => resize(natural));
+    button(fr ? 'Plein écran' : 'Fullscreen', 'full', async () => {
+      try {
+        if (document.fullscreenElement === container) await document.exitFullscreen();
+        else await container.requestFullscreen();
+      } catch {
+        status.textContent = fr ? 'Plein écran indisponible' : 'Fullscreen unavailable';
+      }
+    });
+    button(fr ? 'Exporter SVG' : 'Export SVG', 'export', () => {
+      const copy = svgElement.cloneNode(true);
+      copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      copy.setAttribute('width', String(natural));
+      copy.removeAttribute('style');
+      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], { type: 'image/svg+xml' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = downloadName;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    toolbar.append(status);
+    container.append(toolbar, figure);
+    let drag = null;
+    let suppressClick = false;
+    figure.addEventListener('pointerdown', event => {
+      suppressClick = false;
+      if (!event.isPrimary) { stopPan(); return; }
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+          !event.target.closest('svg') || event.target.closest('a, button, input, select, textarea, [role="button"], [contenteditable]')) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: figure.scrollLeft, top: figure.scrollTop, active: false };
+    });
+    figure.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!drag.active) {
+        if (Math.hypot(dx, dy) < 6) return;
+        
+        if (event.pointerType === 'touch' && Math.abs(dy) >= Math.abs(dx)) { stopPan(); return; }
+        if (figure.scrollWidth <= figure.clientWidth &&
+            (event.pointerType === 'touch' || figure.scrollHeight <= figure.clientHeight)) { stopPan(); return; }
+        drag.active = true;
+        figure.setPointerCapture(event.pointerId);
+        figure.classList.add('is-panning');
+        figure.focus({ preventScroll: true });
+      }
+      event.preventDefault();
+      figure.scrollLeft = drag.left - dx;
+      if (event.pointerType !== 'touch') figure.scrollTop = drag.top - dy;
+    });
+    function stopPan(event) {
+      if (!drag || (event && event.pointerId !== drag.id)) return;
+      const previous = drag;
+      drag = null;
+      suppressClick = previous.active && (!event || event.type === 'pointerup');
+      figure.classList.remove('is-panning');
+      if (figure.hasPointerCapture(previous.id)) figure.releasePointerCapture(previous.id);
+    }
+    figure.addEventListener('pointerup', stopPan);
+    figure.addEventListener('pointercancel', stopPan);
+    figure.addEventListener('lostpointercapture', event => {
+      
+      
+      if (event.target === figure) stopPan(event);
+    });
+    figure.addEventListener('pointerleave', event => { if (!drag?.active) stopPan(event); });
+    figure.addEventListener('click', event => {
+      if (!suppressClick || event.detail === 0) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+    figure.addEventListener('keydown', event => {
+      if (event.target !== figure || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === '+' || event.key === '=') resize((block.zoom || natural) * 1.25);
+      else if (event.key === '-' || event.key === '_') resize((block.zoom || natural) / 1.25);
+      else if (event.key === '0') resize(natural);
+      else if (event.key === 'f' || event.key === 'F') fit();
+      else if (event.key.startsWith('Arrow')) {
+        const delta = 80;
+        if (event.key === 'ArrowLeft') figure.scrollLeft -= delta;
+        if (event.key === 'ArrowRight') figure.scrollLeft += delta;
+        if (event.key === 'ArrowUp') figure.scrollTop -= delta;
+        if (event.key === 'ArrowDown') figure.scrollTop += delta;
+      }
+      else return;
+      event.preventDefault();
+    });
+    const focusedAction = block.container?.contains(document.activeElement) ? document.activeElement.dataset.diagramAction : null;
+    (block.container || block.original).replaceWith(container);
+    block.container = container;
+    block.figure = figure;
+    block.painted = true;
+    if (block.imageFallback) block.imageFallback.hidden = true;
+    
+    requestAnimationFrame(() => fit());
+    if (focusedAction) toolbar.querySelector(`[data-diagram-action="${focusedAction}"]`)?.focus({ preventScroll: true });
+  }
+  
+  
+  const nearViewport = new WeakSet();
+  const proximity = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    let due = false;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      nearViewport.add(entry.target);
+      proximity.unobserve(entry.target);
+      due = true;
+    }
+    if (due) void paintDiagrams();
+  }, { rootMargin: '150% 0px' }) : null;
+  function blockReady(block) {
+    if (block.lazyHost && block.lazyHost.open !== true) return false;
+    if (!proximity) return true;
+    
+    if (block.container) return true;
+    if (nearViewport.has(block.original)) return true;
+    proximity.observe(block.original);
+    return false;
+  }
+  
+  
+  const umlBlocks = [...document.querySelectorAll('[data-uml-svg]')].map(host => ({
+    original: host, src: host.dataset.umlSvg, name: host.dataset.umlName || 'uml.svg',
+    lazyHost: host.closest('details'), container: null, zoom: null, painted: false, loading: false,
+  }));
+  let umlCount = 0;
+  async function paintUml() {
+    for (const block of umlBlocks) {
+      if (block.painted || block.loading || (block.lazyHost && !block.lazyHost.open)) continue;
+      block.loading = true;
+      try {
+        const response = await fetch(block.src);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const parsed = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+        const svg = parsed.documentElement;
+        if (svg.nodeName !== 'svg') throw new Error('Not an SVG document');
+        svg.querySelectorAll('script, foreignObject').forEach(node => node.remove());
+        const prefix = `uml${++umlCount}-`;
+        for (const element of [svg, ...svg.querySelectorAll('*')]) {
+          for (const attribute of [...element.attributes]) {
+            if (/^on/i.test(attribute.name)) element.removeAttribute(attribute.name);
+            else if (attribute.name === 'id') element.id = prefix + attribute.value;
+            else if (/href$/i.test(attribute.name) && attribute.value.startsWith('#')) element.setAttribute(attribute.name, '#' + prefix + attribute.value.slice(1));
+            else if (attribute.value.includes('url(#')) element.setAttribute(attribute.name, attribute.value.replaceAll('url(#', `url(#${prefix}`));
+          }
+        }
+        
+        const natural = svg.viewBox?.baseVal?.width || parseFloat(svg.getAttribute('width')) || 800;
+        for (const name of ['style', 'width', 'height']) svg.removeAttribute(name);
+        svg.style.width = '100%';
+        
+        svg.style.setProperty('max-width', natural + 'px', 'important');
+        svg.style.height = 'auto';
+        const figure = document.createElement('figure');
+        figure.append(document.importNode(svg, true));
+        makeInteractive(block, figure, block.name);
+        figure.classList.add('uml-diagram');
+      } catch (error) {
+        console.warn('UML image remains available:', error);
+      } finally {
+        block.loading = false;
+      }
+    }
+  }
+  umlBlocks.forEach(block => block.lazyHost?.addEventListener('toggle', () => { if (block.lazyHost.open) void paintUml(); }));
+  void paintUml();
+  let paintDiagrams = async () => {};
+  try {
+    let mermaidMod = null;
+    let rendering = false;
+    let pending = false;
+    let revision = 0;
+    async function ensureMermaid() {
+      if (mermaidMod) return mermaidMod;
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.esm.min.mjs');
+      mermaidMod = mermaid;
+      return mermaid;
+    }
+    paintDiagrams = async function paintDiagramsNow() {
+      const due = blocks.filter(blockReady);
+      if (!due.length) return;
+      pending = true;
+      if (rendering) return;
+      rendering = true;
+      try {
+        const mermaid = await ensureMermaid();
+        while (pending) {
+          pending = false;
+          const dark = document.documentElement.classList.contains('dark');
+          mermaid.initialize({
+            startOnLoad: false,
+            securityLevel: 'strict',
+            theme: 'base',
+            htmlLabels: false,
+            themeVariables: {
+              darkMode: dark,
+              fontFamily: 'system-ui, Segoe UI, sans-serif',
+              fontSize: '14px',
+              primaryColor: dark ? '#172637' : '#e9f3f4',
+              primaryTextColor: dark ? '#edf4fb' : '#192a3c',
+              primaryBorderColor: dark ? '#6fdbd0' : '#006a62',
+              lineColor: dark ? '#b5c4d2' : '#4e6070',
+              secondaryColor: dark ? '#111c2a' : '#f0f5fa',
+              tertiaryColor: dark ? '#1b3040' : '#eef5f8',
+              background: dark ? '#111c2a' : '#ffffff',
+              clusterBkg: dark ? '#0f1a26' : '#f4f8fb',
+              clusterBorder: dark ? '#3a4d63' : '#b0c2d3',
+              edgeLabelBackground: dark ? '#111c2a' : '#ffffff',
+              textColor: dark ? '#edf4fb' : '#192a3c',
+            },
+          });
+          revision += 1;
+          for (const [index, block] of blocks.entries()) {
+            if (!blockReady(block)) continue;
+            try {
+              const { svg } = await mermaid.render(`post-diagram-${revision}-${index}`, block.source);
+              const figure = document.createElement('figure');
+              figure.innerHTML = svg;
+              makeInteractive(block, figure, `diagram-${index + 1}.svg`);
+            } catch (error) { console.warn('Diagram source remains available:', error); }
+          }
+        }
+      } catch (error) {
+        document.querySelectorAll('.article-diagram-loading > summary').forEach(summary => {
+          summary.parentElement.classList.add('is-unavailable');
+          summary.textContent = frPage ? 'Diagramme indisponible · Voir la source' : 'Diagram unavailable · View source';
+        });
+        console.warn('Diagram renderer unavailable:', error);
+      } finally { rendering = false; }
+    };
+    document.querySelectorAll('[data-mermaid-lazy]').forEach((host) => {
+      host.addEventListener('toggle', () => { if (host.open) void paintDiagrams(); });
+    });
+    await paintDiagrams();
+    let dark = document.documentElement.classList.contains('dark');
+    new MutationObserver(() => {
+      const next = document.documentElement.classList.contains('dark');
+      if (next !== dark) {
+        dark = next;
+        for (const block of blocks) block.painted = false;
+        void paintDiagrams();
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  } catch (error) { console.warn('Diagram renderer unavailable; showing source.', error); }
+</script><script defer src=/CV/blog/project.min.fce9b21083fa1e25365b5a0d872372b28f82eace325dbe4de1f59e7f345564a5.js integrity="sha256-/OmyEIP6HiU2W1oNhyNyso+C6s4yXb5N4fWefzRVZKU="></script></article></main><footer class=site-footer aria-label="Site footer"><div class=site-footer-grid><div class=site-footer-brand><a class=site-footer-name href=https://antoineboucher.info/CV/blog/>Antoine Boucher</a><p>Software engineer, full stack, DevOps and graphics. Projects, research and engineering notes.</p><p class=site-footer-copy>&copy; 2026 Antoine Boucher · Montréal</p></div><nav class=site-footer-col aria-label=Sections><p class=site-footer-label>Explore</p><a href=/CV/blog/posts/>Posts</a>
+<a href=/CV/blog/projects/>Projects</a>
+<a href=/CV/blog/tags/conference/>Conference</a>
+<a href=/CV/blog/recipes/>Recipes</a>
+<a href=/CV/blog/search/>Search</a>
+<a href=https://antoineboucher.info/CV/index-en.html>CV</a></nav><nav class=site-footer-col aria-label=Profiles><p class=site-footer-label>Profiles</p><a href=https://github.com/antoinebou12 rel="me noopener" target=_blank>GitHub</a><a href=https://linkedin.com/in/antoineboucher12 rel="me noopener" target=_blank>LinkedIn</a>
+<a href=https://antoineboucher.info/CV/blog/index.xml rel=alternate type=application/rss+xml>RSS</a>
+<a href=https://cal.com/antoine-boucher-dev/30min rel=noopener target=_blank>Book a call</a></nav><nav class=site-footer-col aria-label="For agents"><p class=site-footer-label>Raw reading</p><a href=https://antoineboucher.info/CV/blog/projects/notes/spec-driven-helper/index.md type=text/markdown>This page as Markdown</a>
+<a href=/CV/blog/llms.txt>llms.txt</a>
+<a href=/CV/blog/sitemap.xml>Sitemap</a></nav></div></footer></body></html>

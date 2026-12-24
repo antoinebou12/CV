@@ -1,0 +1,8 @@
+start
+:Remplir le canevas de suppositions;
+repeat
+  :Choisir la supposition à vérifier;
+  :Interroger des gens qui ont\npeut-être le problème;
+repeat while (Les réponses changent le canevas ?) is (oui, on le corrige) not (non)
+:Construire le plus petit test utile;
+stop

@@ -1,0 +1,11 @@
+start
+:Deux corps se touchent;
+:Comparer leur dureté;
+if (Est-ce le plus mou ?) then (oui)
+  :Trouver la zone exacte du contact;
+  :Calculer la vitesse de glissement\net la force de friction;
+  :Ajouter l'usure à sa texture;
+else (non)
+  :Laisser sa texture intacte;
+endif
+stop

@@ -1,0 +1,9 @@
+start
+:Construire les collisions normales;
+:Construire les collisions tangentielles;
+:Rafraîchir les coefficients de frottement;
+repeat
+  :Additionner énergies, gradients, hessiennes;
+  :Résoudre, puis limiter le pas avec la CCD;
+repeat while (convergé ?) is (non) not (oui)
+stop

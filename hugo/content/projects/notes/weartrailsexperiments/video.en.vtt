@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script e63ac5a9abe34e41
+
+00:00:00.500 --> 00:00:02.972
+See where a sliding object wears the floor
+
+00:00:04.242 --> 00:00:08.628
+Push a box across a wooden floor and it leaves a mark only where it really touched.
+
+00:00:08.948 --> 00:00:13.908
+These browser experiments calculate that mark from the contact, so nobody has to paint it.
+
+00:00:15.178 --> 00:00:20.201
+A physics engine drops an object on the ground, and the page finds the area that touches.
+
+00:00:20.521 --> 00:00:25.075
+Friction and speed there give an amount of wear, written into a map on the ground.
+
+00:00:26.345 --> 00:00:31.972
+Slide a cube, a puck, a cone or your own 3D model, and change the friction.
+
+00:00:32.292 --> 00:00:37.836
+Follow eight small views, from contact speed to accumulated wear, one frame at a time.
+
+00:00:38.156 --> 00:00:41.112
+When the trail looks interesting, export it as an image.
+
+00:00:42.382 --> 00:00:51.151
+These are research prototypes, spread over one main page and nine smaller ones. The floor is virtual, so scratch it as much as you like.

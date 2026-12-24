@@ -1,0 +1,34 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Read, measure and render scanned surfaces"
+  goal:
+    - "A dime feels almost flat, until a scanner records every bump on it and leaves you with a file full of heights."
+    - "TrueMapData opens that file in Python, so you can measure the surface or turn it into something to look at."
+  parts: ["Surface scan", "Height map reader", "Wear and roughness", "Images and 3D models"]
+  how:
+    - "A TrueMap or GelSight scan is read as a grid, with one height per cell and the real-world scale kept alongside."
+    - "That same grid feeds the wear and roughness measurements, and also the images and 3D models."
+  uses:
+    - { label: "Follow the wear", say: "Compare scans of one sample over time and see how much material is gone." }
+    - { label: "Cut a profile", say: "Slice across the surface and read its height along the line." }
+    - { label: "Export a mesh", say: "Turn a measured surface into a 3D model for your scene." }
+  close: "No lab scanner at home? The repository comes with sample scans, and yes, the dime is one of them."
+  image: images/readme-3d-surface.png
+  image_alt: "Coloured 3D plot of a surface height map with several peaks"
+fr:
+  tagline: "Lire, mesurer et afficher des surfaces numérisées"
+  goal:
+    - "Une pièce de dix cents semble presque plate, jusqu'à ce qu'un appareil relève chaque bosse et vous laisse un fichier de hauteurs."
+    - "TrueMapData ouvre ce fichier en Python, pour mesurer la surface ou en faire quelque chose à regarder."
+  parts: ["Relevé de surface", "Lecteur de hauteurs", "Usure et rugosité", "Images et modèles 3D"]
+  how:
+    - "Un relevé TrueMap ou GelSight devient une grille, avec une hauteur par case et l'échelle réelle gardée à côté."
+    - "Cette même grille sert aux mesures d'usure et de rugosité, puis aux images et aux modèles 3D."
+  uses:
+    - { label: "Suivre l'usure", say: "Comparez les relevés d'un échantillon dans le temps et voyez la matière perdue." }
+    - { label: "Couper un profil", say: "Tranchez la surface et lisez sa hauteur le long de la ligne." }
+    - { label: "Exporter un maillage", say: "Faites d'une surface mesurée un modèle 3D pour votre scène." }
+  close: "Pas d'appareil de labo à la maison ? Le dépôt contient des relevés d'exemple, et oui, la pièce de dix cents en fait partie."
+  image: images/readme-3d-surface.png
+  image_alt: "Graphique 3D coloré d'une carte de hauteurs avec plusieurs sommets"

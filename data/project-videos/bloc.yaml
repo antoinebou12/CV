@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Your cloud files, inside Blender"
+  goal:
+    - "The model you need is in cloud storage, Blender is already open, and between them sit a web page and a very full downloads folder."
+    - "Bloc puts your storage in a side panel, so you can fetch the file from where you are working."
+  parts: ["Blender side panel", "Bloc add-on", "MinIO or S3 storage", "Your scene"]
+  how:
+    - "From the panel, the add-on connects to your MinIO or Amazon S3 storage and shows its files as folders."
+    - "Choose a mesh, and it is downloaded and placed in your scene."
+  uses:
+    - { label: "Find a file", say: "Type part of a name and the list shrinks to what matches." }
+    - { label: "Send your work", say: "Save your Blender file, then upload it with one button." }
+    - { label: "Import a mesh", say: "Bring in common formats such as STL and OBJ without a detour through your folders." }
+  close: "This is a fork of an existing add-on. It uploads the Blender file alone, so pack your textures into it first."
+fr:
+  tagline: "Vos fichiers infonuagiques, directement dans Blender"
+  goal:
+    - "Le modèle qu'il vous faut est dans le nuage, Blender est déjà ouvert, et entre les deux, il y a une page web et un dossier de téléchargements bien plein."
+    - "Bloc place votre stockage dans un panneau latéral, pour aller chercher le fichier sans changer de fenêtre."
+  parts: ["Panneau Blender", "Extension bloc", "Stockage MinIO ou S3", "Votre scène"]
+  how:
+    - "Depuis le panneau, l'extension se connecte à votre stockage MinIO ou Amazon S3 et présente les fichiers en dossiers."
+    - "Choisissez un maillage, et il est téléchargé puis placé dans votre scène."
+  uses:
+    - { label: "Trouver un fichier", say: "Tapez un bout du nom et la liste se réduit à ce qui correspond." }
+    - { label: "Envoyer son travail", say: "Enregistrez votre fichier Blender, puis téléversez-le avec un bouton." }
+    - { label: "Importer un maillage", say: "Ajoutez des formats courants comme STL et OBJ sans fouiller dans vos dossiers." }
+  close: "C'est un fork d'une extension existante. Seul le fichier Blender est téléversé, alors intégrez-y vos textures d'abord."

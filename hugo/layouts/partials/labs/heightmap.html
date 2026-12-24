@@ -1,0 +1,74 @@
+{{- $fr := eq .Lang "fr" -}}{{- $repo := "https://github.com/ETSim/TrueMapData" -}}{{- $colon := cond $fr " :" ":" -}}
+<div class="demo hm" data-lab="heightmap" data-src="{{ "labs/heightmap/" | relURL }}" hidden>
+  <div class="demo-choice" role="group" aria-label="{{ if $fr }}Surface mesurée{{ else }}Measured surface{{ end }}">
+    <button type="button" data-sample="dime" aria-pressed="false" data-note="{{ if $fr }}Le côté flambeau d’un dix cents américain. Baissez la lumière pour faire ressortir les lettres.{{ else }}The torch side of a US dime. Lower the light to make the lettering stand out.{{ end }}">{{ if $fr }}Dix cents{{ else }}Dime{{ end }}</button>
+    <button type="button" data-sample="money" aria-pressed="false" data-note="{{ if $fr }}Le milieu d’une pièce de monnaie. Une lumière basse montre les rayures.{{ else }}The middle of a coin. A low light shows the scratches.{{ end }}">{{ if $fr }}Pièce marquée 5{{ else }}Coin marked 5{{ end }}</button>
+    <button type="button" data-sample="vickers" aria-pressed="false" data-note="{{ if $fr }}Le creux laissé par un essai de dureté. À l’échelle réelle, ses faces penchent d’environ 22°, comme la pointe en diamant.{{ else }}The pit left by a hardness test. At true scale its faces lean about 22°, like the diamond tip.{{ end }}">{{ if $fr }}Empreinte Vickers{{ else }}Vickers dent{{ end }}</button>
+    <button type="button" data-sample="laser" aria-pressed="false" data-note="{{ if $fr }}Un cratère d’environ 75 µm de large sur du silicium, avec des éclaboussures sur le bord.{{ else }}A crater about 75 µm wide on silicon, with splashes around the rim.{{ end }}">{{ if $fr }}Marque laser{{ else }}Laser mark{{ end }}</button>
+    <button type="button" data-sample="step" aria-pressed="false" data-note="{{ if $fr }}Une marche d’environ un quart de micromètre. À l’échelle réelle, elle est invisible.{{ else }}A step of about a quarter of a micrometre. At true scale you cannot see it.{{ end }}">{{ if $fr }}Marche{{ else }}Step{{ end }}</button>
+    <button type="button" data-sample="paper" aria-pressed="false" data-note="{{ if $fr }}Un tiers de millimètre de papier.{{ else }}A third of a millimetre of paper.{{ end }}">{{ if $fr }}Papier{{ else }}Paper{{ end }}</button>
+  </div>
+  <div class="demo-stage hm-stage">
+    <img class="demo-poster" src="{{ "labs/heightmap/poster.webp" | relURL }}" width="1200" height="675" alt="">
+    <canvas class="demo-canvas demo-canvas--wide" tabindex="0" role="img" aria-label="{{ if $fr }}Surface mesurée en 3D. Les flèches la tournent, plus et moins changent le zoom.{{ else }}Measured surface in 3D. Arrow keys turn it, plus and minus zoom.{{ end }}"></canvas>
+    <button type="button" class="hm-grip" data-grip="m" data-live hidden aria-label="{{ if $fr }}Ligne de coupe, les flèches la déplacent{{ else }}Section line, arrow keys move it{{ end }}"></button>
+    <button type="button" class="hm-grip" data-grip="a" data-live hidden aria-label="{{ if $fr }}Début de la ligne, les flèches le déplacent{{ else }}Start of the line, arrow keys move it{{ end }}"></button>
+    <button type="button" class="hm-grip" data-grip="b" data-live hidden aria-label="{{ if $fr }}Fin de la ligne, les flèches la déplacent{{ else }}End of the line, arrow keys move it{{ end }}"></button>
+  </div>
+  <div data-live hidden>
+    <div class="demo-plot hm-plot" data-profile tabindex="0" role="img" aria-label="{{ if $fr }}Profil de hauteur. Les flèches parcourent la ligne.{{ else }}Height profile. Arrow keys walk along the line.{{ end }}"></div>
+    <p class="hm-read" data-read role="status"></p>
+  </div>
+  <p class="demo-row">
+    <button type="button" class="demo-go" data-go>{{ if $fr }}Tourner la pièce en 3D{{ else }}Turn the dime in 3D{{ end }}</button>
+    <button type="button" data-zoom="1.3" data-live hidden>{{ if $fr }}Zoom avant{{ else }}Zoom in{{ end }}</button>
+    <button type="button" data-zoom="0.77" data-live hidden>{{ if $fr }}Zoom arrière{{ else }}Zoom out{{ end }}</button>
+    <button type="button" data-top data-live hidden>{{ if $fr }}Vue de dessus{{ else }}From above{{ end }}</button>
+    <button type="button" data-reset data-live hidden>{{ if $fr }}Vue de départ{{ else }}Reset the view{{ end }}</button>
+  </p>
+  <p class="demo-say" data-out role="status">{{ if $fr }}De vraies surfaces, mesurées point par point. Choisissez-en une, tournez-la et coupez-la.{{ else }}Real surfaces, measured point by point. Pick one, turn it and cut it open.{{ end }}</p>
+  <div data-live hidden>
+    <div class="hm-scale" data-scale><span>0</span><span class="hm-ramp" data-ramp></span><span data-hi></span></div>
+    <div class="demo-controls">
+      <label>{{ if $fr }}Relief{{ else }}Height factor{{ end }}{{ $colon }} <output data-exout></output><input type="range" data-ex min="0" max="100" step="0.5" value="0"></label>
+      <label>{{ if $fr }}Couleur{{ else }}Colour{{ end }}<select data-map><option value="metal">{{ if $fr }}Métal{{ else }}Plain metal{{ end }}</option><option value="viridis">{{ if $fr }}Par hauteur, viridis{{ else }}By height, viridis{{ end }}</option><option value="terrain">{{ if $fr }}Par hauteur, terrain{{ else }}By height, terrain{{ end }}</option><option value="coolwarm">{{ if $fr }}Par hauteur, bleu à rouge{{ else }}By height, blue to red{{ end }}</option></select></label>
+      <label>{{ if $fr }}Direction de la lumière{{ else }}Light direction{{ end }}{{ $colon }} <output data-azout></output><input type="range" data-az min="0" max="359" step="1" value="315"></label>
+      <label>{{ if $fr }}Angle de la lumière{{ else }}Light angle{{ end }}{{ $colon }} <output data-altout></output><input type="range" data-alt min="5" max="90" step="1" value="30"></label>
+      <label class="demo-check hm-mouse"><input type="checkbox" data-follow> {{ if $fr }}La lumière suit la souris{{ else }}Light follows the mouse{{ end }}</label>
+      <label class="demo-check"><input type="checkbox" data-cut> {{ if $fr }}Ouvrir le long de la ligne{{ else }}Cut open along the line{{ end }}</label>
+      <label class="demo-check"><input type="checkbox" data-level> {{ if $fr }}Retirer l’inclinaison{{ else }}Remove the tilt{{ end }}</label>
+      <label class="demo-check" data-bandbox><input type="checkbox" data-bands> {{ if $fr }}Couleurs en 12 paliers{{ else }}Colours in 12 steps{{ end }}</label>
+    </div>
+
+    <h3>{{ if $fr }}Rugosité de la grille affichée{{ else }}Roughness of the grid on screen{{ end }}</h3>
+    <dl class="hm-numbers">
+      <div><dt>Sa</dt><dd data-sa></dd><dd>{{ if $fr }}Écart moyen avec la hauteur moyenne{{ else }}Average distance from the mean height{{ end }}</dd></div>
+      <div><dt>Sq</dt><dd data-sq></dd><dd>{{ if $fr }}Écart quadratique moyen, plus sensible aux extrêmes{{ else }}Root mean square distance, more sensitive to extremes{{ end }}</dd></div>
+      <div><dt>Sz</dt><dd data-sz></dd><dd>{{ if $fr }}Du point le plus bas au plus haut{{ else }}From the lowest point to the highest{{ end }}</dd></div>
+    </dl>
+
+    <h3>{{ if $fr }}La même chose en Python{{ else }}The same thing in Python{{ end }}</h3>
+    <p>{{ if $fr }}Ce code suit vos choix. Lancé avec la bibliothèque, il affiche les mêmes nombres.{{ else }}This code follows your choices. Run with the library, it prints the same numbers.{{ end }} <span data-flatnote>{{ if $fr }}Son image est vue de dessus, avec la même lumière, sans ombres portées.{{ else }}Its picture is seen from above, with the same light and no cast shadows.{{ end }}</span></p>
+    <div class="terminal hm-code"><pre class="terminal-body" tabindex="0" aria-label="{{ if $fr }}Code Python{{ else }}Python code{{ end }}"><code data-code></code></pre></div>
+    <p class="demo-row"><button type="button" data-copycode>{{ if $fr }}Copier le code{{ else }}Copy the code{{ end }}</button></p>
+    <details class="proj-more">
+      <summary>{{ if $fr }}Ce que chaque appel utilise, et comment le lancer{{ else }}What each call uses, and how to run it{{ end }}</summary>
+      <ul class="hm-api">
+        <li data-api="TMD.load"><a href="{{ $repo }}/blob/main/tmd/utils/utils.py"><code>TMD.load</code></a> {{ if $fr }}lit l’en-tête et la grille float32 du fichier .tmd.{{ else }}reads the header and the float32 grid of the .tmd file.{{ end }}</li>
+        <li data-api=".resize("><a href="{{ $repo }}/blob/main/tmd/core/tmd.py"><code>resize</code></a> {{ if $fr }}réduit la grille avec le zoom cubique de SciPy. Les surfaces réduites de cette page viennent de là.{{ else }}shrinks the grid with SciPy’s cubic zoom. The reduced surfaces on this page were made with it.{{ end }}</li>
+        <li data-api="remove_least_squares_plane"><a href="{{ $repo }}/blob/main/tmd/surface/metrics/tribology.py"><code>remove_least_squares_plane</code></a> {{ if $fr }}soustrait le plan le mieux ajusté.{{ else }}subtracts the best-fitting plane.{{ end }}</li>
+        <li data-api="extract_cross_section"><a href="{{ $repo }}/blob/main/tmd/surface/processing.py"><code>extract_cross_section</code></a> {{ if $fr }}lit les hauteurs entre deux points.{{ else }}samples the heights between two points.{{ end }}</li>
+        <li data-api="HillshadeMapGenerator"><a href="{{ $repo }}/blob/main/tmd/image/maps/hillshade.py"><code>HillshadeMapGenerator</code></a> {{ if $fr }}éclaire la surface vue de dessus.{{ else }}lights the surface as seen from above.{{ end }}</li>
+        <li data-api=".plot("><a href="{{ $repo }}/blob/main/tmd/plotters/matplotlib.py"><code>plot</code></a> {{ if $fr }}dessine la surface avec Matplotlib.{{ else }}draws the surface with Matplotlib.{{ end }}</li>
+        <li data-api="np.sqrt">{{ if $fr }}Sa, Sq et Sz sont calculés directement avec NumPy.{{ else }}Sa, Sq and Sz are plain NumPy.{{ end }}</li>
+      </ul>
+      <p>{{ if $fr }}Les fichiers d’exemple sont dans le dépôt, il faut donc le cloner d’abord.{{ else }}The sample files live in the repository, so clone it first.{{ end }}</p>
+      <div class="terminal hm-code"><pre class="terminal-body" tabindex="0"><code>git clone {{ $repo }}
+cd TrueMapData
+pip install . PyWavelets</code></pre></div>
+    </details>
+
+    <h3>{{ if $fr }}Votre propre surface{{ else }}Your own surface{{ end }}</h3>
+    <label class="hm-file">{{ if $fr }}Ouvrir un fichier .tmd. Il reste sur votre appareil.{{ else }}Open a .tmd file. It stays on your device.{{ end }}<input type="file" data-file accept=".tmd"></label>
+  </div>
+</div>

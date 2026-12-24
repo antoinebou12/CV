@@ -1,0 +1,32 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: A whole home media server from one file
+  number: { value: "11", unit: "GitHub stars" }
+  goal:
+    - "Building a home media server means installing a library, a download tool and a subtitle finder that agree on folders."
+    - "This Docker Compose file describes about twenty of those services and starts them together."
+  parts: [One settings file, Download tools, Shared media folder, Plex or Jellyfin]
+  how:
+    - "You write your time zone, your user and your media folder in one settings file, and the containers read it."
+    - "The download tools then sort series, films, music and subtitles into that folder, and Plex or Jellyfin plays them."
+  uses:
+    - { label: Take requests, say: "Give the family a page where they can ask for a film." }
+    - { label: Watch the machine, say: "Check how the server is doing and browse its files from the web." }
+    - { label: Add extras, say: "Bolt on network shares, remote access or speech transcription, each from its own file." }
+  close: "Twenty containers are still twenty things to update. At least they're all written down in one place."
+fr:
+  tagline: Un serveur multimédia complet dans un fichier
+  number: { value: "11", unit: "étoiles GitHub" }
+  goal:
+    - "Monter un serveur multimédia, c'est installer une bibliothèque, un outil de téléchargement et un chercheur de sous-titres, puis les mettre d'accord."
+    - "Ce fichier Docker Compose décrit une vingtaine de ces services et les démarre ensemble."
+  parts: [Un fichier de réglages, Outils de téléchargement, Dossier partagé, Plex ou Jellyfin]
+  how:
+    - "Vous inscrivez le fuseau horaire, l'utilisateur et le dossier des médias dans un seul fichier de réglages."
+    - "Les outils de téléchargement rangent séries, films, musique et sous-titres dans ce dossier, puis Plex ou Jellyfin les fait jouer."
+  uses:
+    - { label: Recevoir des demandes, say: "Offrez à la famille une page pour demander un film." }
+    - { label: Surveiller la machine, say: "Vérifiez comment va le serveur et parcourez ses fichiers sur le web." }
+    - { label: Ajouter des options, say: "Greffez un partage réseau, un accès à distance ou la transcription de la voix, chacun dans son fichier." }
+  close: "Vingt conteneurs, ça reste vingt choses à mettre à jour. Au moins, tout est écrit au même endroit."

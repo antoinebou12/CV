@@ -1,100 +1,173 @@
 ---
-title: "WearSurfacesDatasets : des séquences mesurées de surfaces usées"
+title: "WearSurfacesDatasets : des surfaces mesurées pendant leur usure"
 date: 2026-11-05T12:00:00-05:00
-description: "Cartes GelSight de matériaux usés selon le grain, la charge et la distance, en Parquet et WebDataset, avec outils d’alignement et visionneuse WebGPU."
+lastmod: 2026-12-23
+description: "Cartes de surfaces de matériaux usés à grain, charge et distance connus, avec outils d'alignement et visionneuse web, pour la recherche en rendu et en usure."
 translationKey: repository-note-wearsurfacesdatasets
 repository_note: "WearSurfacesDatasets"
+docs: true
+mermaid: true
 ---
 
-# WearSurfacesDatasets
+## Pourquoi mesurer la vraie usure
 
-<div class="repo-status-row"><span class="repo-badge kind">Jeu de données</span><span class="repo-badge api">API</span></div>
+Une simulation peut dessiner une rayure convaincante qu'aucun matériau réel ne ferait. Pour savoir si une usure simulée est juste, il faut la même surface mesurée encore et encore pendant qu'elle s'use.
 
-<div class="repo-tech-badges"><span class="tag tool">Python</span><span class="tag tool">Parquet</span><span class="tag tool">WebDataset</span><span class="tag tool">Git LFS</span><span class="tag tool">OpenCV</span><span class="tag tool">FastAPI</span><span class="tag tool">WebGPU</span></div>
+Ce dépôt contient ces mesures. Un échantillon frotte sur du papier abrasif sur le banc [WearMachine]({{< ref "/projects/notes/wearmachine/index.fr.md" >}}), on le retire à des distances fixées et on le numérise avec un capteur GelSight. Chaque palier est un ensemble de cartes : un folioscope d'une zone de surface qui perd son relief. Ces données appuient ma recherche de maîtrise sur l'usure.
 
-WearSurfacesDatasets publie les textures de surface capturées pendant des essais d’usure contrôlés, classées par matériau, grain abrasif, charge et distance de glissement. C’est le jeu de données public de la [recherche de maîtrise à l’ÉTS sur l’usure dans l’espace texture]({{< ref "/posts/thesis-wear-texture-space/index.fr.md" >}}), où il sert à comparer les motifs d’usure simulés à la microgéométrie mesurée. Il est publié sous [ETSim](https://github.com/ETSim) pour les chercheurs en rendu et en tribologie qui ont besoin de vraies progressions d’usure.
+Il vise les gens en infographie et en tribologie, l'étude du frottement et de l'usure, qui ont besoin de vraies progressions comme point de comparaison.
 
-## Aperçu {#overview}
+## Ce qui est mesuré
 
-Chaque état mesuré correspond à une feuille Parquet :
+Chaque état est un fichier Parquet, et le chemin de son dossier dit ce que l'échantillon a subi :
 
 ```text
-data/parquet/<matériau>/<forme>/<direction>/S<grain>/<charge>g/<distance>mm/data.parquet
+data/parquet/<material>/<shape>/<direction>/S<grit>/<load>g/<distance>mm/data.parquet
 ```
 
-Par exemple `data/parquet/Cartboard/Raw/Normal/S60/200g/800mm/data.parquet`. Chaque ligne stocke une carte en octets JPEG dans `image_data`, étiquetée par `map_type` ; `metadata.json` liste les cartes d’occlusion ambiante, de bump, de déplacement, de hauteur, d’ombrage (hillshade) et de normales. Les mêmes enregistrements existent aussi en archives WebDataset, de `data/shards/shard-0000.tar` à `shard-0839.tar`.
+Ainsi, `Cartboard/Raw/Normal/S60/200g/800mm` désigne du carton, grain 60, une masse de 200 g, après 800 mm de glissement. (`Cartboard` est une ancienne graphie conservée dans les chemins.) À l'intérieur, chaque ligne est une carte en octets JPEG, étiquetée selon son type : normales, hauteur, déplacement, bosses, occlusion ambiante ou ombrage. Une carte de normales note, sous forme de couleur, la direction vers laquelle chaque petit morceau de surface est tourné.
 
-`data/parquet/sequences.json` répertorie 20 chronologies d’usure : carton sous cinq charges (10 à 200 g, grain S60), mousse, MDF (trajets en cercle et en ligne), PLA à plusieurs grains en direction linéaire et non linéaire, bois tendre, et des références de papier abrasif non usé de S40 à S240.
+`data/parquet/sequences.json` énumère 20 chronologies :
 
-Par-dessus les données, le dépôt ajoute trois couches d’outils :
+| Matériau | Séquences |
+| --- | --- |
+| Carton | cinq charges, de 10 à 200 g, grain 60 |
+| Mousse, bois tendre | une chacun |
+| MDF | un trajet circulaire et un trajet droit |
+| PLA (imprimé en 3D) | plusieurs grains, mouvement linéaire ou non |
+| Papier abrasif neuf | références du grain 40 à 240 |
 
-- `generate_datasets.py`, `read_datasets.py` et `generate_metadata.py` (CLI Typer) construisent le Parquet et les shards à partir d’un dossier `wear/` de cartes PNG, les réextraient et écrivent les métadonnées par feuille et l’index.
-- `alignment/` recale chaque séquence par une méthode SIFT/ECC en deux passes (`align.py`), recadre la zone valide commune, ajoute des points milieux Catmull-Rom dans le temps (`interpolate.py`) et extrapole les normal maps futures avec un modèle FFT et SLERP (`extrapolate.py`). `bake.py` enchaîne le tout pour une séquence ou pour toutes, et peut réempaqueter les résultats.
-- `docs/index.html` est une visionneuse de matériaux WebGPU qui lit le Parquet dans le navigateur avec parquet-wasm. `docs/serve_local.py` est un serveur FastAPI qui sert la visionneuse et les données et expose `/api/datasets`, `/api/sequences` et `/api/align/sequence`.
+Les mêmes enregistrements sont aussi empaquetés en archives WebDataset, de `shard-0000.tar` à `shard-0839.tar`, pratiques pour du code d'entraînement qui lit les fichiers en flux.
 
-## Démarrage {#installation}
+## Pourquoi il faut aligner les numérisations
 
-D’après le README :
+On ne remet jamais un échantillon exactement au même endroit sous le capteur. Il revient un peu décalé et un peu tourné. Comparer deux numérisations pixel par pixel reviendrait à comparer deux bosses différentes.
+
+La solution est celle de vos yeux quand ils superposent deux photos : repérer des détails dans les deux, puis déplacer et tourner l'une jusqu'à ce que les détails coïncident.
+
+{{< diagram "pipeline" "Seules les cartes de normales décident de l'alignement. Les autres cartes subissent le même mouvement." >}}
+
+## Retrouver deux fois la même bosse
+
+Voici l'étape d'appariement dans `alignment/align.py`. Elle utilise SIFT, une méthode classique pour trouver des points distinctifs dans une image, puis garde le mouvement sur lequel le plus de points s'accordent.
+
+{{< walk lang="python" file="alignment/align.py" url="https://github.com/ETSim/WearSurfacesDatasets/blob/6841dff6be997b20c0ec288fd1f2f36a9d8bd8fe/alignment/align.py#L83-L113" >}}
+if best_transform is None:
+    for ref_idx in range(max(0, i - 3), i):
+        kp1, des1 = sift.detectAndCompute(work_grays[i], None)
+        kp2, des2 = sift.detectAndCompute(work_grays[ref_idx], None)
+        if des1 is None or des2 is None or len(des1) < 4 or len(des2) < 4:
+            continue
+        try:
+            matches = matcher.knnMatch(des1, des2, k=2)
+        except cv.error:
+            continue
+        good = []
+        for pair in matches:
+            if len(pair) == 2:
+                m, n_other = pair
+                if m.distance < cfg.lowe_ratio * n_other.distance:
+                    good.append(m)
+        if len(good) < 10:
+            continue
+        pts1 = np.float32([kp1[m.queryIdx].pt for m in good])
+        pts2 = np.float32([kp2[m.trainIdx].pt for m in good])
+        M, inliers = cv.estimateAffinePartial2D(
+            pts1,
+            pts2,
+            method=cv.RANSAC,
+            ransacReprojThreshold=cfg.ransac_thresh,
+            maxIters=cfg.ransac_iters,
+        )
+        if M is not None and inliers is not None and np.sum(inliers) > best_score:
+            best_transform = M
+            best_score = float(np.sum(inliers))
+            best_ref_idx = ref_idx
+===
+2 | Une image est comparée à un maximum de trois précédentes, pas seulement à la première, peut-être très différente à ce stade.
+3-4 | SIFT repère des points et décrit le voisinage de chacun.
+11-16 | Test du ratio de Lowe : un appariement ne compte que s'il est nettement meilleur que le deuxième. Les textures répétitives y échouent.
+17-18 | Moins de dix bons appariements ne suffit pas pour avoir confiance.
+21-27 | RANSAC essaie des mouvements tirés de quelques points et garde celui que la majorité confirme. Seuls le décalage, la rotation et l'échelle uniforme sont permis.
+28-31 | La référence qui réunit le plus de points d'accord l'emporte.
+{{< /walk >}}
+
+Les mouvements sont ensuite enchaînés jusqu'à la première numérisation, une deuxième passe les affine, et le plus grand rectangle couvert par toutes les images est découpé. Si une séquence dépasse la mémoire, le code n'applique aucun mouvement et les images restent non alignées. Il ne le signale qu'en mode verbeux.
+
+## Parcourir une séquence
+
+La visionneuse `docs/index.html` lit le Parquet dans le navigateur avec parquet-wasm et dessine le matériau avec WebGPU. Un petit serveur FastAPI fournit les fichiers et fait l'alignement.
+
+{{< sequence title="Parcourir une séquence d'usure" >}}
+actors: Vous | Visionneuse | Serveur | Fichiers Parquet
+Vous -> Visionneuse: Choisit une séquence, clique sur Load
+Visionneuse -> Serveur: Demande les fichiers
+Serveur -> Fichiers Parquet: Lit une feuille par distance
+Serveur --> Visionneuse: Envoie les octets Parquet
+Visionneuse -> Visionneuse: Décode les cartes
+Vous -> Visionneuse: Clique sur Align
+Visionneuse -> Serveur: `POST /api/align/sequence`
+Serveur -> Serveur: Aligne, recadre, met en cache
+Serveur --> Visionneuse: Liens vers les images alignées
+Vous -> Visionneuse: Glisse le curseur de distance
+{{< /sequence >}}
+
+## Les images jamais mesurées
+
+`alignment/bake.py` peut combler les trous et dépasser la fin. Les points intermédiaires entre deux numérisations viennent d'une courbe de Catmull-Rom, qui passe en douceur par les valeurs mesurées. Les images futures viennent de `extrapolate.py` : il mesure comment les images ont changé dans le domaine des fréquences (une FFT) et répète ce changement vers l'avant.
+
+Voyez-les comme le dessin d'une hypothèse. Le code garde seulement l'inclinaison de chaque pixel, pas sa direction, et reconstruit la carte de normales à partir de cela. Les images produites sont écrites dans des dossiers nommés par distance, comme les numérisations : notez quelles distances ont été mesurées avant de citer un chiffre.
+
+{{< diagram "architecture" "Git LFS porte les gros fichiers. Tout le reste est du code qui les lit ou les reconstruit." >}}
+
+## Lancer le projet
+
+Ces commandes viennent du README ; je ne les ai pas relancées pour cette page. Git LFS est nécessaire, car les données sont stockées hors du Git ordinaire.
 
 ```bash
 git clone https://github.com/ETSim/WearSurfacesDatasets
 cd WearSurfacesDatasets
 git lfs pull
 pip install -r requirements.txt
-python docs/serve_local.py
-# ouvrir http://127.0.0.1:8080/docs/index.html
+python docs/serve_local.py --host 127.0.0.1
+# open http://127.0.0.1:8080/docs/index.html
 ```
 
-Dans la visionneuse, on choisit une séquence, on clique sur **Load sequence**, au besoin sur **Align sequence**, puis on fait défiler la distance ou on lance **Play**. Pour calculer les étapes interpolées et extrapolées :
+Pour traiter une séquence et la réempaqueter :
 
 ```bash
 python -m alignment.bake --sequence-id cartboard-raw-normal-s60-200g --pack
-python -m alignment.bake --all --pack
 ```
 
-Pour reconstruire le jeu de données à partir des PNG ou extraire les images :
+Pour reconstruire le jeu de données à partir de vos cartes PNG, ou pour extraire les images :
 
 ```bash
 python generate_datasets.py parquet --input-dir wear --output-dir data/parquet
-python generate_datasets.py webdataset --input-dir wear --output-dir data/shards
-python read_datasets.py decompress --shards-dir data/shards --output-dir data/images --workers 4
+python read_datasets.py decompress --shards-dir data/shards --output-dir data/images
 ```
 
-## Guide du dépôt {#reader-guide}
+## Accès et précautions
 
-- `data/parquet/` : feuilles Parquet, `sequences.json` et `metadata.parquet`.
-- `data/shards/` : shards WebDataset `.tar`.
-- `metadata.json` : matériaux, grains, charges, distances, montage de capture et types de cartes.
-- `alignment/` : recalage, déformation, interpolation, extrapolation, calcul et empaquetage.
-- `docs/index.html`, `docs/serve_local.py` et `docs/serve_app.py` : la visionneuse et ses serveurs locaux. `docs/prepare_viewer_parquets.py` reconstruit `sequences.json`.
-- `docs/package/` : la version de parquet-wasm embarquée pour la visionneuse.
-- `examples/Wear/powerpoint/` : une présentation PowerPoint par série d’essais (carton, mousse, MDF, PLA, papier abrasif, bois tendre).
+| Il utilise | Pour | À savoir |
+| --- | --- | --- |
+| Bande passante Git LFS et disque | Télécharger les données | Un clone sans `git lfs pull` ne contient que de petits fichiers pointeurs |
+| Le port 8080 | La visionneuse locale | Le serveur écoute sur toutes les interfaces réseau sauf avec `--host 127.0.0.1`, et il n'a pas de connexion par mot de passe |
+| Mémoire et processeur | L'alignement et le traitement | Les séquences en pleine résolution peuvent être lourdes |
+| Un navigateur avec WebGPU | La visionneuse | Sur un hébergement statique, les images se chargent mais l'alignement est désactivé |
 
-## Fonctionnalités {#features}
-
-- Séquences d’usure indexées par matériau, forme du trajet, direction, grain, charge et distance de glissement.
-- Deux formats de stockage : Parquet imbriqué pour la consultation et shards WebDataset pour la lecture en flux.
-- Visionneuse dans le navigateur avec défilement de la distance, lecture et préchargement des étapes voisines.
-- Alignement SIFT/ECC côté serveur, avec résultats en cache et téléchargement d’un atlas à plat.
-- Interpolation Catmull-Rom et extrapolation FFT et SLERP des normal maps.
-- Outils en ligne de commande pour reconstruire, extraire et décrire le jeu de données.
+Python, pandas et pyarrow gèrent les tables, OpenCV le traitement d'image. Parquet garde une carte et ses étiquettes ensemble dans un même fichier.
 
 ## Limites {#limits}
 
-- Les fichiers Parquet et les shards sont des objets Git LFS : un simple clone ne contient que des pointeurs tant que `git lfs pull` n’a pas été lancé.
-- L’arbre PNG source `wear/` utilisé par `generate_datasets.py` n’est pas dans le dépôt, et `data/aligned/` et `data/wear_extrapolated/` sont ignorés par Git.
-- Le README et `metadata.json` citent Alu et Resin, mais le `sequences.json` versionné ne contient aucune séquence Alu ni Resin.
-- Les images extrapolées sont produites par un modèle, ce ne sont pas des mesures.
-- Plusieurs séquences sont courtes (deux étapes pour certaines séries PLA et MDF), et un dossier de mousse s’appelle `4000000mm`.
-- `docs/README.md` et `metadata.json` donnent des valeurs de capture différentes (résolution, nombre de DEL, température) ; mieux vaut les lire comme descriptives.
-- Sur un hébergement statique, la visionneuse charge toujours les images, mais l’alignement est désactivé parce qu’il exige le serveur Python.
+- Le README et `metadata.json` nomment Alu et Resin, mais aucune donnée ni séquence de ce type n'est dans le dépôt.
+- L'arborescence de PNG qui sert à construire le jeu de données n'est pas incluse.
+- Les séquences ont des longueurs très différentes. Certaines n'ont que deux paliers, et un palier de mousse s'appelle `4000000mm`, ce qui ne colle pas avec le reste du jeu (8000 mm au plus).
+- `docs/README.md` et `metadata.json` donnent des réglages de capture différents : lisez-les comme des descriptions, pas comme un étalonnage.
 - Aucun test automatisé.
 
 ## Sources {#sources}
 
-- [Dépôt GitHub](https://github.com/ETSim/WearSurfacesDatasets)
 - [README](https://github.com/ETSim/WearSurfacesDatasets/blob/main/README.md)
 - [`data/parquet/sequences.json`](https://github.com/ETSim/WearSurfacesDatasets/blob/main/data/parquet/sequences.json)
 - [`alignment/align.py`](https://github.com/ETSim/WearSurfacesDatasets/blob/main/alignment/align.py)
-- [`alignment/extrapolate.py`](https://github.com/ETSim/WearSurfacesDatasets/blob/main/alignment/extrapolate.py)
 - [`docs/serve_local.py`](https://github.com/ETSim/WearSurfacesDatasets/blob/main/docs/serve_local.py)

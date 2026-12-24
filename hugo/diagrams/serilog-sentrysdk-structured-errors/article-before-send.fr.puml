@@ -1,0 +1,10 @@
+start
+:Votre code journalise une erreur;
+:Le sink ajoute le niveau,\nles étiquettes et les valeurs;
+:Votre fonction beforeSend\nexamine l’événement;
+if (Le garde-t-elle ?) then (non)
+  :Rien ne sort\nde l’application;
+  stop
+endif
+:Sentry reçoit l’événement,\navec vos changements;
+stop

@@ -1,40 +1,147 @@
-# Workshop1: Python learning notebooks
+# Workshop1: from first Python line to a price chart
 
-> Workshop1 is an AlgoETS notebook series that moves from Python fundamentals and APIs to pandas, charts and an EMA exercise.
+> Nine French Jupyter notebooks for AlgoÉTS that take a beginner from Python basics through APIs and pandas to stock price charts.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/workshop1/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/workshop1/index.md
 - Published: 2026-10-24
-- Updated: 2026-10-24
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/AlgoETS/Workshop1
-- Inspected revision: 7858d0e73ce4bee9bff9d6cf455118b8a6cef5f1
+- Created: 2023-09-07. Last activity: 2026-11-26
+- Commits: 50. Stars: 3. License: MIT
+- Languages: Jupyter Notebook 100%
 
 
-## Use cases
 
-AlgoÉTS French workshop: Jupyter notebooks from Python basics to APIs, pandas, charts and a 20-day EMA on Apple stock.
+## A workshop where each idea has somewhere to go
 
-- **Set up a Python environment** (Workshop participant, Jupyter or Colab): 0.1_python_environement covers virtualenv, Anaconda and Jupyter Lab; 0.2_jupyter_cloud shows DeepNote and Google Colab, and the README links a Colab copy of the first notebook.
-- **Learn Python basics** (Workshop participant, Jupyter or Colab): 1.1_python_basic and 1.2_python_advanced cover variables, control flow, file I/O on monfichier.txt and a small SQLite database (ma_base.db).
-- **Call a web API** (Workshop participant, Jupyter or Colab): 2.1_python_api explains REST verbs, status codes, Bearer tokens, API keys and OAuth, with requests and async httpx examples.
-- **Clean data with pandas** (Workshop participant): 3.1_python_panda walks through DataFrames, filtering with loc and iloc, missing values, merges, pandas_ta indicators and a polars comparison.
-- **Plot an EMA on Apple stock** (Workshop participant, FMP price API): 5.1_project_ema fetches AAPL daily prices from FMP historical-price-full, computes a 20-day EMA with pandas ewm and plots it against the close with Matplotlib; 4.2 adds SMA, RSI and MACD charts.
+Learning Python from lists of rules is dull. This [AlgoÉTS](https://github.com/AlgoETS) workshop gives every new idea a job: a web request becomes a table, the table becomes a column of averages, the column becomes a line on a chart. The notebooks are in French and are meant for people who are new to Python, especially those curious about markets. The club's story is told in [this article](https://antoineboucher.info/CV/blog/posts/algoets-markets-first-competition/).
 
-### Scenario: Follow the workshop up to the EMA project
+A notebook is a document where text and runnable code take turns. You run a block, look at the result, change a number and run it again.
 
-1. Clone https://github.com/AlgoETS/Workshop1.git and run pip install -r requirements.txt.
-2. Start jupyter notebook, or open 1.0-basic/1.1_python_basic.ipynb in Google Colab from the README link.
-3. Work through 1.0-basic, 2.0-api and 3.0-data in order.
-4. Open 5.0-project/5.1_project_ema.ipynb and replace YOUR_API_KEY with a Financial Modeling Prep key.
-5. Run the cells to load AAPL prices into a DataFrame, add EMA_20 and plot the close price with the 20-day EMA.
+## The path through the folders
 
-## Languages (GitHub Linguist bytes)
+| Folder | Notebooks | What you practise |
+| --- | --- | --- |
+| `0.0-install` | 2 | Virtual environments, Anaconda, Jupyter in the cloud |
+| `1.0-basic` | 2 | Variables, loops, classes, then generators, decorators, tests, async, scraping, SQLite |
+| `2.0-api` | 1 | Authentication, `requests` and `httpx`, market data services, WebSockets |
+| `3.0-data` | 1 | pandas DataFrames, cleaning, technical indicators, a look at Polars |
+| `4.0-visualisation` | 2 | Matplotlib, Seaborn, Plotly and candlestick charts |
+| `5.0-project` | 1 | Exponential moving averages of the Apple share price |
 
-| Language | % |
-| --- | ---: |
-| Jupyter Notebook | 100 |
+Each notebook has a Markdown copy beside it, so you can read it on GitHub without running anything.
+
+*Diagram: Each folder hands something to the next one. The last project uses nearly all of them.*
+
+## The final project in one picture
+
+**Drawing moving averages**
+
+```text
+actors: You | Notebook | Market API | CSV file
+You -> Notebook: Runs the first cells
+Notebook -> Market API: Asks for Apple's price history
+Market API --> Notebook: JSON, or an error
+Notebook -> CSV file: On error, reads the saved prices
+Notebook -> Notebook: Sorts rows by date
+Notebook -> Notebook: Adds one column per average
+Notebook --> You: Draws price and averages
+You -> Notebook: Changes a span and runs again
+```
+
+The saved CSV file is what makes the lesson survive: no key, an expired key or a changed service still leaves you with data.
+
+## What a moving average remembers
+
+An exponential moving average (EMA) is a running average that trusts recent days more. With a span of 20, each new price gets a weight of 2 / 21, about 0.095, and the previous average keeps the rest. If the average was 100 and today closes at 110, the new average is about 100.95. It moves toward the price, slowly. A span of 200 moves even more slowly.
+
+The project plots 9, 12, 20, 26, 50, 100 and 200 day averages so you can see that lag. A crossing of two lines does not prove that a trade would make money.
+
+## Indicators in a few lines
+
+The visualisation notebook computes two classic indicators on eight made-up prices. It is small enough to check by hand.
+
+[4.0-visualisation/4.2_visualisation_analyse.md](https://github.com/AlgoETS/Workshop1/blob/7858d0e73ce4bee9bff9d6cf455118b8a6cef5f1/4.0-visualisation/4.2_visualisation_analyse.md#L164-L190)
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Sample data
+donnees = pd.DataFrame({'Clôture': [100, 110, 105, 115, 120, 130, 125, 135]})
+
+# Calculate RSI (simplified)
+delta = donnees['Clôture'].diff(1)
+gain = (delta.where(delta > 0, 0)).rolling(window=3, min_periods=1).mean()
+loss = (-delta.where(delta < 0, 0)).rolling(window=3, min_periods=1).mean()
+rs = gain / loss
+donnees['RSI'] = 100 - (100 / (1 + rs))
+
+# Calculate MACD (simplified)
+donnees['EMA_12'] = donnees['Clôture'].ewm(span=12, adjust=False).mean()
+donnees['EMA_26'] = donnees['Clôture'].ewm(span=26, adjust=False).mean()
+donnees['MACD'] = donnees['EMA_12'] - donnees['EMA_26']
+
+# Plotting
+plt.subplot(2, 1, 1)
+plt.plot(donnees['Clôture'], label='Prix')
+plt.legend()
+
+plt.subplot(2, 1, 2)
+plt.plot(donnees['RSI'], label='RSI')
+plt.plot(donnees['MACD'], label='MACD')
+plt.legend()
+```
+
+- Lines 4-5: Eight closing prices, typed in so the result never changes.
+- Lines 8: Each day's change from the day before.
+- Lines 9-10: Average of the rises and of the falls over the last 3 days.
+- Lines 11-12: RSI squeezes the ratio of rises to falls into a number from 0 to 100.
+- Lines 15-17: MACD is the gap between a fast average and a slow one.
+- Lines 20-27: Price on top, the two indicators below.
+
+With only eight prices, a 26-day average is mostly a lesson about the formula, not about a market.
+
+## Run it
+
+You can open the [Python basics notebook in Colab](https://colab.research.google.com/github/AlgoETS/Workshop1/blob/main/1.0-basic/1.1_python_basic.ipynb) without installing anything. To work locally, the README gives these commands, which I did not run for this page:
+
+```bash
+git clone https://github.com/AlgoETS/Workshop1.git
+cd Workshop1
+pip install -r requirements.txt
+jupyter notebook
+```
+
+It asks for Python 3.10 or newer.
+
+## Keys, network and care
+
+| Some cells need | For |
+| --- | --- |
+| Internet | Every call to a web service |
+| A Financial Modeling Prep key | Price history and company figures |
+| Finnhub or Binance keys | The API examples |
+| Disk access | Small text, SQLite and CSV files written by the examples |
+
+Replace the placeholder keys in your own copy and never commit a real one. A Binance key can have trading rights; for learning, create it read-only.
+
+## Known rough edges {#limits}
+
+- The project notebook looks for its backup file at `./5.0-project/apple_stock_data.csv`. Jupyter usually starts a notebook in its own folder, where that path does not exist. Shorten it to the file name.
+- Some examples use addresses such as `api.exemple.com` that are placeholders and will not answer.
+- Versions in `requirements.txt` are not fixed, and market services change. Older cells may need updating.
+- The final cell of the Markdown copy of the indicator example has a missing parenthesis.
+- The notebooks have no automated tests.
+
+## Sources {#sources}
+
+- [README](https://github.com/AlgoETS/Workshop1/blob/main/README.md)
+- [EMA project notebook](https://github.com/AlgoETS/Workshop1/blob/main/5.0-project/5.1_project_ema.ipynb)
+- [`requirements.txt`](https://github.com/AlgoETS/Workshop1/blob/main/requirements.txt)
 
 

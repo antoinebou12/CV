@@ -1,0 +1,9 @@
+cloud "Market API\nApple's prices" as api
+file "Saved copy\n(CSV file)" as csv
+component "Table\none row per day" as t
+component "Averages\none column each" as a
+component "Chart\nprice and averages" as c
+api -down-> t
+csv .down.> t : if the API fails
+t -right-> a
+a -right-> c

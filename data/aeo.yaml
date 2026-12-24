@@ -1,233 +1,71 @@
-# AEO / answer-engine content (EN/FR). Regenerate pages: python scripts/build/generate_aeo_content.py --all
-lastUpdated: "2026-12-21"
+# Facts for search and answer engines, in English and French.
+# build_cv_page.py puts the lead, dates and topics in the CV page and its structured data.
+# build_agent_home.py publishes the questions in hugo/static/agent/home.md.
+lastUpdated: "2026-12-23"
 datePublished: "2024-06-01"
-
-metaDescription:
-  en: "About Antoine Boucher: software engineer in Montreal working on platform engineering and interactive graphics."
-  fr: "À propos d'Antoine Boucher : ingénieur logiciel à Montréal, plateforme et infographie."
 
 lead:
   en: >
-    Software engineer in Montreal working on platform engineering and interactive graphics.
-    Delivery spans TypeScript, .NET, Java/Kotlin, Python, and Docker/Kubernetes, with
-    M.Sc. research in C++/OpenGL and Blender (real-time surface wear, friction, and textures).
+    Antoine Boucher is a software engineer in Montréal working across full-stack development, DevOps and
+    graphics. He builds web services in TypeScript, .NET, Java, Kotlin and Python, runs them on Docker,
+    Kubernetes and AWS, and completed an M.Sc. at ÉTS on real-time surface wear in physics simulations.
   fr: >
-    Ingénieur logiciel à Montréal, côté plateforme et infographie interactive. Livraisons en
-    TypeScript, .NET, Java/Kotlin, Python et Docker/Kubernetes, avec une recherche de M. Sc.
-    en C++/OpenGL et Blender (usure de surface en temps réel, frottement et textures).
-
-hero:
-  kicker:
-    en: About
-    fr: À propos
-  tags:
-    en:
-      - Kubernetes and GCP
-      - GitLab CI/CD and Terraform
-      - TypeScript, .NET and Python
-      - Java/Kotlin and Docker
-      - C++/OpenGL M.Sc. research
-    fr:
-      - Kubernetes et GCP
-      - GitLab CI/CD et Terraform
-      - TypeScript, .NET et Python
-      - Java/Kotlin et Docker
-      - Recherche M. Sc. C++/OpenGL
-  actions:
-    - id: cv
-      label:
-        en: View interactive CV
-        fr: Voir le CV interactif
-      href:
-        en: index-en.html
-        fr: index-fr.html
-      primary: true
-    - id: pdf
-      label:
-        en: Download PDF
-        fr: Télécharger le PDF
-      href:
-        en: cv-en/resume.pdf
-        fr: cv-fr/resume.pdf
-    - id: cal
-      label:
-        en: Book intro call
-        fr: Réserver un appel
-      href: https://cal.com/antoine-boucher-dev/30min
-      external: true
-
-summaryCards:
-  - id: best-fit
-    title:
-      en: Best fit
-      fr: Profils ciblés
-    body:
-      en: >
-        Platform engineer, production reliability engineer, backend/cloud engineer, or
-        graphics/simulation R&D engineer.
-      fr: >
-        Ingénieur plateforme, ingénieur fiabilité production, ingénieur backend/cloud ou
-        ingénieur R&D en infographie et simulation.
-  - id: recent-work
-    title:
-      en: Recent work
-      fr: Travail récent
-    body:
-      en: >
-        Secure cloud platforms at IMC2 with GitLab CI/CD, Java services, GKE, Terraform,
-        observability, JUnit, and Playwright.
-      fr: >
-        Plateformes cloud sécurisées à l'IMC2 avec GitLab CI/CD, services Java, GKE,
-        Terraform, observabilité, JUnit et Playwright.
-  - id: for-agents
-    title:
-      en: For AI parsers
-      fr: Pour les agents IA
-    body:
-      en: >
-        Use the interactive CV, JSON Resume, Markdown resume, .well-known files, and
-        llms.txt for cleaner structured information.
-      fr: >
-        Utiliser le CV interactif, JSON Resume, le CV Markdown, les fichiers .well-known
-        et llms.txt pour une lecture plus structurée.
-
-faq:
-  - id: who
-    question:
-      en: Who is Antoine Boucher?
-      fr: Qui est Antoine Boucher ?
-    answer:
-      en: >
-        Antoine Boucher is a software engineer in Montreal whose work spans platform
-        engineering, backend systems, Kubernetes, GitLab CI/CD, Terraform, and interactive
-        graphics with C++/OpenGL and Blender. His public CV, blog, and open-source projects
-        are published at antoineboucher.info.
-      fr: >
-        Antoine Boucher est ingénieur logiciel à Montréal. Son travail combine ingénierie
-        plateforme, systèmes backend, Kubernetes, GitLab CI/CD, Terraform et infographie
-        interactive avec C++/OpenGL et Blender. Son CV, son blog et ses projets open source
-        sont publiés sur antoineboucher.info.
-
-  - id: platform-graphics
-    question:
-      en: What does platform and graphics mean in his work?
-      fr: Que signifie plateforme et infographie dans son travail ?
-    answer:
-      en: >
-        Platform engineering means the services, CI/CD pipelines, containers, cloud
-        infrastructure, and observability that help product teams ship reliably. Graphics
-        refers to real-time rendering, shaders, simulation, and Blender tooling as a
-        technical research track, not a pure artist portfolio.
-      fr: >
-        L'ingénierie plateforme désigne les services, pipelines CI/CD, conteneurs,
-        infrastructures cloud et éléments d'observabilité qui aident les équipes produit à
-        livrer de façon fiable. L'infographie désigne le rendu temps réel, les shaders, la
-        simulation et l'outillage Blender comme axe de recherche technique, pas comme
-        portfolio artistique.
-
-  - id: cicd-k8s
-    question:
-      en: What is his experience with secure CI/CD and Kubernetes?
-      fr: Quelle est son expérience en CI/CD sécurisé et Kubernetes ?
-    answer:
-      en: >
-        At IMC2, he worked with GitLab CI/CD across Java microservices on two GKE clusters
-        in GCP, with Terraform for networking and observability plus JUnit and Playwright
-        end-to-end tests. At Polytechnique Montreal, he teaches DevSecOps labs with Docker,
-        Kubernetes, GitLab, and OWASP-oriented scenarios.
-      fr: >
-        À l'IMC2, il a travaillé avec GitLab CI/CD sur des microservices Java déployés sur
-        deux clusters GKE dans GCP, avec Terraform pour le réseau et l'observabilité, puis
-        JUnit et Playwright pour les tests. À Polytechnique Montréal, il enseigne des
-        laboratoires DevSecOps avec Docker, Kubernetes, GitLab et des scénarios orientés OWASP.
-
-  - id: uml-mcp
-    question:
-      en: What is uml-mcp?
-      fr: Qu'est-ce que uml-mcp ?
-    answer:
-      en: >
-        uml-mcp is an open-source Model Context Protocol server that turns architecture
-        prompts into UML and related diagrams using Mermaid, PlantUML, and Kroki. Repository:
-        https://github.com/antoinebou12/uml-mcp
-      fr: >
-        uml-mcp est un serveur Model Context Protocol open source qui transforme des prompts
-        d'architecture en diagrammes UML et apparentés avec Mermaid, PlantUML et Kroki.
-        Dépôt: https://github.com/antoinebou12/uml-mcp
-
-  - id: contact
-    question:
-      en: How can recruiters or collaborators contact him?
-      fr: Comment le joindre pour un poste ou une collaboration ?
-    answer:
-      en: >
-        Intro call (30 min): https://cal.com/antoine-boucher-dev/30min. Email
-        antoine@antoineboucher.info. Interactive CV:
-        https://antoineboucher.info/CV/index-en.html
-      fr: >
-        Appel d'intro (30 min) : https://cal.com/antoine-boucher-dev/30min. Courriel :
-        antoine@antoineboucher.info. CV interactif :
-        https://antoineboucher.info/CV/index-fr.html
-
-  - id: machine-readable
-    question:
-      en: Where is his machine-readable resume for agents and parsers?
-      fr: Où trouver son CV machine-lisible pour agents et parseurs ?
-    answer:
-      en: >
-        Use JSON Resume at https://antoineboucher.info/CV/resume.json, Markdown at
-        https://antoineboucher.info/CV/resume.md, and agent discovery files under
-        https://antoineboucher.info/CV/.well-known/ plus llms.txt on the site root.
-      fr: >
-        Utiliser JSON Resume à https://antoineboucher.info/CV/resume-fr.json, le Markdown à
-        https://antoineboucher.info/CV/resume-fr.md, les fichiers de découverte sous
-        https://antoineboucher.info/CV/.well-known/ et llms.txt à la racine du site.
-
-recognition:
-  en:
-    - AWS Certified Cloud Practitioner and AWS Cloud Quest tracks, with Credly badges linked on the CV.
-    - Teaching assistant for DevSecOps (LOG 8100) at Polytechnique Montreal and engineering courses at ÉTS.
-    - Open-source maintainer of uml-mcp, an MCP server for architecture diagrams.
-  fr:
-    - AWS Certified Cloud Practitioner et parcours AWS Cloud Quest, avec badges Credly liés dans le CV.
-    - Auxiliaire d'enseignement DevSecOps (LOG 8100) à Polytechnique Montréal et pour des cours d'ingénierie à l'ÉTS.
-    - Mainteneur open source de uml-mcp, un serveur MCP pour les diagrammes d'architecture.
-
-technicalProfile:
-  heading:
-    en: Quick technical profile
-    fr: Profil technique rapide
-  subtitle:
-    en: Useful keywords for humans, ATS systems, and AI search.
-    fr: Mots-clés utiles pour humains, ATS et recherche par IA.
-  bullets:
-    en:
-      - "Platform: Kubernetes, GKE, GCP, Docker, Terraform, GitLab CI/CD, observability, DevSecOps."
-      - "Backend: Java, Kotlin, Python, APIs, microservices, testing, automation, developer tooling."
-      - "Graphics: C++, OpenGL/GLSL, Blender, simulation, real-time rendering, texture-space surface wear."
-    fr:
-      - "Plateforme: Kubernetes, GKE, GCP, Docker, Terraform, GitLab CI/CD, observabilité, DevSecOps."
-      - "Backend: Java, Kotlin, Python, API, microservices, tests, automatisation, outillage développeur."
-      - "Infographie: C++, OpenGL/GLSL, Blender, simulation, rendu temps réel, usure de surface en espace texture."
+    Antoine Boucher est ingénieur logiciel à Montréal, en développement full stack, DevOps et infographie.
+    Il conçoit des services web en TypeScript, .NET, Java, Kotlin et Python, les exploite avec Docker,
+    Kubernetes et AWS, et a fait à l'ÉTS une maîtrise sur l'usure de surface en temps réel dans des simulations physiques.
 
 personKnowsAbout:
-  en:
-    - Platform engineering
-    - Kubernetes
-    - DevSecOps
-    - GCP
-    - Terraform
-    - GitLab CI/CD
-    - OpenGL
-    - C++
-    - Blender
-  fr:
-    - Ingénierie plateforme
-    - Kubernetes
-    - DevSecOps
-    - GCP
-    - Terraform
-    - GitLab CI/CD
-    - OpenGL
-    - C++
-    - Blender
+  en: [Full-stack development, DevOps, DevSecOps, Model Context Protocol, Real-time graphics, Physics simulation]
+  fr: [Développement full stack, DevOps, DevSecOps, Model Context Protocol, Infographie temps réel, Simulation physique]
+
+faq:
+  - question: { en: "Who is Antoine Boucher?", fr: "Qui est Antoine Boucher ?" }
+    answer:
+      en: >
+        A software engineer in Montréal working across full-stack development, DevOps and graphics. Since August 2026
+        he has been a software developer intern at La Caisse. Before that he worked on secure cloud platforms at IMC2,
+        and taught at Polytechnique Montréal and ÉTS.
+      fr: >
+        Un ingénieur logiciel de Montréal, en développement full stack, DevOps et infographie. Depuis août 2026, il est
+        stagiaire développeur à La Caisse. Avant, il a travaillé sur des plateformes cloud sécurisées à l'IMC2 et enseigné
+        à Polytechnique Montréal et à l'ÉTS.
+  - question: { en: "What roles is he looking for?", fr: "Quels postes recherche-t-il ?" }
+    answer:
+      en: Software, full-stack and DevOps roles in Montréal or remote, in French or English.
+      fr: Des postes en développement logiciel, full stack et DevOps, à Montréal ou à distance, en français ou en anglais.
+  - question: { en: "What is his experience with CI/CD and Kubernetes?", fr: "Quelle est son expérience en CI/CD et Kubernetes ?" }
+    answer:
+      en: >
+        At IMC2 he split a monolith into one repository per service and ran five GitLab CI/CD pipelines across two Google
+        Kubernetes Engine clusters, with Terraform, JUnit and Playwright. At La Caisse he deploys containers on Amazon ECS with AWS CDK.
+      fr: >
+        À l'IMC2, il a découpé un monolithe en un dépôt par service et exploité cinq pipelines GitLab CI/CD sur deux grappes
+        Google Kubernetes Engine, avec Terraform, JUnit et Playwright. À La Caisse, il déploie des conteneurs sur Amazon ECS avec AWS CDK.
+  - question: { en: "What is uml-mcp?", fr: "Qu'est-ce que uml-mcp ?" }
+    answer:
+      en: >
+        His open-source Model Context Protocol server, which lets AI assistants draw UML and other diagrams in the chat.
+        Code: https://github.com/antoinebou12/uml-mcp
+      fr: >
+        Son serveur Model Context Protocol open source, qui permet aux assistants IA de tracer des diagrammes UML et autres
+        dans la conversation. Code : https://github.com/antoinebou12/uml-mcp
+  - question: { en: "What is his most used library?", fr: "Quelle est sa bibliothèque la plus utilisée ?" }
+    answer:
+      en: >
+        Serilog.Sinks.SentrySDK, which sends .NET logs from Serilog to Sentry. Its five NuGet packages add up to
+        302,931 downloads on December 23, 2026.
+      fr: >
+        Serilog.Sinks.SentrySDK, qui envoie les journaux .NET de Serilog vers Sentry. Ses cinq paquets NuGet totalisent
+        302 931 téléchargements au 23 décembre 2026.
+  - question: { en: "What was his master's research?", fr: "Sur quoi portait sa recherche de maîtrise ?" }
+    answer:
+      en: >
+        Real-time surface wear in interactive physics simulations, with dynamic friction and textures, at ÉTS. The poster
+        placed second in Optics at CAÉC 2026.
+      fr: >
+        L'usure de surface en temps réel dans des simulations physiques interactives, avec frottement et textures
+        dynamiques, à l'ÉTS. L'affiche a pris la deuxième place en optique au CAÉC 2026.
+  - question: { en: "How can someone contact him?", fr: "Comment le joindre ?" }
+    answer:
+      en: "Email antoine@antoineboucher.info or book a 30-minute call at https://cal.com/antoine-boucher-dev/30min"
+      fr: "Par courriel à antoine@antoineboucher.info, ou un appel de 30 minutes à https://cal.com/antoine-boucher-dev/30min"

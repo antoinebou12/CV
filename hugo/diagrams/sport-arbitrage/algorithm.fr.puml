@@ -1,0 +1,17 @@
+start
+:Lire les cotes et la mise totale;
+:Former les deux paires entre les sites\n(trois cotes chacune s'il y a un nul);
+repeat
+  :S = somme des 1 / cote;
+  if (S < 1 ?) then (oui)
+    :mise = total x (1 / cote) / S;
+    :gain = mise x cote;
+    :Afficher une carte de résultat;
+  else (non)
+  endif
+repeat while (autre combinaison ?) is (oui) not (non)
+if (au moins une carte ?) then (non)
+  :Afficher « No Arbitrage Opportunities Found »;
+else (oui)
+endif
+stop

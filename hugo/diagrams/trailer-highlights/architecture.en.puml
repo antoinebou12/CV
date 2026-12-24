@@ -1,0 +1,18 @@
+rectangle "Where the trailer comes from" {
+  component "A video file" as f
+  component "A link" as l
+  component "Popular films" as p
+}
+component "Original video" as o
+component "Small black and\nwhite copies" as s
+component "Score for each\npair of pictures" as n
+component "Ten second window\nwith the highest total" as w
+component "Clip, with sound" as c
+f -down-> o
+l -down-> o
+p -down-> o
+o -down-> s
+s -down-> n
+n -down-> w
+w -down-> c : where to cut
+o -down-> c

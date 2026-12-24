@@ -1,67 +1,68 @@
 {
-  "title": "AINewsTracker: from headline to backtest",
+  "title": "AINewsTracker: is this headline good news?",
   "lines": [
     {
       "speaker": "A",
-      "text": "A financial headline lands, and a few seconds later somebody wants to know what it means for a stock. AINewsTracker is a Python service built around that moment, from collecting the news to testing strategies against it."
+      "text": "Shares fell less than feared. Quick, is that good news or bad news?"
     },
     {
       "speaker": "B",
-      "text": "So it's a news reader that thinks a little?"
+      "text": "Good, I think. But the word \"fell\" made me hesitate."
     },
     {
       "speaker": "A",
-      "text": "Sort of. It's a web application from AlgoÉTS, built with FastAPI. It collects financial news, analyses the text of each article and exposes what it finds through an API."
+      "text": "A program hesitates too. That's the problem behind AINewsTracker, a project from AlgoETS, the student algorithmic trading club at ÉTS. Antoine led that club."
     },
     {
       "speaker": "B",
-      "text": "Where does the news come from?"
+      "text": "So what happens to a headline like that one?"
     },
     {
       "speaker": "A",
-      "text": "From RSS feeds, from GNews and from other feeds you configure. There's also a seeding step that loads company data and news from outside sources, so the service has material to work with."
+      "text": "The article goes to FinBERT, a language model trained on financial text. Back come three probabilities: positive, negative and neutral. Together they add up to one."
     },
     {
       "speaker": "B",
-      "text": "And what does analysing the text actually give you?"
+      "text": "And we keep the winner?"
     },
     {
       "speaker": "A",
-      "text": "Sentiment, topics, and an allocation of tickers, so you know which companies an article is about. Articles end up in MongoDB, and Redis handles caching."
+      "text": "It keeps all three, along with the name of the model that produced them. If the model changes one day, you can still tell the old labels from the new ones."
     },
     {
       "speaker": "B",
-      "text": "How is it organised inside?"
+      "text": "Does a high score mean the stock is about to move?"
     },
     {
       "speaker": "A",
-      "text": "Quite cleanly. One main file assembles the service and registers the route groups: news, articles, companies, users, seeding and strategies. News goes through a processing service, then text metrics, then a repository layer before it reaches the database."
+      "text": "No. It says how sure the model is about its label. It says nothing about the price, and it isn't investment advice."
     },
     {
       "speaker": "B",
-      "text": "You said strategies. Where do those fit?"
+      "text": "Who would use this?"
     },
     {
       "speaker": "A",
-      "text": "That's the second half of the story. A separate path takes the stored information and runs historical backtests. You can ask for a strategy to run for a single company, or for a whole list of them."
+      "text": "Someone with a question like: what happens after a run of bad headlines? To test that, a program needs numbers with dates on them, and this service hands them over."
     },
     {
       "speaker": "B",
-      "text": "So the news side and the trading side share the same data."
+      "text": "What if the same story gets collected twice?"
     },
     {
       "speaker": "A",
-      "text": "Exactly. You can create and read articles, look a company up by its ticker, even read an article's score. And it runs either through Poetry or with Docker Compose, with FastAPI generating a documentation page for every route."
+      "text": "Each article is matched on its link. Collect it again and the record is updated, so there's no second copy."
     },
     {
       "speaker": "B",
-      "text": "Is there more to see in the written version?"
+      "text": "And the trading test itself?"
     },
     {
       "speaker": "A",
-      "text": "Yes. The full page has the architecture diagram, and a companion article follows one piece of news from an incoming feed all the way to a stored article. Worth a read if you like seeing the plumbing."
+      "text": "A first strategy is written, but it isn't connected yet. What's complete today is the first half: collect, label, store and serve. The page works through one score by hand, if you want to check the math."
     }
   ],
-  "audio_hash": "b3dc1dc11d71ff8b",
-  "duration_seconds": 120
+  "audio_hash": "7acc8b8bd056f3d7",
+  "duration_seconds": 95,
+  "source_hash": "770213a4be692013"
 }

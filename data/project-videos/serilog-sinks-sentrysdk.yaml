@@ -1,0 +1,36 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Your .NET logs, sent on to Sentry"
+  goal:
+    - "Your application writes careful logs, and the day something breaks in production, they are sitting in a file nobody has opened."
+    - "This package forwards Serilog logs to Sentry, the error tracking service, without changing the log calls in your code."
+  parts: ["Your .NET app", "Serilog", "Sentry sink", "Sentry"]
+  how:
+    - "Your app logs through Serilog, and the sink picks up each event."
+    - "It translates the level and the properties, then sends a message or an exception to Sentry."
+  uses:
+    - { label: "Start from settings", say: "Put your project key and a few options in the settings file, and the logs start flowing." }
+    - { label: "See what led to it", say: "Earlier log lines travel along as breadcrumbs, so an error arrives with the steps that came before it." }
+    - { label: "Filter before sending", say: "Add your own filter to clean up sensitive data before it leaves the app." }
+  close: "In logging, a sink is simply where the messages go. This one has a forwarding address."
+  image: images/projects/serilog-sinks-sentrysdk.webp
+  image_alt: "One logged payment error and the matching event with its values"
+  number: { value: "302,000", unit: "NuGet downloads" }
+fr:
+  tagline: "Vos journaux .NET, acheminés jusqu'à Sentry"
+  goal:
+    - "Votre application tient de beaux journaux, et le jour où ça casse en production, ils dorment dans un fichier que personne n'a ouvert."
+    - "Ce paquet achemine les journaux Serilog vers Sentry, le service de suivi d'erreurs, sans toucher aux appels déjà dans votre code."
+  parts: ["Votre application .NET", "Serilog", "Récepteur Sentry", "Sentry"]
+  how:
+    - "Votre application continue d'écrire avec Serilog, et le récepteur attrape chaque événement au passage."
+    - "Il traduit le niveau et les propriétés, puis envoie un message ou une exception à Sentry."
+  uses:
+    - { label: "Partir des réglages", say: "Mettez la clé du projet et quelques options dans le fichier de configuration, et c'est parti." }
+    - { label: "Voir ce qui a précédé", say: "Les journaux précédents voyagent avec l'erreur, qui arrive donc avec les étapes qui l'ont précédée." }
+    - { label: "Filtrer avant l'envoi", say: "Ajoutez votre propre filtre pour nettoyer les données sensibles avant qu'elles sortent." }
+  close: "En anglais, on appelle ça un « sink », comme un évier. Celui-ci est bien raccordé."
+  image: images/projects/serilog-sinks-sentrysdk.webp
+  image_alt: "Une erreur de paiement journalisée et l'événement correspondant avec ses valeurs"
+  number: { value: "302 000", unit: "téléchargements NuGet" }

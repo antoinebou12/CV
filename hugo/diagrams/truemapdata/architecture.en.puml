@@ -1,0 +1,14 @@
+left to right direction
+file ".tmd file" as f
+component "Reader" as r
+database "Height grid\nand metadata" as g
+component "Plots and profiles" as v
+component "Roughness and wear" as m
+component "Texture maps" as t
+component "3D meshes" as o
+f --> r
+r --> g
+g --> v
+g --> m
+g --> t
+g --> o

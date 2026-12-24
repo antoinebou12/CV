@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: Chart scripts you can paste and adjust
+  goal:
+    - Two lines cross on a stock chart, and you wonder whether that signal ever meant anything.
+    - TradingViewBuilder, from the AlgoÉTS club, gathers short TradingView scripts, one file per technique.
+  parts: [Script file, Pine Editor, TradingView chart, Simulated trades]
+  how:
+    - You copy a script file into the Pine Editor, the code panel that sits under a TradingView chart.
+    - Once added, it draws its lines on the chart, and the strategy versions also mark simulated trades.
+  uses:
+    - { label: Draw an indicator, say: "Plot the RSI or the MACD with its levels, and get used to reading it." }
+    - { label: Replay a rule, say: "Run a crossover on past prices and look at every entry." }
+    - { label: Change the settings, say: "Open the gear icon and try another period without touching the code." }
+  close: Most of the scripts target an older version of Pine, so a few need repairs. And a tidy backtest promises nothing about tomorrow.
+fr:
+  tagline: Des scripts de graphiques à coller et ajuster
+  goal:
+    - Deux lignes se croisent sur un graphique boursier, et vous vous demandez si ce signal veut dire quelque chose.
+    - TradingViewBuilder, du club AlgoÉTS, rassemble de courts scripts TradingView, un fichier par technique.
+  parts: [Fichier de script, Pine Editor, Graphique TradingView, Opérations simulées]
+  how:
+    - Vous copiez un fichier de script dans le Pine Editor, le panneau de code sous un graphique TradingView.
+    - Une fois ajouté, il trace ses lignes sur le graphique, et les versions stratégie marquent aussi des opérations simulées.
+  uses:
+    - { label: Tracer un indicateur, say: "Affichez le RSI ou le MACD avec ses niveaux, et apprenez à le lire." }
+    - { label: Rejouer une règle, say: "Lancez un croisement sur des prix passés et regardez chaque entrée." }
+    - { label: Changer les réglages, say: "Ouvrez l'engrenage et essayez une autre période sans toucher au code." }
+  close: La plupart des scripts visent une vieille version de Pine, et quelques-uns sont à réparer. Un beau backtest ne promet rien.

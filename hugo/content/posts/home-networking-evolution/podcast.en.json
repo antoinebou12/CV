@@ -1,64 +1,76 @@
 {
-  "title": "From closet servers to a home lab",
+  "title": "A server in the closet",
   "lines": [
     {
       "speaker": "A",
-      "text": "Cloud bills can push you to do something unusual: build your own data center in a closet. That's how Antoine's home lab got started."
+      "text": "Picture a closet. Same shelves as yours, probably. Except on this one, between the router and a tangle of blue cables, there's a data centre server from around 2010."
     },
     {
       "speaker": "B",
-      "text": "A real server closet? At home?"
+      "text": "And someone sleeps near that thing?"
     },
     {
       "speaker": "A",
-      "text": "Yes. University courses covered IP, VPNs and routing on paper, but running real services at home made it concrete. He wanted a place to experiment without an invoice, and a story to tell that goes beyond using AWS once."
+      "text": "Close to it, yes. That's why Antoine wrapped it in acoustic foam. It's a Dell PowerEdge R710, with two Xeon processors and twenty-four gigabytes of memory. The specs are handwritten on a strip of paper taped to the front."
     },
     {
       "speaker": "B",
-      "text": "So where did he begin?"
+      "text": "Best inventory system ever. Why put it there in the first place?"
     },
     {
       "speaker": "A",
-      "text": "With Docker. He matched free container stacks to jobs he was paying for in the cloud, like media and dashboards. The rule that stuck was one compose file per concern, so if Plex acted up, he recycled one volume instead of rebuilding the machine."
+      "text": "He was paying cloud bills for things an old computer could do. And his courses covered networking on paper. He wanted to try it for real."
     },
     {
       "speaker": "B",
-      "text": "Smart. And the hardware?"
+      "text": "So what does it actually run?"
     },
     {
       "speaker": "A",
-      "text": "A Dell PowerEdge R710 with two Xeon processors and 24 gigabytes of RAM, plus an older machine. Bash scripts install Ubuntu, CentOS or Proxmox, so reinstalling after an experiment is painless. Proxmox lets him snapshot before trying something bold."
+      "text": "Containers. Think of each one as an app in its own sealed box. In May 2020 he put his media server in a single Docker Compose file, where every service keeps its data under the same main folder. One place to look, whatever the app."
     },
     {
       "speaker": "B",
-      "text": "Like saving a video game before the boss fight."
+      "text": "So the media player and the file browser see the same files."
     },
     {
       "speaker": "A",
-      "text": "Ha, exactly. For reaching things from outside, Caddy is the reverse proxy, and it gets HTTPS certificates automatically. WireGuard is the V P N, and Antoine contributed small setup helpers so friends could connect without a week of reading manuals."
+      "text": "Exactly. And around that he added small tools: feeds, notes, a personal budget. His list of things to try reached eighty-six."
     },
     {
       "speaker": "B",
-      "text": "Did the setup grow over time?"
+      "text": "Eighty-six! That's a lot of browser tabs."
     },
     {
       "speaker": "A",
-      "text": "After a move, he added VLANs and Proxmox virtual machines for club projects, drew the network in Lucidchart and in a C4 style for explaining it, and moved public sites to static hosting, keeping the lab for private services."
+      "text": "That was the next problem. So in March 2021 he started his own dashboard, DasherControl, written in Rust and Vue. Every service becomes a panel you can move and resize, and you save the arrangement as a workspace. There's even a panel to start and stop the containers."
     },
     {
       "speaker": "B",
-      "text": "What's the big takeaway?"
+      "text": "He built an app to look at his apps."
     },
     {
       "speaker": "A",
-      "text": "A home lab is a sandbox for platform instincts: automate installs, document the layout, and plan for failure. It leads straight to his MediaBox Docker Compose project."
+      "text": "He did, mostly in three months. And to reach it all from outside, a small rented server takes the visitors, and an encrypted WireGuard tunnel carries requests back home. He even wrote setup helpers so his friends could connect."
     },
     {
       "speaker": "B",
-      "text": "The full post has photos of the real wall of cables."
+      "text": "Is it still growing?"
+    },
+    {
+      "speaker": "A",
+      "text": "It went the other way for part of it. His public sites moved to static hosting, and the lab kept the private services, like the readings from his bathroom scale."
+    },
+    {
+      "speaker": "B",
+      "text": "The bathroom scale. Of course."
+    },
+    {
+      "speaker": "A",
+      "text": "That one has its own story. The full write-up has the photos, including the foam."
     }
   ],
-  "source_hash": "3847921ce0efe67f",
-  "audio_hash": "419292322d718438",
-  "duration_seconds": 115
+  "audio_hash": "52a9e5992e798389",
+  "duration_seconds": 128,
+  "source_hash": "5c12d7c4b44a31b2"
 }

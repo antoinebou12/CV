@@ -1,61 +1,64 @@
-# Dimension : relier les mathématiques Rust au rendu
+# Dimension, une pile graphique en Rust à partir de la matrice
 
-> Dans mon workspace Dimension : stockage matriciel, méthodes numériques, transformations de scène et rendu wgpu sur le web et en natif.
+> Mon espace de travail Rust pour apprendre l'infographie par la base : bibliothèque de maths, rendu wgpu, physique et cinématique dans le navigateur.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/posts/dimension-rust-math-rendering/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/dimension-rust-math-rendering/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-24
 - Tags: Rust, Graphics, Linear Algebra, Wgpu
-- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)Dimension est mon workspace Rust pour mes expériences en mathématiques et en infographie. Le point de départ est `mathlib` : la bibliothèque expose le stockage matriciel, des solveurs numériques et les transformations utilisées côté CPU par le module de rendu.
+- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-![Architecture du projet](https://antoineboucher.info/CV/blog/posts/dimension-rust-math-rendering/images/renderer-architecture.png)
 
-## Architecture
 
-```mermaid
-flowchart LR
-  Geometry["Géométrie"] --> Math["Transformations CPU<br/>mathlib"]
-  Math --> Scene["Scène et caméras"]
-  Scene --> Render["Rendu wgpu"]
-  Render --> Native["Fenêtre native"]
-  Render --> Web["Canvas web"]
-```
+Le code d'infographie s'appuie sur des bibliothèques d'algèbre linéaire auxquelles on se fie sans regarder à l'intérieur. Dimension est l'endroit où je regarde à l'intérieur. C'est un espace de travail Rust qui commence par la façon de ranger une matrice en mémoire et finit par un bras articulé qu'on déplace dans un onglet de navigateur, avec le même code d'un bout à l'autre.
 
-L’application fournit la géométrie et les transformations. La scène organise les entités et les caméras; le moteur prépare le travail GPU pour une fenêtre native ou un canevas web. Ce parcours de rendu ne signifie pas que tous les calculs numériques passent sur le GPU.
+## Au départ, une bibliothèque de mathématiques
 
-[Lire le parcours du code, composant par composant](https://antoineboucher.info/CV/blog/fr/projects/notes/dimension/).
+Le premier commit date du 2 février 2026, et pendant quelques jours il n'y a eu que `mathlib` : des vecteurs, des matrices et des façons de les stocker. Une matrice dense garde tous les nombres. Une matrice creuse garde les quelques valeurs non nulles, par ligne ou par colonne, et ce choix décide quelles opérations seront rapides bien avant que quoi que ce soit s'affiche.
 
-## L’essayer dans le navigateur
+Un peu d'arithmétique montre pourquoi. Prenons un tableau de 1 000 lignes et 1 000 colonnes où seulement 3 000 cases ne sont pas nulles. Le stockage dense écrit un million de nombres, presque tous des zéros. Le stockage par ligne garde les 3 000 valeurs, la colonne de chacune et le début de chaque ligne, soit environ 7 000 nombres en tout. Lire une ligne entière est alors rapide. Lire une colonne entière oblige à fouiller toutes les lignes, et le stockage par colonne existe pour ce cas.
 
-Les mêmes crates se compilent en WebAssembly, et le dépôt publie chaque démo comme une page statique. Choisissez-en une ci-dessous et lancez-la : elle tourne dans votre navigateur, sans rien installer.
+Sont venus ensuite les décompositions classiques (LU, Cholesky, SVD), la recherche de racines, l'intégration numérique, le bruit et les transformations 4×4 dont dépend l'infographie. Des bibliothèques établies font déjà tout cela. Les écrire ici permet d'ouvrir et de suivre chaque étape.
 
-Rendu | https://antoinebou12.github.io/Dimension/render/ | Un cube, un tétraèdre et un cylindre dessinés par le moteur wgpu, avec un gizmo de transformation et la sélection d’objets.
-Géométrie | https://antoinebou12.github.io/Dimension/geometry/ | Démos de maillages de la crate geometry.
-Mathlib | https://antoinebou12.github.io/Dimension/mathlib/ | Algèbre linéaire, graphes, optimisation, bruit, transformations et calculs de caméra de mathlib.
+## Donner aux nombres quelque chose à dessiner
+
+En moins de deux semaines, l'espace de travail comptait d'autres modules. `render` dessine avec [wgpu](https://wgpu.rs/), qui parle à la carte graphique par Vulkan, Metal, DirectX ou WebGPU selon l'endroit où il s'exécute. Il utilise `mathlib` pour tout ce qui se passe côté CPU : la caméra, la projection et la position de chaque objet par rapport à son parent.
+
+Cette relation de parenté est un arbre. Si on bouge une épaule, le coude, le poignet et la main suivent, parce que chacun garde sa position relative à l'articulation précédente. Le même type d'arbre de `mathlib` sert deux modules : `render` pour les scènes, et `kinematics` pour les bras.
+
+![Des sphères bleues reliées par une ligne, les dernières près d'un cube orange, et une seconde chaîne de sphères vertes](https://antoineboucher.info/CV/blog/posts/dimension-rust-math-rendering/images/kinematics-demo.webp "La démo de cinématique dans un navigateur. La chaîne bleue se plie pour atteindre la cible orange; un menu permet de changer de solveur.")
+
+La cinématique est l'endroit où les mathématiques deviennent visibles. Passer des angles des articulations à la position de la main, c'est de la multiplication. Partir de la position voulue pour retrouver les angles est un problème qui a plusieurs réponses, ou aucune, et j'ai implémenté plusieurs solveurs pour comparer leur comportement : FABRIK, qui tire la chaîne dans un sens puis dans l'autre jusqu'à ce qu'elle convienne, et d'autres fondés sur les dérivées.
+
+Deux tiges de longueur 1, reliées par un coude, avec l'épaule à `(0, 0)`, suffisent pour le voir. Si la première pointe vers le haut et la seconde vers la droite, la main est à `(1, 1)`. Il y a une seule réponse, et une addition la donne. Partons maintenant de la main. Quelle pose atteint `(1, 1)` ? Vers le haut puis vers la droite convient, vers la droite puis vers le haut aussi. Pour une cible à `(3, 0)`, aucune pose ne convient, parce que deux tiges de longueur 1 ne vont jamais aussi loin.
+
+*Schéma : FABRIK répète deux tractions, une depuis chaque bout, jusqu'à ce que la main soit assez près de la cible.*
+
+La boucle s'arrête aussi après un nombre de tours fixé. Si la cible est hors de portée, le solveur tend la chaîne en ligne droite vers elle, le plus près possible.
+
+Le module `physics` suit la même idée avec des particules, des corps rigides et des corps mous, tous traités par un seul solveur à base de positions appelé XPBD.
+
+## Le navigateur comme banc d'essai
+
+Comme Rust se compile en WebAssembly, chaque démo est aussi une page web statique, reconstruite à partir du dépôt. N'importe qui peut essayer l'état actuel du code avec un simple lien. Vous pouvez les lancer ici.
+
+*WebAssembly* est un format compact pour les programmes, que tous les navigateurs récents savent exécuter, peu importe le langage d'origine. La page télécharge le code compilé et l'exécute sur votre propre ordinateur : il n'y a rien à installer.
+
+Rendu | https://antoinebou12.github.io/Dimension/render/ | Un cube, un tétraèdre et un cylindre, avec un gizmo de transformation et la sélection d'objets.
+Cinématique | https://antoinebou12.github.io/Dimension/kinematics/ | Deux bras résolus par cinématique inverse. Glissez avec le bouton droit pour déplacer la cible.
+Géométrie | https://antoinebou12.github.io/Dimension/geometry/ | Démos de maillages du module geometry.
+Mathlib | https://antoinebou12.github.io/Dimension/mathlib/ | Algèbre linéaire, graphes, optimisation, bruit, transformations et calculs de caméra.
 Plongements | https://antoinebou12.github.io/Dimension/mathlib/recommendation/ | Des plongements de texte réduits en 3D par ACP. Cliquez sur un point pour voir les documents proches.
 
-Le dépôt publie aussi une [démo de cinématique](https://antoinebou12.github.io/Dimension/kinematics/) (un bras à trois articulations résolu par cinématique inverse) et une [démo de physique](https://antoinebou12.github.io/Dimension/physics/) (corps rigides avec XPBD). Elles demandent un navigateur avec WebGPU et s’ouvrent dans leur propre onglet.
+La [démo de physique](https://antoinebou12.github.io/Dimension/physics/), où l'on peut laisser tomber des sphères, des boîtes et un bloc de gelée, s'ouvre mieux dans son propre onglet.
 
-## Commencer par le stockage
+Séparer le code de plateforme de la scène et des calculs rend tout cela possible. La même scène s'ouvre dans une fenêtre native ou un canevas web, et seule une mince couche fait la différence.
 
-[`mathlib/src/lib.rs`](https://github.com/antoinebou12/Dimension/blob/main/mathlib/src/lib.rs) expose du stockage dense et des formats creux comme CRS et CCS. L’API comprend aussi des matrices, des vecteurs, des vues et des sous-matrices. Ces choix interviennent avant le premier dessin : ils déterminent comment le code représente et transmet ses données.
+## La suite
 
-Le même point d’entrée expose les décompositions LU, Cholesky et SVD, ainsi que la recherche de racines et l’intégration numérique. Les fonctions GPU sont optionnelles. L’abstraction d’exécution représente un choix de conception ; elle ne constitue pas une mesure de gain de vitesse. Je ne présente pas de comparaison de performance ici.
+Le code contient des bancs de mesure et un chemin optionnel qui exécute le calcul matriciel sur le GPU, mais je n'ai pas publié de chiffres, alors je ne promets rien sur la vitesse. C'est la prochaine étape : des tailles d'entrée fixes, un matériel nommé et une comparaison avec un module établi comme nalgebra.
 
-## Suivre une transformation dans la scène
+Dimension est du code exploratoire, un atelier où construire de petites versions de grandes choses. Son module de physique partage un sujet avec [ma recherche sur le contact et l'usure](https://antoineboucher.info/CV/blog/fr/posts/thesis-wear-texture-space/), à une échelle qui tient dans un onglet. La [page du projet](https://antoineboucher.info/CV/blog/fr/projects/notes/dimension/) parcourt le code, et la [source est sur GitHub](https://github.com/antoinebou12/Dimension).
 
-[`render/src/lib.rs`](https://github.com/antoinebou12/Dimension/blob/main/render/src/lib.rs) décrit un moteur wgpu qui utilise `mathlib` pour les transformations CPU et les calculs de caméra. Il expose notamment `World`, `EntityId`, `Transform`, les caméras et les cibles de rendu.
-
-La scène représente les relations parent-enfant dans un arbre. Une transformation locale s’inscrit donc dans une hiérarchie : déplacer un parent modifie le repère dans lequel ses enfants sont rendus. La sérialisation est optionnelle, sous la fonctionnalité `serde`.
-
-La couche plateforme prend en charge les fenêtres natives et les cibles WebAssembly avec canvas. Séparer cette couche du code de scène et des calculs permet de partager des composants, sans pour autant prouver un comportement identique sur chaque GPU ou navigateur.
-
-## Lire le workspace au-delà du README
-
-Le [`Cargo.toml`](https://github.com/antoinebou12/Dimension/blob/main/Cargo.toml) racine contient des crates de rendu, géométrie, collision, cinématique, physique, réseau, parsing et calcul neuronal, en plus de `mathlib`. Le README reste centré sur les mathématiques. Le manifeste et les points d’entrée des modules donnent une vue plus complète de la structure actuelle.
-
-Ce code reste exploratoire. Pour justifier un résultat de performance, il faudrait un benchmark reproductible avec la taille des données et le matériel utilisé. Le dépôt montre pour l’instant comment je relie les calculs numériques à mes travaux d’infographie.
-
-[Voir Dimension sur GitHub](https://github.com/antoinebou12/Dimension).

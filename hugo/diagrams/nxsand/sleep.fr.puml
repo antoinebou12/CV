@@ -1,0 +1,5 @@
+[*] --> Awake
+state "Éveillé\nles règles tournent" as Awake
+state "Endormi\nrègles sautées" as Asleep
+Awake --> Asleep : 30 images calmes
+Asleep --> Awake : peindre ou charger

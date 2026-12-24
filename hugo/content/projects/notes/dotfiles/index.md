@@ -1,10 +1,111 @@
 ---
-title: ".dotfiles: A shell environment in scripts"
+title: "dotfiles: setting up a new Linux machine"
 date: 2026-10-23T12:00:00-04:00
-description: "These dotfiles collect the shell and editor setup I used across machines. The interesting part is the installer: it turns a set of personal preferences…"
+lastmod: 2026-12-23
+description: "Shell scripts that set up Vim, Zsh, tmux and development tools on a fresh machine, for someone tired of doing it by hand."
 translationKey: repository-note-dotfiles
 repository_note: ".dotfiles"
+docs: true
 mermaid: true
 ---
 
-{{< repository-note >}}
+## The new machine problem
+
+A new computer or virtual machine starts bare. You then spend an evening installing the editor, the shell theme, the terminal multiplexer and the programming languages you always use. **Dotfiles** are the settings files whose names begin with a dot, such as `.vimrc`; people keep them in a repository so the evening becomes a command.
+
+This one holds an installer, an uninstaller, an updater and a small script for the login message. It covers Vim (through [amix/vimrc](https://github.com/amix/vimrc)), Oh My Zsh, tmux, then Python, Java, Node, .NET, Go, Rust, Docker, kubectl, the AWS and Azure command lines, JupyterLab and network tools.
+
+## Running one step
+
+```bash
+git clone https://github.com/antoinebou12/.dotfiles.git
+cd .dotfiles
+bash install.sh help              # list the options
+bash install.sh install_vimrc     # run one
+```
+
+I did not run the scripts for this page. Read them first: they use `sudo`.
+
+{{< sequence title="Installing the Vim setup" >}}
+actors: You | install.sh | Package manager | GitHub
+You -> install.sh: `bash install.sh install_vimrc`
+install.sh -> install.sh: Reads `/etc/os-release`
+install.sh -> Package manager: Installs `vim` and `git`
+install.sh -> GitHub: Clones amix/vimrc into `~/.vim_runtime`
+install.sh -> install.sh: Runs the project's own installer
+install.sh --> You: Adds `alias vi=vim` once
+{{< /sequence >}}
+
+## One script, several distributions
+
+Linux distributions disagree on how to install software: `apt-get`, `pacman`, `dnf`, `yum`. One function hides the difference.
+
+{{< diagram "dispatch" "The file /etc/os-release decides which package manager is used." >}}
+
+{{< walk lang="bash" file="install.sh" url="https://github.com/antoinebou12/.dotfiles/blob/52ff3c19bdebfbebf1d9e320fff199044bdf5e13/install.sh#L53-L87" >}}
+install_package(){
+    echo "apt install $@"
+    dist_check
+    if [ "$DISTRO" == "ubuntu" ] || [ "$DISTRO" == "debian" ] || [ "$DISTRO" == "raspbian" ]; then
+        for var in "$@"; do
+            exec_root "apt-get -qq install -y $var" >/dev/null
+        done
+        return 0
+    fi
+    if [ "$DISTRO" == "arch" ]; then
+        for var in "$@"; do
+            exec_root "pacman -Syu --noconfirm $var" >/dev/null
+        done
+        return 0
+    fi
+    if [ "$DISTRO" = 'fedora' ]; then
+        for var in "$@"; do
+            exec_root "dnf install -y $var" >/dev/null
+        done
+        return 0
+    fi
+    if [ "$DISTRO" == "centos" ] || [ "$DISTRO" == "redhat" ]; then
+        for var in "$@"; do
+            exec_root "yum install -y $var" >/dev/null
+        done
+        return 0
+    fi
+    if [ "$OSTYPE" == "Darwin" ]; then
+        for var in "$@"; do
+            exec_root "brew install -q -y $var" > /dev/null
+        done
+        return 0
+    fi
+    return 1
+}
+===
+3 | Fills `DISTRO` from `/etc/os-release`, the file where Linux says who it is.
+4-9 | Debian, Ubuntu and Raspberry Pi OS share `apt-get`. The loop installs one name at a time.
+10-15 | Arch uses `pacman`. `-Syu` also upgrades the whole system, more than you asked for.
+28-33 | Meant for macOS, but `dist_check` has already stopped the script there, since macOS has no `/etc/os-release`.
+34 | Anything else: report failure.
+{{< /walk >}}
+
+The `exec_root` helper it calls adds `sudo` only when you are not already the administrator.
+
+## Traps worth knowing
+
+These are real and easy to learn from.
+
+- **Sourcing is not running.** The README says to `source` the scripts. Sourcing `install.sh` without an option shows the help and exits your shell. Sourcing `uninstall.sh` runs every removal at once.
+- **The uninstaller is drastic.** Running `uninstall.sh` removes Java, Go, Rust, cloud tools and Node, besides the editor settings. Only the Vim and tmux files are backed up.
+- **Unquoted here-documents.** The zsh theme and `.tmux.conf` are written with `<< EOF`, so the shell replaces `$variables` while writing. Writing `<< 'EOF'` would keep them as text.
+- **tmux settings need their framework.** Most lines follow the Oh my tmux! format, which the script does not install.
+- **`update.sh` only defines functions**, so running it does nothing; source it and call one.
+- **Versions are pinned to 2021**, such as Go 1.16.5 and .NET 3.1, both past their support.
+
+## Access it needs
+
+| It uses | For | What to know |
+| --- | --- | --- |
+| `sudo` | Installing and removing packages | Run it as your own user and let it ask |
+| Downloads from the internet | Oh My Zsh, nvm, rustup, Docker and others | Several pipe a downloaded script straight into a shell: you trust the publisher each time |
+| Your home folder | `.vimrc`, `.zshrc`, `.tmux.conf`, `.bashrc` | `.tmux.conf` is overwritten |
+| `/etc/update-motd.d` | `motd/motd.sh`, which shows system information at login | Needs administrator rights |
+
+Try it in a throwaway virtual machine or container before a machine you care about.

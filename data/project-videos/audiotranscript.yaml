@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Cut a recording where nobody is talking"
+  goal:
+    - "Speech services prefer short clips, but if you cut every thirty seconds, you slice words in half."
+    - "This small Python experiment looks for the pauses, and cuts there instead."
+  parts: ["Sound file", "Pauses", "Short clips", "Text"]
+  how:
+    - "It measures how loud the recording is on average, then treats anything well below that as silence."
+    - "Each clip is meant to go to a speech service, and the answers are joined into one text."
+  uses:
+    - { label: "Split a long talk", say: "Turn one long file into clips that start and end on a pause." }
+    - { label: "Learn about sound", say: "See how decibels help a program tell a voice from a quiet room." }
+    - { label: "Start your own", say: "Use the splitting part as a base for a transcription tool." }
+  close: "The cutting is the good part. The link to the speech service still needs a repair, and the page says where."
+fr:
+  tagline: "Couper là où personne ne parle"
+  goal:
+    - "Les services de transcription aiment les extraits courts, mais en coupant aux trente secondes, on tranche des mots en deux."
+    - "Cette petite expérience en Python cherche plutôt les pauses, et coupe là."
+  parts: ["Fichier audio", "Pauses", "Extraits", "Texte"]
+  how:
+    - "Elle mesure le volume moyen de l'enregistrement, et considère comme du silence tout ce qui est bien en dessous."
+    - "Chaque extrait doit partir vers un service de reconnaissance, et les réponses sont réunies en un seul texte."
+  uses:
+    - { label: "Découper un exposé", say: "Transformez un long fichier en extraits qui commencent et finissent sur une pause." }
+    - { label: "Comprendre le son", say: "Voyez comment les décibels aident un programme à distinguer une voix d'une pièce calme." }
+    - { label: "Bâtir le vôtre", say: "Prenez le découpage comme base pour un outil de transcription." }
+  close: "Le découpage est la partie réussie. Le lien avec le service de reconnaissance reste à réparer, et la page dit où."

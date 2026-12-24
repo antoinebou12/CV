@@ -1,0 +1,9 @@
+folder "props/" as p
+folder "chairs/" as c
+file "table.stl" as t
+file "stool.obj" as s
+file "oak.obj" as o
+p -down-> c
+p -down-> t
+c -down-> s
+c -down-> o

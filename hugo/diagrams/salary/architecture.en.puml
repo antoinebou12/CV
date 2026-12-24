@@ -1,0 +1,14 @@
+left to right direction
+file "Salary guide PDFs" as pdf
+file "Job Bank CSV\n2012 to 2022" as csv
+component "Extraction scripts\nPyPDF2" as ex
+component "wages_in_time.py\nPolars" as wt
+database "Pickle files" as pk
+component "Notebooks\nanalysis" as nb
+component "FastAPI\napi/app.py" as api
+pdf --> ex
+csv --> wt
+ex --> pk
+wt --> pk
+pk --> nb
+pk --> api : 2023 and 2024

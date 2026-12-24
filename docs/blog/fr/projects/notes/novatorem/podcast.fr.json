@@ -1,40 +1,60 @@
 {
-  "title": "Ce que tu écoutes, en image",
+  "title": "L'image qui écoute de la musique",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imagine un profil GitHub qui affiche la chanson en cours, avec des couleurs assorties."
+      "text": "Sur le profil GitHub d'Antoine, il y a une carte avec la chanson qu'il écoute, et de petites barres qui dansent."
     },
     {
       "speaker": "B",
-      "text": "C'est novatorem, et Antoine en maintient un fork. Il fabrique un widget de statut musical en image SVG, à intégrer dans un README."
+      "text": "Une vidéo ?"
     },
     {
       "speaker": "A",
-      "text": "D'où viennent les données musicales ?"
+      "text": "Une simple image. Le profil est une page fixe, qui ne peut exécuter aucun code. Mais il peut demander une image à un serveur, et rien n'oblige ce serveur à renvoyer toujours la même."
     },
     {
       "speaker": "B",
-      "text": "De Spotify ou de Last.fm. Chacun a son module, et une petite application Flask choisit la source et gère le rendu."
+      "text": "Donc il la redessine à chaque demande ?"
     },
     {
       "speaker": "A",
-      "text": "Et les couleurs ?"
+      "text": "Oui, avec la pochette, le titre et l'artiste du moment. L'image est écrite en texte. Chaque barre est un rectangle qui commence à bouger un peu après son voisin, et la rangée a l'air vivante. Les couleurs viennent de la pochette."
     },
     {
       "speaker": "B",
-      "text": "La pochette fait double emploi. Elle est affichée dans le widget, et ses couleurs servent à styliser le SVG, donc la carte s'accorde à la pochette."
+      "text": "C'est lui qui a imaginé ça ?"
     },
     {
       "speaker": "A",
-      "text": "Donc ça se met à jour pendant qu'on écoute."
+      "text": "Non, c'est un fork de novatorem, écrit surtout par Andrew Novac avec d'autres contributeurs. La carte et les liens avec les services de musique sont leur travail. Antoine a ajouté de quoi garder sa copie en marche."
     },
     {
       "speaker": "B",
-      "text": "Oui, c'est un statut d'écoute en direct. Surtout du Python avec des modèles Jinja, et l'auteur d'origine est cité. La page en dit plus."
+      "text": "Elle tombait en panne ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Pour lire votre écoute, le serveur garde une clé durable. Selon les notes du projet, Spotify y met maintenant fin après six mois. Avant, ce jour-là, on voyait une image brisée."
+    },
+    {
+      "speaker": "B",
+      "text": "Et maintenant ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Si Last F M est configuré, la carte passe à ce service en attendant qu'on renouvelle la clé. Sinon, elle dit clairement ce qui ne va pas."
+    },
+    {
+      "speaker": "B",
+      "text": "Un choriste prêt à prendre le micro."
+    },
+    {
+      "speaker": "A",
+      "text": "C'est l'idée. Un détail avant d'en faire une : la carte est publique. Quiconque a l'adresse voit ce que vous écoutez, plaisirs coupables compris."
     }
   ],
-  "audio_hash": "6d85141941093ab5",
-  "duration_seconds": 52,
-  "source_hash": "3ce7d2e1a9a9e5ff"
+  "audio_hash": "5292f5d3a67d624c",
+  "duration_seconds": 95,
+  "source_hash": "fcc5e273561c2bbd"
 }

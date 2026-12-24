@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 73de452a6e5b4760
+
+00:00:00.500 --> 00:00:02.695
+La simulation physique sans quitter Blender
+
+00:00:03.965 --> 00:00:10.082
+Dans votre scène Blender, un bloc mou rencontre une plaque de métal, et vous voulez savoir comment il se déforme pour vrai.
+
+00:00:10.402 --> 00:00:16.611
+Cette extension confie la scène à PolyFEM, un solveur physique, et ramène le résultat sous forme d'animation.
+
+00:00:17.881 --> 00:00:23.990
+Dans un panneau de Blender, vous réglez les matériaux et le contact, et l'extension écrit le fichier de configuration.
+
+00:00:24.310 --> 00:00:28.346
+PolyFEM calcule en arrière-plan, puis chaque pas de temps revient dans Blender.
+
+00:00:29.616 --> 00:00:33.773
+Prenez l'acier ou l'aluminium dans une liste au lieu de chercher des valeurs de rigidité.
+
+00:00:34.093 --> 00:00:37.471
+Laissez Docker télécharger le solveur, et vous n'avez rien à compiler.
+
+00:00:37.791 --> 00:00:41.345
+Faites jouer le résultat dans Blender, là où vous avez monté la scène.
+
+00:00:42.615 --> 00:00:50.534
+Elle a été écrite pour un labo de l'ÉTS et reste expérimentale. C'est un outil de recherche, avec son petit caractère.

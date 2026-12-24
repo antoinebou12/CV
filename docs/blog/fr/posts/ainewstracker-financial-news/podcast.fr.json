@@ -1,76 +1,68 @@
 {
-  "title": "De l'actualité financière aux données testables",
+  "title": "Quatre questions pour chaque nouvelle",
   "lines": [
     {
       "speaker": "A",
-      "text": "Une nouvelle tombe, et quelques minutes plus tard elle est reprise partout. Comment transformer ce flux sans fin en quelque chose qu'on peut chercher, comparer aux données de marché et tester ?"
+      "text": "En ce moment même, une entreprise annonce des ventes record, une autre se fait poursuivre et une troisième change de patron. Le temps de lire une de ces nouvelles, dix autres sont arrivées."
     },
     {
       "speaker": "B",
-      "text": "Ça ressemble à boire à un tuyau d'incendie. C'est le but du projet ?"
+      "text": "Et neuf sur dix ne me concernent pas."
     },
     {
       "speaker": "A",
-      "text": "Oui. AINewsTracker, c'est un service FastAPI d'Antoine qui transforme les actualités financières en données consultables, analysables et comparables aux prix."
+      "text": "C'est cette pile-là qu'Antoine Boucher voulait faire trier. En mai 2023, à AlgoÉTS, le club de trading de l'ÉTS à Montréal, il a commencé AINewsTracker, un programme qui fait la première lecture des nouvelles financières à notre place."
     },
     {
       "speaker": "B",
-      "text": "Concrètement, que se passe-t-il quand une requête arrive ?"
+      "text": "Une première lecture, ça veut dire quoi au juste ?"
     },
     {
       "speaker": "A",
-      "text": "Imagine une chaîne de montage à quatre postes. La requête arrive sur la route des actualités et lance une collecte. Le service d'actualités récupère le flux et crée des articles. Un service de mesures analyse le texte. Puis un dépôt enregistre le résultat dans MongoDB."
+      "text": "Il prend chaque article, enlève les menus et tout ce qui encombre la page, puis pose quatre questions. Le ton est-il bon, mauvais ou neutre ? De quel titre boursier parle-t-on ? C'est quoi, la version courte ? Et quelles organisations sont nommées ?"
     },
     {
       "speaker": "B",
-      "text": "Quatre postes, un rôle chacun."
+      "text": "Une seule grosse I A répond à tout ça ?"
     },
     {
       "speaker": "A",
-      "text": "C'est ce qui garde le tout propre. Les routes parlent HTTP, les modèles décrivent les données, les services font le travail, et les dépôts isolent l'accès à la base. Redis s'occupe du cache."
+      "text": "Quatre outils plus petits, chacun avec sa tâche. Un peu comme un bureau de courrier : une personne ouvre l'enveloppe, une autre lit le nom, une autre colle la petite note. Celui qui juge le ton s'appelle FinBERT, et il a appris sur des textes financiers."
     },
     {
       "speaker": "B",
-      "text": "Et un article stocké, il contient quoi ?"
+      "text": "Parce que la finance a sa propre façon de dire les choses."
     },
     {
       "speaker": "A",
-      "text": "Son URL, sa date de publication et son texte, avec les champs d'analyse. La documentation relie quatre objets : une source d'actualités, ses articles, les commentaires d'un article et les entreprises. La source porte la langue et le pays. Le symbole boursier relie les mentions d'une entreprise, même quand son nom s'écrit de plusieurs façons."
+      "text": "Tout à fait. Ensuite, tout est rangé à côté de l'article d'origine, avec son adresse et sa date. Si un score te surprend, tu retournes directement à la phrase qui l'a causé."
     },
     {
       "speaker": "B",
-      "text": "Et l'analyse de texte ?"
+      "text": "Un score avec sa facture. J'aime ça."
     },
     {
       "speaker": "A",
-      "text": "La documentation décrit un sentiment avec son score, des symboles boursiers détectés, un résumé et des sujets. Chaque champ répond à une question : de quelle entreprise parle-t-on, que dit l'article, et comment est-il écrit ?"
+      "text": "Le projet a continué de grandir. En octobre 2026, il a reçu un flux que d'autres programmes peuvent interroger : donne-moi ce titre, entre telle et telle date. Chaque article revient avec ses trois probabilités et le nom du modèle qui les a calculées."
     },
     {
       "speaker": "B",
-      "text": "Ensuite vient le côté stratégie."
+      "text": "Un autre service peut donc bâtir dessus sans refaire la lecture."
     },
     {
       "speaker": "A",
-      "text": "Oui. Une route de stratégie transmet les demandes de backtest à un module de négociation. Les étiquettes deviennent les entrées d'une expérience : on choisit une période, on donne à la stratégie les nouvelles disponibles à ce moment-là, et on lit ce qu'elle rapporte."
+      "text": "Il y en a un, TickerTools, qui doit s'en servir pour calculer l'humeur quotidienne du S&P 500. Un indice boursier avec ses bons et ses mauvais jours."
     },
     {
       "speaker": "B",
-      "text": "Donc la source reste attachée à chaque étape."
+      "text": "Et Antoine, il en retient quoi ?"
     },
     {
       "speaker": "A",
-      "text": "C'est le point fort. Un sentiment remonte à son article et à son éditeur, et la date dit quand l'information était connue. Chaque étape se vérifie facilement."
-    },
-    {
-      "speaker": "B",
-      "text": "Qu'est-ce qu'on retient ?"
-    },
-    {
-      "speaker": "A",
-      "text": "Qu'on peut construire un chemin net, du flux brut à l'expérience historique, où chaque pièce a un seul rôle. L'article complet a le schéma d'architecture, avec un lien vers le fichier source de chaque boîte."
+      "text": "Que la vérification compte autant que le modèle. S'il recommençait, il étiquetterait d'abord cinquante articles à la main, pour avoir toujours une réponse connue sous les yeux. Ça vaut pour tout projet qui colle une étiquette sur du texte. L'article complet a le schéma du parcours, et le code est ouvert sur GitHub."
     }
   ],
-  "source_hash": "42601fae4f968b09",
-  "audio_hash": "81d45c84df75b6ba",
-  "duration_seconds": 153
+  "audio_hash": "fac61e23029c670c",
+  "duration_seconds": 142,
+  "source_hash": "5028b3f710bc3014"
 }

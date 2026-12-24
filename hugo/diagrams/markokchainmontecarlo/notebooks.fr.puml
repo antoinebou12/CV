@@ -1,0 +1,22 @@
+left to right direction
+cloud "Financial Modeling Prep\nprix quotidiens AAPL" as fmp
+rectangle "Coupure au 2023-01-01" {
+  component "Avant" as train
+  component "Après" as test
+}
+component "Monte-Carlo\ndérive et volatilité" as mc
+component "Chaîne de Markov\ntranches de 10 $" as mk
+component "MCMCStrategy" as strat
+component "Acheter et conserver\nréférence" as hold
+file "Graphiques et\nstatistiques" as out
+fmp --> train
+fmp --> test
+train --> mc
+train --> mk
+mc --> strat
+mk --> strat
+train --> hold
+test --> strat
+test --> hold
+strat --> out
+hold --> out

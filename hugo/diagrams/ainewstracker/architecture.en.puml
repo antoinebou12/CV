@@ -1,0 +1,18 @@
+left to right direction
+actor "API client" as user
+cloud "Financial Modeling Prep\nstock news" as fmp
+rectangle "AINewsTracker (FastAPI)" {
+  component "Seed routes\nnews and companies" as seed
+  component "NewsFetcher\ncleans and labels" as fetch
+  component "TextMetrics\nFinBERT and others" as models
+  component "/v1/articles\nservice token" as v1
+}
+database "MongoDB" as db
+component "Another service\nfor example a backtester" as consumer
+user --> seed
+seed --> fetch
+fmp --> fetch
+fetch ..> models
+fetch --> db
+v1 --> db
+consumer --> v1

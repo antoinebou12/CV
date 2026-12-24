@@ -1,44 +1,60 @@
 {
-  "title": "A Wi-Fi clock on seven-segment digits",
+  "title": "A timer you can read from the couch",
   "lines": [
     {
       "speaker": "A",
-      "text": "Think of an old-school digital clock, the kind with glowing seven-segment digits, except this one lives on your Wi-Fi."
+      "text": "Nobody likes getting up to set the kitchen timer."
     },
     {
       "speaker": "B",
-      "text": "How does a clock join Wi-Fi without a keyboard?"
+      "text": "Speak for yourself. It's my cardio."
     },
     {
       "speaker": "A",
-      "text": "That's the neat part. ESP32-7SEG runs on an ESP32 microcontroller. At startup, the firmware checks whether it already has saved Wi-Fi settings it can reuse. If it does, it just connects. If not, it opens a setup path so you can configure the network."
+      "text": "Antoine built one you can leave where everybody sees it and start from your phone. Four bright digits, like an alarm clock, on a small and cheap board with Wi-Fi."
     },
     {
       "speaker": "B",
-      "text": "And once it's connected?"
+      "text": "So it needs an app and an account somewhere?"
     },
     {
       "speaker": "A",
-      "text": "There's an HTTP interface, so the display can be controlled over the network. The project also includes a mobile controller, written in Kotlin, to drive multi-digit displays."
+      "text": "No account and no cloud. The board is its own website. Open its page in a browser, pick five minutes, press start. There's an Android app too, and it uses the same addresses as the page."
     },
     {
       "speaker": "B",
-      "text": "So there's firmware and an app."
+      "text": "But how does the board get on my Wi-Fi? It has no keyboard."
     },
     {
       "speaker": "A",
-      "text": "Yes. Firmware in C plus plus on the board, Kotlin on the phone, with PlatformIO and Gradle for building. It's MIT licensed."
+      "text": "The first time, it opens a little network of its own. You join it with your phone, choose your home Wi-Fi from a list, and it remembers. If you move house and the old network is gone, it goes back to that first step."
     },
     {
       "speaker": "B",
-      "text": "Nice little full-stack hardware project."
+      "text": "Clever. And does it keep good time?"
     },
     {
       "speaker": "A",
-      "text": "It is. The written page walks through the startup decision and the setup flow."
+      "text": "It doesn't add up seconds one after another. At each tick it looks at how long ago you pressed start. So if one tick is late, the delay doesn't pile up."
+    },
+    {
+      "speaker": "B",
+      "text": "That's a trick I could reuse anywhere."
+    },
+    {
+      "speaker": "A",
+      "text": "The counting also runs in its own task, so the web page keeps answering while the digits go down."
+    },
+    {
+      "speaker": "B",
+      "text": "If I want to build one tonight?"
+    },
+    {
+      "speaker": "A",
+      "text": "Expect a small repair first. From reading the code, Antoine thinks the current version won't compile until one missing variable is added. And keep the board on a home network you trust."
     }
   ],
-  "audio_hash": "08c4f40c74c26d4a",
-  "duration_seconds": 62,
-  "source_hash": "48098dfb9e9b1464"
+  "audio_hash": "795740e6937b3ace",
+  "duration_seconds": 81,
+  "source_hash": "12084a93add2ece8"
 }

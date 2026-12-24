@@ -1,0 +1,13 @@
+{{- /* One article in a list: picture, title, one sentence, date. */ -}}
+<li>
+  <a class="post-pic" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+    {{- $done := false -}}
+    {{- if not .Params.cover_none -}}{{- with partial "featured-image-resource.html" . -}}{{- if not (in (slice "svg" "svg+xml") .MediaType.SubType) -}}{{- $done = true -}}{{- with .Fill "320x240 webp q80" }}<img src="{{ .RelPermalink }}" width="320" height="240" alt="" loading="lazy" decoding="async">{{ end -}}{{- end -}}{{- end -}}{{- end -}}
+    {{- if not $done }}<span>{{ .Params.cover_code | default (substr .Title 0 1) }}</span>{{ end -}}
+  </a>
+  <div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p>{{ .Description }}</p>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "January 2006" }}</time>
+  </div>
+</li>

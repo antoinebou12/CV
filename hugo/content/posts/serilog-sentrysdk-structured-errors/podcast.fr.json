@@ -1,80 +1,76 @@
 {
-  "title": "Quand une ligne de log devient un rapport d'erreur",
+  "title": "Le petit paquet aux 300 000 téléchargements",
   "lines": [
     {
       "speaker": "A",
-      "text": "Un log dit qu'un événement a eu lieu. Mais pour corriger une erreur, il faut aussi l'exception, la version, l'environnement et le contexte de la requête. Comment réunir tout ça au même endroit ?"
+      "text": "Deux chiffres pour un même projet. Les téléchargements : trois cent deux mille. Les étoiles sur GitHub : deux."
     },
     {
       "speaker": "B",
-      "text": "Je dirais qu'on branche sa journalisation sur son outil de suivi d'erreurs."
+      "text": "Deux mille ?"
     },
     {
       "speaker": "A",
-      "text": "Exactement, et c'est Serilog.Sinks.SentrySDK, un paquet .NET d'Antoine. Il s'appuie sur un sink existant de la communauté Serilog, et relie la journalisation Serilog au suivi d'erreurs de Sentry."
+      "text": "Non, deux. Et Antoine aime bien ça. C'est de la plomberie : on l'installe, ça marche, et on n'y pense plus."
     },
     {
       "speaker": "B",
-      "text": "C'est quoi, un sink, dans ce monde ?"
+      "text": "D'accord, et qu'est-ce qui coule dans ces tuyaux ?"
     },
     {
       "speaker": "A",
-      "text": "L'endroit où les logs aboutissent. Imaginez Serilog comme une rivière d'événements, et un sink comme un canal qui les mène quelque part. Ici, le canal mène à Sentry."
+      "text": "Des erreurs. Une application écrite en dot NET tient un journal de ce qu'elle fait, et beaucoup d'équipes utilisent pour ça une bibliothèque qui s'appelle Serilog. De l'autre côté, il y a Sentry, un service qui recueille les pannes et regroupe celles qui se ressemblent."
     },
     {
       "speaker": "B",
-      "text": "Et c'est construit comment ?"
+      "text": "L'un sait ce que l'application faisait, l'autre sait ce qui a planté."
     },
     {
       "speaker": "A",
-      "text": "Le sink reçoit chaque événement et le passe à une petite enveloppe autour du SDK Sentry. Elle couvre trois tâches : capturer des messages, capturer des exceptions et créer des transactions. Comme cette frontière est petite, elle se remplace facilement dans les tests."
+      "text": "Voilà, et son paquet relie les deux. Il est parti d'un projet libre existant, en juin 2023, et l'a rebâti sur la trousse officielle de Sentry."
     },
     {
       "speaker": "B",
-      "text": "Quelque chose à savoir pour la configuration ?"
+      "text": "C'est compliqué à installer ?"
     },
     {
       "speaker": "A",
-      "text": "Le sink démarre Sentry lui-même, donc on décide une fois qui est propriétaire de l'initialisation, et il faut un vrai D S N. On l'installe avec dotnet add package, et le dépôt a des exemples console et ASP.NET Core à reprendre."
+      "text": "Une ligne de code, ou quelques lignes dans un fichier de réglages. Et si on oublie l'adresse de son projet Sentry, il le dit tout de suite au lieu de rester muet."
     },
     {
       "speaker": "B",
-      "text": "Et pour les applications web ?"
+      "text": "J'aime les outils qui se plaignent tôt."
     },
     {
       "speaker": "A",
-      "text": "Un projet compagnon apporte le contexte de la requête. Il contient un adaptateur de requête, une politique de déstructuration, des extensions d'exception et un middleware, pour que les erreurs arrivent avec les détails utiles à l'enquête."
+      "text": "Il y a aussi un complément pour les applications web. Il joint à l'erreur la requête qui l'a causée, pour qu'on voie ce que la personne essayait de faire."
     },
     {
       "speaker": "B",
-      "text": "On peut ajuster ce qui est envoyé ?"
+      "text": "Mais ça peut contenir des renseignements privés, non ?"
     },
     {
       "speaker": "A",
-      "text": "Oui. Il y a des options avancées et un callback beforeSend pour filtrer ou enrichir les événements, et le code documente comment il s'articule avec le mapping d'événements du sink."
+      "text": "Oui, alors il y a un point de contrôle. Juste avant que quelque chose sorte de l'application, votre propre code peut le regarder, le modifier ou le jeter."
     },
     {
       "speaker": "B",
-      "text": "Quelles versions sont couvertes ?"
+      "text": "Comme relire une lettre avant de fermer l'enveloppe."
     },
     {
       "speaker": "A",
-      "text": "Deux paquets principaux ciblent net6 et net10, avec des variantes distinctes. Un badge NuGet en direct affiche le nombre de téléchargements."
+      "text": "En plein ça. Et il fonctionne avec deux générations de dot NET en même temps, parce que les applications en production sont rarement les premières à être mises à niveau. C'est pour ça que le total, en décembre 2026, est réparti sur cinq paquets."
     },
     {
       "speaker": "B",
-      "text": "Et c'est vérifié ?"
+      "text": "Pas mal, pour de la plomberie."
     },
     {
       "speaker": "A",
-      "text": "Le README documente des tests xUnit, la couverture et des contrôles de formatage."
-    },
-    {
-      "speaker": "B",
-      "text": "Les logs et les erreurs racontent enfin la même histoire. L'article complet a le schéma de l'adaptateur."
+      "text": "L'article complet montre l'installation, et explique ce qu'un nombre de téléchargements dit vraiment."
     }
   ],
-  "source_hash": "76ae9f1905b302a7",
-  "audio_hash": "a77c330dc276fb53",
-  "duration_seconds": 140
+  "audio_hash": "7a49ee0c07567b87",
+  "duration_seconds": 118,
+  "source_hash": "a75a490271181a7f"
 }

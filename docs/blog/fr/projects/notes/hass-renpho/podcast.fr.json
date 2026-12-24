@@ -1,40 +1,68 @@
 {
-  "title": "hass_renpho : les données de la balance dans Home Assistant",
+  "title": "Le petit voyage de ta pesée",
   "lines": [
     {
       "speaker": "A",
-      "text": "Tu montes sur une balance connectée, et ton poids et tes mesures apparaissent comme des capteurs dans ta maison intelligente. C'est l'idée de hass_renpho."
+      "text": "Le matin, tu montes sur ta balance connectée, et ton poids part en voyage. Il passe par ton téléphone, puis il aboutit sur les serveurs du fabricant."
     },
     {
       "speaker": "B",
-      "text": "C'est donc un composant Home Assistant pour les balances Renpho ?"
+      "text": "Il voyage plus que moi."
     },
     {
       "speaker": "A",
-      "text": "Oui, une intégration personnalisée, et le dépôt d'Antoine en est un fork. Elle décode les mesures biométriques des balances Renpho et en fait des entités Home Assistant."
+      "text": "Et il reste là-bas, dans l'application. Si tu gères ta maison avec Home Assistant, elle ne le voit pas. Cette intégration va donc le chercher, pour les balances Renpho."
     },
     {
       "speaker": "B",
-      "text": "Comment circulent les données ?"
+      "text": "Qu'est-ce que ma maison ferait avec mon poids ?"
     },
     {
       "speaker": "A",
-      "text": "Un coordinateur partagé actualise les données depuis l'API cloud à intervalle régulier. Ensuite, chaque capteur expose cet état : chaque mesure devient un capteur que tu peux afficher ou utiliser dans une automatisation."
+      "text": "Une courbe sur plusieurs mois, par exemple, ou un affichage sur une tablette au mur. Chaque mesure devient un capteur, comme un thermomètre."
     },
     {
       "speaker": "B",
-      "text": "Une seule actualisation pour plusieurs capteurs. Astucieux."
+      "text": "La balance prévient la maison quand il y a du nouveau ?"
     },
     {
       "speaker": "A",
-      "text": "C'est presque tout du Python, et l'auteur d'origine est crédité."
+      "text": "Jamais. C'est la maison qui demande, à intervalle régulier. Comme aller voir la boîte aux lettres toutes les quelques minutes parce que le facteur ne sonne pas."
     },
     {
       "speaker": "B",
-      "text": "La note écrite détaille les composants."
+      "text": "En redonnant le mot de passe chaque fois ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Non, une seule fois. Après, on lui remet un genre de billet de vestiaire, et elle montre le billet. Quand il n'est plus bon, elle se reconnecte."
+    },
+    {
+      "speaker": "B",
+      "text": "C'est Antoine qui a compris tout ça ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Le projet vient de neilzilla, tout comme le travail pour comprendre l'application. Antoine a un fork, et une bonne partie de ce qu'il a fait est retournée dans le projet d'origine."
+    },
+    {
+      "speaker": "B",
+      "text": "Je l'installe ce soir ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Vérifie d'abord. Ça parle à l'ancienne application Renpho, pas à Renpho Health, et des gens rapportent que ça ne marche plus. Ça déconnecte aussi le téléphone."
+    },
+    {
+      "speaker": "B",
+      "text": "Puis mon médecin, lui ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Ce sont des estimations d'un appareil maison, pas des mesures médicales."
     }
   ],
-  "audio_hash": "3a436f57778c7b91",
-  "duration_seconds": 53,
-  "source_hash": "f4693a8939041d3e"
+  "audio_hash": "9126fa15337549e0",
+  "duration_seconds": 98,
+  "source_hash": "46dabadb5dc9a619"
 }

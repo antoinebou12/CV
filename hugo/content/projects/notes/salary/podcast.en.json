@@ -1,67 +1,60 @@
 {
-  "title": "What Canadian salary guides say, once you read the tables",
+  "title": "The salary table stuck inside a PDF",
   "lines": [
     {
       "speaker": "A",
-      "text": "What does a full stack developer earn in Montréal compared to Calgary? The answer exists, but it's locked inside PDF salary guides that nobody wants to read line by line."
+      "text": "What does a cloud architect earn in Montréal? There's an answer. It's printed somewhere in a very long PDF."
     },
     {
       "speaker": "B",
-      "text": "Locked in a PDF. So how do you get it out?"
+      "text": "And I'm guessing you can't sort a PDF."
     },
     {
       "speaker": "A",
-      "text": "That's the idea behind Salary, a data project from the AlgoÉTS club. It takes recruitment-firm salary guides and federal wage tables and turns them into data frames you can actually compare, by job, province, region and experience level."
+      "text": "You can't, and you can't put two regions side by side either. That's why the Salary project exists. It comes from AlgoÉTS, the student algorithmic trading club Antoine led, and another contributor worked on it too. Python scripts read Canadian salary guides and turn them into data."
     },
     {
       "speaker": "B",
-      "text": "What does the PDF side look like?"
+      "text": "Copying a table sounds easy."
     },
     {
       "speaker": "A",
-      "text": "One script per guide edition. It follows the current province and region as it reads, then splits each line into a job title and three salary ranges: entry, mid and senior. The result is saved so notebooks can pick it up."
+      "text": "Except a PDF has no table cells. The script gets one long string, with the job title glued to all its pay figures. So it cuts at the first digit. Letters on the left, money on the right."
     },
     {
       "speaker": "B",
-      "text": "And the federal data?"
+      "text": "Neat. But a guide gives a range, not a salary."
     },
     {
       "speaker": "A",
-      "text": "Those are the Job Bank wage files, one per year from 2012 to 2022. A script lines up the columns across years, combines everything into one table, and prints the best-paid jobs for each year."
+      "text": "So you take the middle of the range. For that cloud architect, in the 2023 guide, the entry midpoint is about 112,000 dollars. The senior one is about 144,000."
     },
     {
       "speaker": "B",
-      "text": "So what do the numbers say?"
+      "text": "Can you compare cities?"
     },
     {
       "speaker": "A",
-      "text": "The page reads the 2023 guide, with amounts in thousands of dollars a year. The median mid-level pay is about 76 thousand, with entry around 66 and senior around 87. The step between levels is remarkably regular: senior is about 1.3 times entry for the median job."
+      "text": "Yes, if you stick to one job. A mid-level full stack developer sits around 112,000 in Montréal and 120,000 in Greater Toronto. For help desk analysts, the gap is much wider."
     },
     {
       "speaker": "B",
-      "text": "And by field?"
+      "text": "How far can I trust those numbers?"
     },
     {
       "speaker": "A",
-      "text": "Technology roles lead the job families at 97.2 thousand at mid level, roughly 15 thousand above engineering and marketing. Among provinces, Alberta has the highest median mid-level pay at 85.2 thousand."
+      "text": "The first scripts misread some rows. The city figures come from a second, more careful reading of the 2023 guide, one that keeps the table headers."
     },
     {
       "speaker": "B",
-      "text": "Does a city make a big difference for the same job?"
+      "text": "So the chart is only as good as the reading under it."
     },
     {
       "speaker": "A",
-      "text": "For developers, not much. A mid-level full stack developer is at 112.4 thousand in Montréal, 120.2 in Greater Toronto, 115.1 in Greater Vancouver and 111.7 in Calgary, all within about ten percent."
-    },
-    {
-      "speaker": "B",
-      "text": "That's reassuring for developers. Anything else people can do with it?"
-    },
-    {
-      "speaker": "A",
-      "text": "There's a small FastAPI app that serves the extracted guides as JSON, and the notebooks let you rank jobs and find the widest regional gaps. The full write-up has the charts, and it's a handy starting point if you ever need tables out of a PDF."
+      "text": "Exactly. And if a salary looks absurd, go open the PDF. The page walks through the results, charts included."
     }
   ],
-  "audio_hash": "4d3ee355e21cdad2",
-  "duration_seconds": 137
+  "audio_hash": "1c2926077ca1beb5",
+  "duration_seconds": 98,
+  "source_hash": "c4563bf7f9c923b1"
 }

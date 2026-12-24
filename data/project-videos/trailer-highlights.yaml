@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: The liveliest ten seconds of a film trailer
+  goal:
+    - Two minutes of trailer, and you only want the wild part.
+    - This tool finds it without understanding the story. It asks when the picture moves the most.
+  parts: [Trailer, Small copies, Movement score, Best ten seconds]
+  how:
+    - It compares each picture with the one before, and scores speed, sudden bursts and changed pixels.
+    - Then it slides a ten second window along the video and keeps the place with the highest total.
+  uses:
+    - { label: One trailer, say: "Give it a file or a link, and get the best moment back, with the sound." }
+    - { label: Many trailers, say: "Give it nothing, and it joins the best moments of popular films in one video." }
+    - { label: Your own taste, say: "Change the weights if you care more about speed than about quick cuts." }
+  close: It never watched the film. It only noticed when things got busy.
+fr:
+  tagline: Les dix secondes les plus vivantes d'une bande-annonce
+  goal:
+    - Deux minutes de bande-annonce, et vous voulez seulement le moment fou.
+    - Cet outil le trouve sans comprendre l'histoire. Il se demande quand l'image bouge le plus.
+  parts: [Bande-annonce, Petites copies, Note de mouvement, Dix secondes]
+  how:
+    - Il compare chaque image à la précédente, et note la vitesse, les sursauts et les pixels qui changent.
+    - Puis il fait glisser une fenêtre de dix secondes sur la vidéo et garde l'endroit au plus grand total.
+  uses:
+    - { label: Une bande-annonce, say: "Donnez-lui un fichier ou un lien, et il vous rend le meilleur moment, avec le son." }
+    - { label: Plusieurs à la fois, say: "Ne lui donnez rien, et il réunit les meilleurs moments de films populaires." }
+    - { label: Selon vos goûts, say: "Changez les poids si la vitesse compte plus que les coupes rapides." }
+  close: Il n'a jamais vu le film. Il a juste remarqué quand ça bougeait.

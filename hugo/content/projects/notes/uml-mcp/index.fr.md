@@ -1,110 +1,155 @@
 ---
-title: "uml-mcp : D’un appel MCP à un diagramme"
+title: "uml-mcp : des diagrammes pour les assistants IA"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-11-06T01:30:00-05:00
-description: "uml-mcp est un serveur MCP qui transforme la source de diagramme d’une conversation en SVG ou PNG grâce à Kroki et quatre extensions, avec une visionneuse dans la conversation, un cache de rendu et des solutions de repli. Vidéo de démonstration, chaîne de traitement et limites tirées du code."
+lastmod: 2026-12-23
+description: "Un serveur MCP qui permet à un assistant IA de transformer une source de diagramme en image dans la conversation, pour qui explique avec des dessins."
 translationKey: repository-note-uml-mcp
 repository_note: "uml-mcp"
+docs: true
 mermaid: true
+aliases:
+  - /projects/uml-mcp/
 ---
 
-# uml-mcp
+## Pourquoi ce projet
 
-<div class="repo-status-row"><span class="repo-badge kind">Serveur MCP</span><span class="repo-badge api">API</span><span class="repo-badge docker">Docker</span></div>
+Un assistant IA peut écrire du PlantUML ou du Mermaid toute la journée, mais une fenêtre de discussion l'affiche comme du texte. Il faut alors le copier dans un autre site pour voir le dessin, trouver l'erreur et revenir.
 
-<div class="repo-tech-badges"><span class="tag tool">Python 3.12+</span><span class="tag tool">FastMCP</span><span class="tag tool">FastAPI</span><span class="tag tool">Kroki</span><span class="tag tool">PlantUML</span><span class="tag tool">Mermaid</span><span class="tag tool">D2</span><span class="tag tool">MCP Apps</span><span class="tag tool">Vercel</span><span class="tag tool">Helm</span></div>
+uml-mcp ferme cette boucle. C'est un serveur pour le Model Context Protocol (MCP), la prise sur laquelle les assistants branchent des outils externes. L'assistant écrit la source du diagramme, appelle un outil, et l'image revient dans la conversation avec un lien vers le fichier et un lien vers un éditeur. La source reste du texte lisible : vous pouvez la garder dans votre dépôt, à côté du code qu'elle décrit.
 
-uml-mcp est un serveur Model Context Protocol qui permet à un assistant IA de dessiner des diagrammes. L’assistant écrit la source du diagramme (PlantUML, Mermaid, D2, Graphviz, C4, BPMN …), appelle un des outils du serveur et reçoit une image, un lien vers le fichier rendu et un lien vers un éditeur en ligne. Dans les clients qui prennent en charge les MCP Apps, le diagramme s’ouvre dans une visionneuse au sein de la conversation. Le paquet est publié sur PyPI sous le nom `uml-mcp` (version 1.4.0 dans `pyproject.toml`), tourne comme point d’accès hébergé sur Vercel et s’auto-héberge avec Docker ou Helm.
+{{< usecases >}}
 
-## Démonstration {#demo}
+## Le voir à l'œuvre {#demo}
 
-L’enregistrement vient du dépôt (`docs/assets/mcp-app-demo.mp4`). Un seul appel `generate_uml_batch` renvoie quatre diagrammes sous forme d’onglets dans la visionneuse MCP App ; l’utilisateur change d’onglet, puis refait le rendu d’un diagramme dans un autre format.
+L'enregistrement vient du dépôt. Un seul appel `generate_uml_batch` renvoie quatre diagrammes en onglets dans la visionneuse ; l'utilisateur change d'onglet, puis refait le rendu d'un diagramme dans un autre format.
 
 <figure class="article-figure">
-<video controls muted playsinline preload="metadata" poster="../../../../projects/notes/uml-mcp/media/mcp-app-demo.png" style="width:100%;height:auto;border-radius:8px" aria-label="Enregistrement de la visionneuse uml-mcp dans une conversation : quatre onglets de diagrammes issus d’un appel par lot, changement d’onglet, puis nouveau rendu dans un autre format">
+<video controls muted playsinline preload="none" width="640" height="808" poster="../../../../projects/notes/uml-mcp/media/mcp-app-demo.png" style="width:100%;height:auto;border-radius:8px" aria-label="Enregistrement de la visionneuse uml-mcp dans une conversation : quatre onglets de diagrammes issus d'un appel par lot, changement d'onglet, puis nouveau rendu dans un autre format">
   <source src="../../../../projects/notes/uml-mcp/media/mcp-app-demo.mp4" type="video/mp4">
   <a href="https://github.com/antoinebou12/uml-mcp/blob/main/docs/assets/mcp-app-demo.mp4">Télécharger la vidéo de démonstration</a>
 </video>
-<figcaption>La visionneuse MCP App : quatre diagrammes issus d’un appel par lot, puis un nouveau rendu dans un autre format.</figcaption>
+<figcaption>La visionneuse MCP App : quatre diagrammes issus d'un appel par lot, puis un nouveau rendu dans un autre format.</figcaption>
 </figure>
 
-Les clients sans MCP Apps reçoivent le même résultat sous forme d’image en ligne et de liens, ce qu’affichent la plupart des clients de conversation :
+Les clients sans MCP Apps reçoivent le même résultat sous forme d'image et de liens :
 
-![Une réponse de uml-mcp dans une conversation : un diagramme de séquence Mermaid entre un client et un serveur, avec des liens vers le fichier rendu et vers l’éditeur Mermaid](images/client-server-chat.png "Dans n’importe quel client : l’image en ligne, puis des liens vers le fichier rendu et un éditeur modifiable.")
+![Une réponse de uml-mcp dans une conversation : un diagramme de séquence Mermaid entre un client et un serveur, avec des liens vers le fichier rendu et vers l'éditeur Mermaid](images/client-server-chat.png "Dans n'importe quel client : l'image en ligne, puis des liens vers le fichier rendu et un éditeur modifiable.")
 
-![Petit diagramme de flux : vous décrivez, Cursor, uml-mcp MCP, diagramme UML](images/uml-mcp-card-flow-fr.svg "La version courte : vous décrivez le diagramme, l’assistant de l’éditeur appelle uml-mcp, et le diagramme revient dans la conversation.")
+![Petit diagramme de flux : vous décrivez, Cursor, uml-mcp MCP, diagramme UML](images/uml-mcp-card-flow-fr.svg "La version courte : vous décrivez le diagramme, l'assistant de l'éditeur appelle uml-mcp, et le diagramme revient dans la conversation.")
 
-## Aperçu {#overview}
-
-Le serveur expose cinq outils, ainsi que des ressources (`uml://types`, `uml://examples`, `uml://templates`), des invites et des fichiers de compétences qui enseignent chaque notation à l’assistant.
+## Ce qu'il sait dessiner
 
 | Outil | Rôle |
 | --- | --- |
-| `generate_uml` | Rend un diagramme ; renvoie `url`, `playground`, `display_markdown` et les octets en base64 quand ils sont récupérés |
-| `generate_uml_image` | La même chose, renvoyée comme `ImageContent` MCP pour l’affichage en ligne (PNG par défaut) |
-| `validate_uml` | Vérifie la source avant le rendu, avec des erreurs qui disent comment corriger |
-| `list_diagram_types` | Le catalogue en direct des types et de leurs formats de sortie |
-| `generate_uml_batch` | Plusieurs diagrammes en un appel (`MCP_BATCH_MAX_ITEMS`, 20 par défaut) |
+| `generate_uml` | Rend un diagramme et renvoie une `url`, un lien `playground` et un `display_markdown` pour la conversation |
+| `generate_uml_image` | La même chose, en image intégrée (PNG par défaut) |
+| `validate_uml` | Vérifie la source avant le rendu et dit comment la corriger |
+| `list_diagram_types` | La liste à jour des types et des formats de sortie |
+| `generate_uml_batch` | Plusieurs diagrammes en un appel, 20 au maximum par défaut |
 
-Le README compte 46 types de diagrammes : 37 rendus par [Kroki](https://kroki.io/) et 9 par quatre extensions fournies (graphes de forces D3 et diagrammes infonuagiques avec de vrais logos, diagrammes de pile, architecture, flux et séquences façon archify, et cartes de couches de LLM en 2D/3D).
+Le README compte 106 types de diagrammes en décembre 2026, venus de trois sources :
 
-## Ce qui se passe lors d’un appel {#pipeline}
+- 37 passent par [Kroki](https://kroki.io/), un service web qui dessine plusieurs notations textuelles : PlantUML, Mermaid, D2, Graphviz, C4, BPMN et d'autres.
+- 15 sont des types interactifs fournis par des extensions incluses : schémas infonuagiques avec de vrais logos, schémas de bases de données, graphes de dépendances, machines à états, chronologies, cartes des couches d'un modèle de langage.
+- 54 sont des types `design_*` tirés de [diagram-design](https://github.com/cathrynlavery/diagram-design) de Cathryn Lavery (MIT). L'assistant dessine lui-même le SVG, et uml-mcp le vérifie (aucun script, aucun fichier distant) avant de l'afficher.
 
-`generate_uml`, dans `mcp_core/tools/diagram_tools.py`, n’est qu’une enveloppe ; le travail se fait dans `generate_from_request` (`mcp_core/core/diagram_service.py`) et `run_diagram_pipeline` (`mcp_core/core/diagram_rendering.py`).
+Le serveur offre aussi des ressources, des invites et des fichiers de compétences qui enseignent chaque notation à l'assistant.
 
-```mermaid
-sequenceDiagram
-  participant AI as Assistant (client MCP)
-  participant Tool as generate_uml
-  participant Svc as generate_from_request
-  participant Cache as Cache de rendu
-  participant Pipe as run_diagram_pipeline
-  participant K as Kroki
-  participant FB as Serveur PlantUML / mermaid.ink
-  AI->>Tool: diagram_type, code, output_format, theme, scale
-  Tool->>Tool: resolve_diagram_type (clé exacte, sinon suggestions ou sélecteur)
-  Tool->>Svc: DiagramRequest
-  Svc->>Svc: validation GenerateUMLInput, type au catalogue ?
-  Svc->>Cache: clé SHA-256 du type, de la source, du format, du thème, de l’échelle et du moteur
-  alt présent en cache
-    Cache-->>AI: résultat enregistré, cache_hit = true
-  else absent
-    Svc->>Pipe: rendu
-    alt type d’extension
-      Pipe->>Pipe: render_with_plugin
-    else type Kroki
-      Pipe->>K: GET /{type}/{format}/{source deflate+base64url}
-      K-->>Pipe: SVG ou PNG
-      opt échec de Kroki et repli activé
-        Pipe->>FB: même source
-      end
-    end
-    Pipe-->>Svc: résultat + attempts + render_ms
-    Svc->>Svc: aplatit les étiquettes SVG, matricialise si PNG demandé pour un type SVG seulement, construit display_markdown
-    Svc->>Cache: enregistre
-    Svc-->>AI: url, playground, image, display_markdown
-  end
-```
+## Un appel d'outil, étape par étape {#pipeline}
 
-Étape par étape :
+{{< sequence title="Dessiner un diagramme que Kroki sait rendre" >}}
+actors: Assistant | uml-mcp | Cache | Kroki
+Assistant -> uml-mcp: `generate_uml(type, code, format)`
+uml-mcp -> uml-mcp: Vérifie le type et la taille de la source
+uml-mcp -> Cache: Cherche l'empreinte de la demande
+Cache --> uml-mcp: Rien pour l'instant
+uml-mcp -> uml-mcp: Compresse la source dans une URL
+uml-mcp -> Kroki: `GET /{type}/{format}/{source}`
+Kroki --> uml-mcp: SVG ou PNG
+uml-mcp -> Cache: Garde le résultat
+uml-mcp --> Assistant: Image, lien, lien d'édition
+== Même demande dans les cinq minutes
+uml-mcp --> Assistant: La réponse gardée
+{{< /sequence >}}
 
-1. **Type.** `mrtr.resolve_diagram_type` met la clé en minuscules et l’accepte si elle est au catalogue. Sinon, si le client sait afficher un formulaire, le serveur demande à l’utilisateur de choisir parmi jusqu’à huit types proches (`difflib`, seuil 0,45) ; sinon, il renvoie une erreur avec ces suggestions. Le thème suit le même traitement.
-2. **Validation.** `GenerateUMLInput` (Pydantic) vérifie les arguments ; la source est limitée par `MCP_MAX_CODE_LENGTH`, 500 000 caractères par défaut. Un type inconnu renvoie `UNSUPPORTED_DIAGRAM_TYPE` avec un renvoi vers `uml://types`.
-3. **Format.** Si le client demande du PNG ou du JPEG pour un type qui ne rend que du SVG, le service rend le SVG puis le matricialise.
-4. **Cache.** Les appels qui n’écrivent pas de fichier sont mis en cache en mémoire. La clé est le SHA-256 d’un objet JSON contenant le type, la source sans espaces de bord, le format, le thème, l’échelle et l’identité du moteur. Valeurs par défaut : 300 secondes, 128 entrées, 32 Mio (`MCP_RENDER_CACHE_*`).
-5. **Rendu.** Les types d’extension (moteur `plugin:`) sont rendus localement. Tout le reste part chez Kroki : la source est compressée avec zlib au niveau 9, encodée en base64url et placée dans l’URL `{kroki}/{type}/{format}/{encodé}`, qui est aussi le lien rendu à l’utilisateur.
-6. **Repli.** Si Kroki échoue, les sources de la famille PlantUML sont renvoyées au serveur PlantUML et le Mermaid à mermaid.ink. Mermaid a un délai court de 8 secondes chez Kroki, et un disjoncteur évite le moteur Mermaid de Kroki pendant 60 secondes après des échecs répétés. Le repli est désactivé par défaut sur Vercel et avec un Kroki local, où les services publics ne seraient pas la bonne cible.
-7. **Réponse.** Les étiquettes HTML des SVG (`foreignObject`) sont converties en texte SVG simple pour que le fichier s’affiche partout, `display_markdown` est construit pour la conversation, et chaque résultat porte `attempts`, `fallback_used` et `render_ms` : un échec dit quel moteur a échoué et pourquoi.
+Quelques détails comptent. Un type inconnu n'est pas un cul-de-sac : le serveur propose les noms les plus proches, et dans les clients capables d'afficher un formulaire, il vous demande d'en choisir un. Si vous demandez du PNG pour un type qui ne dessine que du SVG, le serveur convertit le SVG ensuite. La clé du cache est un SHA-256 du type, de la source, du format, du thème, de l'échelle et des réglages du moteur : changer l'un d'eux relance le dessin. Le cache vit en mémoire, 300 secondes et 128 entrées par défaut, et les appels qui écrivent un fichier le contournent.
 
-## Exploitation {#operations}
+Sur le serveur hébergé, une demande en SVG reçoit le lien sans télécharger l'image d'abord. Une demande en PNG la télécharge pour que la conversation puisse l'afficher.
 
-`uml-mcp admin` ouvre une console web sur `http://127.0.0.1:8765/admin` (sur un serveur déployé, `/admin`) : installation, réglages, activité, journaux en direct, métriques, limites de débit, outils et extensions, clients et contrôles de qualité. En local, les modifications exigent un jeton d’installation à usage unique ; avec l’authentification d’entreprise (Entra ID), la console reste en lecture seule tant que l’écriture n’est pas activée dans les réglages.
+## Comment c'est construit
 
-![Vue d’ensemble de la console d’administration uml-mcp : appels, taux d’erreur, latence p95, appels refusés, temps de fonctionnement, graphique du trafic et liste de démarrage](images/desktop-overview.png "La console d’administration locale (`docs/assets/admin/desktop-overview.png`) : santé, trafic et liste de démarrage.")
+{{< diagram "architecture" "Suivez une ligne de gauche à droite. Seule la chaîne de rendu parle au monde extérieur." >}}
 
-## Démarrage {#installation}
+Chaque boîte correspond à un dossier ou à un fichier du code. `server.py` et `app.py` sont les deux portes : l'entrée et la sortie standard pour un client local, HTTP pour un serveur hébergé. `mcp_core/tools` contient les outils, `mcp_core/core` les vérifications, le cache et le rendu, `mcp_core/plugins` le chargeur d'extensions. Une extension est un paquet Python qui ajoute des outils ou des types de diagrammes ; elle s'exécute dans le serveur avec ses permissions, donc seules les extensions incluses se chargent à moins d'en autoriser d'autres.
 
-Utilisez le serveur hébergé dans n’importe quel client MCP :
+## Essayer Kroki, garder une roue de secours {#fallback}
+
+Cette fonction est le cœur du serveur. Les types d'extensions sont dessinés localement quelques lignes plus haut. Tout le reste passe d'abord par Kroki, puis par un second service seulement si Kroki échoue.
+
+{{< walk lang="python" file="mcp_core/core/diagram_rendering.py" url="https://github.com/antoinebou12/uml-mcp/blob/f466775cd948f2f119ca96c157600e897019cff3/mcp_core/core/diagram_rendering.py#L835-L857" >}}
+success, err = try_kroki_render(ctx, kroki_client=kroki_client)
+if success is not None:
+    out = dict(success)
+    _attach_render_metadata(
+        out,
+        attempts=[{"backend": "kroki", "ok": True}],
+        fallback_used=False,
+        render_ms=elapsed_ms(),
+        cache_hit=False,
+        output_format=ctx.output_format,
+    )
+    return out
+
+assert err is not None
+kroki_attempt: dict[str, Any] = {
+    "backend": "kroki",
+    "ok": False,
+    "error_summary": _handle_diagram_error(err, ctx.prepared_code),
+}
+if not MCP_SETTINGS.diagram_fallback_enabled:
+    result = _kroki_failure_when_fallback_disabled(ctx, err)
+else:
+    result = run_fallback_if_needed(ctx, err)
+===
+1 | Une tentative chez Kroki. Elle renvoie un résultat ou une erreur au lieu de lever une exception : la suite se lit de haut en bas.
+2-12 | Le cas normal. La réponse note quel moteur a réussi et en combien de temps.
+15-19 | L'échec est noté avant toute chose, pour que la réponse finale puisse dire ce qui s'est passé.
+20-23 | Si le repli est désactivé, on renvoie l'erreur de Kroki. S'il est activé, les sources PlantUML vont au serveur PlantUML et les sources Mermaid à mermaid.ink.
+{{< /walk >}}
+
+La seconde astuce explique comment un diagramme entier tient dans un lien. Kroki lit la source dans l'URL elle-même :
+
+{{< walk lang="python" file="tools/kroki/kroki.py" url="https://github.com/antoinebou12/uml-mcp/blob/f466775cd948f2f119ca96c157600e897019cff3/tools/kroki/kroki.py#L362-L373" >}}
+compress_obj = zlib.compressobj(
+    level=9,
+    method=zlib.DEFLATED,
+    wbits=15,
+    memLevel=8,
+    strategy=zlib.Z_DEFAULT_STRATEGY,
+)
+compressed_data = compress_obj.compress(text.encode("utf-8"))
+compressed_data += compress_obj.flush()
+
+encoded = base64.urlsafe_b64encode(compressed_data).decode("ascii")
+return encoded.replace("+", "-").replace("/", "_")
+===
+1-7 | Prépare zlib au niveau le plus fort. Une source de diagramme se répète beaucoup, elle rétrécit donc bien.
+8-9 | Compresse le texte et vide ce qui reste dans le tampon.
+11 | Transforme les octets en caractères permis dans une URL.
+12 | `urlsafe_b64encode` utilise déjà `-` et `_` : ce dernier remplacement ne change rien.
+{{< /walk >}}
+
+## Quand un service se fige
+
+Le moteur Mermaid du kroki.io public cesse parfois de répondre. Sans protection, chaque demande Mermaid attendrait la fin du délai avant d'essayer la roue de secours. uml-mcp utilise un disjoncteur, comme celui d'un panneau électrique : après deux échecs de suite, il arrête d'appeler pendant un moment.
+
+{{< diagram "breaker" "Une erreur de syntaxe compte ici comme un succès : elle prouve que le moteur a répondu." >}}
+
+Le disjoncteur n'agit que s'il existe une autre route, et il ne retient que la santé de ce seul moteur.
+
+## Démarrer {#installation}
+
+Le plus rapide est le serveur hébergé. Ajoutez-le à votre client MCP :
 
 ```json
 "uml-mcp": {
@@ -113,41 +158,44 @@ Utilisez le serveur hébergé dans n’importe quel client MCP :
 }
 ```
 
-Ou installez-le en local et laissez la commande d’installation écrire la configuration du client :
+Ou installez-le sur votre ordinateur et laissez la commande d'installation écrire la configuration du client :
 
 ```bash
 uv tool install uml-mcp && uml-mcp setup
 ```
 
-Demandez ensuite un diagramme à l’assistant, par exemple « Dessine un diagramme de séquence d’un utilisateur qui se connecte par une passerelle d’API. » Le dépôt fournit des configurations prêtes pour Cursor (`.cursor/mcp.json`), VS Code (`.vscode/mcp.json`), Codex, Claude Desktop et Open WebUI, et `docs/installation.md` couvre Docker, Helm et l’exécution depuis les sources.
+Ces commandes viennent du README ; je ne les ai pas relancées pour cette page. Demandez ensuite, par exemple, « Dessine un diagramme de séquence d'un utilisateur qui se connecte par une passerelle d'API. » Le dépôt fournit des configurations prêtes pour Cursor, VS Code, Codex, Claude Desktop et Open WebUI. Une installation locale demande Python 3.12 à 3.15.
 
-## Guide du dépôt {#reader-guide}
+## Où il tourne {#operations}
 
-- `server.py`, `app.py` : points d’entrée stdio et HTTP ; `server.py` résout l’objet MCP à la demande, si bien qu’un import n’écrit rien sur stdout, qui transporte le protocole stdio.
-- `mcp_core/tools/` : les fonctions des outils, leurs schémas, l’aide à l’élicitation (`mrtr.py`), les notifications de progression des lots et l’export.
-- `mcp_core/core/` : catalogue, validation, chaîne de rendu, cache de rendu, matricialisation SVG, thèmes et configuration.
-- `mcp_core/plugins/`, `examples/plugins/` : le chargeur d’extensions et les quatre extensions fournies (D3, diagramme de pile, archify, visualiseur de LLM).
-- `mcp_core/apps/` : la visionneuse MCP App (`ui://uml-mcp/diagram-viewer`) et le nettoyage des SVG.
-- `mcp_core/admin/`, `mcp_core/auth/`, `mcp_core/observability/` : console d’administration, authentification unique et métriques.
-- `tools/kroki/` : le client Kroki, l’encodage des URL, les liens d’éditeur et les aides propres à chaque langage.
-- `deploy/helm/`, `Dockerfile`, `docker-compose*.yml`, `vercel.json` : déploiement.
-- `tests/` : 127 entrées, tests unitaires et d’intégration avec des bancs MCP et HTTP.
+{{< diagram "hosting" "Trois façons de faire tourner le même serveur. Avec Docker Compose, les diagrammes restent sur votre propre Kroki." >}}
+
+Docker Compose démarre le serveur avec ses propres conteneurs Kroki ; le profil `kroki-extra` ajoute BPMN et Excalidraw. Un chart Helm vise Kubernetes. Pour une équipe, la connexion par Microsoft Entra ID ou OAuth 2.1 est offerte en option avec Docker et Helm ; le serveur refuse de démarrer avec elle sur Vercel.
+
+`uml-mcp admin` ouvre une console sur `http://127.0.0.1:8765/admin` : installation, réglages, activité, journaux, métriques, limites de débit et extensions. En local, les modifications exigent un jeton d'installation à usage unique.
+
+![Vue d'ensemble de la console d'administration uml-mcp : appels, taux d'erreur, latence p95, appels refusés, temps de fonctionnement, graphique du trafic et liste de démarrage](images/desktop-overview.png "La console d'administration locale : santé, trafic et liste de démarrage.")
+
+## Les accès nécessaires et les précautions
+
+| Il utilise | Pour | À savoir |
+| --- | --- | --- |
+| Un accès réseau à Kroki | 37 des types | La source du diagramme quitte votre machine, sauf si vous hébergez Kroki |
+| Serveur PlantUML, mermaid.ink | La route de secours | Des tiers. Réglez `MCP_DIAGRAM_FALLBACK=false` si la source est privée. Le serveur hébergé l'active |
+| Un dossier en écriture | Enregistrer des fichiers | Seulement si vous passez `output_dir` |
+| Aucun compte ni clé | Le point d'accès hébergé | Il est ouvert par choix. N'envoyez pas de secrets dans un diagramme |
+| Le port 8000 | Docker | Activez la connexion avant de l'exposer |
 
 ## Limites {#limits}
 
-- Les types rendus par Kroki dépendent d’une instance Kroki joignable, et comme la source voyage dans l’URL, les très gros diagrammes donnent des liens très longs.
-- Le cache de rendu est propre à chaque processus et en mémoire : il n’est pas partagé entre instances sans serveur.
-- Quand ils sont activés, les replis envoient la source du diagramme à des services tiers (serveur PlantUML, mermaid.ink) ; réglez `MCP_DIAGRAM_FALLBACK=false` si la source est privée.
-- La prise en charge des MCP Apps varie selon les clients ; les autres ne reçoivent que l’image et les liens.
+- Les très gros diagrammes donnent des liens très longs, parce que la source voyage dans l'URL. Le serveur accepte 500 000 caractères par défaut, et un mandataire ou un navigateur peut refuser le lien bien avant.
+- Le cache n'est pas partagé entre les instances du serveur.
+- La prise en charge des MCP Apps varie selon le client ; les autres reçoivent l'image et les liens.
+- La liste de travail du projet mentionne un état partagé avec Redis pour plusieurs copies, des suites pour OAuth et de nouvelles fonctions de MCP. La conformité complète à la suite de tests MCP 2026-07-28 y est notée comme bloquée.
 
-## Sources {#sources}
+## Pour aller plus loin {#sources}
 
-- [Dépôt GitHub](https://github.com/antoinebou12/uml-mcp)
 - [Documentation](https://antoinebou12.github.io/uml-mcp/)
-- [Paquet PyPI](https://pypi.org/project/uml-mcp/)
-- [`mcp_core/tools/diagram_tools.py`](https://github.com/antoinebou12/uml-mcp/blob/main/mcp_core/tools/diagram_tools.py)
-- [`mcp_core/core/diagram_service.py`](https://github.com/antoinebou12/uml-mcp/blob/main/mcp_core/core/diagram_service.py)
-- [`mcp_core/core/diagram_rendering.py`](https://github.com/antoinebou12/uml-mcp/blob/main/mcp_core/core/diagram_rendering.py)
-- [`mcp_core/core/render_cache.py`](https://github.com/antoinebou12/uml-mcp/blob/main/mcp_core/core/render_cache.py)
-- [`tools/kroki/kroki.py`](https://github.com/antoinebou12/uml-mcp/blob/main/tools/kroki/kroki.py)
+- [`mcp_core/tools/diagram_tools.py`](https://github.com/antoinebou12/uml-mcp/blob/main/mcp_core/tools/diagram_tools.py), où les cinq outils sont déclarés
+- [`mcp_core/core/diagram_service.py`](https://github.com/antoinebou12/uml-mcp/blob/main/mcp_core/core/diagram_service.py), pour les vérifications et le cache
 - [Article associé]({{< ref "/posts/uml-mcp/index.md" >}})

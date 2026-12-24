@@ -1,6 +1,8 @@
 ---
-title: "Projets ouverts"
-description: "Projets publics, forks et expériences archivées d’Antoine Boucher, avec liens vers le code et relevé GitHub daté."
+title: "Projets"
+description: "Des outils que d’autres installent, de la recherche en infographie, des logiciels pour consoles et des essais de homelab. Chaque page dit à quoi sert le projet, comment il fonctionne et comment le lancer."
 translationKey: public-project-directory
-lastmod: 2026-10-26
+lastmod: 2026-12-23
+aliases:
+  - /projects/notes/antoinebou12/
 ---

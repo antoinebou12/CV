@@ -1,0 +1,12 @@
+left to right direction
+component "install_package" as fn
+file "/etc/os-release" as os
+component "apt-get\nDebian, Ubuntu" as apt
+component "pacman\nArch" as pac
+component "dnf\nFedora" as dnf
+component "yum\nCentOS, Red Hat" as yum
+os --> fn
+fn --> apt
+fn --> pac
+fn --> dnf
+fn --> yum

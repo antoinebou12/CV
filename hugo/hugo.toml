@@ -49,8 +49,9 @@ locale = "fr"
 weight = 2
 
 [languages.fr.params]
-description = "Blog et portfolio d’ingénierie logicielle : plateforme, infographie, Rust, systèmes et performance, projets et notes par Antoine Boucher, à Montréal."
-bio = "Ingénieur logiciel orienté plateforme et infographie ; articles sur Rust, systèmes et performance."
+description = "Projets, articles et démos interactives d’Antoine Boucher, ingénieur logiciel à Montréal : full stack, DevOps, infographie temps réel et open source."
+bio = "Ingénieur logiciel full stack, DevOps et infographie. Projets, recherche et notes d’ingénierie."
+images = ["https://antoineboucher.info/CV/images/og-card-fr.jpg"]
 
 [[languages.fr.menus.main]]
 name = "Articles"
@@ -90,16 +91,16 @@ listPagerSize = 12
 github = "antoinebou12"
 linkedin = "antoineboucher12"
 # Home / list meta description (50–160 chars) for SEO and AI summaries.
-description = "Software engineering blog and portfolio: platform, graphics, Rust, systems, and performance, projects and notes by Antoine Boucher in Montréal."
-# Default Open Graph image (under hugo/static/); pages with front matter `images` override.
-images = ["images/post-kind-article.png"]
+description = "Projects, articles and interactive demos by Antoine Boucher, software engineer in Montréal: full stack, DevOps, real-time graphics and open source."
+# Share picture for pages that have none of their own (made with the CV, images/og-card*.jpg).
+images = ["https://antoineboucher.info/CV/images/og-card.jpg"]
 # GitHub Pages project sites use /REPO/ in URLs; set via HUGO_PARAMS_GITHUBPAGESREPO in deploy (repository name).
 githubpagesrepo = ""
 rss = true
 monoDarkIcon = true
 mainSections = ["posts"]
 name = "Antoine Boucher"
-bio = "Software engineer focused on platform and graphics; writing on Rust, systems, and performance."
+bio = "Software engineer, full stack, DevOps and graphics. Projects, research and engineering notes."
 preloadSocialIcons = 3
 
 # Every page also publishes a Markdown "context" view at <page-url>index.md for agents and

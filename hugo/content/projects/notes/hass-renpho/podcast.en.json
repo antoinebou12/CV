@@ -1,40 +1,68 @@
 {
-  "title": "hass_renpho: smart-scale data in Home Assistant",
+  "title": "Your weight takes a little trip",
   "lines": [
     {
       "speaker": "A",
-      "text": "Step on a smart scale, and your weight and body measurements show up as sensors in your smart home. That's the idea behind hass_renpho."
+      "text": "Step on a connected scale in the morning, and your weight takes a little trip. First to your phone, then to the maker's servers."
     },
     {
       "speaker": "B",
-      "text": "So it's a Home Assistant add-on for Renpho scales?"
+      "text": "And it stays there?"
     },
     {
       "speaker": "A",
-      "text": "Yes, a custom integration, and Antoine's repository is a fork of it. It decodes the biometric readings from Renpho scales and turns them into Home Assistant entities."
+      "text": "In the maker's app, yes. If you run your home with Home Assistant, that program can't see it. This integration goes and gets it, for scales made by Renpho."
     },
     {
       "speaker": "B",
-      "text": "How does the data flow?"
+      "text": "What would my house do with my weight?"
     },
     {
       "speaker": "A",
-      "text": "A shared coordinator refreshes the data from the cloud API on a schedule. Then individual sensor entities expose that state, so every measurement is its own sensor you can chart or automate with."
+      "text": "Draw a chart over several months, or show it on a tablet on the wall. Every measurement becomes a sensor, like a thermometer."
     },
     {
       "speaker": "B",
-      "text": "One refresh feeding many sensors. Neat."
+      "text": "Does the scale tell the house when there's something new?"
     },
     {
       "speaker": "A",
-      "text": "It's almost all Python, and the upstream author is credited."
+      "text": "No, so the house has to ask, on a timer. It's like walking to the mailbox every few minutes because the carrier never rings."
     },
     {
       "speaker": "B",
-      "text": "The written note has the component details."
+      "text": "And each time it shows my password?"
+    },
+    {
+      "speaker": "A",
+      "text": "Only once. After that it gets something like a coat check ticket and shows the ticket. When the ticket expires, it signs in again."
+    },
+    {
+      "speaker": "B",
+      "text": "Is this Antoine's project?"
+    },
+    {
+      "speaker": "A",
+      "text": "It began with neilzilla, who also worked out how the app talks to its servers. Antoine works on a fork, and much of what he did went back to the original, like the setup screen."
+    },
+    {
+      "speaker": "B",
+      "text": "Will it work with my scale?"
+    },
+    {
+      "speaker": "A",
+      "text": "Check first. It speaks to the older Renpho app, not Renpho Health, and there are reports that it has stopped working. It also signs you out of the phone app."
+    },
+    {
+      "speaker": "B",
+      "text": "Good to know before breakfast."
+    },
+    {
+      "speaker": "A",
+      "text": "And these are estimates from a home device, not medical measurements."
     }
   ],
-  "audio_hash": "953b32a91d598436",
-  "duration_seconds": 48,
-  "source_hash": "96a2867c1cff064a"
+  "audio_hash": "e76a9e63bfd321eb",
+  "duration_seconds": 82,
+  "source_hash": "56c3a33c18011b3f"
 }

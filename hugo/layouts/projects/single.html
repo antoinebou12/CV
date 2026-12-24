@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{- /* One project's documentation. The page text is written by hand; GitHub facts come from hugo/data/project_facts.json. */ -}}
+{{- $fr := eq .Lang "fr" -}}{{- $i := cond $fr 1 0 -}}
+{{- $page := . -}}{{- $slug := path.Base .File.Dir -}}{{- $repo := .Params.repository_note | default "" -}}
+{{- $demo := index hugo.Data.project_demos.repositories $repo -}}
+{{- $title := or $repo .LinkTitle -}}
+<article class="proj proj--docs" data-repo-shell>
+  <nav class="proj-back" aria-label="{{ if $fr }}Fil d’Ariane{{ else }}Breadcrumb{{ end }}">{{ with site.GetPage "/projects" }}<a href="{{ .RelPermalink }}">{{ if $fr }}Tous les projets{{ else }}All projects{{ end }}</a>{{ end }}</nav>
+  <header class="proj-head">
+    <div class="proj-title">
+      {{ with resources.Get (printf "project-icons/%s.svg" $slug) }}<span class="proj-icon" aria-hidden="true">{{ .Content | safeHTML }}</span>{{ end }}
+      <h1 id="single-post-title">{{ replace $title "." ".<wbr>" | safeHTML }}</h1>
+    </div>
+    <p class="proj-lede">{{ $page.Description }}</p>
+    <p class="proj-actions">
+      {{ with index hugo.Data.project_facts.repositories $repo }}<a class="proj-btn" href="{{ .url }}">{{ if $fr }}Code sur GitHub{{ else }}Code on GitHub{{ end }}</a>{{ end }}
+      {{ with $demo }}<a href="{{ .url }}">{{ index .label $i }}</a>{{ end }}
+      {{ range (index hugo.Data.repository_guides.repositories $repo | default dict).links }}{{ if not (and $demo (eq .url $demo.url)) }}<a href="{{ .url }}">{{ index .label $i }}</a>{{ end }}{{ end }}
+    </p>
+    {{ if .Params.private }}<p class="proj-quiet">{{ if $fr }}Projet privé : le code n’est pas public. Cette page explique l’idée et le fonctionnement.{{ else }}Private project: the code is not public. This page explains the idea and how it works.{{ end }}</p>{{ else }}{{ partial "project-facts.html" (dict "page" . "repo" $repo) }}{{ end }}
+  </header>
+
+  {{ partial "project-video.html" . }}
+  {{ partial "podcast-player.html" . }}
+
+  <nav class="proj-toc" aria-label="{{ if $fr }}Sur cette page{{ else }}On this page{{ end }}"><ul>{{ range .Fragments.Headings }}{{ range .Headings }}<li><a href="#{{ .ID }}">{{ .Title | safeHTML }}</a></li>{{ end }}{{ end }}</ul></nav>
+  <div class="proj-prose">{{ .Content }}</div>
+
+  <section class="proj-section" aria-labelledby="read-more">
+    <h2 id="read-more" class="sr-only">{{ if $fr }}Pour aller plus loin{{ else }}Read more{{ end }}</h2>
+    <ul class="proj-links">
+      {{ range (partial "project-articles.html" (dict "repo" $repo "lang" .Lang)) }}{{ with site.GetPage . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
+      {{ with .OutputFormats.Get "Context" }}<li><a href="{{ .RelPermalink }}" type="text/markdown">{{ if $fr }}Cette page en Markdown{{ else }}This page as Markdown{{ end }}</a></li>{{ end }}
+    </ul>
+    <p class="proj-quiet">{{ if $fr }}Mis à jour le{{ else }}Updated{{ end }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_long" }}</time></p>
+  </section>
+  {{ partial "mermaid.html" . }}
+  {{ with .Scratch.Get "labs" }}{{ range uniq . }}
+  {{ with resources.Get (printf "labs/%s.css" .) }}{{ with . | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}{{ end }}
+  {{ with resources.Get (printf "labs/%s.js" .) | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+  {{ end }}{{ end }}
+  {{ with resources.Get "project.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+</article>
+{{ end }}

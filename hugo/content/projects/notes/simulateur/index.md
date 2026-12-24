@@ -1,21 +1,23 @@
 ---
-title: "Simulateur: a Django stock-market simulation game"
+title: "Simulateur: a stock market game you run yourself"
 date: 2026-11-05T12:00:00-05:00
-description: "Simulateur is a Django platform where admins script market scenarios and teams trade simulated stocks with live WebSocket prices."
+lastmod: 2026-12-23
+description: "A Django platform from AlgoÉTS where an admin scripts a fictional market and teams trade its simulated stocks with live prices."
 translationKey: repository-note-simulateur
 repository_note: "Simulateur"
+docs: true
 mermaid: true
 ---
 
-# Simulateur
+## Why it exists
 
-<div class="repo-status-row"><span class="repo-badge kind">Web app</span><span class="repo-badge api">API</span><span class="repo-badge docker">Docker</span></div>
+Learning to trade with real money is an expensive way to learn what an order is. Simulateur is a market that does not exist: the companies are invented, the news is written by whoever runs the game, and the prices come from a random number generator. It is a repository of AlgoÉTS, the student algorithmic trading club at ÉTS that I led.
 
-<div class="repo-tech-badges"><span class="tag tool">Python</span><span class="tag tool">Django</span><span class="tag tool">Django REST framework</span><span class="tag tool">Channels</span><span class="tag tool">Daphne</span><span class="tag tool">Celery</span><span class="tag tool">PostgreSQL</span><span class="tag tool">Redis</span><span class="tag tool">MinIO</span><span class="tag tool">Ollama</span><span class="tag tool">Wagtail</span></div>
+One person, the admin, writes a scenario: companies, stocks, teams, news and events. Players join a team, watch candles move and place buy and sell orders. It teaches how a market game works. It says nothing about real markets and is not investment advice.
 
-Simulateur is a stock-market simulation platform built with Django: an admin prepares a scenario with fictional companies, news and events, and teams of players trade the simulated stocks while prices move in real time. It is an [AlgoÉTS](https://github.com/AlgoETS) repository for groups that want to run a market game together, with an admin interface that controls the settings and the flow of each simulation.
+{{< usecases >}}
 
-## Overview {#overview}
+## What runs where {#overview}
 
 The Django project lives in `simulateur/`. `simulateur/settings.py` registers two local apps, `simulation` and `backtesting`, and uses SQLite unless `DATABASE_ENGINE=postgresql` is set.
 
@@ -27,6 +29,8 @@ The Django project lives in `simulateur/`. `simulateur/settings.py` registers tw
 - **Backtesting app.** `backtesting/` adds chart search, strategy management and a sandbox page, data endpoints named for FMP, CoinGecko and yfinance, and Celery tasks for strategy runs.
 
 `run.py` ties it together: it installs requirements, applies migrations, creates a superadmin, seeds the CSV files in `data/`, then starts Daphne (and optionally simulations and the Wagtail CMS on port 8001) in separate threads. In the Docker image, `run.sh` runs the same migrate, seed and superadmin steps before `run.py --start-simulation 1`.
+
+{{< diagram "architecture" "The simulation loop writes each candle to the database and also pushes it through Redis to the browsers." >}}
 
 ## How prices move {#price-engine}
 
@@ -51,22 +55,42 @@ What each one means in practice:
 
 Because the first five models add an absolute step to the price, nothing stops a price from going below zero. The game-dashboard screenshot below shows exactly that: the Cambridge City Football Club stock trades around −146.
 
+### One tick, in code
+
+A tick reads the last close, asks the model for a candle and moves a counter on.
+
+{{< walk lang="python" file="simulateur/simulation/logic/simulation_manager.py" url="https://github.com/AlgoETS/Simulateur/blob/77f9e70c9982784327ac522c6dc6fcd050ad2ffc/simulateur/simulation/logic/simulation_manager.py#L177-L193" >}}
+def apply_changes(self, stock, current_time):
+    last_price_entry = stock.price_history.order_by('-timestamp').first()
+    last_price = last_price_entry.close_price if last_price_entry else 0.0
+
+    change = self.noise_strategy.generate_noise(
+        last_price, self.fluctuation_rate, self.time_index
+    )
+    self.time_index += 1
+
+    return {
+        "ticker": stock.ticker,
+        "open": change["Open"],
+        "high": change["High"],
+        "low": change["Low"],
+        "close": change["Close"],
+        "time": current_time.isoformat(),
+    }
+===
+2-3 | The previous close becomes the new open. A stock with no history starts at zero.
+5-7 | The model is a strategy object: any class with `generate_noise` can be plugged in. This is why adding a model takes one file and one line in a dictionary.
+8 | One counter for all stocks. Perlin noise uses it as its position on the curve.
+10-17 | The result is one candle: open, high, low, close and time.
+{{< /walk >}}
+
+How far does such a price wander? Independent steps do not add up in a straight line: after `n` steps the typical distance grows like `σ · √n`. With `σ` = 0.1 and a step every 10 seconds, one hour is 360 steps, and 0.1 × √360 is about 1.9. That is small for a price of 100 and huge for a price of 1.
+
 ## Simulation lifecycle {#lifecycle}
 
 `SimulationManager.state` is a Django `TextChoices` field. `ChangeSimulationManagerState` in `simulation/api/simulation_manager.py` only accepts the transitions below, and the admin dashboard's "Move to …" buttons offer the same list. The simulation loop reacts to the state it reads from the database: it starts on `ongoing`, leaves its loop on `stopped` or `finished`, and the monitoring thread exits for good on `finished`.
 
-```mermaid
-stateDiagram-v2
-  [*] --> initialized
-  initialized --> created
-  created --> published
-  published --> ongoing: admin starts the game
-  ongoing --> stopped: admin pauses
-  stopped --> ongoing: admin resumes
-  stopped --> finished: admin ends the game
-  ongoing --> finished: run_duration reached (loop sets it)
-  finished --> [*]
-```
+{{< diagram "lifecycle" "Only a stopped game can be finished by hand. The loop finishes an ongoing one when its time runs out." >}}
 
 Two loops drive this. `manage.py start_simulation <ids>` sets each simulation to `ongoing` inside a `select_for_update` transaction, then runs one thread per simulation that polls the row every five seconds, calls `start_simulation()` when the state is `ongoing`, and re-applies `SimulationSettings` when they change. Inside `start_simulation()`, each iteration refreshes the row, checks the state, skips pricing while the New York market is closed (weekends, and outside 09:00 to 16:00 Eastern) if `close_stock_market_at_night` is set, writes the candles, then sleeps `timer_step × unit` seconds (10 seconds by default). After `run_duration` (100,000 seconds) the loop itself writes `finished`.
 
@@ -74,30 +98,55 @@ Two loops drive this. `manage.py start_simulation <ids>` sets each simulation to
 
 Prices reach the browser through Django Channels with a Redis pub/sub channel layer (`channels_redis.pubsub.RedisPubSubChannelLayer`, host `redis` by default).
 
-```mermaid
-sequenceDiagram
-  participant Sim as SimulationManager loop
-  participant DB as PostgreSQL
-  participant Layer as Redis channel layer
-  participant Consumer as SimulationConsumer
-  participant Browser as Game dashboard
-  Browser->>Consumer: connect ws/simulation/<simulation_manager_id>/
-  Consumer->>Layer: group_add("simulation_<id>")
-  loop every timer step
-    Sim->>Sim: noise model builds an OHLC candle
-    Sim->>DB: StockPriceHistory.objects.create(...)
-    Sim->>Layer: group_send("simulation_1", type="stock_update")
-    Layer->>Consumer: stock_update(event)
-    Consumer->>Browser: JSON {ticker, open, high, low, close, timestamp}
-    Browser->>Browser: bufferUpdate() redraws the candle chart
-  end
-  Browser->>Consumer: JSON type news with a message
-  Consumer->>Layer: group_send(type="news_update")
-  Layer->>Consumer: news_update(event)
-  Consumer->>Browser: JSON type news with the message
-```
+{{< sequence title="A price reaching a player" >}}
+actors: Player | Server | Database | Redis
+Player -> Server: Opens `ws/simulation/1/`
+Server -> Redis: Joins the group of room 1
+== every timer step
+Server -> Server: Noise model builds a candle
+Server -> Database: Saves the candle
+Server -> Redis: Publishes a stock update
+Redis --> Server: Delivers it to each member
+Server --> Player: JSON with open, high, low, close
+== order
+Player -> Server: Buy 10 shares
+Server -> Database: Order, balance and holdings
+Server --> Player: Success and an order id
+{{< /sequence >}}
 
 The consumer (`simulation/channels/consumers.py`) joins one group per room and dispatches incoming messages by their `type`: `stock`, `news`, `trigger`, `event` and `transaction`. Each handler re-broadcasts to the group, and the matching `*_update` method sends the payload back down to every connected browser. The game dashboard (`templates/dashboard/game_dashboard.html`) reads the simulation id from the `simulation_manager_id` query parameter (default `1`), reconnects up to ten times at five-second intervals, and routes messages that carry a `ticker` and a `timestamp` to the chart buffer.
+
+## Buying a share, and a lesson about trust
+
+{{< walk lang="python" file="simulateur/simulation/api/portfolio.py" url="https://github.com/AlgoETS/Simulateur/blob/77f9e70c9982784327ac522c6dc6fcd050ad2ffc/simulateur/simulation/api/portfolio.py#L40-L58" >}}
+# Get the latest price from StockPriceHistory
+latest_price_history = StockPriceHistory.objects.filter(stock=stock).order_by('-timestamp').first()
+if not latest_price_history:
+    return JsonResponse({'status': 'error', 'message': 'No price history available for this stock'},
+                        status=404)
+
+# Ensure the price is a valid decimal
+try:
+    price = Decimal(data.get('price', latest_price_history.close_price))
+except (ValueError, decimal.InvalidOperation) as e:
+    return JsonResponse({'status': 'error', 'message': f'Invalid price value: {str(e)}'}, status=400)
+
+if amount <= 0:
+    return JsonResponse({'status': 'error', 'message': 'Amount must be greater than zero'}, status=400)
+
+total_cost = amount * price
+user_portfolio = Portfolio.objects.get_or_create(owner=user_profile,simulation_manager=simulation_manager)[0]
+if user_portfolio.balance < total_cost:
+    return JsonResponse({'status': 'error', 'message': 'Insufficient funds'}, status=400)
+===
+1-5 | The server looks up the latest candle. No price history means no trade.
+8 | The price comes from the request when there is one. The stored close is only the fallback.
+9-10 | A price that is not a number is rejected.
+12-13 | The quantity must be positive. The price is not checked against zero or against the market.
+15-19 | The cost is compared with the portfolio balance before anything is written.
+{{< /walk >}}
+
+Line 8 is the one to change before a real game: a player who edits the request chooses the price. A server should take prices from its own data and take only the stock and the quantity from the client.
 
 ## Screens {#screens}
 
@@ -114,6 +163,8 @@ These screenshots come from the repository README.
 ![Team dashboard with the team balance, join link button and member cards](images/team-dashboard.png "Team dashboard: team balance, join-link generation and member balances.")
 
 ## Getting started {#installation}
+
+The commands below come from the README; I did not run them for this page.
 
 The README's Docker Compose path runs Django, Celery, PostgreSQL, a Redis-compatible Dragonfly server and MinIO. The compose file and its `.env` live in `simulateur/`:
 
@@ -139,6 +190,18 @@ python3 manage.py createsuperadmin --username=<name> --password=<password> --ema
 ```
 
 The Django test suite under `simulation/tests/` runs with `python3 manage.py test`. Swagger and ReDoc pages are served at `/swagger/` and `/redoc/`.
+
+## Access and safety
+
+| Needs | For | Care to take |
+| --- | --- | --- |
+| Ports 8000, 5432, 6379, 9000 and 9001 | Django, PostgreSQL, Redis, MinIO | Compose publishes all of them. Keep them off public networks |
+| `.env` with secrets | Django, database, storage | Replace every sample value and set `DEBUG` to false |
+| MinIO buckets | Uploaded and static files | The setup script makes both buckets public to read |
+| OAuth and mail settings | Sign-in and email | Only if you want them |
+| An Ollama server | Writing scenario text | Runs on your own machine, no cloud key |
+
+The repository also ships a certificate and its private key for `localhost` in `scripts/`. Generate your own and never reuse that one anywhere else.
 
 ## Repository guide {#reader-guide}
 
@@ -183,10 +246,11 @@ The Django test suite under `simulation/tests/` runs with `python3 manage.py tes
 - `backtesting/batchbacktesting.py` imports `src.data` and `strategies` modules that are not in the repository.
 - The AI endpoints need a reachable Ollama server; `entrypoint.sh` starts one and pulls a model, but the Dockerfile and compose file do not use it.
 - Defaults use weak demo credentials (`admin`/`admin`, `minioadmin`, `postgres`), and `scripts/` contains a localhost certificate and key.
+- Access rules need a review before anyone hosts the game in public.
+- `env-default` points Celery at `localhost`, which inside a container is not the Redis service.
 
 ## Sources {#sources}
 
-- [GitHub repository](https://github.com/AlgoETS/Simulateur)
 - [README](https://github.com/AlgoETS/Simulateur/blob/main/README.md)
 - [`simulateur/run.py`](https://github.com/AlgoETS/Simulateur/blob/main/simulateur/run.py)
 - [`simulateur/simulation/logic/simulation_manager.py`](https://github.com/AlgoETS/Simulateur/blob/main/simulateur/simulation/logic/simulation_manager.py)

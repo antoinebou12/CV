@@ -30,51 +30,44 @@
   {{- $fonts := resources.Get "fonts.css" | resources.ExecuteAsTemplate "fonts-bundle.css" . -}}
   {{- $tokens := resources.Get "design-tokens.css" -}}
   {{- $main := resources.Get "main.css" -}}
-  {{- if .Params.repository_note -}}
-    {{- /* The theme boosts Tailwind's reset to two-ID specificity, so it zeroes the padding, margin and
-           borders that repository-notes.css sets with plain classes. Project notes get the reset at
-           normal specificity; other pages keep the theme bundle unchanged. */ -}}
-    {{- $boosted := `*:not(#\#):not(#\#), :not(#\#):not(#\#)::after, :not(#\#):not(#\#)::before, :not(#\#):not(#\#)::backdrop, :not(#\#):not(#\#)::file-selector-button {` -}}
-    {{- if not (strings.Contains $main.Content $boosted) -}}{{- errorf "head.html: theme reset selector changed; update the project-note override" -}}{{- end -}}
-    {{- $main = replace $main.Content $boosted "*, ::after, ::before, ::backdrop, ::file-selector-button {" | resources.FromString "main-notes.css" -}}
+  {{- $catalog := .IsNode -}}
+  {{- $plainReset := or $catalog (eq .Section "projects") -}}
+  {{- if $plainReset -}}
+    {{- /* The theme adds two IDs to every selector, which beats the project pages' own styles.
+           Project pages get the same rules at normal priority; other pages keep the bundle as is. */ -}}
+    {{- $boost := `:not(#\#)` -}}
+    {{- if not (strings.Contains $main.Content $boost) -}}{{- errorf "head.html: the theme no longer boosts its selectors; remove this override" -}}{{- end -}}
+    {{- $main = replace $main.Content $boost "" | resources.FromString "main-notes.css" -}}
   {{- end -}}
   <!---->
   {{- $custom := resources.Get "custom.css" -}}
   <!---->
   {{- $editorial := resources.Get "editorial.css" -}}
   {{- $chrome := resources.Get "site-chrome.css" -}}
-  {{- $ui := resources.Get "ui.css" -}}
   {{- $motionCSS := resources.Get "motion.css" -}}
   {{- $index := resources.Get "editorial-index.css" -}}
-  {{- $css := slice $fonts $tokens $main $custom $editorial $chrome $ui $motionCSS $index | resources.Concat (cond (eq .Params.repository_note nil) "main.css" "main-notes-bundle.css") | minify | fingerprint -}}
+  {{- $css := slice $fonts $tokens $main $custom $editorial $chrome $motionCSS $index | resources.Concat (cond $plainReset "main-notes-bundle.css" "main.css") | minify | fingerprint -}}
   <link rel="preload" as="style" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" />
-  {{- if eq .Section "projects" -}}
-  {{- $directoryCSS := resources.Get "projects-directory.css" | minify | fingerprint -}}
-  <link rel="stylesheet" href="{{ $directoryCSS.RelPermalink }}" integrity="{{ $directoryCSS.Data.Integrity }}" />
+  {{- if $catalog -}}
+  {{- $catalogCSS := resources.Get "catalog.css" | minify | fingerprint -}}
+  <link rel="stylesheet" href="{{ $catalogCSS.RelPermalink }}" integrity="{{ $catalogCSS.Data.Integrity }}" />
   {{- end -}}
-  {{- if or .Params.repository_note .Params.repository_diagram .Params.mermaid (eq .Section "posts") (eq .Section "projects") -}}
+  {{- if and (not $catalog) (or .Params.repository_note .Params.repository_diagram .Params.mermaid (eq .Section "posts") (eq .Section "projects")) -}}
   {{- $notesCSS := resources.Get "repository-notes.css" | minify | fingerprint -}}
   <link rel="stylesheet" href="{{ $notesCSS.RelPermalink }}" integrity="{{ $notesCSS.Data.Integrity }}" />
   {{- end -}}
 
-  <!-- dark icon -->
-  {{ if eq .Section "projects" }}
-  {{ $projectTheme := resources.Get "projects-editorial.css" | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ $projectTheme.RelPermalink }}" />
-  {{ $finder := resources.Get "repo-finder.css" | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ $finder.RelPermalink }}" />
+  {{ if and (eq .Section "projects") .IsPage }}
+  {{ $project := slice (resources.Get "project.css") (resources.Get "project-docs.css") | resources.Concat "project-bundle.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ $project.RelPermalink }}" integrity="{{ $project.Data.Integrity }}" />
   {{ end }}
   {{ $wide := resources.Get "desktop-layout.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $wide.RelPermalink }}" />
   <script>(function(r){r.classList.add('js');function done(){r.classList.add('page-loaded')}if(document.readyState==='complete')done();else addEventListener('load',done,{once:true});document.addEventListener('DOMContentLoaded',function(){r.classList.add('page-parsed')},{once:true})})(document.documentElement)</script>
   {{ $reveal := resources.Get "motion.js" | minify | fingerprint }}
   <script defer src="{{ $reveal.RelPermalink }}" integrity="{{ $reveal.Data.Integrity }}"></script>
-  {{ if and .IsPage (or (eq .Section "posts") (eq .Section "projects")) }}
-  {{ $readerCSS := resources.Get "reader-tools.css" | minify | fingerprint }}
-  <link rel="stylesheet" href="{{ $readerCSS.RelPermalink }}" />
-  {{ $readerJS := resources.Get "reader-tools.js" | minify | fingerprint }}
-  <script defer src="{{ $readerJS.RelPermalink }}"></script>
+  {{ if and .IsPage (eq .Section "posts") }}
   {{ $tablesCSS := resources.Get "dynamic-tables.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ $tablesCSS.RelPermalink }}" />
   {{ $tablesJS := resources.Get "dynamic-tables.js" | minify | fingerprint }}
@@ -175,4 +168,5 @@
   {{- $default := index (where .AllTranslations "Lang" "en") 0 | default . }}
   <link rel="alternate" hreflang="x-default" href="{{ $default.Permalink }}" />
   {{- end }}
+{{ if or (.HasShortcode "shader") (.HasShortcode "pen") }}{{ $demoCSS := resources.Get "demos-article.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ $demoCSS.RelPermalink }}" integrity="{{ $demoCSS.Data.Integrity }}" />{{ end }}
 </head>

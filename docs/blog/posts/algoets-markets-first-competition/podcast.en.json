@@ -1,60 +1,68 @@
 {
-  "title": "Four thousand orders, zero real money",
+  "title": "The club that built its own stock market",
   "lines": [
     {
       "speaker": "A",
-      "text": "Picture a whole campus playing the stock market, with not one real dollar on the line. That's what happened at ÉTS."
+      "text": "Two students walk into a trading club. One can code but has never read a stock chart. The other follows the market every morning and has never opened a terminal."
     },
     {
       "speaker": "B",
-      "text": "Wait, how does that even work? Everyone just pretends to trade?"
+      "text": "And neither of them can finish the project alone."
     },
     {
       "speaker": "A",
-      "text": "Pretty much. It's called paper trading. Students get virtual money, place orders on a platform called MarkÉTS, and compete on leaderboards. It was the first competition of its kind run by AlgoÉTS, the student club where Antoine was president."
+      "text": "That's the room Antoine Boucher found himself in at AlgoÉTS, the algorithmic trading club at ÉTS in Montréal. He was its president for two years, starting in January 2023. The first answer was simple: teach both of them the same Python."
     },
     {
       "speaker": "B",
-      "text": "So it's a game, but with real market thinking."
+      "text": "Evening classes?"
     },
     {
       "speaker": "A",
-      "text": "Exactly. Over about four months, players placed 4,154 orders. More than 170 people took part, and the top returns on the leaderboards came close to 60 percent."
+      "text": "Three of them, in the fall of 2023. The clever part was the start. Beginner workshops tend to drown in installation problems, so the lessons opened straight in a web browser. Then one path: the basics, fetching data, cleaning it, drawing it."
     },
     {
       "speaker": "B",
-      "text": "That's a lot of traffic for a student project."
+      "text": "What did they have to show at the end?"
     },
     {
       "speaker": "A",
-      "text": "And here's the part Antoine is proud of. The platform was built and maintained by students, and it stayed up more than 99 percent of the time. The team also shipped over 15 new features while the competition was live."
+      "text": "A chart of Apple's share price with moving averages drawn over it. Nine notebooks all lead to that one picture. A beginner can point at it and say, I made that."
     },
     {
       "speaker": "B",
-      "text": "Like changing the engine of a car while the race is on."
+      "text": "Nice. But a chart doesn't ask you to decide anything."
     },
     {
       "speaker": "A",
-      "text": "Nice way to put it. Along the way, six new developers joined, and the club grew to 20 members. ÉTS and FÉRIQUE were partners on the project."
+      "text": "Right, and that's the second half of the story. To practise deciding, you need a market, and other people in it. So students at the club developed their own platform, MarkÉTS, and opened a competition with virtual money to the whole school."
     },
     {
       "speaker": "B",
-      "text": "What comes next for the club?"
+      "text": "Did anybody show up?"
     },
     {
       "speaker": "A",
-      "text": "The summary points to more platform work, strategies built with machine learning and AI, and more contests."
+      "text": "More than a hundred and seventy people. Over close to four months they placed four thousand one hundred and fifty-four orders. The platform stayed up more than ninety-nine percent of the time."
     },
     {
       "speaker": "B",
-      "text": "So the takeaway is that a student club can run a real, reliable platform and teach trading at the same time."
+      "text": "Run by students, between classes and exams."
     },
     {
       "speaker": "A",
-      "text": "That's it. The full write-up has the numbers and a photo of the crowd at one of the events."
+      "text": "And here's the detail Antoine likes best. While the competition was running, with real people waiting on their orders, the team shipped more than fifteen new features and improvements. Six new developers joined along the way."
+    },
+    {
+      "speaker": "B",
+      "text": "That's a job. That's just a job with a leaderboard."
+    },
+    {
+      "speaker": "A",
+      "text": "Pretty much. What he keeps from it is an order: teach something small enough to finish in one evening, then give people a place where it counts. The written article has the workshop poster, the photos and the link to the lessons, which are free to open."
     }
   ],
-  "source_hash": "957d4f3d2295ba00",
-  "audio_hash": "1fb9e841174ef583",
-  "duration_seconds": 93
+  "audio_hash": "2f99ed0aed792b96",
+  "duration_seconds": 123,
+  "source_hash": "275583d4c4e6778f"
 }

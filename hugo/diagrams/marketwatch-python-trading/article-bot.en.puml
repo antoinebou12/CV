@@ -1,0 +1,11 @@
+start
+:Read the latest price;
+:Update the short average (20)\nand the long average (80);
+if (Short just rose\nabove long?) then (yes)
+  :Buy 100 shares;
+elseif (Short just fell\nbelow long?) then (yes)
+  :Sell 100 shares;
+else (no)
+  :Do nothing;
+endif
+stop

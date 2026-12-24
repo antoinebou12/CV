@@ -1,0 +1,68 @@
+{
+  "title": "The ten loudest seconds, without the sound",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Picture a film trailer with the sound off. You can still point at the wild part, right? Cars flying, quick cuts, someone jumping off something."
+    },
+    {
+      "speaker": "B",
+      "text": "Sure. But I'm a person with eyes. How does a program do it?"
+    },
+    {
+      "speaker": "A",
+      "text": "It cheats a little. Antoine's tool never tries to understand the story. It asks one question: when does the picture move the most?"
+    },
+    {
+      "speaker": "B",
+      "text": "And a video is only still pictures, one after the other."
+    },
+    {
+      "speaker": "A",
+      "text": "Exactly. So it takes each picture and compares it with the one before. Did things move far? Did they suddenly speed up? Did a lot of pixels change? Those three answers become one score."
+    },
+    {
+      "speaker": "B",
+      "text": "For every single picture? That sounds slow."
+    },
+    {
+      "speaker": "A",
+      "text": "It would be at full size. So it measures on small black and white copies, at most 480 pixels wide. The clip you get at the end is still cut from the original video, with the sound."
+    },
+    {
+      "speaker": "B",
+      "text": "But one bright flash would get a huge score."
+    },
+    {
+      "speaker": "A",
+      "text": "That's why it doesn't pick one picture. Imagine sliding a cardboard frame along a strip of film, a frame that shows ten seconds at a time. Add up the scores you see through it, and keep the spot with the highest total."
+    },
+    {
+      "speaker": "B",
+      "text": "So you don't add up the whole ten seconds again each time you nudge it?"
+    },
+    {
+      "speaker": "A",
+      "text": "No need. One score comes in on the right, one leaves on the left. That's it. The work stays the same, even with a longer frame."
+    },
+    {
+      "speaker": "B",
+      "text": "Where do the trailers come from?"
+    },
+    {
+      "speaker": "A",
+      "text": "You can hand it a video file or a link. Or nothing at all, and it goes through a list of popular films, finds their trailers, and joins all the best moments into one video."
+    },
+    {
+      "speaker": "B",
+      "text": "That's a very energetic evening."
+    },
+    {
+      "speaker": "A",
+      "text": "You can calm it down. Every weight can be changed, so you decide if speed matters more than cuts. The written page has the diagram, and a small example you can check with a pencil."
+    }
+  ],
+  "source_hash": "379b224d1bdacf57",
+  "audio_hash": "6468c6eb791de28b",
+  "duration_seconds": 107
+}

@@ -1,36 +1,60 @@
 {
-  "title": "Dotfiles : un environnement shell en scripts",
+  "title": "La soirée perdue de l'ordinateur neuf",
   "lines": [
     {
       "speaker": "A",
-      "text": "Nouvelle machine, le même terminal qu'on aime, en une seule commande. C'est l'idée des dotfiles d'Antoine."
+      "text": "Il existe une sorte de soirée perdue bien particulière : celle qui suit l'achat d'un ordinateur."
     },
     {
       "speaker": "B",
-      "text": "Que fait l'installateur, au juste ?"
+      "text": "Installer l'éditeur, installer le thème, installer l'affaire qui installe les autres affaires..."
     },
     {
       "speaker": "A",
-      "text": "Il gère les paquets, les fichiers de configuration et les projets externes. Une machine neuve se retrouve avec son shell et son éditeur prêts."
+      "text": "Antoine s'est tanné et il en a fait des scripts. Le projet s'appelle dotfiles. C'est le nom qu'on donne, sous Linux, aux fichiers de réglages dont le nom commence par un point."
     },
     {
       "speaker": "B",
-      "text": "Et ça ne marche que sur une seule distribution ?"
+      "text": "Et avec ça, la soirée devient une commande."
     },
     {
       "speaker": "A",
-      "text": "Non. Il prend en charge apt, dnf et pacman, donc plusieurs distributions. Et il est idempotent : on peut le relancer sans risque, il ne fait que ce qui manque."
+      "text": "Une commande par étape, à ton choix. Prends l'éditeur Vim. Le script l'installe, va chercher une configuration toute faite, écrite par quelqu'un d'autre, et lance son installateur."
     },
     {
       "speaker": "B",
-      "text": "Et la configuration ?"
+      "text": "Ça marche sur n'importe quel Linux ?"
     },
     {
       "speaker": "A",
-      "text": "Des configurations Zsh et Vim modulaires, le tout en scripts shell sous licence MIT. L'article donne l'organisation."
+      "text": "C'est là que ça devient intéressant. Chaque famille de Linux a son propre outil pour installer des logiciels, et elles ne s'entendent pas entre elles. Une fonction lit donc un petit fichier où le système dit qui il est, puis choisit le bon outil."
+    },
+    {
+      "speaker": "B",
+      "text": "Un interprète, finalement."
+    },
+    {
+      "speaker": "A",
+      "text": "C'est ça. Le reste du script dit « installe ceci », et la fonction traduit."
+    },
+    {
+      "speaker": "B",
+      "text": "Je peux essayer sur mon portable ce soir ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Lis-le avant, parce qu'il demande les droits d'administrateur. Et commence par une machine virtuelle jetable. Certaines versions datent de 2021, et le désinstallateur enlève bien plus que des réglages."
+    },
+    {
+      "speaker": "B",
+      "text": "Vu de même, c'est plutôt un carnet de notes."
+    },
+    {
+      "speaker": "A",
+      "text": "Un bon carnet, oui, pour se faire le sien."
     }
   ],
-  "audio_hash": "8ab33f1975ca67c9",
-  "duration_seconds": 45,
-  "source_hash": "704c03bd91ddc548"
+  "audio_hash": "1dbb65939f900f36",
+  "duration_seconds": 90,
+  "source_hash": "37cc9c3c2c9cba4b"
 }

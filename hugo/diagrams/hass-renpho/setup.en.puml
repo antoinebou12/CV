@@ -1,0 +1,16 @@
+start
+:Enter email, password,
+refresh delay, kg or lb, proxy;
+if (Proxy given?) then (yes)
+  :Test the proxy;
+endif
+:Sign in to Renpho;
+:Ask for the scale's users;
+if (More than one?) then (yes)
+  :Choose a user;
+else (no)
+  :Take the only one,
+or the account itself;
+endif
+:Create the integration entry;
+stop

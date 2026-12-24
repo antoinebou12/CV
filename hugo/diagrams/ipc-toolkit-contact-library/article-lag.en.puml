@@ -1,0 +1,12 @@
+start
+repeat
+  :Read the sliding direction
+from the previous state;
+  :Compute the coefficient
+and freeze it;
+  repeat
+    :Force and derivatives use
+the frozen value;
+  repeat while (Solver converged?) is (no) not (yes)
+repeat while (More steps?) is (yes, refresh) not (no)
+stop

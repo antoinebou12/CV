@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script e9bc73eb96ac9686
+
+00:00:00.500 --> 00:00:02.817
+Une règle de trading testée sur un indice
+
+00:00:04.087 --> 00:00:08.726
+Une règle de trading qui a l'air géniale sur une action a peut-être seulement eu de la chance.
+
+00:00:09.046 --> 00:00:15.549
+BatchBacktesting, des carnets du club AlgoÉTS, rejoue la même règle sur tout le S&P 500.
+
+00:00:16.819 --> 00:00:21.683
+On part d'une liste de symboles, puis le programme télécharge l'historique des prix quotidiens de chacun.
+
+00:00:22.003 --> 00:00:27.831
+Les backtests roulent en parallèle, et chaque résultat aboutit dans un fichier CSV, avec un graphique au besoin.
+
+00:00:29.101 --> 00:00:32.345
+Testez une stratégie sur tout l'indice et classez les rendements simulés.
+
+00:00:32.665 --> 00:00:35.842
+Choisissez une seule action et passez-la dans les vingt-trois stratégies.
+
+00:00:36.162 --> 00:00:40.353
+Placez les meilleurs résultats à côté d'un simple achat conservé sur la même période.
+
+00:00:41.623 --> 00:00:49.117
+Tous ces chiffres sont des backtests, calculés sur le passé avec des hypothèses fixes. Les lignes perdantes méritent aussi un coup d'œil.

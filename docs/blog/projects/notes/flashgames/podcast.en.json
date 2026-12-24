@@ -1,40 +1,68 @@
 {
-  "title": "Keeping small Flash games alive",
+  "title": "The games in the shoebox",
   "lines": [
     {
       "speaker": "A",
-      "text": "Remember little browser games from the early 2010s? Most of them died when Flash did."
+      "text": "Some people find a box of old childhood drawings. Antoine found video games."
     },
     {
       "speaker": "B",
-      "text": "FlashGames is Antoine's way of keeping some of his own creations playable. It's a small collection of ActionScript games with their assets included."
+      "text": "That he played?"
     },
     {
       "speaker": "A",
-      "text": "But browsers dropped Flash. How do they run?"
+      "text": "That he made. He was around twelve, it was 2010, and it was for an after-school program. Back then, the web was full of little Flash games."
     },
     {
       "speaker": "B",
-      "text": "With Ruffle, a Flash player that runs in the browser. The page picks a game file and hands it to Ruffle."
+      "text": "Oh, I lost entire afternoons to those."
     },
     {
       "speaker": "A",
-      "text": "So the game and the page are separate."
+      "text": "Then Flash Player was retired at the end of 2020, and browsers stopped running the files. The drawings were still in the box, but nobody could look at them."
     },
     {
       "speaker": "B",
-      "text": "Yes, the game file and the HTML around it are two distinct pieces, which keeps the whole thing simple. It's a single static page under the MIT license, and there's a play online link."
+      "text": "So he rebuilt his games?"
     },
     {
       "speaker": "A",
-      "text": "A little time capsule you can click."
+      "text": "He didn't have to. Think of an old game file as a sealed package, with the drawings, the sounds and the code inside. Today there's a project called Ruffle, written by other people, that knows how to open that package right in the browser and play it."
     },
     {
       "speaker": "B",
-      "text": "Exactly. The full page explains the components."
+      "text": "So the games are the originals."
+    },
+    {
+      "speaker": "A",
+      "text": "The very same files, from 2010. His part is the page around them. It asks Ruffle for a player, hands it the game, and lets it run."
+    },
+    {
+      "speaker": "B",
+      "text": "What can I play?"
+    },
+    {
+      "speaker": "A",
+      "text": "Three games. In Tag, you chase without getting caught. In Ricochet Kill, you bounce shots off the walls to hit targets. And in Ballon, you react in time with the balloons."
+    },
+    {
+      "speaker": "B",
+      "text": "Can I send one to a friend?"
+    },
+    {
+      "speaker": "A",
+      "text": "Yes, each game has its own link, so your friend lands right on it. There's no account and nothing to install."
+    },
+    {
+      "speaker": "B",
+      "text": "That's a sweet thing to do for your own past."
+    },
+    {
+      "speaker": "A",
+      "text": "That's how he sees it. The project is dedicated to his twelve-year-old self."
     }
   ],
-  "audio_hash": "a324bc7f6c719eba",
-  "duration_seconds": 46,
-  "source_hash": "be28ff949fd7c91f"
+  "audio_hash": "3b454ff917489d48",
+  "duration_seconds": 88,
+  "source_hash": "eae92199038219c9"
 }

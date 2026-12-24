@@ -1,0 +1,12 @@
+left to right direction
+rectangle "PC\nmoniteur série" as PC
+rectangle "Arduino" as A
+rectangle "Pilote STEP/DIR" as DR
+rectangle "Moteur NEMA 17\net vis T8" as MO
+rectangle "Chariot lesté\nsur l'abrasif" as C
+rectangle "Alimentation" as P
+PC --> A : commandes, USB
+A --> DR : STEP (D3), DIR (D2)
+P --> DR : puissance moteur
+DR --> MO : bobines
+MO --> C : entraîne

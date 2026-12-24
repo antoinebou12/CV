@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Gives ChatGPT a way to show diagrams"
+  goal:
+    - "ChatGPT can write diagram code for you, but then you have to find the right website and paste it in to see anything."
+    - "This plugin service takes the code directly and answers with a link to the drawing."
+  parts: ["ChatGPT", "Plugin service", "Language choice", "Drawing engine"]
+  how:
+    - "ChatGPT sends the code to a small Python service, along with the name of the diagram language."
+    - "The service picks the route, and PlantUML, Mermaid or Kroki does the drawing."
+  uses:
+    - { label: "Get an image link", say: "Ask for a sequence diagram and receive the picture, with a playground link to adjust it." }
+    - { label: "Continue in Mermaid", say: "Open a Mermaid diagram in its live editor, with your code already filled in." }
+    - { label: "Use it without ChatGPT", say: "Run the service on your machine and call it from your own script." }
+  close: "It was built around the ChatGPT plugin format, and shows its age there. The diagram service itself stands on its own."
+fr:
+  tagline: "Pour que ChatGPT montre ses diagrammes"
+  goal:
+    - "ChatGPT vous écrit le code d'un diagramme, et c'est à vous de trouver le bon site et de le coller pour voir quelque chose."
+    - "Ce service de plugin prend le code directement et répond avec un lien vers le dessin."
+  parts: ["ChatGPT", "Service du plugin", "Choix du langage", "Moteur de dessin"]
+  how:
+    - "ChatGPT envoie le code à un petit service Python, avec le nom du langage de diagramme."
+    - "Le service choisit le bon chemin, et PlantUML, Mermaid ou Kroki s'occupe du dessin."
+  uses:
+    - { label: "Recevoir l'image", say: "Demandez un diagramme de séquence et recevez l'image, avec un lien pour la retoucher." }
+    - { label: "Continuer dans Mermaid", say: "Ouvrez un diagramme Mermaid dans son éditeur en ligne, votre code déjà en place." }
+    - { label: "Se passer de ChatGPT", say: "Lancez le service sur votre machine et appelez-le depuis votre propre script." }
+  close: "Il a été conçu pour les plugins ChatGPT, et ça trahit son âge. Le service de diagrammes, lui, tient debout tout seul."

@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "See where a sliding object wears the floor"
+  goal:
+    - "Push a box across a wooden floor and it leaves a mark only where it really touched."
+    - "These browser experiments calculate that mark from the contact, so nobody has to paint it."
+  parts: ["Sliding object", "Contact area", "Wear calculation", "Map on the ground"]
+  how:
+    - "A physics engine drops an object on the ground, and the page finds the area that touches."
+    - "Friction and speed there give an amount of wear, written into a map on the ground."
+  uses:
+    - { label: "Test shapes and friction", say: "Slide a cube, a puck, a cone or your own 3D model, and change the friction." }
+    - { label: "Watch the contact", say: "Follow eight small views, from contact speed to accumulated wear, one frame at a time." }
+    - { label: "Save the wear map", say: "When the trail looks interesting, export it as an image." }
+  close: "These are research prototypes, spread over one main page and nine smaller ones. The floor is virtual, so scratch it as much as you like."
+fr:
+  tagline: "Voir où un objet use le sol"
+  goal:
+    - "Une boîte qu'on pousse sur un plancher laisse une marque seulement là où elle a vraiment touché."
+    - "Ces expériences dans le navigateur calculent la marque à partir du contact, sans que personne ait à la peindre."
+  parts: ["Objet qui glisse", "Zone de contact", "Calcul de l'usure", "Carte du sol"]
+  how:
+    - "Un moteur physique laisse tomber un objet au sol, et la page repère la zone qui touche."
+    - "Le frottement et la vitesse y donnent une quantité d'usure, inscrite dans une carte du sol."
+  uses:
+    - { label: "Essayer formes et frottements", say: "Faites glisser un cube, un palet, un cône ou votre propre modèle 3D, et changez le frottement." }
+    - { label: "Observer le contact", say: "Suivez huit petites vues, de la vitesse de contact à l'usure accumulée, une image à la fois." }
+    - { label: "Enregistrer la carte", say: "Quand la trace devient intéressante, exportez-la en image." }
+  close: "Ce sont des prototypes de recherche. Le plancher est virtuel, vous pouvez l'abîmer sans remords."

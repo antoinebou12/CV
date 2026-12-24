@@ -1,36 +1,64 @@
 {
-  "title": "Des maths aux pixels, en Rust",
+  "title": "Tire sur la chaîne, le bras suit",
   "lines": [
     {
       "speaker": "A",
-      "text": "Comment passe-t-on d'une grille de nombres à une image à l'écran ? Le projet Dimension d'Antoine fait tout ce chemin en Rust."
+      "text": "Mets une chaîne sur la table, prends le dernier maillon et tire-le vers une balle."
     },
     {
       "speaker": "B",
-      "text": "On part d'où ?"
+      "text": "Le reste suit, un maillon à la fois."
     },
     {
       "speaker": "A",
-      "text": "Des mathématiques. Une bibliothèque, mathlib, fournit les outils numériques comme les matrices. Ensuite, la partie render s'en sert côté CPU pour les transformations et les caméras."
+      "text": "Sauf que le premier devait rester vissé à sa place. Alors tu le ramènes, les autres suivent encore, et tu recommences quelques fois."
     },
     {
       "speaker": "B",
-      "text": "Et le dessin lui-même ?"
+      "text": "Et à la fin, le bout arrive près de la balle ?"
     },
     {
       "speaker": "A",
-      "text": "Il est confié à wgpu, la couche graphique de Rust. L'espace de travail va donc de l'algèbre linéaire à une caméra qui regarde une scène, puis à l'image affichée."
+      "text": "Oui, et c'est comme ça qu'un bras robotisé peut trouver sa position. La méthode s'appelle FABRIK, et on la trouve dans Dimension, le projet de graphisme et de physique d'Antoine, écrit en Rust."
     },
     {
       "speaker": "B",
-      "text": "Tout écrit à partir de zéro ?"
+      "text": "On ne peut pas simplement calculer les angles ?"
     },
     {
       "speaker": "A",
-      "text": "L'objectif est un pipeline graphique et un moteur de maths construits à partir des fondamentaux. C'est surtout du Rust, sous licence MIT, et l'article complet détaille la structure."
+      "text": "Des angles vers la main, c'est facile. Dans l'autre sens, il y a parfois plusieurs réponses, parfois aucune. Alors on cherche par petits coups."
+    },
+    {
+      "speaker": "B",
+      "text": "Il y a juste des bras, là-dedans ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Non, ça part de bien plus bas : comment un tableau de nombres est rangé en mémoire. Par-dessus, il y a les collisions, le dessin, les bras, des corps mous qui gigotent. Tout repose sur la même bibliothèque de maths."
+    },
+    {
+      "speaker": "B",
+      "text": "Il existe déjà des outils pour ça, pourtant."
+    },
+    {
+      "speaker": "A",
+      "text": "Oui, et avec plus de monde derrière. Le but ici, c'est d'apprendre. C'est pour quelqu'un aux études, ou quelqu'un qui programme en Rust, qui veut suivre le chemin au complet, des nombres aux pixels."
+    },
+    {
+      "speaker": "B",
+      "text": "Est-ce qu'on peut voir ça bouger ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Directement sur la page du projet, sans rien installer. Des bras, des gelées, des blocs à casser, un chemin dans les montagnes."
+    },
+    {
+      "speaker": "B",
+      "text": "Les gelées, c'est pour moi."
     }
   ],
-  "audio_hash": "f92ccd5e3c776cef",
-  "duration_seconds": 49,
-  "source_hash": "daad21a09d8e4640"
+  "audio_hash": "02756e3b6c16ca46",
+  "duration_seconds": 94,
+  "source_hash": "a5d768fd64468721"
 }

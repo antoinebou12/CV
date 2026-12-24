@@ -1,0 +1,13 @@
+start
+:An idea that fits one face;
+if (Animated effect?) then (yes)
+  :Script: cut the video into frames\nand make the green transparent;
+endif
+:Lens Studio: attach the drawing\nto the tracked face;
+:Send it to Snapchat for review;
+if (Accepted?) then (yes)
+  :Published, and people play it;
+else (no)
+  :Practice for the next one;
+endif
+stop

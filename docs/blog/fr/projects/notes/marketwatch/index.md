@@ -1,111 +1,144 @@
-# marketwatch : Un client pour un jeu boursier virtuel
+# marketwatch : gérer un portefeuille virtuel en Python
 
-> marketwatch est un client Python archivé pour le jeu boursier virtuel de MarketWatch. Il regroupe connexion, lecture du jeu et ordres simulés. Ces…
+> Une bibliothèque Python qui joue au jeu boursier de MarketWatch à votre place : lire un cours, passer un ordre virtuel et suivre son portefeuille.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/marketwatch/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/marketwatch/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/marketwatch
-- Licence: Apache-2.0
-- Révision inspectée: 9a8bd76c464501f249aff141f1e105e7345155c6
+- Créé: 2023-03-23. Dernière activité: 2026-03-03 (archivé)
+- Commits : 239. Étoiles : 20. Licence : Apache-2.0
+- Langages : Python 78%, Jupyter Notebook 13%, Jinja 8%, Dockerfile 1%
 
-## Résumé
 
-marketwatch est un client Python archivé pour le jeu boursier virtuel de MarketWatch. Il regroupe connexion, lecture du jeu et ordres simulés. Ces opérations concernent le jeu, sans connexion à un compte de courtage.
 
-**Pourquoi il existe:** Client Python robuste pour interagir avec le jeu boursier virtuel de MarketWatch.
+## Pourquoi ce projet
 
-**Cas d’usage:** Développement de bots de trading automatisés et analyse de portefeuilles.
+MarketWatch propose un jeu gratuit où l'on achète de vraies actions avec de l'argent fictif. Il n'a pas d'API publique : pour tester une idée, il faut cliquer dans le site à chaque ordre.
 
-## Cas d’utilisation
+Cette bibliothèque clique à votre place. Vous écrivez `buy(partie, "AAPL", 100)` ; elle ouvre les bonnes pages, remplit l'ordre et l'envoie. Le jeu devient un endroit sans risque pour essayer une stratégie automatique sur de vrais cours.
 
-Client Python pour le jeu boursier MarketWatch : cours, ordres, portefeuilles et listes (connexion bloquée par un captcha).
+## Ce qui marche aujourd'hui
 
-- **Obtenir le cours d’une action** (Joueur, Site MarketWatch): MarketWatch.get_price (marketwatch/__init__.py) charge la page de l’action avec httpx et lit le cours avec BeautifulSoup ; le README l’indique fonctionnel avec skip_login=True.
-- **Acheter, vendre ou couvrir** (Joueur, Site MarketWatch): buy, sell, short et cover construisent un ordre et l’envoient à une partie ; MarketWatchGame (marketwatch/game.py) lie ces appels à un identifiant de partie.
-- **Lire portefeuille et ordres** (Joueur, Site MarketWatch): get_portfolio, get_positions, get_pending_orders, get_leaderboard et get_game_settings lisent les pages de la partie ; cancel_order et cancel_all_orders annulent les ordres en attente.
-- **Gérer les listes de suivi** (Joueur, Site MarketWatch): create_watchlist, add_to_watchlist, get_watchlists, delete_watchlist et delete_watchlist_item appellent les points d’accès des listes de suivi.
-- **Servir des cartes HTML** (Joueur, Site MarketWatch): api/app.py est une application FastAPI avec authentification HTTP Basic qui rend des gabarits Jinja2 pour /game, /portfolio, /leaderboard, /card et /watchlist.
-- **Trader sur croisement EMA** (GitHub Actions, Site MarketWatch): .github/workflows/ema-workflow.yml s’exécute toutes les cinq minutes, lit les cours avec yfinance, calcule les EMA 20 et 80 et achète ou vend 100 actions à chaque croisement.
+Le site a depuis ajouté un captcha à sa page de connexion. La bibliothèque ne peut pas le passer, et ne doit pas le faire. J'ai donc archivé le projet en mars 2026.
 
-### Scénario : Consulter un cours puis passer un ordre
+| Fonction | Sans connexion | État |
+| --- | --- | --- |
+| Lire le cours d'une action | Oui | Fonctionne, selon le README |
+| Parties, portefeuille, classement, réglages | Non | Bloqué par le captcha |
+| Acheter, vendre, vendre à découvert, racheter, annuler | Non | Bloqué par le captcha |
+| Listes de suivi | Non | Bloqué par le captcha |
 
-1. Installer le paquet avec pip install marketwatch.
-2. Créer MarketWatch(email, password, skip_login=True) puis appeler get_price("AAPL").
-3. Pour les appels de partie, se connecter avec de vrais identifiants ; le README prévient que le captcha bloque cette étape.
-4. Une fois connecté, appeler get_games(), puis buy(game_id, "AAPL", 100).
-5. Vérifier le résultat avec get_positions(game_id) et get_pending_orders(game_id).
+Le code reste utile pour voir comment écrire un client pour un site sans API, et ce qui peut mal tourner.
 
-## Langages (octets GitHub Linguist)
+## D'une ligne de Python à un ordre
 
-| Langage | % |
-| --- | ---: |
-| Python | 77.68 |
-| Jupyter Notebook | 13.22 |
-| Jinja | 7.65 |
-| Dockerfile | 1.45 |
+Voici ce que fait `buy()` quand la session est valide. L'étape à retenir est la troisième : l'ordre a besoin de deux identifiants qui n'existent que dans le formulaire HTML de la page.
 
-## Démarrage (commandes du dépôt, non exécutées ici)
+**Passer un ordre virtuel**
 
-### README.md · Installation
+```text
+actors: Votre script | marketwatch | Page du jeu | API d'ordres
+Votre script -> marketwatch: `buy(partie, "AAPL", 100)`
+marketwatch -> Page du jeu: Demande la page de l'action
+Page du jeu --> marketwatch: HTML avec l'identifiant interne de l'action
+marketwatch -> Page du jeu: Ouvre le formulaire d'ordre pour cette action
+Page du jeu --> marketwatch: Un formulaire qui contient deux clés
+marketwatch -> marketwatch: Lit les deux clés et prépare l'ordre
+marketwatch -> API d'ordres: Envoie l'ordre en JSON
+API d'ordres --> marketwatch: État de l'ordre
+marketwatch --> Votre script: Cet état, ou une `MarketWatchException`
+```
+
+## Comment c'est construit
+
+Une seule classe, `MarketWatch`, garde la session et fait tout le travail. Le reste la rend plus agréable : `MarketWatchGame` retient la partie en cours, les schémas nomment les types d'ordres, et une petite application web présente les mêmes appels en cartes HTML.
+
+*Schéma : La bibliothèque au centre, ce qui l'appelle à gauche, et les pages de MarketWatch qu'elle lit à droite.*
+
+## Lire un formulaire comme un navigateur
+
+C'est le cœur de la bibliothèque. Elle demande une page faite pour des humains, y trouve le formulaire et réutilise ses valeurs cachées.
+
+[marketwatch/__init__.py](https://github.com/antoinebou12/marketwatch/blob/9a8bd76c464501f249aff141f1e105e7345155c6/marketwatch/__init__.py#L1229-L1256)
+
+```python
+ticker_uid = self._get_ticker_uid(ticker)
+response = self.session.post(
+    f"https://www.marketwatch.com/games/{game_id}/tradeorder?chartingSymbol={ticker_uid}"
+)
+if response.status_code != 200:
+    raise MarketWatchException("Error while getting search")
+    # Parse form payload
+
+soup = BeautifulSoup(response.text, "html.parser")
+form = soup.findAll("form")[0]
+# with form payload
+payload = {
+    "djid": form["data-djkey"],
+    "ledgerId": form["data-pub"],
+    "tradeType": orderType.value,
+    "shares": shares,
+    "expiresEndOfDay": term == Term.DAY,
+    "orderType": priceType.value,
+}
+
+if priceType in [PriceType.LIMIT, PriceType.STOP]:
+    payload["limitStopPrice"] = str(price)
+
+return self._submit(
+    game_id=game_id,
+    payload=payload,
+)
+```
+
+- Lignes 1 : Le jeu n'utilise pas « AAPL ». Il a son propre identifiant pour chaque action, caché dans le graphique de sa page.
+- Lignes 2-6 : Ouvre la même fenêtre d'ordre que celle du joueur. Toute réponse anormale s'arrête ici avec une erreur claire.
+- Lignes 9-10 : Prend le premier formulaire de la page. C'est la partie fragile : si le site déplace ses formulaires, la bibliothèque casse.
+- Lignes 12-14 : Les deux clés que le site attend en retour. `ledgerId` indique à quel compte de joueur l'ordre appartient.
+- Lignes 15-18 : L'ordre lui-même. Des énumérations comme `OrderType.BUY` évitent les fautes de frappe dans les valeurs.
+- Lignes 21-22 : Seuls les ordres à cours limité et stop portent un prix. Un ordre au marché ne doit pas en envoyer.
+- Lignes 24-27 : Envoie l'ordre terminé à l'adresse d'échange et renvoie l'état reçu.
+
+## Installer et lancer
+
+Il faut Python et `pip`. Lire un cours ne demande aucun compte.
 
 ```bash
 pip install marketwatch
 ```
 
-### README.md · Installation
+```python
+from marketwatch import MarketWatch
 
-```bash
-pip install git+https://github.com/antoinebou12/marketwatch.git
+market = MarketWatch(email="", password="", skip_login=True)
+print(market.get_price("AAPL"))
 ```
 
-### README.md · Installation
+Ces lignes viennent du README du projet ; je ne les ai pas relancées pour cette page. Si le site change sa mise en page, `get_price` répond par une `MarketWatchException`.
 
-```bash
-git clone https://github.com/antoinebou12/marketwatch.git
-```
+## Héberger le serveur de cartes
 
+Le dossier `api` contient une petite application FastAPI qui affiche une partie, un portefeuille, un classement ou une liste de suivi sous forme de carte HTML, à placer dans une autre page. Un Dockerfile et un fichier Compose sont fournis.
 
-## Fonctions et composants
+Le navigateur demande un nom et un mot de passe : ce sont ceux de MarketWatch, et le serveur s'en sert pour se connecter à chaque demande. Placez-le donc derrière HTTPS, et attendez-vous à ce que le captcha l'arrête aussi.
 
-- **Session et périmètre du jeu** — MarketWatchGame hérite de MarketWatch et conserve l’identifiant du jeu. buy et sell délèguent au client de base avec cet identifiant. Les opérations de registre et de portefeuille sont liées au jeu.
-- **Dépendance distante** — Le client dépend de l’authentification et des réponses du site. La présence d’une méthode Python ne signifie pas que l’opération distante reste accessible. Un échec de connexion peut bloquer les méthodes sans changement local.
+## Les accès nécessaires
 
-## Architecture
+| Il utilise | Pour | À savoir |
+| --- | --- | --- |
+| Votre courriel et mot de passe MarketWatch | Tout ce qui touche aux parties | Envoyés à la connexion du site. Le projet les lit dans un fichier `.env`, donc hors du script |
+| Le réseau | Chaque appel | Il lit des pages publiques de marketwatch.com. Un proxy est possible |
+| Les mêmes courriel et mot de passe | Le serveur de cartes | Saisis dans le navigateur puis transmis. Jamais en HTTP simple |
 
-Composants et connexions vérifiés dans le dépôt.
+Il ne manipule que de l'argent fictif. Aucun courtier, aucune banque.
 
-- Appelant Python → Enveloppe MarketWatchGame
-- Enveloppe MarketWatchGame → Client HTTP de base
-- Client HTTP de base → Service de jeu virtuel
-- Service de jeu virtuel → Client HTTP de base
+## Ce que je ferais autrement
 
-```mermaid
-flowchart LR
-  n0["Appelant Python"]
-  n1["Enveloppe MarketWatchGame"]
-  n2["Client HTTP de base"]
-  n3["Service de jeu virtuel"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n2
-```
-
-**Un parcours dans le code:** Suivez buy depuis l’enveloppe jusqu’au client de base. L’enveloppe ajoute l’identifiant; la session et la requête HTTP se trouvent plus bas.
-
-## Limites et points à vérifier
-
-Le README indique que la connexion est bloquée par un CAPTCHA. Ce client historique ne doit pas être présenté comme une intégration de trading automatisé fonctionnelle.
-
-## Fichiers à lire
-
-- [marketwatch/game.py](https://github.com/antoinebou12/marketwatch/blob/main/marketwatch/game.py)
-- [marketwatch/__init__.py](https://github.com/antoinebou12/marketwatch/blob/main/marketwatch/__init__.py)
-- [README.md](https://github.com/antoinebou12/marketwatch/blob/main/README.md)
+Lire les pages d'un site, c'est lui laisser les commandes. Une classe CSS renommée suffisait à casser une fonction, et un captcha a mis fin au projet. Aujourd'hui, je garderais quelques vraies pages comme données de test : le test échouerait le jour où le site change, au lieu du script d'un utilisateur.
 
 

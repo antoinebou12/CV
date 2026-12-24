@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 0836bafd3fce2c61
+
+00:00:00.500 --> 00:00:03.372
+Vos fichiers infonuagiques, directement dans Blender
+
+00:00:04.642 --> 00:00:11.998
+Le modèle qu'il vous faut est dans le nuage, Blender est déjà ouvert, et entre les deux, il y a une page web et un dossier de téléchargements bien plein.
+
+00:00:12.318 --> 00:00:17.490
+Bloc place votre stockage dans un panneau latéral, pour aller chercher le fichier sans changer de fenêtre.
+
+00:00:18.760 --> 00:00:24.992
+Depuis le panneau, l'extension se connecte à votre stockage MinIO ou Amazon S3 et présente les fichiers en dossiers.
+
+00:00:25.312 --> 00:00:29.111
+Choisissez un maillage, et il est téléchargé puis placé dans votre scène.
+
+00:00:30.381 --> 00:00:33.334
+Tapez un bout du nom et la liste se réduit à ce qui correspond.
+
+00:00:33.654 --> 00:00:37.350
+Enregistrez votre fichier Blender, puis téléversez-le avec un bouton.
+
+00:00:37.670 --> 00:00:41.341
+Ajoutez des formats courants comme STL et OBJ sans fouiller dans vos dossiers.
+
+00:00:42.611 --> 00:00:49.688
+C'est un fork d'une extension existante. Seul le fichier Blender est téléversé, alors intégrez-y vos textures d'abord.

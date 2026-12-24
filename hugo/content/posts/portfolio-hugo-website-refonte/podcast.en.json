@@ -1,76 +1,76 @@
 {
-  "title": "Rebuilding a portfolio so everything feels like one place",
+  "title": "Fewer pages, better stories",
   "lines": [
     {
       "speaker": "A",
-      "text": "A CV, a blog and a pile of project notes can feel like three different websites. Antoine's Hugo rebuild makes them feel like one."
+      "text": "Say you want to update your website. One small fact. And you have to find it in three different articles."
     },
     {
       "speaker": "B",
-      "text": "How do you do that without making every page look identical?"
+      "text": "Three? Why three?"
     },
     {
       "speaker": "A",
-      "text": "A shared canvas, with different proportions per page. A slate-blue background and pale paper surface link everything, teal marks links and useful actions, and a serif font called Fraunces carries the titles. The CV puts his name, portrait and PDF button first. An article gets a comfortable reading column. A project note gets room for commands and diagrams."
+      "text": "Because you wrote about the same thing three times. That was Antoine's blog in December 2026. Fifty-nine articles, and several of them were telling the same story."
     },
     {
       "speaker": "B",
-      "text": "Like one brand, three kinds of rooms."
+      "text": "How does a site get there?"
     },
     {
       "speaker": "A",
-      "text": "Nice way to put it. Under the hood, the blog moved to a Hugo theme called Paper, and Antoine owns the overrides. Fix a template once and every article benefits. The header groups the kind of content, date, reading time and topics, and long articles get a collapsible table of contents."
+      "text": "One good idea at a time. In 2022 he moved his CV into a format called JSON Resume. The whole CV becomes one structured file, and a theme dresses it up. You change the clothes without touching the person."
     },
     {
       "speaker": "B",
-      "text": "And English and French?"
+      "text": "That sounds tidy."
     },
     {
       "speaker": "A",
-      "text": "Paired articles share a translation key, and a language switcher sits in the site header."
+      "text": "It was. But around it, the old site used four different sets of tools, and only one of them published by itself. So in 2024 he started over with Hugo, which turns plain text files into web pages."
     },
     {
       "speaker": "B",
-      "text": "What about the technical pages?"
+      "text": "And that fixed it?"
     },
     {
       "speaker": "A",
-      "text": "Repository notes live in their own section, so an article can follow one idea through the code while the note holds setup commands and references. The catalog has search and combinable filters, with separate buttons for documentation and GitHub."
+      "text": "It gave him search and menus on the first day. Then in 2026 he went further. The CV, the articles and the project pages all moved into one place, in English and French, with one shared design. If he improves the top of an article, every article gets it."
     },
     {
       "speaker": "B",
-      "text": "I saw something about diagrams."
+      "text": "So adding a page got easy."
     },
     {
       "speaker": "A",
-      "text": "Mermaid diagrams now start fitted to the space, with zoom, full size, fullscreen and SVG export. You can inspect one label without scrolling sideways."
+      "text": "Very easy. And that's how you get to fifty-nine. So he merged them. Posts on the same subject became one story, told in order, and the blog went down to thirty-seven. The old links still lead to the right place."
     },
     {
       "speaker": "B",
-      "text": "How does he keep edits consistent?"
+      "text": "I'd have trouble deleting that much of my own writing."
     },
     {
       "speaker": "A",
-      "text": "With repository skills, which are written rules for recurring changes. One knows the canonical CV pages, one knows the Hugo templates and bilingual bundles, and one defines how project notes are structured and what evidence a technical claim needs."
+      "text": "Most of it was folded in, really. The project pages got the same care: what it does, what it looks like, where the code is."
     },
     {
       "speaker": "B",
-      "text": "And publishing?"
+      "text": "And if I want to try one?"
     },
     {
       "speaker": "A",
-      "text": "Everything stays in git. He builds the production site locally, checks light and dark mode, small and wide screens, language links and images, then publishes the static result."
+      "text": "You press start, and it runs right in the page. There's a collection of old Flash games in this very article."
     },
     {
       "speaker": "B",
-      "text": "So the takeaway is one identity, many reading modes."
+      "text": "That's my afternoon gone."
     },
     {
       "speaker": "A",
-      "text": "Right. The full write-up has the architecture diagram and the design notes."
+      "text": "The idea to keep is a simple one: have fewer places where the same fact is written. The article tells the rest, and yes, it has the games."
     }
   ],
-  "source_hash": "4af92168f58900f6",
-  "audio_hash": "2fa66ebb96d66014",
-  "duration_seconds": 135
+  "audio_hash": "5df162a693e69292",
+  "duration_seconds": 118,
+  "source_hash": "a4fe55dfd5a03c9b"
 }

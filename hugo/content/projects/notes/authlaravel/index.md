@@ -1,10 +1,133 @@
 ---
-title: "AuthLaravel: Sessions, roles and Inertia pages"
+title: "AuthLaravel: a lab on logins, roles and sessions"
 date: 2026-10-23T12:00:00-04:00
-description: "AuthLaravel is an access-control learning project with a Laravel backend and Vue pages delivered through Inertia. The route definitions show how…"
+lastmod: 2026-12-23
+description: "A Laravel and React lab for a security course: sign up, sign in with a limit on attempts, reset a password and show an admin page."
 translationKey: repository-note-authlaravel
 repository_note: "AuthLaravel"
+docs: true
 mermaid: true
 ---
 
-{{< repository-note >}}
+## A security lab
+
+This is lab 5 of the course GTI619. The assignment, copied in the README, asks for an application with three roles (administrator, residential customer representative, business customer representative), safe passwords, safe sessions and protection against mass guessing.
+
+Think of a building. **Authentication** is the badge check at the door. **Authorization** is which rooms that badge opens. **A session** is the visitor sticker you wear so nobody asks for your badge at every door. The project is a place to practise all three.
+
+{{< usecases >}}
+
+## What works and what does not
+
+It started from Laravel Breeze, the official sign-in starter, with React pages written in TypeScript and delivered through Inertia. On top of that, the code adds roles, a record of each connection and a usage limit.
+
+| Feature | State in the code |
+| --- | --- |
+| Register, sign in, sign out, reset and change a password | Present |
+| Email verification before the dashboard | Present |
+| Admin page that lists the accounts | Present |
+| Lock after 5 failed attempts for one email and address | Present |
+| Residential and business customer lists | Not built; only the role names exist |
+| Two-factor authentication | Database columns and a panel, no check of any code |
+| Password rules (capitals, digits, symbols) | Written, but not applied |
+| reCAPTCHA on the registration form | Shown in the page, not checked by the server |
+
+The password line is worth a look. The settings are returned as a plain list, while Laravel expects a rule object there and ignores anything else. Only its default minimum of 8 characters applies. A security setting can look right and do nothing, so it needs a test that tries a weak password.
+
+## Signing in
+
+{{< sequence title="One login request" >}}
+actors: Browser | Login request | Laravel Auth | Database
+Browser -> Login request: Email or username and password
+Login request -> Login request: Too many tries for this email and IP?
+Login request -> Database: Records attempt, browser, system, IP
+Login request -> Laravel Auth: Checks the password
+Laravel Auth -> Database: Compares with the stored bcrypt hash
+Laravel Auth --> Login request: Right or wrong
+Login request -> Database: Right: resets the attempt counter
+Login request --> Browser: New session ID, then the dashboard
+{{< /sequence >}}
+
+The new session ID matters. Without it, someone who planted a known session before you signed in could ride along after. That trick is called session fixation.
+
+## How it is put together
+
+Laravel decides who may see what, then hands React the data for one page. There is no separate public API between them.
+
+{{< diagram "architecture" "Every request passes through routes and middleware before any controller or page." >}}
+
+## Slowing down guessing
+
+A password can be guessed by trying many of them. This method runs before each check.
+
+{{< walk lang="php" file="AuthLaravel/app/Http/Requests/Auth/LoginRequest.php" url="https://github.com/antoinebou12/AuthLaravel/blob/2ec4e5d4367341fa789c0027d17ecd43ba80cf01/AuthLaravel/app/Http/Requests/Auth/LoginRequest.php#L71-L101" >}}
+public function ensureIsNotRateLimited(): void
+{
+
+    $user = User::where("email", $this->input('email'))->first();
+    if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
+        // $user = User::where("email", $this->input('email'))->orWhere("username", $this->input('username'))->first();
+        if ($user) {
+            $user->login_attempts++;
+            $user->browser = $this->getBrowser( $this->header('User-Agent') );
+            $user->os = $this->getOS( $this->header('User-Agent') );
+            $user->ip = $this->ip();
+            $user->last_login = now();
+            $user->save();
+        }
+        return;
+    }
+    if ($user) {
+        $user->login_attempts++;
+    }
+
+    event(new Lockout($this));
+
+    $seconds = RateLimiter::availableIn($this->throttleKey());
+
+    throw ValidationException::withMessages([
+        'email' => trans('auth.throttle', [
+            'seconds' => $seconds,
+            'minutes' => ceil($seconds / 60),
+        ]),
+    ]);
+}
+===
+4 | Finds the account by email, to keep a trace on it.
+5 | The limiter counts failures per key: the typed email plus the visitor's address. Under five, the request continues.
+7-13 | Every try on a known account records who knocked: browser, system, address and time.
+21 | Announces a lockout, so other code could send an alert.
+23-30 | Refuses with the number of seconds left to wait.
+{{< /walk >}}
+
+One detail: the time is stored as `last_login` even when the password turns out to be wrong. It records the last attempt, which is a different thing. The lookup also uses the email only: a sign-in by username leaves no trace, and all usernames tried from one address share one counter.
+
+## Run it
+
+The repository has the application in the `AuthLaravel/` subfolder. You need PHP 8.1 or newer, Composer, Node and Docker. The commands below follow the README and the project files; I did not run them for this page.
+
+```bash
+cd AuthLaravel
+composer install
+npm install
+cp .env.example .env
+./vendor/bin/sail up -d
+./vendor/bin/sail artisan key:generate
+./vendor/bin/sail artisan migrate --seed
+npm run dev
+```
+
+The seeder creates one demo account per role with the same weak password. Keep it on your own machine.
+
+## Access it needs
+
+| It uses | For | What to know |
+| --- | --- | --- |
+| Ports 80 and 5173 | Web app and Vite | Set by the Sail Compose file |
+| MariaDB and Redis | Accounts and services | Their ports are published too, 3306 and 6379 |
+| Mailpit, port 8025 | Reading the emails the app sends | A development mailbox, nothing leaves your machine |
+| reCAPTCHA | Registration form | A Google service |
+
+## Before anyone reuses it
+
+This is coursework, not a base for a real site. Besides the gaps above, debug code should come out and the admin page should send only the fields it shows.

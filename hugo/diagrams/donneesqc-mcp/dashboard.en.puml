@@ -1,0 +1,15 @@
+start
+:Address, radius, view;
+if (Input within limits?) then (no)
+  :Refuse with a message;
+  stop
+endif
+:Find the point on the map;
+if (Inside the Montréal area?) then (no)
+  :Refuse with a message;
+  stop
+endif
+:Ask 15 sources at the same time;
+:Keep each answer or its error;
+:Return cards with source links;
+stop

@@ -1,0 +1,10 @@
+[*] --> Signal : entry_signal
+Signal --> Open : next candle's open
+Open --> Stopped : stop touched
+Open --> Target : target only
+Open --> Expired : holding time over
+Open --> Reversed : opposite exit signal
+Stopped --> [*]
+Target --> [*]
+Expired --> [*]
+Reversed --> [*]

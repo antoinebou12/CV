@@ -1,67 +1,68 @@
 {
-  "title": "TradingViewBuilder: ready-to-paste chart scripts",
+  "title": "A trading rule has to pick its numbers",
   "lines": [
     {
       "speaker": "A",
-      "text": "Say you want to see where two moving averages cross on a stock chart. You could spend an evening writing the script, or you could paste one that already exists."
+      "text": "\"Buy when the fast average crosses the slow one.\" It sounds like a rule, until you try to follow it."
     },
     {
       "speaker": "B",
-      "text": "I'd go for the second one. Where would I find it?"
+      "text": "Which average? Fast compared to what?"
     },
     {
       "speaker": "A",
-      "text": "In TradingViewBuilder. It's a collection of TradingView scripts written in Pine Script, one file per technique. It's an AlgoÉTS repository, for traders who want readable starting points they can adjust."
+      "text": "Those are the questions a script won't let you skip. TradingViewBuilder is a little shelf of scripts, one file per technique, for the charting site TradingView. It lives in AlgoÉTS, the student algorithmic trading club Antoine led."
     },
     {
       "speaker": "B",
-      "text": "What kind of techniques are we talking about?"
+      "text": "Start me with the easy one."
     },
     {
       "speaker": "A",
-      "text": "The classics. Moving average crossovers, MACD, RSI, Bollinger Bands, a linear regression channel, the Relative Vigor Index, and bands built from standard deviation. Eight in all."
+      "text": "The moving average crossover. Take the average of the last few closing prices. A short average reacts quickly, a long one takes its time. When the short one climbs above the long one, that's the signal."
     },
     {
       "speaker": "B",
-      "text": "And is each one a chart overlay, or something that trades?"
+      "text": "So it spots the bottom?"
     },
     {
       "speaker": "A",
-      "text": "Both, for most of them. An indicator file only plots values on the chart. A strategy file adds entry rules on top, like going long when a short average crosses above a longer one, and short on the opposite cross."
+      "text": "No, it comes late. In the page's example, the low was two bars before the signal."
     },
     {
       "speaker": "B",
-      "text": "So the indicator is the picture, and the strategy is the picture plus the decision."
+      "text": "That's a useful thing to see on a chart."
     },
     {
       "speaker": "A",
-      "text": "Exactly. The RSI one, for example, goes long when the index climbs back above 30 and short when it drops below 70. The Bollinger one watches the close against bands set at two standard deviations over twenty bars."
+      "text": "And that's how you use it. Copy a file, paste it into TradingView, and look at the lines. Change a length, and the whole history gets computed again."
     },
     {
       "speaker": "B",
-      "text": "What do I have to install?"
+      "text": "Do all the files place trades?"
     },
     {
       "speaker": "A",
-      "text": "Nothing. You log in to TradingView, open the Pine Editor under a chart, paste a file, and click Add to Chart. Save it if you want to keep it under a name."
+      "text": "Simulated ones, and only the strategy files. Most have a twin that just draws the lines. No real order goes out."
     },
     {
       "speaker": "B",
-      "text": "Can I change the numbers without touching the code?"
+      "text": "Then I tune the numbers until the curve is gorgeous."
     },
     {
       "speaker": "A",
-      "text": "Yes. Every length, multiplier and threshold is an input. The gear icon next to the script name lets you change periods, sources, levels and colours, and the bands, averages and signal lines show up right on the chart."
+      "text": "And you've learned the past by heart. A good test on old prices promises nothing. These are code examples, not advice, and some may need a fix before they compile."
     },
     {
       "speaker": "B",
-      "text": "Is there anything more ambitious in there?"
+      "text": "So I come for the rule, and I leave with better questions."
     },
     {
       "speaker": "A",
-      "text": "One file sketches a time-series momentum idea. It lists sixty futures contracts, measures each one's return over twelve times twenty-one bars, goes long the winners and short the losers, and sizes positions with a volatility target and a leverage cap. That's it. The written page has the full table of techniques and the setup steps if you want to try one."
+      "text": "That's a fair trade. The page works through a crossover with five prices."
     }
   ],
-  "audio_hash": "21e3aca6c4573f87",
-  "duration_seconds": 129
+  "audio_hash": "3c56db177227c50e",
+  "duration_seconds": 90,
+  "source_hash": "f3387e596023a788"
 }

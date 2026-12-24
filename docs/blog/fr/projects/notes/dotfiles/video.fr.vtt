@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 953abac7bb25ffe7
+
+00:00:00.500 --> 00:00:02.470
+Une machine Linux neuve, à votre main
+
+00:00:03.740 --> 00:00:10.015
+Une machine neuve arrive vide, et la première soirée passe à réinstaller le même éditeur, le même terminal et les mêmes outils.
+
+00:00:10.335 --> 00:00:13.890
+Ces scripts gardent cette soirée dans un dépôt, prête à être relancée.
+
+00:00:15.160 --> 00:00:20.895
+Le script regarde d'abord sur quel Linux il se trouve, car chaque famille installe ses logiciels à sa manière.
+
+00:00:21.215 --> 00:00:26.563
+Ensuite, il lance l'étape demandée, comme l'éditeur, le terminal ou un langage de programmation.
+
+00:00:27.833 --> 00:00:31.143
+Installez seulement les réglages de l'éditeur, sans toucher au reste.
+
+00:00:31.463 --> 00:00:35.249
+Ajoutez Python, Docker ou les outils infonuagiques en ligne de commande.
+
+00:00:35.569 --> 00:00:39.447
+Voyez comment une seule fonction cache les différences entre les familles de Linux.
+
+00:00:40.717 --> 00:00:46.569
+Lisez les scripts avant de les lancer. Ils demandent les droits d'administrateur, et ce n'est pas pour rire.

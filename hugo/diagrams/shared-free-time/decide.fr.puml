@@ -1,0 +1,14 @@
+start
+:Lire un événement;
+if (Marqué « libre » ?) then (oui)
+  :L’ignorer;
+  stop
+endif
+if (Toute la journée ?) then (oui)
+  :Remplir la journée entière;
+else (non)
+  :Le passer au fuseau horaire choisi;
+  :Remplir chaque demi-heure touchée;
+endif
+:Événement suivant, puis comparer les deux semaines;
+stop

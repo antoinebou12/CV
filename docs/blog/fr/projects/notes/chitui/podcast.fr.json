@@ -1,40 +1,60 @@
 {
-  "title": "ChitUI : un tableau de bord web pour imprimantes résine",
+  "title": "Le fichier en haut, l'imprimante en bas",
   "lines": [
     {
       "speaker": "A",
-      "text": "Tu as une imprimante 3D résine sur ton réseau et tu aimerais la piloter depuis un onglet de navigateur. C'est exactement ce que fait ChitUI."
+      "text": "Le fichier est sur l'ordinateur du haut, l'imprimante est au sous-sol, et la clé USB est introuvable."
     },
     {
       "speaker": "B",
-      "text": "Donc pas d'application du fabricant, juste une page web ?"
+      "text": "On dirait un mardi soir chez nous."
     },
     {
       "speaker": "A",
-      "text": "Oui. C'est une interface de contrôle web pour les imprimantes résine Chitubox qui parlent le protocole SDCP trois point zéro. Un petit processus Python sert les pages et trouve tout seul les imprimantes sur le réseau local."
+      "text": "Les imprimantes résine récentes sont sur le réseau. On peut donc s'éviter l'escalier. ChitUI tourne sur un ordinateur de la maison : on ouvre sa page, on choisit l'imprimante, on envoie le fichier, on lance."
     },
     {
       "speaker": "B",
-      "text": "Et quand je clique sur un bouton dans le navigateur ?"
+      "text": "Il la trouve comment, l'imprimante ?"
     },
     {
       "speaker": "A",
-      "text": "Le côté Python traduit l'action dans le langage de l'imprimante et l'envoie par le réseau. Le navigateur ne parle jamais directement à la machine."
+      "text": "Il crie « qui est là ? » sur le réseau. Celles qui comprennent répondent avec leur nom, leur modèle et leur adresse."
     },
     {
       "speaker": "B",
-      "text": "Pratique. Et pour le lancer ?"
+      "text": "Ensuite, mon navigateur parle à l'imprimante."
     },
     {
       "speaker": "A",
-      "text": "Il y a une option Docker, et c'est un fork qui crédite le travail d'origine. Le code est surtout du JavaScript pour l'interface, avec Python comme pont."
+      "text": "Jamais directement. ChitUI fait l'intermédiaire entre les deux."
     },
     {
       "speaker": "B",
-      "text": "L'article complet détaille les composants."
+      "text": "Et c'est Antoine, derrière ça ?"
+    },
+    {
+      "speaker": "A",
+      "text": "En partie. ChitUI est le projet de Jan Grewe, et ce dépôt est un fork. La branche principale est restée telle quelle. Dans une autre branche, Antoine a reconstruit l'application avec des comptes, une pause, une reprise, un arrêt et une file d'attente. Il l'a proposée au projet d'origine."
+    },
+    {
+      "speaker": "B",
+      "text": "Une file d'attente ? Je lance dix pièces et je vais me coucher !"
+    },
+    {
+      "speaker": "A",
+      "text": "Surtout pas. Avec la résine, il faut quelqu'un entre deux impressions pour retirer la pièce et vérifier le bac. Antoine, lui, resterait à côté de la machine."
+    },
+    {
+      "speaker": "B",
+      "text": "Bon, j'irai me coucher plus tard. Sa branche est solide ?"
+    },
+    {
+      "speaker": "A",
+      "text": "C'est le fruit d'une fin de semaine de travail rapide, et il ne l'a pas essayée avec une imprimante pour écrire la page. Il y aura des aspérités. Et on garde ça sur le réseau de la maison."
     }
   ],
-  "audio_hash": "5926135004260368",
-  "duration_seconds": 57,
-  "source_hash": "e3ac1e29b6bdd400"
+  "audio_hash": "2365d98b55cd5e31",
+  "duration_seconds": 99,
+  "source_hash": "7daa1b9e321548e5"
 }

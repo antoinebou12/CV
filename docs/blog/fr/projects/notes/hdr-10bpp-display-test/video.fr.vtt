@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 1c7166a31ed6f86f
+
+00:00:00.500 --> 00:00:02.875
+Vérifier que l'écran affiche vraiment 10 bits
+
+00:00:04.145 --> 00:00:09.276
+La boîte dit HDR, mais sous Linux, difficile de savoir si ces nuances se rendent à l'écran.
+
+00:00:09.596 --> 00:00:12.332
+Ces petits scripts vous montrent la réponse, en tons de gris.
+
+00:00:13.602 --> 00:00:19.494
+Un premier script démarre le serveur d'affichage de Linux en 30 bits par pixel, soit dix pour chaque couleur.
+
+00:00:19.814 --> 00:00:25.488
+Une visionneuse en Python ouvre ensuite une image ou une vidéo, range les couleurs dans ce format et les dessine.
+
+00:00:26.758 --> 00:00:31.577
+Ouvrez le dégradé de gris : s'il est bien lisse, la chaîne en dix bits fonctionne d'un bout à l'autre.
+
+00:00:31.897 --> 00:00:34.839
+Ouvrez le même dégradé en 8 bits et cherchez la différence.
+
+00:00:35.159 --> 00:00:39.622
+Faites jouer un extrait dans la visionneuse, image par image, en dix bits par couleur.
+
+00:00:40.892 --> 00:00:46.947
+Il faut d'abord fermer votre session de bureau. Ensuite, le seul instrument de mesure, c'est votre œil.

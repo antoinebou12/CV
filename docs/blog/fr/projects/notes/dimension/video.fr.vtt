@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 10bae7d24ae112fc
+
+00:00:00.500 --> 00:00:02.831
+Des matrices à la 3D animée, en Rust
+
+00:00:04.101 --> 00:00:10.279
+Chaque fois que la caméra tourne dans un jeu 3D, une pile de matrices se multiplie, et vous n'en voyez jamais la couleur.
+
+00:00:10.599 --> 00:00:16.579
+Dimension ouvre cette boîte : les maths y sont écrites en Rust, puis servent à afficher des objets et à les faire bouger.
+
+00:00:17.849 --> 00:00:22.942
+Au départ, une bibliothèque gère vecteurs et matrices, et la physique et la géométrie s'installent autour.
+
+00:00:23.262 --> 00:00:28.741
+Le moteur de rendu confie la scène à votre carte graphique, et vous la voyez dans une fenêtre ou une page web.
+
+00:00:30.011 --> 00:00:33.809
+Ouvrez les démos de maths et de physique dans un navigateur, sans rien installer.
+
+00:00:34.129 --> 00:00:38.059
+Lancez les exemples de physique, des simples particules aux formes 3D molles.
+
+00:00:38.379 --> 00:00:42.285
+Lisez OBJ ou glTF, en activant seulement les formats utiles.
+
+00:00:43.555 --> 00:00:48.259
+Les gros moteurs en feront plus pour vous. Celui-ci montre mieux comment ça marche.

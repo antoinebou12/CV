@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script ea0d20f18c766b1e
+
+00:00:00.500 --> 00:00:02.567
+Check what a camera sensor really recorded
+
+00:00:03.837 --> 00:00:09.626
+A picture can look fine on your screen and still hide burnt highlights, crushed blacks or dark corners.
+
+00:00:09.946 --> 00:00:15.927
+RawAnalyser reads the raw file from the sensor, before any retouching, and points those problems out.
+
+00:00:17.197 --> 00:00:21.772
+You click the gray patches of a test chart once, and the script starts watching a folder.
+
+00:00:22.092 --> 00:00:28.190
+Each new capture is split into its color channels and checked, then you get the warnings and an image you can open.
+
+00:00:29.460 --> 00:00:32.334
+See which color channel has hit pure black or pure white.
+
+00:00:32.654 --> 00:00:36.479
+Even out the light with a saved vignetting map, and keep the corrected image.
+
+00:00:36.799 --> 00:00:40.438
+Point at one suspicious pixel and read its exact value.
+
+00:00:41.708 --> 00:00:48.021
+The scripts are written for Python 2, so they show their age. Light, at least, still behaves the same way.

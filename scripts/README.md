@@ -2,10 +2,9 @@
 
 | Folder | Purpose |
 |--------|---------|
-| `build/` | Generate LaTeX, HTML (AEO/About), JSON-LD, Markdown resume from `data/` |
-| `html/` | Patch and sync static CV HTML; extract CSS |
+| `build/` | Generate the CV pages, résumé LaTeX, JSON Resume and Markdown from `data/`; project data, audio and films for the blog |
 | `deploy/` | Sitemap merge, image optimization |
-| `verify/` | Schema, EN/FR parity, deploy and meta checks |
+| `verify/` | Data schema, project pages, links, descriptions, PDFs and the deploy folder |
 | `hugo/` | Hugo tag merge helper |
 | `ci/` | Local smoke test (`test-pipeline-local.ps1`), `act`, aggregated tests |
 | `tests/` | Python unit tests |
@@ -26,7 +25,8 @@ pwsh -File scripts/ci/run-act.ps1
 ```
 
 ```bash
-python scripts/build/generate_cv.py
-python scripts/build/generate_aeo_content.py --all
-python scripts/html/sync_index_html.py
+python scripts/build/build_cv_page.py      # index.html, index-en.html, index-fr.html
+python scripts/build/build_resume.py       # résumé sections and data/resume.*.json
+python scripts/build/generate_cv.py        # résumé skills
+python scripts/build/build_agent_home.py   # hugo/static/agent/home.md
 ```

@@ -1,110 +1,126 @@
 ---
-title: "MarkokChainMonteCarlo: Monte Carlo and Markov chain backtests"
+title: "MarkokChainMonteCarlo: random price paths and a Markov chain"
 date: 2026-11-05T12:00:00-05:00
-description: "AlgoÉTS notebooks that simulate AAPL prices with Monte Carlo paths and a Markov chain, then backtest a strategy built on them against buy and hold."
-mermaid: true
-lastmod: 2026-11-06T04:00:00-05:00
+lastmod: 2026-12-23
+description: "Notebooks from AlgoÉTS that simulate Apple prices with random paths and a Markov chain, then try a trading rule against buy and hold."
 translationKey: repository-note-markokchainmontecarlo
 repository_note: "MarkokChainMonteCarlo"
+docs: true
+mermaid: true
 ---
 
-# MarkokChainMonteCarlo
+## Why it exists
 
-<div class="repo-status-row"><span class="repo-badge kind">Notebooks</span><span class="repo-badge algorithm">Monte Carlo</span></div>
+Nobody can say where a price will be next year. What a program can do is draw many possible futures and look at how they spread. These notebooks do that with Apple (AAPL) prices. They come from AlgoÉTS, the student algorithmic trading club at ÉTS that I led.
 
-<div class="repo-tech-badges"><span class="tag tool">Python</span><span class="tag tool">Jupyter</span><span class="tag tool">backtesting.py</span><span class="tag tool">pandas</span><span class="tag tool">NumPy</span><span class="tag tool">SciPy</span><span class="tag tool">httpx</span><span class="tag tool">scikit-learn</span></div>
+They are experiments for learning two ideas, Monte Carlo simulation and Markov chains. They are not a forecasting tool, and nothing here is investment advice.
 
-MarkokChainMonteCarlo is an AlgoÉTS research repository that backtests investment strategies with stochastic price simulations. Its notebooks estimate Apple (AAPL) price paths with a forward Monte Carlo model and a Markov chain over price ranges, then use those simulations inside a backtesting.py strategy compared with buy and hold. The forward Monte Carlo part is explained step by step in [Predicting Stock Prices with Monte Carlo Simulations]({{< ref "/posts/predicting-stock-prices-monte-carlo/index.md" >}}).
+{{< usecases >}}
 
-## Overview {#overview}
+{{< diagram "notebooks" "Both models learn from the prices before 2023. The later prices are kept aside." >}}
 
-`mcmc.ipynb` and `backtest.ipynb` share the same opening: an httpx helper downloads the full AAPL daily history from Financial Modeling Prep, and the data is split at 2023-01-01 into a training part and a hold-out part. `monte_carlo_simulation` estimates drift and volatility from log returns and propagates prices with random shocks; `mcmc.ipynb` adds variants with rolling volatility, occasional extreme moves and an optional stochastic drift, and plots 364-day projections with 1,000 or 10,000 paths. A Markov chain is built by cutting training closes into $10 bins from 0 to 200, counting bin-to-bin moves with `pandas.crosstab` and sampling a sequence with `markov_chain_simulation`. The notebook ends with a linear regression on the day index.
+## Monte Carlo: roll the dice many times
 
-`backtest.ipynb` defines `MCMCStrategy`: it simulates paths and Markov states when the backtest starts, buys when the last simulated state is 0, and exits on a 5 % stop loss or when the close reaches a take-profit price drawn from a simulated path. `BuyAndHoldStrategy` serves as the baseline. Both run with 10,000 in cash, a 0.2 % commission and exclusive orders on the two periods. `proto.ipynb` is the first prototype on randomly generated prices, and `output/MCMCStrategy.html` is a saved backtesting.py chart.
+Each simulated day multiplies yesterday's price by a random factor. Two numbers measured on past prices shape the dice: the average daily move, called drift, and how much the moves vary, called volatility. The notebook works with log returns, ln(today / yesterday).
 
-## How the algorithms work {#algorithm}
+With made-up inputs of a mean of 0.0010 and a volatility of 0.02, the code's drift is 0.0010 − 0.02² / 2 = 0.0008. A draw of +1 standard deviation turns 100 into 100 × e^0.0208 = 102.10. Repeat for 364 days and 1,000 paths and you get a fan of curves, wider the further you go.
 
-**Forward Monte Carlo.** `monte_carlo_simulation` treats the price as geometric Brownian motion estimated from history:
+One subtlety: the mean of log returns already contains the − σ² / 2 correction, so subtracting it again counts it twice. With these inputs the middle path ends about 7 % lower after 364 days.
 
-```text
-rᵢ = ln(Pᵢ / Pᵢ₋₁)                      daily log returns of the training closes
-drift = mean(r) − ½ · var(r)
-σ = std(r)
-Pₜ₊₁ = Pₜ · exp(drift + σ · Z),  Z ~ N(0, 1)   (Z drawn as norm.ppf(uniform))
+The companion article, [Predicting Stock Prices with Monte Carlo Simulations]({{< ref "/posts/predicting-stock-prices-monte-carlo/index.md" >}}), goes through the forward simulation step by step. Despite the repository's name, the code has no Markov chain Monte Carlo sampler such as Metropolis-Hastings. It has a Monte Carlo simulation and, separately, a Markov chain.
+
+## Markov chain: tomorrow depends only on today
+
+A Markov chain moves between states, and the odds of the next state depend only on the current one. Here a state is a price range of 10 dollars.
+
+Take six closes: 148, 152, 155, 149, 151, 158. Call 140 to 150 "low" and 150 to 160 "high". The moves are low to high, high to high, high to low, low to high, high to high. From low, both moves went up. From high, two stayed and one went down.
+
+{{< diagram "chain" "Each arrow is a share of the moves that left that state, so the arrows out of a state add up to 1." >}}
+
+Starting from high, the chance of being high two steps later is 2/3 × 2/3 + 1/3 × 1 = 7/9. In the long run this chain spends 3/4 of its time high.
+
+## A trap worth knowing
+
+The notebook counts the moves like this.
+
+```python
+bins = list(range(0, 210, 10)) + [np.inf]
+strata = pd.cut(prices_before_january_2023['Close'], bins=bins)
+
+transition_matrix = pd.crosstab(pd.Series(strata[:-1], name='Current'),
+                                pd.Series(strata[1:], name='Next'),
+                                normalize='index')
 ```
 
-The loop repeats this for `days` steps and `iterations` paths, each path starting from the last training close. For example, with a mean log return of 0.0010 and σ = 0.02 (variance 0.0004), the drift is 0.0008, and a draw of Z = 1 moves 100 to 100 · e^0.0208 ≈ 102.10. These inputs are illustrative; the notebook estimates its own from AAPL.
+It looks right: all closes but the last against all closes but the first. But pandas pairs rows by their index, not by their position. Each day is matched with itself, so every state leads only to itself, with probability 1. Fed the six closes above, this code gives 1.0 on the diagonal. Adding `.values` to both slices gives the matrix in the figure.
 
-One subtlety: the mean of *log* returns already equals μ − σ²/2 for geometric Brownian motion, so subtracting ½ var again counts the correction twice. With σ = 0.02 that is 0.0002 per day, and over the notebook's 364-day horizon it lowers the median path by a factor e^(−364 · 0.0002) ≈ 0.93, about 7%. `monte_carlo_simulation_with_roulette` adds, with 5% probability per day, an extra shock of ±3σ to every path at once.
+## The trading rule
 
-**Markov chain over price bins.** The training closes are cut into $10 bins with `pd.cut` (0–10, 10–20, …, 190–200, and one bin above 200). `pd.crosstab(current, next, normalize='index')` counts how often a close in bin *i* is followed by a close in bin *j* and divides by the row total, which gives the transition probability P(i → j). `markov_chain_simulation` then walks the chain: from the current state it draws the next one with `np.random.choice(states, p=row)`.
+{{< sequence title="One backtest of MCMCStrategy" >}}
+actors: Notebook | Backtest | Strategy | Simulations
+Notebook -> Backtest: Prices, 10,000 in cash, 0.2 % fees
+Backtest -> Strategy: `init`, once
+Strategy -> Simulations: 1,000 price paths and one state sequence
+Simulations --> Strategy: Both, for the whole period
+== each day
+Backtest -> Strategy: `next`
+Strategy -> Strategy: Is the last simulated state 0?
+Strategy -> Backtest: Buy, or sell at a stop or target
+== end
+Backtest --> Notebook: Statistics and a chart
+{{< /sequence >}}
 
-A toy example shows the counting. Six closes of 148, 152, 155, 149, 151 and 158 fall in bins (140, 150], (150, 160], (150, 160], (140, 150], (150, 160], (150, 160]. The five moves are: 140→150 twice, 150→150 twice, 150→140 once. So the row for (140, 150] is 100% to (150, 160], and the row for (150, 160] is 2/3 stay and 1/3 down.
+{{< walk lang="text" file="backtest.ipynb" >}}
+"    def init(self):\n",
+"        # Initializing indicators and simulations\n",
+"        self.is_long = False\n",
+"        self.mc_iterations = 1000\n",
+"        self.start_state = 0\n",
+"\n",
+"        self.mc_prices = monte_carlo_simulation(self.data.Close, len(self.data), self.mc_iterations)\n",
+"        self.markov_states = markov_chain_simulation(transition_matrix, self.start_state, len(self.data))\n",
+"\n",
+"    def next(self):\n",
+"        if not self.position:\n",
+"            # Buy condition: Bullish state and EMA(20) above EMA(50)\n",
+"            if self.markov_states[-1] == 0:\n",
+"                self.buy()\n",
+"                self.is_long = True\n",
+"                self.entry_price = self.data.Close[-1]\n",
+"        else:\n",
+"            if self.is_long:\n",
+"                # Dynamic stop-loss and take-profit\n",
+"                stop_loss = self.entry_price * (1 - self.stop_loss_percentage)\n",
+"                take_profit = self.mc_prices[-1, np.random.randint(self.mc_iterations)]\n",
+"\n",
+"                if self.data.Close[-1] <= stop_loss or self.data.Close[-1] >= take_profit:\n",
+"                    self.sell()\n",
+"                    self.is_long = False"
+===
+1-5 | These are the notebook file's own lines, so each one is wrapped in quotes. The rule starts from a state written as the number 0, while states are price ranges.
+7-8 | Both simulations run once, over the whole period. `self.data.Close` holds every price there, so the paths start from the last one, which a real trader would not know yet.
+11-13 | The buy test reads the last element of a fixed list. It gives the same answer every day.
+19-21 | A 5 % stop. The target is a random path's final price, drawn again every day.
+23-25 | `sell()` with `exclusive_orders` closes the long position and opens a short one that this code never closes.
+{{< /walk >}}
 
-**The strategy.** `MCMCStrategy.init` runs both simulations once over the whole backtest length; `next` buys when the last simulated Markov state equals 0 and, once long, exits on a 5% stop below the entry or when the close reaches a take-profit drawn from a random path's last simulated price.
+Because 0 is not one of the price ranges, expect `init` to stop with a `KeyError`. That is how pandas behaves on the six closes above; the notebook itself was not run.
 
-```mermaid
-flowchart TD
-  H["AAPL daily closes (FMP)"] --> S["Split at 2023-01-01"]
-  S --> T["Training closes"]
-  T --> LR["Log returns → drift, σ"]
-  LR --> MC["1,000 GBM paths over the backtest length"]
-  T --> B["$10 bins → transition matrix"]
-  B --> MK["Simulated state sequence from state 0"]
-  MC & MK --> ST["MCMCStrategy.init"]
-  ST --> N{"next(): flat and last state == 0?"}
-  N -->|yes| BUY["Buy, filled at the next open"]
-  BUY --> EX{"close ≤ entry × 0.95 or close ≥ random path's last price?"}
-  EX -->|yes| SELL["Sell"]
-```
+The baseline, `BuyAndHoldStrategy`, buys once and waits. Any rule should be read against it.
 
-As written, the states are bin intervals such as (0, 10], while the strategy starts the chain from the integer 0 and compares the last state with 0. The start lookup and the buy test mix an integer with interval labels, so the entry condition does not behave as the comments describe.
+## Other experiments in the notebooks
 
-## Getting started {#installation}
+`mcmc.ipynb` adds variants with a rolling volatility and rare large shocks, and ends with a straight line fitted to the price over time. It prints a "model accuracy" that compares the average simulated price with one real price picked by row position, not by the same date, so do not read it as accuracy. `proto.ipynb` is the first attempt on random prices, and `output/MCMCStrategy.html` is a saved chart.
 
-The README installs the libraries with:
+A backtest describes one past. These models ignore news, fees beyond the flat rate, and slippage, and no seed is fixed in the main notebooks, so two runs differ.
+
+## Run it
+
+You need Python, Jupyter and a [Financial Modeling Prep](https://site.financialmodelingprep.com/) key of your own.
 
 ```bash
-pip install panda lxml bs4 httpx backtesting yfinance pandas_ta scipy rich TA-Lib
-```
-
-`requirements.txt` pins a smaller set (`backtesting`, `httpx`, `numpy`, `pandas`, `pandas-ta`). The notebooks also use Matplotlib and scikit-learn. Put your own Financial Modeling Prep key in the `FMP_API_KEY` cell, then open the notebooks:
-
-```bash
+pip install -r requirements.txt jupyter matplotlib scipy scikit-learn rich
 jupyter notebook backtest.ipynb
 ```
 
-## Repository guide {#reader-guide}
-
-- `mcmc.ipynb` covers data split, Monte Carlo variants, the Markov chain, plots and the linear regression.
-- `backtest.ipynb` repeats the simulations and runs `MCMCStrategy` and `BuyAndHoldStrategy`.
-- `proto.ipynb` is the prototype on synthetic prices.
-- `output/MCMCStrategy.html` is a saved backtest chart.
-- `images/` holds the README illustrations.
-- `Algo Markov Chain Monte Carlo (MCMC)_.pdf` is a PDF document stored with the code.
-
-## Features {#features}
-
-- AAPL daily history from Financial Modeling Prep, split at 2023-01-01;
-- forward Monte Carlo price paths, with rolling-volatility and extreme-move variants;
-- Markov chain over $10 price bins with an empirical transition matrix;
-- backtesting.py strategy using simulated states and take-profit levels;
-- buy and hold baseline on the same periods;
-- linear trend fit on the day index.
-
-## Limits {#limits}
-
-- Despite the name, there is no Markov chain Monte Carlo sampler (such as Metropolis–Hastings) in the code; the notebooks combine a forward Monte Carlo simulation with a separate Markov chain.
-- `MCMCStrategy` simulates once, at the start of the backtest, over the full series and reads the last element of a fixed state list, so its entry condition does not change from bar to bar. It also starts the chain from a hard-coded state 0.
-- The transition matrix only covers closes from 0 to 200, with one open bin above.
-- An FMP API key is written in the notebooks; replace it with your own.
-- The README install line contains `panda` instead of `pandas`, and `requirements.txt` does not list every import.
-- The notebooks do not keep their backtest outputs, and the results depend on random draws without a fixed seed (except in `proto.ipynb`).
-
-## Sources {#sources}
-
-- [GitHub repository](https://github.com/AlgoETS/MarkokChainMonteCarlo)
-- [README](https://github.com/AlgoETS/MarkokChainMonteCarlo/blob/main/README.md)
-- [`mcmc.ipynb`](https://github.com/AlgoETS/MarkokChainMonteCarlo/blob/main/mcmc.ipynb)
-- [`backtest.ipynb`](https://github.com/AlgoETS/MarkokChainMonteCarlo/blob/main/backtest.ipynb)
-- [`proto.ipynb`](https://github.com/AlgoETS/MarkokChainMonteCarlo/blob/main/proto.ipynb)
+I did not run the notebooks. `requirements.txt` lists only part of the imports, and the README's install line writes `panda` for `pandas`. Put your key in the `FMP_API_KEY` line and do not commit it. The notebooks read prices from the web and write charts locally. They place no orders.

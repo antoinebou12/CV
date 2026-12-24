@@ -1,68 +1,76 @@
 {
-  "title": "The contact engine inside a simulation",
+  "title": "Friction with a grain",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imagine a simulation where two surfaces slide against each other, and the program has to know exactly when they touch and how much they resist. Someone has to do that math. In many projects, it's IPC Toolkit."
+      "text": "Run your hand along a wooden table, with the grain. Now go across it. It doesn't feel the same."
     },
     {
       "speaker": "B",
-      "text": "So it's a physics engine?"
+      "text": "Sure, one way is smoother. But I'm guessing a computer doesn't know that."
     },
     {
       "speaker": "A",
-      "text": "Not a full one. It's a C plus plus library focused only on contact. Your application keeps the time-stepping loop and the solver, and calls the library whenever it needs contact answers."
+      "text": "Most simulations don't. They use one friction number per contact, whatever the direction. In April 2026, Antoine's work to change that was merged into IPC Toolkit, a C plus plus library that researchers use to simulate contact."
     },
     {
       "speaker": "B",
-      "text": "Like a specialist you phone for one hard question."
+      "text": "What does the library do, in plain words?"
     },
     {
       "speaker": "A",
-      "text": "That's a good picture. The simulation passes in collision geometry and how the vertices move. The library first picks candidate pairs in a broad phase, then checks them precisely with continuous collision detection, and hands the result back."
+      "text": "It answers the awkward questions. Will these two triangles collide in the next instant? How hard should they push apart? How much should friction hold? A simulator calls it and keeps doing the rest itself."
     },
     {
       "speaker": "B",
-      "text": "What does it compute?"
+      "text": "And how did he get into it?"
     },
     {
       "speaker": "A",
-      "text": "Four families. Collision detection, in broad and narrow phases. Distance derivatives for edges and triangles. Contact barriers, meaning functions that keep surfaces from passing through each other, including adaptive stiffness. And friction potentials, smooth or lagged."
+      "text": "Through the smallest possible door. In 2024 he tried to build it with graphics card support on Windows and it wouldn't compile. His fix was two lines, and it was accepted the next day."
     },
     {
       "speaker": "B",
-      "text": "And what's Antoine's part in it?"
+      "text": "From two lines to a new friction model. What happened in between?"
     },
     {
       "speaker": "A",
-      "text": "He contributes to it as open source. His fork is where he stages changes before proposing them to the upstream project. One merged contribution adds anisotropic friction, where grip depends on direction. Another merged one lets you pass parameters to the Scalable CCD narrow phase."
+      "text": "He added a ready-made development environment, because his research office kept moving desks and he wanted to work from any machine. He wrote documentation. Then he came back to those first two lines and improved them."
     },
     {
       "speaker": "B",
-      "text": "Anything beyond friction?"
+      "text": "Okay, the wood grain. How does it work?"
     },
     {
       "speaker": "A",
-      "text": "He also drafted adhesion documentation that was merged, and fixed a Windows CUDA build issue in the Scalable CCD project, the GPU collision detection path."
+      "text": "Each contact gets one friction value per direction, and a formula blends them. Imagine a peanut shape drawn around the contact point. Where the peanut is long, friction is strong. Where it's narrow, things slide."
     },
     {
       "speaker": "B",
-      "text": "Is there a common thread?"
+      "text": "A peanut. I'll remember that."
     },
     {
       "speaker": "A",
-      "text": "Yes. Friction that depends on direction and material pair, which is exactly what his thesis work on surface wear needed from the contact model. Plus the GPU collision path, which the Windows build and parameter pass-through opened up."
+      "text": "The interesting part was the review. The maintainer wrote him a PDF explaining a subtle point: the library gets its forces from a kind of landscape, like a ball rolling downhill, and friction that depends on direction can't be drawn as a landscape exactly."
     },
     {
       "speaker": "B",
-      "text": "So the library and his research feed each other."
+      "text": "So what do you do?"
     },
     {
       "speaker": "A",
-      "text": "Exactly. If you want to see complete simulations using it, the upstream project points to PolyFEM and Rigid IPC. The full write-up has the architecture diagram and the list of pull requests."
+      "text": "You take the direction from the previous moment, freeze it while you compute, then update it. It's a tidy solution the library already used elsewhere. Antoine reworked everything around it, and the maintainer added commits of his own along the way."
+    },
+    {
+      "speaker": "B",
+      "text": "That's a generous kind of collaboration."
+    },
+    {
+      "speaker": "A",
+      "text": "It is, and his advice from it is practical: start with the build, keep one idea per change, and show the hard part early. The written article has the peanut plot and links to each contribution."
     }
   ],
-  "source_hash": "1f4c072386fff06b",
-  "audio_hash": "dcffa73152c2aa4d",
-  "duration_seconds": 130
+  "audio_hash": "fd09ace18cf7d2f7",
+  "duration_seconds": 138,
+  "source_hash": "f59eaa59b5bc2def"
 }

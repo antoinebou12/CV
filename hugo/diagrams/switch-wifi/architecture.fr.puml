@@ -1,0 +1,19 @@
+package "Écrans (Borealis)" {
+  component "Cinq onglets\net courbes" as ui
+}
+package "Services" {
+  component "Service\nréseau" as net
+  component "Moteur de\ndébit" as speed
+  component "Service\nBluetooth" as bt
+}
+component "Noyau : calculs\net historique" as core
+cloud "Serveur de débit" as server
+node "Système Switch\nréseau et Bluetooth" as os
+ui --> net
+ui --> speed
+ui --> bt
+net --> os
+bt --> os
+speed --> server : HTTPS
+net ..> core
+speed ..> core

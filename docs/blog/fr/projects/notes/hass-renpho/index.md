@@ -1,99 +1,191 @@
-# hass_renpho : Interroger une API cloud pour Home Assistant
+# hass_renpho : les mesures d'une balance dans Home Assistant
 
-> hass_renpho est un fork d’intégration Home Assistant pour les mesures Renpho. Un coordinateur actualise les données cloud et les entités de capteurs…
+> Une intégration Home Assistant qui va chercher les mesures d'une balance Renpho dans le nuage du fabricant et les affiche comme capteurs.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/hass-renpho/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/hass-renpho/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/hass_renpho
-- Révision inspectée: b38c9dfa5416e5c1d09619d963b7bfaac238494b
+- Créé: 2023-09-05. Dernière activité: 2026-06-08. Fork de neilzilla/hass-renpho
+- Commits : 262. Étoiles : 14. Licence : -
+- Langages : Python 100%
 
-## Résumé
 
-hass_renpho est un fork d’intégration Home Assistant pour les mesures Renpho. Un coordinateur actualise les données cloud et les entités de capteurs exposent cet état. Le dépôt avertit que l’ancien parcours API ne fonctionne plus de façon fiable.
 
-**Pourquoi il existe:** Composant Home Assistant personnalisé décodant la télémétrie biométrique des balances connectées Renpho.
+## Pourquoi ce projet
 
-**Cas d’usage:** Centralisation des données de santé privées dans Home Assistant.
+Une balance Renpho envoie votre pesée au téléphone, et le téléphone l'envoie aux serveurs de Renpho. Les chiffres restent alors dans l'application du fabricant. Home Assistant, le logiciel que bien des gens utilisent pour gérer leur maison connectée, ne les voit pas.
 
-## Cas d’utilisation
+Cette intégration va les chercher. Elle se connecte au même nuage que l'application, demande vos dernières mesures et fait de chacune un capteur. Un capteur peut être tracé sur des mois, affiché sur une tablette au mur ou utilisé dans une automatisation.
 
-Une intégration Home Assistant qui interroge l’ancienne API infonuagique Renpho et expose les mesures de la balance en capteurs.
+## À qui revient quoi
 
-- **Se connecter, choisir l’usager** (Usager Home Assistant, Home Assistant, API nuagique Renpho): config_flow.py valide le courriel et le mot de passe auprès de Renpho, puis affiche l’étape select_user si le compte a plusieurs usagers.
-- **Interroger les mesures** (Home Assistant, API nuagique Renpho): RenphoWeightCoordinator appelle get_measurements(), list_girth() et list_girth_goal() toutes les refresh secondes via un DataUpdateCoordinator.
-- **Afficher les mesures** (Usager Home Assistant, Home Assistant): sensor.py et sensor_configs.py créent des capteurs pour le poids, l’IMC, la masse grasse, l’eau, le métabolisme de base, les tours de taille et objectifs, en kg ou lb.
-- **Passer par un mandataire** (Usager Home Assistant, API nuagique Renpho): Le paramètre facultatif proxy (http:// ou socks5://) est vérifié par check_proxy() avant les appels, pour les adresses IP bloquées par renpho.qnclouds.com.
-- **Tester un compte dans l’API** (Usager Home Assistant, API nuagique Renpho): api/app.py est une application FastAPI avec des routes comme /auth, /users, /measurements et /girth_info ; vercel.json la déploie et le README renvoie à sa page /docs.
+L'intégration vient de [neilzilla/hass-renpho](https://github.com/neilzilla/hass-renpho), comme la rétro-ingénierie de l'API de l'application que son auteur raconte sur son blogue. Je travaille à partir d'un fork. J'y figure comme responsable du code, la plupart des commits du fork sont les miens et une bonne partie de ce travail est retournée en amont par des pull requests fusionnées. Ma part touche entre autres l'écran de configuration, l'option de mandataire, la solution de repli quand Renpho ne renvoie aucun usager de balance et la petite API web qui sert à tester un compte.
 
-### Scénario : Faire arriver la pesée du matin dans Home Assistant
+## Ce qui marche, et ce qui peut ne pas marcher
 
-1. Copier custom_components/renpho dans <config_dir>/custom_components/renpho/ (ou installer via HACS).
-2. Ajouter renpho: avec email, password et refresh: 600 dans configuration.yaml, plus sensor: platform: renpho.
-3. Redémarrer Home Assistant ; l’intégration se connecte à l’ancienne API Renpho et retrouve l’identifiant de l’usager.
-4. Monter sur la balance avec l’ancienne appli Renpho pour que la mesure arrive dans le nuage.
-5. Au prochain cycle de rafraîchissement, les capteurs de poids et de masse grasse se mettent à jour dans le tableau de bord.
+À lire avant d'installer. L'intégration parle à l'API de l'**ancienne** application Renpho, pas à Renpho Health. Le README le dit, et signale aussi des rapports selon lesquels elle ne fonctionnerait plus du tout. Je ne l'ai pas vérifiée contre le service réel pour cette page.
 
-## Langages (octets GitHub Linguist)
+| Élément | Ce que fait le code |
+| --- | --- |
+| Configuration | Un écran dans Home Assistant, ou quelques lignes dans `configuration.yaml` |
+| Mesures | Poids, IMC, masse grasse, eau, muscle, os, métabolisme de base, résistances et plus |
+| Tours corporels | Valeurs et objectifs saisis dans l'application |
+| Unités | Kilogrammes ou livres pour les masses |
+| Comptes | Un compte Renpho et un usager de balance par Home Assistant |
 
-| Langage | % |
-| --- | ---: |
-| Python | 99.51 |
-| Dockerfile | 0.49 |
+Il y a 78 définitions de capteurs. Beaucoup restent vides, car une balance donnée n'en mesure qu'une partie. Ce sont les estimations d'un appareil grand public, pas des mesures médicales.
 
-## Démarrage (commandes du dépôt, non exécutées ici)
+## De la pesée au capteur
 
-### README.md · Installation
+Renpho n'envoie rien à Home Assistant. L'intégration doit demander, à intervalle régulier. C'est l'interrogation périodique : comme aller voir la boîte aux lettres toutes les quelques minutes parce que le facteur ne sonne jamais.
+
+**Une configuration, puis une actualisation**
+
+```text
+actors: Vous | Home Assistant | Client Renpho | Nuage Renpho
+Vous -> Home Assistant: Courriel, mot de passe, délai
+Home Assistant -> Client Renpho: Vérifie ces identifiants
+Client Renpho -> Nuage Renpho: Connexion, mot de passe chiffré
+Nuage Renpho --> Client Renpho: Clé de session et numéro de compte
+== À chaque actualisation
+Home Assistant -> Client Renpho: Demande les dernières données
+Client Renpho -> Nuage Renpho: Mesures, tours, objectifs
+Nuage Renpho --> Client Renpho: Listes d'enregistrements
+Client Renpho --> Home Assistant: Une valeur par capteur
+```
+
+La clé de session fonctionne comme un billet de vestiaire. On montre son mot de passe une fois, on reçoit un billet, puis on montre le billet. Quand Renpho répond que le billet n'est plus bon (statut `40302`), le client se reconnecte et recommence.
+
+## Les pièces
+
+*Schéma : Une seule classe cliente parle à Renpho. L'explorateur web est un autre programme avec sa propre copie de cette logique.*
+
+Les intégrations de Home Assistant partagent d'habitude un objet, le coordinateur, qui va chercher les données une fois pour tous les capteurs. Sans lui, 78 capteurs appelleraient chacun le nuage. Ici, le coordinateur lance les trois requêtes et les capteurs lisent ce que le client a gardé en mémoire.
+
+## La configuration pas à pas
+
+*Schéma : Ce que fait l'écran de configuration avant d'enregistrer. Un mauvais mot de passe ou un mandataire mort l'arrête ici.*
+
+## Demander à intervalle régulier
+
+[custom_components/renpho/coordinator.py](https://github.com/antoinebou12/hass_renpho/blob/b38c9dfa5416e5c1d09619d963b7bfaac238494b/custom_components/renpho/coordinator.py#L39-L68)
+
+```python
+async def _async_update_data(self):
+    """Fetch data from API."""
+    try:
+        if hasattr(asyncio, "timeout"):
+            async with asyncio.timeout(self._refresh):
+                await self.api.get_measurements()
+                await self.api.list_girth()
+                await self.api.list_girth_goal()
+        else:
+            import async_timeout
+
+            async with async_timeout.timeout(self._refresh):
+                await self.api.get_measurements()
+                await self.api.list_girth()
+                await self.api.list_girth_goal()
+
+        if self.hass.data.get(CONF_USER_ID) is None and self.api.user_id is not None:
+            self.hass.data[CONF_USER_ID] = self.api.user_id
+
+        self._last_updated = datetime.now()
+    except asyncio.TimeoutError:
+        _LOGGER.error("Timeout error fetching data from Renpho API.")
+        raise UpdateFailed("Timeout error occurred while fetching data.")
+    except asyncio.CancelledError:
+        _LOGGER.error("Task was cancelled, possibly during shutdown.")
+        # Don't raise UpdateFailed for CancelledError as it's a normal part of operation
+    except Exception as e:
+        _LOGGER.error(f"Error fetching data from Renpho API: {e}")
+        raise UpdateFailed(f"Error fetching data: {e}") from e
+```
+
+- Lignes 1 : Home Assistant appelle cette méthode chaque fois que le délai est écoulé.
+- Lignes 3-8 : Les trois requêtes partagent une seule limite de temps, égale au délai. Un tour lent ne chevauche jamais le suivant.
+- Lignes 10-16 : La même chose pour les versions de Python plus anciennes, sans `asyncio.timeout`.
+- Lignes 18-19 : Retient le numéro de compte trouvé à la connexion, si vous n'en aviez pas donné.
+- Lignes 22-24 : Un délai dépassé est signalé par `UpdateFailed`, le signal que Home Assistant comprend.
+- Lignes 25-27 : L'arrêt de Home Assistant annule la tâche. Ce n'est pas une erreur qui mérite un état d'échec.
+
+Un détail compte quand on débogue. `get_measurements` et les deux méthodes des tours attrapent leurs propres erreurs et ne renvoient rien. Une requête refusée laisse donc souvent une ligne au journal et des valeurs anciennes ou vides, plutôt qu'une actualisation en échec.
+
+## Choisir la bonne mesure
+
+Les tours corporels forment un historique, et un enregistrement ne remplit souvent que quelques champs. Une taille mesurée en mai et un bras mesuré en juin peuvent se trouver dans des enregistrements différents.
+
+[custom_components/renpho/api_renpho.py](https://github.com/antoinebou12/hass_renpho/blob/b38c9dfa5416e5c1d09619d963b7bfaac238494b/custom_components/renpho/api_renpho.py#L692-L701)
+
+```python
+elif metric_type == METRIC_TYPE_GIRTH:
+    if self._last_updated_girth is None or self.girth_info is None:
+        await self.list_girth()
+    if self.girth_info:
+        valid_girths = sorted([g for g in self.girth_info if getattr(g, f"{metric}_value", 0) not in (None, 0.0)], key=lambda x: x.time_stamp, reverse=True)
+        for girth in valid_girths:
+            value = getattr(girth, f"{metric}_value", None)
+            if value not in (None, 0.0):
+                return value
+        return None
+```
+
+- Lignes 2-3 : Va chercher la liste des tours seulement si rien n'est en mémoire.
+- Lignes 5 : Garde les enregistrements où cette mesure est remplie, du plus récent au plus ancien. `neck` devient le champ `neck_value`.
+- Lignes 6-9 : Renvoie la première vraie valeur. Ici, zéro veut dire « non mesuré », donc il est ignoré.
+- Lignes 10 : Aucun enregistrement ne l'a : le capteur reste vide.
+
+## Installer
+
+Il faut une balance Renpho, un compte de l'ancienne application et Home Assistant. Le README passe par HACS, le magasin communautaire de modules, ou par une copie à la main :
 
 ```bash
-Stable
-Use the latest release
-Not stable
 git clone https://github.com/antoinebou12/hass_renpho
+cp -r hass_renpho/custom_components/renpho <config_dir>/custom_components/
 ```
 
+Redémarrez Home Assistant et ajoutez l'intégration Renpho dans ses réglages. La voie YAML fonctionne aussi :
 
-## Fonctions et composants
+```yaml
+renpho:
+  email: you@example.com
+  password: !secret renpho_password
+  refresh: 600
 
-- **Actualisation coordonnée** — RenphoWeightCoordinator étend DataUpdateCoordinator avec un intervalle configurable. Une actualisation appelle get_measurements, list_girth et list_girth_goal, puis conserve l’heure de mise à jour.
-- **Erreurs et état des capteurs** — Le coordinateur transforme les délais et erreurs API en UpdateFailed. L’annulation lors de l’arrêt est traitée séparément. Les définitions des capteurs et le client API restent hors de cette classe.
-
-## Architecture
-
-Composants et connexions vérifiés dans le dépôt.
-
-- Coordinateur Home Assistant → Client API Renpho
-- Client API Renpho → Mesures cloud
-- Mesures cloud → État partagé actualisé
-- État partagé actualisé → Entités de capteurs
-
-```mermaid
-flowchart LR
-  n0["Coordinateur Home Assistant"]
-  n1["Client API Renpho"]
-  n2["Mesures cloud"]
-  n3["État partagé actualisé"]
-  n4["Entités de capteurs"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
+sensor:
+  platform: renpho
 ```
 
-**Un parcours dans le code:** Suivez _async_update_data à travers ses trois appels et exceptions. Une valeur peut être la dernière lecture réussie; l’état et l’heure d’actualisation permettent de la distinguer d’une nouvelle mesure.
+Ces étapes viennent du README et du code ; je ne les ai pas exécutées pour cette page. `!secret` est une fonction normale de Home Assistant : le mot de passe va dans `secrets.yaml`, pas dans le fichier principal. Prenez un délai de plusieurs minutes. Le README prévient qu'interroger trop souvent peut vous faire bloquer.
 
-## Limites et points à vérifier
+## Accès et vie privée
 
-L’API est non officielle et le README rapporte des pannes. Cet article ne confirme ni la compatibilité actuelle ni la précision médicale des mesures.
+Ce sont des données de santé, alors regardons où elles vont.
 
-## Fichiers à lire
+| Il utilise | Pour | À savoir |
+| --- | --- | --- |
+| Courriel et mot de passe Renpho | La connexion | Le mot de passe est chiffré avec la clé publique de l'application avant l'envoi, par HTTPS. Home Assistant le conserve quand même |
+| HTTPS sortant | `renpho.qnclouds.com` | Aucun port ouvert de votre côté |
+| Mandataire facultatif | Les réseaux que Renpho rejette | Votre connexion passe par lui. Prenez-en un que vous contrôlez |
+| `httpbin.org` | Tester le mandataire | Un site tiers, appelé en HTTP simple, sans vos identifiants |
 
-- [custom_components/renpho/coordinator.py](https://github.com/antoinebou12/hass_renpho/blob/master/custom_components/renpho/coordinator.py)
-- [custom_components/renpho/sensor.py](https://github.com/antoinebou12/hass_renpho/blob/master/custom_components/renpho/sensor.py)
-- [custom_components/renpho/api_renpho.py](https://github.com/antoinebou12/hass_renpho/blob/master/custom_components/renpho/api_renpho.py)
+Se connecter depuis Home Assistant déconnecte aussi l'application du téléphone.
+
+Deux mises en garde tirées du code. L'étape de configuration écrit tout ce que vous avez saisi, mot de passe compris, dans le journal quand le mode débogage est actif : ne partagez pas ces journaux sans les nettoyer. Et la clé de session voyage dans l'adresse de chaque requête, une habitude héritée de l'API de l'application.
+
+## L'API web pour les essais
+
+Le dossier `api` est un programme FastAPI qui expose les mêmes appels à Renpho avec une page de documentation à `/docs`, pratique pour voir ce que renvoie votre compte. Il est hébergé sur Vercel et lié dans le README. Envoyer son mot de passe à une page hébergée, c'est faire confiance à qui l'exploite ; lancer sa propre copie est plus sûr.
+
+Pour l'héberger, il faut `RSA_PRIVATE_KEY` et `RSA_PUBLIC_KEY` dans l'environnement : il peut émettre une clé d'accès qui contient courriel et mot de passe, chiffrés. Cette route reçoit les deux en paramètres d'adresse, que les serveurs web ont tendance à journaliser, et l'API accepte les appels de n'importe quelle origine web. Gardez votre copie privée. Le Dockerfile de ce dossier ne semble pas prêt : il copie un chemin absent de son contexte de construction et lance `unicorn` là où l'on attend `uvicorn`.
+
+## Ce qui reste ouvert
+
+La feuille de route du README contient deux points : prendre en charge davantage du profil de l'usager et trouver comment éviter que Home Assistant déconnecte le téléphone. La grande question reste le passage à Renpho Health, que ce code ne prend pas en charge.
 
 

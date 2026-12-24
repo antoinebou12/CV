@@ -1,0 +1,3 @@
+{{- /* {{< demo "heightmap" >}}: a demo from partials/labs, placed anywhere in a page. */ -}}
+{{- $lab := .Get 0 -}}{{- .Page.Scratch.Add "labs" (slice $lab) -}}
+{{- partial (printf "labs/%s.html" $lab) .Page -}}

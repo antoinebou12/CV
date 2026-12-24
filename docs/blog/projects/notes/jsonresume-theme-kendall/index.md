@@ -1,113 +1,113 @@
-# jsonresume-theme-kendall: A JSON document into a resume template
+# jsonresume-theme-kendall: one data file, one résumé page
 
-> This fork of the Kendall JSON Resume theme turns structured resume data into HTML. The renderer prepares presentation fields before handing the result…
+> A fork of the Kendall theme for JSON Resume, which turns a résumé written as data into a web page you can print.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/jsonresume-theme-kendall/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/jsonresume-theme-kendall/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/jsonresume-theme-kendall
-- License: MIT
-- Inspected revision: d1401cef84466c09cb84f8752c185fc96e3f5c6e
+- Created: 2023-03-30. Last activity: 2024-04-05. Fork of LinuxBozo/jsonresume-theme-kendall
+- Commits: 59. Stars: 0. License: MIT
+- Languages: JavaScript 56%, CSS 44%
 
-## Summary
 
-This fork of the Kendall JSON Resume theme turns structured resume data into HTML. The renderer prepares presentation fields before handing the result to a Mustache template and the accompanying screen and print styles.
 
-**Why it exists:** Minimalist, print-perfect resume theme supporting schema.org semantic markup and clean layout.
+## Content here, looks there
 
-**Best fit:** Automated resume compilation from structured JSON data.
+[JSON Resume](https://jsonresume.org/) is a shared format: your jobs, studies and skills go in a file named `resume.json`. A **theme** is the program that turns that file into a page. It is like pouring the same text into a different printed form: change the theme, keep the content.
 
-## Use cases
+## Whose work is what
 
-A JSON Resume theme that renders resume.json to a Bootstrap HTML page with Mustache and FontAwesome icons.
+The theme is the work of M. Adam Kendall ([LinuxBozo](https://github.com/LinuxBozo/jsonresume-theme-kendall)), with help from contributors such as JaredCubilla, dbkaplun, atomfrede, anthu and mchelen. It uses Bootstrap for the layout and Font Awesome for the icons.
 
-- **Render resume.json to HTML** (Resume author, resume-cli): index.js exports render(), which prepares the resume object and fills resume.template with Mustache, inlining style.css and print.css.
-- **Preview the theme locally** (Resume author, resume-cli): The README runs resume serve --theme . from the theme folder and opens the preview on http://localhost:4000.
-- **Show a photo or Gravatar** (Resume author, Gravatar): When basics.image is missing, render() builds a Gravatar URL from basics.email with the gravatar package.
-- **Map profiles to icons** (Resume author): Each basics.profiles network is mapped to a FontAwesome class, with special cases such as stackoverflow, gitlab and keybase.
-- **Print a clean copy** (Resume author): print.css is injected as a media="print" style; it hides the photo and removes link URLs after anchors.
+My copy changes one line, in April 2023: in the education section, the end year is written before the start year. Everything else described here is theirs.
 
-### Scenario: Previewing a resume with the Kendall theme
+## What happens when you render
 
-1. Install the CLI with npm install -g resume-cli.
-2. Create and fill resume.json with resume init.
-3. Run npm install in the theme folder to get mustache, lodash and gravatar.
-4. Run resume serve --theme . and open http://localhost:4000.
-5. Check that only filled sections (work, education, skills…) appear, then print from the browser.
+**From resume.json to a page**
 
-## Languages (GitHub Linguist bytes)
-
-| Language | % |
-| --- | ---: |
-| JavaScript | 55.76 |
-| CSS | 44.24 |
-
-## Getting started (repository commands, not run here)
-
-### README.md · Install the command line
-
-```bash
-sudo npm install -g resume-cli
+```text
+actors: You | resume-cli | Theme | Template
+You -> resume-cli: `resume serve --theme .`
+resume-cli -> Theme: Hands over the data from `resume.json`
+Theme -> Theme: Splits dates, picks icons and a photo
+Theme -> Theme: Sets a flag for each section that has content
+Theme -> Template: Data plus the two style sheets
+Template --> Theme: Finished HTML
+Theme --> resume-cli: One HTML page
+resume-cli --> You: Preview on port 4000
 ```
 
-### README.md · Install npm packages
+*Diagram: The code prepares the data; the template only places it.*
 
-```bash
-sudo npm install
+## A template that cannot think
+
+The page is written with Mustache, a deliberately simple template language. It can repeat a block and show or hide it, but it cannot test a condition or cut a date. So the JavaScript does that work first and leaves plain values behind.
+
+[index.js](https://github.com/antoinebou12/jsonresume-theme-kendall/blob/d1401cef84466c09cb84f8752c185fc96e3f5c6e/index.js#L106-L128)
+
+```javascript
+if (resumeObject.work && resumeObject.work.length) {
+    resumeObject.workBool = true;
+    _.each(resumeObject.work, function(w){
+        if (w.startDate) {
+            w.startDateYear = (w.startDate || "").substr(0,4);
+            w.startDateMonth = getMonth(w.startDate || "");
+
+        }
+        if(w.endDate) {
+            w.endDateYear = (w.endDate || "").substr(0,4);
+            w.endDateMonth = getMonth(w.endDate || "");
+        } else {
+            w.endDateYear = 'Present'
+        }
+        if (w.highlights) {
+            if (w.highlights[0]) {
+                if (w.highlights[0] != "") {
+                    w.boolHighlights = true;
+                }
+            }
+        }
+    });
+}
 ```
 
-### README.md · Serve theme
+- Lines 1-2: A flag says "there is at least one job", so the template can print the section title once or not at all.
+- Lines 3: Every job is prepared the same way.
+- Lines 4-8: `2021-05-01` becomes `May ` and `2021`. The month comes from a lookup by the sixth and seventh characters.
+- Lines 9-14: No end date means the job is current, so the page says Present.
+- Lines 15-21: Bullet points are shown only if the first one is not empty.
+
+The same idea repeats for volunteering, education, awards and publications. It costs some repeated code, and it keeps the template easy to read for someone who only wants to change the look.
+
+## Use it
+
+You need Node.js and the JSON Resume command line tool. These commands follow the README; I did not run them.
 
 ```bash
+git clone https://github.com/antoinebou12/jsonresume-theme-kendall.git
+cd jsonresume-theme-kendall
+npm install
+npm install -g resume-cli
 resume serve --theme .
 ```
 
-### README.md · Serve theme
+Put your `resume.json` in the folder, or create one with `resume init`. Note that `--theme kendall` would load the published theme, not this copy. To keep a PDF, print the page from your browser: a second style sheet hides the photo and the link addresses.
 
-```bash
-Preview: http://localhost:4000
-Press ctrl-c to stop
-```
+## Access it needs
 
+| It uses | For | What to know |
+| --- | --- | --- |
+| Your `resume.json` | The content | The page shows whatever you put in it, so leave out what should stay private |
+| Gravatar | A photo when none is given | The page asks Gravatar with a fingerprint of your email |
+| Two public CDNs | Bootstrap and Font Awesome | Needs internet to look right |
 
-## Features and components
+## Limits
 
-- **Presentation mapping** — index.js maps network names to icon classes, formats work dates and derives flags for optional sections. It also chooses an explicit image or a Gravatar URL. This logic adapts data for the template.
-- **Template and styles** — resume.template contains the HTML layout, while style.css and print.css separate screen and print appearance. The data transformation and document layout can be inspected independently.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- Resume JSON → render data mapping
-- render data mapping → Mustache template
-- Mustache template → HTML with screen or print CSS
-
-```mermaid
-flowchart LR
-  n0["Resume JSON"]
-  n1["render data mapping"]
-  n2["Mustache template"]
-  n3["HTML with screen or print CSS"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-```
-
-**One path through the code:** Follow a work startDate into the derived month and year fields. The renderer mutates fields on the supplied object, so callers reusing that object should account for the added presentation data.
-
-## Constraints and checks
-
-Old theme dependencies and expected schema fields need review with current resume data. A valid JSON document alone does not guarantee a clean printed layout.
-
-## Files to read
-
-- [index.js](https://github.com/antoinebou12/jsonresume-theme-kendall/blob/master/index.js)
-- [resume.template](https://github.com/antoinebou12/jsonresume-theme-kendall/blob/master/resume.template)
-- [print.css](https://github.com/antoinebou12/jsonresume-theme-kendall/blob/master/print.css)
+Month names and words such as "Present" are in English only. The theme targets version 1.0.0 of the résumé format, and there are no tests.
 
 

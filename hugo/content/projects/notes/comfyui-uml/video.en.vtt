@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 6cfc7de4f39b0349
+
+00:00:00.500 --> 00:00:03.183
+Diagrams as a step in your ComfyUI workflow
+
+00:00:04.452 --> 00:00:10.158
+An image model will happily paint you a castle, but ask it for a flowchart and the labels come out as soup.
+
+00:00:10.478 --> 00:00:16.831
+These ComfyUI nodes draw real diagrams from text, on the same canvas as the rest of your workflow.
+
+00:00:18.101 --> 00:00:23.533
+You describe the diagram, and a language model writes its source, unless you do it yourself.
+
+00:00:23.853 --> 00:00:29.720
+The render node sends that source to the Kroki service or draws it locally, and a viewer shows the result.
+
+00:00:30.990 --> 00:00:35.795
+Pair a local Ollama model with local Mermaid rendering, and skip the online ones.
+
+00:00:36.115 --> 00:00:41.030
+Paste the Mermaid, PlantUML or Graphviz text you already have and get an image back.
+
+00:00:41.350 --> 00:00:46.051
+Open the viewer to zoom in, copy a link, or save the diagram to ComfyUI.
+
+00:00:47.321 --> 00:00:52.061
+The words in the boxes are real words. In image generation, that is worth mentioning.

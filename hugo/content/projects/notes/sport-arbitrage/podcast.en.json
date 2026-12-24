@@ -1,67 +1,60 @@
 {
-  "title": "Sport-Arbitrage: when the odds add up",
+  "title": "The sum that has to drop below one",
   "lines": [
     {
       "speaker": "A",
-      "text": "Two betting sites, one match, and slightly different opinions about who will win. Is there a way to bet on both sides and come out ahead whatever happens?"
+      "text": "Here's a sum that only gets interesting when the answer is less than one."
     },
     {
       "speaker": "B",
-      "text": "That sounds too good to be true. Is it?"
+      "text": "That's a low bar for a sum."
     },
     {
       "speaker": "A",
-      "text": "Sometimes the math really does work, and that's what Sport-Arbitrage checks. It's a small calculator from AlgoÉTS. You type in the odds two sites give for the same match, and it tells you whether betting on opposite outcomes at both sites locks in a profit, and how to split your money."
+      "text": "Take decimal odds, say 2.10 on a win. Divide one by that number, and you get the chance at which the bet would just break even. Now do it for every result a site offers, and add them up."
     },
     {
       "speaker": "B",
-      "text": "How does it know?"
+      "text": "And I get one, because something has to happen."
     },
     {
       "speaker": "A",
-      "text": "It uses a simple idea. A decimal odd of two means a winning bet pays double, so the bet breaks even at a one-in-two chance. That's the implied probability, one divided by the odd. At a single site, those add up to more than one, and the extra is the site's margin."
+      "text": "You get a bit more than one. The extra is the site's margin. But take the win from one site and the loss from another, and the total can drop below one. That's called an arbitrage."
     },
     {
       "speaker": "B",
-      "text": "And across two sites?"
+      "text": "And this project looks for those?"
     },
     {
       "speaker": "A",
-      "text": "If you take the best price for each outcome from different sites, the total can fall below one. That's the arbitrage condition. Then you size each stake in proportion to its implied probability, so every outcome pays the same amount."
+      "text": "No, it only does the arithmetic. It's a one-page calculator from AlgoÉTS, the student algorithmic trading club Antoine led. You type the odds and a total, and it works out how to split that total so every result pays the same."
     },
     {
       "speaker": "B",
-      "text": "Can you give a real example?"
+      "text": "Give me an example."
     },
     {
       "speaker": "A",
-      "text": "The page walks through one. Site one offers 2.10 on a win, site two offers 2.05 on a loss. Together, their inverses add up to 0.964. With a thousand dollars, you put about 494 on the win and 506 on the loss."
+      "text": "2.10 on one side, 2.05 on the other. The sum is about 0.96. Change that 2.05 to 1.90, and the gap is gone."
     },
     {
       "speaker": "B",
-      "text": "And what comes back?"
+      "text": "That's a tiny change."
     },
     {
       "speaker": "A",
-      "text": "About 1,037 dollars whichever side wins, so a guaranteed profit of roughly 37 dollars, or 3.73 percent of the money staked."
+      "text": "That's the lesson. The formula is right on paper, but it ignores fees, limits, and odds that move. It isn't betting advice, and betting carries a risk of loss and dependence."
     },
     {
       "speaker": "B",
-      "text": "Does it handle draws too?"
+      "text": "So it's a math exercise that happens to wear a sports jersey."
     },
     {
       "speaker": "A",
-      "text": "Yes, there's a three-outcome mode with win, loss and draw, using the same formulas. The result appears as a card for each opportunity it finds."
-    },
-    {
-      "speaker": "B",
-      "text": "Do I need to install anything?"
-    },
-    {
-      "speaker": "A",
-      "text": "No. It's a single HTML page with a bit of JavaScript, so you just open it in a browser. There's also a Python notebook running the same math if you want to check it. The full write-up has the flowchart and the step-by-step table."
+      "text": "It never talks to a betting site, and it never places a bet. The page does the whole calculation by hand, including the version with a draw."
     }
   ],
-  "audio_hash": "0465a30a695019f7",
-  "duration_seconds": 125
+  "audio_hash": "84697ecd51de8fb8",
+  "duration_seconds": 91,
+  "source_hash": "7a9c0a60aaac2584"
 }

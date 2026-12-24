@@ -1,0 +1,70 @@
+---
+title: "Temps libre en commun : comparer deux horaires"
+linkTitle: "Temps libre en commun"
+date: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24
+description: "Compare deux calendriers et donne les moments où les deux personnes sont libres, sur ordinateur, dans un navigateur ou un terminal."
+translationKey: private-shared-free-time
+private: true
+docs: true
+---
+
+## Pourquoi ce projet
+
+« T’es libre quand ? » prend souvent dix messages. Les deux réponses se trouvent déjà dans deux calendriers. Ce projet les pose sur la même grille de la semaine et montre les espaces vides qu’ils ont en commun.
+
+Je l’ai commencé en 2018 : un programme de bureau avec une grille à remplir à la main. J’y suis revenu en 2026 pour lire de vrais calendriers exportés, et pour ajouter une petite page web et une commande.
+
+## Toute l’idée tient dans une grille
+
+Une semaine devient sept colonnes de 48 cases, une par demi-heure. Cela fait 336 cases, chacune occupée ou libre. Deux personnes sont libres ensemble quand la même case est libre sur les deux grilles.
+
+Les calendriers suivent rarement les demi-heures. Un événement remplit donc toutes les cases qu’il touche. Un cours de 9 h 10 à 10 h 05 prend trois cases, de 9 h à 10 h 30 :
+
+| Case | 8 h 30 | 9 h | 9 h 30 | 10 h | 10 h 30 |
+| --- | --- | --- | --- | --- | --- |
+| Vous | libre | occupé | occupé | occupé | libre |
+| Votre ami | occupé | occupé | libre | libre | libre |
+| **Libres ensemble** | non | non | non | non | **oui** |
+
+Arrondir ainsi peut cacher dix minutes libres. Mais on ne promet jamais un moment déjà pris, et c’est cette erreur-là qui compte.
+
+{{< diagram "decide" "Ce qui arrive à chaque événement avant de comparer les deux semaines." >}}
+
+## Trois façons de s’en servir
+
+{{< diagram "architecture" "La fenêtre, la page web et la commande utilisent la même grille : elles donnent la même réponse." >}}
+
+- **Sur l’ordinateur**, deux semaines sont côte à côte. On clique une case pour la marquer occupée, on ajoute un titre, on annule, on surligne ce qui se chevauche.
+- **Dans un navigateur**, on choisit deux fichiers de calendrier et un fuseau horaire. La page donne les moments libres, jour par jour.
+- **Dans un terminal**, une commande compare deux fichiers, ce qui est pratique dans un script.
+
+{{< sequence title="Comparer deux calendriers dans le navigateur" >}}
+actors: Vous | Page web | Serveur
+Vous -> Page web: Deux fichiers et un fuseau horaire
+Page web -> Serveur: Envoie les fichiers
+Serveur -> Serveur: Place chaque événement sur une grille
+Serveur -> Serveur: Garde les cases libres sur les deux
+Serveur -> Serveur: Réunit les cases voisines
+Serveur --> Page web: Lundi, 13 h à 15 h 30, et ainsi de suite
+Page web --> Vous: La liste du temps libre en commun
+{{< /sequence >}}
+
+## Ce qu’il lit et ce qu’il garde
+
+Il lit les fichiers ICS, le format qu’exportent Google Agenda et la plupart des calendriers, ainsi que de simples tableaux CSV. Le programme de bureau enregistre aussi ses propres semaines. Il ne demande jamais l’accès à votre compte : vous choisissez le fichier à partager. La version web lit les deux fichiers pour répondre, et son code ne les enregistre pas.
+
+## Ses limites
+
+- La comparaison se fait entre deux personnes. Pour un groupe, il faudrait comparer le résultat avec une troisième semaine, et ainsi de suite.
+- Tous les événements tombent sur une seule semaine type. Un rendez-vous chez le dentiste du printemps dernier bloque encore sa case du mardi. Mieux vaut donc exporter une période récente.
+- Un événement marqué « libre » dans votre calendrier est ignoré, et un événement d’une journée remplit toute la journée.
+
+## En bref
+
+| | |
+| --- | --- |
+| Période | Décembre 2018, repris jusqu’en avril 2026 |
+| Langage | Python |
+| Outils principaux | PyQt5 pour le bureau, FastAPI pour la page web, icalendar pour lire les calendriers |
+| Vérifications | Tests automatiques de la grille, des fichiers et de la commande |

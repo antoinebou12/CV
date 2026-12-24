@@ -1,72 +1,76 @@
 {
-  "title": "Faire marcher pip dans Blender",
+  "title": "Deux Python, un ordinateur",
   "lines": [
     {
       "speaker": "A",
-      "text": "Tu écris un add-on Blender qui a besoin de NumPy. Tu tapes pip install, et Blender répond qu'il ne connaît pas le module. Qu'est-ce qui se passe ?"
+      "text": "Tu installes un paquet. Le terminal dit que tout s'est bien passé. Tu ouvres Blender, et Blender répond : connais pas."
     },
     {
       "speaker": "B",
-      "text": "J'aurais blâmé pip. Quelle est la vraie raison ?"
+      "text": "J'ai vécu ça. J'ai blâmé l'ordinateur, la météo, puis moi-même."
     },
     {
       "speaker": "A",
-      "text": "Blender embarque son propre Python. Le pip de ton système installe pour un tout autre interpréteur. Antoine a donc écrit un petit installateur qui parle directement au Python de Blender."
+      "text": "Rien de tout ça. Il y a deux Python sur ta machine. Blender arrive avec le sien, et il ne regarde pas celui de ton terminal. C'est comme te faire livrer un colis à la maison pendant que tu es au chalet."
     },
     {
       "speaker": "B",
-      "text": "Comment il le trouve ?"
+      "text": "Le colis est arrivé, mais à l'autre adresse."
     },
     {
       "speaker": "A",
-      "text": "Dans Blender, l'exécutable système pointe vers l'interpréteur fourni avec Blender. Le script lance pip par ce biais, donc les paquets sont installés pour le Python qui fera réellement l'import. Ça marche sous Windows, avec Blender 4.2 et plus."
+      "text": "C'est ça. Antoine est tombé là-dessus en travaillant sur une extension Blender, et il en a tiré un tutoriel, avec un court script qui livre à la bonne place."
     },
     {
       "speaker": "B",
-      "text": "Et les paquets, ils vont où ?"
+      "text": "Comment le script connaît-il l'adresse?"
     },
     {
       "speaker": "A",
-      "text": "Dans un dossier de modules propre à l'utilisateur, que Blender sait nommer. Pas besoin de droits administrateur, et il survit au rechargement de l'add-on. Le script ajoute ensuite ce dossier au chemin d'import, et l'import suivant fonctionne."
+      "text": "C'est Blender qui la donne. De l'intérieur, on peut demander quel Python est en marche et s'en servir pour installer. Chaque utilisateur a aussi un dossier de modules que Blender consulte quand il importe quelque chose, et on peut y écrire sans être administrateur."
     },
     {
       "speaker": "B",
-      "text": "C'est comme un livreur qui passe toujours par la porte de service de l'immeuble, pas par la réception d'un autre bâtiment."
+      "text": "Ça a l'air simple. Il y a un piège?"
     },
     {
       "speaker": "A",
-      "text": "Bien vu. Et les téléchargements ? Blender ne se fige pas ?"
+      "text": "Il y a surtout une politesse. Une installation peut être longue, et si on la fait de la façon évidente, toute la fenêtre fige. Le script lance donc l'installation comme un programme séparé, puis il retourne à ses affaires."
     },
     {
       "speaker": "B",
-      "text": "Deuxième astuce : l'installation tourne dans un thread d'arrière-plan, avec une barre de progression, donc l'interface reste fluide. Seule la boucle principale peut toucher l'interface, alors les fenêtres passent par un minuteur de Blender. À la fin, un message te prévient."
+      "text": "Et comment sait-il que c'est fini?"
     },
     {
       "speaker": "A",
-      "text": "Il réinstalle tout à chaque fois ?"
+      "text": "Avec une minuterie. Une fois par seconde, Blender jette un coup d'œil : c'est prêt? Non? Bon, à tantôt. Quand c'est oui, il affiche un petit message."
     },
     {
       "speaker": "B",
-      "text": "Non. Il tente d'abord l'import de chaque paquet et saute ceux qui existent déjà, donc la deuxième exécution est rapide. La liste tient dans un seul dictionnaire, avec des versions épinglées, par exemple pour meshio et requests."
+      "text": "Comme surveiller le four sans rester planté devant."
     },
     {
       "speaker": "A",
-      "text": "Et pour l'utiliser ?"
+      "text": "Exactement, et une seule personne parle aux invités. Dans Blender, seul le fil principal devrait toucher à l'interface, et le script respecte ça."
     },
     {
       "speaker": "B",
-      "text": "Deux façons. Tu le colles dans l'espace Scripting, tu cliques sur Run Script et tu attends la fenêtre de confirmation. Ou tu l'appelles depuis la fonction register de l'add-on, pour que les dépendances arrivent avec lui, sans que personne ait à deviner quel Python utiliser."
+      "text": "Et quand un paquet en amène d'autres avec lui?"
     },
     {
       "speaker": "A",
-      "text": "Moins de courriels de support, donc."
+      "text": "C'est couvert. Une bibliothèque de maillages peut apporter sa propre copie de NumPy à côté de celle de Blender. Il recommande donc de noter les versions exactes, et il montre comment vérifier celle que Blender utilise déjà."
     },
     {
       "speaker": "B",
-      "text": "Exactement. Tout est maîtrisé depuis une seule liste. L'article complet a le script en entier et une capture de l'espace Scripting, si tu veux le copier."
+      "text": "Si je veux partager mon extension avec tout le monde?"
+    },
+    {
+      "speaker": "A",
+      "text": "Depuis Blender quatre point deux, il y a plus propre. On range tout dans l'extension, un peu comme une boîte à lunch, et ça s'installe même hors ligne. Il dit que c'est par là qu'il commencerait aujourd'hui pour un outil public. Le script complet est dans l'article, prêt à copier, avec la raison derrière chaque morceau."
     }
   ],
-  "source_hash": "1324f44d9247f347",
-  "audio_hash": "de2a00ca218653ea",
-  "duration_seconds": 144
+  "audio_hash": "5bc67ebe1d0e44a2",
+  "duration_seconds": 150,
+  "source_hash": "d3ba212669663cab"
 }

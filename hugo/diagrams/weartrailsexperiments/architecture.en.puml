@@ -1,0 +1,16 @@
+left to right direction
+rectangle "Control panel" as UI
+rectangle "Ammo.js\nphysics" as PH
+rectangle "contacts.js\n+ bounding box" as C
+rectangle "pip/\nsmall views" as P
+rectangle "Wear classes\nin main-clean-complete.js" as W
+rectangle "three.js scene\nand floor" as S
+rectangle "Ground variant\nmanager (GLB)" as G
+UI --> PH : settings
+PH --> C : contact points
+C --> P : patch box
+P --> W : masks
+W --> S : wear texture
+W --> G : blend map
+G --> S : materials
+PH --> S : positions

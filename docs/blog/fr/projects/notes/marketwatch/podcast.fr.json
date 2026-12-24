@@ -1,40 +1,60 @@
 {
-  "title": "Jouer au jeu boursier MarketWatch en Python",
+  "title": "Remplir un formulaire comme un humain",
   "lines": [
     {
       "speaker": "A",
-      "text": "Et si on pouvait piloter un jeu boursier virtuel depuis un script Python ?"
+      "text": "Acheter cent actions d'Apple avec de l'argent qui n'existe pas. C'est le principe du jeu boursier de MarketWatch."
     },
     {
       "speaker": "B",
-      "text": "C'est la bibliothèque marketwatch, un client Python pour le jeu boursier virtuel de MarketWatch."
+      "text": "Mon genre de risque."
     },
     {
       "speaker": "A",
-      "text": "Elle passe de vrais ordres ?"
+      "text": "Le hic, c'est que chaque ordre demande de cliquer dans le site, qui n'offre aucune entrée publique pour les programmes. Antoine a donc écrit une bibliothèque Python qui clique à votre place."
     },
     {
       "speaker": "B",
-      "text": "Non, et c'est tout l'intérêt. Elle ne gère que les interactions du jeu, sans aucun lien avec un compte de courtage. On peut expérimenter sans risque."
+      "text": "Elle fait semblant d'être un navigateur ?"
     },
     {
       "speaker": "A",
-      "text": "Elle fait quoi, concrètement ?"
+      "text": "En quelque sorte. Vous demandez Apple. Le jeu, lui, utilise son propre identifiant, rangé dans le graphique de l'action. La bibliothèque ouvre cette page et va le chercher."
     },
     {
       "speaker": "B",
-      "text": "Elle regroupe tout le parcours : connexion, lecture du jeu et ordres simulés."
+      "text": "Et l'ordre part ?"
     },
     {
       "speaker": "A",
-      "text": "On peut donc automatiser une stratégie et voir ce que ça donne, sans rien risquer."
+      "text": "Pas tout de suite. Elle ouvre la même fenêtre d'ordre que le joueur et lit le formulaire. Il contient deux clés cachées, dont une qui dit à quel compte de joueur l'ordre appartient. Elle les recopie, et là, l'ordre peut partir."
     },
     {
       "speaker": "B",
-      "text": "Voilà. Elle est sous licence Apache et testée avec pytest. L'article complet donne les détails."
+      "text": "Comme un formulaire où le numéro de dossier est déjà imprimé."
+    },
+    {
+      "speaker": "A",
+      "text": "Voilà. On pouvait tester une stratégie automatique sur de vrais cours, sans courtier ni banque."
+    },
+    {
+      "speaker": "B",
+      "text": "On pouvait ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Le site a ajouté un captcha à sa connexion. La bibliothèque ne peut pas le passer, et ne doit pas le faire. Antoine a archivé le projet en mars 2026. Selon ses notes, lire un cours marche encore, puisque ça se fait sans connexion."
+    },
+    {
+      "speaker": "B",
+      "text": "Et la leçon ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Quand on lit les pages d'un site, c'est le site qui commande. Aujourd'hui, Antoine garderait quelques vraies pages comme données de test, pour voir le bris avant les utilisateurs."
     }
   ],
-  "audio_hash": "ecb4a91fa1067ea4",
-  "duration_seconds": 46,
-  "source_hash": "72f3504e7df621a6"
+  "audio_hash": "164f96950af5d6b5",
+  "duration_seconds": 96,
+  "source_hash": "2c91cb33fa96fb58"
 }

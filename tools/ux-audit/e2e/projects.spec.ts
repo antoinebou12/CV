@@ -1,123 +1,145 @@
-import { test, expect, type Page } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
-import { writeFile } from 'node:fs/promises';
-const prefix = process.env.E2E_PREFIX || '';
-// E2E_PROJECTS=uml-mcp,chitui limits the run; otherwise every note linked from the directory is checked.
-const only = (process.env.E2E_PROJECTS || '').split(',').filter(Boolean);
-const screenshots = process.env.E2E_PROJECT_SHOTS !== '0';
+import { test, expect, LANGS, blog, checkPage, checkLanguages, checkAxe } from './site';
 
-async function slugs(page: Page) {
-  await page.goto(`${prefix}/blog/projects/`);
-  const found = await page.locator('a[href*="/projects/notes/"]').evaluateAll(links =>
-    [...new Set(links.map(a => new URL((a as HTMLAnchorElement).href).pathname.match(/projects\/notes\/([\w.-]+)\//)?.[1]).filter(Boolean))]);
-  return (only.length ? found.filter(slug => only.includes(slug as string)) : found) as string[];
-}
-
-/** Spacing and layout problems a reviewer would see: content touching a box edge, overflow, cramped stacks. */
-async function spacing(page: Page) {
-  return page.evaluate(() => {
-    const boxes = [...document.querySelectorAll<HTMLElement>(
-      '.repo-shell-main section, .repo-shell-main details, .repo-shell-main article, .repo-shell-main aside, .repo-shell-main .fig, .repo-shell-main .tablewrap, .repo-shell-main pre')];
-    const issues: { kind: string; where: string; detail: string }[] = [];
-    const name = (el: Element) => `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}.${[...el.classList].slice(0, 2).join('.')}`;
-    for (const box of boxes) {
-      if (!box.getClientRects().length) continue;
-      const style = getComputedStyle(box);
-      // A box only looks framed if it has a border or a background that differs from what is behind it.
-      const behind = (el: Element | null): string => {
-        for (; el; el = el.parentElement) {
-          const bg = getComputedStyle(el).backgroundColor;
-          if (bg !== 'rgba(0, 0, 0, 0)' && bg !== 'transparent') return bg;
-        }
-        return 'none';
-      };
-      const ownBg = style.backgroundColor;
-      const filled = ownBg !== 'rgba(0, 0, 0, 0)' && ownBg !== 'transparent' && ownBg !== behind(box.parentElement);
-      const framed = parseFloat(style.borderLeftWidth) > 0 || filled;
-      if (!framed) continue;
-      const rect = box.getBoundingClientRect();
-      const border = parseFloat(style.borderLeftWidth);
-      // Visible text nodes directly inside this framed box (not inside a nested framed box).
-      const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
-      let tightest = Infinity;
-      let sample = '';
-      while (walker.nextNode()) {
-        const node = walker.currentNode as Text;
-        if (!node.nodeValue?.trim()) continue;
-        const parent = node.parentElement!;
-        const owner = parent.closest('section, details, article, aside, .fig, .tablewrap, pre');
-        if (owner !== box) continue;
-        if (parent.closest('.sr-only')) continue;
-        // Wide tables and code scroll sideways on purpose; their hidden part is reachable.
-        let scroller: Element | null = parent;
-        let scrolls = false;
-        for (; scroller && scroller !== box.parentElement; scroller = scroller.parentElement) {
-          const s2 = getComputedStyle(scroller);
-          if (['auto', 'scroll'].includes(s2.overflowX) && scroller.scrollWidth > scroller.clientWidth + 1) { scrolls = true; break; }
-        }
-        if (scrolls) continue;
-        const range = document.createRange();
-        range.selectNodeContents(node);
-        const r = range.getBoundingClientRect();
-        if (!r.width) continue;
-        const inset = Math.min(r.left - rect.left - border, rect.right - border - r.right);
-        if (inset < tightest) { tightest = inset; sample = node.nodeValue.trim().slice(0, 40); }
-      }
-      if (tightest < 6) issues.push({ kind: 'text-touches-edge', where: name(box), detail: `${Math.round(tightest)}px: "${sample}"` });
-      if (box.scrollWidth > box.clientWidth + 2 && !['auto', 'scroll'].includes(style.overflowX)) {
-        issues.push({ kind: 'clipped-overflow', where: name(box), detail: `${box.scrollWidth}>${box.clientWidth}` });
-      }
-    }
-    // Consecutive siblings with no vertical gap at all.
-    for (const main of document.querySelectorAll('.repo-shell-main, .repo-dossier')) {
-      const kids = [...main.children].filter(el => el.getClientRects().length && getComputedStyle(el).position !== 'absolute');
-      for (let i = 1; i < kids.length; i++) {
-        const gap = kids[i].getBoundingClientRect().top - kids[i - 1].getBoundingClientRect().bottom;
-        if (gap < 4 && kids[i].getBoundingClientRect().height > 24) issues.push({ kind: 'no-vertical-gap', where: name(kids[i]), detail: `${Math.round(gap)}px after ${name(kids[i - 1])}` });
-      }
-    }
-    // Copy buttons must stay inside the code block they copy.
-    for (const button of document.querySelectorAll('.repo-copy')) {
-      const pre = button.closest('pre');
-      if (!pre || !button.getClientRects().length) continue;
-      const b = button.getBoundingClientRect(), r = pre.getBoundingClientRect();
-      if (b.top < r.top - 2 || b.bottom > r.bottom + 2) issues.push({ kind: 'detached-copy-button', where: name(pre.parentElement!), detail: `${Math.round(b.top - r.top)}px from its block` });
-    }
-    return {
-      overflow: document.documentElement.scrollWidth > innerWidth + 2,
-      issues,
-      plainLinkRows: [...document.querySelectorAll('.repo-snapshot, .repo-reference-list, .repo-file-list')].filter(e => e.getClientRects().length).length,
-    };
+for (const lang of LANGS) test.describe(`projects ${lang}`, () => {
+  test('list: search, groups and empty state', async ({ page }) => {
+    await page.goto(blog(lang, 'projects/'));
+    await checkPage(page);
+    await checkLanguages(page);
+    await checkAxe(page);
+    const rows = page.locator('[data-find]:visible'), box = page.locator('#catalog-q'), status = page.locator('.catalog-status');
+    const all = await rows.count();
+    expect(all).toBeGreaterThan(55);
+    await expect(status).toContainText(String(all));
+    // Accents and case do not matter.
+    await box.fill('RÚST');
+    const rust = await rows.count();
+    expect(rust).toBeGreaterThan(0);
+    expect(rust).toBeLessThan(all);
+    await expect(status).toContainText(String(rust));
+    await box.fill('zzzz nothing');
+    await expect(rows).toHaveCount(0);
+    await expect(status).toHaveText((await status.getAttribute('data-none'))!);
+    await box.fill('');
+    const group = page.locator('.catalog-buttons button').nth(1);
+    await group.click();
+    await expect(group).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('.catalog-group[data-group]:visible')).toHaveCount(1);
+    await page.locator('.catalog-buttons button').first().click();
+    await expect(rows).toHaveCount(all);
+    await page.goto(`${blog(lang, 'projects/')}?q=uml`);
+    await expect(box).toHaveValue('uml');
+    expect(await rows.count()).toBeLessThan(all);
   });
-}
 
-for (const width of [390, 1280]) for (const theme of ['light', 'dark'] as const) {
-  test(`project notes ${width} ${theme}`, async ({ page }, info) => {
-    test.setTimeout(1_800_000);
-    await page.setViewportSize({ width, height: 900 });
-    await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
-    const errors: string[] = [];
-    page.on('pageerror', error => errors.push(`${page.url()}: ${error.message}`));
-    const all = await slugs(page);
-    expect(all.length).toBeGreaterThan(0);
-    const summary: Record<string, unknown> = {};
-    for (const slug of all) {
-      await page.goto(`${prefix}/blog/projects/notes/${slug}/`);
-      // Open every disclosure so collapsed panels are measured too.
-      await page.evaluate(() => document.querySelectorAll('details').forEach(d => { (d as HTMLDetailsElement).open = true; }));
-      await page.waitForTimeout(400);
-      const layout = await spacing(page);
-      const contrast = (await new AxeBuilder({ page }).include('.repo-shell-main').withRules(['color-contrast']).analyze()).violations
-        .flatMap(v => v.nodes.map(n => `${n.target.join(' ')} :: ${n.any[0]?.message?.slice(0, 110)}`));
-      summary[slug] = { ...layout, contrast };
-      if (screenshots) await page.screenshot({ path: info.outputPath(`${slug}.png`), fullPage: true });
-      expect.soft(layout.overflow, `${slug}: horizontal overflow`).toBe(false);
-      expect.soft(layout.issues.filter(i => i.kind !== 'no-vertical-gap'), `${slug}: spacing`).toEqual([]);
-      expect.soft(contrast, `${slug}: contrast`).toEqual([]);
-    }
-    const report = JSON.stringify(summary, null, 2);
-    await writeFile(info.outputPath('project-audit.json'), report);
-    await info.attach('project-audit.json', { body: report, contentType: 'application/json' });
-    expect(errors).toEqual([]);
+  test('list: sorting, showing one kind and the row layout', async ({ page }) => {
+    await page.goto(blog(lang, 'projects/'));
+    const rows = page.locator('[data-find]:visible'), all = await rows.count();
+    await page.locator('[data-kind]').selectOption('fork');
+    const forks = await rows.count();
+    expect(forks).toBeGreaterThan(0);
+    expect(forks).toBeLessThan(all);
+    await page.locator('[data-kind]').selectOption('');
+    await page.locator('[data-sort]').selectOption('stars');
+    const stars = await page.locator('.cards').first().locator('li').evaluateAll(els => els.map(e => Number((e as HTMLElement).dataset.stars)));
+    expect(stars).toEqual([...stars].sort((a, b) => b - a));
+    await page.locator('[data-view=rows]').click();
+    await expect(page.locator('.card-pic:visible')).toHaveCount(0);
+    await expect(rows).toHaveCount(all);
   });
-}
+
+  test('globe: every project is on it, it turns, follows the search and its tiles lead to the pages', async ({ page }) => {
+    await page.goto(blog(lang, 'projects/'));
+    const tiles = page.locator('.globe-stage a'), stage = page.locator('.globe-stage');
+    await expect(tiles).toHaveCount(await page.locator('[data-find]').count());
+    const at = () => tiles.first().evaluate(a => a.parentElement!.style.transform);
+    const name = page.locator('.globe-name');
+    await expect(name).not.toBeEmpty();
+    await stage.scrollIntoViewIfNeeded();
+    const before = await at(), box = (await stage.boundingBox())!, y = Math.min(box.y + box.height / 2, page.viewportSize()!.height - 40);
+    await page.mouse.move(box.x + box.width * .3, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * .7, y, { steps: 8 });
+    await page.mouse.up();
+    expect(page.url(), 'dragging does not follow a link').toContain('/projects/');
+    await expect.poll(at).not.toBe(before);
+    await page.locator('#catalog-q').fill('marketwatch');
+    await expect(name).toHaveText('marketwatch');
+    await page.locator('.globe-stage .near a').focus();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/notes\/marketwatch\/$/);
+  });
+
+  // Four different kinds of project: a server, a contribution to someone else's library, a sensor, games.
+  for (const slug of ['uml-mcp', 'ipc-toolkit', 'hass-renpho', 'flashgames']) test(`project page ${slug}`, async ({ page, request }) => {
+    test.setTimeout(60_000);
+    await page.goto(blog(lang, `projects/notes/${slug}/`));
+    await checkPage(page);
+    await checkLanguages(page);
+    await checkAxe(page);
+    await expect(page.locator('.proj-btn')).toHaveAttribute('href', /^https:\/\/github\.com\//);
+    // Facts: state, age, commits, people, and languages that add up to about 100 %.
+    await expect(page.locator('.proj-card')).toContainText(/\d/);
+    // Diagrams are drawings in the page, visible without opening anything.
+    expect(await page.locator('details .uml, details .seq').count()).toBe(0);
+    for (const drawing of await page.locator('.uml svg').all()) expect((await drawing.boundingBox())!.width).toBeGreaterThan(200);
+    expect(await page.locator('.seq .seq-steps li').count()).toBeGreaterThan(4);
+    // The film, its poster and its captions exist, and nothing but the poster loads before play.
+    const film = page.locator('.proj-video video');
+    if (await film.count()) {
+      await expect(film).toHaveAttribute('preload', 'none');
+      for (const [selector, attribute] of [['.proj-video video', 'poster'], ['.proj-video source', 'src'], ['.proj-video track', 'src']]) {
+        const url = await page.locator(selector).getAttribute(attribute);
+        expect((await request.head(url!)).status(), url!).toBe(200);
+      }
+    }
+    // The page stays available as Markdown.
+    const notes = await page.locator('.proj-links a[type="text/markdown"]').getAttribute('href');
+    expect(await (await request.get(notes!)).text()).toMatch(/^# /);
+  });
+
+  test('private projects: explained with diagrams, without a link to code', async ({ page }) => {
+    await page.goto(blog(lang, 'projects/'));
+    const links = page.locator('section[aria-labelledby="private"] a');
+    const paths = await links.evaluateAll(all => all.map(a => (a as HTMLAnchorElement).pathname));
+    expect(paths).toHaveLength(4);
+    for (const path of paths) {
+      await page.goto(path);
+      await checkPage(page);
+      const main = page.locator('article.proj');
+      await expect(main.locator('h1')).toBeVisible();
+      for (const drawing of await main.locator('.uml svg').all()) expect((await drawing.boundingBox())!.width).toBeGreaterThan(200);
+      expect(await main.locator('.uml svg').count()).toBeGreaterThan(0);
+      await expect(main.locator('a[href*="github.com"]')).toHaveCount(0);
+    }
+    await checkAxe(page);
+  });
+
+  test('code walkthrough: choosing a note lights its lines', async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/marketwatch/'));
+    const walk = page.locator('[data-walk]').first(), notes = walk.locator('.walk-notes li');
+    for (const i of [2, 0]) {
+      const note = notes.nth(i), from = Number(await note.getAttribute('data-from')), to = Number(await note.getAttribute('data-to'));
+      await note.locator('button').click();
+      await expect(note).toHaveClass(/on/);
+      expect(await walk.locator('code > span').evaluateAll(lines => lines.map((l, k) => l.classList.contains('on') ? k + 1 : 0).filter(Boolean)))
+        .toEqual(Array.from({ length: to - from + 1 }, (_, k) => from + k));
+    }
+  });
+
+  test('contents list follows the reader', async ({ page }) => {
+    test.skip(page.viewportSize()!.width < 1100, 'the list is beside the text on wide screens only');
+    await page.goto(blog(lang, 'projects/notes/marketwatch/'));
+    const links = page.locator('.proj-toc a');
+    await links.nth(3).click();
+    await expect(links.nth(3)).toHaveAttribute('aria-current', 'true');
+  });
+
+  test('commands can be copied', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto(blog(lang, 'projects/notes/marketwatch/'));
+    const copy = page.locator('.proj .repo-copy').first(), label = await copy.innerText();
+    await copy.click();
+    await expect(copy).not.toHaveText(label);
+    expect((await page.evaluate(() => navigator.clipboard.readText())).length).toBeGreaterThan(5);
+  });
+});

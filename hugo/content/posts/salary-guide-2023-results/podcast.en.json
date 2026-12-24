@@ -1,68 +1,68 @@
 {
-  "title": "What a Canadian salary guide really says",
+  "title": "What fourteen thousand salaries look like",
   "lines": [
     {
       "speaker": "A",
-      "text": "If you work in tech in Canada, how does your pay compare to engineering, or to the same job in another city? Antoine went looking for an answer in a 2023 salary guide from a recruitment firm."
+      "text": "Quick quiz. According to one spreadsheet, the best-paid job in Canada belongs to a receptionist in Simcoe County. Seven hundred and thirteen thousand dollars a year."
     },
     {
       "speaker": "B",
-      "text": "Where did the data come from?"
+      "text": "I'm updating my résumé as we speak."
     },
     {
       "speaker": "A",
-      "text": "From a GitHub project called Salary, where the guide's text was already extracted. Nineteen thousand three hundred eighty-seven rows of salary ranges, across fifty-six named regions. Every cell was tagged by heading level, so he could rebuild the original tables."
+      "text": "Antoine Boucher had the opposite reaction. He went looking for the original table. It turned out to be a decimal point that had wandered off, and following it led him to a much better reading of the whole document."
     },
     {
       "speaker": "B",
-      "text": "And rebuilding them took some care?"
+      "text": "What was the document?"
     },
     {
       "speaker": "A",
-      "text": "It did. Most tables have entry, mid and senior columns, but finance and HR tables are organised by years of experience or by company size, and some industrial jobs are quoted per hour. Reading each table on its own terms is what makes the numbers comparable."
+      "text": "A recruitment firm's 2023 salary guide for Canada. It's a PDF full of tables, great for looking up one job, hard for comparing fifty-seven regions. His Salary project pulls those tables out so a computer can compare them."
     },
     {
       "speaker": "B",
-      "text": "So once it's read properly, what does the guide say?"
+      "text": "And tables in a PDF never behave."
     },
     {
       "speaker": "A",
-      "text": "Technology pays the most. The median mid-level figure is ninety-seven thousand two hundred dollars, about fifteen thousand above engineering. And across jobs, senior pay is about one point three times entry pay."
+      "text": "They don't. Most jobs have three columns: entry, mid and senior. But for finance bosses, the three columns are the size of the company. Same shape, completely different meaning. Once each number was stored with its column title, everything lined up."
     },
     {
       "speaker": "B",
-      "text": "What about cities?"
+      "text": "Like labelling the leftovers before they go in the freezer."
     },
     {
       "speaker": "A",
-      "text": "That's the interesting part. For the same developer or architect role, Montréal, Toronto, Vancouver and Calgary land within about ten percent of each other. The gap between cities is smaller than people often assume."
+      "text": "Exactly the same principle. That left fourteen thousand three hundred and five clean rows. Technology comes out on top, at about ninety-seven thousand dollars for a mid-level job."
     },
     {
       "speaker": "B",
-      "text": "And provinces?"
+      "text": "I'd have guessed that one. Anything less obvious?"
     },
     {
       "speaker": "A",
-      "text": "He's careful there. Each region lists its own set of jobs, so a provincial median compares different baskets of jobs rather than the same job. Alberta comes first, but that mostly reflects which roles are listed."
+      "text": "The steps are remarkably regular. For the typical job, senior pay is one point three times entry pay, and most jobs sit very close to that. The guide seems to use nearly the same ladder for everybody."
     },
     {
       "speaker": "B",
-      "text": "So these are quoted ranges, not actual paycheques."
+      "text": "What about cities? That's the question at every family dinner."
     },
     {
       "speaker": "A",
-      "text": "Right. They show what a recruitment firm quotes, which is still a useful map of the market."
+      "text": "Compare the same job, and the big cities are close. For developers and architects, Montréal, Toronto, Vancouver and Calgary are within about ten percent. The DevOps role is even quoted highest in Montréal. The wide gap is in support jobs, like the help desk."
     },
     {
       "speaker": "B",
-      "text": "The takeaway?"
+      "text": "So always ask, the same job as what?"
     },
     {
       "speaker": "A",
-      "text": "Compare the same job across places, and read each table the way it was built. The full write-up has the charts by job family, province and city."
+      "text": "That, and keep the title with the number. Remember these are advertised ranges, so a real paycheque can differ. The written article has the three charts, by job family, by province and by city."
     }
   ],
-  "audio_hash": "7a21a57d72ea1ec9",
-  "duration_seconds": 115,
-  "source_hash": "c4ffa6d1eca73da8"
+  "audio_hash": "e17f62900642bedf",
+  "duration_seconds": 128,
+  "source_hash": "bebd75cfd2896ab3"
 }

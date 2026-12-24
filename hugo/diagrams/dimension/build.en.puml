@@ -1,0 +1,10 @@
+left to right direction
+rectangle "Rust crates" as s
+rectangle "WebAssembly" as w
+rectangle "Repository demo site\nGitHub Pages" as b
+rectangle "JavaScript module\n(wasm2js)" as j
+rectangle "Demo on this page" as c
+s --> w
+w --> b
+w --> j
+j --> c

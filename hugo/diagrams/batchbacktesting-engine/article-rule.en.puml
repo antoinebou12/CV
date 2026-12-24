@@ -1,0 +1,10 @@
+state "Waiting\nno position" as out
+state "Long\nhopes the price rises" as up
+state "Short\nhopes the price falls" as down
+[*] --> out
+out --> up : 20-day EMA crosses\nabove the 80-day
+out --> down : 20-day EMA crosses\nbelow the 80-day
+up --> out : stop or target
+down --> out : stop or target
+up --> down : opposite cross
+down --> up : opposite cross

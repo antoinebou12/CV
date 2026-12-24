@@ -1,40 +1,60 @@
 {
-  "title": "Falling sand on the Switch",
+  "title": "Four pixels that always agree",
   "lines": [
     {
       "speaker": "A",
-      "text": "Remember those falling-sand games where you pour pixels and watch them pile up? Here's one running on a Nintendo Switch."
+      "text": "Two grains of sand want the same empty spot, at exactly the same instant. Who gets it?"
     },
     {
       "speaker": "B",
-      "text": "That's nxsand. It's a falling-sand simulation for the Switch, with a desktop target so it's easy to develop."
+      "text": "Whoever's faster?"
     },
     {
       "speaker": "A",
-      "text": "How does the sand actually work?"
+      "text": "On a graphics chip, nobody's faster. The pixels are computed at once, and they can't talk to each other. Both grains move in, and one vanishes. Or gets copied."
     },
     {
       "speaker": "B",
-      "text": "Every material lives in a grid of integers. Simulation passes update that grid, step by step, like a cellular automaton."
+      "text": "That's a problem for a game about sand."
     },
     {
       "speaker": "A",
-      "text": "And the picture on screen?"
+      "text": "nxsand is that game. Antoine made it for a Nintendo Switch that runs homebrew, with a version for computers. You paint sand, water, fire or lava with a finger and watch them react. Drop lava in water, and you get stone and smoke."
     },
     {
       "speaker": "B",
-      "text": "A separate rendering path turns those material identifiers into the image you see, using the GPU. It's mostly C plus plus."
+      "text": "So how do the grains stop fighting?"
     },
     {
       "speaker": "A",
-      "text": "So simulation and drawing are kept apart."
+      "text": "With an old idea called a Margolus automaton. Cut the world into little squares of two by two. A grain can only move inside its square. All four pixels do the same calculation, with the same random numbers, so they reach the same answer. Then each keeps its own quarter."
     },
     {
       "speaker": "B",
-      "text": "Yes, and that's what keeps it fast. The full write-up has more."
+      "text": "They agree without speaking. But then a grain is stuck in its square."
+    },
+    {
+      "speaker": "A",
+      "text": "Unless the squares move. Each step has four passes, and the borders shift every time. A grain at the edge of one square is in the middle of another a moment later."
+    },
+    {
+      "speaker": "B",
+      "text": "And nothing gets lost?"
+    },
+    {
+      "speaker": "A",
+      "text": "Moves are written as swaps, so moving never creates or destroys a grain. Only reactions change what it is."
+    },
+    {
+      "speaker": "B",
+      "text": "What about the battery?"
+    },
+    {
+      "speaker": "A",
+      "text": "On two of its settings, after thirty quiet frames, the world falls asleep until you paint again. The page follows one stroke of the thumb from the screen to the falling sand."
     }
   ],
-  "audio_hash": "cae58837f9227a6c",
-  "duration_seconds": 45,
-  "source_hash": "8713cd366f0b8f23"
+  "audio_hash": "8d1edeb1c2cd0864",
+  "duration_seconds": 96,
+  "source_hash": "1eb616ed42eceb71"
 }

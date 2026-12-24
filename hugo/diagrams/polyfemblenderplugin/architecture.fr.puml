@@ -1,0 +1,17 @@
+left to right direction
+package "Blender" {
+  component "Panneau et propriétés" as a
+  component "Opérateur d'export" as j
+  component "Opérateurs de calcul\net d’import" as r
+}
+folder "Dossier partagé\nmaillages, JSON, VTU" as f
+node "TetWild\nDocker" as t
+node "PolyFEM\nDocker" as p
+a --> j
+a --> r
+j --> t
+t --> f
+j --> f
+r --> p
+p <--> f
+f --> r

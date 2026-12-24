@@ -1,64 +1,45 @@
-# Expo Manger Santé 2023 — olives, kiosques et découvertes
+# Deux jours à vendre des olives à l'Expo Manger Santé 2023
 
-> Deux jours à l’expo alimentation santé — kiosque olives, notes fournisseurs, crédits photo, produits à racheter.
+> Deux jours derrière un kiosque d'olives au salon montréalais de l'alimentation santé, en mars 2023 : 300 $ de ventes et un nouveau déjeuner.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/posts/expo-manger-sante-2023/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/expo-manger-sante-2023/index.md
-- Publié: 2022-09-06
-- Mis à jour: 2026-05-22
-- Tags: Expo Manger Santé, Montreal, Conférences, Food, Photography
-- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)Deux jours à **Expo Manger Santé 2023** au **Palais des congrès** — un pied au **kiosque olives**, l’autre dans les allées avec un carnet et l’estomac vide. Photos événement : **OS7Media** (os7mediamatrix@gmail.com).
+- Publié: 2023-03-18
+- Mis à jour: 2026-12-24
+- Tags: Expo Manger Santé, Montreal, Conférences, Food
+- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-## Pourquoi y aller
 
-Les salons épuisent mais servent à **goûter le réel** : packaging en situation, pitches crédibles ou non, stands vides malgré le bruit. Je voulais la vue **vendeur** (kiosque) et **visiteur** (ce que je commanderais vraiment).
 
-![Sur le plancher — jour 1](https://antoineboucher.info/CV/blog/posts/expo-manger-sante-2023/images/antoine1.jpeg)
+En mars 2023, j'ai laissé le clavier à la maison et j'ai vendu des olives. L'Expo Manger Santé et Vivre Vert est le grand salon montréalais de l'alimentation santé et des produits écologiques. Il se tenait cette année-là du 17 au 19 mars au Palais des congrès, et j'y ai travaillé deux jours derrière un kiosque.
 
-![Jour 2 — entre deux affluences](https://antoineboucher.info/CV/blog/posts/expo-manger-sante-2023/images/antoine2.jpeg)
+## Derrière le kiosque
 
-## Économie du kiosque olives
+J'aimais déjà les olives, ce qui aide, parce que le travail consiste à en parler : leur goût riche et salé, et leurs bienfaits pour la santé. Le meilleur, c'étaient les histoires qui revenaient de l'autre côté de la table, racontées par des gens qui les aiment autant que moi.
 
-Environ **300 $** de ventes sur deux jours d’échantillons et de discussion.
+Au bout de deux jours, le total était de 300 $. Pas de quoi changer de carrière, mais une belle pause de mes conversations avec des ordinateurs.
 
-| Ce qui a marché | Ce qui a moins marché |
-|-----------------|------------------------|
-| Dégustation courte + histoire (origine, saumure) | Guerre des prix avec voisins bruyants |
-| Visiteurs jour 2 | Vente bulk sans sachets prêts |
-| « Essaie celui-ci si tu aimes X » | Script générique « snack santé » |
+## Les voisins
 
-Le chiffre est modeste ; l’intérêt = gens qui **s’arrêtent volontairement**.
+Mate Libre tenait le kiosque d'à côté, un coup de chance pour quelqu'un qui boit déjà du maté. Leur matéina a été ma plus belle découverte du salon.
 
-## À goûter
+Si vous ne connaissez pas le maté, c'est une infusion, comme le thé, faite avec les feuilles d'une plante d'Amérique du Sud, la yerba maté. Elle contient naturellement de la caféine, ce qui en fait une bonne voisine le deuxième jour.
 
-Laitues **Gen V** : croquantes après une journée de craquelins — la produce gagne encore dans une hall de produits transformés.
+J'ai aussi goûté à beaucoup de fruits et de légumes. Les laitues Gen V étaient assez croquantes pour qu'on s'en souvienne, ce qui est une drôle de chose à dire d'une laitue. Les produits BKind se démarquaient par leur qualité, avec des prix assortis.
 
-![Fruits et légumes — Gen V](https://antoineboucher.info/CV/blog/posts/expo-manger-sante-2023/images/genV.jpg)
+## Un nouveau déjeuner
 
-## Stands
+La découverte que je comptais garder, c'est le mélange à smoothie Wise, en vert et en rouge. Un matin pressé, quelque chose de rapide et de nourrissant, je n'en demande pas plus à un déjeuner.
 
-**BKind** — beau stand, prix premium, pas mon panier ce jour-là ; photo pour la mise en scène.
+Pour qui n'habite pas au Québec, voici à quoi correspondent ces noms.
 
-![Produits BKind](https://antoineboucher.info/CV/blog/posts/expo-manger-sante-2023/images/bkind-products.jpg)
+| Nom | Ce qu'on y fait |
+| --- | --- |
+| Mate Libre | Des boissons pétillantes à base de yerba maté, de Montréal |
+| Gen V | Des laitues et d'autres légumes de serre. La marque avait [deux semaines](https://canadiangrocer.com/produce-brands-mirabel-and-vog-unite-under-new-name-gen-v) au moment du salon |
+| BKind | Des soins véganes pour la peau et le corps, aussi de Montréal |
+| Wise | Des mélanges de fruits lyophilisés pour smoothies, faits au Québec |
 
-**Mate Libre** voisin : meilleure partie de la rangée ; ligne **matéina** = trouvaille partagée aux amis.
+Je referais volontiers une édition, d'un côté ou de l'autre de la table.
 
-![Kiosque Mate Libre](https://antoineboucher.info/CV/blog/posts/expo-manger-sante-2023/images/matelibre.jpeg)
-
-**Wise** (vert / rouge) pour matins pressés — liquide, mixer, partir.
-
-![Mélanges Wise](https://antoineboucher.info/CV/blog/posts/expo-manger-sante-2023/images/wise-smoothies.jpg)
-
-## Crédits photo
-
-Photos de hall **OS7Media** — demander avant usage commercial. Mes photos kiosque = les miennes.
-
-## Après coup
-
-Entre salon pro et dégustation géante. Content d’y être allé — prochaine fois : meilleur stock kiosque et plus d’eau.
-
-## Articles liés
-
-- [Snowflake Data-for-Breakfast](https://antoineboucher.info/CV/blog/fr/posts/snowflake-data-for-breakfast/)
-- [Support à planches — CAO au contreplaqué](https://antoineboucher.info/CV/blog/fr/posts/skate-rack-cad-to-object/)

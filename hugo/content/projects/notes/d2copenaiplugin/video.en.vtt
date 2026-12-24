@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 8408e885a3bdbfec
+
+00:00:00.500 --> 00:00:03.400
+Gives ChatGPT a way to show diagrams
+
+00:00:04.670 --> 00:00:10.558
+ChatGPT can write diagram code for you, but then you have to find the right website and paste it in to see anything.
+
+00:00:10.878 --> 00:00:15.447
+This plugin service takes the code directly and answers with a link to the drawing.
+
+00:00:16.717 --> 00:00:22.777
+ChatGPT sends the code to a small Python service, along with the name of the diagram language.
+
+00:00:23.097 --> 00:00:28.199
+The service picks the route, and PlantUML, Mermaid or Kroki does the drawing.
+
+00:00:29.469 --> 00:00:34.157
+Ask for a sequence diagram and receive the picture, with a playground link to adjust it.
+
+00:00:34.477 --> 00:00:39.128
+Open a Mermaid diagram in its live editor, with your code already filled in.
+
+00:00:39.448 --> 00:00:42.044
+Run the service on your machine and call it from your own script.
+
+00:00:43.314 --> 00:00:50.482
+It was built around the ChatGPT plugin format, and shows its age there. The diagram service itself stands on its own.

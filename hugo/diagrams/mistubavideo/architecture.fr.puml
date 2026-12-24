@@ -1,0 +1,16 @@
+left to right direction
+component "Lecteur de manifeste" as m
+component "Lecteur USD" as u
+component "Lecteurs en greffons" as p
+interface "Interface Source" as s
+component "Construction de la scène\nposes et matériaux" as sc
+component "Mitsuba 3 ou Blender" as r
+file "Images PNG" as f
+file "MP4 ou GIF\nFFmpeg" as v
+m --> s
+u --> s
+p --> s
+s --> sc
+sc --> r
+r --> f
+f --> v

@@ -1,120 +1,117 @@
-# HDR-10bpp-Display-Test: Packing ten-bit channels for a Cairo surface
+# HDR-10bpp-Display-Test: check that your screen shows ten bits
 
-> This display experiment loads image data into a GTK drawing area through Cairo. Viewer3.py makes the pixel representation explicit: channel samples are…
+> Python scripts that draw a ten-bit gray gradient on a Linux X server, to see by eye whether an HDR monitor really receives more than 256 levels.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/hdr-10bpp-display-test/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/hdr-10bpp-display-test/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/HDR-10bpp-Display-Test
-- Inspected revision: 9c72e072cdcae0c7d922f502049b6a155fa2daed
+- Created: 2018-06-07. Last activity: 2024-03-02
+- Commits: 18. Stars: 13. License: -
+- Languages: Python 98%, Shell 2%
 
-## Summary
 
-This display experiment loads image data into a GTK drawing area through Cairo. Viewer3.py makes the pixel representation explicit: channel samples are masked and packed into a uint32 buffer before creating an RGB30 surface.
 
-**Why it exists:** 10-bit HDR pipeline testing color banding and luminance curves on Linux display servers.
+## A staircase or a slope
 
-**Best fit:** Calibration and verification of 4K 10-bit HDR displays on Linux workstations.
+A screen with 8 bits per channel has 256 levels of gray. Stretch a smooth gradient from black to white across a wide window and you may see bands, like the steps of a staircase. With 10 bits there are 1024 levels, four times as many, and the steps become hard to see.
 
-## Use cases
+Buying an HDR monitor does not mean your computer sends it those levels. The application, the graphics server, the driver, the cable and the screen all have to agree. This small test is for someone setting up Linux with such a monitor who wants to know whether they do.
 
-Linux scripts to check that an HDR display really shows 10 bits per channel under an X server at depth 30.
+The repository ships two gradients, 1280 pixels wide: one file with 8 bits per channel and one with 16 bits holding values from 0 to 1022. On the first, a level stays for about five pixels. On the second, it changes almost at every pixel.
 
-- **Start X at depth 30** (Display tester, X server (Xorg)): Xdepth.sh runs startx -- -depth 30 and prints the depth from xwininfo, falling back to depth 24; xorg.conf sets DefaultDepth 30.
-- **Show a 10-bit gray gradient** (Display tester, HDR10 monitor): Viewer.py packs the RGB channels of images/gray_gradient_10.tiff into a cairo FORMAT_RGB30 surface and draws it in a GTK 3 window.
-- **Compare 8-bit and 10-bit** (Display tester, HDR10 monitor): The images/ folder holds gray_gradient_8.tiff next to gray_gradient_10.tiff, so the same gradient can be viewed at both depths to compare banding by eye.
-- **Play a video at 10 bpc** (Display tester, HDR10 monitor): Viewer3.py adds a Typer CLI with --image-path and --video-path; videos are read frame by frame with imageio's ffmpeg reader in a thread at 30 fps.
+## Squeezing three colours into one number
 
-### Scenario: Checking a new HDR10 monitor on Ubuntu
+At 10 bits, red, green and blue need 30 bits together. Cairo, the drawing library, has a pixel format for that called `RGB30`: one 32-bit number per pixel, with 2 bits unused.
 
-1. Stop the display manager: sudo systemctl stop lightdm || sudo systemctl stop gdm, then sudo pkill Xorg.
-2. Start X with startx -- -depth 30 (or run Xdepth.sh).
-3. Confirm with xwininfo -root | grep Depth that the root window reports depth 30.
-4. Run python3 Viewer.py to open images/gray_gradient_10.tiff in the viewer window.
-5. Look for banding in the gradient; smooth steps mean the 10-bit path works end to end.
+| Bits | 31-30 | 29-20 | 19-10 | 9-0 |
+| --- | --- | --- | --- | --- |
+| Content | unused | red | green | blue |
 
-## Languages (GitHub Linguist bytes)
+Think of three three-digit numbers written side by side as one nine-digit number. To put red on the left you move it up 20 places, green moves 10, and blue stays put.
 
-| Language | % |
-| --- | ---: |
-| Python | 98.43 |
-| Shell | 1.57 |
+[Viewer.py](https://github.com/antoinebou12/HDR-10bpp-Display-Test/blob/9c72e072cdcae0c7d922f502049b6a155fa2daed/Viewer.py#L85-L102)
 
-## Getting started (repository commands, not run here)
+```python
+def _draw_on(self, widget, ctx):
+    """ Draw the image using cairo"""
+    if self._image.ndim > 2: 
+        h, w, d = self._image.shape
+    else:
+         h, w = self._image.shape
 
-### README.md · Prerequisites
+    img = np.zeros((h, w), dtype=np.uint32)
 
-```bash
-sudo apt-get install xserver-xorg python3 python3-gi python3-gi-cairo gir1.2-gtk-3.0 imagej
+    img[:, :] = ((self._image[:, :, 0] & self._mask).astype(np.uint32) << (2 * self._depth)) + \
+                ((self._image[:, :, 1] & self._mask).astype(np.uint32) << self._depth) + \
+                (self._image[:, :, 2] & self._mask)
+
+    surface = cairo.ImageSurface.create_for_data(img, CAIRO_FORMAT.get(self._depth), w, h)
+
+    ctx.set_source_surface(surface, 0, 0)
+    ctx.paint()
 ```
 
-### README.md · Installing
+- Lines 3-6: Reads the image size, whether or not it has a colour channel dimension.
+- Lines 8: An empty canvas of 32-bit integers, one per pixel.
+- Lines 11: Red is masked to 10 bits, widened to 32 bits, then shifted 20 places. Widening first matters: a 16-bit number has no room up there.
+- Lines 12-13: Green shifts 10 places, blue stays in place, and the three are added.
+- Lines 15: Hands the same memory to Cairo as a surface, without converting it.
+- Lines 17-18: Paints it into the window.
 
-```bash
-pip3 install imageio
+## The path of a pixel
+
+*Diagram: The scripts control the top four boxes. The last step depends on your system, which is what the test is meant to probe.*
+
+**Running the test**
+
+```text
+actors: You | X server | Viewer.py | Monitor
+You -> X server: Restart it at depth 30
+You -> Viewer.py: `python3 Viewer.py`
+Viewer.py -> Viewer.py: Reads the gradient, packs the pixels
+Viewer.py -> X server: Paints an RGB30 surface
+X server -> Monitor: Sends the picture
+Monitor --> You: Smooth ramp, or bands
 ```
 
-### README.md · Running the test
+## What works and what I would not trust
+
+`Viewer.py` shows the 10-bit gradient. It hides the mouse pointer and opens a 1280 by 720 window.
+
+`Viewer3.py` adds `--image-path` and `--video-path`, but two things are off. It drops the widening step shown above, so with 16-bit data NumPy keeps the shift inside 16 bits: red disappears and green is cut short. And video frames are usually 8-bit, which the 10-bit drawing does not rescale.
+
+The 8-bit file is there for comparison, but no option selects 8 bits, and current NumPy refuses the 10-bit mask on 8-bit data. To compare, open it in another viewer.
+
+This is also a test of precision, not of HDR as a whole. Brightness curves, colour space metadata and calibration are outside what these scripts touch. And your eyes are the measuring instrument.
+
+## Run it
+
+The configuration file says it was tested on Ubuntu 18.04 with an HDR10 monitor. You need an X server (not Wayland), GTK 3, Python 3 with PyGObject, Cairo, NumPy and imageio.
 
 ```bash
-git clone https://github.com/yourusername/HDR-10bpp-Display-Test.git
-```
-
-### README.md · Running the test
-
-```bash
+git clone https://github.com/antoinebou12/HDR-10bpp-Display-Test
 cd HDR-10bpp-Display-Test
+sudo systemctl stop gdm    # or lightdm
+startx -- -depth 30
+xwininfo -root | grep Depth
+python3 Viewer.py
 ```
 
-### README.md · Running the test
+The steps follow the README; I did not run them for this page. `Xdepth.sh` tries depth 30 and falls back to 24. `xorg.conf` shows the `Screen` section that makes depth 30 the default.
 
-```bash
-sudo systemctl stop lightdm || sudo systemctl stop gdm
-sudo pkill Xorg
-```
+## Access it needs
 
+| It needs | Why | Be careful |
+| --- | --- | --- |
+| `sudo` | Stopping the display manager, restarting X | It closes your desktop session. Save your work first |
+| A change in `/etc/X11` (optional) | Making depth 30 permanent | A wrong `xorg.conf` can leave you without a graphical login. Keep the old one |
+| Local image files | The gradients | No network, no account |
 
-## Features and components
-
-- **Pixels and drawing** — imageio reads the source array. _draw_on allocates a packed buffer and shifts each channel according to the selected depth, then passes it to cairo.ImageSurface.create_for_data. The GTK draw callback paints that surface.
-- **Video path** — A worker reads video frames and updates the current image at a requested cadence. Drawing also manually processes pending GTK events. This older approach deserves particular attention to UI-thread ownership when maintained.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- Image or video input → imageio array
-- imageio array → Channel masking and packing
-- Channel masking and packing → Cairo RGB30 surface
-- Cairo RGB30 surface → GTK drawing area
-
-```mermaid
-flowchart LR
-  n0["Image or video input"]
-  n1["imageio array"]
-  n2["Channel masking and packing"]
-  n3["Cairo RGB30 surface"]
-  n4["GTK drawing area"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
-```
-
-**One path through the code:** Inspect _draw_on to see exactly where bit depth affects shifts and surface selection. Ten-bit storage concerns numeric precision; HDR transfer functions, metadata and display calibration require additional work outside this packing step.
-
-## Constraints and checks
-
-The lookup mentions twelve-bit input but has no matching twelve-bit Cairo format. This code does not demonstrate a complete HDR display pipeline.
-
-## Files to read
-
-- [Viewer3.py](https://github.com/antoinebou12/HDR-10bpp-Display-Test/blob/master/Viewer3.py)
-- [Xdepth.sh](https://github.com/antoinebou12/HDR-10bpp-Display-Test/blob/master/Xdepth.sh)
-- [xorg.conf](https://github.com/antoinebou12/HDR-10bpp-Display-Test/blob/master/xorg.conf)
+The scripts themselves run as your normal user.
 
 

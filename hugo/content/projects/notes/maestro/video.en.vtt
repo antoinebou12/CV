@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 4fd8c2184c6fdbba
+
+00:00:00.500 --> 00:00:02.518
+From a page of sheet music to sound
+
+00:00:03.788 --> 00:00:08.635
+You find an old score in a drawer, and you would love to hear it, but nobody at home can play it.
+
+00:00:08.955 --> 00:00:14.012
+Maestro reads a scanned page and returns a MIDI file, which music software can play.
+
+00:00:15.282 --> 00:00:18.265
+You drop a picture or a PDF and choose the tempo.
+
+00:00:18.585 --> 00:00:24.394
+Audiveris reads the symbols, then music21 turns them into notes with a length and a speed.
+
+00:00:25.664 --> 00:00:27.898
+Listen to a printed page before you learn it.
+
+00:00:28.218 --> 00:00:31.201
+Open the result in your music software and correct it there.
+
+00:00:31.521 --> 00:00:34.723
+See how it checks what a file really is before trusting it.
+
+00:00:35.993 --> 00:00:42.491
+Maestro is a final-year team project at ÉTS. My fork works on the containers and the tests, not on the piano.

@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 5e37661727f913ad
+
+00:00:00.500 --> 00:00:02.547
+Your cloud files, inside Blender
+
+00:00:03.817 --> 00:00:11.201
+The model you need is in cloud storage, Blender is already open, and between them sit a web page and a very full downloads folder.
+
+00:00:11.521 --> 00:00:15.989
+Bloc puts your storage in a side panel, so you can fetch the file from where you are working.
+
+00:00:17.259 --> 00:00:23.837
+From the panel, the add-on connects to your MinIO or Amazon S3 storage and shows its files as folders.
+
+00:00:24.157 --> 00:00:27.326
+Choose a mesh, and it is downloaded and placed in your scene.
+
+00:00:28.596 --> 00:00:31.654
+Type part of a name and the list shrinks to what matches.
+
+00:00:31.974 --> 00:00:34.887
+Save your Blender file, then upload it with one button.
+
+00:00:35.207 --> 00:00:41.008
+Bring in common formats such as STL and OBJ without a detour through your folders.
+
+00:00:42.278 --> 00:00:48.769
+This is a fork of an existing add-on. It uploads the Blender file alone, so pack your textures into it first.

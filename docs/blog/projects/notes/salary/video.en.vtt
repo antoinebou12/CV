@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script a7cd749e921e75c8
+
+00:00:00.500 --> 00:00:02.070
+What jobs pay across Canada
+
+00:00:03.340 --> 00:00:08.048
+You want to know what your job pays in another province, and the answer is buried in a PDF guide.
+
+00:00:08.368 --> 00:00:14.388
+Salary, a data project from the AlgoÉTS club, pulls those tables out so you can put them side by side.
+
+00:00:15.658 --> 00:00:20.869
+Python scripts read the salary guides line by line, keeping track of the province and the region.
+
+00:00:21.189 --> 00:00:27.446
+The result becomes data tables, which notebooks compare and a small API can hand to other programs.
+
+00:00:28.716 --> 00:00:32.707
+Take cloud architect and rank the regions of Québec by mid-level pay.
+
+00:00:33.027 --> 00:00:37.128
+Follow the federal wage tables from 2012 to 2022.
+
+00:00:37.448 --> 00:00:41.131
+Find the jobs whose pay changes most from one region to the next.
+
+00:00:42.401 --> 00:00:48.366
+These figures come from published guides, so use them as a landmark. No table knows what is in your next offer.

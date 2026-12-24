@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 7e3ed9ccc52b348a
+
+00:00:00.500 --> 00:00:02.875
+Physics simulation without leaving Blender
+
+00:00:04.145 --> 00:00:09.471
+A soft block meets a metal plate in your Blender scene, and you want to know how the block really deforms.
+
+00:00:09.791 --> 00:00:15.853
+This add-on passes the scene to PolyFEM, a physics solver, and brings the result back as an animation.
+
+00:00:17.123 --> 00:00:23.192
+In a Blender panel, you give the objects their materials and contact settings, and the add-on writes the setup file.
+
+00:00:23.512 --> 00:00:28.045
+PolyFEM computes in the background, then each time step comes back into Blender.
+
+00:00:29.315 --> 00:00:33.998
+Choose steel or aluminum from a list instead of hunting for stiffness values.
+
+00:00:34.319 --> 00:00:37.504
+Let Docker fetch the solver, so you have nothing to compile.
+
+00:00:37.824 --> 00:00:41.345
+Play the result on the Blender timeline, right where you built the scene.
+
+00:00:42.615 --> 00:00:49.354
+It was written for a lab at ÉTS and it is still experimental. Expect a research tool, with a research tool's manners.

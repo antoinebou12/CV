@@ -1,82 +1,113 @@
-# FlashGames : Une page statique autour d’un lecteur Flash
+# FlashGames : mes jeux faits à 12 ans, de nouveau jouables
 
-> FlashGames conserve de petits jeux Flash dans une collection web. La page choisit un SWF et héberge Ruffle. Le fichier du jeu et l’interface HTML qui…
+> Trois petits jeux Flash que j'ai faits vers 12 ans, ramenés à la vie dans les navigateurs d'aujourd'hui avec l'émulateur Ruffle. Aucun plugiciel requis.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/flashgames/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/flashgames/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/FlashGames
-- Licence: MIT
-- Révision inspectée: 7ee14ee2c3029c3b797d22f7594d04c4c900441c
+- Créé: 2023-10-14. Dernière activité: 2025-04-10
+- Commits : 21. Étoiles : 2. Licence : MIT
+- Langages : HTML 100%
 
-## Résumé
 
-FlashGames conserve de petits jeux Flash dans une collection web. La page choisit un SWF et héberge Ruffle. Le fichier du jeu et l’interface HTML qui l’entoure restent deux éléments distincts.
 
-**Pourquoi il existe:** Archive de préservation de jeux ActionScript/Flash des années 2010.
+## Une boîte de vieux dessins, sauf qu'ils bougent
 
-**Cas d’usage:** Préservation numérique de créations historiques.
+Certaines personnes retrouvent leurs dessins d'enfance dans une boîte. Moi, j'ai retrouvé des jeux. Je les ai faits vers 12 ans, en 2010, pour une activité parascolaire, à l'époque où le web débordait de petits jeux Flash.
 
-## Cas d’utilisation
+Puis Flash Player a été abandonné à la fin de 2020, et les navigateurs ont cessé de lire ces fichiers. Cette page les remet à l'écran. Le README la dédie à mon moi de 12 ans.
 
-Une page web qui fait rejouer trois jeux Flash de 2010 grâce à l’émulateur Ruffle, sans aucun plugiciel.
+## À vous de jouer
 
-- **Choisir un jeu dans la liste** (Joueur): La liste déroulante #swfSelector d’index.html propose Tag, Ricochet Kill et Ballon, chacun avec une courte description.
-- **Jouer à un SWF en ligne** (Joueur, Émulateur Ruffle): loadSWF() crée un lecteur Ruffle avec RufflePlayer.newest() et charge tag.swf, ricochet kill.swf ou jeux.swf dans #swfContainer.
-- **Ouvrir un jeu par l’URL** (Joueur): updateHash() inscrit la clé du jeu dans le fragment d’URL ; les écouteurs load et hashchange rechargent ce jeu, donc un lien #tag l’ouvre directement.
-- **Lancer la collection en local** (Joueur, Émulateur Ruffle): Le README indique de cloner le dépôt et d’ouvrir index.html ; Ruffle vient d’unpkg, donc une connexion réseau reste nécessaire.
+La [collection](https://antoinebou12.github.io/FlashGames/) compte trois jeux :
 
-### Scénario : Rejouer Ricochet Kill depuis un lien partagé
+| Jeu | Ce qu'on fait | Commandes |
+| --- | --- | --- |
+| [Tag](https://antoinebou12.github.io/FlashGames/#tag) | Poursuivre sans se faire toucher | Flèches et barre d'espace |
+| [Ricochet Kill](https://antoinebou12.github.io/FlashGames/#ricochet_kill) | Faire rebondir les tirs sur les murs jusqu'aux cibles | Souris |
+| [Ballon](https://antoinebou12.github.io/FlashGames/#ballon) | Réagir à temps avec les ballons | Flèches |
 
-1. Ouvrir https://antoinebou12.github.io/FlashGames/ (ou index.html depuis un clone).
-2. La page charge le premier jeu, Tag, puisqu’aucun fragment n’est défini.
-3. Choisir Ricochet Kill dans la liste Select a Game ; l’URL devient #ricochet_kill.
-4. Ruffle charge ricochet kill.swf dans la zone de jeu noire et la barre de description se met à jour.
-5. Jouer à la souris, puis copier l’URL pour envoyer quelqu’un directement au même jeu.
+Deux des fichiers portent encore leur acte de naissance : ils disent avoir été faits avec Adobe Flash Professional CS5 en novembre 2010.
 
-## Langages (octets GitHub Linguist)
+## Comment un vieux fichier fonctionne aujourd'hui
 
-| Langage | % |
-| --- | ---: |
-| HTML | 100 |
+Un fichier `.swf` est un paquet fermé : dessins, sons et code ActionScript. [Ruffle](https://ruffle.rs/) est un émulateur Flash Player écrit par d'autres en Rust et compilé pour le navigateur. Il ouvre le paquet et le joue : je n'ai donc eu aucun jeu à réécrire.
 
-## Fonctions et composants
+**Ouvrir un jeu à partir d'un lien**
 
-- **Sélection et lecteur** — index.html inclut le script Ruffle, un sélecteur et un conteneur de lecture. La sélection modifie l’état de la page avant de charger le SWF choisi. Les styles et icônes viennent de CDN, sans compilation frontend locale.
-- **Fichiers de jeux conservés** — Le dépôt conserve les SWF à côté de la page. Ruffle fournit la couche d’exécution compatible avec le navigateur; la page ne réécrit pas les jeux en source JavaScript.
-
-## Architecture
-
-Composants et connexions vérifiés dans le dépôt.
-
-- Sélecteur de jeu → État de la page
-- État de la page → Lecteur Ruffle
-- SWF choisi → Lecteur Ruffle
-
-```mermaid
-flowchart LR
-  n0["Sélecteur de jeu"]
-  n1["État de la page"]
-  n2["Lecteur Ruffle"]
-  n3["SWF choisi"]
-  n0 --> n1
-  n1 --> n2
-  n3 --> n2
+```text
+actors: Vous | Page | Ruffle | Fichier du jeu
+Vous -> Page: Ouvre un lien qui finit par `#tag`
+Page -> Ruffle: Crée un lecteur
+Page -> Ruffle: Lui donne l'adresse du jeu
+Ruffle -> Fichier du jeu: Télécharge le `.swf`
+Fichier du jeu --> Ruffle: Dessins, sons, code
+Ruffle --> Vous: Le jeu, comme en 2010
 ```
 
-**Un parcours dans le code:** Suivez updateHash depuis le sélecteur vers le lecteur. Cette distinction aide au diagnostic: un problème de sélection relève de la page, tandis qu’un comportement de jeu non pris en charge peut relever du lecteur.
+*Schéma : Une page web, un lecteur emprunté et trois vieux fichiers.*
 
-## Limites et points à vérifier
+## Les quelques lignes qui le font
 
-La compatibilité doit être vérifiée jeu par jeu. Les scripts externes influencent aussi la disponibilité, même si la page est statique.
+Tout le site tient dans un seul fichier HTML. Voici la partie qui démarre un jeu.
 
-## Fichiers à lire
+[index.html](https://github.com/antoinebou12/FlashGames/blob/7ee14ee2c3029c3b797d22f7594d04c4c900441c/index.html#L154-L183)
 
-- [index.html](https://github.com/antoinebou12/FlashGames/blob/main/index.html)
-- [README.md](https://github.com/antoinebou12/FlashGames/blob/main/README.md)
+```javascript
+const container = document.getElementById("swfContainer");
+container.innerHTML = ''; // Clear the container
+
+// Create a new Ruffle player
+const ruffle = window.RufflePlayer.newest();
+const player = ruffle.createPlayer();
+
+// Set player attributes - larger game size
+player.style.width = "100%";
+player.style.height = "800px";
+
+container.appendChild(player);
+
+// Add event listeners for player
+player.addEventListener("loadeddata", () => {
+    hideLoading();
+});
+
+player.addEventListener("error", (e) => {
+    hideLoading();
+    alert("Error loading game: " + e.detail.error);
+});
+
+// Load the SWF file
+player.load({
+    url: gameData.url,
+    allowScriptAccess: true,
+    quality: "high",
+    wmode: "direct"
+});
+```
+
+- Lignes 1-2 : Vider le cadre, pour arrêter le jeu précédent.
+- Lignes 4-6 : Demander à Ruffle son lecteur le plus récent.
+- Lignes 8-12 : Lui faire prendre toute la largeur et le placer dans la page.
+- Lignes 14-22 : Cacher le cercle de chargement quand c'est prêt, ou montrer l'erreur.
+- Lignes 24-30 : Donner l'adresse du fichier et le laisser jouer.
+
+Le `#tag` à la fin de l'adresse permet à la page de retenir le jeu voulu : on peut envoyer un ami directement dessus.
+
+## Le lancer chez vous
+
+```bash
+git clone https://github.com/antoinebou12/FlashGames.git
+cd FlashGames
+```
+
+Ouvrez `index.html`. Il faut quand même Internet : la page charge Ruffle depuis un serveur de paquets public et les jeux depuis le site publié.
+
+Aucun compte ni aucune donnée ne sont demandés. Une chose à savoir si vous réutilisez le code : il laisse les fichiers de jeu parler à la page (`allowScriptAccess`) et prend la version de Ruffle la plus récente. C'est correct pour mes trois jeux, pas pour les fichiers d'inconnus.
 
 

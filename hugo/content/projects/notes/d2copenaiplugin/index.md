@@ -1,10 +1,129 @@
 ---
-title: "D2COpenAIPlugin: Routing text to diagram backends"
+title: "D2COpenAIPlugin: diagram links for ChatGPT"
 date: 2026-10-23T12:00:00-04:00
-description: "D2COpenAIPlugin is a FastAPI diagram service with a plugin manifest and an OpenAPI surface. Its implementation selects among PlantUML, Mermaid and Kroki…"
+lastmod: 2026-12-23
+description: "A small web service that turns PlantUML, Mermaid, D2 or Kroki source into diagram links for a Custom GPT or a ChatGPT app."
 translationKey: repository-note-d2copenaiplugin
 repository_note: "D2COpenAIPlugin"
+docs: true
 mermaid: true
+aliases:
+  - /projects/d2copenaiplugin/
 ---
 
-{{< repository-note >}}
+## Why it exists
+
+ChatGPT can write diagram code, but it cannot turn it into a picture on its own. This service, called Diagram2Code, takes the code and gives back three things: a link to the image, the source, and a link to an editor where you can keep working.
+
+It began in 2023 as a plugin for ChatGPT's plugin store. That way of installing is gone, so it now serves two newer ones: Actions in a Custom GPT, and apps that speak the Model Context Protocol (MCP). The old plugin manifest and URLs still answer.
+
+![ChatGPT answer from the plugin: a sequence diagram, then its steps written out as a numbered list](images/chat.webp "The plugin at work in ChatGPT, during local tests.")
+
+## What you can do with it
+
+- Give an existing Custom GPT a way to draw, by importing one schema file. The repository's GPT is the [UML diagram creation expert](https://chatgpt.com/g/g-B1Bfoq5qh-uml-diagram-creation-expert).
+- Connect an MCP client to `/mcp/` and call the single `generate_diagram` tool.
+- Call the HTTP API from your own script.
+
+The fields are the same in all three cases:
+
+| Field | Meaning |
+| --- | --- |
+| `lang` | `plantuml`, `mermaid`, `d2`, `graphviz` or another Kroki language. `mermaidjs`, `d2lang` and `terrastruct` also work |
+| `type` | The kind of diagram, such as `class` or `sequence` |
+| `code` | The source, up to 100,000 characters |
+| `theme` | Optional |
+
+## From a chat to a link
+
+{{< sequence title="A Custom GPT asks for a diagram" >}}
+actors: You | ChatGPT | Diagram2Code | uml-mcp
+You -> ChatGPT: "Draw the login flow"
+ChatGPT -> ChatGPT: Writes PlantUML
+ChatGPT -> Diagram2Code: `POST /generate_diagram`
+Diagram2Code -> Diagram2Code: Validates the fields
+Diagram2Code -> uml-mcp: `generate_uml` over MCP, SVG
+uml-mcp --> Diagram2Code: Image and editor links
+Diagram2Code --> ChatGPT: `url`, `content`, `playground`
+ChatGPT --> You: The picture and a link to edit it
+{{< /sequence >}}
+
+## One function behind two doors
+
+{{< diagram "architecture" "Both entry points end in the same function, so they cannot drift apart." >}}
+
+Think of a shop with a front door and a side door that lead to the same counter. The HTTP route and the MCP tool both call `render_diagram`. Since the 2.0 version, that function hands the work to [uml-mcp](https://github.com/antoinebou12/uml-mcp), Antoine's diagram server, unless you set `UML_MCP_URL` to an empty string. Then it uses the older adapters: the public PlantUML server, mermaid.ink or Kroki.
+
+{{< diagram "errors" "A bad request gets a 422, a failed renderer a 502." >}}
+
+## Speaking MCP as a client
+
+The service is an MCP server for ChatGPT and, at the same time, an MCP client of uml-mcp. This function is the whole bridge between the two contracts.
+
+{{< walk lang="python" file="uml_backend.py" url="https://github.com/antoinebou12/D2COpenAIPlugin/blob/1cc81d3c75af3a841439ed6ad0b79181fa25e757/uml_backend.py#L18-L43" >}}
+async def generate_with_uml_mcp(lang: str, diagram_type: str, code: str, theme: str) -> dict:
+    # UML-MCP uses PlantUML type keys and language keys for other renderers.
+    kind = diagram_type if lang == "plantuml" else lang
+    arguments = {"diagram_type": kind, "code": code, "output_format": "svg"}
+    if theme:
+        arguments["theme"] = theme
+    with anyio.fail_after(30):
+        async with streamable_http_client(backend_url()) as (read, write):
+            async with ClientSession(read, write) as session:
+                await session.initialize()
+                result = await session.call_tool("generate_uml", arguments)
+    if result.is_error:
+        raise ValueError("UML-MCP rejected diagram generation")
+    payload = result.structured_content
+    if not payload:
+        for block in result.content:
+            if block.type == "text":
+                try:
+                    payload = json.loads(block.text)
+                except (ValueError, TypeError):
+                    continue
+                if isinstance(payload, dict):
+                    break
+    if not isinstance(payload, dict) or payload.get("error") or not payload.get("url"):
+        raise ValueError("UML-MCP returned no diagram URL")
+    return {"url": payload["url"], "content": code, "playground": payload.get("playground") or ""}
+===
+2-3 | The two projects name diagrams differently. For PlantUML the useful key is the `type`; for everything else it is the language.
+4-6 | The request uml-mcp understands, always asking for SVG.
+7-11 | Opens a fresh MCP session for each request and calls one tool. The whole exchange has 30 seconds.
+12-13 | A refusal becomes an error, which the caller turns into a 502.
+14-23 | Prefers the structured answer; older servers may only send JSON as text.
+24-26 | Checks that there is a link, then returns the same three fields as before, with your own source as `content`.
+{{< /walk >}}
+
+## Run it and host it
+
+You need Python 3.12 or newer. These commands are the README's; I did not run them for this page.
+
+```bash
+uv venv --python 3.14
+uv pip install -r requirements-dev.txt
+uvicorn app:app --host 127.0.0.1 --port 5003
+```
+
+The API documentation is served at the root, and `/health` says which backend is in use. A production copy runs on Vercel at [openai-uml-plugin.vercel.app](https://openai-uml-plugin.vercel.app); `vercel.json` sends every path to `app.py`. On another domain, set `PUBLIC_BASE_URL` to your HTTPS address: it fills the schema's server address and the list of host names the MCP endpoint accepts.
+
+For a Custom GPT, import `/openapi.json` in the Actions settings and choose no authentication. The schema is generated from the running code, so it matches the request model.
+
+## What it needs, and what to watch
+
+| It uses | For | What to know |
+| --- | --- | --- |
+| Outbound HTTPS | The renderers | Your source goes to uml-mcp, or to PlantUML, mermaid.ink or Kroki in direct mode |
+| No key, no account | Callers | The API is open to anyone who knows the address |
+| Allowed origins | Browsers | ChatGPT and localhost only; this is a browser rule, not a password |
+| Port 5003 | Local run | Bound to `127.0.0.1` by default |
+
+Do not send secrets or private architecture through a public diagram service. The privacy text in the repository dates from March 2024 and does not mention uml-mcp by name.
+
+## Limits
+
+- A returned link does not prove the picture will render; a renderer may only draw it when the link is opened.
+- In direct mode, the theme only affects Mermaid.
+- The `D2/` folder, with a 15 MB binary, is an older way of encoding D2. The service no longer imports it: D2 goes through the other two routes.
+- The tests replace the renderers for most cases, so a green build says the contract holds, not that the public services are up.

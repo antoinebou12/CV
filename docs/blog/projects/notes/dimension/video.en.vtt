@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 3612701e67a49934
+
+00:00:00.500 --> 00:00:03.540
+From matrices to moving 3D, in Rust
+
+00:00:04.810 --> 00:00:11.730
+Every time a 3D game turns its camera, a pile of matrices gets multiplied, and you never see a single one.
+
+00:00:12.050 --> 00:00:18.714
+Dimension opens that box: it writes the math in Rust, then uses it to put objects on screen and make them move.
+
+00:00:19.984 --> 00:00:25.453
+It starts with one library for vectors and matrices, and the physics and geometry parts sit around it.
+
+00:00:25.773 --> 00:00:30.646
+The renderer hands the scene to your graphics card, and you see it in a window or a web page.
+
+00:00:31.916 --> 00:00:35.432
+Try the math and physics demos in a browser, with nothing to install.
+
+00:00:35.752 --> 00:00:40.215
+Run the physics examples, from simple particles to soft 3D shapes.
+
+00:00:40.535 --> 00:00:44.669
+Read OBJ or glTF, and switch on only the formats you need.
+
+00:00:45.939 --> 00:00:49.860
+Bigger engines will do more for you. This one is better at showing how it is done.

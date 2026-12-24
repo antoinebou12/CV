@@ -1,0 +1,14 @@
+start
+:Lire la fiche d'un film;
+:Composer un texte avec ses champs;
+:MiniLM : un vecteur par jeton;
+:Faire la moyenne, sans le remplissage;
+:Ramener le vecteur à la longueur 1;
+:Le ranger dans une colonne VECTOR(384);
+:Comparer la requête à chaque film;
+if (score au-dessus de 0,5 ?) then (oui)
+  :Garder les dix meilleurs;
+else (non)
+  :Écarter le film;
+endif
+stop

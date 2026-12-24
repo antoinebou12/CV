@@ -1,0 +1,9 @@
+start
+:Load the scan from before\nand the scan from after;
+if (Do both cover exactly\nthe same spot?) then (no)
+  :Shift or match one\nonto the other;
+endif
+:Subtract them,\npoint by point;
+:Keep the points\nthat went down;
+:Add them up, times the\narea of one point;
+stop

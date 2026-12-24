@@ -1,40 +1,68 @@
 {
-  "title": "Artemis-Switch: a game streamed to your screen",
+  "title": "The bus that never left",
   "lines": [
     {
       "speaker": "A",
-      "text": "Your game runs on a powerful PC in another room, and the picture shows up on a handheld, smooth as if it were local. How?"
+      "text": "Picture a bus that waits five more minutes every time a passenger shows up. With enough passengers, when does it leave?"
     },
     {
       "speaker": "B",
-      "text": "That's Artemis-Switch. It's a fork in the Moonlight streaming family, and Antoine's work sits on the graphics side."
+      "text": "Never. I think I've been on that bus."
     },
     {
       "speaker": "A",
-      "text": "So the PC does the heavy lifting?"
+      "text": "Artemis Switch once had that bus in its code. The passengers were video frames, and the screen was waiting."
     },
     {
       "speaker": "B",
-      "text": "Right. The host runs the game. The client receives compressed video and audio, draws the frames, and sends controller input back."
+      "text": "Back up a little. What's Artemis Switch?"
     },
     {
       "speaker": "A",
-      "text": "And the point of the fork?"
+      "text": "A program that lets you play your PC games on a Nintendo Switch. The PC runs the game and sends video. The Switch shows it and sends your button presses back."
     },
     {
       "speaker": "B",
-      "text": "It's a hardware-accelerated GameStream and Moonlight client written in C plus plus, with custom frame pacing for the Switch's display so video stays smooth, with no stutter. Antoine credits the upstream project, and the code is open under the GPL."
+      "text": "So where does the bus come in?"
     },
     {
       "speaker": "A",
-      "text": "So the clever bit is about when each frame hits the screen, not only how fast it arrives."
+      "text": "Frames line up before they're shown. The old code threw away the older ones, then checked when the newest was due. Each new arrival pushed that time further away."
     },
     {
       "speaker": "B",
-      "text": "Exactly. A steady rhythm of frames feels better than raw speed. The written page has the full picture of the streaming path."
+      "text": "So the picture could freeze because new pictures kept coming."
+    },
+    {
+      "speaker": "A",
+      "text": "Right. The fix was to look at the oldest frame's time first. Once that one is due, the program jumps to the newest. In a live stream, a fresh frame is worth more than a late one."
+    },
+    {
+      "speaker": "B",
+      "text": "That's a neat rule. Is all of this Antoine's work?"
+    },
+    {
+      "speaker": "A",
+      "text": "It's a fork, and the hard core is Moonlight Switch, by XITRIX. Antoine works on the last stretch, from the decoded frame to your screen: scaling and sharpening filters, stream profiles, a performance page. People from the community have contributed too."
+    },
+    {
+      "speaker": "B",
+      "text": "And is this pacing trick on by default?"
+    },
+    {
+      "speaker": "A",
+      "text": "No, it's optional, and the gain hasn't been measured yet. The project is careful to separate what a test proves from what only a real console can."
+    },
+    {
+      "speaker": "B",
+      "text": "Who is it for?"
+    },
+    {
+      "speaker": "A",
+      "text": "Someone with a streaming PC at home and a Switch that already runs homebrew."
     }
   ],
-  "audio_hash": "86be84487e8a152b",
-  "duration_seconds": 59,
-  "source_hash": "ec0b8b2445e0c455"
+  "audio_hash": "2934ddf33065db8c",
+  "duration_seconds": 95,
+  "source_hash": "a54e1b953da94ab4"
 }

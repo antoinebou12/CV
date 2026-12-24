@@ -1,0 +1,18 @@
+left to right direction
+class "Compte (tenant)" as t {
+  email
+  password (bcrypt)
+  role
+  login_session
+}
+class "Espace de travail" as w {
+  name
+  display_order
+}
+class "Applet" as a {
+  position_x, position_y
+  width, height
+  applet_data (texte)
+}
+t "1" -- "*" w
+w "1" -- "*" a

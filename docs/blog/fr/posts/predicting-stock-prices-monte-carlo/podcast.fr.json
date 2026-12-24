@@ -1,68 +1,68 @@
 {
-  "title": "Des fourchettes de prix avec Monte Carlo",
+  "title": "Mille années possibles pour Apple",
   "lines": [
     {
       "speaker": "A",
-      "text": "Personne ne sait à quel prix Apple clôturera dans un an. Mais peut-on dire de combien le cours pourrait raisonnablement varier ?"
+      "text": "On est le dernier jour de 2022. Tu connais tous les cours d'Apple depuis quatre ans, et rien de la suite. Dis-moi combien vaudra l'action dans un an."
     },
     {
       "speaker": "B",
-      "text": "Ça paraît plus honnête qu'une prédiction unique. Comment on fait ?"
+      "text": "Je vais inventer un chiffre, et je vais me tromper."
     },
     {
       "speaker": "A",
-      "text": "Avec une simulation Monte Carlo. Antoine a pris les clôtures quotidiennes d'Apple et coupé au premier janvier 2023. Avant, ce sont les données d'entraînement. Après, c'est la période de contrôle."
+      "text": "C'est pour ça qu'Antoine Boucher n'en a pas demandé un seul. Il en a demandé mille. Il a donné à une simulation les prix jusqu'à cette date, il a rangé 2023 dans un tiroir, et il l'a laissée imaginer la suite."
     },
     {
       "speaker": "B",
-      "text": "Qu'est-ce qu'il tire de la partie entraînement ?"
+      "text": "Un programme, ça imagine une année comment ?"
     },
     {
       "speaker": "A",
-      "text": "Les rendements logarithmiques quotidiens. Il en déduit une dérive moyenne et une volatilité, c'est-à-dire à quel point le prix a tendance à bouger."
+      "text": "Il regarde comment le prix a bougé d'un jour à l'autre dans le passé : de combien en moyenne, et avec quelle agitation. Ensuite il lance des dés qui ont cette forme-là, un lancer par jour. Une fois, ça donne un Apple possible. Mille fois, ça dessine un grand éventail gris."
     },
     {
       "speaker": "B",
-      "text": "Ensuite il lance les dés ?"
+      "text": "Comme les cartes d'ouragan, avec le cône qui s'élargit."
     },
     {
       "speaker": "A",
-      "text": "Un grand nombre de fois. Chaque trajectoire simulée tire un choc aléatoire chaque jour, selon la dérive et la volatilité, et fait avancer le prix. Un petit terme correctif évite que la moyenne simulée monte plus vite que l'historique."
+      "text": "Exactement la même idée. Puis il a rouvert le tiroir et tracé le vrai 2023 par-dessus, en orange. La ligne est restée dans l'éventail toute l'année."
     },
     {
       "speaker": "B",
-      "text": "Imagine un banc de petits bateaux en papier lâchés sur une rivière, qu'on regarde finir leur course."
+      "text": "Et le milieu de l'éventail ? C'est toujours lui qu'on veut."
     },
     {
       "speaker": "A",
-      "text": "Joli. On lit ensuite l'éventail de trajectoires. La médiane et la moyenne donnent le centre. Le percentile 5 à 95 trace une bande où le prix pourrait atterrir. Et les vrais prix de la période de contrôle apparaissent comme des points à comparer."
+      "text": "Au dernier jour de bourse de l'année, le prix moyen simulé était à environ sept pour cent du vrai. Il l'a aussi fait avec Microsoft, un peu plus tard. Là, le vrai cours est monté bien au-dessus de la moyenne, tout en restant dans l'éventail."
     },
     {
       "speaker": "B",
-      "text": "Il a des chiffres ?"
+      "text": "Donc c'est la largeur qui sert, plus que le centre."
     },
     {
       "speaker": "A",
-      "text": "Pour Apple, le prix moyen simulé après 364 jours était d'environ 206,63 dollars, contre une vraie clôture de 192,53 le 29 décembre 2023. Un écart d'à peu près sept pour cent. Un essai plus tardif sur Apple et Microsoft, vérifié sur les clôtures de 2024, donne des éventails plus larges."
+      "text": "C'est le cœur de l'histoire. L'éventail dit jusqu'où ça peut dériver si l'avenir est à peu près aussi agité que le passé. Le centre, lui, répète surtout l'histoire qu'on lui a donnée. Nourri seulement avec la belle année 2023, il en attendait tranquillement une autre."
     },
     {
       "speaker": "B",
-      "text": "Et MCMC, dans tout ça ?"
+      "text": "C'est un miroir, avec un peu de dés dedans."
     },
     {
       "speaker": "A",
-      "text": "Il répond à une autre question : quelle distribution colle aux prix observés avant de simuler. Les deux se combinent bien. Cet article couvre l'étape forward."
+      "text": "Un miroir pratique, parce qu'il tient en quelques lignes de Python et qu'on peut le comparer à la réalité. Il aimerait refaire le test à partir de plein de dates de départ, pour compter combien de fois le vrai prix tombe dans la bande."
     },
     {
       "speaker": "B",
-      "text": "Donc l'idée à retenir ?"
+      "text": "Et avant que quelqu'un appelle son courtier ?"
     },
     {
       "speaker": "A",
-      "text": "Monte Carlo donne la largeur d'une fourchette, et le backtesting teste une règle de trading. Garder ces questions séparées clarifie la réflexion. L'article complet a le code et tous les graphiques en éventail."
+      "text": "On parle de méthode, pas de quoi acheter. L'article complet montre les éventails, les chiffres des deux entreprises et le petit bout de code qui les dessine."
     }
   ],
-  "source_hash": "4c519242904a34c3",
-  "audio_hash": "e59e4c9b15e378b7",
-  "duration_seconds": 134
+  "audio_hash": "196cea47f2d4378c",
+  "duration_seconds": 134,
+  "source_hash": "b379361e03fb0429"
 }

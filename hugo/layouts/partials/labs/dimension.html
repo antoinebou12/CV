@@ -1,0 +1,42 @@
+{{- $fr := eq .Lang "fr" -}}
+{{- $colon := cond $fr " :" ":" -}}
+<div class="demo" data-lab="dimension" data-src="{{ "labs/dimension/" | relURL }}" hidden>
+  <div class="demo-choice" role="group" aria-label="{{ if $fr }}Choix de la démo{{ else }}Choose a demo{{ end }}">
+    <button type="button" data-pick="arm" aria-pressed="true">{{ if $fr }}Bras robotisés{{ else }}Robot arms{{ end }}</button>
+    <button type="button" data-pick="jelly" aria-pressed="false">{{ if $fr }}Gelées{{ else }}Jellies{{ end }}</button>
+    <button type="button" data-pick="blocks" aria-pressed="false">{{ if $fr }}Casse-blocs{{ else }}Break the blocks{{ end }}</button>
+    <button type="button" data-pick="path" aria-pressed="false">{{ if $fr }}Chemin de montagne{{ else }}Mountain route{{ end }}</button>
+  </div>
+  <p class="demo-hint" data-hint></p>
+  <div class="demo-stage">
+    <img class="demo-poster" src="{{ "labs/dimension/arm.webp" | relURL }}" width="1200" height="750" alt="">
+    <canvas class="demo-canvas" tabindex="0" role="img" aria-label="{{ if $fr }}Bras robotisés qui cherchent à toucher une balle.{{ else }}Robot arms reaching for a ball.{{ end }}"></canvas>
+  </div>
+  <p class="demo-row"><button type="button" class="demo-go" data-go>{{ if $fr }}Démarrer{{ else }}Start{{ end }}</button><button type="button" data-live data-turn="-0.4">{{ if $fr }}Tourner à gauche{{ else }}Turn left{{ end }}</button><button type="button" data-live data-turn="0.4">{{ if $fr }}Tourner à droite{{ else }}Turn right{{ end }}</button></p>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls" data-for="arm">
+    <label>{{ if $fr }}Nombre de bras{{ else }}Number of arms{{ end }}{{ $colon }} <output>5</output><input type="range" data-set="arms" min="1" max="6" step="1" value="5"></label>
+    <label>{{ if $fr }}Articulations par bras{{ else }}Joints per arm{{ end }}{{ $colon }} <output>8</output><input type="range" data-set="links" min="2" max="14" step="1" value="8"></label>
+    <label>{{ if $fr }}Façon de chercher{{ else }}Way of reaching{{ end }}<select data-set="solver"><option value="0">{{ if $fr }}Par les deux bouts (FABRIK){{ else }}From both ends (FABRIK){{ end }}</option><option value="1">{{ if $fr }}Une articulation à la fois (CCD){{ else }}One joint at a time (CCD){{ end }}</option><option value="2">{{ if $fr }}Toutes ensemble (jacobienne){{ else }}All joints together (Jacobian){{ end }}</option></select></label>
+    <label class="demo-check"><input type="checkbox" data-set="auto"> {{ if $fr }}La balle se déplace seule{{ else }}Let the ball move by itself{{ end }}</label>
+  </div>
+  <div class="demo-controls" data-for="jelly" hidden>
+    <p class="demo-row"><button type="button" data-live data-do="jelly">{{ if $fr }}Ajouter une gelée{{ else }}Drop a jelly{{ end }}</button><button type="button" data-live data-do="ball">{{ if $fr }}Ajouter une bille{{ else }}Drop a ball{{ end }}</button><button type="button" data-live data-do="again">{{ if $fr }}Recommencer{{ else }}Start over{{ end }}</button></p>
+    <label>{{ if $fr }}Fermeté{{ else }}Firmness{{ end }}{{ $colon }} <output>25</output><input type="range" data-set="firm" min="15" max="120" step="5" value="25"></label>
+    <label>{{ if $fr }}Gravité (m/s²){{ else }}Gravity (m/s²){{ end }}{{ $colon }} <output>{{ if $fr }}9,8{{ else }}9.8{{ end }}</output><input type="range" data-set="gravity" min="0" max="20" step="0.2" value="9.8"></label>
+  </div>
+  <div class="demo-controls" data-for="blocks" hidden>
+    <p class="demo-row"><button type="button" data-live data-do="again">{{ if $fr }}Reconstruire{{ else }}Build it again{{ end }}</button></p>
+    <label>{{ if $fr }}Forme{{ else }}Shape{{ end }}<select data-set="shape"><option value="knot">{{ if $fr }}Nœud{{ else }}Knot{{ end }}</option><option value="heart">{{ if $fr }}Cœur{{ else }}Heart{{ end }}</option><option value="planet">{{ if $fr }}Planète à anneau{{ else }}Ringed planet{{ end }}</option></select></label>
+    <label>{{ if $fr }}Blocs sur le plus long côté{{ else }}Blocks along the longest side{{ end }}{{ $colon }} <output>26</output><input type="range" data-set="fine" min="12" max="34" step="1" value="26"></label>
+    <label>{{ if $fr }}Force du coup{{ else }}Strength of the hit{{ end }}{{ $colon }} <output>{{ if $fr }}0,35{{ else }}0.35{{ end }}</output><input type="range" data-set="power" min="0.15" max="0.7" step="0.05" value="0.35"></label>
+    <label class="demo-check"><input type="checkbox" data-set="hollow"> {{ if $fr }}Vide à l’intérieur{{ else }}Hollow inside{{ end }}</label>
+  </div>
+  <div class="demo-controls" data-for="path" hidden>
+    <p class="demo-row"><button type="button" data-live data-do="again">{{ if $fr }}Nouveau terrain{{ else }}New land{{ end }}</button></p>
+    <label>{{ if $fr }}Éviter les pentes{{ else }}Avoid slopes{{ end }}{{ $colon }} <output>4</output><input type="range" data-set="climb" min="0" max="20" step="1" value="4"></label>
+    <label>{{ if $fr }}Niveau de l’eau{{ else }}Water level{{ end }}{{ $colon }} <output>{{ if $fr }}0,30{{ else }}0.30{{ end }}</output><input type="range" data-set="water" min="0" max="0.7" step="0.02" value="0.3"></label>
+    <label class="demo-check"><input type="checkbox" data-set="raise"> {{ if $fr }}Glisser le terrain élève des collines{{ else }}Dragging the land raises hills{{ end }}</label>
+    <label class="demo-check"><input type="checkbox" data-set="seen"> {{ if $fr }}Colorer les cases examinées{{ else }}Colour the squares it looked at{{ end }}</label>
+  </div>
+</div>

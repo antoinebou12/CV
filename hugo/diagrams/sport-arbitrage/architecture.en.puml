@@ -1,0 +1,9 @@
+left to right direction
+component "index.html\nform" as page
+component "script.js\nformulas" as js
+cloud "Tailwind CSS\nfrom jsDelivr" as css
+file "arbitrage.ipynb\nPython copy" as nb
+page --> js : Calculate button
+js --> page : result cards
+page --> css : styles only
+nb .. js : same formulas

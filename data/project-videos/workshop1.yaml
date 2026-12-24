@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: Learn Python by charting a real stock
+  goal:
+    - "You can learn what a loop is and still wonder what Python is good for."
+    - "This beginner workshop from the AlgoÉTS club, in French, takes you from a first variable to a chart of Apple's share price."
+  parts: [Python basics, Price API, pandas table, Final chart]
+  how:
+    - "You start with the basics, then learn to ask a web service for real prices."
+    - "The answer becomes a table in pandas, and the table becomes a chart with a smoothed average on top."
+  uses:
+    - { label: Start without installing, say: "Open the first notebook in Google Colab, right in your browser." }
+    - { label: Clean up data, say: "Practise filtering a table and dealing with missing values." }
+    - { label: Try an indicator, say: "Work out a moving average yourself and see how it trails behind the price." }
+  close: "You'll need your own key for the price service. The chart won't tell you what to buy, but you'll know how it was made."
+fr:
+  tagline: Apprendre Python en traçant une vraie action
+  goal:
+    - "On peut savoir ce qu'est une boucle et se demander encore à quoi sert Python."
+    - "Cet atelier du club AlgoÉTS, pour débutants, vous mène d'une première variable à un graphique du cours d'Apple."
+  parts: [Bases de Python, API de cours, Tableau pandas, Graphique final]
+  how:
+    - "Vous commencez par les bases, puis vous apprenez à demander de vrais cours à un service web."
+    - "La réponse devient un tableau dans pandas, et le tableau devient un graphique avec une moyenne lissée par-dessus."
+  uses:
+    - { label: Commencer sans installer, say: "Ouvrez le premier carnet dans Google Colab, directement dans votre navigateur." }
+    - { label: Nettoyer des données, say: "Exercez-vous à filtrer un tableau et à traiter les valeurs manquantes." }
+    - { label: Essayer un indicateur, say: "Calculez vous-même une moyenne mobile et voyez-la suivre le cours avec un peu de retard." }
+  close: "Il vous faudra votre propre clé pour le service de cours. Le graphique ne dira pas quoi acheter, mais vous saurez le faire."

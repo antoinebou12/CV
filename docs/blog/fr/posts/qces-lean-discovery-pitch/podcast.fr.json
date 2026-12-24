@@ -1,68 +1,76 @@
 {
-  "title": "Du canevas au pitch de quatre-vingt-dix secondes",
+  "title": "Apprendre à questionner avant de pitcher, à QcES",
   "lines": [
     {
       "speaker": "A",
-      "text": "Un défi : présenter ton idée d'entreprise en quatre-vingt-dix secondes, à voix haute, sans diapositives. C'est l'un des exercices de QcES, un programme d'entrepreneuriat qu'Antoine a suivi au printemps 2024."
+      "text": "Donnez une idée de produit à un ingénieur. Il se passe quoi ?"
     },
     {
       "speaker": "B",
-      "text": "Aucune diapo ? Ça fait peur."
+      "text": "Il commence à la construire. Le soir même, probablement."
     },
     {
       "speaker": "A",
-      "text": "C'est fait pour forcer la clarté tôt. Le programme couvrait toute une boîte à outils, et son texte en est une synthèse personnelle. On commence par le canevas d'affaires, une page, neuf blocs : pour qui, quelle promesse, canaux, revenus, et le reste."
+      "text": "Voilà. Alors au printemps 2024, pendant sa maîtrise, il a suivi QcES, un programme québécois qui initie les chercheurs à l'entrepreneuriat. Et là, on pose d'abord une autre question : qui a ce problème, et leur as-tu parlé ?"
     },
     {
       "speaker": "B",
-      "text": "On le remplit une fois et c'est fini ?"
+      "text": "Aïe. Elle est juste, celle-là."
     },
     {
       "speaker": "A",
-      "text": "Non, et c'est tout l'intérêt. On pose une hypothèse, on discute avec des gens, on ajuste les segments et la proposition de valeur, puis on décide de ce qui va sur la roadmap. Le canevas bouge quand le marché bouge."
+      "text": "Tout part d'une seule page, le canevas de modèle d'affaires. Neuf cases : les clients, ce qu'on leur promet, ce que ça coûte, et ainsi de suite. On pourrait croire qu'on la remplit et que c'est réglé."
     },
     {
       "speaker": "B",
-      "text": "Pourquoi autant parler aux gens ?"
+      "text": "Et ce ne l'est pas ?"
     },
     {
       "speaker": "A",
-      "text": "Les entrevues, c'était le cœur de la cohorte pour Antoine. Elles comblent les trous d'un premier canevas. On ne pitche pas sa solution pendant l'appel : on apprend comment l'autre vit le problème. Sa phrase fétiche : tomber amoureux du problème, pas de la solution."
+      "text": "Non, chaque case est une supposition. On écrit ce qu'on croit, puis on va découvrir lesquelles sont fausses. Et la plus facile à rater, c'est celle du client."
     },
     {
       "speaker": "B",
-      "text": "Et on interviewe qui ?"
+      "text": "Parce qu'on écrit « les médecins »."
     },
     {
       "speaker": "A",
-      "text": "Le client idéal, mais aussi les utilisateurs de solutions de rechange, des experts, des fournisseurs, des communautés. La segmentation aide : séparer entreprises et particuliers transforme une étiquette floue comme les médecins ou les parents en un groupe qu'on peut retrouver et contacter."
+      "text": "Exactement, ou « les parents ». Essayez donc d'écrire aux parents. Un groupe utile, c'est un groupe qu'on peut trouver, contacter et rencontrer."
     },
     {
       "speaker": "B",
-      "text": "Et preuve de concept, prototype, MVP ? On les confond toujours."
+      "text": "Donc on va les voir. Et on leur présente son idée ?"
     },
     {
       "speaker": "A",
-      "text": "Trois étapes distinctes. La preuve de concept vérifie que l'approche peut fonctionner. Le prototype explore l'interaction. Le MVP est la plus petite version mise entre des mains réelles pour apprendre vite."
+      "text": "C'est le piège. On ne parle pas du tout de sa solution. On demande comment ils vivent avec le problème aujourd'hui, ce qu'ils ont déjà essayé, et on les laisse parler. La formule qui lui est restée : créer un lien, sans chercher à convaincre."
     },
     {
       "speaker": "B",
-      "text": "Et le pitch, concrètement ?"
+      "text": "Parce que dès qu'on se met à vendre, tout le monde devient poli."
     },
     {
       "speaker": "A",
-      "text": "Intéresser, Croire, Rejoindre. On intéresse avec le problème et son importance. On fait croire avec la solution, la différence et des preuves comme la traction ou l'équipe. On fait rejoindre avec une demande précise : un montant, une expertise, une introduction."
+      "text": "Et les réponses polies n'aident personne. Le meilleur signe, c'est quelqu'un qui s'est déjà bricolé une solution. Cette personne-là sait que le problème existe."
     },
     {
       "speaker": "B",
-      "text": "Un conseil qu'il donnerait à un ami fondateur ?"
+      "text": "Mais il faut bien finir par présenter son idée."
     },
     {
       "speaker": "A",
-      "text": "Faire cinq entrevues avec le même script, mettre à jour le canevas une fois avec de vraies preuves, et répéter le pitch à voix haute. La régularité bat le polish. L'article complet a le schéma du parcours et un tableau semaine par semaine."
+      "text": "En quatre-vingt-dix secondes, sans diapos. On commence par le problème et par ceux qui le vivent. On donne ensuite une raison d'y croire. Puis on demande quelque chose de précis, comme une mise en contact ou l'accès à un laboratoire."
+    },
+    {
+      "speaker": "B",
+      "text": "J'aime aussi la règle pour les commentaires. Une chose qui a marché, et une chose qui rendrait le tout plus fort."
+    },
+    {
+      "speaker": "A",
+      "text": "C'est tout petit, et la critique passe tellement mieux. Alors, à votre prochaine bonne idée, nommez une personne qui a le problème, et demandez-lui comment se passe sa journée. L'article raconte le reste, dont les trois mots que les ingénieurs aiment mélanger."
     }
   ],
-  "source_hash": "2b2d880b3309bd6d",
-  "audio_hash": "e88d992b5c482e7f",
-  "duration_seconds": 147
+  "audio_hash": "e05a8cf1452d6a20",
+  "duration_seconds": 145,
+  "source_hash": "2e1e97a3cb1bd42e"
 }

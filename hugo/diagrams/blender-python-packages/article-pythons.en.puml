@@ -1,0 +1,12 @@
+component "pip install meshio\nin a terminal" as cmd
+component "The script below" as s
+rectangle "The computer's Python" {
+  folder "Its package folder" as f1
+}
+rectangle "Blender" {
+  folder "scripts/modules" as f2
+  component "Blender's Python" as bp
+}
+cmd -down-> f1
+s -down-> f2
+bp -up-> f2 : looks here

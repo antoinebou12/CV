@@ -1,0 +1,69 @@
+---
+title: "Surface viewer: terrains and 3D models in the browser"
+linkTitle: "Surface viewer"
+date: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24
+description: "A browser workspace from 2025 to shape terrains, colour them by height and inspect 3D models. An early step toward the TrueMapData demo."
+translationKey: private-surface-viewer
+private: true
+docs: true
+---
+
+## Why I built it
+
+A height map is only a grid of numbers, one height per point. Turn it into a landscape you can rotate and your eye finds the scratches, bumps and slopes at once. In March 2025 I spent about ten days testing how far a browser could go: could it feel like a real desktop tool, with nothing to install?
+
+It was a prototype, and its best ideas now live in the demo on the [TrueMapData page]({{< ref "/projects/notes/truemapdata/index.md" >}}), where you can turn real measured surfaces.
+
+## What it does
+
+- **Generates terrains** from formulas: soft noise like hills, waves, steps, circles and even a Mandelbrot set.
+- **Colours by height** with six palettes, from a map look to contour lines or plain grey.
+- **Opens 3D models** in STL and PLY, two common formats for printing and scanning, and lists their size and number of triangles.
+- **Exports** models for other 3D programs.
+- **Arranges itself**: panels can be moved, resized and saved as layouts.
+- **Has accounts**, with a profile and a limited storage space for models.
+
+## From numbers to a landscape
+
+{{< diagram "flow" "Each slider changes one step, so only the steps after it are done again." >}}
+
+The page starts with a flat sheet made of small triangles. Each corner of the sheet reads one number of the grid and moves up by that much. Then each corner receives a colour chosen from its height.
+
+Heights are first brought between 0 and 1. A surface that goes from 200 to 700 then gives 0 for its lowest point, 1 for its highest, and 0.5 for 450. The same palette now works for a mountain or a coin. A separate slider exaggerates the relief, because a real scratch is far too shallow to see at its true scale.
+
+{{< sequence title="Changing the terrain" >}}
+actors: You | Panel | Terrain | Graphics card
+You -> Panel: Choose waves, move a slider
+Panel -> Terrain: The new settings
+Terrain -> Terrain: Compute the heights, then the colours
+Terrain -> Graphics card: The new shape
+Terrain --> Panel: Lowest, highest and average height
+Graphics card --> You: The new landscape
+== Then you only turn the view
+You -> Graphics card: Drag with the mouse
+Graphics card --> You: Same shape, new angle
+{{< /sequence >}}
+
+The last part is why turning the view feels light. The shape is already on the graphics card, so only the camera moves.
+
+## Accounts and storage
+
+{{< diagram "architecture" "The 3D work stays in the browser. The server only looks after accounts and files." >}}
+
+Pages that belong to a person ask for a sign-in. Projects were planned as private files. Pictures, models and height maps were in public storage, which is fine for a prototype but something I would change before opening it to anyone.
+
+## What was not finished
+
+I prefer to say it plainly. The viewer never learned to read TrueMap's own measurement files, and the roughness panel only showed example values. Real reading and real measures came later, in the TrueMapData library and its demo. The code also had two versions of several screens, a sign that I was trying ideas faster than I was choosing between them.
+
+What I kept from it: start from the data people really have, and show one good view before building ten panels.
+
+## In short
+
+| | |
+| --- | --- |
+| Period | March 2025 |
+| Language | TypeScript |
+| Main tools | React, Three.js for 3D, Supabase for accounts and files |
+| Status | Finished prototype, replaced by the TrueMapData demo |

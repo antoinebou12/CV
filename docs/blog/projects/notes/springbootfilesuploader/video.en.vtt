@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 856878a07370eb75
+
+00:00:00.500 --> 00:00:01.718
+A coat check for files
+
+00:00:02.988 --> 00:00:07.592
+An application often needs to accept a file, keep it safe and give it back later.
+
+00:00:07.912 --> 00:00:13.391
+This Kotlin service does it like a coat check, with a rack for the files and a ledger for the tickets.
+
+00:00:14.661 --> 00:00:19.246
+You sign in and send a file, and the service saves the bytes in a file store.
+
+00:00:19.566 --> 00:00:24.287
+It writes the name, the size and the place in a database, then hands you a number.
+
+00:00:25.557 --> 00:00:28.365
+Upload a document, and fetch it later with its number.
+
+00:00:28.685 --> 00:00:31.895
+See how a signed token says who you are, and what your role allows.
+
+00:00:32.215 --> 00:00:35.981
+The file store sits behind an interface, so another one can replace it.
+
+00:00:37.251 --> 00:00:42.642
+It also learned to drive Docker and run remote commands. That is a very ambitious coat check.

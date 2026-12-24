@@ -1,108 +1,60 @@
-# From BMC to pitch — QcES journey notes (Spring 2024)
+# Learning to ask before pitching, at QcES
 
-> Notes from the QcES entrepreneurship program — business canvas, customer interviews, feedback, roadmap, and pitching without drowning in jargon.
+> In spring 2024 I joined QcES, a Québec program that introduces researchers to entrepreneurship. What stayed with me most were the interviews.
 
 - HTML page: https://antoineboucher.info/CV/blog/posts/qces-lean-discovery-pitch/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/qces-lean-discovery-pitch/index.md
-- Published: 2026-04-13
-- Updated: 2026-05-22
-- Tags: QcES, Entrepreneurship, BMC, Lean Startup, Pitch, Education
-- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)![QcES program logo](https://antoineboucher.info/CV/blog/posts/qces-lean-discovery-pitch/images/qces-logo.png)
+- Published: 2024-06-15
+- Updated: 2026-12-24
+- Tags: QcES, Entrepreneurship, Lean Startup, Pitch
+- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-I took part in **QcES** (Spring 2024 cohort) while working through lean discovery: business model canvas, customer interviews, short pitches, and everything in between. This post is my own recap—not an official program document. **[Full article in French](https://antoineboucher.info/CV/blog/posts/qces-lean-discovery-pitch/)** if you prefer.
 
-## What stuck with me
 
-The program kept coming back to a few ideas. The **Business Model Canvas** is a shared map for how you create, deliver, and capture value—and whether the idea is desirable, feasible, and viable. You usually start with **who** you serve and **what** you promise them, then revise as the market talks back.
+Give an engineer an idea for a product and we start building it. In the spring of 2024, during my master's degree, I joined QcES, a Québec program that introduces researchers to entrepreneurship, and was asked a different question: who has this problem, and have you talked to them? I finished it in June 2024. This is what I kept from it.
 
-**Segmentation** sounds dry until you try pitching to “doctors” or “parents.” Splitting B2B (firmographics) from B2C (demographics, behavior) makes the market something you can actually reach.
+## A canvas that is supposed to be wrong
 
-**Interviews** are for learning, not closing a sale. The facilitators repeated it until it landed: connect, don’t convince; stay curious about the **problem**, not married to your first solution.
+QcES is short for *Programme québécois d'entrepreneuriat scientifique*. It is run by [V1 Studio](https://www.concordia.ca/research/d3/v1-studio.html), at Concordia, for people who come from a lab rather than a business school.
 
-Short **feedback** rounds (one real strength, one growth angle) and a **~90 second pitch without slides** force clarity early. A **roadmap** is a strategic view over time—not a Gantt chart. And **PoC**, **prototype**, and **MVP** are different beats: can it work, how do people interact, what is the smallest thing you can put in front of real users.
+It starts with the Business Model Canvas, one page divided into nine boxes: customers, what you promise them, how you reach them, what it costs, and so on. It looks like a form, so the temptation is to fill it in once and be done. The program treats it as a list of guesses. You write down what you believe, starting with the customer and the promise, then go and find out which boxes are wrong.
 
-For pitching, **Hook → Believe → Join** showed up again and again: problem first, then why you’re credible, then a specific ask.
+The customer box is the easiest one to get wrong. "Doctors" or "parents" sounds like an answer until you have to pick one to write to. A useful group is one you can find, contact and sit down with. It also helps to notice that the person who pays is often not the person who uses the thing.
 
-## How the pieces connect
+## The interview is not a sales call
 
-You do not fill the canvas once and frame it. You state a hypothesis, talk to people, adjust segments and value proposition, decide what belongs on a roadmap, then practice explaining it out loud.
+This was the heart of the program for me, and it goes against instinct. In a discovery interview you do not present your solution. You ask how the other person deals with the problem today, what they have already tried, and you let them talk.
 
-```mermaid
-flowchart LR
-  hyp[Hypothesis] --> int[Interview]
-  int --> ins[Insight]
-  ins --> bmc[BMC and segment]
-  bmc --> road[Roadmap]
-  road --> pit[Pitch]
-```
+The line that stuck with me was: connect, don't convince. The moment you start defending your idea, people become polite, and polite answers are useless. The best sign is somebody who has already patched together a workaround of their own, because that person knows the problem is real.
 
-## Business model canvas
+Here is an example I made up to show the difference. Say the idea is an app that tells you when a washing machine is free in your building.
 
-Nine blocks, one page: segments, value proposition, channels, relationships, revenue, resources, activities, partners, costs. The point is not decoration—it is survival. Every block can break you if you ignore it, and the canvas should move when customers or competitors shift.
+| A question that sells | A question that learns |
+| --- | --- |
+| Would you use an app that shows free machines? | How did your last laundry day go? |
+| Do you hate waiting for a machine? | The last time they were all taken, what did you do? |
+| Would you pay for it? | What have you already tried so you don't wait? |
 
-We were pushed to nail **for whom** and **how you help** before optimizing the rest. That matches the hypothesis–validation loop: test beliefs about the customer and the problem, not only the tech stack.
+The left column asks about the future, where saying yes is free. The right column asks about something that already happened. Someone who shrugs and says they do their laundry on Tuesday mornings has just told you a lot, possibly that they don't need you.
 
-## Customer segments
+The people worth talking to go beyond the obvious customer: users of a substitute, experts, suppliers. And it does not end after the first round. Every change of direction sends you back to ask again.
 
-Who pays is not always who uses. An early customer often has a real problem, knows it, is looking for options, maybe already hacked a workaround, and might have budget.
+*Diagram: The canvas and the interviews feed each other. Building waits until the answers stop changing the page.*
 
-B2B segments lean on company size, sector, and buying dynamics. B2C adds lifestyle and behavior. The win is replacing vague labels with groups you can find, email, and interview.
+## Ninety seconds, no slides
 
-## Sharing the idea
+Then comes saying it out loud, in about ninety seconds, with nothing on the screen. Without slides there is nowhere to hide a vague sentence.
 
-Ninety seconds, no deck: state the problem in plain language, who benefits, what you offer, and why it matters. You are not expected to quote TAM on day one—it is a clarity filter.
+The structure that kept coming back was Hook, Believe, Join. Begin with the problem and who it hurts, before mentioning any product. Then give people a reason to believe you: what you offer, what makes it different, what you have already done. Finish with a specific request, such as an introduction, access to a lab, or money for a stated purpose.
 
-When you receive feedback, listen to understand. When you give it, name something that works, then one concrete “what would make this stronger.”
+Feedback followed a rule too. Name one thing that worked, then one thing that would make it stronger. It is a small constraint, and it makes criticism much easier to hear.
 
-## Interviews
+## The smallest useful test
 
-This was the heart of the cohort for me. Interviews fill the gaps a first canvas always has. Do not pitch your fix on the call—learn how the other person lives the problem.
+The last thing I kept is a vocabulary. The program separates three things that engineers tend to mix up: a proof of concept shows that the approach can work, a prototype shows how people would use it, and a minimum viable product goes in front of real users to find out whether they care.
 
-Talk to people beyond the “ideal customer”: users of substitutes, experts, suppliers, communities. Discovery does not end after three calls; it continues through pivots.
+With the washing machines, a proof of concept is one sensor that can tell whether one machine is running. A prototype is a few screens on a phone that people can tap through, with nothing behind them. A minimum viable product might be one laundry room with a page that really updates, and a count of who comes back to it the next week.
 
-Finding people, booking time, and running a useful conversation are skills. The line I still repeat: fall in love with the problem, not the solution.
+It is easy to use all three words for the same thing. Choosing one means saying what you are trying to learn, and that is a question worth asking before writing any code, company or not.
 
-## Roadmap, PoC, prototype, MVP
-
-A roadmap answers where you are headed for a given audience (team, investors, partners) over a chosen horizon. It is not the same as a detailed project plan.
-
-Proof of concept checks whether the approach can work. A prototype explores interaction—often before a real launch. An MVP is the smallest version you put in front of real users to learn fast, including from what breaks.
-
-Roadmaps look different in discovery, validation, and growth. That alone saved me from over-planning too early.
-
-## Market and value proposition
-
-Market work is more than counting accounts. Macro forces, industry dynamics, customer behavior, and trends set constraints and openings.
-
-Value proposition is offer plus customer benefit—what you deliver and why someone cares. Pain points and “why now” become interview questions, not slide filler.
-
-## Pitching: Hook, Believe, Join
-
-A pitch asks for a next step: time, intros, lab access, funding. Formats vary; structure helps.
-
-1. **Hook** — the problem and why it matters to a real audience. Do not open with the product.
-2. **Believe** — the solution, differentiation, evidence (traction, team, recent wins).
-3. **Join** — a specific ask: money, expertise, partnership, introduction.
-
-A simple ~90 second scaffold: who you are, problem, offer for a target, value proposition, contrast with alternatives, recent milestone, call to action.
-
-## What I would tell a founder friend
-
-| Stage | Do this | Skip this |
-|-------|---------|-----------|
-| Week 1 | Write who hurts and how you will find them | Logo and LLC debate |
-| Week 2–3 | Five interviews, same script | Pitching strangers your solution |
-| Week 4 | Update BMC once with evidence | Fake revenue line in slides |
-| Before demo day | 90 s pitch aloud daily | Adding a fifteenth feature |
-
-## Related posts
-
-- [Professional résumé + JSON Resume](https://antoineboucher.info/CV/blog/posts/professional-resume-json-resume/) — packaging the same story for hiring
-- [MarketWatch Python library](https://antoineboucher.info/CV/blog/posts/marketwatch-python-trading/) — side project born from AlgoÉTS energy
-
-## Closing
-
-QcES tied tools to habits: canvas, segmentation, roadmap on one side; interviews, feedback, pitching on the other. The thread is keeping the problem central, making assumptions testable, and speaking clearly enough that people can help—not just nod.
-
-If you are in a similar program, a few well-run interviews usually teach more than a perfectly styled canvas. Consistency beats polish.

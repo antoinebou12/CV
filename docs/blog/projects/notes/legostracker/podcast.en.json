@@ -1,67 +1,60 @@
 {
-  "title": "LegosTracker: LEGO sets as a market",
+  "title": "What a price chart hides in its code",
   "lines": [
     {
       "speaker": "A",
-      "text": "Would a LEGO set from 1965 have been a good investment? LegosTracker looks at LEGO sets the way you'd look at a market, to find out."
+      "text": "LEGO set zero zero one, dash one. Released in 1965. In June 2016, its price history says sixty-seven dollars fifty, Canadian. In March 2018, a hundred and eight."
     },
     {
       "speaker": "B",
-      "text": "Ha, I like it. Where does the data come from?"
+      "text": "That's a serious jump for a box of bricks."
     },
     {
       "speaker": "A",
-      "text": "Two places. The Rebrickable catalog says which sets, parts and themes exist, and a scraper adds the prices those sets fetch over time from BrickEconomy. It's an AlgoÉTS data project, all in Python and Jupyter notebooks."
+      "text": "Sixty percent. And it's the kind of thing LegosTracker records. It's a data project from AlgoÉTS, the student trading club at ÉTS that Antoine led, made for collectors and for people learning data science on a friendly subject."
     },
     {
       "speaker": "B",
-      "text": "How does the scraper work?"
+      "text": "Where do the prices come from?"
     },
     {
       "speaker": "A",
-      "text": "It reads a list of set numbers and drives a visible Chromium window with Playwright. For each set, it searches BrickEconomy, opens the matching page and pulls out the chart data hidden in the page's script."
+      "text": "From the BrickEconomy website. The list of sets comes from another source, the Rebrickable catalogue. They only meet in the notebooks."
     },
     {
       "speaker": "B",
-      "text": "And what does it save?"
+      "text": "And how do you get numbers out of a chart on a website?"
     },
     {
       "speaker": "A",
-      "text": "The value history goes into one file per set, and when a four-band price series exists, that gets its own file. Then it reads the details, pricing, quick buy, predictions and facts panels into structured models and adds them all to one big table."
+      "text": "You don't read the picture. The page draws its chart with a script, and the numbers are sitting inside that script as plain text. The scraper opens the page in a browser, finds that block, and reads it row by row."
     },
     {
       "speaker": "B",
-      "text": "So that's the collecting. What about the analysis?"
+      "text": "That sounds almost too easy."
     },
     {
       "speaker": "A",
-      "text": "One notebook explores the Rebrickable tables, colours, parts, sets and themes, and plots counts. Another cleans the scraped prices and focuses on set zero zero one dash one, the one from 1965. It fits a linear model and a gradient boosting model on its price history and projects both to 2030."
+      "text": "There's a trap. In that script, months are counted from zero, so January is month zero. Forget to add one, and every price lands a month early."
     },
     {
       "speaker": "B",
-      "text": "Is that the only forecast?"
+      "text": "What do the notebooks do afterwards?"
     },
     {
       "speaker": "A",
-      "text": "There's also a Monte Carlo simulation on the log returns, and charts of yearly gains and of the four price bands. It's a nice little tour of different ways to think about the same price curve."
+      "text": "They try three ways of drawing a curve: a straight line, a crowd of small decision trees, and random paths. It shows how each method behaves on the same history."
     },
     {
       "speaker": "B",
-      "text": "Does it work for someone's own bricks, too?"
+      "text": "So, should I buy that 1965 set?"
     },
     {
       "speaker": "A",
-      "text": "It does. A third notebook takes a personal collection file, looks up each set's retail price and current value on BrickEconomy, and writes an updated file."
-    },
-    {
-      "speaker": "B",
-      "text": "So collectors and data-curious people both get something."
-    },
-    {
-      "speaker": "A",
-      "text": "That's the idea. The blog article tells the story with charts, and the project page lists every notebook."
+      "text": "The project won't say. The scraped data covers nine sets, and the models look at only one. It's an exercise, and the article linked from the page tells the rest with charts."
     }
   ],
-  "audio_hash": "fb751878652f298c",
-  "duration_seconds": 111
+  "audio_hash": "df46d05e6cbc697c",
+  "duration_seconds": 96,
+  "source_hash": "5248205d55b5f0b0"
 }

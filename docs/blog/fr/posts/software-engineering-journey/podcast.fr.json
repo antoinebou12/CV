@@ -1,76 +1,76 @@
 {
-  "title": "Des jeux Flash à l'ingénierie de plateforme",
+  "title": "Des jeux Flash à l'infonuagique et à la recherche en infographie",
   "lines": [
     {
       "speaker": "A",
-      "text": "Antoine n'a pas commencé dans Kubernetes. Il a commencé dans des onglets de navigateur, des boucles de jeu et un makerspace qui sentait le PLA chaud."
+      "text": "Vers 2010, un élève du secondaire programme de petits jeux Flash. En août 2026, la même personne soutient un mémoire sur l'usure de surface en infographie temps réel."
     },
     {
       "speaker": "B",
-      "text": "J'adore. Par où ça commence ?"
+      "text": "Et le même mois, il commence un stage à La Caisse, à faire passer des applications vers des conteneurs sur AWS. Qu'est-ce qui s'est passé entre les deux ?"
     },
     {
       "speaker": "A",
-      "text": "Vers 2010, au secondaire, avec de petits jeux en Flash dans le navigateur, et l'apprentissage du HTML et du JavaScript. Progresser, c'était avoir quelque chose sur lequel cliquer. Des années plus tard, il a emballé un peu de cette nostalgie dans FlashGames, qui tourne dans le navigateur."
+      "text": "Beaucoup de choses qui ressemblent à des détours. Vers 2017, il gère le makerspace de son collège : des imprimantes 3D, des casques de réalité virtuelle, et des étudiants coincés dans leur câblage un vendredi en fin de journée."
     },
     {
       "speaker": "B",
-      "text": "Puis des outils plus gros ?"
+      "text": "C'est là qu'il construit la voiture téléguidée qui ne tournait qu'à gauche ?"
     },
     {
       "speaker": "A",
-      "text": "Au cégep, il refaisait ses favoris dans Unity, CryEngine et Unreal. Au Collégial International Sainte-Anne, il gérait le makerspace, avec imprimantes 3D et casques VR, et il a construit une voiture RC pilotée par WiFi. C'est aussi là qu'il s'est mis sérieusement au web."
+      "text": "Oui. Ça pouvait venir du micrologiciel ou d'une pièce qui avait du jeu, donc il fallait vérifier les deux. Ensuite, deux étés chez Algolux, en imagerie. Il automatise des tests de caméras et participe à un jeu de données d'environ douze mille photos prises dehors."
     },
     {
       "speaker": "B",
-      "text": "Le premier chapitre professionnel ?"
+      "text": "Là, on change de métier. Un jeu, ça marche quand ça donne la bonne impression. Une caméra, il faut que ça s'accorde avec une mesure."
     },
     {
       "speaker": "A",
-      "text": "Un stage de cinq semaines chez Algolux, en imagerie computationnelle : outils Python, analyse de couleur RAW, piles Ansible. Il résume l'habitude acquise ainsi : mesurer, automatiser, documenter."
+      "text": "Puis il arrive à l'ÉTS, et il construit un hydroglisseur. Un plateau de bois, une jupe bleue, un ventilateur jaune et énormément de ruban rouge."
     },
     {
       "speaker": "B",
-      "text": "Et ensuite l'ÉTS ?"
+      "text": "Je suis ravi que ça fasse partie d'un parcours en logiciel."
     },
     {
       "speaker": "A",
-      "text": "Là où les projets d'école se sont empilés en carrière. Un aéroglisseur de fin d'études avec ventilateur de sustentation, jupe bleue et pièces imprimées en 3D. Un baccalauréat de 2018 à 2023, des ateliers à AlgoÉTS, le club de trading algorithmique. Des stages chez Wandrian, Power Go et Intact, puis un poste chez IONODES, sur une plateforme cloud IoT."
+      "text": "Mais ça s'y tient ! La sustentation, la poussée et l'électronique doivent marcher ensemble dans le même petit espace. Ses stages, après, c'est le même problème : des billets de train et des paiements, des catalogues dans quatre formats, une inscription en six étapes."
     },
     {
       "speaker": "B",
-      "text": "Un aéroglisseur enseigne l'intégration avant les microservices."
+      "text": "Et pendant ce temps, il préside le club de trading algorithmique pendant deux ans. Leur compétition de trading simulé réunit plus de 170 participants."
     },
     {
       "speaker": "A",
-      "text": "C'est son idée. Il fait maintenant une maîtrise à l'ÉTS sur le rendu en temps réel et l'usure des surfaces avec friction dynamique, ce qui ramène les graphiques dans le parcours."
+      "text": "Ensuite, il se met à enseigner. À Polytechnique Montréal, dans le cours de DevSecOps, il monte l'espace GitLab qu'une vingtaine d'équipes utilisent en même temps."
     },
     {
       "speaker": "B",
-      "text": "Et les années 2020 ?"
+      "text": "Donc une erreur dans un gabarit se retrouve dans vingt projets d'un coup. Il vaut mieux se relire."
     },
     {
       "speaker": "A",
-      "text": "Plateforme, sécurité et enseignement. CI/CD GitLab, GCP, tests Playwright, des laboratoires DevSecOps à Polytechnique Montréal avec des gabarits GitLab pour une vingtaine d'équipes, et des cours de bases de données distribuées et de laboratoires mobiles à l'ÉTS."
+      "text": "C'est moitié salle de classe, moitié exploitation. Et presque toute l'année 2025, il explique des pipelines à ses étudiants tout en dépendant des siens, dans un institut de recherche en cybersécurité."
     },
     {
       "speaker": "B",
-      "text": "Qu'est-ce qui est resté constant ?"
+      "text": "Et l'infographie, elle revient quand ?"
     },
     {
       "speaker": "A",
-      "text": "Des frontières backend claires, des plateformes où le développement local fonctionne, et des chemins de livraison volontairement ennuyeux. Son conseil : suivre les problèmes où l'on voit toute la boucle, code, déploiement, exploitation, amélioration."
+      "text": "Avec la maîtrise. Quand deux objets frottent dans une simulation, le solveur calcule avec quelle force et dans quelle direction, puis d'habitude il s'en débarrasse. Lui, il garde l'information et s'en sert pour changer la texture et le frottement à l'endroit du contact."
     },
     {
       "speaker": "B",
-      "text": "Chouette. Où trouver ces histoires ?"
+      "text": "Et une partie est retournée dans une bibliothèque C plus plus partagée. La boucle est belle : comme avec les jeux Flash, quelque chose à l'écran qui réagit."
     },
     {
       "speaker": "A",
-      "text": "L'article complet a le schéma du parcours, des photos de l'aéroglisseur et de l'atelier du club, et des liens vers chaque projet."
+      "text": "Pour la suite, il cherche un travail qui garde les deux moitiés ensemble. L'article a les photos, et oui, l'hydroglisseur est dedans."
     }
   ],
-  "source_hash": "1fbee823f1cf33a3",
-  "audio_hash": "30009294826ecfe4",
-  "duration_seconds": 160
+  "audio_hash": "73d0556d6ee39fe6",
+  "duration_seconds": 175,
+  "source_hash": "174db3b9d37a9d94"
 }

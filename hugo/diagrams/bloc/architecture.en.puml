@@ -1,0 +1,18 @@
+left to right direction
+package "Blender" {
+  component "Sidebar panel" as pa
+  component "Operators" as o
+  database "Preferences\nconnections and keys" as pr
+  component "3D scene" as s
+}
+component "minio" as mc
+component "boto3" as bc
+cloud "MinIO server" as m
+cloud "Amazon S3" as a
+pa --> o
+o --> pr
+o --> mc
+o --> bc
+o --> s
+mc --> m
+bc --> a

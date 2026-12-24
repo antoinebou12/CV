@@ -1,0 +1,9 @@
+rectangle "The pixel's point: st" as st
+rectangle "q: noise read at st" as q
+rectangle "r: noise read at st,\nmoved by q" as r
+rectangle "f: noise read at st,\nmoved by r" as f
+rectangle "The colour of the pixel" as c
+st -down-> q
+q -down-> r : first push
+r -down-> f : second push
+f -down-> c

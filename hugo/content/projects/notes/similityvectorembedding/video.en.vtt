@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 18f0291f9c3e2f17
+
+00:00:00.500 --> 00:00:02.145
+Find films close to one you liked
+
+00:00:03.415 --> 00:00:07.638
+The credits roll, you loved it, and now you want another film in the same vein.
+
+00:00:07.958 --> 00:00:15.950
+These notebooks from the AlgoÉTS club turn 631 films into lists of numbers, so similar ones end up close.
+
+00:00:17.220 --> 00:00:24.170
+Each film in the catalog becomes a short text with its summary and its cast, and a language model turns that text into a vector.
+
+00:00:24.490 --> 00:00:29.397
+A vector database keeps them all, and hands back the closest films when you give it a title.
+
+00:00:30.667 --> 00:00:34.582
+Type The Matrix, even a bit wrong, and its two sequels come out first.
+
+00:00:34.902 --> 00:00:38.237
+Rate several films, and the search leans toward your favorites.
+
+00:00:38.557 --> 00:00:42.297
+Put keyword search and a graph of shared actors beside the vectors.
+
+00:00:43.567 --> 00:00:47.635
+Right after the sequels, the computer suggests The Mummy. You be the judge.

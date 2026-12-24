@@ -1,0 +1,17 @@
+left to right direction
+actor "Administrateur" as you
+component "setup.sh" as s
+component "menu.sh\nécrans whiptail" as m
+component "install.sh, docker.sh\npaquets système" as i
+component "containers.sh" as c
+folder "containers/<nom>/\nscript + fichier Compose" as f
+component "firewall.sh\nufw" as fw
+file "config.yml" as cfg
+you --> s
+s --> m
+m --> i
+m --> c
+c --> f
+c --> fw
+c ..> cfg
+fw ..> cfg

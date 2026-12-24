@@ -1,44 +1,60 @@
 {
-  "title": "RetroArch in a browser, from a container",
+  "title": "A website pretending to be a disk",
   "lines": [
     {
       "speaker": "A",
-      "text": "What if you could open a retro game emulator in any browser, with nothing to install?"
+      "text": "An emulator written for a desktop computer wakes up inside a browser tab. It looks for its folders. There's no disk."
     },
     {
       "speaker": "B",
-      "text": "Is that possible?"
+      "text": "Poor thing. What does it do?"
     },
     {
       "speaker": "A",
-      "text": "That's what this project packages. It takes a WebAssembly build of RetroArch and wraps it in a Docker container, so the emulator runs straight in the browser."
+      "text": "Somebody builds it a fake one. That's how RetroArch, a front end for many old-console emulators, can run inside a web page. Some folders are really files on the server, fetched when the emulator opens them. Your saves stay in your browser."
     },
     {
       "speaker": "B",
-      "text": "What's inside the repository?"
+      "text": "And it never notices?"
     },
     {
       "speaker": "A",
-      "text": "The browser runtime files, plus scripts and the container assembly that put it all together for a static web server. Antoine's note makes a clear point: hosting the player and supplying game content are separate concerns."
+      "text": "It thinks it's at home. There's just one snag. A browser can't list what's in a web folder. So each time the server starts, a small tool writes a table of contents for the player to read."
     },
     {
       "speaker": "B",
-      "text": "So the repo is the player, not the games."
+      "text": "Where does Antoine come in?"
     },
     {
       "speaker": "A",
-      "text": "Right. It's a neat way to show how an emulator can be shipped as a simple web bundle. The project is MIT licensed, now archived."
+      "text": "He did the packaging. The emulators are the work of the libretro project, and the notes credit Inglebard's files as a base. He put it all in a container, so you start one thing at home and open the page from any computer on your network."
     },
     {
       "speaker": "B",
-      "text": "Zero install, one container."
+      "text": "So my old server would do the hard work?"
     },
     {
       "speaker": "A",
-      "text": "Exactly. The written page has more on how it's assembled."
+      "text": "Barely any. It hands out files. The game runs on the computer that shows the page."
+    },
+    {
+      "speaker": "B",
+      "text": "And the games?"
+    },
+    {
+      "speaker": "A",
+      "text": "You bring your own, ones you legally own. The page is clear on that, and it has you remove a download script from the build before you start."
+    },
+    {
+      "speaker": "B",
+      "text": "Is it still maintained?"
+    },
+    {
+      "speaker": "A",
+      "text": "It's archived. The build always asked for yesterday's version of the player, which was handy but fragile. Antoine's lesson is to pin an exact version, so the same recipe gives the same result every time."
     }
   ],
-  "audio_hash": "0a5d6869cf905041",
-  "duration_seconds": 50,
-  "source_hash": "e8136c2adfe50a5b"
+  "audio_hash": "deb601139f243b04",
+  "duration_seconds": 89,
+  "source_hash": "076a0414d792b027"
 }

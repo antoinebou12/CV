@@ -1,0 +1,41 @@
+{{- /* A sequence diagram in plain HTML. Inner text:
+         actors: You | Claude | uml-mcp
+         You -> Claude: Draw the order system
+         uml-mcp --> Claude: The picture          (dashed: an answer)
+         uml-mcp -> uml-mcp: Checks the syntax    (a step inside one actor)
+         == If the check fails                    (a divider)
+       Parameter: title. On phones each step reads "You to Claude". */ -}}
+{{- $fr := eq .Page.Lang "fr" -}}{{- $actors := slice -}}{{- $rows := slice -}}
+{{- range split (trim .Inner "\n\r ") "\n" -}}
+  {{- $l := strings.TrimSpace . -}}
+  {{- if not $l -}}
+  {{- else if strings.HasPrefix $l "actors:" -}}
+    {{- range split (strings.TrimPrefix "actors:" $l) "|" -}}{{- $actors = $actors | append (strings.TrimSpace .) -}}{{- end -}}
+  {{- else if strings.HasPrefix $l "==" -}}
+    {{- $rows = $rows | append (dict "divider" (strings.TrimSpace (strings.TrimPrefix "==" $l))) -}}
+  {{- else -}}
+    {{- $m := index (findRESubmatch `^(.+?)\s*(-{1,2}>)\s*([^:]+?)\s*:\s*(.+)$` $l 1) 0 -}}
+    {{- if not $m -}}{{- errorf "%s: sequence line not understood: %s" $.Position $l -}}{{- end -}}
+    {{- $a := -1 -}}{{- $b := -1 -}}
+    {{- range $k, $n := $actors -}}{{- if eq $n (index $m 1) -}}{{- $a = $k -}}{{- end -}}{{- if eq $n (index $m 3) -}}{{- $b = $k -}}{{- end -}}{{- end -}}
+    {{- if or (lt $a 0) (lt $b 0) -}}{{- errorf "%s: unknown actor in: %s" $.Position $l -}}{{- end -}}
+    {{- $rows = $rows | append (dict "a" (int $a) "b" (int $b) "from" (index $m 1) "to" (index $m 3) "text" (index $m 4) "reply" (eq (index $m 2) "-->")) -}}
+  {{- end -}}
+{{- end -}}
+<figure class="seq" style="--n:{{ len $actors }}" data-seq>
+  {{ with .Get "title" }}<figcaption>{{ . }}</figcaption>{{ end }}
+  <div class="seq-actors" aria-hidden="true">{{ range $actors }}<span>{{ . }}</span>{{ end }}</div>
+  <ol class="seq-steps">
+    {{- range $rows }}
+    {{- if .divider }}
+    <li class="seq-part">{{ .divider }}</li>
+    {{- else }}
+    {{- $lo := cond (lt .a .b) .a .b -}}{{- $hi := cond (lt .a .b) .b .a }}
+    <li class="{{ if eq .a .b }}self{{ else if lt .a .b }}right{{ else }}left{{ end }}{{ if .reply }} reply{{ end }}" style="--at:{{ add $lo 1 }};--span:{{ add (sub $hi $lo) 1 }}">
+      <span class="seq-who">{{ .from }}{{ if ne .a .b }} {{ if $fr }}vers{{ else }}to{{ end }} {{ .to }}{{ end }}</span>
+      <span class="seq-text">{{ .text | $.Page.RenderString }}</span>
+    </li>
+    {{- end }}
+    {{- end }}
+  </ol>
+</figure>

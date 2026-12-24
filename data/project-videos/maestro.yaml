@@ -1,0 +1,34 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "From a page of sheet music to sound"
+  goal:
+    - "You find an old score in a drawer, and you would love to hear it, but nobody at home can play it."
+    - "Maestro reads a scanned page and returns a MIDI file, which music software can play."
+  parts: ["Scanned page", "Audiveris", "music21", "MIDI file"]
+  how:
+    - "You drop a picture or a PDF and choose the tempo."
+    - "Audiveris reads the symbols, then music21 turns them into notes with a length and a speed."
+  uses:
+    - { label: "Hear a score", say: "Listen to a printed page before you learn it." }
+    - { label: "Skip the retyping", say: "Open the result in your music software and correct it there." }
+    - { label: "Study the server", say: "See how it checks what a file really is before trusting it." }
+  close: "Maestro is a final-year team project at ÉTS. My fork works on the containers and the tests, not on the piano."
+  image: images/app.webp
+  image_alt: "Maestro page with a box to drop a music sheet, and tempo options"
+fr:
+  tagline: "D'une partition papier au son"
+  goal:
+    - "Vous trouvez une vieille partition dans un tiroir, vous aimeriez l'entendre, mais personne à la maison ne sait la jouer."
+    - "Maestro lit une page numérisée et rend un fichier MIDI, qu'un logiciel de musique peut jouer."
+  parts: ["Page numérisée", "Audiveris", "music21", "Fichier MIDI"]
+  how:
+    - "Vous déposez une image ou un PDF et vous choisissez le tempo."
+    - "Audiveris lit les symboles, puis music21 en fait des notes, avec une durée et une vitesse."
+  uses:
+    - { label: "Entendre une partition", say: "Écoutez une page imprimée avant de l'apprendre." }
+    - { label: "Éviter la saisie", say: "Ouvrez le résultat dans votre logiciel de musique et corrigez-le là." }
+    - { label: "Étudier le serveur", say: "Voyez comment il vérifie la vraie nature d'un fichier avant de s'y fier." }
+  close: "Maestro est un projet de fin d'études fait en équipe à l'ÉTS. Mon fork touche aux conteneurs et aux tests, pas au piano."
+  image: images/app.webp
+  image_alt: "Page de Maestro avec une zone où déposer une partition et des options de tempo"

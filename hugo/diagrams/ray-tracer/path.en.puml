@@ -1,0 +1,10 @@
+start
+:Send a ray from the camera through one pixel;
+repeat
+  :Find the first object it touches;
+  :If it glows, add its light;
+  :Aim at a lamp: add its light if nothing blocks the way;
+  :Bounce: mirror, glass or matte;
+repeat while (Enough light left to matter?) is (yes) not (no)
+:Average with the earlier paths of this pixel;
+stop

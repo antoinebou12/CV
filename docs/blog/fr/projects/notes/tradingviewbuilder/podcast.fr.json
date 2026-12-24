@@ -1,67 +1,64 @@
 {
-  "title": "TradingViewBuilder : des scripts de graphiques prêts à coller",
+  "title": "La règle qui a besoin de chiffres",
   "lines": [
     {
+      "speaker": "B",
+      "text": "J’ai une stratégie infaillible : acheter quand ça monte."
+    },
+    {
       "speaker": "A",
-      "text": "Imaginez que vous voulez voir où deux moyennes mobiles se croisent sur le graphique d’une action. Vous pouvez passer une soirée à écrire le script, ou en coller un qui existe déjà."
+      "text": "Ça monte depuis quand ? Et par rapport à quoi ?"
     },
     {
       "speaker": "B",
-      "text": "Je prendrais la deuxième option. Où est-ce que je le trouve ?"
+      "text": "Bon. J’ai une stratégie floue."
     },
     {
       "speaker": "A",
-      "text": "Dans TradingViewBuilder. C’est une collection de scripts TradingView écrits en Pine Script, un fichier par technique. C’est un dépôt AlgoÉTS, pour les traders qui veulent des points de départ lisibles à ajuster."
+      "text": "C’est là qu’un script est utile : il t’oblige à choisir. TradingViewBuilder, c’est une petite étagère de scripts pour le site de graphiques TradingView, un fichier par technique. Le dépôt appartient à AlgoÉTS, le club étudiant de trading algorithmique qu’Antoine a dirigé."
     },
     {
       "speaker": "B",
-      "text": "Quelles techniques, au juste ?"
+      "text": "Par quoi je commence ?"
     },
     {
       "speaker": "A",
-      "text": "Les classiques. Croisements de moyennes mobiles, MACD, RSI, bandes de Bollinger, régression linéaire, Relative Vigor Index et bandes d’écart-type. Huit techniques en tout."
+      "text": "Par le croisement de moyennes. Tu fais la moyenne des derniers prix de clôture. Une moyenne courte réagit vite, une longue prend son temps. Quand la courte passe au-dessus de la longue, voilà ton signal."
     },
     {
       "speaker": "B",
-      "text": "Et chaque fichier sert à afficher quelque chose, ou à passer des ordres ?"
+      "text": "Donc, j’achète au plus bas ?"
     },
     {
       "speaker": "A",
-      "text": "Les deux, pour la plupart. Un indicateur trace seulement des valeurs sur le graphique. Une stratégie ajoute des règles d’entrée, par exemple acheter quand une moyenne courte passe au-dessus d’une plus longue, et vendre à découvert au croisement inverse."
+      "text": "Eh non. Le signal arrive en retard. Dans l’exemple de la page, le creux était deux barres plus tôt."
     },
     {
       "speaker": "B",
-      "text": "Donc l’indicateur, c’est l’image, et la stratégie, c’est l’image plus la décision."
+      "text": "C’est moins glorieux, mais c’est clair."
     },
     {
       "speaker": "A",
-      "text": "Exactement. Celle du RSI achète quand l’indice repasse au-dessus de 30 et vend quand il passe sous 70. Celle de Bollinger surveille la clôture par rapport à des bandes à deux écarts-types sur vingt barres."
+      "text": "Et ça se voit à l’écran. Tu colles un fichier dans TradingView, tu regardes les lignes, tu changes une période, et tout l’historique est recalculé."
     },
     {
       "speaker": "B",
-      "text": "Qu’est-ce qu’il faut installer ?"
+      "text": "Est-ce que ça achète pour vrai ?"
     },
     {
       "speaker": "A",
-      "text": "Rien. On se connecte à TradingView, on ouvre le Pine Editor sous un graphique, on colle un fichier et on clique sur Add to Chart. On peut enregistrer le script sous un nom pour le garder."
+      "text": "Non, les stratégies font des opérations simulées. Et la plupart ont un jumeau qui ne fait que dessiner."
     },
     {
       "speaker": "B",
-      "text": "Je peux changer les chiffres sans toucher au code ?"
+      "text": "Et si j’ajuste jusqu’à ce que la courbe soit parfaite ?"
     },
     {
       "speaker": "A",
-      "text": "Oui. Chaque période, chaque multiplicateur et chaque seuil est un paramètre. L’engrenage à côté du nom du script permet de modifier périodes, sources, niveaux et couleurs, et les bandes, moyennes et lignes de signal s’affichent directement sur le graphique."
-    },
-    {
-      "speaker": "B",
-      "text": "Y a-t-il quelque chose de plus ambitieux dans le lot ?"
-    },
-    {
-      "speaker": "A",
-      "text": "Un fichier esquisse une idée de momentum en séries temporelles. Il liste soixante contrats à terme, mesure le rendement de chacun sur douze fois vingt et une barres, achète les gagnants, vend à découvert les perdants, et dimensionne les positions avec une cible de volatilité et un plafond de levier. C’est ça. La page écrite a le tableau complet des techniques et les étapes de démarrage si vous voulez en essayer une."
+      "text": "Tu auras appris le passé par cœur. Un bel essai sur de vieux prix ne promet rien. Ce sont des exemples de code, pas des conseils de placement, et certains demandent peut-être une retouche avant de compiler. La page refait un croisement avec cinq prix, à la main."
     }
   ],
-  "audio_hash": "1bf56d3da068658f",
-  "duration_seconds": 145
+  "audio_hash": "47d91afcc93c97b9",
+  "duration_seconds": 98,
+  "source_hash": "63c675035ad49f3a"
 }

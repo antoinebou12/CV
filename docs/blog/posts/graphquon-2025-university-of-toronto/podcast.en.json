@@ -1,72 +1,76 @@
 {
-  "title": "Where to Wear? A talk on frictional wear",
+  "title": "A mixing bowl walks into a graphics workshop",
   "lines": [
     {
       "speaker": "A",
-      "text": "Every surface has a biography written by frictional contact. That's the opening line of a talk Antoine gave in Toronto, and it makes you look at a worn bathroom tile differently."
+      "text": "Look at the bottom of an old mixing bowl. The scratches go around in circles. Now look at a lasagna pan. They run in lines."
     },
     {
       "speaker": "B",
-      "text": "A bathroom tile has a biography? Okay, you have my attention. What was the talk?"
+      "text": "Because one gets stirred and the other gets cut. Okay, I already like this. Where are we going?"
     },
     {
       "speaker": "A",
-      "text": "It was called Where to Wear? Antoine presented it with Sheldon Andrews from ÉTS at GraphQuon 2025, the Quebec and Ontario pre-SIGGRAPH workshop, held on November 15 and 16 at the University of Toronto. The big idea is that time, contact and energy loss change how a surface looks and behaves."
+      "text": "To Toronto, in November 2025. Antoine opened his talk at GraphQuon with exactly those two objects, to ask a computer graphics question: where should things wear?"
     },
     {
       "speaker": "B",
-      "text": "So wear, like scratches on a tool?"
+      "text": "Remind me what GraphQuon is."
     },
     {
       "speaker": "A",
-      "text": "Exactly. Worn patterns on tile in an engineering school, scratches on tools, gaming materials, even robot grippers. The talk shows how to predict that wear and turn it into something graphics can use."
+      "text": "It's a workshop where graphics labs from Quebec and Ontario show each other work that isn't finished yet, before the deadline for the big conference, SIGGRAPH. People come to get feedback while there's still time to use it."
     },
     {
       "speaker": "B",
-      "text": "How does it get from physics to pictures?"
+      "text": "Was it his first one?"
     },
     {
       "speaker": "A",
-      "text": "It starts with the mechanics, Archard wear and energy-based wear laws. Then comes a graphics pipeline. You build a contact mask, use orthographic volumes, work out tangential velocity and traction, and integrate all that into the texture. Think of a path through a lawn: the more feet walk there, the more the grass wears, and the texture records the story."
+      "text": "No, and that's the nice part. A year earlier he was on the hosting side, when the workshop came to ÉTS in Montréal. He looked after the website."
     },
     {
       "speaker": "B",
-      "text": "And how do you check that it looks right?"
+      "text": "So the glamorous job."
     },
     {
       "speaker": "A",
-      "text": "The deck covers validation ideas too, like capturing real surfaces with a GelSight sensor and interpolating from a materials atlas."
+      "text": "He rebuilt it, gave it a 3D background, and put the whole schedule in a single data file, so a last-minute change was a quick edit. One of his updates went in the evening before people arrived."
     },
     {
       "speaker": "B",
-      "text": "Why GraphQuon in particular?"
+      "text": "That sounds like every event I've ever worked on."
     },
     {
       "speaker": "A",
-      "text": "It's where graphics labs from Quebec and Ontario share work before SIGGRAPH season: short talks, posters, honest feedback from people who build simulators and renderers. Antoine had helped build the GraphQuon 2024 site at ÉTS, so presenting in Toronto felt like the same community, just a few hours down the road."
+      "text": "Between sessions he also talked with Masha Shugrina from NVIDIA, one of the keynote speakers, about a brush that paints textures onto 3D objects with a diffusion model. That's close to his own research on how a surface changes."
     },
     {
       "speaker": "B",
-      "text": "Is this connected to his other work?"
+      "text": "And then Toronto. What did he actually show?"
     },
     {
       "speaker": "A",
-      "text": "Yes, it connects to his research at ÉTS on three-D fabrication and validation of frictional surfaces."
+      "text": "A simulation where the scratches appear by themselves. When two objects touch, it checks which one is softer, finds the exact zone of contact, works out how fast it slides and how hard friction pulls, and writes the result into the surface. There's a line on his second slide: every surface has a biography written by frictional contact."
     },
     {
       "speaker": "B",
-      "text": "And what did he take away from it?"
+      "text": "That's a great line. What did the room say?"
     },
     {
       "speaker": "A",
-      "text": "That a talk can surface good questions before a paper exists, and that the hallway conversations mattered as much as the podium."
+      "text": "They asked how you'd validate it on real things, like clothing. And that fed the next step: real samples, rubbed on a bench and scanned. They became a full part of the thesis he defended the following summer."
     },
     {
       "speaker": "B",
-      "text": "Nice. The write-up has the pipeline diagram, the full slide deck to download, and a few photos from Toronto."
+      "text": "So the workshop did its job."
+    },
+    {
+      "speaker": "A",
+      "text": "It did. The article has photos from both years, and you can download the full slide deck, videos included."
     }
   ],
-  "source_hash": "176c82d5da1b661d",
-  "audio_hash": "cf8f1f323760a4d1",
-  "duration_seconds": 135
+  "audio_hash": "9cbdccbea262eb1a",
+  "duration_seconds": 128,
+  "source_hash": "598a61dcc809ae5a"
 }

@@ -1,0 +1,16 @@
+left to right direction
+rectangle "Cartes PNG\n(hors du dépôt)" as W
+rectangle "generate_datasets.py" as G
+database "data/parquet\n(Git LFS)" as P
+database "data/shards\n(Git LFS)" as S
+rectangle "alignment/\nalign, bake" as A
+rectangle "serve_local.py" as SV
+rectangle "Visionneuse WebGPU" as V
+W --> G
+G --> P
+G --> S
+P --> A
+A --> P : réempaquette
+P --> SV
+SV --> A : demande d'alignement
+SV --> V

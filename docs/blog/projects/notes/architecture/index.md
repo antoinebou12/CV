@@ -1,85 +1,115 @@
-# architecture: Architecture as editable documentation
+# architecture: a home lab drawn as text
 
-> This archived repository stores a home-infrastructure diagram in several formats. Its architecture is a documentation workflow: editable sources produce…
+> An archived snapshot of my home lab as diagrams: a text version in C4 PlantUML and a drawn version in draw.io, for anyone who documents servers.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/architecture/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/architecture/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/architecture
-- License: MIT
-- Inspected revision: a511b1a730ced19f6340548d5a46e20ae6e2df9b
+- Created: 2022-08-16. Last activity: 2023-07-09 (archived)
+- Commits: 13. Stars: 1. License: MIT
+- Languages: HTML 100%
 
-## Summary
 
-This archived repository stores a home-infrastructure diagram in several formats. Its architecture is a documentation workflow: editable sources produce diagrams that can be opened or viewed without a running application.
 
-**Why it exists:** Editable home-infrastructure diagrams preserved as PlantUML and draw.io sources, with HTML and image exports.
+## Why draw your own servers
 
-**Best fit:** Reading an archived infrastructure snapshot or editing its diagram sources to document a homelab.
+A home lab grows one machine at a time: a small rented server, a hypervisor at home (software that runs virtual machines), a storage box, a few containers. Six months later, you no longer remember what talks to what. A diagram is the map you read before you unplug something.
 
-## Use cases
+This repository holds such a map, as I had it in 2022 and 2023. It is archived, so treat it as a picture of that time and not of what runs today. It is useful to someone who wants an example of documenting a lab, with two tools side by side.
 
-C4 PlantUML and draw.io diagrams of a home lab: Cloudflare, an OVH VPS, hypervisors, a NAS and services.
+## Two ways to draw the same thing
 
-- **View the v1 draw.io diagram** (Reader, Diagram renderers): architecture.drawio.html embeds the draw.io XML in the diagrams.net viewer script, with zoom, layers and lightbox; the README links it as v1.
-- **Render the v2 C4 diagram** (Reader, Diagram renderers): architecture.plantuml includes C4_Deployment, Font Awesome, OSA and Office icon sets; the README v2 link is an encoded render on the PlantUML server.
-- **Trace external access paths** (Reader): The Rel lines show users reaching Cloudflare over HTTPS, Cloudflare forwarding to the OVH VPS, the VPS reaching the home and personal networks over WireGuard, and the admin using Teleport over SSH.
-- **Inventory VMs and containers** (Reader): Deployment nodes list XCP-ng, Proxmox and Windows hosts, a QNAP NAS with a media stack, and VMs such as Talos (Portainer, AI News Tracker, Freqtrade), Home Assistant and Caddy with Prometheus and Grafana, each with CPU, RAM and disk properties.
-- **Edit and re-export the diagram** (Diagram maintainer, Diagram renderers): The maintainer edits architecture.plantuml or architecture.drawio and exports a picture such as home architecture.png.
+| File | What it is |
+| --- | --- |
+| `architecture.plantuml` | Text that generates a diagram, using the C4 deployment style |
+| `home architecture.png` | A rendering of that kind of diagram |
+| `architecture.drawio` | A diagram moved around by hand, in draw.io |
+| `architecture.drawio.html`, `.png` | Its web viewer and its exported image |
 
-### Scenario: Follow a web request into the home lab
+Text diagrams are easy to compare between versions, but the computer decides where the boxes go. Hand-drawn ones look the way you want, but a change is hard to read in Git. C4 is a convention for drawing software at different zoom levels: people, systems, containers, and the lines between them.
 
-1. Open architecture.plantuml, or the v2 link in README.md rendered by the PlantUML server.
-2. Start at the User person, who reaches Cloudflare (CDN and reverse proxy) over HTTPS.
-3. Follow Cloudflare to the OVH VPS, which runs Caddy, Teleport and Uptime Kuma.
-4. Follow the WireGuard link from the VPS to the Personal Network and its Proxmox host.
-5. See the Caddy VM route traffic to AI News Tracker, Marketwatch, Portainer, Plex and Jellyfin.
+## The way in
 
-## Languages (GitHub Linguist bytes)
+*Diagram: Only one path leads in from the Internet, and it passes through the rented server.*
 
-| Language | % |
-| --- | ---: |
-| HTML | 100 |
+**Two kinds of visitors**
 
-## Features and components
-
-- **Editable sources** — The root includes both a PlantUML source and a draw.io document. These are separate diagram representations. Their presence does not mean that one is automatically generated from the other.
-- **Published views** — PNG and HTML files provide convenient viewing formats. The README links readers to those representations. The repository describes infrastructure; it does not deploy or monitor the services shown.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- PlantUML source → PlantUML rendering
-- PlantUML rendering → Diagram image
-- draw.io source → HTML and PNG export
-
-```mermaid
-flowchart LR
-  n0["PlantUML source"]
-  n1["PlantUML rendering"]
-  n2["Diagram image"]
-  n3["draw.io source"]
-  n4["HTML and PNG export"]
-  n0 --> n1
-  n1 --> n2
-  n3 --> n4
+```text
+actors: Visitor | Cloudflare | VPS | Home
+Visitor -> Cloudflare: Asks for a page over HTTPS
+Cloudflare -> VPS: Forwards it over HTTPS
+VPS -> Home: Passes it through a WireGuard tunnel
+Home --> VPS: Answer
+VPS --> Cloudflare: Answer
+Cloudflare --> Visitor: Page
+== the administrator
+VPS -> VPS: Admin connects with SSH through Teleport
 ```
 
-**One path through the code:** Choose the editable format first, then compare its rendered view with the exported image. Keeping both paths visible helps prevent a screenshot from becoming the only surviving description of the system.
+Cloudflare stands in front as a doorman. WireGuard is a private tunnel between two machines. Teleport controls who may open a remote shell. This is what the diagram describes; I have not verified any of it against a running system.
 
-## Constraints and checks
+## A trap in the text format
 
-This is an archived infrastructure snapshot. Service names and connections in a diagram do not prove that those services are still running or reachable.
+[architecture.plantuml](https://github.com/antoinebou12/architecture/blob/a511b1a730ced19f6340548d5a46e20ae6e2df9b/architecture.plantuml#L40-L57)
 
-## Files to read
+```plantuml
+System_Boundary(cloud, "Cloud", $tags="cloud") {
+    Deployment_Node(azure, "Azure", $tags="azure") {
+        Container(blob, "Blob Storage", "Stores CVs & papers", $tags="storage")
+        AddProperty("Storage Capacity", "10GB")
+    }
+}
 
-- [README.md](https://github.com/antoinebou12/architecture/blob/main/README.md)
-- [architecture.plantuml](https://github.com/antoinebou12/architecture/blob/main/architecture.plantuml)
-- [architecture.drawio](https://github.com/antoinebou12/architecture/blob/main/architecture.drawio)
+System_Boundary(ovh, "OVH", $tags="cloud") {
+    AddProperty("Cost", "$6 per month")
+    AddProperty("CPU", "1")
+    AddProperty("RAM", "2GB")
+    AddProperty("Disk", "20GB")
+    Deployment_Node(vps, "OVH VPS", "Virtual Private Server", $tags="hypervisor") {
+        Container(teleport, "Teleport", "Access management for SSH", $tags="teleport")
+        Container(uptime, "Uptime Kuma", "Uptime monitoring", $tags="docker")
+        Container(caddy, "Caddy", "Reverse Proxy", $tags="docker")
+    }
+}
+```
+
+- Lines 1-4: A boundary named Cloud, with Azure file storage inside.
+- Lines 3-4: The property is written after the storage box. In this library a property attaches to the next element declared, so it lands elsewhere.
+- Lines 8-11: Cost, processor, memory and disk, written before the server.
+- Lines 12: The rented server. In the rendered picture it also shows the storage capacity meant for Azure.
+- Lines 13-15: The three services on it: remote access, uptime checks and a reverse proxy, the program that sends each web request to the right place.
+
+It is a good reason to look at the rendered picture and not only at the source.
+
+## Draw it yourself
+
+```bash
+git clone https://github.com/antoinebou12/architecture
+plantuml architecture/architecture.plantuml
+```
+
+I did not run these commands for this page. PlantUML needs Java, and this file downloads icon and C4 libraries from GitHub while it renders. Open `architecture.drawio` in [diagrams.net](https://app.diagrams.net/).
+
+## Care when you publish a map
+
+A diagram of your own network tells a stranger what to look for. Leave out addresses, names of accounts and exact versions, or keep the detailed copy private.
+
+## Limits {#limits}
+
+- It is a snapshot. Nothing checks it against the real machines.
+- The two versions do not show the same services.
+- Some properties sit on the wrong boxes in the text version, as shown above.
+- The README's first link points to an older account name and may not work.
+
+## Sources {#sources}
+
+- [README](https://github.com/antoinebou12/architecture/blob/main/README.md)
+- [`architecture.plantuml`](https://github.com/antoinebou12/architecture/blob/main/architecture.plantuml)
+- [Rendered picture](https://github.com/antoinebou12/architecture/blob/main/home%20architecture.png)
 
 

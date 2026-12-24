@@ -1,0 +1,12 @@
+start
+:Lire une ligne du fichier;
+if (Marquée Estimate, ou datée\naprès la collecte ?) then (oui)
+  :L'enlever : une prévision;
+  stop
+endif
+if (Sur le calendrier régulier ?) then (oui)
+  :La mettre de côté :\nsans doute une estimation;
+  stop
+endif
+:La garder : peut-être une vente;
+stop

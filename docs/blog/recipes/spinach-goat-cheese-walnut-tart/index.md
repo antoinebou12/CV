@@ -8,9 +8,11 @@
 - Published: 2024-01-05
 - Updated: 2024-01-05
 - Tags: Vegetarian, Baking
-- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)![Spinach and goat cheese savory tart](https://antoineboucher.info/CV/blog/recipes/spinach-goat-cheese-walnut-tart/images/featured.jpg)
+- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-*Photo: [Unsplash](https://unsplash.com/photos/1546833999-b9f581a1996d)*
+
+
+![Spinach and goat cheese savory tart](https://antoineboucher.info/CV/blog/recipes/spinach-goat-cheese-walnut-tart/images/featured.webp)
 
 ## Category
 
@@ -60,3 +62,4 @@ Honey is added after baking so it stays aromatic and does not scorch.
 ## Review
 
 ⭐⭐⭐⭐ — Balanced sweet-salty-nutty; good for brunch or a light dinner with a green salad.
+

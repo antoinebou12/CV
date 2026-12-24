@@ -1,67 +1,68 @@
 {
-  "title": "BatchBacktesting : une stratégie, plusieurs instruments",
+  "title": "Sept pertes, trois gains",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imaginez que vous avez une idée de stratégie et que vous voulez savoir comment elle se comporte sur une douzaine d’instruments, pas seulement sur le premier essayé. À la main, c’est long. BatchBacktesting en fait un traitement reproductible."
+      "text": "Dix transactions : sept perdantes, trois gagnantes. Tu gardes la règle ou tu la jettes ?"
     },
     {
       "speaker": "B",
-      "text": "Reproductible comment ? C’est quoi la recette ?"
+      "text": "Sept pertes sur dix ? À la poubelle."
     },
     {
       "speaker": "A",
-      "text": "Quatre étapes. On choisit les instruments, on obtient et on nettoie leurs prix, on exécute une stratégie sur chacun, puis on garde des résultats comparables. C’est un dépôt d’AlgoÉTS, en Python, et chaque étape reste visible au lieu d’être cachée derrière un tableau de bord."
+      "text": "Attends un peu. Chaque perte coûte dix points, chaque gain en rapporte vingt-cinq. Fais le calcul."
     },
     {
       "speaker": "B",
-      "text": "Et le travail se fait où ?"
+      "text": "Moins soixante-dix, plus soixante-quinze... Je suis en avance ?"
     },
     {
       "speaker": "A",
-      "text": "Dans un runner. Pour chaque instrument, il choisit un adaptateur de prix, actions ou crypto, nettoie les données et construit un backtest. Les instruments tournent en parallèle grâce à un pool de workers, quatre par défaut."
+      "text": "De cinq points. Puis on retire les frais, et il en reste un seul. C'est pour ça qu'on rejoue une règle sur des prix passés avant d'y croire. On appelle ça un backtest."
     },
     {
       "speaker": "B",
-      "text": "Et tous les essais partent des mêmes hypothèses ?"
+      "text": "Et si ça marche, on fonce ?"
     },
     {
       "speaker": "A",
-      "text": "C’est tout l’intérêt. Par défaut, on a cent mille en capital de départ et une commission de deux dixièmes de un pour cent. Chaque résultat est étiqueté avec l’instrument et la stratégie, donc la comparaison reste juste."
+      "text": "Pas avec un seul titre. N'importe quelle règle a l'air brillante sur un graphique bien choisi. BatchBacktesting essaie donc la même règle sur des centaines d'actions et de cryptomonnaies, et range les résultats dans un tableau."
     },
     {
       "speaker": "B",
-      "text": "À quoi ressemble une stratégie ?"
+      "text": "C'est un projet d'Antoine ?"
     },
     {
       "speaker": "A",
-      "text": "Celle par défaut est un croisement de moyennes mobiles. Une moyenne rapide sur vingt périodes, une lente sur quatre-vingts. Quand la rapide passe au-dessus de la lente, la stratégie ferme toute position et achète, avec un stop dix pour cent plus bas et un objectif vingt-cinq pour cent plus haut. Dans l’autre sens, elle vend à découvert."
+      "text": "D'AlgoETS, le club étudiant de trading algorithmique de l'ÉTS, qu'il a dirigé. Chaque titre est traité à part : si l'un plante, les autres continuent. Ils partent tous avec le même montant et la même commission, pour qu'on puisse comparer."
     },
     {
       "speaker": "B",
-      "text": "Il n’y en a qu’une seule ?"
+      "text": "Dans ce tableau-là, je regarde quoi en premier ?"
     },
     {
       "speaker": "A",
-      "text": "Non, le fichier des stratégies en définit vingt-trois, fondées sur des indicateurs comme le RSI, les bandes de Bollinger ou le MACD. La plupart suivent le même modèle, donc en changer est facile."
+      "text": "La colonne « acheter et conserver ». C'est ce que tu aurais eu en gardant simplement le titre. S'il a gagné bien plus que ta règle, elle n'a pas aidé."
     },
     {
       "speaker": "B",
-      "text": "Qu’est-ce qu’on obtient à la fin ?"
+      "text": "Ça remet les idées en place."
     },
     {
       "speaker": "A",
-      "text": "Un CSV par instrument, un CSV agrégé par stratégie, et un graphique HTML en option. Des outils permettent de classer les instruments, et un graphique d’exemple est publié pour Apple, sur cinq ans, d’avril 2018 à avril 2023."
+      "text": "Et on reste méfiant. La liste contient les entreprises d'aujourd'hui, donc celles qui sont sorties de l'indice manquent. Ça embellit le portrait."
     },
     {
       "speaker": "B",
-      "text": "Et pour quelqu’un qui débute ?"
+      "text": "Pas de conseils de placement, donc."
     },
     {
       "speaker": "A",
-      "text": "Il existe des carnets d’initiation, Workshop1, qui mènent droit à ce runner. La page écrite contient le schéma du flux et le détail des calculs du croisement."
+      "text": "Aucun. C'est un outil d'étude, pour tester une idée avant d'y croire."
     }
   ],
-  "audio_hash": "51670e4d870ed1ff",
-  "duration_seconds": 137
+  "audio_hash": "d3ed049845f27378",
+  "duration_seconds": 105,
+  "source_hash": "92a8bbb307e943d6"
 }

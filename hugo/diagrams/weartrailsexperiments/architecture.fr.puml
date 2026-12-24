@@ -1,0 +1,16 @@
+left to right direction
+rectangle "Panneau de réglages" as UI
+rectangle "Physique\nAmmo.js" as PH
+rectangle "contacts.js\n+ boîte englobante" as C
+rectangle "pip/\nvignettes" as P
+rectangle "Classes d'usure de\nmain-clean-complete.js" as W
+rectangle "Scène three.js\net sol" as S
+rectangle "Gestionnaire de\nvariantes (GLB)" as G
+UI --> PH : réglages
+PH --> C : points de contact
+C --> P : boîte de la zone
+P --> W : masques
+W --> S : texture d'usure
+W --> G : carte de mélange
+G --> S : matériaux
+PH --> S : positions

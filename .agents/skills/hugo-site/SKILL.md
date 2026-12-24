@@ -1,89 +1,70 @@
 ---
 name: hugo-site
 description: >-
-  Edits the Hugo blog: conference posts, Paper theme overrides, bilingual
-  articles, search and list templates, and project pages. Use when changing
-  hugo/ layouts, assets, i18n, post_kind, conference recaps, the Paper
-  template, blog copy, or the projects catalog.
+  Edits the Hugo blog: posts, conference recaps, Paper theme overrides,
+  bilingual pages, search and list templates, interactive demos and project
+  pages. Use when changing hugo/ layouts, assets, i18n, post_kind, post topics,
+  the Paper template, blog copy, or the projects list.
 ---
 
 # Hugo site
 
-The blog lives in `hugo/` (Paper theme). It is not driven by `data/cv.yaml`. Static CV pages (`index-en.html`, `index-fr.html`) are a different skill.
+The blog lives in `hugo/` (Paper theme). The CV pages (`index-en.html`, `index-fr.html`) are generated from `data/cv-page.yaml`: see the [cv-hero](../cv-hero/SKILL.md) skill.
 
 ## Where to edit
 
 | Change | Edit |
 | --- | --- |
-| Markup that should differ from Paper | `hugo/layouts/` (overrides win) |
-| Blog 404 | `hugo/themes/paper/layouts/404.html` only. Leave generated copies under `docs/` alone |
-| Header, menu, dark mode | `hugo/layouts/partials/header.html`, `hugo/hugo.toml` menus, `hugo/i18n/en.toml` and `hugo/i18n/fr.toml` |
-| Look that the precompiled theme cannot express | `hugo/assets/editorial.css`, then `hugo/assets/custom.css` |
-| Conference / article / tutorial cards | `hugo/layouts/partials/post-list-item.html`, `hugo/layouts/_default/list.html`, `hugo/layouts/_default/single.html`, `hugo/layouts/_default/search.html` |
-| Project notes and catalog | Follow [project-docs](../project-docs/SKILL.md). Do not restyle CV Selected Projects from a Hugo task |
+| Home page | `hugo/layouts/index.html` |
+| Article list and its topics | `hugo/layouts/posts/list.html`, `hugo/layouts/partials/post-row.html`, `hugo/data/post_topics.yaml` |
+| Article page | `hugo/layouts/_default/single.html` |
+| Projects list | `hugo/layouts/projects/list.html`, `hugo/data/project_catalog.yaml`, `hugo/assets/catalog.css` and `catalog.js` |
+| Project page | `hugo/layouts/projects/single.html`, `hugo/assets/project.css`. Follow [project-docs](../project-docs/SKILL.md) |
+| Interactive pages | `hugo/layouts/projects/lab.html`, `hugo/layouts/partials/labs/`, `hugo/assets/labs/` |
+| Shaders, small demos, demo links, 3D models | Shortcodes described in `docs/development/blog-embeds.md` |
+| Header, menu, dark mode | `hugo/layouts/partials/header.html`, `hugo/hugo.toml` menus, `hugo/i18n/en.toml` and `fr.toml`, `hugo/assets/site-chrome.css` |
+| Look of articles | `hugo/assets/editorial.css`, then `hugo/assets/custom.css` |
+| Search | `hugo/layouts/_default/search.html`, `hugo/layouts/index.json` |
+| Page not found | `hugo/layouts/404.html`. Never edit built files under `docs/` |
 
-Do not rename `btn-menu`, `nav-wrapper`, or the `open` class on `<html>`. The mobile drawer and desktop nav both break at Tailwind `lg` (**1024px**). Do not switch that breakpoint to `md` (768px).
+Do not rename `btn-menu`, `nav-wrapper`, or the `open` class on `<html>`. The phone menu and the desktop menu switch at Tailwind `lg` (**1024px**).
 
-Do not add Tailwind utilities that are not already in the precompiled theme CSS. New rules go in `editorial.css` or `custom.css`.
+Do not add Tailwind utilities that are not already in the precompiled theme CSS.
 
-## Post kinds
+## Posts
 
-`post_kind` defaults to `article`. `conference-recap` is treated as `conference` in list, single, and search.
-
-| Kind | List treatment |
-| --- | --- |
-| `article` | Article group, zinc badge |
-| `conference` | Conference group, orange badge (`searchPillConference`) |
-| `tutorial` | Tutorial group |
-| section `projects` | Project badge; notes use `.repo-doc` |
-| section `recipes` | Recipe badge |
-
-A conference single gets class `conference-post`, the orange kicker, and a hero from the bundle featured image (`images/featured.png` via `featured-image-resource.html`). The visible lead is the markdown body. Front-matter `description` is for Open Graph only; the single template does not print it again.
-
-## Bilingual posts
-
-Every public post is a pair:
+Every public post is a pair with the same `translationKey`, `post_kind` and `date`:
 
 - `hugo/content/posts/<slug>/index.md`
 - `hugo/content/posts/<slug>/index.fr.md`
 
-Same `translationKey`, same `post_kind`, same `date`. English body links French with `{{< ref "/posts/<slug>/index.fr.md" >}}` near the first paragraph (`**[Version française](...)**`). French links back the same way.
+Add the slug to one topic in `hugo/data/post_topics.yaml`; the build stops otherwise. The header switches language, so do not link the translation in the text. When a post replaces another, add the old address to `aliases` in both files, without `/fr` in the French one.
 
-Write from the source the user gave or from the repo. Do not invent metrics, employers, attendance, or outcomes. Short quotes only. Link the original event or post. Skip reposts that have no original text, and skip posts that only point at an article already in the repo.
-
-When the post is about a project that already has `hugo/content/projects/notes/`, add the article link on that note in both languages. Do not add a new project card.
-
-`<!--more-->` splits the list teaser. Set `mermaid: true` when the body has a Mermaid fence. GLB models use `{{< modelviewer >}}`.
-
-## Conference copy shape
-
-Match `hugo/content/posts/graphquon-2024-ets/index.md`:
+`post_kind` is `article` (default), `conference` or `tutorial`. `conference-recap` still reads as `conference`. A conference post shows its photo from `images/featured.png`.
 
 ```yaml
 post_kind: conference
-title: "Event — place"
-date: 2024-11-09T09:00:00-05:00
-description: "One sentence for cards and social previews."
+title: "Event, place"
+date: 2025-11-09T09:00:00-05:00
+description: "One sentence of 50 to 160 characters, for cards and social previews."
 translationKey: event-slug
 tags: [Conference]
 images: ["images/featured.png"]
 ```
 
-Put the photo in the bundle. The template crops the single hero (`object-cover`, max height `min(26rem, 50vh)`). Card thumbs use `post-list-thumb-url.html`.
+`description` is not printed on the page: the lead is the first paragraph.
 
-## Template changes
+Write from the source the user gave or from the repo. Do not invent metrics, employers, attendance or outcomes. Short quotes only. Link the original event or post.
 
-1. Decide kind vs layout. A new badge or group must update list, single, search, and both i18n files together.
-2. Keep `conference-recap` aliased to `conference`.
-3. Repo notes (`repository_note: true`) use the back link to `/projects` and skip the conference hero and the article-guide partial.
-4. 404 copy stays readable without JavaScript: short “Page not found” / “Page introuvable”, plus links to the blog home, posts, English CV, and French CV.
+Do not add a project page for an article. When the post is about a project that has one, set `project_docs: <slug>`.
+
+A Mermaid fence works in any post.
 
 ## Verify
 
-From `hugo/`:
-
 ```bash
-hugo --minify
+cd tools/ux-audit && npm test -- e2e/blog.spec.ts e2e/projects.spec.ts
+CV_NOTES_SITE=tmp/e2e-site/blog node --test scripts/verify/repository-notes.test.mjs scripts/verify/blog-links.test.mjs
 ```
 
-Check the changed list and one single in both languages. Conference cards stay in the conference group. Reduced motion and a failed remote asset must not remove the way home on 404.
+The first command builds the blog into `tmp/e2e-site/blog` and checks both languages on a desktop and a phone. Run the second from the repository root.

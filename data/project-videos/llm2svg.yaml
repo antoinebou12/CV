@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "When a language model picks up a pencil"
+  goal:
+    - "A language model writes text, and an SVG picture is text, so a model can draw. Drawing well is another story."
+    - "These Python tools load descriptions and drawings, and check each one against strict rules."
+  parts: ["Description", "SVG drawing", "Rule check", "Study"]
+  how:
+    - "The checker looks at the size, then at every element, and refuses anything that is not on its list."
+    - "That stops hidden scripts, outside addresses and pictures tucked inside the picture."
+  uses:
+    - { label: "Check a drawing", say: "Find out why a generated file breaks the rules." }
+    - { label: "Study a collection", say: "Look at a set of drawings before training a model." }
+    - { label: "Learn SVG safely", say: "See what a careful program accepts, and what it turns away." }
+  close: "The task comes from pranavAL's repository. My fork brings the tools, and you bring the model."
+fr:
+  tagline: "Quand un modèle de langage prend un crayon"
+  goal:
+    - "Un modèle de langage écrit du texte, et une image SVG, c'est du texte. Il peut donc dessiner. Bien dessiner, c'est autre chose."
+    - "Ces outils en Python chargent des descriptions et des dessins, et vérifient chacun selon des règles strictes."
+  parts: ["Description", "Dessin SVG", "Vérification", "Étude"]
+  how:
+    - "Le vérificateur regarde la taille, puis chaque élément, et refuse tout ce qui n'est pas sur sa liste."
+    - "Ça bloque les scripts cachés, les adresses externes et les images glissées dans l'image."
+  uses:
+    - { label: "Vérifier un dessin", say: "Trouvez pourquoi un fichier généré enfreint les règles." }
+    - { label: "Étudier une collection", say: "Regardez un ensemble de dessins avant d'entraîner un modèle." }
+    - { label: "Apprendre le SVG", say: "Voyez ce qu'un programme prudent accepte, et ce qu'il refuse." }
+  close: "La tâche vient du dépôt de pranavAL. Mon fork apporte les outils, à vous d'apporter le modèle."

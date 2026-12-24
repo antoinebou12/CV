@@ -1,44 +1,68 @@
 {
-  "title": "WordsEnigma: a word game, end to end",
+  "title": "Why colouring five letters takes two passes",
   "lines": [
     {
       "speaker": "A",
-      "text": "Word games look simple on the surface. Underneath, someone has to keep track of players, languages, word lists and every guess."
+      "text": "Five letters, six tries. Green, right place. Yellow, right letter, wrong place. Grey, not in the word."
     },
     {
       "speaker": "B",
-      "text": "So how is WordsEnigma organized?"
+      "text": "You're describing my breakfast."
     },
     {
       "speaker": "A",
-      "text": "It's built on Redwood, with separate web and API workspaces. The data model links users, languages, word banks, games and individual guesses."
+      "text": "This one is in French. WordsEnigma is a word game in the style of Wordle. Antoine's copy is a fork of the repository from the UFOKEK organisation, where he also wrote code."
     },
     {
       "speaker": "B",
-      "text": "And how does the front end talk to the database?"
+      "text": "Colouring letters can't be the hard part."
     },
     {
       "speaker": "A",
-      "text": "Through GraphQL services, which translate what the app wants to do into Prisma calls on the database. It's almost entirely TypeScript."
+      "text": "It is, as soon as a letter shows up twice. If you check a guess strictly from left to right, an early A could take the colour that belongs to a later one."
     },
     {
       "speaker": "B",
-      "text": "What does the game engine do?"
+      "text": "So what do you do?"
     },
     {
       "speaker": "A",
-      "text": "The project describes a dictionary validator and a solver supporting multiple languages and word lengths. So it can check words and help find answers, not just record them."
+      "text": "You go over the word twice. First pass, only the letters in the right place. They turn green, and those spots are taken. Second pass, you look at the letters that are left and see if they belong somewhere else."
     },
     {
       "speaker": "B",
-      "text": "Is it Antoine's from scratch?"
+      "text": "Exact matches first, leftovers after."
     },
     {
       "speaker": "A",
-      "text": "It's a fork, with the upstream credited, and tested with Jest and Testing Library. The written page maps out how the pieces connect."
+      "text": "That's the whole trick. And it all happens in your browser. The French word list is there too, so the game can refuse a word that doesn't exist, without asking a server."
+    },
+    {
+      "speaker": "B",
+      "text": "Then why is there a server at all?"
+    },
+    {
+      "speaker": "A",
+      "text": "For accounts and the admin pages. It's built with RedwoodJS, which splits a project in two: the screens on one side, the data on the other."
+    },
+    {
+      "speaker": "B",
+      "text": "How finished is it?"
+    },
+    {
+      "speaker": "A",
+      "text": "You can play it, but in this copy the answer is always the same word. The organisation's version went further afterwards."
+    },
+    {
+      "speaker": "B",
+      "text": "So I'd be excellent at it by tomorrow."
+    },
+    {
+      "speaker": "A",
+      "text": "Unbeatable. The page shows one guess, step by step."
     }
   ],
-  "audio_hash": "bb3a26c3f92ebe14",
-  "duration_seconds": 57,
-  "source_hash": "21fc4def15581c4f"
+  "audio_hash": "ad64a73bf93666ce",
+  "duration_seconds": 91,
+  "source_hash": "e3bc4171243ffe85"
 }

@@ -1,40 +1,60 @@
 {
-  "title": "Apprendre à un agent à écrire des diagrammes",
+  "title": "La fiche de recette des diagrammes",
   "lines": [
     {
       "speaker": "A",
-      "text": "Comment amener un agent IA à produire un bon diagramme ? En lui donnant de bonnes instructions."
+      "text": "Un agent d’IA qui dessine un schéma, c’est comme quelqu’un qui cuisine sans recette. Des fois, c’est bon. Des fois, il y a quarante ingrédients dans le même chaudron."
     },
     {
       "speaker": "B",
-      "text": "C'est uml-skill, un ensemble de consignes de rédaction de diagrammes pour agents, avec un petit outil Python."
+      "text": "J’ai déjà mangé ce schéma-là."
     },
     {
       "speaker": "A",
-      "text": "C'est un serveur, ou un modèle qui dessine ?"
+      "text": "Antoine a donc écrit une fiche de recette. On appelle ça un skill : un dossier d’instructions que l’agent lit quand la tâche le demande."
     },
     {
       "speaker": "B",
-      "text": "Ni l'un ni l'autre, et c'est voulu. C'est un lot de compétences : des consignes et des définitions d'outils qui guident l'agent. L'agent écrit lui-même la source du diagramme."
+      "text": "Et la fiche dit quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Et la partie Python ?"
+      "text": "Quel type de diagramme choisir selon le besoin, comment le planifier, et comment le garder lisible. Autour de 25 boîtes avec Mermaid, autour de 30 avec PlantUML. Une étiquette sur chaque branche. Une seule chose en évidence, au maximum."
     },
     {
       "speaker": "B",
-      "text": "Un secours. Elle transforme la source en lien Kroki, pour obtenir quand même une image quand rien de plus évolué n'est disponible. Moins de 3 000 octets de code."
+      "text": "Franchement, je l’imprimerais pour mes collègues."
     },
     {
       "speaker": "A",
-      "text": "Petit et ciblé."
+      "text": "Le skill ne dessine pas, par contre. Son compagnon s’en charge, le serveur U M L M C P. L’un explique le travail, l’autre tient le crayon."
     },
     {
       "speaker": "B",
-      "text": "Exactement. La page complète donne les instructions."
+      "text": "Et sans le serveur, on fait quoi ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Il y a un petit script. Il compresse tout le diagramme et le glisse dans un lien. Quand tu ouvres le lien, un service appelé Kroki lit le diagramme dans l’adresse et le dessine."
+    },
+    {
+      "speaker": "B",
+      "text": "Tout le schéma, dans l’adresse ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Tout le texte du schéma, oui. Donc quiconque a le lien peut le lire. Pour un schéma confidentiel, tu peux passer par ton propre serveur Kroki."
+    },
+    {
+      "speaker": "B",
+      "text": "Et l’agent suit la recette à la lettre ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Pas forcément. C’est un conseil, il peut sauter une étape. La page montre le chemin prévu, avec et sans serveur."
     }
   ],
-  "audio_hash": "bc699bd1f45f0553",
-  "duration_seconds": 48,
-  "source_hash": "51d67be78a2fbb46"
+  "audio_hash": "e866b1d22d8ecb4f",
+  "duration_seconds": 94,
+  "source_hash": "e97b6160a99373c8"
 }

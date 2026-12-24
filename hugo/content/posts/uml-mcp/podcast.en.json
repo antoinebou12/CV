@@ -1,76 +1,80 @@
 {
-  "title": "uml-mcp: ask your assistant for a diagram",
+  "title": "One sentence in, one diagram out",
   "lines": [
     {
       "speaker": "A",
-      "text": "You type a sentence in chat, and a clean sequence diagram appears. That's what Antoine's open source project, uml-mcp, makes possible."
+      "text": "Picture this. You type one sentence in a chat, something like: show me a user logging in through a cache and a database. A few seconds later, a clean sequence diagram appears, arrows and all."
     },
     {
       "speaker": "B",
-      "text": "How does the assistant draw diagrams?"
+      "text": "No dragging boxes around?"
     },
     {
       "speaker": "A",
-      "text": "Through MCP, the Model Context Protocol, which lets an assistant call real tools. uml-mcp is a server with diagram tools: the assistant writes the diagram source in Mermaid, PlantUML or another supported format, and the server sends back a rendered image and useful links."
+      "text": "None. And that's what Antoine wanted. At school, UML was how everyone shared an idea, and he'd had enough of moving boxes in Lucidchart. It took him about three years and four versions to get there."
     },
     {
       "speaker": "B",
-      "text": "Think of the assistant as an architect and uml-mcp as the printing shop."
+      "text": "Four versions of the same idea. Where did it start?"
     },
     {
       "speaker": "A",
-      "text": "Perfect picture. The architect hands over a sketch in text form, and the shop returns the blueprint."
+      "text": "With a form. He wrote a prompt template with four fields: the type of diagram, the elements, the purpose and the tool. Fill it in, and ChatGPT stops guessing. The catch is that you still get text back, and you have to render it yourself."
     },
     {
       "speaker": "B",
-      "text": "What's inside?"
+      "text": "So the next step is having ChatGPT do the drawing."
     },
     {
       "speaker": "A",
-      "text": "Five documented tools: generate a diagram, generate an image, validate the source, list the available diagram types, and render several at once. Through Kroki it covers around thirty-seven types."
+      "text": "Exactly. In April 2023 he built a ChatGPT plugin. The model wrote the diagram as text, the plugin sent it to a renderer, and the picture came back in the conversation. There's a recording from the day after he started, with the plugin still running on his own computer."
     },
     {
       "speaker": "B",
-      "text": "How do the editable links work?"
+      "text": "And did people use it?"
     },
     {
       "speaker": "A",
-      "text": "For Mermaid, the code builds a small JSON state, compresses it with zlib and encodes it in URL-safe base64. That one state powers both an image link and an editable mermaid dot live link. It also picks the right endpoint for SVG versus PNG, JPEG or WebP."
+      "text": "The next version is where they showed up. When OpenAI moved to Custom GPTs, he put one in the GPT Store, called UML Diagram Expert. By October 2025 it had passed twenty-five thousand conversations."
     },
     {
       "speaker": "B",
-      "text": "Why MCP rather than the earlier tools?"
+      "text": "That's a lot of diagrams. Why keep going?"
     },
     {
       "speaker": "A",
-      "text": "Antoine started with a ChatGPT diagram plugin and AIPRM sequence templates. Both work, but he wanted native tools: enable a server once, call generate UML from the agent, and save the Mermaid file and SVG beside a blog post. MCP is that layer. The plugin idea is the same, but the host is different."
+      "text": "Because his code and his documentation live in an editor, and the GPT lived in ChatGPT. So he built uml-mcp. M C P is a common plug that lets any compatible assistant use the same tools. Think of one wall socket for every appliance, where before you needed a different cable each time."
     },
     {
       "speaker": "B",
-      "text": "How do you set it up in Cursor?"
+      "text": "What does the assistant get when it plugs in?"
     },
     {
       "speaker": "A",
-      "text": "Install from the GitHub repository, add the server to Cursor's MCP settings, then ask for a specific type, like a Mermaid sequence with a user, React, FastAPI and Postgres. There's also a hosted endpoint and a docs site."
+      "text": "Five tools. It can draw, check the source, list what's available, or handle a whole batch. Version one point four covered forty-six kinds of diagrams. And every answer includes a link where you can edit the source, so a small fix takes a minute."
     },
     {
       "speaker": "B",
-      "text": "Anything for the operator?"
+      "text": "I like that. You're never stuck with a flat picture."
     },
     {
       "speaker": "A",
-      "text": "An admin command, metrics, and a Kroki playground that make it easy to see what the renderer is doing."
+      "text": "He even brought the idea to ComfyUI, the node editor people know for image generation. The diagram becomes one more block in the graph."
     },
     {
       "speaker": "B",
-      "text": "Where is it used?"
+      "text": "And how is the main project doing?"
     },
     {
       "speaker": "A",
-      "text": "Antoine uses it across his blog for pipeline and career diagrams. The full post has a sequence diagram of the flow and links to the project page."
+      "text": "As of December 2026 it has a hundred and twelve stars on GitHub, and outside contributors have improved it. The old plugin now hands its drawing over to the new server, so the story loops back nicely."
+    },
+    {
+      "speaker": "B",
+      "text": "And the human still checks that the arrows tell the truth. The full article has the recording and the pictures from each stage."
     }
   ],
-  "source_hash": "bb547974b745e57e",
-  "audio_hash": "178ce24d7832df7a",
-  "duration_seconds": 141
+  "audio_hash": "4ab7d8cd00c908a6",
+  "duration_seconds": 159,
+  "source_hash": "b156ab5a40f21239"
 }

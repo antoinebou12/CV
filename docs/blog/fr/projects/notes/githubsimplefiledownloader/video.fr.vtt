@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script c58be7affcfa14d5
+
+00:00:00.500 --> 00:00:02.332
+Un seul fichier, sans tout le dépôt
+
+00:00:03.602 --> 00:00:10.025
+En 2019, pour obtenir un seul fichier d'un projet, il fallait souvent tout télécharger ou traverser plusieurs pages.
+
+00:00:10.345 --> 00:00:14.904
+Cette extension de navigateur ajoutait un petit bouton et une taille à côté de chaque fichier.
+
+00:00:16.174 --> 00:00:20.202
+L'extension attend que la page soit chargée, puis ajoute une icône à chaque ligne.
+
+00:00:20.522 --> 00:00:24.863
+Elle va chercher chaque fichier de la liste, et transforme l'icône en lien de téléchargement.
+
+00:00:26.133 --> 00:00:29.286
+À l'époque, un clic suffisait pour enregistrer le bon fichier.
+
+00:00:29.606 --> 00:00:33.000
+Voyez comment un script ajoute des choses à une page qu'il n'a pas écrite.
+
+00:00:33.320 --> 00:00:36.216
+Découvrez pourquoi une extension lâche quand le site change.
+
+00:00:37.486 --> 00:00:44.002
+Elle ne marche plus, et le dépôt est archivé. Les sites ont déplacé leurs meubles, et le bouton a perdu son mur.

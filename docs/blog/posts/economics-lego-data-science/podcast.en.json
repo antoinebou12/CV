@@ -1,68 +1,68 @@
 {
-  "title": "What data says about LEGO sets and their prices",
+  "title": "A LEGO box from 1965 and a straight line",
   "lines": [
     {
       "speaker": "A",
-      "text": "What if you could look at decades of LEGO sets in one chart, and then check what a 1965 set sells for today?"
+      "text": "Forty-three plastic pieces, mostly gears, in a cardboard box from 1965. Back then it sold for six dollars and sixty-eight cents. So what's it worth now?"
     },
     {
       "speaker": "B",
-      "text": "Okay, I'm in. How do you even start?"
+      "text": "Depends if somebody's little brother opened it."
     },
     {
       "speaker": "A",
-      "text": "Antoine collects LEGO and writes Python, so he combined two sources. Rebrickable's exports tell you what exists: sets, themes, parts and colors. A scraper on BrickEconomy tells you what people pay on the resale market."
+      "text": "Fair. Antoine Boucher collects LEGO and writes Python, so he decided to ask the data. He started with Rebrickable, a site that shares its whole catalogue: every set, every theme, every part."
     },
     {
       "speaker": "B",
-      "text": "What did the catalog show?"
+      "text": "What does the whole catalogue look like from above?"
     },
     {
       "speaker": "A",
-      "text": "Two trends. The number of sets released each year climbs steeply after the late nineties and passes a thousand in recent years. And the average part count per set rises from under a hundred in the seventies and eighties to around three hundred at the peak."
+      "text": "It looks like a company that can't stop. A few dozen sets a year in the early days, and more than a thousand a year around 2020. The boxes grew as well. The average set stayed near a hundred pieces for decades, then reached three hundred in 2023."
     },
     {
       "speaker": "B",
-      "text": "Which themes dominate?"
+      "text": "Let me guess the biggest theme. There's a galaxy involved."
     },
     {
       "speaker": "A",
-      "text": "Star Wars leads by a wide margin, then Friends, Gear, Ninjago, Bionicle and Technic. He got there by counting sets per theme, joining the themes table and keeping the ten biggest top-level themes."
+      "text": "Star Wars, with around nine hundred sets. But a catalogue doesn't tell you prices. For that he went to another site, BrickEconomy, which estimates resale values and draws them as a chart."
     },
     {
       "speaker": "B",
-      "text": "And the scraper? Prices are on a web page, so that sounds easy."
+      "text": "A chart is a picture, though. How do you get numbers out of a picture?"
     },
     {
       "speaker": "A",
-      "text": "Not quite. The price history isn't in an HTML table. It sits in an inline script that feeds a Google Charts table, so his parser reads the script tags and pulls the rows out. He built it with Playwright and async Python."
+      "text": "The numbers were tucked in the page, in the little script that draws the picture. So he wrote a tool that opens the page like a visitor, reads the script and saves the points. Nine old sets, each in its own file."
     },
     {
       "speaker": "B",
-      "text": "Think of it as reading the stage directions instead of watching the play."
+      "text": "And then the gears get their graph."
     },
     {
       "speaker": "A",
-      "text": "Ha, right. For the test case he picked set 001-1, the 1965 Samsonite Gears set, with a long history and enough resale activity to plot. The scraper writes two files: dated values with annotations like the release, and monthly ranges for sealed copies."
+      "text": "They do. A straight line through sixty years of values, climbing about six dollars and sixty cents a year, Canadian. Stretch it to 2030 and it lands near three hundred and eighty dollars."
     },
     {
       "speaker": "B",
-      "text": "Then he cleaned it and fit a model?"
+      "text": "Not bad for gears. Is that a plan for retirement?"
     },
     {
       "speaker": "A",
-      "text": "Yes. Pandas removes duplicates, strips currency symbols and parses dates. Then a plain linear regression of value against date, projected to 2030, gives a simple trend line to ask questions of: where do the recent spikes sit against it?"
+      "text": "He says to leave it out of the retirement plans. What he enjoyed was looking at the points themselves and asking where each one came from: a sale, an estimate, a forecast. That's a habit worth keeping for any chart."
     },
     {
       "speaker": "B",
-      "text": "What's the fun takeaway?"
+      "text": "Know your bricks before you build."
     },
     {
       "speaker": "A",
-      "text": "LEGO data is a friendly way to practice pandas, async scraping and charting. The full write-up has every chart, and the code lives in the LegosTracker repository."
+      "text": "Couldn't be simpler. The written article has the charts, the page he read them from, and the few lines of Python behind the trend. The notebooks are there too, if you've got an old box in the basement."
     }
   ],
-  "source_hash": "4d797f912b990c93",
-  "audio_hash": "3883ad41a448f7cd",
-  "duration_seconds": 128
+  "audio_hash": "affcf1e91936a764",
+  "duration_seconds": 122,
+  "source_hash": "a9f71ddd1ab20108"
 }

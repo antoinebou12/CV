@@ -1,76 +1,80 @@
 {
-  "title": "Two weeks, sixty hours, one cloud badge",
+  "title": "Studying by playing",
   "lines": [
     {
       "speaker": "A",
-      "text": "What if studying for a cloud exam felt a bit like playing a video game? That's roughly how Antoine passed the AWS Certified Cloud Practitioner in about two weeks."
+      "text": "It's a weeknight, you're tired, and there's one more chapter of video to watch before your exam. Or you could go and fix a problem in a little virtual city. Which one do you pick?"
     },
     {
       "speaker": "B",
-      "text": "Two weeks? That's quick. How many hours are we talking about?"
+      "text": "The city. Is that really studying?"
     },
     {
       "speaker": "A",
-      "text": "About sixty. The trick was mixing formats so he never got bored. Think of it like a workout plan: one day weights, one day cardio, so you keep showing up."
+      "text": "It is when the city is Cloud Quest, a game made by Amazon to teach its cloud. That's part of how Antoine prepared for the AWS Certified Cloud Practitioner exam, which he passed on April 29, 2024."
     },
     {
       "speaker": "B",
-      "text": "So what was in the mix?"
+      "text": "How much work was it?"
     },
     {
       "speaker": "A",
-      "text": "Week one was a Udemy video course with hands-on labs, to build the vocabulary. Week two was the fun part: AWS Cloud Quest, then the Escape Room, practice exams and an exam prep course on AWS Skill Builder."
+      "text": "About sixty hours, split into two halves. The first half was a video course with hands-on labs, to learn the names of things. The second half was everything except video: the game, a timed escape room with exam-style questions, and practice tests."
     },
     {
       "speaker": "B",
-      "text": "Cloud Quest sounds like a game."
+      "text": "Why the change of format?"
     },
     {
       "speaker": "A",
-      "text": "It is. It's a role-playing course where you solve quests that teach the same AWS services. Antoine says it was easier to finish a quest on a tired evening than another lecture chapter, and the quests map to real cloud decisions."
+      "text": "Because this exam covers a lot of services without going deep into each one. It's a bit like learning the vocabulary of a new language. You can read the word list, but it stays with you once you've ordered a coffee with it."
     },
     {
       "speaker": "B",
-      "text": "And the Escape Room?"
+      "text": "I'm borrowing that one. Any practical tips?"
     },
     {
       "speaker": "A",
-      "text": "Timed, exam-style challenges. You reason through scenarios instead of reciting definitions, and you get used to the format and the clock before the real thing."
+      "text": "A good one. If English isn't your first language, AWS gives you thirty extra minutes. It's called ESL plus thirty. You request it in your certification account before you book. Antoine did, and it was approved with no expiry date."
     },
     {
       "speaker": "B",
-      "text": "What about the exam itself?"
+      "text": "That's worth knowing. And for people who take it at home?"
     },
     {
       "speaker": "A",
-      "text": "He booked through Pearson VUE, which offers in-person or online proctoring. Here's a handy tip: if English isn't your first language, AWS offers an accommodation called ESL plus thirty, which adds thirty minutes. You request it in your AWS Certification account before you schedule."
+      "text": "Test the software ahead of time, clear your desk, and log in half an hour early."
     },
     {
       "speaker": "B",
-      "text": "Good to know. Anything for people taking it online?"
+      "text": "So that was 2024. What came after?"
     },
     {
       "speaker": "A",
-      "text": "Log in at least thirty minutes early, keep the room clean, test the proctoring software the day before, and tell the household so nobody knocks mid-question."
+      "text": "In October 2026 he went back to class with Anthropic's Claude Academy and completed three courses: the Claude platform, the Model Context Protocol, and building with the Claude API."
     },
     {
       "speaker": "B",
-      "text": "And after you pass?"
+      "text": "Same method?"
     },
     {
       "speaker": "A",
-      "text": "A digital badge arrives through Credly two or three days later. You accept it with the same email as your AWS account and share it on LinkedIn or your résumé."
+      "text": "The other way around. He already had a project running, uml-mcp, a server that draws diagrams for AI assistants using that same protocol. So with AWS the words came first. With Claude, the code came first and the course second."
     },
     {
       "speaker": "B",
-      "text": "So the takeaway is: mix formats, make it playful, book while it's fresh."
+      "text": "Which one does he recommend?"
     },
     {
       "speaker": "A",
-      "text": "Exactly. The full write-up has screenshots of every step if you want to copy the plan."
+      "text": "He doesn't pick a side. What he kept is mixing formats: a course for structure, a lab or a game to find what you didn't understand, and practice questions to see how you'll be asked. And book the exam while it's all still fresh."
+    },
+    {
+      "speaker": "B",
+      "text": "The full write-up has the study plan and the screens to look for when you request the extra time."
     }
   ],
-  "source_hash": "9192fc974b8b1035",
-  "audio_hash": "ad7e86d0c81e386f",
-  "duration_seconds": 124
+  "audio_hash": "1781b2f044667e37",
+  "duration_seconds": 138,
+  "source_hash": "62dc2acdacdf5bc5"
 }

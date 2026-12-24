@@ -1,40 +1,60 @@
 {
-  "title": "Turning words into diagrams for ChatGPT",
+  "title": "The plugin that outlived its store",
   "lines": [
     {
       "speaker": "A",
-      "text": "Describe a diagram in plain text and get a picture back. That was the idea behind a ChatGPT plugin Antoine worked on."
+      "text": "Some projects outlive the shop they were made for. This one was born in 2023 as a plugin for ChatGPT's plugin store."
     },
     {
       "speaker": "B",
-      "text": "D2COpenAIPlugin is a small FastAPI service with a plugin manifest and an OpenAPI description, so ChatGPT knew how to call it."
+      "text": "That store is gone, isn't it?"
     },
     {
       "speaker": "A",
-      "text": "And where do the pictures come from?"
+      "text": "That way of installing is gone. The service still answers. It's called Diagram2Code, and it fixes a small frustration: ChatGPT can write the code of a diagram, but it can't turn it into a picture by itself."
     },
     {
       "speaker": "B",
-      "text": "From existing diagram engines. The service looks at the diagram language in the request and sends it down the right path: PlantUML, Mermaid or Kroki."
+      "text": "So you'd get a wall of text instead of a drawing."
     },
     {
       "speaker": "A",
-      "text": "So it's a router, in a way."
+      "text": "Right. You send the text to the service, and three things come back: a link to the picture, the source, and a link to an editor where you can keep working on it."
     },
     {
       "speaker": "B",
-      "text": "A friendly one. Same endpoint, several backends, and the caller never needs to care which one did the drawing."
+      "text": "How did it survive the end of the store?"
     },
     {
       "speaker": "A",
-      "text": "It's all Python, under the MIT license."
+      "text": "Antoine gave it new doors. One is for custom GPTs, which can call it as an action. The other speaks M C P, a common way for assistants to use outside tools."
     },
     {
       "speaker": "B",
-      "text": "A neat example of a thin service that connects a chat assistant to real tools. The page has the full breakdown."
+      "text": "Two doors means two things to maintain."
+    },
+    {
+      "speaker": "A",
+      "text": "That's the nice part. Picture a shop with a front door and a side door, and one counter inside. Both doors lead to the same function, so they can't drift apart."
+    },
+    {
+      "speaker": "B",
+      "text": "And who's behind the counter, drawing?"
+    },
+    {
+      "speaker": "A",
+      "text": "Another of his projects, the UML M C P server. This service passes the order along. It's a server for ChatGPT on one side, and a client of the diagram server on the other."
+    },
+    {
+      "speaker": "B",
+      "text": "Can I use it for my secret plans?"
+    },
+    {
+      "speaker": "A",
+      "text": "Please don't. The text goes through a public service, so keep private designs out of it. For the drawing of a login flow, it's made for that."
     }
   ],
-  "audio_hash": "fa732aa904a157a9",
-  "duration_seconds": 49,
-  "source_hash": "7105187e89da311a"
+  "audio_hash": "1983bd912f60846f",
+  "duration_seconds": 87,
+  "source_hash": "c95fd1472085cd10"
 }

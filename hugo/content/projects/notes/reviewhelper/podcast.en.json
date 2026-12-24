@@ -1,0 +1,60 @@
+{
+  "title": "A map before the walk",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Alphabetical order is great for a phone book. For understanding a code change, it's terrible."
+    },
+    {
+      "speaker": "B",
+      "text": "What does the alphabet have to do with it?"
+    },
+    {
+      "speaker": "A",
+      "text": "When someone proposes a change, a pull request, you get a flat list of files, A to Z. A new page, its test and the table it relies on can end up far apart. You rebuild the story in your head."
+    },
+    {
+      "speaker": "B",
+      "text": "And Review Helper rebuilds it for you?"
+    },
+    {
+      "speaker": "A",
+      "text": "It draws a map. Antoine's tool groups the files by what they do together and shows how they connect. You open one, read what changed, mark it done, and move to the next."
+    },
+    {
+      "speaker": "B",
+      "text": "How does it know two files are connected?"
+    },
+    {
+      "speaker": "A",
+      "text": "If it can trace an import from one to the other, the link is marked as verified. If it's only a guess from the names, the line is dashed. You always see which is which."
+    },
+    {
+      "speaker": "B",
+      "text": "Is there an A I in there?"
+    },
+    {
+      "speaker": "A",
+      "text": "Not in the server. But you can open the same review from a chat, and that chat's model can suggest a better grouping. Then the server checks its homework."
+    },
+    {
+      "speaker": "B",
+      "text": "Checks what?"
+    },
+    {
+      "speaker": "A",
+      "text": "That every changed file is there, and that none was made up. Miss one, and the plan is refused. And whatever the model claims, its links stay marked as guesses."
+    },
+    {
+      "speaker": "B",
+      "text": "Trust, with a receipt."
+    },
+    {
+      "speaker": "A",
+      "text": "Nicely put. It also never posts on your behalf. You write the review yourself. It's a young project, designed for a single user, and there's a sample change built in if you'd like to try the map first."
+    }
+  ],
+  "audio_hash": "d2b48a75b334fccf",
+  "duration_seconds": 84,
+  "source_hash": "95ac5a0d4a7839b5"
+}

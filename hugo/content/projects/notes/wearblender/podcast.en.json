@@ -1,67 +1,68 @@
 {
-  "title": "Faking wear in Blender, scene by scene",
+  "title": "Old metal that was never touched",
   "lines": [
     {
       "speaker": "A",
-      "text": "Look at any good game prop. The paint is chipped on the corners, there are fine scratches across the top, and you never saw an artist paint each one by hand. So how is it done?"
+      "text": "Look closely at a prop in a video game. The corners are chipped, the metal is scratched. And nothing has ever touched it."
     },
     {
       "speaker": "B",
-      "text": "I always assumed it was a lot of patient brushwork."
+      "text": "So who scratched it?"
     },
     {
       "speaker": "A",
-      "text": "Often it's node setups instead. That's what WearBlender collects: a set of Blender scenes, published under ETSim, for learning and teaching how artists usually fake wear. Worn edges, scratches, rotated normal maps, painted marks, and proximity effects."
+      "text": "An artist, by telling the material where to look old. WearBlender is a set of small Blender scenes that shows how, with one idea per file."
     },
     {
       "speaker": "B",
-      "text": "What's actually in the repository?"
+      "text": "Do you paint every chipped corner by hand?"
     },
     {
       "speaker": "A",
-      "text": "Just Blender files, a README and an MIT licence. You clone it, open any scene, and look inside. The README says the scenes were tested in Blender 4.5 LTS."
+      "text": "You don't have to. Blender can work out which way the surface faces, and which way it would face if the edges were rounded."
     },
     {
       "speaker": "B",
-      "text": "Walk me through a couple of them."
+      "text": "And on a flat side, that's the same answer."
     },
     {
       "speaker": "A",
-      "text": "The edge wear scene builds a mask from Bevel and Geometry nodes, then feeds it through a color ramp, so the corners of an object look worn while the flat faces stay clean. The scratched scene puts procedural micro-scratches on the Suzanne monkey head, using Voronoi and Noise textures and bump nodes."
+      "text": "Exactly. Near an edge, the two answers differ. That difference tells you where the wear goes. Nobody paints anything."
     },
     {
       "speaker": "B",
-      "text": "And normal maps? That one sounds trickier."
+      "text": "So the edges give themselves away."
     },
     {
       "speaker": "A",
-      "text": "A normal map stores surface detail as directions. In the normal rotation scene, those directions get turned with Vector Rotate and Vector Math nodes, so the detail can change dynamically."
+      "text": "Then you move a stop on a colour ramp, and the worn band grows or shrinks. Other files do scratches, or small objects that turn to follow a flow."
     },
     {
       "speaker": "B",
-      "text": "Does anything let you paint the wear yourself?"
+      "text": "Is that how wear works in real life?"
     },
     {
       "speaker": "A",
-      "text": "Yes. The weight painting scene uses geometry nodes that read a painted attribute, and a material that mixes shaders based on it. So you paint where the wear goes and the material responds."
+      "text": "No, and the page says so. Nothing here is computed from contact. It's a designed look. Antoine studies the physical side as well, in three sister projects: one wears real samples, one stores the scans, and one computes contact in the browser."
     },
     {
       "speaker": "B",
-      "text": "Anything about movement?"
+      "text": "Who would open these files?"
     },
     {
       "speaker": "A",
-      "text": "The flow map scene pushes a texture along a flow image by splitting and recombining coordinates. And there's a camera projection scene, with a second camera, that projects a texture onto a surface."
+      "text": "Artists and students. You need Blender 4.4 or newer, and no add-ons. There's no written guide for each scene, so follow the wires backwards from the output, change one value, and watch."
     },
     {
       "speaker": "B",
-      "text": "So there's a toolbox of tricks, each in its own file."
+      "text": "Poke it and see what happens."
     },
     {
       "speaker": "A",
-      "text": "Right, and you can reuse the node setups in your own materials. The repository sits beside Antoine's master's research at ÉTS on wear in texture space, where wear comes from simulated contact instead of hand-built masks. The written page lists every scene and the nodes it uses."
+      "text": "It's the fastest way to learn what a box does. The page tells you what's in each file."
     }
   ],
-  "audio_hash": "6f1bcbe8db170c44",
-  "duration_seconds": 130
+  "audio_hash": "fcbca436a19336aa",
+  "duration_seconds": 93,
+  "source_hash": "b4084db88e8d392c"
 }

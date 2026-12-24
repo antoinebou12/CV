@@ -19,10 +19,6 @@ on:
       - scripts/tests/test_repository_handbooks.py
       - hugo/data/repository_guides.json
       - hugo/data/repository_handbooks.json
-      - hugo/layouts/partials/repository-handbook.html
-      - hugo/layouts/partials/repository-documentation.html
-      - hugo/layouts/partials/repository-dossier.html
-      - hugo/layouts/partials/repository-uml-figure.html
       - .github/workflows/repository-documentation.yml
 
 permissions:

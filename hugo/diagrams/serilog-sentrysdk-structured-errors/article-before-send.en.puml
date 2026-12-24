@@ -1,0 +1,10 @@
+start
+:Your code logs an error;
+:The sink adds the level,\nthe tags and the logged values;
+:Your beforeSend function\nlooks at the event;
+if (Does it keep the event?) then (no)
+  :Nothing leaves\nthe application;
+  stop
+endif
+:Sentry receives the event,\nwith your changes;
+stop

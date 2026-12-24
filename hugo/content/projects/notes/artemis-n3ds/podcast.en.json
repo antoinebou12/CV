@@ -1,40 +1,68 @@
 {
-  "title": "Artemis-N3DS: Streaming games to a Nintendo 3DS",
+  "title": "A wide picture on a tiny screen",
   "lines": [
     {
       "speaker": "A",
-      "text": "Picture a Nintendo 3DS, a little handheld with two screens, playing a PC game streamed live over Wi-Fi. That's what this project is about."
+      "text": "You have a wide photo and a narrow frame. What do you do?"
     },
     {
       "speaker": "B",
-      "text": "Wait, a console from that era handling a sixty frames per second stream? How?"
+      "text": "Leave blank bands, or trim the sides. Neither one feels great."
     },
     {
       "speaker": "A",
-      "text": "Antoine's repository is a fork of Moonlight Embedded, adapted to the whole Nintendo 3DS family. Moonlight is the open streaming client, and this version teaches it to speak 3DS."
+      "text": "Now imagine the photo is a PC game, it moves, and the frame is the top screen of a Nintendo 3DS."
     },
     {
       "speaker": "B",
-      "text": "So what does the adapting actually cover?"
+      "text": "A 3DS can run PC games?"
     },
     {
       "speaker": "A",
-      "text": "Four things. It finds the host computer on the network and pairs with it, it gives the console its own interface, it handles the buttons and touch input, and it shows the video across that dual-screen hardware. The newer New 3DS gets its own hardware path."
+      "text": "It doesn't run them. The PC does, and sends the picture over as video. The 3DS decodes it, shows it and sends your inputs back. The project is called Artemis N3DS."
     },
     {
       "speaker": "B",
-      "text": "I like that it's framed as constrained systems engineering. Small ARM chip, modest Wi-Fi, and still a smooth picture."
+      "text": "And the wide photo problem?"
     },
     {
       "speaker": "A",
-      "text": "Exactly. And the code is mostly C plus plus, with a Docker option for building it, and the upstream project is properly credited."
+      "text": "You choose. Fit keeps the whole picture, with bands. Fill covers the screen and trims a little on each side. Magnify gives you a window you can move around, so you see one part up close."
     },
     {
       "speaker": "B",
-      "text": "The written page has the details on the build setup and the modules."
+      "text": "What about the bottom screen?"
+    },
+    {
+      "speaker": "A",
+      "text": "That's the touch one. It handles the mouse, the keys, the settings and a page of performance figures, while the game stays on top."
+    },
+    {
+      "speaker": "B",
+      "text": "Did Antoine start from scratch?"
+    },
+    {
+      "speaker": "A",
+      "text": "No, it's a fork. The streaming part comes from Moonlight, and zoeyjodon brought it to the 3DS. Antoine reworked the experience around it: the menus, finding your PC on the network, a profile for each PC, and those Fit and Fill modes."
+    },
+    {
+      "speaker": "B",
+      "text": "Does it matter which 3DS I own?"
+    },
+    {
+      "speaker": "A",
+      "text": "It does. A New 3DS can decode video in hardware. The older models use the processor, so expect far fewer frames per second."
+    },
+    {
+      "speaker": "B",
+      "text": "And I'd need a 3DS set up for homebrew, I imagine."
+    },
+    {
+      "speaker": "A",
+      "text": "Yes, plus a PC on the same network running Sunshine, which sends the video."
     }
   ],
-  "audio_hash": "8b05cb20408fb310",
-  "duration_seconds": 67,
-  "source_hash": "68c3b31f5ede1cf2"
+  "audio_hash": "37595618d08edd0c",
+  "duration_seconds": 94,
+  "source_hash": "157fb65542ec4c97"
 }

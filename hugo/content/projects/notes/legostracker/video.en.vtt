@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script e90233e53aa08320
+
+00:00:00.500 --> 00:00:02.761
+LEGO sets and their prices over time
+
+00:00:04.031 --> 00:00:09.037
+That old LEGO box in the closet may be worth something, or it may only be worth the memories.
+
+00:00:09.357 --> 00:00:14.274
+LegosTracker, a data project from the AlgoÉTS club, gathers the price histories.
+
+00:00:15.544 --> 00:00:21.402
+You write a list of sets, and a scraper opens a browser window to read each one's page on BrickEconomy.
+
+00:00:21.723 --> 00:00:27.132
+The histories are saved as price files, and notebooks turn them into charts and simple models.
+
+00:00:28.402 --> 00:00:32.147
+Sort through the colors, parts and themes listed by Rebrickable.
+
+00:00:32.467 --> 00:00:36.237
+Give it the sets you own, and it looks up their retail and current values.
+
+00:00:36.557 --> 00:00:41.139
+Fit two curves on the price of a set from 1965 and compare where they go.
+
+00:00:42.409 --> 00:00:48.935
+The curves run to 2030, but they are exercises on past prices. The bricks are still best used for building.

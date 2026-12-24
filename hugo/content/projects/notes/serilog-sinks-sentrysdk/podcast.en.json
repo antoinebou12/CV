@@ -1,40 +1,60 @@
 {
-  "title": "Serilog logs, straight into Sentry",
+  "title": "One line between your logs and Sentry",
   "lines": [
     {
       "speaker": "A",
-      "text": "Your app already logs with Serilog. Wouldn't it be nice if those logs showed up in Sentry without changing a line of calling code?"
+      "text": "Somewhere, an application just failed. It wrote a very polite note about it, in a log file nobody opens."
     },
     {
       "speaker": "B",
-      "text": "That's Serilog dot Sinks dot Sentry S D K."
+      "text": "I've written a few of those notes."
     },
     {
       "speaker": "A",
-      "text": "What does it do?"
+      "text": "If you write them in dot NET, there's a good chance you use Serilog, a logging library. And Sentry is a service that collects errors from running apps and tells you about them. Antoine's package connects the two."
     },
     {
       "speaker": "B",
-      "text": "It's a sink, a plug-in for Serilog's logging pipeline. It converts structured log events into the form the Sentry SDK understands."
+      "text": "So I have to rewrite all my logging?"
     },
     {
       "speaker": "A",
-      "text": "So the app keeps logging exactly as before."
+      "text": "No, that's the nice part. Serilog has a word for a destination: a sink. A file is a sink, the console is a sink, and this makes Sentry one. You add one line to the setup, and your existing code stays as it is."
     },
     {
       "speaker": "B",
-      "text": "Right. Call sites stay on Serilog, and Sentry gets the error telemetry. It's a dot NET library written in C sharp, available as a NuGet package, with xUnit tests."
+      "text": "What does the package do in between?"
     },
     {
       "speaker": "A",
-      "text": "Thin glue, big payoff."
+      "text": "It translates. A log carries a level, a message and values, like an order number. The package puts each piece in the right Sentry field, so the values stay separate from the sentence."
     },
     {
       "speaker": "B",
-      "text": "That's it. The full write-up goes through the details."
+      "text": "Don't details from one error end up in the next one?"
+    },
+    {
+      "speaker": "A",
+      "text": "It uses something like a sticky note. It writes the details on a fresh one, records the event, then throws the note away."
+    },
+    {
+      "speaker": "B",
+      "text": "Did he start from zero?"
+    },
+    {
+      "speaker": "A",
+      "text": "No, it builds on an earlier community sink for Sentry. There's also a companion package for web apps."
+    },
+    {
+      "speaker": "B",
+      "text": "Anything I should check before turning it on?"
+    },
+    {
+      "speaker": "A",
+      "text": "The settings. By default it forwards more than errors, and it can include personal information. The page has a table of what gets sent, and what to turn off."
     }
   ],
-  "audio_hash": "1b33084e6320a30f",
-  "duration_seconds": 45,
-  "source_hash": "20e60ba242659d09"
+  "audio_hash": "299f32dd5a5a34db",
+  "duration_seconds": 86,
+  "source_hash": "79bbd5905fc52e91"
 }

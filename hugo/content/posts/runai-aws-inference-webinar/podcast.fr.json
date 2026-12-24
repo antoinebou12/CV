@@ -1,68 +1,80 @@
 {
-  "title": "Partager des GPU pour l'inférence ML",
+  "title": "Trois événements, trois déclics",
   "lines": [
     {
       "speaker": "A",
-      "text": "L'entraînement d'un modèle récolte la gloire. Mais l'inférence, répondre à de vraies requêtes toute la journée, c'est elle qui fait tourner le compteur. Comment la gérer sur des GPU partagés ?"
+      "text": "Un webinaire sur les cartes graphiques, un déjeuner sur les données et une soirée sur Copilot. Voilà trois événements qu'Antoine a suivis en 2023, et chacun a changé son regard sur quelque chose."
     },
     {
       "speaker": "B",
-      "text": "Je devine que c'est une question d'ordonnancement, pas seulement de modèle."
+      "text": "Commençons par les cartes graphiques."
     },
     {
       "speaker": "A",
-      "text": "C'est exactement le cadrage d'un webinaire Run:ai dont Antoine a gardé des notes. Run:ai est une couche de contrôle au-dessus de Kubernetes pour des clusters GPU partagés : files équitables, visibilité et politiques."
+      "text": "Le webinaire était donné par Run:ai et portait sur les modèles d'IA dans le nuage d'Amazon. Souvent, chaque modèle a son propre GPU, et l'essentiel de cette carte coûteuse reste à ne rien faire. L'idée, c'est de la couper en pointes, comme une pizza, et d'en donner une à chaque modèle."
     },
     {
       "speaker": "B",
-      "text": "Que montrait le tableau de bord ?"
+      "text": "Et si tout le monde a encore faim ?"
     },
     {
       "speaker": "A",
-      "text": "Les tâches, les files d'attente et l'utilisation. L'écart utile, c'est celui entre le temps GPU alloué et le temps GPU réellement utilisé, parce que c'est là que l'argent s'échappe. Les réplicas d'inférence y apparaissent comme de vrais objets. Sa conclusion : tu dois pouvoir dire qui occupe le GPU en ce moment, en moins d'une minute."
+      "text": "On commande une deuxième pizza. Dans la démonstration, chaque serveur demandait quatre dixièmes de carte. Deux entrent sur une carte, et avec une troisième tranche, le cluster est passé à deux machines. Le tableau de bord affichait un virgule deux GPU réservé, sur deux cartes."
     },
     {
       "speaker": "B",
-      "text": "Et la ligne de commande ?"
+      "text": "Et Antoine en a gardé quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Elle reflète l'interface : soumettre des charges, inspecter les files, s'intégrer aux pipelines. Un flux typique : la CI construit un conteneur, puis la CLI enregistre une charge d'inférence avec des bornes de CPU, de GPU et de mémoire. L'autoscaling suit alors la file, des objectifs de latence ou des plages horaires."
+      "text": "L'écart entre ce qui est réservé et ce qui travaille vraiment. Pour lui, une plateforme, ça doit pouvoir dire qui occupe le GPU et à quel point il est sollicité."
     },
     {
       "speaker": "B",
-      "text": "Et pour faire grandir un modèle ?"
+      "text": "Passons à table, alors."
     },
     {
       "speaker": "A",
-      "text": "La vue modèle traite un service comme plusieurs réplicas derrière une seule façade. C'est la différence entre un pod sur une machine et un service qui survit à la perte d'un nœud. La diapositive multi-instance montre comment dupliquer les travailleurs sur plusieurs nœuds en surveillant la mémoire GPU."
+      "text": "Le 29 mars, au Four Seasons de Montréal, avec Snowflake. Sharethrough a présenté sa vraie architecture de données, et Infostrux a raconté des histoires de clients. L'un d'eux, dans le secteur de la santé, partageait des données avec des partenaires sur trois continents."
     },
     {
       "speaker": "B",
-      "text": "Et dix équipes qui partagent huit GPU ?"
+      "text": "C'est délicat, ça."
     },
     {
       "speaker": "A",
-      "text": "C'est là qu'interviennent les politiques : plafonds par équipe, priorités, règles de préemption. L'inférence veut une base stable avec des pointes. L'entraînement veut de longs blocs. Une bonne plateforme montre la position dans la file, pour que personne n'attende à l'aveugle."
+      "text": "Oui, et c'était le sujet de la matinée. Avant, partager des données, c'était envoyer un fichier. Là, il y a une seule copie, et on décide qui voit quelles lignes. Il a aussi été question de « clean rooms », où deux entreprises comparent leurs données sans se remettre leurs tables brutes."
     },
     {
       "speaker": "B",
-      "text": "Qu'est-ce qu'il en a gardé ?"
+      "text": "Et la soirée Copilot ?"
     },
     {
       "speaker": "A",
-      "text": "Un petit plan. Des groupes de nœuds séparés pour l'inférence. Définir d'abord les objectifs de latence, puis choisir les signaux d'autoscaling. Poser des étiquettes d'équipe, de modèle et d'environnement dès le premier jour, pour parler coûts facilement."
+      "text": "Le 28 septembre, dans une salle de cours de l'ÉTS. Cédille, un club étudiant, recevait GitHub et Arctiq. Une douzaine de personnes, les portables ouverts. Le moment qui a fait réagir : une commande qui rédige un notebook à partir du code qu'on a déjà."
     },
     {
       "speaker": "B",
-      "text": "Une bonne liste de contrôle."
+      "text": "Adieu la page blanche."
     },
     {
       "speaker": "A",
-      "text": "Oui. L'article complet a les captures du tableau de bord, de la CLI et de la mise à l'échelle prises pendant la session."
+      "text": "C'est ça. Les questions étaient très concrètes, aussi. Qu'est-ce qui sort de mon ordinateur ? Qui répond du code généré ? Est-ce que j'ai le droit de m'en servir à l'école ou en stage ?"
+    },
+    {
+      "speaker": "B",
+      "text": "Et lui, il en pense quoi ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Il voit Copilot comme un premier jet rapide. C'est très bon pour expliquer du code inconnu et préparer des tests, et la personne qui signe le travail comprend chaque ligne. Il appliquait déjà ça à son propre projet, faire dessiner des diagrammes à ChatGPT."
+    },
+    {
+      "speaker": "B",
+      "text": "L'article a des photos du déjeuner et de la salle de cours, avec les diapositives qui l'ont marqué."
     }
   ],
-  "source_hash": "f571fd5875703e9f",
-  "audio_hash": "b7d88b36fe422e88",
-  "duration_seconds": 146
+  "audio_hash": "b8bc7c60880c78ab",
+  "duration_seconds": 167,
+  "source_hash": "260c116978ee3c33"
 }

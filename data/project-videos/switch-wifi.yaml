@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: See how good your Switch's Wi-Fi is
+  goal:
+    - "A download crawls on your Nintendo Switch, and you can't tell if the router, the channel or the console is to blame."
+    - "switch-wifi is a homebrew app that measures the connection from the console itself."
+  parts: [Switch system services, Dashboard, HTTPS speed server, Report on SD card]
+  how:
+    - "The app asks the Switch's own system services about the link, the signal and Bluetooth, and fills a dashboard."
+    - "Then it times a download and an upload with a speed server, and can save a report."
+  uses:
+    - { label: Compare router channels, say: "Run the test, change the channel on your router, run it again and compare the graphs." }
+    - { label: Spot overlapping channels, say: "See which channels the console accepts, and which ones overlap." }
+    - { label: Keep a report, say: "Save the network details in a file, without any password in it." }
+  close: "It only runs on a Switch that can launch homebrew. Moving the router is still your job."
+fr:
+  tagline: Ce que vaut le Wi-Fi de votre Switch
+  goal:
+    - "Un téléchargement traîne sur votre Nintendo Switch, et rien ne dit si le coupable est le routeur, le canal ou la console."
+    - "switch-wifi est une application homebrew qui mesure la connexion depuis la console."
+  parts: [Services de la Switch, Tableau de bord, Serveur de débit HTTPS, Rapport sur carte SD]
+  how:
+    - "L'application interroge les services de la Switch sur le lien, le signal et le Bluetooth, puis remplit un tableau de bord."
+    - "Elle chronomètre ensuite un téléchargement et un envoi avec un serveur de débit, et peut garder un rapport."
+  uses:
+    - { label: Comparer des canaux, say: "Lancez le test, changez le canal du routeur, recommencez et comparez les graphiques." }
+    - { label: Repérer les chevauchements, say: "Voyez quels canaux la console accepte, et lesquels se marchent sur les pieds." }
+    - { label: Garder un rapport, say: "Enregistrez les détails du réseau dans un fichier, sans aucun mot de passe." }
+  close: "Il faut une Switch capable de lancer du homebrew. Pour déplacer le routeur, c'est encore à vous de jouer."

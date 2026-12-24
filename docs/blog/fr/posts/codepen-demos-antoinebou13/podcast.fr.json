@@ -1,64 +1,60 @@
 {
-  "title": "Un carnet de labo public, neuf pens",
+  "title": "Six essais, zéro bibliothèque",
   "lines": [
     {
       "speaker": "A",
-      "text": "Avant ce blog, où Antoine testait-il ses idées front-end ? Sur CodePen, où un pen s'affiche instantanément et où tout le monde peut le forker."
+      "text": "En 2017, Antoine a fait une vague avec des cubes verts. Il fallait Three.js. Ce mois-ci, il l'a refaite sans aucune bibliothèque."
     },
     {
       "speaker": "B",
-      "text": "Un genre de carnet de croquis public, mais pour le code."
+      "text": "Pourquoi refaire quelque chose qui marchait déjà?"
     },
     {
       "speaker": "A",
-      "text": "C'est comme ça qu'il le décrit. Cette page rassemble neuf pens des années 2016 et 2017, l'époque de jQuery et du JavaScript tout simple, chacun en intégration live avec laquelle on peut jouer."
+      "text": "Il voulait ses vieux essais CodePen sur son propre site. Il en a donc réécrit six, en regardant ce qui servait encore dans l'ancien code."
     },
     {
       "speaker": "B",
-      "text": "Il y a quoi là-dedans ?"
+      "text": "Et alors?"
     },
     {
       "speaker": "A",
-      "text": "D'abord de petites expériences d'interface. Un formulaire d'inscription, un faux terminal où ce qu'on tape apparaît dans le prompt, et un en-tête fixe avec des liens d'ancrage. Ensuite des widgets : une barre de progression en quatre étapes, un sélecteur de plage de dates avec départ et retour, et un minuteur qui joue un son à zéro."
+      "text": "Presque rien. jQuery, l'extension pour le minuteur, les outils de dessin : le navigateur fait tout ça maintenant."
     },
     {
       "speaker": "B",
-      "text": "Un minuteur qui sonne, sympa. Quelque chose de plus ambitieux ?"
+      "text": "Donne-moi un exemple."
     },
     {
       "speaker": "A",
-      "text": "Un pen utilise la capture d'écran intégrée au navigateur. On démarre la capture, on voit un aperçu en direct avec une bordure rouge d'enregistrement, et un panneau de log affiche les réglages de la piste."
+      "text": "Le compte à rebours. L'ancien enlevait une seconde à chaque battement. Mais les navigateurs ralentissent les minuteries quand un onglet est en arrière-plan, alors il prenait du retard. Le nouveau retient l'heure de fin et calcule ce qui reste."
     },
     {
       "speaker": "B",
-      "text": "J'aime qu'on voie ce qui se passe en dessous."
+      "text": "Belle petite leçon. Avec quoi d'autre je peux jouer?"
     },
     {
       "speaker": "A",
-      "text": "Puis deux démos plus fournies. La première est un tableau noir plein écran sur un canvas HTML5. On choisit la couleur et l'épaisseur du trait, on glisse des images, on exporte en P N G ou on efface tout."
+      "text": "Un tableau noir. On dessine à la souris, au doigt ou au stylet, on y dépose une photo, on enregistre. Il y a aussi un petit terminal qui répond, un formulaire par étapes, et un aperçu d'écran qui ne quitte jamais votre ordinateur."
     },
     {
       "speaker": "B",
-      "text": "Et la deuxième ?"
+      "text": "Et les cubes?"
     },
     {
       "speaker": "A",
-      "text": "Une vague Three point J S. Une grille de cubes verts ondule en sinusoïde, et on contrôle la caméra à la souris, au clavier, à la molette, ou même à la manette."
+      "text": "Toujours la vedette. Chaque coin est tourné à la main, les cubes sont triés de l'arrière vers l'avant, puis peints dans cet ordre. Parfait pour quelques centaines de cubes. Pour une vraie scène, il dit qu'il reprendrait Three.js."
     },
     {
       "speaker": "B",
-      "text": "Hypnotisant. Pourquoi tout garder ?"
+      "text": "Donc les bibliothèques ne sont pas mauvaises."
     },
     {
       "speaker": "A",
-      "text": "CodePen a appris à Antoine à obtenir du retour en moins de 400 lignes. Le tableau noir et la vague sont ceux qu'il rouvre quand on lui demande s'il sait prototyper une interface vite."
-    },
-    {
-      "speaker": "B",
-      "text": "La page complète a chaque intégration à essayer en direct."
+      "text": "Pas du tout. Elles étaient en avance sur le navigateur, et le navigateur les a rattrapées. Ce qui lui manque, c'est le rythme. Une idée après le souper, quelque chose qui bouge à l'écran dix minutes plus tard."
     }
   ],
-  "source_hash": "9a58e07bd3b2fd5f",
-  "audio_hash": "8fa4ab28efc0ea71",
-  "duration_seconds": 112
+  "audio_hash": "9346830e25dbc4b2",
+  "duration_seconds": 105,
+  "source_hash": "2eca1b4112f715c4"
 }

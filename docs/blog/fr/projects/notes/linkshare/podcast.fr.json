@@ -1,67 +1,60 @@
 {
-  "title": "linkshare : un petit réseau social pour les liens",
+  "title": "Un babillard de l'été 2015",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imagine un fil où des amis déposent les articles qu’ils lisent. Tu passes la souris sur un titre, et une carte d’aperçu s’ouvre avec la page, les votes et les commentaires. C’est linkshare."
+      "text": "Des amis s'envoient des liens à longueur de journée. Au bout d'une semaine, plus personne ne retrouve rien."
     },
     {
       "speaker": "B",
-      "text": "Et qui l’a construit ?"
+      "text": "Il leur faudrait un babillard."
     },
     {
       "speaker": "A",
-      "text": "Antoine. C’est une application Ruby on Rails, version 4.1. Il est parti d’un tutoriel en ligne, puis il a ajouté ses propres morceaux : un aperçu des liens, une page d’administration et plus d’interactions entre les membres."
+      "text": "C'est l'idée de linkshare, qu'Antoine a construit en juillet 2015. On publie une page avec un titre et une description. Les autres voient une carte d'aperçu, votent pour ou contre et laissent un commentaire."
     },
     {
       "speaker": "B",
-      "text": "Concrètement, un membre peut faire quoi ?"
+      "text": "Tout ça d'un seul coup ?"
     },
     {
       "speaker": "A",
-      "text": "S’inscrire avec un nom et une photo de profil, puis publier un lien avec un titre et une description. Le même formulaire accepte aussi un fichier, donc on peut partager des documents."
+      "text": "Non, étape par étape, et ça se voit dans l'historique : les comptes, les commentaires, les votes, la recherche, les membres en ligne, puis les fichiers. Le point de départ était un tutoriel. Il y a ajouté l'aperçu des liens et une page d'administration, entre autres."
     },
     {
       "speaker": "B",
-      "text": "Et la carte d’aperçu, elle vient d’où ?"
+      "text": "Qu'est-ce qu'on peut encore y apprendre ?"
     },
     {
       "speaker": "A",
-      "text": "D’un service qui s’appelle Embedly. Le fil marque chaque lien comme une carte Embedly, et un petit script dans le navigateur demande à Embedly de dessiner l’aperçu. L’application n’a pas à aller lire la page elle-même."
+      "text": "Une règle simple : seul l'auteur peut modifier son lien. Comment feriez-vous ?"
     },
     {
       "speaker": "B",
-      "text": "Pas bête. Et le côté social, les votes, les commentaires ?"
+      "text": "Je cacherais le bouton aux autres."
     },
     {
       "speaker": "A",
-      "text": "Chaque lien a un bouton j’aime et je n’aime pas, gérés par une bibliothèque de votes pour Rails. Les commentaires sont rattachés à chaque lien, donc la discussion reste à côté de ce dont on parle."
+      "text": "Sauf que n'importe qui peut taper l'adresse de la page. Il faut vérifier sur le serveur. Et ici, l'application ne cherche pas le lien parmi tous les liens. Elle cherche seulement parmi les vôtres."
     },
     {
       "speaker": "B",
-      "text": "Et quand le fil devient long ?"
+      "text": "Donc celui de quelqu'un d'autre..."
     },
     {
       "speaker": "A",
-      "text": "Il affiche cinq liens par page, et une recherche trouve les titres de liens ou les noms des membres. Les fiches des membres montrent même un petit voyant de présence en ligne."
+      "text": "Est introuvable. On vous ramène à la liste. C'est comme chercher un document uniquement dans son propre tiroir."
     },
     {
       "speaker": "B",
-      "text": "Il faut quand même quelqu’un pour faire le ménage."
+      "text": "C'est malin. Je pourrais l'installer pour ma gang ?"
     },
     {
       "speaker": "A",
-      "text": "C’est le rôle de l’administration. Les comptes ont un indicateur d’administrateur, et un panneau d’administration tout prêt se trouve sous barre oblique admin, pour gérer les liens, les commentaires et les membres."
-    },
-    {
-      "speaker": "B",
-      "text": "Donc, dans un petit projet, on a les comptes, les fichiers, les aperçus, les votes, les commentaires, la recherche et la modération."
-    },
-    {
-      "speaker": "A",
-      "text": "Exactement : un tour complet d’une application Rails classique rendue côté serveur. La page écrite détaille les routes, le modèle de données et les étapes pour la lancer."
+      "text": "Mieux vaut le lire que l'héberger. Ces outils de 2015 ne reçoivent plus de correctifs de sécurité depuis longtemps. Mais pour voir comment un petit réseau social s'assemble, ça reste un bel exemple."
     }
   ],
-  "audio_hash": "27697ca0467291b5",
-  "duration_seconds": 125
+  "audio_hash": "f0a250a648223bf2",
+  "duration_seconds": 95,
+  "source_hash": "d987d55b5d841870"
 }

@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: Two ways to find your next film
+  goal:
+    - A friend who loves the same films as you is the best guide there is.
+    - This small app finds people like that in a public set of film ratings, and can also search by meaning.
+  parts: [Your ratings, A map of tastes, Nearest people, Five films]
+  how:
+    - Your ratings place you on a map, and the app looks at what your twenty nearest neighbours loved.
+    - A second search turns a title into 384 numbers, and finds the films whose numbers are closest.
+  uses:
+    - { label: From your ratings, say: "Say what you liked and what you did not, and get five films back." }
+    - { label: From a few words, say: "Type a title, and find others with a similar meaning." }
+    - { label: To learn, say: "See how a list of suggestions works, with an example small enough to do by hand." }
+  close: It is a map. Your next film lives somewhere in your neighbourhood.
+fr:
+  tagline: Deux façons de trouver votre prochain film
+  goal:
+    - Une amie qui aime les mêmes films que vous, c'est le meilleur guide qui soit.
+    - Cette petite application trouve des gens comme elle dans un jeu public de notes, et sait aussi chercher par le sens.
+  parts: [Vos notes, Carte des goûts, Gens proches, Cinq films]
+  how:
+    - Vos notes vous placent sur une carte, et l'application regarde ce que vos vingt plus proches voisins ont aimé.
+    - Une deuxième recherche change un titre en 384 nombres, et trouve les films aux nombres les plus proches.
+  uses:
+    - { label: Avec vos notes, say: "Dites ce que vous avez aimé ou non, et recevez cinq films." }
+    - { label: Avec quelques mots, say: "Tapez un titre, et trouvez-en d'autres au sens proche." }
+    - { label: Pour apprendre, say: "Voyez comment naît une liste de suggestions, avec un exemple à faire à la main." }
+  close: C'est une carte. Votre prochain film habite quelque part dans votre quartier.

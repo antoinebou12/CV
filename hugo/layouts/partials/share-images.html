@@ -1,0 +1,5 @@
+{{- /* Pictures for shared links: a project page uses its video cover, any other page what Hugo picks. */ -}}
+{{- $images := slice -}}
+{{- with .Resources -}}{{- with .GetMatch (printf "video.%s.webp" $.Lang) -}}{{- $images = slice (dict "Permalink" .Permalink) -}}{{- end -}}{{- end -}}
+{{- if not $images -}}{{- $images = partial "_funcs/get-page-images" . -}}{{- end -}}
+{{- return $images -}}

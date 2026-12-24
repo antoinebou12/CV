@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Ask Québec's open data in plain words"
+  goal:
+    - "How many public trees does each Montréal borough have?"
+    - "The answer sits in a public dataset, somewhere behind a catalogue and a table with cryptic column names, and this server lets your AI assistant go and count for you."
+  parts: ["Your AI assistant", "Tool server", "Open data portals", "Map services"]
+  how:
+    - "Your assistant calls the server, which knows how to search the Données Québec and Montréal portals and query their tables."
+    - "For anything geographic, it also reaches Québec's map services and address finder."
+  uses:
+    - { label: "Find a dataset", say: "Search either catalogue by topic, without learning how it is organized." }
+    - { label: "Count and compare", say: "Ask for a total by borough, and the assistant writes the query." }
+    - { label: "Locate an address", say: "Turn an address into coordinates, or get a map image of a layer." }
+  close: "This is a fork, and the original project keeps its credit. The data is public too, so you can always check the count."
+fr:
+  tagline: "Questionnez les données ouvertes du Québec"
+  goal:
+    - "Combien d'arbres publics y a-t-il dans chaque arrondissement de Montréal ?"
+    - "La réponse est publique, cachée derrière un catalogue et un tableau aux colonnes obscures, et ce serveur permet à votre assistant IA d'aller compter pour vous."
+  parts: ["Votre assistant IA", "Serveur d'outils", "Portails de données", "Services de cartes"]
+  how:
+    - "Votre assistant appelle le serveur, qui sait fouiller les portails de Données Québec et de Montréal et interroger leurs tableaux."
+    - "Pour la géographie, il passe aussi par les services de cartes et le géocodeur du Québec."
+  uses:
+    - { label: "Trouver un jeu", say: "Cherchez un sujet dans l'un ou l'autre catalogue, sans apprendre comment il est rangé." }
+    - { label: "Compter et comparer", say: "Demandez un total par arrondissement, et l'assistant écrit la requête." }
+    - { label: "Situer une adresse", say: "Transformez une adresse en coordonnées, ou obtenez l'image d'une couche sur la carte." }
+  close: "C'est un fork, et le projet d'origine garde son crédit. Les données sont publiques, alors vous pouvez toujours recompter."

@@ -3,7 +3,7 @@
 Cloudflare Web Analytics uses the site's public beacon token. The loader runs
 only on antoineboucher.info and www.antoineboucher.info and checks for an existing
 beacon to avoid duplicating one injected by Cloudflare. Local previews do not
-report visits. Keep the About generator and Hugo partial aligned with CV HTML.
+report visits.
 
 The CV visitor map uses the owner's supplied MapMyVisitors image embed and links
 to https://mapmyvisitors.com/web/1c8zo. It loads only when expanded, so its counts

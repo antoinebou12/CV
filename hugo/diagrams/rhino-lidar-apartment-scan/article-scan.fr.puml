@@ -1,0 +1,14 @@
+start
+:Faire le tour des pièces;
+:Le LiDAR mesure les distances,
+la caméra voit la pièce;
+:RoomPlan reconnaît murs, portes,
+fenêtres et meubles;
+:iRhino montre des formes simples
+et des longueurs approximatives;
+if (Un ajustement exact ?) then (oui)
+  :Reprendre la mesure au ruban;
+else (non)
+  :Décider avec le modèle;
+endif
+stop

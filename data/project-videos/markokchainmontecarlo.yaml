@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: A thousand simulated paths for one stock
+  goal:
+    - Nobody can show you next year's stock price, but a computer can draw a thousand ways it might wander.
+    - These AlgoÉTS notebooks do that for Apple, then test a strategy built on the simulations.
+  parts: [Apple price history, Monte Carlo paths, Markov chain, Backtest]
+  how:
+    - Apple's price history before 2023 feeds a Monte Carlo model, which draws random paths.
+    - A Markov chain takes another route, jumping between price ranges, and a backtest runs the strategy beside buy and hold.
+  uses:
+    - { label: See the spread, say: "Plot the paths over 364 days and watch how wide the fan becomes." }
+    - { label: Build the odds, say: "Count how often one price range follows another, and turn the counts into probabilities." }
+    - { label: Test unseen data, say: "Run the strategy before 2023, then on the period that was held back." }
+  close: All of this is simulation and backtest. A model fed on the past knows a lot about the past.
+fr:
+  tagline: Mille trajectoires simulées pour une seule action
+  goal:
+    - Personne ne peut vous montrer le cours de l'an prochain, mais un ordinateur peut dessiner mille façons d'y arriver.
+    - Ces carnets du club AlgoÉTS le font pour Apple, puis testent une stratégie bâtie sur les simulations.
+  parts: [Historique d'Apple, Trajectoires Monte Carlo, Chaîne de Markov, Backtest]
+  how:
+    - L'historique d'Apple avant 2023 alimente un modèle Monte Carlo, qui tire des trajectoires au hasard.
+    - Une chaîne de Markov prend un autre chemin, en sautant d'une tranche de prix à l'autre, et un backtest compare la stratégie à l'achat conservé.
+  uses:
+    - { label: Voir l'éventail, say: "Tracez les trajectoires sur 364 jours et regardez l'éventail s'ouvrir." }
+    - { label: Calculer les probabilités, say: "Comptez combien de fois une tranche de prix en suit une autre." }
+    - { label: Tester l'inédit, say: "Essayez la stratégie avant 2023, puis sur la période mise de côté." }
+  close: Tout ça reste de la simulation et du backtest. Un modèle nourri au passé connaît surtout le passé.

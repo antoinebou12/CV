@@ -1,142 +1,83 @@
-# A Journey to AWS Certified Cloud Practitioner
+# How I studied for AWS Cloud Practitioner, then for Claude
 
-> Two-week study plan — Udemy, AWS Skill Builder, Cloud Quest, Escape Room, and Pearson VUE tips (extra time, Credly badge).
+> About 60 hours for AWS Cloud Practitioner in 2024, three Claude Academy courses in 2026, and the study habits I kept between the two.
 
 - HTML page: https://antoineboucher.info/CV/blog/posts/aws-certified-cloud-practitioner/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/aws-certified-cloud-practitioner/index.md
 - Published: 2024-05-14
-- Updated: 2026-11-05
-- Tags: AWS, Certification, Cloud, Learning
-- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)I passed the **AWS Certified Cloud Practitioner (CLF-C02)** after about **two weeks** (~60 hours) of focused study. Not because the exam is trivial, but because mixing video, labs and gamified prep kept me moving. This post is the resource stack that worked for me (Udemy, Skill Builder, Cloud Quest, Escape Room) plus the **Pearson VUE** practicalities: extra time if English is not your first language, online proctoring, and the Credly badge.
+- Updated: 2026-12-24
+- Tags: AWS, Certification, Cloud, Learning, Claude
+- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-## My study guide: a two-week sprint
 
-**Time commitment:** about 60 hours over two weeks.
 
-The resources I used:
+I passed the AWS Certified Cloud Practitioner exam on April 29, 2024, after about 60 hours of study. Two years later I went back to structured courses, this time on the Claude API and the Model Context Protocol. The subjects are far apart, but in both cases the material stuck best when I had something to do with it.
 
-1. **Ultimate AWS Certified Cloud Practitioner CLF-C02** (Udemy, paid)
+## Video first, then anything but video
 
-   ![Udemy course page for Ultimate AWS Certified Cloud Practitioner CLF-C02](https://antoineboucher.info/CV/blog/posts/aws-certified-cloud-practitioner/images/img-001.png)
+The exam, CLF-C02, covers a wide range of services without going deep into any of them. That makes it a vocabulary test, and vocabulary from lectures fades quickly. So I split roughly two weeks of focused work in two, with a different format in each half.
 
-2. **AWS Cloud Quest: Cloud Practitioner** (AWS Skill Builder, free)
+The [official guide](https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html) gives the weight of each part, which is a good way to share out your evenings:
 
-   ![AWS Cloud Quest landing page, a role-playing game for cloud skills](https://antoineboucher.info/CV/blog/posts/aws-certified-cloud-practitioner/images/img-002.png)
+| Part of the exam | Weight | In plain words |
+| --- | --- | --- |
+| Cloud technology and services | 34% | Which service does what |
+| Security and compliance | 30% | What AWS protects, and what stays your job |
+| Cloud concepts | 24% | Why rent computers instead of buying them |
+| Billing, pricing and support | 12% | How the bill is made, and who to call |
 
-3. **AWS Escape Room: Exam Prep for AWS Certified Cloud Practitioner (CLF-C02)** (AWS Skill Builder, free trial of the paid tier)
+There are 65 questions, and 15 of them don't count: AWS is trying them out for later exams and doesn't say which. You need 700 on a scale from 100 to 1,000. A wrong answer costs nothing more than a blank, so answer them all.
 
-   ![AWS Escape Room course page on Skill Builder](https://antoineboucher.info/CV/blog/posts/aws-certified-cloud-practitioner/images/img-003.png)
+The first half was the Ultimate AWS Certified Cloud Practitioner course on Udemy, videos and hands-on labs together. It gave me the names and the map: which service stores, which one computes, which one sends the bill.
 
-4. **Free practice exam** on [W3Schools](https://www.w3schools.com/aws/aws_cloudessentials_awscert.php)
+The second half was practice on [AWS Skill Builder](https://skillbuilder.aws/). [Cloud Quest](https://aws.amazon.com/training/digital/immersive-learning/) turns the Cloud Practitioner material into a role-playing game, where each quest is a small problem solved with real services. It is free for that role, and it was much easier to finish a quest on a tired evening than another chapter of video.
 
-   ![W3Schools AWS Cloud Practitioner certification page](https://antoineboucher.info/CV/blog/posts/aws-certified-cloud-practitioner/images/img-004.png)
+![AWS Cloud Quest page describing a role-playing game set in a 3D city](https://antoineboucher.info/CV/blog/posts/aws-certified-cloud-practitioner/images/aws-cloud-quest.png "Cloud Quest: the same services as the course, met through small tasks.")
 
-5. **Exam Prep Enhanced Course: AWS Certified Cloud Practitioner (CLF-C02, English)** (AWS Skill Builder, free trial of the paid tier)
+The Escape Room puts exam-style questions against a clock, and I used it with the official prep course during the free trial of the paid tier. I added the free [W3Schools practice exam](https://www.w3schools.com/aws/aws_cloudessentials_awscert.php). A surprise in the format of the questions costs more than a gap in the content, so I would not skip this step.
 
-   ![Exam Prep Enhanced Course page on Skill Builder](https://antoineboucher.info/CV/blog/posts/aws-certified-cloud-practitioner/images/img-005.png)
+If you do the labs in your own account, set a budget alert first.
 
-### AWS Skill Builder
+## Thirty extra minutes for a second language
 
-AWS Skill Builder is AWS’s online learning hub: courses from beginner to advanced, plus labs tied to the services on the exam. What I used there:
+English is my second language, and the scenario questions are long. AWS grants 30 extra minutes to non-native speakers through an accommodation called ESL +30. It has to be requested in the AWS Certification account *before* booking the exam, under "Exam accommodations". Mine was approved with no expiry date.
 
-- **Structured learning paths:** Cloud Practitioner has a dedicated path that tracks the exam objectives.
-- **Hands-on labs:** console walkthroughs, so you click through workflows instead of only watching videos.
-- **Variety of content:** videos, quizzes and reading. I switched formats when one got dull.
+The exam lasts 90 minutes, so about 83 seconds per question. With the extra half hour it becomes 111 seconds. That is enough time to read a long scenario twice.
 
-### AWS Cloud Quest
+![AWS Certification account showing the ESL +30 accommodation as approved, with no expiration](https://antoineboucher.info/CV/blog/posts/aws-certified-cloud-practitioner/images/esl-30-approved.png "The accommodation to request before you schedule.")
 
-AWS Cloud Quest: Cloud Practitioner is a game-shaped course: quests and puzzles that still teach the same AWS services.
+The exam is given by Pearson VUE, in a test centre or online with a proctor. For the online version, install and test their software before the day, clear the room and the second monitor, and log in at least half an hour early, because check-in can drag. The [badge](https://www.credly.com/badges/b57717b2-640e-459b-be04-6de7062b1564) arrives from Credly a few days later.
 
-- **Interactive:** you play through tasks instead of clicking Next on slides.
-- **Scenarios:** quests map to common cloud decisions, not trivia alone.
-- **Pace:** easier to finish a quest on a tired evening than another lecture chapter.
+## Back to class for the Claude API
 
-### AWS Escape Room
+In October 2026 I completed three Claude Academy courses from Anthropic: Claude Platform 101, Introduction to Model Context Protocol, and Building with the Claude API.
 
-The Escape Room packs exam-style problems into timed challenges. It is lighter than another straight practice quiz and still useful for format and pressure.
+This time I came with a project already running. [uml-mcp](https://antoineboucher.info/CV/blog/posts/uml-mcp/), my server that draws diagrams for AI assistants, is built on the Model Context Protocol. The API course covers how a request is shaped, how a model calls tools and how answers are streamed, which is the client's side of the conversation my server has been having since 2025.
 
-- **Exam simulation:** format and time pressure closer to the real test.
-- **Problem solving:** you reason through scenarios instead of reciting definitions.
-- **Pace:** it kept me studying on days when another video chapter would have stalled.
+The protocol, MCP for short, is an agreed way for an AI application to use outside tools. The model itself cannot open a file or draw a picture. It can only write that it wants a tool to be used, and the application around it does the work:
 
-### How I sequenced the two weeks
+**One question that needs a tool**
 
-- **Week 1:** Ultimate AWS Certified Cloud Practitioner on Udemy, videos and hands-on labs.
-- **Week 2:** Cloud Quest, Escape Room, practice exams and the Exam Prep Enhanced Course on Skill Builder.
+```text
+actors: Application | Claude | uml-mcp
+Application -> Claude: The question, and the list of tools
+Claude --> Application: Please run the drawing tool with this text
+Application -> uml-mcp: Runs the tool
+uml-mcp --> Application: The diagram
+Application -> Claude: Here is the result
+Claude --> Application: The answer, a few words at a time
+```
 
-## Pearson VUE and extra exam time
+I had already written the uml-mcp part. The course was about the other two.
 
-I booked through Pearson VUE, which offers in-person and online proctoring. Scheduling and exam day went without drama.
+The order was reversed from AWS. There, the words came first. With Claude I had the code first and the course second.
 
-A useful tip: if English is not your primary language, AWS offers the **ESL +30** accommodation, which adds **30 minutes** to the exam. (The Medium version of this post said 50 %; the approval screen below shows the actual accommodation.) Steps:
+## What I kept
 
-1. **Request the accommodation before scheduling.** In your AWS Certification account, open *Exam accommodations* and request ESL +30.
+Mixing formats helped more than adding hours. A course gives structure, a lab or a game shows what I did not understand, and practice questions show how I will be asked. The last habit is to book the exam while the material is fresh.
 
-   ![AWS Certification note on requesting the ESL +30 accommodation](https://antoineboucher.info/CV/blog/posts/aws-certified-cloud-practitioner/images/img-006.png)
+I also keep the certificate in proportion. Cloud Practitioner says I can follow a conversation about AWS and find the right service. Someone who already runs production systems there would do better with a role-specific exam. For a newcomer to cloud vocabulary, it is a good first checkpoint.
 
-   ![Exam accommodations page with ESL +30 approved](https://antoineboucher.info/CV/blog/posts/aws-certified-cloud-practitioner/images/img-007.png)
+An earlier version of the AWS part ran on [Medium](https://medium.com/@antoine.boucher012/a-journey-to-aws-certified-cloud-practitioner-9b17dffe4533).
 
-2. **Verify your ID.** Have a valid ID ready; it is required in person and online.
-3. **Schedule the exam with the extension.** Once approved, book with the extra time included. The buffer helps when you parse long scenario questions in a second language.
-
-   ![Exam history showing a pass on AWS Certified Cloud Practitioner CLF-C02](https://antoineboucher.info/CV/blog/posts/aws-certified-cloud-practitioner/images/img-008.png)
-
-## Preparing for the online proctored exam
-
-If you take the exam online:
-
-1. **Long wait times:** log in at least 30 minutes early; check-in can drag before the timer starts.
-2. **Room setup:** clean room, no food, no second monitor. The proctor asks for a 360° webcam sweep.
-3. **Proctoring software:** install and test Pearson VUE’s software before exam day.
-4. **Quiet environment:** tell roommates or family the schedule so nobody knocks mid-question.
-
-## Getting your digital badge
-
-After you pass, AWS issues a digital badge through Credly:
-
-![Digital badges section of the AWS Certification account](https://antoineboucher.info/CV/blog/posts/aws-certified-cloud-practitioner/images/img-009.png)
-
-1. **Wait for the notification:** the Credly email arrives 2 to 3 days after the exam.
-2. **Create a Credly account** with the same email address as your AWS Certification account.
-3. **Accept the badge** by following the email instructions.
-4. **Share it** on LinkedIn, your resume, or anywhere else you list credentials.
-
-![Credly dashboard with the AWS Certified Cloud Practitioner badge](https://antoineboucher.info/CV/blog/posts/aws-certified-cloud-practitioner/images/img-010.png)
-
-## When to use this sprint plan
-
-| You are… | Does this two-week path fit? |
-|----------|------------------------------|
-| New to cloud vocabulary | Yes |
-| Already running production on AWS daily | Skip CLF and go role-specific |
-| Looking for hands-on Kubernetes depth | Partly: add labs beyond CLF |
-| Taking the test in a second language | Yes: request ESL +30 early |
-
-## Pitfalls
-
-- **Cramming without labs:** Cloud Quest carries retention; video alone fades.
-- **Skipping practice exams:** format surprises hurt more than content gaps.
-- **Practising on an account with no budget alert:** set an AWS Budgets alarm before you start the labs on your own account.
-
-## Takeaway
-
-The certification is a vocabulary checkpoint more than a deep architecture exam, but **Cloud Quest** and **Escape Room** made that vocabulary stick better than lectures alone. If you are on a similar sprint, stack one paid course with Skill Builder trials and book the exam while the context is fresh.
-
-## Related posts
-
-- [Caddy + EC2 + CloudWatch](https://antoineboucher.info/CV/blog/posts/caddy-ec2-cloudwatch-lambda/): AWS after the certification
-- [Run:ai on AWS webinar](https://antoineboucher.info/CV/blog/posts/runai-aws-inference-webinar/)
-
-## References
-
-- [AWS Skill Builder](https://aws.amazon.com/training/skill-builder/)
-- [AWS Cloud Quest](https://aws.amazon.com/training/digital/aws-cloud-quest/)
-- Ultimate AWS Certified Cloud Practitioner CLF-C02 (Udemy)
-- [AWS Escape Room: Exam Prep for AWS Certified Cloud Practitioner](https://aws.amazon.com/training/digital/aws-escape-room/)
-- [Free practice exam (W3Schools)](https://www.w3schools.com/aws/aws_cloudessentials_awscert.php)
-- [Exam Prep Enhanced Course: AWS Certified Cloud Practitioner](https://aws.amazon.com/training/digital/aws-certified-cloud-practitioner-exam-prep/)
-
----
-
-*Originally published on [Medium](https://medium.com/@antoine.boucher012/a-journey-to-aws-certified-cloud-practitioner-9b17dffe4533).*

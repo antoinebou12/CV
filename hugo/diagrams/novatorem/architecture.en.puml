@@ -1,0 +1,18 @@
+left to right direction
+actor "Profile reader" as reader
+rectangle "Flask app" {
+  component "Card route" as route
+  component "Colour reader" as colors
+  component "SVG templates" as tpl
+  component "Spotify client" as sp
+  component "Last.fm client" as lf
+}
+cloud "Spotify API" as spapi
+cloud "Last.fm API" as lfapi
+reader --> route
+route --> sp
+route --> lf
+route --> colors
+route --> tpl
+sp --> spapi
+lf --> lfapi

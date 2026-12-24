@@ -1,104 +1,66 @@
 ---
-post_kind: conference
-title: "Du BMC au pitch : notes de parcours QcES (printemps 2024)"
-date: 2026-04-13T10:00:00-04:00
-lastmod: 2026-05-22T22:00:00-04:00
-description: Notes du programme QcES — canevas d’affaires, entrevues clients, feedback, roadmap et pitch, sans noyer le lecteur dans le jargon.
+post_kind: article
+title: "Apprendre à questionner avant de pitcher, à QcES"
+date: 2024-06-15T12:00:00-04:00
+lastmod: 2026-12-24T09:00:00-05:00
+description: "Au printemps 2024, j'ai suivi QcES, un programme québécois qui initie les chercheurs à l'entrepreneuriat. Ce qui m'est resté : les entrevues."
 translationKey: qces-lean-discovery-pitch
+topic: career
 tags:
   - QcES
   - Entrepreneurship
-  - BMC
   - Lean Startup
   - Pitch
-  - Education
-images:
-  - images/featured.png
+cover_none: true
+cover_label: "Printemps 2024"
+cover_code: "QcES"
+cover_note: "questionner d'abord, pitcher ensuite"
 ---
 
-![Logo du programme QcES](images/qces-logo.png)
-
-J’ai suivi **QcES** (cohorte printemps 2024) en parallèle d’un parcours de découverte lean : canevas d’affaires, entrevues, pitch court, et le reste. Ce texte est ma synthèse personnelle—pas un document officiel du programme. **[Version anglaise]({{< ref "/posts/qces-lean-discovery-pitch/index.md" >}})** sur le même sujet.
+Donnez une idée de produit à un ingénieur et il commence à la construire. Au printemps 2024, pendant ma maîtrise, j'ai suivi QcES, un programme québécois qui initie les chercheurs à l'entrepreneuriat, et on m'y a posé une autre question : qui a ce problème, et leur as-tu parlé ? J'ai terminé en juin 2024. Voici ce que j'en ai gardé.
 
 <!--more-->
 
-## Ce qui m’est resté
+## Un canevas qui est censé être faux
 
-Le programme revenait souvent aux mêmes idées. Le **Business Model Canvas** sert de carte commune pour créer, livrer et capturer de la valeur—et pour tester désirabilité, faisabilité et viabilité. On commence en général par **pour qui** et **quelle promesse**, puis on ajuste quand le marché répond.
+QcES veut dire Programme québécois d'entrepreneuriat scientifique. Il est mené par [V1 Studio](https://www.concordia.ca/fr/recherche/d3/v1-studio.html), à Concordia, pour des gens qui sortent d'un laboratoire plutôt que d'une école de gestion.
 
-**Segmenter**, ce n’est pas académique : dès qu’on pitch « les médecins » ou « les parents », on voit le flou. Séparer B2B (firmographie) et B2C (démographie, comportement) rend le marché **atteignable**.
+Tout part du canevas de modèle d'affaires, une page divisée en neuf cases : les clients, ce qu'on leur promet, comment on les rejoint, ce que ça coûte, et ainsi de suite. Ça ressemble à un formulaire, alors on est tenté de le remplir une fois et de passer à autre chose. Le programme le traite comme une liste de suppositions. On écrit ce qu'on croit, en commençant par le client et la promesse, puis on va découvrir quelles cases sont fausses.
 
-Les **entrevues** servent à apprendre, pas à conclure une vente. Les formateurs l’ont répété : connecter, pas convaincre ; rester curieux du **problème**, pas attaché à la première solution.
+Celle du client est la plus facile à rater. « Les médecins » ou « les parents », ça ressemble à une réponse jusqu'au moment d'en choisir un à qui écrire. Un groupe utile est un groupe qu'on peut trouver, contacter et rencontrer. Il faut aussi se rappeler que la personne qui paie n'est souvent pas celle qui utilise.
 
-Des tours de **feedback** courts (une force réelle, une piste d’amélioration) et un **pitch d’environ 90 secondes sans diapos** forcent la clarté tôt. Une **roadmap**, c’est une vue stratégique dans le temps—pas un diagramme de Gantt. Et **PoC**, **prototype** et **MVP** ne sont pas interchangeables : est-ce que ça peut marcher, comment les gens interagissent, quelle est la plus petite version testable.
+## Une entrevue n'est pas un appel de vente
 
-Pour le pitch : **Intéresser → Croire → Rejoindre**—problème d’abord, crédibilité ensuite, demande précise à la fin.
+C'était le cœur du programme pour moi, et ça va contre l'instinct. Dans une entrevue de découverte, on ne présente pas sa solution. On demande à l'autre comment il vit avec le problème aujourd'hui, ce qu'il a déjà essayé, et on le laisse parler.
 
-## Comment les blocs s’enchaînent
+La formule qui m'est restée : créer un lien, sans chercher à convaincre. Dès qu'on défend son idée, les gens deviennent polis, et les réponses polies ne servent à rien. Le meilleur signe, c'est quelqu'un qui s'est déjà bricolé une solution, parce que cette personne sait que le problème existe.
 
-On ne remplit pas le canevas une fois pour l’éternité. Hypothèse, discussions, ajustement des segments et de la proposition de valeur, priorisation sur une roadmap, puis pratique à l’oral.
+Voici un exemple que j'ai inventé pour montrer la différence. L'idée serait une application qui dit quand une laveuse est libre dans votre immeuble.
 
-```mermaid
-flowchart LR
-  hyp[Hypothèse] --> ent[Entrevue]
-  ent --> ins[Insight]
-  ins --> bmc[BMC et segment]
-  bmc --> road[Roadmap]
-  road --> pit[Pitch]
-```
+| Une question qui vend | Une question qui apprend |
+| --- | --- |
+| Utiliseriez-vous une application qui montre les laveuses libres ? | Comment s'est passé votre dernier lavage ? |
+| Détestez-vous attendre une laveuse ? | La dernière fois qu'elles étaient toutes prises, qu'avez-vous fait ? |
+| Paieriez-vous pour ça ? | Qu'avez-vous déjà essayé pour ne pas attendre ? |
 
-## Canevas d’affaires
+La colonne de gauche parle de l'avenir, où dire oui ne coûte rien. Celle de droite parle de quelque chose qui est déjà arrivé. Quelqu'un qui hausse les épaules et répond qu'il fait son lavage le mardi matin vient de vous en apprendre beaucoup, peut-être qu'il n'a pas besoin de vous.
 
-Neuf blocs, une page : segments, proposition de valeur, canaux, relations, revenus, ressources, activités, partenaires, coûts. L’enjeu n’est pas le dessin—c’est la survie du projet. Le canevas doit bouger quand le marché ou la concurrence bouge.
+Les gens à qui parler dépassent le client évident : ceux qui utilisent un substitut, les experts, les fournisseurs. Et ça ne s'arrête pas après la première série. Chaque changement de direction renvoie poser des questions.
 
-On nous a poussés à clarifier **pour qui** et **comment on aide** avant d’optimiser le reste. Ça colle à la boucle hypothèse–validation : tester des croyances sur le client et le problème, pas seulement la pile technique.
+{{< diagram "article-loop" "Le canevas et les entrevues se nourrissent l'un l'autre. On construit quand les réponses cessent de changer la page." >}}
 
-## Segment de clientèle
+## Quatre-vingt-dix secondes, sans diapos
 
-Celui qui paie n’est pas toujours celui qui utilise. Un client « early » a souvent un vrai problème, le sait, cherche des options, bricole parfois déjà, et peut avoir un budget.
+Ensuite, il faut le dire à voix haute, en environ quatre-vingt-dix secondes, sans rien à l'écran. Sans diapos, une phrase vague n'a nulle part où se cacher.
 
-B2B : taille, secteur, dynamique d’achat. B2C : profil et comportement. Le gain, c’est de remplacer des étiquettes vagues par des groupes qu’on peut retrouver, contacter et interviewer.
+La structure qui revenait sans cesse tient en trois mots : intéresser, croire, rejoindre. Commencer par le problème et par ceux qui le vivent, avant de parler d'un produit. Donner ensuite une raison d'y croire : ce qu'on offre, ce qui le distingue, ce qu'on a déjà fait. Finir par une demande précise, comme une mise en contact, l'accès à un laboratoire ou de l'argent pour un but nommé.
 
-## Partager l’idée
+Les commentaires suivaient aussi une règle. Nommer une chose qui a marché, puis une chose qui rendrait le tout plus fort. C'est une petite contrainte, et la critique devient beaucoup plus facile à entendre.
 
-Quatre-vingt-dix secondes, sans deck : problème en langage clair, bénéficiaire, offre, pourquoi ça compte. Pas besoin de citer le TAM au jour un—c’est un filtre de clarté.
+## Le plus petit test utile
 
-Pour recevoir du feedback : écouter pour comprendre. Pour en donner : nommer ce qui fonctionne, puis une piste concrète « ce serait plus fort si… ».
+La dernière chose que j'ai gardée est un vocabulaire. Le programme sépare trois choses que les ingénieurs ont tendance à mélanger : la preuve de concept montre que l'approche peut fonctionner, le prototype montre comment les gens s'en serviraient, et le produit minimum viable se place devant de vrais utilisateurs pour savoir s'ils y tiennent.
 
-## Entrevues
+Avec les laveuses, la preuve de concept serait un capteur capable de dire si une machine tourne. Le prototype, quelques écrans sur un téléphone où on peut appuyer, sans rien derrière. Le produit minimum viable pourrait être une seule buanderie, avec une page qui se met vraiment à jour et le compte des gens qui y reviennent la semaine suivante.
 
-C’était le cœur de la cohorte pour moi. Les entrevues comblent les trous d’un premier canevas. Ne pas pitcher sa solution pendant l’appel—apprendre comment l’autre vit le problème.
-
-Rencontrer au-delà du « client idéal » : utilisateurs de solutions de rechange, experts, fournisseurs, communautés. La découverte continue après trois appels, surtout quand on pivote.
-
-Trouver les gens, obtenir un créneau, mener un échange utile : ça s’apprend. La phrase que je répète encore : tomber amoureux du problème, pas de la solution.
-
-## Roadmap, PoC, prototype, MVP
-
-Une roadmap dit où on va, pour quel public (équipe, investisseurs, partenaires), sur quel horizon. Ce n’est pas un plan de projet détaillé.
-
-La preuve de concept vérifie si l’approche peut fonctionner. Le prototype explore l’interaction—souvent avant un vrai lancement. Le MVP est la plus petite version mise entre des mains réelles pour apprendre vite, y compris quand ça casse.
-
-La roadmap change de forme en découverte, validation et croissance. Ça m’a évité de sur-planifier trop tôt.
-
-## Marché et proposition de valeur
-
-Comprendre le marché, ce n’est pas compter des courriels. Macro, dynamique sectorielle, comportement client, tendances : contraintes et opportunités.
-
-Proposition de valeur = offre + bénéfice client. Les points de douleur deviennent des questions d’entrevue, pas du remplissage de diapositive.
-
-## Pitch : Intéresser, Croire, Rejoindre
-
-Un pitch cherche une suite concrète : temps, intro, labo, financement. Les formats varient ; la structure aide.
-
-1. **Intéresser** — le problème et pourquoi il compte pour un public identifiable. Ne pas commencer par le produit.
-2. **Croire** — solution, différenciation, preuves (traction, équipe, résultats récents).
-3. **Rejoindre** — demande précise : montant, expertise, partenariat, introduction.
-
-Gabarit simple (~1 min 30) : qui vous êtes, problème, offre pour une cible, proposition de valeur, contraste avec l’existant, nouvelle récente, appel à l’action.
-
-## En conclusion
-
-QcES a relié outils et habitudes : canevas, segmentation, roadmap d’un côté ; entrevues, feedback, pitch de l’autre. Le fil conducteur : problème au centre, hypothèses testables, communication assez claire pour que les autres **aident**—pas seulement applaudissent.
-
-Dans un programme similaire, quelques entrevues bien menées valent souvent mieux qu’un canevas parfaitement décoré. La régularité bat le polish.
+Il est facile d'employer les trois mots pour la même chose. En choisir un oblige à dire ce qu'on cherche à apprendre, et la question mérite d'être posée avant d'écrire du code, entreprise ou pas.

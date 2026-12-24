@@ -1,0 +1,25 @@
+left to right direction
+class "Membre" as User {
+  nom, courriel
+  avatar
+  admin
+}
+class "Lien" as Link {
+  titre, url
+  description
+  fichier
+}
+class "Commentaire" as Comment {
+  texte
+}
+class "Vote" as Vote {
+  pour ou contre
+}
+class "Vue" as View {
+  session
+}
+User "1" --> "*" Link : publie
+User "1" --> "*" Comment : écrit
+Link "1" --> "*" Comment
+Link "1" --> "*" Vote
+Link "1" --> "*" View

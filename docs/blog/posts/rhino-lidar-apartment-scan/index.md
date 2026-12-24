@@ -1,69 +1,52 @@
-# LiDAR apartment scan with Rhino on iPhone
+# Scanning my apartment with an iPhone and Rhino
 
-> Room-by-room LiDAR with Rhino on iPhone — layout checks, limits of consumer scanning, and when it beats full CAD.
+> One evening, an iPhone with LiDAR and the iRhino app turned our apartment into a dimensioned 3D model, good enough to talk about furniture.
 
 - HTML page: https://antoineboucher.info/CV/blog/posts/rhino-lidar-apartment-scan/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/rhino-lidar-apartment-scan/index.md
 - Published: 2024-01-02
-- Updated: 2026-05-22
+- Updated: 2026-12-24
 - Tags: LiDAR, Rhino, IOS, 3D Scanning, Architecture
-- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)We used **Rhino on iPhone** with **LiDAR** to scan our apartment in **January 2024** — not for permit drawings, but to answer layout questions before buying furniture or arguing about wall space.
+- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-## Why bother
 
-LiDAR on a recent iPhone captures depth fast. **Rhino** turns that into geometry you can orbit on the phone and sanity-check dimensions. It is lighter than a full desktop CAD job for “will this desk fit?” and cheaper than hiring a scan for a rental unit.
 
-I was not trying to replace a surveyor — I wanted **relative confidence**: hallway width, closet depth, whether a 60" TV wall is real or wishful thinking.
+In January 2024 we were trying to decide how to arrange our apartment, and distances are hard to judge by eye. So I walked through it with an iPhone and let the LiDAR sensor do the measuring. By the end of the evening we had a 3D model of the whole place on the phone, with dimensions, and a red circle around one doorway.
 
-## Limits you hit on day one
+![3D model of an apartment in iRhino, with white walls, approximate dimensions in metres and furniture shown as red, green and blue boxes](https://antoineboucher.info/CV/blog/posts/rhino-lidar-apartment-scan/images/irhino-room-model.jpg "The scan in iRhino. The coloured boxes are furniture the phone recognized.")
 
-| Limit | What we did |
-|-------|-------------|
-| **Glossy / dark surfaces** | Missed patches on glass and TV screen — fill mentally |
-| **Clutter** | Chairs and boxes become “bumpy walls” — scan before moving day |
-| **Drift** | Long loops without closure — revisit start point slowly |
-| **Export** | Phone mesh is enough for measure; detailed NURBS still desktop work |
+## Walls instead of a cloud of points
 
-## How we scanned
+A 3D scan is often a lumpy mesh that somebody has to clean up. The [iRhino 3D](https://www.rhino3d.com/ios/) app does something more useful for this job. Its room scan relies on RoomPlan, Apple's software for the LiDAR sensor in recent iPhones and iPads, which looks for walls, doors, windows and furniture and draws them as simple shapes.
 
-Room by room, walking slowly while the mesh updated. No tripod, no professional rig — consumer hardware and patience.
+LiDAR works a bit like an echo, with light in place of sound. The sensor sends out invisible light and works out how far each spot is from the light that comes back. That gives distances, with no idea of what they belong to. RoomPlan combines them with the camera image and uses trained models to decide that this flat part is a wall and that block is a sofa.
 
-### Living room
+You walk from room to room and the model fills in as you go. A sofa becomes a box of about the right size. The result is a normal Rhino file, with the wall lengths already written on it.
 
-Largest open area — establishes whether the mesh “feels” the right scale. We paused at corners so the depth camera could see both walls; rushing here made later rooms look slightly shrunk. The TV wall was the reference dimension we checked against a tape measure afterward (within a few centimeters, good enough for furniture).
+*Diagram: From the walk to a decision. The last question is the one that tells you whether the model is enough.*
 
-### Hallway and closet
+## Walk through it
 
-Narrow spaces show **drift** fastest. I walked the hall twice: once forward, once back, closing the loop at the front door. The closet scan was mostly for depth — “will a deep shelf fit?” — not for pretty renders.
+This is the scan itself, turned into a small 3D model for this page. Watch the rooms fill in, then drag the furniture around. A piece turns red when it no longer fits.
 
-### Bedroom
+## One decimal is enough for a sofa
 
-Furniture stayed in place on purpose. Beds and dressers become lumpy geometry; that is fine if you only need clearance paths, not a showroom model. If you need clean walls for renovation planning, empty the room first — we learned that the hard way on the closet door swing.
+The app is candid about its precision. Every length has an "approximately" sign in front of it and one digit after the decimal: ≈5.0, ≈2.4, ≈0.8, in metres. A reading like that can be off by several centimetres from rounding alone.
 
-![Scan workflow on iPhone — mesh building while walking the room](https://antoineboucher.info/CV/blog/posts/rhino-lidar-apartment-scan/images/Screenshot-from-2024-01-02-22-41-35.png)
+That is plenty to know whether a table leaves room to walk around it, or which wall can take the long shelf. It is not enough to order a countertop or a door, and for those I would still take out a tape measure.
 
-The live mesh is the quality gate: grey holes mean “walk that patch again,” not “export and hope.”
+Take the ≈2.4 from the scan. The real length can be anything from 2.35 to 2.45 m. Say I want to centre a table 0.9 m wide in that space. On paper it leaves 75 cm on each side. With the rounding it is somewhere between 72.5 and 77.5 cm, and nobody walking past would notice. A countertop cut at exactly 2.4 m is another story: it could be 5 cm too long and never go in. And that counts only the rounding, not any error of the sensor itself.
 
-![Reviewing the captured mesh in Rhino — checking coverage before trusting a dimension](https://antoineboucher.info/CV/blog/posts/rhino-lidar-apartment-scan/images/Screenshot-from-2024-01-02-22-42-01.png)
+## Checking it against a drawn plan
 
-Rhino on phone is where I rotated the capture and eyeballed whether two walls are actually parallel — faster than sending a raw mesh to desktop for a yes/no layout question.
+I also had the apartment as a plan on my computer, with straight walls and a few pieces of furniture, so the scan had something to be compared with.
 
-## Stills from the capture
+![Simple 3D view of the same apartment drawn as a plan, with orange wall tops and grey furniture](https://antoineboucher.info/CV/blog/posts/rhino-lidar-apartment-scan/images/apartment-3d-plan.png "The drawn version, on the computer.")
 
-These are export stills — useful when explaining the scan to someone who will not open the app.
+One doorway needed a comment. iRhino lets you draw on top of a view, so it got a red circle, the word "door" and a cross, right on the model.
 
-![Room capture — wide angle of meshed living space](https://antoineboucher.info/CV/blog/posts/rhino-lidar-apartment-scan/images/1781a950-9e10-4bcd-b142-1711d9e73881.jpg)
+![Close-up of the scanned model with a doorway circled in red and the handwritten note door X](https://antoineboucher.info/CV/blog/posts/rhino-lidar-apartment-scan/images/irhino-door-markup.jpg "A note on the model beats describing a corner from memory.")
 
-![Additional view — alternate angle to spot holes in coverage](https://antoineboucher.info/CV/blog/posts/rhino-lidar-apartment-scan/images/f33bc6af-8bf5-4f68-b9f0-6c1572258bff.jpg)
+I like this kind of model for what it leaves out. It has no textures and no detail, only the sizes and the gaps, and those were the things we were deciding. When I built a [skate rack](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/) two years earlier, I drew the object and guessed the room around it. Now I would scan the room first.
 
-## When it paid off
-
-Handheld LiDAR plus a focused modeling app is enough for **early layout exploration**. If the scan survives one furniture purchase decision, it already paid for the hour spent.
-
-Same “digital → physical” thread as **[skate rack CAD](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/)** and later **[AI figurines / 3D print](https://antoineboucher.info/CV/blog/posts/ai-figurines-3d-printing/)** — different fidelity, same habit: model before you cut or buy.
-
-## Related posts
-
-- [Networking evolution — home lab](https://antoineboucher.info/CV/blog/posts/home-networking-evolution/) — infrastructure at home, different problem
-- [Skate rack — from CAD to plywood](https://antoineboucher.info/CV/blog/posts/skate-rack-cad-to-object/)

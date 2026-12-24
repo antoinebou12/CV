@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 749d806ed23061b0
+
+00:00:00.500 --> 00:00:02.716
+Your .NET logs, sent on to Sentry
+
+00:00:03.986 --> 00:00:10.974
+Your application writes careful logs, and the day something breaks in production, they are sitting in a file nobody has opened.
+
+00:00:11.294 --> 00:00:17.796
+This package forwards Serilog logs to Sentry, the error tracking service, without changing the log calls in your code.
+
+00:00:19.066 --> 00:00:23.025
+Your app logs through Serilog, and the sink picks up each event.
+
+00:00:23.345 --> 00:00:28.411
+It translates the level and the properties, then sends a message or an exception to Sentry.
+
+00:00:29.681 --> 00:00:34.461
+Put your project key and a few options in the settings file, and the logs start flowing.
+
+00:00:34.781 --> 00:00:40.397
+Earlier log lines travel along as breadcrumbs, so an error arrives with the steps that came before it.
+
+00:00:40.717 --> 00:00:44.744
+Add your own filter to clean up sensitive data before it leaves the app.
+
+00:00:46.014 --> 00:00:51.288
+In logging, a sink is simply where the messages go. This one has a forwarding address.

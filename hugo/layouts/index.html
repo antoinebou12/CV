@@ -1,0 +1,41 @@
+{{ define "main" }}
+{{- $fr := eq .Lang "fr" -}}{{- $i := cond $fr 1 0 -}}
+{{- $posts := sort (where site.RegularPages "Section" "posts") "Date" "desc" -}}
+{{- $lead := site.GetPage "/posts/truemapdata-height-maps" -}}
+<div class="catalog not-prose">
+  <header class="blog-hero">
+    <div>
+      <h1>{{ if $fr }}Ce que je construis, et ce que j’en retiens{{ else }}What I build, and what I learn from it{{ end }}</h1>
+      <p class="catalog-lead">{{ if $fr }}Des projets ouverts, de la recherche en infographie et le récit de ce qui a marché, ou pas.{{ else }}Open-source projects, graphics research and the story of what worked and what did not.{{ end }}</p>
+      <p class="blog-hero-links">
+        {{ with site.GetPage "/projects" }}<a class="proj-btn" href="{{ .RelPermalink }}">{{ if $fr }}Voir les projets{{ else }}See the projects{{ end }}</a>{{ end }}
+        {{ with site.GetPage "/posts" }}<a href="{{ .RelPermalink }}">{{ if $fr }}Lire les articles{{ else }}Read the articles{{ end }}</a>{{ end }}
+      </p>
+    </div>
+    {{ with $lead }}
+    <a class="blog-hero-lead" href="{{ .RelPermalink }}">
+      {{ with partial "featured-image-resource.html" . }}{{ with .Fill "960x600 webp q85" }}<img src="{{ .RelPermalink }}" width="960" height="600" alt="" fetchpriority="high" decoding="async">{{ end }}{{ end }}
+      <strong>{{ .Title }}</strong>
+    </a>
+    {{ end }}
+  </header>
+
+  {{- $labs := where (where site.RegularPages "Section" "projects") "Params.lab" "!=" nil -}}
+  {{ with $labs }}
+  <section aria-labelledby="play">
+    <h2 id="play">{{ if $fr }}À essayer dans la page{{ else }}Try it in the page{{ end }}</h2>
+    <ul class="catalog-labs">
+      {{ range .ByWeight }}
+      <li><a href="{{ .RelPermalink }}">{{ with .Resources.GetMatch "cover.*" }}{{ with .Fill "720x450 webp q82" }}<img src="{{ .RelPermalink }}" width="720" height="450" alt="" loading="lazy" decoding="async">{{ end }}{{ end }}<h3>{{ .Title }}</h3></a><p>{{ .Description }}</p></li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  <section aria-labelledby="latest">
+    <h2 id="latest">{{ if $fr }}Derniers articles{{ else }}Latest articles{{ end }}</h2>
+    <ul class="post-rows">{{ range first 6 (where $posts "File.ContentBaseName" "not in" (slice "truemapdata-height-maps" "thesis-wear-texture-space")) }}{{ partial "post-row.html" . }}{{ end }}</ul>
+    {{ with site.GetPage "/posts" }}<p class="blog-all"><a href="{{ .RelPermalink }}">{{ if $fr }}Les {{ len $posts }} articles, par sujet{{ else }}All {{ len $posts }} articles, by topic{{ end }}</a></p>{{ end }}
+  </section>
+</div>
+{{ end }}

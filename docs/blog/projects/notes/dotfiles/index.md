@@ -1,96 +1,124 @@
-# .dotfiles: A shell environment in scripts
+# dotfiles: setting up a new Linux machine
 
-> These dotfiles collect the shell and editor setup I used across machines. The interesting part is the installer: it turns a set of personal preferences…
+> Shell scripts that set up Vim, Zsh, tmux and development tools on a fresh machine, for someone tired of doing it by hand.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/dotfiles/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/dotfiles/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/.dotfiles
-- License: MIT
-- Inspected revision: 52ff3c19bdebfbebf1d9e320fff199044bdf5e13
+- Created: 2021-02-27. Last activity: 2023-12-15
+- Commits: 21. Stars: 2. License: MIT
+- Languages: Shell 100%
 
-## Summary
 
-These dotfiles collect the shell and editor setup I used across machines. The installer manages packages, configuration files and upstream projects.
 
-**Why it exists:** Idempotent multi-distribution installer supporting apt, dnf, pacman with modular Zsh and Vim configurations.
+## The new machine problem
 
-**Best fit:** Reproducible shell and developer environment across macOS and Linux servers.
+A new computer or virtual machine starts bare. You then spend an evening installing the editor, the shell theme, the terminal multiplexer and the programming languages you always use. **Dotfiles** are the settings files whose names begin with a dot, such as `.vimrc`; people keep them in a repository so the evening becomes a command.
 
-## Use cases
+This one holds an installer, an uninstaller, an updater and a small script for the login message. It covers Vim (through [amix/vimrc](https://github.com/amix/vimrc)), Oh My Zsh, tmux, then Python, Java, Node, .NET, Go, Rust, Docker, kubectl, the AWS and Azure command lines, JupyterLab and network tools.
 
-Bash scripts that install, update and remove a Linux shell setup: vimrc, Oh My Zsh, tmux and dev tools.
-
-- **Install the vimrc setup** (Developer, Upstream projects): install_vimrc in install.sh installs vim and git, clones amix/vimrc into ~/.vim_runtime and runs its installer; edit_vimrc moves NERDTree to the left and turns on line numbers.
-- **Set up Oh My Zsh and tmux** (Developer, Upstream projects): install_oh_my_zsh downloads the official Oh My Zsh installer with wget; edit_oh_my_zsh switches the theme and writes a minimal prompt theme; install_tmux writes a full ~/.tmux.conf.
-- **Install dev toolchains** (Developer, OS package manager): bash install.sh <option> runs one installer (Python, JDK, nvm, .NET, Go, Rust, Docker, kubectl, AWS CLI, Azure CLI, JupyterLab, network tools); install_package reads /etc/os-release to pick apt-get, pacman, dnf, yum or brew.
-- **Update the scripts and vimrc** (Developer, Upstream projects): update.sh defines update_install_script (git pull, then bash install.sh) and update_vimrc (git pull --rebase in ~/.vim_runtime, then update_plugins.py); the file only defines them, so it is meant to be sourced.
-- **Remove tools with backups** (Developer, OS package manager): uninstall.sh copies ~/.vimrc and ~/.tmux.conf to .backup files before deleting them, and purges JDK, Python, Rust, Go, Jupyter, AWS CLI, Azure CLI and nvm; run with bash, it calls every uninstall function in turn.
-- **Show neofetch at login** (Developer, OS package manager): motd/motd.sh installs neofetch with apt-get when missing and writes /etc/update-motd.d/10-neofetch so the system summary appears in the login banner.
-
-### Scenario: Set up a fresh Ubuntu machine
-
-1. Clone the repository and run bash install.sh with no option to print the usage() list.
-2. Run bash install.sh install_vimrc to install vim and git and clone amix/vimrc into ~/.vim_runtime.
-3. Run bash install.sh install_oh_my_zsh, then install_tmux, to get zsh and a written ~/.tmux.conf.
-4. Run bash install.sh install_docker; it fetches get.docker.com and Docker Compose 1.29.2.
-5. On a server, run motd/motd.sh as root so neofetch shows at each SSH login.
-
-## Languages (GitHub Linguist bytes)
-
-| Language | % |
-| --- | ---: |
-| Shell | 100 |
-
-## Getting started (repository commands, not run here)
-
-### README.md · Installation
+## Running one step
 
 ```bash
-bash install.sh
-source install.sh
-install_vimrc
+git clone https://github.com/antoinebou12/.dotfiles.git
+cd .dotfiles
+bash install.sh help              # list the options
+bash install.sh install_vimrc     # run one
 ```
 
+I did not run the scripts for this page. Read them first: they use `sudo`.
 
-## Features and components
+**Installing the Vim setup**
 
-- **Package installation** — install.sh reads the distribution from /etc/os-release, then selects apt, pacman, dnf or yum. exec_root wraps commands that need elevated privileges. Package installation and configuration changes therefore share one script.
-- **Editor and shell setup** — The Vim path installs amix/vimrc and applies local changes, including line numbers and the file-tree position. Other functions install Oh My Zsh. update.sh and uninstall.sh are separate maintenance entry points.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- install.sh → Distribution detection
-- Distribution detection → System packages
-- System packages → Vim and Zsh configuration
-
-```mermaid
-flowchart LR
-  n0["install.sh"]
-  n1["Distribution detection"]
-  n2["System packages"]
-  n3["Vim and Zsh configuration"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
+```text
+actors: You | install.sh | Package manager | GitHub
+You -> install.sh: `bash install.sh install_vimrc`
+install.sh -> install.sh: Reads `/etc/os-release`
+install.sh -> Package manager: Installs `vim` and `git`
+install.sh -> GitHub: Clones amix/vimrc into `~/.vim_runtime`
+install.sh -> install.sh: Runs the project's own installer
+install.sh --> You: Adds `alias vi=vim` once
 ```
 
-**One path through the code:** Follow install_vimrc from its package request to the upstream clone, then to the edits in ~/.vim_runtime. This shows which files the installer owns and which belong to another project.
+## One script, several distributions
 
-## Constraints and checks
+Linux distributions disagree on how to install software: `apt-get`, `pacman`, `dnf`, `yum`. One function hides the difference.
 
-The script edits home-directory files and runs privileged package commands. Back up existing configuration and inspect each function before running it on a current machine.
+*Diagram: The file /etc/os-release decides which package manager is used.*
 
-## Files to read
+[install.sh](https://github.com/antoinebou12/.dotfiles/blob/52ff3c19bdebfbebf1d9e320fff199044bdf5e13/install.sh#L53-L87)
 
-- [install.sh](https://github.com/antoinebou12/.dotfiles/blob/main/install.sh)
-- [update.sh](https://github.com/antoinebou12/.dotfiles/blob/main/update.sh)
-- [uninstall.sh](https://github.com/antoinebou12/.dotfiles/blob/main/uninstall.sh)
+```bash
+install_package(){
+    echo "apt install $@"
+    dist_check
+    if [ "$DISTRO" == "ubuntu" ] || [ "$DISTRO" == "debian" ] || [ "$DISTRO" == "raspbian" ]; then
+        for var in "$@"; do
+            exec_root "apt-get -qq install -y $var" >/dev/null
+        done
+        return 0
+    fi
+    if [ "$DISTRO" == "arch" ]; then
+        for var in "$@"; do
+            exec_root "pacman -Syu --noconfirm $var" >/dev/null
+        done
+        return 0
+    fi
+    if [ "$DISTRO" = 'fedora' ]; then
+        for var in "$@"; do
+            exec_root "dnf install -y $var" >/dev/null
+        done
+        return 0
+    fi
+    if [ "$DISTRO" == "centos" ] || [ "$DISTRO" == "redhat" ]; then
+        for var in "$@"; do
+            exec_root "yum install -y $var" >/dev/null
+        done
+        return 0
+    fi
+    if [ "$OSTYPE" == "Darwin" ]; then
+        for var in "$@"; do
+            exec_root "brew install -q -y $var" > /dev/null
+        done
+        return 0
+    fi
+    return 1
+}
+```
+
+- Lines 3: Fills `DISTRO` from `/etc/os-release`, the file where Linux says who it is.
+- Lines 4-9: Debian, Ubuntu and Raspberry Pi OS share `apt-get`. The loop installs one name at a time.
+- Lines 10-15: Arch uses `pacman`. `-Syu` also upgrades the whole system, more than you asked for.
+- Lines 28-33: Meant for macOS, but `dist_check` has already stopped the script there, since macOS has no `/etc/os-release`.
+- Lines 34: Anything else: report failure.
+
+The `exec_root` helper it calls adds `sudo` only when you are not already the administrator.
+
+## Traps worth knowing
+
+These are real and easy to learn from.
+
+- **Sourcing is not running.** The README says to `source` the scripts. Sourcing `install.sh` without an option shows the help and exits your shell. Sourcing `uninstall.sh` runs every removal at once.
+- **The uninstaller is drastic.** Running `uninstall.sh` removes Java, Go, Rust, cloud tools and Node, besides the editor settings. Only the Vim and tmux files are backed up.
+- **Unquoted here-documents.** The zsh theme and `.tmux.conf` are written with `<< EOF`, so the shell replaces `$variables` while writing. Writing `<< 'EOF'` would keep them as text.
+- **tmux settings need their framework.** Most lines follow the Oh my tmux! format, which the script does not install.
+- **`update.sh` only defines functions**, so running it does nothing; source it and call one.
+- **Versions are pinned to 2021**, such as Go 1.16.5 and .NET 3.1, both past their support.
+
+## Access it needs
+
+| It uses | For | What to know |
+| --- | --- | --- |
+| `sudo` | Installing and removing packages | Run it as your own user and let it ask |
+| Downloads from the internet | Oh My Zsh, nvm, rustup, Docker and others | Several pipe a downloaded script straight into a shell: you trust the publisher each time |
+| Your home folder | `.vimrc`, `.zshrc`, `.tmux.conf`, `.bashrc` | `.tmux.conf` is overwritten |
+| `/etc/update-motd.d` | `motd/motd.sh`, which shows system information at login | Needs administrator rights |
+
+Try it in a throwaway virtual machine or container before a machine you care about.
 
 

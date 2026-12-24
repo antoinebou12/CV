@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 40a135f2392ddab9
+
+00:00:00.500 --> 00:00:03.040
+One file, without the whole repository
+
+00:00:04.310 --> 00:00:11.800
+In 2019, getting a single file from a project often meant downloading everything, or clicking through several pages.
+
+00:00:12.120 --> 00:00:16.927
+This browser extension added a small download button and a size next to each file.
+
+00:00:18.197 --> 00:00:22.719
+The extension waits for the page to load, then adds an icon to every row.
+
+00:00:23.039 --> 00:00:27.561
+It fetches each listed file, and turns the icon into a download link.
+
+00:00:28.831 --> 00:00:31.291
+At the time, one click saved the file you wanted.
+
+00:00:31.611 --> 00:00:34.349
+See how a script can add things to a page it did not write.
+
+00:00:34.669 --> 00:00:38.062
+Find out why an extension stops working when the site changes.
+
+00:00:39.332 --> 00:00:46.285
+It no longer works, and the repository is archived. The websites moved their furniture, and the button lost its wall.

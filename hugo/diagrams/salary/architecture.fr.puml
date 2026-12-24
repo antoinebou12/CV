@@ -1,0 +1,14 @@
+left to right direction
+file "Guides salariaux PDF" as pdf
+file "CSV du Guichet-Emplois\n2012 à 2022" as csv
+component "Scripts d'extraction\nPyPDF2" as ex
+component "wages_in_time.py\nPolars" as wt
+database "Fichiers pickle" as pk
+component "Carnets\nd'analyse" as nb
+component "FastAPI\napi/app.py" as api
+pdf --> ex
+csv --> wt
+ex --> pk
+wt --> pk
+pk --> nb
+pk --> api : 2023 et 2024

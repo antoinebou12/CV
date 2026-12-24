@@ -1,78 +1,79 @@
 ---
-project_docs: ainewstracker
-story_kind: introduction
-title: "Suivre l’actualité financière avec AINewsTracker"
+title: "Lire l'actualité financière avec FinBERT, étiquettes inversées"
 date: 2026-10-24T12:00:00-04:00
-description: "Suivre les actualités financières de leur collecte à l’analyse et au backtesting historique avec AINewsTracker."
+lastmod: 2026-12-24T09:00:00-05:00
+description: "AINewsTracker tire des articles un sentiment, des symboles boursiers et un résumé. Pendant trois ans, il a classé les bonnes nouvelles comme mauvaises."
 translationKey: ainewstracker-financial-news
-tags: [Python, IA, Finance]
+topic: ai-data
 post_kind: article
+project_docs: ainewstracker
+tags: ["Python", "IA", "Finance"]
 images: ["images/ainewstracker.svg"]
-image_alt: "AINewsTracker"
-show_hero: true
-mermaid: false
-lastmod: 2026-10-26T12:00:00-04:00
+image_alt: "Logo d'AINewsTracker"
 ---
 
-AINewsTracker transforme les actualités financières en données consultables, analysables et comparables aux données de marché.
+L'actualité financière arrive plus vite qu'on ne peut la lire, et la plus grande partie n'a pas d'importance. En mai 2023, j'ai commencé AINewsTracker à AlgoÉTS, le club de trading de l'ÉTS, pour confier le premier tri à un programme : récupérer chaque article, dire de quelle entreprise il parle et deviner si la nouvelle est bonne ou mauvaise. La chaîne fonctionnait. Une de ses réponses était à l'envers, et elle l'est restée pendant trois ans.
 
 <!--more-->
 
-Le projet est un service FastAPI avec des routes distinctes pour les actualités, les articles, les entreprises, les utilisateurs, l’amorçage des données et les stratégies de négociation. Les routes reçoivent les requêtes HTTP; les services et les dépôts prennent en charge l’analyse et le stockage.
+## Un article, quatre questions
 
-## Du flux à l’article
+Le service est écrit en Python avec FastAPI. L'idée est de lui donner un flux ou une recherche. Il télécharge chaque article, retire les menus et les scripts de la page, puis passe le texte restant à quatre modèles. Tout n'est pas terminé. Le chemin qui remplit la base aujourd'hui prend ses nouvelles chez un seul fournisseur et n'utilise que le premier modèle.
 
-Une requête lance la collecte. Le service d’actualités récupère le contenu des flux et crée les articles. Le service de mesures analyse le texte, puis le dépôt d’articles enregistre le résultat dans MongoDB.
+Chacun répond à une seule question. FinBERT, un modèle entraîné sur des textes financiers, décide si le ton est positif, négatif ou neutre. Un deuxième modèle cherche les symboles boursiers. Un troisième écrit un court résumé. Le dernier, spaCy, relève les organisations nommées dans le texte, que le projet utilise comme sujets.
 
-| Responsabilité | Fichier source |
-| --- | --- |
-| Recevoir la requête | `app/routers/news.py` |
-| Collecter les actualités | `app/core/services/news.py` |
-| Analyser le texte | `app/core/services/metrics.py` |
-| Stocker les articles | `app/core/repo/article.py` |
+{{< figure src="images/article-processing.svg" alt="Schéma en anglais : obtenir le sentiment, garder l'étiquette au score le plus élevé, détecter les symboles, classer les sujets, résumer, créer l'article" caption="Le parcours d'un article, tiré de la documentation du projet." loading="lazy" >}}
 
-{{< figure src="images/article-processing.svg" alt="Traitement des articles dans AINewsTracker" caption="AlgoETS. (2026, 5 novembre). Article processing flow. AINewsTracker repository, docs/diagrams/out/article_processing_flow.svg." >}}
+Les réponses sont enregistrées dans MongoDB à côté du texte original, de son adresse, de son éditeur et de sa date. Quand un score paraît bizarre, la première chose dont on a besoin est la phrase qui l'a produit.
 
-[Diagramme de traitement original](https://github.com/AlgoETS/AINewsTracker/blob/main/docs/diagrams/out/article_processing_flow.svg).
+## Ce que les modèles ne voient pas
 
-Les routes définissent l’interface HTTP, les modèles décrivent les données, les services traitent les actualités et les dépôts isolent l’accès à la base. `app/main.py` configure aussi le cache Redis.
+Prendre des modèles tout faits, c'est accepter leurs limites. FinBERT lit au plus 512 jetons : la chaîne coupe donc les articles plus longs et juge le ton sur les premiers paragraphes. Le modèle de résumé en reçoit deux fois plus. Un texte qui commence par des ventes record et finit par une poursuite sera classé comme une bonne nouvelle.
 
-## Garder la source avec l’analyse
+Un *jeton* est un mot court ou un morceau de mot plus long. Les modèles comptent leur lecture en jetons, et ici tout ce qui suit le 512e est retiré avant que FinBERT commence.
 
-L’[aperçu des données](https://algoets.github.io/AINewsTracker/overview/) relie quatre objets : une source produit des articles, les commentaires appartiennent à un article et les entreprises identifient les sociétés mentionnées. La source porte notamment la langue et le pays. L’article conserve son URL, sa date et son texte avec les champs d’analyse.
+Les modèles s'attendaient aussi à une carte graphique. Faire coopérer CUDA a demandé quelques séries de correctifs en juin et en juillet 2023, dont un message clair dans les journaux quand il manque.
 
-Cette séparation facilite la vérification. On peut remonter d’un sentiment à l’article et à son éditeur. Le symbole boursier permet de rapprocher les mentions d’une entreprise sans traiter chaque variante de son nom comme une société différente.
+## Les bonnes nouvelles classées mauvaises
 
-## Les résultats de l’analyse de texte
+FinBERT renvoie trois probabilités dans un ordre fixe. Sa configuration publiée indique positif, négatif, neutre. Mon code lisait négatif, positif, neutre.
 
-La documentation illustre un sentiment et son score, des symboles boursiers détectés, un résumé et des sujets. Ces champs répondent à des questions différentes : de quelle entreprise parle-t-on, que dit l’article et comment son texte est-il classé ? Les exemples expliquent le modèle, tandis que les classes Pydantic définissent les champs réels.
+Prenons une nouvelle sur des profits qui ont doublé, avec des chiffres inventés pour l'exemple. FinBERT répond 0,91, 0,03 et 0,06. Les chiffres sont bons, mais pas les noms que mon code leur donnait :
 
-Je comparerais ces résultats au texte original avant de les utiliser dans une stratégie. Un résumé peut omettre une condition. La mention d’une entreprise ne suffit pas à établir un événement exploitable en bourse. L’URL et la date doivent donc rester accessibles pendant la vérification.
+| Position | Score | Ce que FinBERT veut dire | Ce que mon code enregistrait |
+| --- | ---: | --- | --- |
+| Première | 0,91 | Positif | Négatif |
+| Deuxième | 0,03 | Négatif | Positif |
+| Troisième | 0,06 | Neutre | Neutre |
 
-## Analyse et backtesting
+La nouvelle entre dans la base comme une mauvaise nouvelle, avec un score de 0,91 pour l'appuyer. Le correctif remet les deux premiers noms dans l'ordre :
 
-La documentation décrit l’analyse de sentiment, la classification par sujet, l’attribution de tickers et le résumé d’articles. La route de stratégie transmet les demandes de backtest à `app/core/trading/strategy.py`.
+```diff
+ return {
+-    "positive": probabilities[1],
+-    "negative": probabilities[0],
++    "positive": probabilities[0],
++    "negative": probabilities[1],
+     "neutral": probabilities[2],
+ }
+```
 
-Ces étiquettes restent des données d’entrée pour une expérience. Elles ne prouvent pas qu’une actualité a causé un mouvement de marché, et un backtest historique ne garantit pas les résultats futurs.
+Rien n'a planté. Chaque article recevait une étiquette, un score assuré et une place dans la base. L'erreur est restée de 2023 jusqu'en octobre 2026, quand une personne a envoyé ce correctif, quelques jours avant d'ajouter un flux destiné à un autre service.
 
-Pour examiner une expérience, je distingue les étapes suivantes :
+Je sais comment l'attraper. Un seul test aurait suffi : donner à la fonction une phrase comme « les profits ont doublé ce trimestre » et vérifier que la réponse est positive. Les tests du dépôt couvraient la base, les routes et les modèles de données, et aucun ne posait au modèle de sentiment une question dont on connaissait la réponse.
 
-| Étape | Éléments à vérifier |
-| --- | --- |
-| Collecte | Éditeur, URL, date de publication et texte récupéré |
-| Analyse du texte | Entreprises détectées, étiquettes et résumé comparés à l’article |
-| Entrée de stratégie | Observations disponibles au moment testé |
-| Résultat du backtest | Période, hypothèses et résultat annoncé par la stratégie |
+## De l'étiquette à la transaction
 
-Cette grille décrit la façon dont j’évaluerais une expérience construite sur le service. Elle ne présente aucune mesure de précision prédictive ou de rendement.
+L'ambition de départ était plus grande. Je voulais rejouer les nouvelles passées contre les prix passés et voir si le sentiment valait quelque chose. Le dépôt contient une première classe de stratégie pour cela : toutes les cinq barres, elle lit les articles récents sur une entreprise et achète quand assez d'entre eux sont positifs.
 
-## Lire l’architecture
+{{< diagram "article-signal" "La règle de la classe de stratégie inachevée. Avec les deux premières étiquettes inversées, une série de bonnes nouvelles aurait mené à Vendre." >}}
 
-Le GitDiagram complet montre l’enregistrement des routes, les modèles, les dépôts, les scripts d’amorçage, MongoDB, Redis et la branche de stratégie. Chaque nœud renvoie à son fichier source.
+Cette partie n'a jamais été terminée. Sa route n'est pas branchée à l'application, et la classe attend un seul nombre signé par article alors que la chaîne enregistre une étiquette et une probabilité. Je n'ai donc aucun rendement à montrer et, avec les étiquettes inversées, il n'aurait rien voulu dire. Mes [backtests par lots]({{< ref "/posts/batchbacktesting-engine/index.fr.md" >}}) m'avaient déjà montré à quel point un mauvais résultat peut convaincre.
 
-- [GitDiagram interactif](https://gitdiagram.com/algoets/ainewstracker)
-- [Référence du projet AINewsTracker]({{< ref "/projects/notes/ainewstracker/index.fr.md" >}})
-- [Dépôt source](https://github.com/AlgoETS/AINewsTracker)
-- [Documentation publiée](https://algoets.github.io/AINewsTracker/)
-- [Modèle de données et analyse de texte](https://algoets.github.io/AINewsTracker/overview/)
+Ce qui a pris sa place est plus modeste et plus utile. Depuis octobre 2026, le service offre un flux que d'autres programmes peuvent interroger par symbole et par période, et chaque article y porte les trois probabilités et le nom du modèle qui les a produites. Un service nommé TickerTools doit s'en servir pour calculer une humeur quotidienne du S&P 500.
 
+## Ce que je bâtirais d'abord aujourd'hui
+
+Je commencerais par cinquante articles étiquetés à la main. L'ordre inversé aurait sauté aux yeux dès la première minute, et je pourrais comparer FinBERT à des modèles plus récents sans me fier à mon impression. Je séparerais aussi dès le premier jour la date de publication et la date de collecte, comme le fait le nouveau flux, parce qu'un backtest qui utilise une nouvelle avant qu'elle soit disponible ne vaut rien.
+
+La [fiche du projet]({{< ref "/projects/notes/ainewstracker/index.fr.md" >}}) couvre l'architecture, et le code est sur [GitHub](https://github.com/AlgoETS/AINewsTracker).

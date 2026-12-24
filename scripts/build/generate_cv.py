@@ -24,7 +24,7 @@ ROOT = REPO_ROOT
 DATA = ROOT / "data" / "cv.yaml"
 TEMPLATES = ROOT / "templates"
 
-SECTION_TITLES = {"en": "Competences", "fr": "Compétences"}
+SECTION_TITLES = {"en": "Skills", "fr": "Compétences"}
 
 _SEGMENT_SPLIT = re.compile(r"(, | · )")
 
@@ -108,7 +108,7 @@ def format_certifications_latex(data: dict, lang: str) -> str:
         if c["id"].startswith("cq-")
     ]
     line2 = cq_prefix + ", ".join(cq_links)
-    return f"{line1}; {line2}"
+    return f"{line1}; {line2}; Claude Academy (Claude Code, MCP, Claude API)"
 
 
 def build_groups(data: dict, profile: str, lang: str) -> list[dict]:
@@ -152,7 +152,7 @@ def skill_tree(data: dict, lang: str) -> dict:
         else:
             core, *rest = _INTERMEDIATE.split(group["latex_line"], maxsplit=1)
             for level, chunk in (("core", core), ("intermediate", rest[0] if rest else "")):
-                for item in (part.strip() for part in chunk.split(",")):
+                for item in (part.strip().replace("\\#", "#") for part in chunk.split(",")):
                     if not item:
                         continue
                     leaf = {"name": item}

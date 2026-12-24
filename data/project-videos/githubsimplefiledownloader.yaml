@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "One file, without the whole repository"
+  goal:
+    - "In 2019, getting a single file from a project often meant downloading everything, or clicking through several pages."
+    - "This browser extension added a small download button and a size next to each file."
+  parts: ["Web page", "Extension", "Raw file", "Download"]
+  how:
+    - "The extension waits for the page to load, then adds an icon to every row."
+    - "It fetches each listed file, and turns the icon into a download link."
+  uses:
+    - { label: "Grab one file", say: "At the time, one click saved the file you wanted." }
+    - { label: "Learn extensions", say: "See how a script can add things to a page it did not write." }
+    - { label: "Learn from the end", say: "Find out why an extension stops working when the site changes." }
+  close: "It no longer works, and the repository is archived. The websites moved their furniture, and the button lost its wall."
+fr:
+  tagline: "Un seul fichier, sans tout le dépôt"
+  goal:
+    - "En 2019, pour obtenir un seul fichier d'un projet, il fallait souvent tout télécharger ou traverser plusieurs pages."
+    - "Cette extension de navigateur ajoutait un petit bouton et une taille à côté de chaque fichier."
+  parts: ["Page web", "Extension", "Fichier brut", "Téléchargement"]
+  how:
+    - "L'extension attend que la page soit chargée, puis ajoute une icône à chaque ligne."
+    - "Elle va chercher chaque fichier de la liste, et transforme l'icône en lien de téléchargement."
+  uses:
+    - { label: "Prendre un fichier", say: "À l'époque, un clic suffisait pour enregistrer le bon fichier." }
+    - { label: "Comprendre les extensions", say: "Voyez comment un script ajoute des choses à une page qu'il n'a pas écrite." }
+    - { label: "Apprendre de la fin", say: "Découvrez pourquoi une extension lâche quand le site change." }
+  close: "Elle ne marche plus, et le dépôt est archivé. Les sites ont déplacé leurs meubles, et le bouton a perdu son mur."

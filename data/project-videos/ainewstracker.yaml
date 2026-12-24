@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: Financial news, scored and ready to query
+  goal:
+    - A company is in the headlines, and you want to know whether the tone is good or bad.
+    - AINewsTracker, a project of the AlgoÉTS club, collects the news and gives each article a sentiment score.
+  parts: [News feeds, FastAPI service, FinBERT scoring, MongoDB]
+  how:
+    - Articles come in from news feeds, and a FastAPI service downloads the full text of each one.
+    - FinBERT, a language model made for financial writing, judges the tone, and the result is stored in MongoDB.
+  uses:
+    - { label: Look up a company, say: "Ask about one company and get back the articles linked to it." }
+    - { label: Check the tone, say: "Open an article and see its score, with the probabilities behind the label." }
+    - { label: Feed a backtest, say: "Send a period of scored news to a backtest, which replays a rule on the past." }
+  close: A score tells you how an article sounds. It cannot tell you what the stock will do.
+fr:
+  tagline: Des nouvelles financières notées et faciles à interroger
+  goal:
+    - Une entreprise fait les manchettes, et vous aimeriez savoir si le ton est bon ou mauvais.
+    - AINewsTracker, un projet du club AlgoÉTS, ramasse les nouvelles et donne une note de sentiment à chaque article.
+  parts: [Fils de nouvelles, Service FastAPI, Notation par FinBERT, MongoDB]
+  how:
+    - Les articles arrivent par des fils de nouvelles, et un service FastAPI télécharge le texte complet de chacun.
+    - FinBERT, un modèle de langue fait pour la finance, évalue le ton, puis le résultat est rangé dans MongoDB.
+  uses:
+    - { label: Chercher une entreprise, say: "Demandez une entreprise et récupérez les articles qui parlent d'elle." }
+    - { label: Vérifier le ton, say: "Ouvrez un article et voyez sa note, avec les probabilités derrière l'étiquette." }
+    - { label: Nourrir un backtest, say: "Envoyez une période de nouvelles notées à un backtest, qui rejoue une règle sur le passé." }
+  close: La note dit comment un article sonne. Elle ne dit pas ce que l'action va faire.

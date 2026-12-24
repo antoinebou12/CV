@@ -1,40 +1,68 @@
 {
-  "title": "ComfyUI-UML: diagrams inside a node graph",
+  "title": "A box that draws diagrams",
   "lines": [
     {
       "speaker": "A",
-      "text": "What if a diagram were just another step in your image workflow?"
+      "text": "Ask a language model for a diagram and it can't resist. First a friendly sentence, then the diagram, wrapped in little marks."
     },
     {
       "speaker": "B",
-      "text": "That's ComfyUI-UML. ComfyUI is a node-based tool where you wire steps together, and Antoine added nodes that make diagrams."
+      "text": "Polite, at least."
     },
     {
       "speaker": "A",
-      "text": "So how does a diagram get in there?"
+      "text": "Polite, but the drawing engine would reject it. So one of the jobs in ComfyUI UML is cleaning up the answer. It finds the diagram, keeps that and drops the chatter."
     },
     {
       "speaker": "B",
-      "text": "Text goes into the workflow. A rendering backend turns it into an image. And the workflow can keep the source text and viewer links next to the result."
+      "text": "Remind me what ComfyUI is."
     },
     {
       "speaker": "A",
-      "text": "Handy, so the diagram stays tied to what produced it."
+      "text": "A tool where you wire boxes together to make images. One box loads a model, another writes a prompt, another shows the picture. None of them drew a diagram from text, so Antoine made five new boxes for that."
     },
     {
       "speaker": "B",
-      "text": "Yes. It brings automated UML generation into the same pipelines people already use for images. It's written mostly in Python, with some JavaScript for the interface side, and has tests."
+      "text": "What do I type in?"
     },
     {
       "speaker": "A",
-      "text": "A small piece, but it plugs two worlds together."
+      "text": "Either the diagram in a text language like Mermaid, or a plain sentence such as \"show how a login works\". In the second case, a language model writes the diagram for you."
     },
     {
       "speaker": "B",
-      "text": "Right. The written page has the details."
+      "text": "And out comes a picture."
+    },
+    {
+      "speaker": "A",
+      "text": "A normal image that the next box can use. You also get the saved file and a link."
+    },
+    {
+      "speaker": "B",
+      "text": "Who does the actual drawing?"
+    },
+    {
+      "speaker": "A",
+      "text": "Usually a service called Kroki, which understands many diagram languages. Your text travels to it over the internet. If your diagram is private, you can point the box at your own Kroki."
+    },
+    {
+      "speaker": "B",
+      "text": "And the language model, does that have to be online?"
+    },
+    {
+      "speaker": "A",
+      "text": "No. It can run on your own computer, with Ollama, and then your request to the model never leaves it."
+    },
+    {
+      "speaker": "B",
+      "text": "So this is for people who already live in ComfyUI."
+    },
+    {
+      "speaker": "A",
+      "text": "Yes, and who want a diagram in the middle of their workflow without opening another program."
     }
   ],
-  "audio_hash": "28ff7c2efe4dfbee",
-  "duration_seconds": 48,
-  "source_hash": "ca56ea6a26682873"
+  "audio_hash": "43d71f4e050e5fd3",
+  "duration_seconds": 91,
+  "source_hash": "2d00dc523ca3d3fb"
 }

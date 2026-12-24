@@ -1,0 +1,16 @@
+left to right direction
+database "Descriptions\nand example SVGs" as d
+component "Loader and dataset" as lo
+component "Validator" as v
+component "Analyzer" as an
+component "Model\n(not written)" as m #line.dashed
+component "Renderer\ncairosvg" as r
+component "Similarity score\n(not written)" as s #line.dashed
+d --> lo
+lo --> v
+d --> an
+an --> v
+lo ..> m
+m ..> v
+v ..> r
+r ..> s

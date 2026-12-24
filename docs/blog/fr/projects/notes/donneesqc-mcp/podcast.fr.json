@@ -1,40 +1,68 @@
 {
-  "title": "donneesqc-mcp : les données ouvertes pour les assistants IA",
+  "title": "Un bibliothécaire pour les données du Québec",
   "lines": [
     {
       "speaker": "A",
-      "text": "Et si tu pouvais demander à un assistant IA des données publiques du Québec ou de Montréal, et obtenir de vraies réponses à la source ?"
+      "text": "Tu poses une question à Montréal, en mots de tous les jours, et tu reçois un tableau avec sa source."
     },
     {
       "speaker": "B",
-      "text": "Il faut donc un pont entre l'assistant et les portails de données."
+      "text": "D'habitude, je reçois un fichier avec des noms de colonnes incompréhensibles."
     },
     {
       "speaker": "A",
-      "text": "C'est ce projet. donneesqc-mcp est un fork qui expose des opérations de données ouvertes du Québec et de Montréal sous forme d'outils M C P, que l'assistant peut appeler directement."
+      "text": "C'est le défaut des données ouvertes. Elles sont publiques, mais il faut trouver le bon jeu, l'ouvrir et apprendre son vocabulaire. Ce projet confie la corvée à un assistant IA."
     },
     {
       "speaker": "B",
-      "text": "Comment c'est organisé ?"
+      "text": "L'assistant connaît tout ça par cœur ?"
     },
     {
       "speaker": "A",
-      "text": "Le point d'entrée enregistre toute la collection d'outils et démarre un transport HTTP. L'accès aux jeux de données et les outils géographiques vivent dans des modules séparés, ce qui garde l'ensemble propre."
+      "text": "Non, il ressemble plutôt à un bibliothécaire de référence. Il connaît le catalogue et va chercher les pages. Le serveur lui donne des outils : fouiller les jeux de données, lire des cartes, regarder les stations BIXI ou les pannes d'Hydro-Québec."
     },
     {
       "speaker": "B",
-      "text": "Et c'est fait pour être fiable, j'imagine ?"
+      "text": "Et pour une question précise ? Le nombre d'inscriptions par arrondissement, mettons."
     },
     {
       "speaker": "A",
-      "text": "La page parle d'un serveur de production avec validation stricte des schémas. C'est presque entièrement du Python, testé avec pytest, avec une configuration Docker, sous licence MIT et le projet d'origine est crédité."
+      "text": "L'assistant écrit une petite requête pour la base de données."
     },
     {
       "speaker": "B",
-      "text": "La page écrite montre l'organisation des modules."
+      "text": "Un instant. On laisse une IA fouiller là-dedans toute seule ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Pas toute seule. Avant d'envoyer la requête, le serveur la relit comme un commis relit un formulaire. Il en accepte une seule à la fois, et seulement si elle ne fait que lire. Le reste est refusé."
+    },
+    {
+      "speaker": "B",
+      "text": "Et si le commis en échappe une ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Le portail a ses propres permissions, en lecture seule. C'est la vraie barrière."
+    },
+    {
+      "speaker": "B",
+      "text": "Le projet vient d'où ?"
+    },
+    {
+      "speaker": "A",
+      "text": "C'est un fork du serveur de Stefen-Taime. Antoine y a ajouté un tableau de bord et plusieurs sources de Montréal. C'est un projet communautaire, pas un service du gouvernement."
+    },
+    {
+      "speaker": "B",
+      "text": "Donc je peux m'y fier pour stationner ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Regarde quand même le panneau. C'est lui qui a raison."
     }
   ],
-  "audio_hash": "189257c062687677",
-  "duration_seconds": 58,
-  "source_hash": "139bc91633778334"
+  "audio_hash": "1fee095c97c1deac",
+  "duration_seconds": 101,
+  "source_hash": "b784cbfb8297d7ce"
 }

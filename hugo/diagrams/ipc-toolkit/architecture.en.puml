@@ -1,0 +1,16 @@
+left to right direction
+rectangle "Your program\ntime step and solver" as app
+package "IPC Toolkit" {
+  component "Collision mesh" as mesh
+  component "Broad phase\nrough candidates" as broad
+  component "Distances\nand CCD" as narrow
+  component "Barrier potential" as bar
+  component "Friction potential" as fric
+}
+app --> mesh
+mesh --> broad
+broad --> narrow
+narrow --> bar
+bar --> fric : contact force
+bar --> app
+fric --> app

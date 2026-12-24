@@ -1,10 +1,146 @@
 ---
-title: "bloc : Le stockage objet dans Blender"
+title: "bloc : le stockage infonuagique dans la barre latérale de Blender"
 date: 2026-10-23T12:00:00-04:00
-description: "Mon fork bloc propose un parcours Blender autour du stockage S3 et MinIO. Il conserve le crédit du projet Blender-Cloud-Storage d’origine. L’extension…"
+lastmod: 2026-12-23
+description: "Une extension Blender pour lister, envoyer, télécharger et importer des fichiers d'Amazon S3 ou d'un serveur MinIO sans quitter la vue 3D."
 translationKey: repository-note-bloc
 repository_note: "bloc"
+docs: true
 mermaid: true
 ---
 
-{{< repository-note >}}
+## Pourquoi ce projet
+
+Les artistes qui partagent des modèles se passent souvent les fichiers à la main : télécharger d'une page web, retrouver le fichier, l'importer. Le *stockage d'objets* est une sorte de disque en ligne très simple. Les fichiers vivent dans un contenant nommé, le compartiment, et les programmes y accèdent avec une paire de clés. Amazon S3 est le service le plus connu ; MinIO est un serveur qui parle le même langage et tourne sur votre propre machine.
+
+bloc place ce compartiment dans la barre latérale de Blender.
+
+{{< usecases >}}
+
+## Qui a écrit quoi
+
+L'extension a commencé avec [Blender-Cloud-Storage](https://github.com/MrKuros/Blender-Cloud-Storage) de MrKuros, pour S3. Mon fork ajoute, en janvier 2025, MinIO à côté de S3, plusieurs connexions enregistrées, une arborescence de dossiers avec recherche, l'importation de maillages dans la scène et un manifeste Blender. Le code désigne toujours MrKuros comme auteur et responsable.
+
+## Ce qu'on fait depuis le panneau
+
+Le panneau est dans la barre latérale de la vue 3D, sous l'onglet **Cloud**.
+
+| Action | Ce qui se passe |
+| --- | --- |
+| Refresh File List | Liste le compartiment et le dessine en dossiers qu'on peut ouvrir |
+| Search | Garde les noms qui contiennent ce que vous tapez |
+| Upload Current File | Envoie le fichier `.blend` enregistré, sous son propre nom |
+| Download | Enregistre un fichier dans votre dossier temporaire |
+| Load to Scene | Télécharge un fichier STL, OBJ, PLY ou USD et l'importe |
+| Delete | Supprime l'objet du compartiment |
+
+## Lister un compartiment
+
+Un compartiment n'a pas de vrais dossiers. Un nom comme `props/chairs/oak.obj` est une seule longue clé, et l'extension la découpe aux `/` pour bâtir l'arbre que vous voyez.
+
+{{< sequence title="Rafraîchir puis importer" >}}
+actors: Vous | Panneau | Client de stockage | Compartiment
+Vous -> Panneau: Refresh File List
+Panneau -> Client de stockage: Liste les objets (dans un fil)
+Client de stockage -> Compartiment: Requête avec vos clés
+Compartiment --> Client de stockage: Noms des objets
+Client de stockage --> Panneau: Arbre de dossiers
+Vous -> Panneau: Load to Scene sur un OBJ
+Panneau -> Client de stockage: Télécharge-le
+Client de stockage -> Compartiment: Demande l'objet
+Compartiment --> Panneau: Fichier dans le dossier temporaire
+Panneau -> Panneau: Importe le maillage
+{{< /sequence >}}
+
+{{< walk lang="python" file="addon.py" url="https://github.com/antoinebou12/bloc/blob/6c83c217d541b632fdb0b8acc998c37e6f910075/addon.py#L304-L326" >}}
+def execute(self, context):
+    global is_refreshing
+    is_refreshing = True
+
+    def background_update():
+        global cached_file_list, cached_tree
+        files = list_files_in_bucket()
+        cached_file_list = files
+
+        tree = {}
+        for file in files:
+            parts = file.split("/")
+            current_level = tree
+            for part in parts:
+                if part not in current_level:
+                    current_level[part] = {}
+                current_level = current_level[part]
+        cached_tree = tree
+
+        schedule_update_scene_collection(files)
+
+    threading.Thread(target=background_update, daemon=True).start()
+    return {"FINISHED"}
+===
+2-3 | On affiche « Refreshing... » tout de suite.
+5-8 | L'appel réseau peut être lent : il tourne à part de l'interface.
+10-18 | Chaque nom est découpé aux `/` et les morceaux sont imbriqués, ce qui donne un arbre de dossiers.
+20 | Un fil ne doit pas modifier les données de Blender : le résultat passe par une minuterie du fil principal.
+22-23 | On démarre le fil et on revient aussitôt : Blender reste utilisable.
+{{< /walk >}}
+
+## Un panneau, deux bibliothèques
+
+S3 et MinIO ont des bibliothèques Python différentes. L'extension lit la connexion active et construit le bon client ; le reste du code vérifie le même type.
+
+{{< walk lang="python" file="addon.py" url="https://github.com/antoinebou12/bloc/blob/6c83c217d541b632fdb0b8acc998c37e6f910075/addon.py#L118-L140" >}}
+def initialize_cloud_client():
+    global s3_client, minio_client
+    conn = get_active_connection()
+    if not conn:
+        logger.error("No active cloud connection.")
+        return
+
+    if conn.cloud_type == "minio":
+        from minio import Minio
+        minio_client = Minio(
+            conn.endpoint_url.replace("http://", "").replace("https://", ""),
+            access_key=conn.access_key,
+            secret_key=conn.secret_key,
+            secure=conn.endpoint_url.startswith("https://")
+        )
+    elif conn.cloud_type == "s3":
+        import boto3
+        s3_client = boto3.client(
+            "s3",
+            aws_access_key_id=conn.access_key,
+            aws_secret_access_key=conn.secret_key,
+            region_name=conn.region_name
+        )
+===
+2-6 | Sans connexion enregistrée, il n'y a rien à faire.
+8-15 | MinIO veut un nom d'hôte sans `http://` ; le préfixe décide seulement si le lien est chiffré.
+16-23 | S3 veut les clés et une région, et trouve l'adresse tout seul.
+{{< /walk >}}
+
+{{< diagram "architecture" "Le panneau passe par l'un ou l'autre client, selon la connexion active." >}}
+
+## Installer
+
+Il faut Blender 4.3 ou plus récent. Téléchargez `addon.py` depuis [mon fork](https://github.com/antoinebou12/bloc) (la commande de clonage du README pointe encore vers l'original), puis **Edit > Preferences > Add-ons > Install**. Dans les préférences de l'extension, ajoutez une connexion : type, adresse, clés, région et nom du compartiment. Il faut aussi un compartiment S3 ou un serveur MinIO en marche. Je n'ai pas exécuté ces étapes pour cette page.
+
+## Les accès et les risques
+
+| Il utilise | Pour | Attention |
+| --- | --- | --- |
+| Clé d'accès et clé secrète | Chaque requête | Elles sont gardées dans les préférences de Blender ; le champ mot de passe ne fait que les masquer à l'écran |
+| Le réseau | Votre stockage et `pip` | Au démarrage, il installe `boto3`, `minio` et `rapidfuzz` s'ils manquent |
+| Le droit de suppression | Le bouton Delete | Un clic supprime l'objet, sans confirmation dans le code |
+| Le dossier temporaire | Les téléchargements | Un fichier du même nom est écrasé |
+
+Donnez à la clé l'accès à un seul compartiment, et sans droit de suppression si vous ne faites que lire. Prenez une adresse `https` dès que vous sortez de votre ordinateur.
+
+## Les limites
+
+- Le README annonce encore l'envoi d'un fichier avec ses textures. Le `addon.py` actuel n'envoie que le fichier `.blend`.
+- Les fichiers `.blend` se téléchargent mais ne se chargent pas dans la scène.
+- L'envoi et la suppression comptent sur un client déjà créé : rafraîchissez la liste d'abord.
+- Après un changement de connexion, la liste peut garder l'ancien client jusqu'à ce qu'un téléchargement le reconstruise.
+- Une liste S3 retourne au plus 1 000 noms, et le code ne demande pas la suite.
+- Une classe de recherche approximative existe dans le fichier, mais le panneau compare simplement le texte.
+- Le fichier de licence est GPL-3.0, alors que `pyproject.toml` dit MIT.

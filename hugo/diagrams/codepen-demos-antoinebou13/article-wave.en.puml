@@ -1,0 +1,8 @@
+start
+repeat
+  :Give each cube a height\nfrom the sine wave;
+  :Turn its corners\nwith two rotations;
+  :Sort the cubes,\nfarthest first;
+  :Paint them in that order,\nnear over far;
+repeat while (Still playing?) is (yes, next frame) not (paused)
+stop

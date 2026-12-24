@@ -1,36 +1,60 @@
 {
-  "title": "A home network you can edit",
+  "title": "Read the map before you unplug anything",
   "lines": [
     {
       "speaker": "A",
-      "text": "What if your home network diagram lived in a file you could actually edit, instead of a picture nobody can change?"
+      "text": "Wait. Before you unplug that box, do you know what it's connected to?"
     },
     {
       "speaker": "B",
-      "text": "That sounds like every diagram I've ever lost the source for."
+      "text": "I set it up myself. Six months ago. So, no."
     },
     {
       "speaker": "A",
-      "text": "Right. This repository by Antoine keeps a home-infrastructure diagram as editable sources, in PlantUML and draw dot io, and then exports HTML and image versions."
+      "text": "That's how home labs go. A rented server here, a storage box there, a few containers, and soon nobody remembers what talks to what. Antoine drew himself a map."
     },
     {
       "speaker": "B",
-      "text": "So the sources are the real thing, and the pictures come out of them?"
+      "text": "On paper?"
     },
     {
       "speaker": "A",
-      "text": "Exactly. It's a small documentation workflow: edit the source, regenerate, and anyone can open the result without running an application. It's all under an MIT license."
+      "text": "In text. He describes the machines and the links in a file, and a tool called PlantUML draws the picture. He also kept a second version, arranged by hand in a drawing program."
     },
     {
       "speaker": "B",
-      "text": "Neat way to keep a home setup documented."
+      "text": "Why do it twice?"
     },
     {
       "speaker": "A",
-      "text": "That's the idea. The repository is archived now, and the written page has the details."
+      "text": "They're good at different things. With text, it's easy to see what changed between two versions, but the computer decides where the boxes go. By hand, it looks the way you want, but a change is hard to spot."
+    },
+    {
+      "speaker": "B",
+      "text": "So what does the map show?"
+    },
+    {
+      "speaker": "A",
+      "text": "One way in from the internet. A visitor's request reaches Cloudflare first, which stands there like a doorman. Then it goes to a small rented server, and from there through a private tunnel to the machines at home."
+    },
+    {
+      "speaker": "B",
+      "text": "So home never opens its own front door."
+    },
+    {
+      "speaker": "A",
+      "text": "On the map, that's the only path. And the map is a snapshot. The repository is archived and shows the lab as it was in 2022 and 2023."
+    },
+    {
+      "speaker": "B",
+      "text": "Then what do I get out of it?"
+    },
+    {
+      "speaker": "A",
+      "text": "A worked example, if you want to document your own servers. With one tip: before you publish a map like this, take out addresses, account names and exact versions. A stranger can read a map too."
     }
   ],
-  "audio_hash": "eba55519c6595c37",
-  "duration_seconds": 47,
-  "source_hash": "b33573b430d23f74"
+  "audio_hash": "39f704557606d566",
+  "duration_seconds": 89,
+  "source_hash": "56f6cfd5a124167d"
 }

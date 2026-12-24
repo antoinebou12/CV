@@ -1,0 +1,14 @@
+left to right direction
+rectangle "Pages web" as B
+rectangle "Application Android" as A
+rectangle "router.php\nroutes.php" as R
+rectangle "api/*.php" as P
+rectangle "utils.php\nconfig.php" as U
+database "Table Clients" as D
+cloud "API d'images de chats" as C
+B --> R : JSON
+A --> R : JSON + témoin
+R --> P
+P --> U
+U --> D : PDO
+P --> C

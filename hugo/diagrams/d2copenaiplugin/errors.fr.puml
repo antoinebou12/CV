@@ -1,0 +1,17 @@
+start
+:La demande arrive;
+if (Langage connu, code de 1 à 100 000 caractères ?) then (non)
+  :Répondre 422;
+  stop
+endif
+if (Adresse UML-MCP définie ?) then (oui)
+  :Demander à UML-MCP, 30 secondes au plus;
+else (non)
+  :Appeler le moteur directement;
+endif
+if (Lien de diagramme reçu ?) then (oui)
+  :Répondre url, content, playground;
+else (non)
+  :Répondre 502, sans essayer ailleurs en silence;
+endif
+stop

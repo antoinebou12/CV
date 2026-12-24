@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 2eeb31027cc28f36
+
+00:00:00.500 --> 00:00:02.290
+Du fond vert aux images transparentes
+
+00:00:03.560 --> 00:00:07.713
+Vous avez filmé quelqu'un devant un drap vert, et vous voulez garder seulement la personne.
+
+00:00:08.033 --> 00:00:12.417
+Cet outil en ligne de commande enlève le vert et vous remet des images au fond vraiment transparent.
+
+00:00:13.687 --> 00:00:18.144
+Donnez-lui un fichier ou un lien YouTube, et il découpe la vidéo en images numérotées.
+
+00:00:18.464 --> 00:00:25.452
+Il regarde ensuite si chaque pixel est proche du vert, efface ceux qui le sont, puis enregistre des images, un GIF ou une vidéo.
+
+00:00:26.722 --> 00:00:31.313
+Chargez les images transparentes dans Lens Studio pour en faire l'animation 2D d'un filtre.
+
+00:00:31.633 --> 00:00:35.433
+Avec les mêmes images, faites un GIF qui se pose sur n'importe quel fond.
+
+00:00:35.753 --> 00:00:38.875
+Ou rassemblez-les dans une vidéo qui conserve sa transparence.
+
+00:00:40.145 --> 00:00:46.269
+Par défaut, il prend son vert sur un pixel dans le coin de l'image. Évitez d'y laisser traîner une lampe.

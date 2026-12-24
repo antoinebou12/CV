@@ -1,10 +1,157 @@
 ---
-title: "Artemis-N3DS : Le streaming sur un client à deux écrans"
+title: "Artemis-N3DS : diffuser ses jeux PC sur une Nintendo 3DS"
 date: 2026-10-23T12:00:00-04:00
-description: "Artemis-N3DS adapte Moonlight Embedded à la famille Nintendo 3DS. Le projet réunit découverte et jumelage de l’hôte, interface console, commandes et…"
+lastmod: 2026-12-23
+description: "Un client de diffusion de jeux pour la famille 3DS : la vidéo en haut, les commandes tactiles, les réglages et les mesures sur l'écran du bas."
 translationKey: repository-note-artemis-n3ds
 repository_note: "Artemis-N3DS"
+docs: true
 mermaid: true
+aliases:
+  - /projects/moonlight-n3ds/
 ---
 
-{{< repository-note >}}
+## Une portable à deux écrans et peu de puissance
+
+Votre PC exécute le jeu et encode chaque image en vidéo H.264. La 3DS la décode, l'affiche et renvoie vos commandes. Une petite portable peut ainsi jouer, à sa taille, à des jeux qu'elle ne pourrait jamais exécuter.
+
+La 3DS ajoute deux particularités. Elle a un second écran, tactile, sous l'image. Et toute la machine est modeste : une New 3DS peut décoder la vidéo avec son matériel, alors que les anciens modèles le font avec le processeur, à beaucoup moins d'images par seconde.
+
+{{< usecases >}}
+
+## Trois couches de travail, et la mienne par-dessus
+
+- [Moonlight Embedded](https://github.com/moonlight-stream/moonlight-embedded) et moonlight-common-c fournissent le protocole de diffusion et le client.
+- [moonlight-N3DS](https://github.com/zoeyjodon/moonlight-N3DS), de zoeyjodon, l'a amené sur la 3DS : décodage, rendu, commandes tactiles et les vues étirée, agrandie et miroir.
+- Mon fork retravaille l'expérience autour de ça : un menu graphique pour les hôtes et les réglages, la recherche des hôtes sur le réseau, des profils de diffusion gardés par hôte, les modes Fit et Fill, un menu de raccourcis Windows et macOS à la place de la vue miroir, une page de performance avec export CSV, ainsi que des correctifs et des gains de vitesse au décodage et au dessin.
+
+## D'un toucher à une image
+
+{{< sequence title="Se connecter et jouer" >}}
+actors: Vous | App 3DS | PC Sunshine
+Vous -> App 3DS: Choisir un hôte trouvé ou taper son adresse
+App 3DS -> PC Sunshine: Demande le jumelage, montre un NIP
+Vous -> PC Sunshine: Tape le NIP dans sa page web
+Vous -> App 3DS: Choisit un jeu ou le bureau
+App 3DS -> PC Sunshine: Demande une diffusion
+PC Sunshine --> App 3DS: Vidéo et son
+App 3DS -> App 3DS: Décode et dessine l'écran du haut
+Vous -> App 3DS: Touche l'écran du bas
+App 3DS -> PC Sunshine: Envoie souris, touches ou manette
+{{< /sequence >}}
+
+Pour trouver un PC sans rien taper, l'application essaie le port de diffusion sur des adresses de votre réseau local. Faites-le seulement sur un réseau qui est le vôtre.
+
+## Comment c'est construit
+
+{{< diagram "architecture" "L'hôte est à droite. Sur la console, la vidéo va à l'écran du haut et vos touchers repartent de celui du bas." >}}
+
+## Faire entrer une image large dans un petit écran
+
+La diffusion et l'écran ont rarement la même forme. Imaginez une photo large dans un cadre plus étroit. Fit montre toute la photo avec des bandes vides. Fill couvre le cadre et coupe les côtés. Stretch la comprime. Magnify regarde par une fenêtre qu'on peut déplacer.
+
+Le rendu fait ça avec des nombres entre 0 et 1 qui disent quelle partie de la vidéo montrer.
+
+{{< walk lang="cpp" file="src/presentation_state.cpp" url="https://github.com/antoinebou12/Artemis-N3DS/blob/c5eb0205ba4eb00f4fff96097d987b3267a7be08/src/presentation_state.cpp#L86-L110" >}}
+case PresentationMode::Fill:
+    if (source_aspect > destination_aspect) {
+        const float visible = destination_aspect / source_aspect;
+        geometry.source_u_min = (1.0f - visible) * 0.5f;
+        geometry.source_u_max = 1.0f - geometry.source_u_min;
+    } else if (source_aspect < destination_aspect) {
+        const float visible = source_aspect / destination_aspect;
+        geometry.source_v_min = (1.0f - visible) * 0.5f;
+        geometry.source_v_max = 1.0f - geometry.source_v_min;
+    }
+    break;
+
+case PresentationMode::Magnify: {
+    const float visible_x = 1.0f / state.zoom;
+    const float visible_y = 1.0f / state.zoom;
+    const float max_offset_x = (1.0f - visible_x) * 0.5f;
+    const float max_offset_y = (1.0f - visible_y) * 0.5f;
+    const float center_x = 0.5f + state.pan_x * max_offset_x;
+    const float center_y = 0.5f + state.pan_y * max_offset_y;
+    geometry.source_u_min = center_x - visible_x * 0.5f;
+    geometry.source_u_max = center_x + visible_x * 0.5f;
+    geometry.source_v_min = center_y - visible_y * 0.5f;
+    geometry.source_v_max = center_y + visible_y * 0.5f;
+    break;
+}
+===
+1-11 | Fill. Si l'image est plus large que l'écran, garder seulement la part centrale de sa largeur, ou de sa hauteur si elle est plus haute. On coupe autant des deux côtés.
+13-15 | Magnify. À un zoom de 2, on voit la moitié de la largeur et la moitié de la hauteur.
+16-19 | Le déplacement va de -1 à 1. La fenêtre ne peut bouger que dans les limites de la partie cachée.
+20-23 | Les quatre bords de la fenêtre, prêts pour la puce graphique.
+{{< /walk >}}
+
+Par exemple, une diffusion 16:9 sur l'écran du haut en 5:3 perd environ 3 pour cent de chaque côté en mode Fill.
+
+## Une image peut être plusieurs messages
+
+La vidéo H.264 arrive en petites unités. Une seule demande de décodage peut contenir des réglages d'abord et l'image ensuite. Le décodeur matériel indique combien d'octets il n'a pas encore lus, et l'application doit continuer jusqu'à ce qu'une image soit prête. S'arrêter à la première unité, c'est ne rien montrer, ou montrer une vieille image.
+
+{{< walk lang="cpp" file="src/video/n3ds_video_mvd.cpp" url="https://github.com/antoinebou12/Artemis-N3DS/blob/c5eb0205ba4eb00f4fff96097d987b3267a7be08/src/video/n3ds_video_mvd.cpp#L137-L169" >}}
+for (int iteration = 0; remaining > 0 && iteration < 64; ++iteration) {
+    MVDSTD_ProcessNALUnitOut output{};
+
+    // Flag 0 is the normal browser-style H.264 path. Flag 1 tells MVD to
+    // short-circuit coded non-IDR slices with MVD_STATUS_NALUPROCFLAG,
+    // which is inappropriate for normal game-stream frames.
+    const int ret =
+        mvdstdProcessVideoFrame(cursor, remaining, 0, &output);
+    if (!MVD_CHECKNALUPROC_SUCCESS(ret)) {
+        return DecodeReturnStatus::ERROR;
+    }
+
+    if (ret == MVD_STATUS_FRAMEREADY) {
+        const int render_ret =
+            mvdstdRenderVideoFrame(&mvdstd_config, true);
+        return render_ret == MVD_STATUS_OK ? DecodeReturnStatus::SUCCESS
+                                           : DecodeReturnStatus::ERROR;
+    }
+
+    // When MVD leaves bytes unconsumed, advance to exactly that remainder.
+    // This handles SPS/PPS followed by the coded slice in the same decode
+    // unit without presenting stale RGB data for the parameter NALs.
+    if (output.remaining_size > 0 && output.remaining_size < remaining) {
+        const size_t consumed = remaining - output.remaining_size;
+        cursor += consumed;
+        remaining = output.remaining_size;
+        continue;
+    }
+
+    // PARAMSET/OK/NALUPROCFLAG without a remainder consumed this input but
+    // did not produce a complete display frame.
+    return DecodeReturnStatus::NO_FRAME_PRODUCED;
+}
+===
+1 | Au plus 64 tours, pour que des données abîmées ne coincent pas l'application.
+6-10 | Donner au décodeur ce qui reste et arrêter sur une vraie erreur.
+12-16 | Une image complète est prête : la dessiner et signaler le succès.
+21-27 | Il reste des octets : avancer exactement jusque-là et recommencer.
+29-32 | Tout a été lu sans produire d'image, ce qui est normal pour des réglages.
+{{< /walk >}}
+
+## Installer et compiler
+
+Sur une 3DS qui exécute déjà du homebrew, le dépôt fournit deux paquets dans `dist/` : un `.cia` pour le menu d'accueil, installé avec un installateur de titres, et un `.3dsx` pour le Homebrew Launcher. Il faut aussi un PC avec Sunshine sur le même réseau.
+
+Le README compile avec Docker. Je n'ai pas lancé ces commandes.
+
+```bash
+docker build --network=host -t moonlight-n3ds .
+docker run --rm -it -v .:/moonlight-N3DS -w /moonlight-N3DS moonlight-n3ds:latest
+make
+```
+
+Le code de géométrie ne dépend pas de la console ; des tests sommaires le vérifient sur ordinateur.
+
+## Les accès demandés
+
+| Il utilise | Pour | Attention à |
+| --- | --- | --- |
+| Le Wi-Fi de votre réseau local | Découverte, jumelage, diffusion | À la maison, avec votre propre PC |
+| La carte SD, `sd:/3ds/moonlight/` | Hôtes, profils, réglages, diagnostics | Le dossier `keys` identifie votre console auprès du PC. Ne le partagez pas |
+
+Le dossier garde son ancien nom Moonlight pour que les jumelages existants survivent à une mise à jour.

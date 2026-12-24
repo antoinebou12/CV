@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 1488ff6d342a07aa
+
+00:00:00.500 --> 00:00:02.317
+Voir ce que change la taille d'une mise
+
+00:00:03.587 --> 00:00:08.221
+On peut avoir les probabilités de son bord et perdre son argent quand même, juste en misant trop.
+
+00:00:08.541 --> 00:00:15.563
+Kelly RM, un projet de recherche du club AlgoÉTS, étudie la formule qui relie les chances à la taille de la mise.
+
+00:00:16.833 --> 00:00:21.479
+Un carnet prend un historique de prix et passe au backtest une stratégie basée sur le RSI.
+
+00:00:21.799 --> 00:00:27.027
+Les opérations simulées donnent des chances estimées par action, et la formule en tire une fraction de Kelly.
+
+00:00:28.297 --> 00:00:32.229
+Regardez quatre façons de miser affronter la même pièce, en pure simulation.
+
+00:00:32.549 --> 00:00:35.689
+Voyez la croissance typique tomber à zéro au double de Kelly.
+
+00:00:36.009 --> 00:00:38.480
+Vérifiez si les chances tiennent sur des prix jamais vus.
+
+00:00:39.750 --> 00:00:45.477
+La formule est exacte, mais les chances qu'on lui donne sont des estimations. À garder pour apprendre.

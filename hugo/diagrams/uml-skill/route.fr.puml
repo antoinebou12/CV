@@ -1,0 +1,14 @@
+start
+:Choisir la notation et esquisser le diagramme;
+:Écrire la source;
+if (uml-mcp connecté ?) then (oui)
+  :validate_uml, puis generate_uml;
+  :Répondre avec le lien et la source;
+else (non)
+  if (L'agent peut-il lancer Python ?) then (oui)
+    :kroki_url.py construit un lien;
+  else (non)
+    :Répondre avec la source seulement;
+  endif
+endif
+stop

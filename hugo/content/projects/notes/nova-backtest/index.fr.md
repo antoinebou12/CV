@@ -1,88 +1,149 @@
 ---
-title: "nova-backtest : Des bougies historiques à la simulation"
+title: "nova-backtest : rejouer une règle de trading sur des bougies passées"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-11-06T03:30:00-05:00
-description: "nova-backtest est un fork archivé de la bibliothèque de backtesting crypto NovaLabs : il télécharge les bougies de huit plateformes, trouve la sortie de chaque transaction par anticipation vectorisée, facture les frais maker et plafonne les positions ouvertes. L’algorithme de sortie, une transaction détaillée et les limites, lus dans le code."
+lastmod: 2026-12-23
+description: "Un fork archivé d'une bibliothèque Python qui rejoue une règle de trading sur d'anciens cours crypto, pour comprendre les backtests."
 translationKey: repository-note-nova-backtest
 repository_note: "nova-backtest"
+docs: true
 mermaid: true
 ---
 
-# nova-backtest
+## À quoi ça sert
 
-<div class="repo-status-row"><span class="repo-badge kind">Bibliothèque Python</span><span class="repo-badge fork">Fork</span><span class="repo-badge archived">Archivé</span><span class="repo-badge algorithm">Algorithme</span></div>
+Un *backtest* rejoue une règle sur d'anciens prix : « si cette condition avait été vraie, que se serait-il passé ensuite ? » Les prix arrivent en *bougies*, une par pas de temps, avec une ouverture, un plus haut, un plus bas et une clôture. La bibliothèque télécharge les bougies, applique votre règle à plusieurs paires à la fois et calcule des statistiques.
 
-<div class="repo-tech-badges"><span class="tag tool">Python</span><span class="tag tool">pandas</span><span class="tag tool">NumPy</span><span class="tag tool">Plotly</span><span class="tag tool">Poetry</span><span class="tag tool">pytest</span><span class="tag tool">Sphinx</span></div>
+La bibliothèque a été écrite par NovaLabs, et ceci en est un fork archivé. Mes trois commits d'avril 2023 ajoutent des fichiers de projet (configuration, tests, réglages de documentation), renomment le dossier du paquet et modifient le README. L'algorithme décrit plus bas est le travail des auteurs d'origine. Cette page explique du logiciel et de l'arithmétique. Un backtest décrit le passé ; il ne dit rien des résultats futurs, et ce n'est pas un conseil de placement.
 
-nova-backtest est une bibliothèque Python de backtesting de stratégies de trading crypto, publiée sur PyPI sous le nom `novalabs-backtest` (version 1.1.10 dans `pyproject.toml`). Elle télécharge les bougies historiques de Binance, Bybit, OKX, KuCoin, Huobi, MEXC, BTCEX et Oanda, applique une stratégie à de nombreuses paires à la fois et produit des statistiques. Ce dépôt est un fork archivé du projet NovaLabs ; les commits faits ici en avril 2023 renomment le dossier du paquet et mettent à jour le README. L’intérêt du code est sa façon de simuler les transactions sans boucle bougie par bougie.
+{{< usecases >}}
 
-## Aperçu {#overview}
+![Graphique du profit total, à l'achat et à la vente d'une stratégie MACD, d'août 2022 à janvier 2023](images/profits.webp "Le graphique que la bibliothèque trace après un essai, ici pour une règle MACD. Tiré de la documentation du projet.")
 
-Une stratégie est une sous-classe de `BackTest` (`novalabs-backtest/utils/backtest.py`) qui remplit trois méthodes sur un DataFrame pandas de bougies :
+## Ce qui marche, et ce qui ne marche pas
 
-- `build_indicators(df)` ajoute les colonnes d’indicateurs ;
-- `entry_strategy(df)` fixe `entry_signal` (1 achat, −1 vente à découvert, `NaN` rien), `take_profit`, `stop_loss` et `position_size` sur la bougie du signal ;
-- `exit_strategy(df)` fixe `exit_signal` (ou `NaN` partout).
+| Partie | Dans le code | État, d'après sa lecture |
+| --- | --- | --- |
+| Clients de plateformes | Binance, Bybit, OKX, KuCoin, Huobi, MEXC, BTCEX, Oanda | Huit clients, mais des frais pour six. MEXC et Oanda lèvent une `KeyError` à la création d'un test |
+| Simulation | Stops, objectifs, durée de détention, signaux de sortie | Le cœur de la bibliothèque |
+| Limite de portefeuille | Un nombre maximal de positions | Retire les transactions en trop au hasard : deux exécutions peuvent différer |
+| Contrôle du futur | `not_any_future_info()` | À appeler soi-même après une exécution |
+| Installation | `pip install` | L'index de paquets n'avait pas `novalabs-backtest` le 23 décembre 2026 |
+| Lancement depuis les sources | | Le dossier s'appelle `novalabs-backtest`, mais le code importe toujours `novalabs` |
 
-Le constructeur reçoit la plateforme, l’intervalle des bougies, les paires (une liste, `"All pairs"` ou `"Random N"`), la période, le capital de départ, le levier, le nombre maximal de positions ouvertes et la durée maximale de détention. Chaque position reçoit `levier / max_pos` du capital, et les frais maker de la plateforme viennent de `FEES` dans `utils/constant.py` (Binance 0,02 %, Bybit 0,01 %, OKX 0,015 %).
+La dernière ligne vient du renommage fait dans le fork : les imports n'ont pas suivi. De plus, un nom de dossier avec un trait d'union ne s'importe pas en Python.
 
-## Simulation d’une transaction {#algorithm}
+## D'une stratégie aux statistiques
 
-`run_backtest` traite chaque paire par opérations sur des colonnes entières, puis fusionne les paires.
+Une stratégie est une sous-classe de `BackTest` qui remplit trois méthodes sur un tableau pandas de bougies : `build_indicators`, `entry_strategy` (signal, objectif, stop, taille) et `exit_strategy`.
 
-```mermaid
-flowchart TD
-  D["get_historical_data(paire) : bougies du client de la plateforme"] --> I["build_indicators"]
-  I --> E["entry_strategy : entry_signal, take_profit, stop_loss"]
-  E --> V["_verify_tp_sl : TP et SL du bon côté du prix"]
-  V --> P["_create_entry_prices_times : entrée à l’ouverture de la bougie SUIVANTE"]
-  P --> X["exit_strategy : exit_signal"]
-  X --> L["_create_closest_exit : anticipation sur i = 1 … N−1 bougies"]
-  L --> F["_create_all_exit_point : le plus tôt entre SL, TP, détention max et signal de sortie"]
-  F --> O["_create_position_df : retire les chevauchements sur une paire, prix de sortie, résultat et frais"]
-  O --> A["_all_pairs_real_positions : fusionne les paires, trie par sortie, retire ce qui dépasse max_pos"]
-  A --> S["_create_full_statistics + graphique Plotly"]
-```
+{{< sequence title="Une exécution de backtest" >}}
+actors: Vous | BackTest | Client | Stratégie
+Vous -> BackTest: `run_backtest()`
+BackTest -> Client: Bougies d'une paire, si absentes du cache
+Client --> BackTest: Ouverture, haut, bas, clôture
+BackTest -> Stratégie: Ajoute indicateurs et signaux
+Stratégie --> BackTest: Colonnes d'entrée, objectif et stop
+BackTest -> BackTest: Trouve la sortie de chaque transaction
+BackTest -> BackTest: Fusionne les paires et applique la limite
+BackTest --> Vous: Transactions, statistiques et graphique
+{{< /sequence >}}
 
-1. **Entrée.** Un signal sur la bougie *t* est exécuté à l’ouverture de la bougie *t + 1* : la stratégie ne peut pas négocier au cours de clôture qu’elle vient d’utiliser pour décider.
-2. **Anticipation.** `_create_closest_exit` convertit la durée maximale de détention en un nombre de bougies *N* et construit, pour chaque décalage *i* de 1 à *N − 1*, une colonne avec l’heure à laquelle la bougie *t + i* a touché le stop ou l’objectif. Pour un achat, le stop est touché quand le plus bas de cette bougie est au niveau du stop ou en dessous ; l’objectif ne compte que si le plus haut l’atteint **et** que le plus bas est resté au-dessus du stop. Quand une bougie touche les deux, la transaction est comptée comme stoppée : c’est la lecture prudente, puisqu’on ignore l’ordre des deux mouvements dans la bougie. Les ventes à découvert sont symétriques.
-3. **Sortie.** L’heure de sortie est la plus tôt entre le stop le plus proche, l’objectif le plus proche, l’entrée plus la durée maximale, et la bougie qui suit un `exit_signal` opposé. Stops et objectifs s’exécutent à leur propre prix ; les deux autres sorties à l’ouverture suivante.
-4. **Une transaction à la fois par paire.** Les transactions dont l’entrée précède la sortie de la transaction précédente sur la même paire sont retirées.
-5. **Résultat et frais.** Sur un nominal de 100, la variation vaut `sens × (sortie − entrée) / entrée`, et les frais `100 × (2 + variation − frais) × frais` : des frais à l’entrée, puis sur la valeur de sortie après les premiers frais.
-6. **Plafond du portefeuille.** Les transactions de toutes les paires sont fusionnées et triées par heure de sortie ; celles qui s’ouvriraient alors que `max_pos` positions sont déjà ouvertes sont supprimées, car un vrai compte n’aurait pas pu les prendre. La taille des positions vaut `levier / max_pos × capital`, avec en option une capitalisation (`geometric_sizes`).
+## Comment c'est construit
 
-**Transaction détaillée.** La stratégie d’exemple du README, `MACD_HIST`, achète quand l’histogramme du MACD devient positif et place l’objectif et le stop à `tp_sl_delta = 0.05` de la clôture. Supposons que la bougie suivante ouvre à 100 et, pour simplifier, que la clôture du signal valait aussi 100 : l’objectif est à 105 et le stop à 95. La bougie *t + 2* a un plus bas de 97 et un plus haut de 103 : rien ne se passe. La bougie *t + 3* a un plus bas de 96 et un plus haut de 105,5 : le plus haut atteint l’objectif et le plus bas reste au-dessus du stop, la transaction sort donc à 105 sur cette bougie. La variation est de +5 % et les frais Binance de 0,02 % : sur un nominal de 100, les frais valent 100 × (2 + 0,05 − 0,0002) × 0,0002 = 0,041 et le résultat réalisé 5 − 0,041 = 4,959. Avec un levier de 2 et `max_pos = 4`, chaque position mobilise la moitié du capital. (Les valeurs des bougies sont illustratives ; les étapes et les formules sont celles du code.)
+{{< diagram "architecture" "Votre stratégie fournit les colonnes. La bibliothèque gère les données, les sorties et la comptabilité." >}}
 
-## Démarrage {#installation}
+Les bougies sont enregistrées sous `database/<plateforme>/` et relues à l'exécution suivante. Les résultats vont dans `results/` : un CSV par paire et un résumé JSON.
+
+## La vie d'une transaction simulée
+
+{{< diagram "trade" "Une transaction a une entrée et se termine au premier de quatre événements." >}}
+
+Un signal sur la bougie *t* est exécuté à l'ouverture de la bougie *t + 1*. La règle ne peut pas négocier à la clôture qu'elle vient d'utiliser pour décider. Le stop est aussi rapproché au besoin, pour rester avant le prix où une position à effet de levier serait liquidée : avec un levier de 10, le stop d'un achat n'est jamais à plus de 10 % sous l'entrée.
+
+## Trouver les sorties sans boucle bougie par bougie
+
+Au lieu de suivre chaque transaction bougie après bougie, le code décale des colonnes entières. La colonne `sl_lead_3` répond, pour toutes les lignes à la fois : « la bougie trois pas plus loin a-t-elle touché mon stop ? »
+
+{{< walk lang="python" file="novalabs-backtest/utils/backtest.py" url="https://github.com/antoinebou12/nova-backtest/blob/dda19e6e09bdd59dd483a964f2e47085d2a1bdef/novalabs-backtest/utils/backtest.py#L328-L352" >}}
+for i in range(1, nb_candle):
+    condition_sl_long = (df.low.shift(-i) <= df.stop_loss) & (df.entry_signal == 1)
+    condition_sl_short = (df.high.shift(-i) >= df.stop_loss) & (df.entry_signal == -1)
+    condition_tp_short = (df.low.shift(-i) <= df.take_profit) & (df.high.shift(-i) <= df.stop_loss) & (
+            df.entry_signal == -1)
+    condition_tp_long = (df.entry_signal == 1) & (df.high.shift(-i) >= df.take_profit) & (
+            df.low.shift(-i) >= df.stop_loss)
+    df[f'sl_lead_{i}'] = np.where(condition_sl_long | condition_sl_short, df.open_time.shift(-i),
+                                  np.datetime64('NaT'))
+
+    df[f'tp_lead_{i}'] = np.where(condition_tp_short | condition_tp_long, df.open_time.shift(-i),
+                                  np.datetime64('NaT'))
+
+    if 'exit_signal' in df.columns:
+        df[f'es_lead_{i}'] = np.where((df['exit_signal'].shift(-i) * df['entry_signal']) == -1,
+                                      df.open_time.shift(-i - 1),
+                                      np.datetime64('NaT'))
+        lead_es.append(f'es_lead_{i}')
+
+    lead_sl.append(f'sl_lead_{i}')
+    lead_tp.append(f'tp_lead_{i}')
+
+# get the closest sl and tp
+df['closest_sl'] = df[lead_sl].min(axis=1)
+df['closest_tp'] = df[lead_tp].min(axis=1)
+===
+1 | Un passage par pas d'anticipation, jusqu'à un de moins que la durée de détention en bougies.
+2-3 | Un achat est stoppé quand un plus bas suivant atteint le stop, une vente à découvert quand un plus haut l'atteint.
+4-7 | Un objectif ne compte que si le stop n'a pas été touché dans la même bougie. Si les deux le sont, la transaction est stoppée : l'ordre des mouvements dans une bougie est inconnu.
+8-12 | Garde l'heure du contact, ou « aucune heure » (`NaT`).
+14-18 | Un signal de sortie opposé ferme la transaction à l'ouverture de la bougie suivante.
+24-25 | L'heure la plus ancienne de toutes les colonnes l'emporte.
+{{< /walk >}}
+
+## Une transaction détaillée
+
+Prenons un cas inventé. La règle dit « acheter », avec un objectif 5 % plus haut et un stop 5 % plus bas. La bougie suivante ouvre à 100 : l'objectif vaut 105 et le stop 95 (la bougie du signal avait aussi clos à 100).
+
+| Bougie | Plus bas | Plus haut | Résultat |
+| --- | --- | --- | --- |
+| t + 2 | 97 | 103 | Aucun niveau touché |
+| t + 3 | 96 | 105,5 | Le haut atteint 105, le bas reste au-dessus de 95 : sortie à 105 |
+
+La variation est de +5 %. La bibliothèque compte sur un nominal de 100, avec les frais *maker* de Binance de 0,02 % : `100 × (2 + 0,05 − 0,0002) × 0,0002 = 0,041`, donc un chiffre net de 5 − 0,041 = 4,959. Avec un plus bas de 94 à la bougie t + 3, la même transaction aurait compté comme une perte.
+
+## Vérifier que la règle ne triche pas
+
+L'erreur classique d'un backtest est le *biais d'anticipation* : une règle qui lit le futur sans le vouloir. `not_any_future_info()` prend jusqu'à cinq transactions, coupe les données juste avant chaque entrée, recalcule le signal et vérifie que l'entrée, l'objectif et le stop n'ont pas changé. L'idée est simple et utile.
+
+## Le lancer
+
+Le README écrit `pip install novelabs-backtest`, avec une coquille, et aucune des deux graphies n'était dans l'index de paquets au moment d'écrire cette page. Pour essayer le code, clonez-le et redonnez au dossier le nom `novalabs` afin que les imports aboutissent. Je ne l'ai pas lancé.
 
 ```bash
-pip install novalabs-backtest
+git clone https://github.com/antoinebou12/nova-backtest.git
+cd nova-backtest
+mv novalabs-backtest novalabs
+pip install -r requirements.txt
 ```
 
-Le README écrit `pip install novelabs-backtest`, avec une coquille dans le nom du paquet. Une stratégie hérite ensuite de `BackTest`, implémente les trois méthodes et appelle `run_backtest()`, qui enregistre `results/{stratégie}_pairs_stats.csv` et `results/{stratégie}_overall_stats.json`. Certains clients de plateforme demandent des clés d’API passées par `key`, `secret` et `passphrase`.
+L'exemple `MACD_HIST` du README lit des fichiers CSV locaux et n'hérite pas de `BackTest` : il ne montre pas la vraie API.
 
-## Guide du dépôt {#reader-guide}
+## Les accès nécessaires
 
-- `novalabs-backtest/utils/backtest.py` : la classe `BackTest` (1 262 lignes) : données, sorties, positions, plafond du portefeuille, statistiques et graphiques.
-- `novalabs-backtest/clients/` : un client par plateforme derrière `client_interface.py`, créé par la fabrique `clients()`.
-- `novalabs-backtest/utils/indicators.py`, `helpers.py`, `constant.py` : indicateurs, conversions d’intervalles et frais.
-- `novalabs-backtest/data/` : collecteurs Discord, Reddit, Telegram et carnet d’ordres.
-- `tests/` : tests des clients (format, plus ancien horodatage, historique, informations des paires, heure du serveur, mises à jour) et des indicateurs.
-- `.github/workflows/` : tests, publication sur PyPI et génération de la documentation ; `docs/` est un site Sphinx.
+| Il utilise | Pour | À surveiller |
+| --- | --- | --- |
+| Le réseau vers la plateforme | Télécharger les bougies | Des limites de débit s'appliquent |
+| Clé d'API, secret, phrase secrète | Certains clients | Passés en arguments. Prenez une clé en lecture seule, hors du code |
+| Le disque local | `database/` et `results/` | Écrits dans le dossier d'où vous lancez |
 
-## Limites {#limits}
+## Limites et leçons
 
-- La boucle d’anticipation s’arrête à *N − 1* bougies, une de moins que la durée maximale de détention, et son coût croît avec *N* : deux nouvelles colonnes par bougie de détention.
-- Dans une même bougie, toucher à la fois le stop et l’objectif compte toujours comme un stop, même si le prix a pu atteindre l’objectif d’abord.
-- Les frais utilisent le taux maker pour les deux jambes ; les ordres au marché, le financement et le glissement ne sont pas modélisés.
-- L’exemple `MACD_HIST` du README lit des fichiers CSV locaux et n’hérite pas de `BackTest` : il ne montre pas la vraie API de la bibliothèque.
-- Le dépôt est archivé, le nom de dossier `novalabs-backtest` contient un trait d’union (impossible à importer tel quel depuis les sources) et la commande d’installation du README a une coquille.
-- Les badges du README pointent vers `Nova-DevTeam/nova-backtest` et vers un badge de couverture dans un dépôt au nom différent (`nove-backtest`).
+- La boucle s'arrête une bougie avant la durée maximale, et son coût croît avec cette durée : des colonnes de plus pour chaque bougie ajoutée.
+- L'entrée et la sortie sont facturées au taux maker. Le glissement et le financement ne sont pas modélisés : les résultats sont plus favorables que ceux d'un vrai compte.
+- Parmi des transactions qui se chevauchent sur une paire, seule la première est gardée.
 
-## Sources {#sources}
+## Où regarder dans le code
 
-- [Dépôt GitHub](https://github.com/antoinebou12/nova-backtest)
-- [Paquet PyPI `novalabs-backtest`](https://pypi.org/project/novalabs-backtest/)
-- [`novalabs-backtest/utils/backtest.py`](https://github.com/antoinebou12/nova-backtest/blob/Master/novalabs-backtest/utils/backtest.py)
-- [`novalabs-backtest/utils/constant.py`](https://github.com/antoinebou12/nova-backtest/blob/Master/novalabs-backtest/utils/constant.py)
-- [README](https://github.com/antoinebou12/nova-backtest/blob/Master/README.md)
+- [`utils/backtest.py`](https://github.com/antoinebou12/nova-backtest/blob/Master/novalabs-backtest/utils/backtest.py) : la classe `BackTest`.
+- [`utils/constant.py`](https://github.com/antoinebou12/nova-backtest/blob/Master/novalabs-backtest/utils/constant.py) : frais et formats.
+- [`clients/`](https://github.com/antoinebou12/nova-backtest/tree/Master/novalabs-backtest/clients) : un client par plateforme.
+- [`tests/`](https://github.com/antoinebou12/nova-backtest/tree/Master/tests) : tests des clients et des indicateurs.

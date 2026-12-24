@@ -35,22 +35,9 @@ Keep one recognizable Antoine Boucher visual identity across the CV, blog, catal
 - Keep sample credentials labelled for local development.
 - Omit API, deployment, workflow, database, and algorithm sections when the repository has no evidence for them.
 
-## Required project-page order
+## Project-page order
 
-The first sections stay in this order:
-
-1. Human-readable title
-2. Repository status and technology badges
-3. Verified language percentages
-4. Introduction and intended users
-5. Getting started, including prerequisites and installation
-6. README chapters and project features
-7. Architecture and design
-8. API or command reference when supported
-9. Deployment and operations when supported
-10. Developer guide, limits, and source evidence
-
-After Getting started, adapt the content to the project. Docker repositories need service topology, ports, volumes, networks, and boundaries. Algorithms need the problem, inputs, outputs, steps, complexity, and validation. Simulations need the model, parameters, pipeline, and checks. CLIs and libraries need command or API examples.
+Follow [project-docs](../project-docs/SKILL.md).
 
 ## Diagram contract
 
@@ -114,8 +101,9 @@ If it is unavailable, use Codex's browser tools with the same matrix. Do not ins
 
 ```bash
 hugo --gc --minify -s hugo -d _site/blog -b http://127.0.0.1:8765/blog/
-node --test scripts/verify/repository-notes.test.mjs
-python scripts/verify/check_en_fr_parity.py
+node --test scripts/verify/repository-notes.test.mjs scripts/verify/blog-links.test.mjs
+python scripts/build/build_cv_page.py --check
+cd tools/ux-audit && npm test
 python scripts/verify/verify_deploy_build.py --site-dir docs
 ```
 

@@ -1,126 +1,87 @@
 ---
-post_kind: article
-title: "Prévoir des cours boursiers avec des simulations Monte Carlo"
+title: "Simuler Apple et Microsoft avec Monte Carlo, puis vérifier"
 date: 2024-05-14T09:00:00-04:00
-lastmod: 2026-11-05T12:00:00-05:00
-description: "Bandes Monte Carlo forward sur AAPL — couverture hold-out, percentiles, différence avec MCMC."
-images:
-  - images/featured.png
+lastmod: 2026-12-24T09:00:00-05:00
+description: "Un modèle Monte Carlo entraîné sur les prix d'avant 2023, jugé par 2023, et un écart de 7 % qui cachait une erreur de calendrier."
 translationKey: predicting-stock-prices-monte-carlo
-tags:
-  - Python
-  - Finance
-  - Monte Carlo
-  - Backtesting
-canonicalURL: "https://medium.com/@antoine.boucher012/predicting-stock-prices-with-monte-carlo-simulations-0884ef32c35b"
+topic: ai-data
+post_kind: article
+tags: ["Python", "Finance", "Monte Carlo", "Backtesting"]
+images: ["images/aapl-monte-carlo-fans.png"]
+image_alt: "Cours d'Apple depuis 2019 avec un éventail gris de trajectoires simulées à partir de janvier 2023, à côté d'un second éventail à partir de janvier 2024"
+show_hero: false
 ---
 
-En trading, on raisonne en **fourchettes**, pas avec un prix magique. J’ai appliqué un **Monte Carlo forward** aux clôtures quotidiennes d’Apple : estimer la dérive et la volatilité des rendements log avant 2023, simuler beaucoup de trajectoires, puis vérifier si les prix réels de 2023 tombaient dans une **bande du 5e au 95e percentile**.
+Prédire un prix précis en bourse, c'est presque toujours se tromper. J'ai donc essayé de prédire une fourchette. J'ai donné à une simulation Monte Carlo les prix d'Apple jusqu'à la fin de 2022, je lui ai caché 2023, puis j'ai comparé. La moyenne est tombée à 7 % du vrai prix, ce qui sonnait mieux que ce ne l'était.
 
 <!--more-->
 
-## Monte Carlo forward ou MCMC
+## Cacher une année au modèle
 
-| Outil | Question à laquelle il répond |
-|-------|-------------------------------|
-| **Monte Carlo forward (ce billet)** | « Jusqu’où le prix peut-il aller sous un modèle simple de type GBM ? » |
-| **MCMC** (p. ex. l’échantillonnage KDE de Landauskas et Valakevičius) | « Quelle distribution colle aux prix observés avant de simuler ? » |
+Le principe est un test sur données réservées. Tout ce qui précède le 1er janvier 2023 sert à apprendre, et tout ce qui suit reste sous clé jusqu'à la fin. Je l'ai fait avec Apple, puis avec Microsoft.
 
-Les deux se combinent : ajuster avec MCMC, explorer des scénarios avec des trajectoires forward. Cet article implémente l’étape forward en Python ; [AlgoETS/MarkokChainMonteCarlo](https://github.com/AlgoETS/MarkokChainMonteCarlo) contient les expériences côté MCMC.
+{{< diagram "article-holdout" "Le vrai 2023 n'entre qu'à la toute fin : la simulation ne peut pas apprendre de la réponse." >}}
 
-## Préparation
+![Cours de clôture d'Apple, d'Alphabet et de Microsoft de 2022 au début de 2024, avec un changement de couleur en janvier 2023](images/three-stocks-2023-split.png "Apple, Alphabet et Microsoft autour de la coupure. Les trois ont baissé en 2022 et monté en 2023.")
 
-Bibliothèques : `pandas`, `numpy`, `httpx`, `matplotlib`, `scipy`, `rich`, et en option `backtesting` / `pandas_ta` pour les graphiques connexes. Les prix historiques viennent des fonctions d’appel à l’API Financial Modeling Prep du notebook d’origine.
+Le graphique montre pourquoi le test est difficile. Les trois titres ont passé 2022 à descendre et 2023 à remonter : un modèle qui ne connaît que le passé n'a aucun indice du virage.
 
-## Découpage entraînement / validation
+## Mille Apple possibles
 
-On récupère tout l’historique d’`AAPL` et on coupe au **2023-01-01** :
+Le modèle est volontairement simple. On prend les rendements logarithmiques quotidiens de la période d'entraînement, on garde leur moyenne et leur volatilité, puis on tire un rendement au hasard pour chaque jour à venir et on multiplie. Répété mille fois, l'exercice donne mille années possibles.
 
-- **Entraînement** : estimer la moyenne et la variance des rendements log.
-- **Validation (hold-out)** : comparer les bandes simulées aux clôtures réelles.
+La volatilité dit à quel point les mouvements quotidiens varient : un titre calme en a peu, un titre nerveux en a beaucoup. Trois jours faits à la main montrent le mécanisme. Partons de 100 $, avec un mouvement moyen de 0,08 % par jour et une volatilité de 2 %, deux chiffres inventés pour l'exemple. Chaque jour tire un nombre dans une courbe en cloche, le plus souvent entre −2 et 2 :
 
-![Séries d’entraînement et de validation](images/img-001.png)
+| Jour | Tirage | Mouvement du jour | Prix |
+| --- | ---: | ---: | ---: |
+| 1 | +1,0 | +2,08 % | 102,10 $ |
+| 2 | −0,5 | −0,92 % | 101,17 $ |
+| 3 | +0,2 | +0,48 % | 101,65 $ |
 
-Le même découpage pour AAPL, GOOGL et MSFT montre à quel point les trois titres ont évolué différemment après janvier 2023 :
-
-![AAPL, GOOGL et MSFT avant et après 2023](images/img-002.png)
-
-## Le cœur de la simulation
-
-Rendements log de la fenêtre d’entraînement → dérive et volatilité quotidiennes → chocs gaussiens → propagation du prix avec `exp(dérive + vol * Z)`.
+D'autres tirages auraient donné une autre trajectoire. Les mouvements sont des rendements logarithmiques : c'est pourquoi la première journée finit à 102,10 $ et non à 102,08 $.
 
 ```python
-def monte_carlo_simulation(data, days, iterations):
-    if isinstance(data, pd.Series):
-        data = data.to_numpy()
-    if not isinstance(data, np.ndarray):
-        raise TypeError("Data must be a numpy array or pandas Series")
+# Simplifié à partir du notebook
+log_returns = np.log(prices[1:] / prices[:-1])
+drift = log_returns.mean() - 0.5 * log_returns.var()
+volatility = log_returns.std()
 
-    log_returns = np.log(data[1:] / data[:-1])
-    mean = np.mean(log_returns)
-    variance = np.var(log_returns)
-    drift = mean - (0.5 * variance)
-    daily_volatility = np.std(log_returns)
-
-    future_prices = np.zeros((days, iterations))
-    current_price = data[-1]
-    for t in range(days):
-        shocks = drift + daily_volatility * norm.ppf(np.random.rand(iterations))
-        future_prices[t] = current_price * np.exp(shocks)
-        current_price = future_prices[t]
-    return future_prices
+future = np.zeros((days, paths))
+price = prices[-1]
+for t in range(days):
+    shocks = drift + volatility * norm.ppf(np.random.rand(paths))
+    price = price * np.exp(shocks)
+    future[t] = price
 ```
 
-`norm.ppf(np.random.rand(iterations))` transforme des tirages uniformes en chocs normaux centrés réduits : chaque ligne de `future_prices` correspond à un jour de bourse pour toutes les trajectoires simulées. Le terme `- 0.5 * variance` est la correction d’Itô ; sans lui, la moyenne de `exp(choc)` monterait plus vite que ce que justifient les rendements historiques.
+La ligne `drift` contient une petite erreur. Une moyenne de rendements logarithmiques tient déjà compte de la volatilité, et ce code la retire une deuxième fois, ce qui tire toutes les trajectoires un peu vers le bas. Je l'ai laissée telle quelle, parce que les résultats plus bas viennent d'elle.
 
-![Trajectoires simulées à partir de la fenêtre d’entraînement](images/img-003.png)
+![Deux graphiques du cours d'Apple avec des éventails gris de trajectoires simulées, l'un à partir de janvier 2023 et l'autre de janvier 2024](images/aapl-monte-carlo-fans.png "À gauche : entraînement sur les prix d'avant 2023, avec le vrai 2023 en orange. À droite : entraînement sur les seuls prix depuis janvier 2023, projetés jusqu'en janvier 2025.")
 
-Fonctions de téléchargement des données et boucles de tracé : [article original sur Medium](https://medium.com/@antoine.boucher012/predicting-stock-prices-with-monte-carlo-simulations-0884ef32c35b).
+Le graphique de gauche est le test. La ligne orange, le vrai 2023, reste dans l'éventail gris toute l'année. Celui de droite vient du même code, entraîné seulement sur ce qui suit janvier 2023. Comme il n'avait vu qu'une bonne année, il attendait Apple à 346 $ en moyenne en janvier 2025. Seule la fenêtre d'historique avait changé, ce qui en dit long sur la part de la prévision qui vient des données d'entrée.
 
-## Lire le résultat
+## Le verdict de 2023
 
-- **Éventail de trajectoires grises** : la diversité des scénarios.
-- **Trajectoires médiane et moyenne** : la tendance centrale (pas identiques quand la distribution est asymétrique).
-- **Bande 5e–95e** : un intervalle de type risque pour « où le prix pourrait atterrir ».
-- **Point de validation** : la réalité est-elle restée dans la bande à l’horizon correspondant ?
+Pour le 29 décembre 2023, le prix moyen simulé d'Apple était de 206,63 $. La clôture réelle était de 192,53 $, soit un écart de 14,10 $ ou 7,32 %. Mon notebook affichait fièrement « Model accuracy: 92.68% », ce qui n'est que 100 moins l'erreur et ne veut rien dire comme note.
 
-![Bande de percentiles et trajectoires simulées](images/img-005.png)
+Une exécution plus tardive couvrait les deux titres et comparait la trajectoire moyenne à la clôture du 9 février 2024. Apple : 177,35 $ simulés contre 188,85 $, soit 6 % trop bas. Microsoft : 317,63 $ contre 420,55 $, soit 24 % trop bas.
 
-Pour AAPL, le prix moyen simulé après 364 jours était de **206,63 $**, contre une clôture réelle de **192,53 $** le 2023-12-29 : un écart de 14,10 $, soit 7,32 %.
+![Historique du cours de Microsoft avec un large éventail gris de trajectoires simulées et le vrai cours de 2023 qui passe au-dessus de la moyenne en pointillés](images/msft-forecast-2024.png "Microsoft : le vrai cours, en pointillés orange, s'éloigne de la moyenne simulée mais reste dans l'éventail.")
 
-![Prix moyen simulé face à la clôture réelle du 2023-12-29](images/img-006.png)
+Une volatilité mesurée avant 2023 ne peut pas savoir que le marché s'apprête à réévaluer une entreprise. L'éventail était assez large pour contenir ce qui s'est passé. C'est son milieu qui était au mauvais endroit.
 
-Une exécution plus tardive pour AAPL et MSFT, vérifiée sur les clôtures de 2024, donne des éventails plus larges. La moyenne MSFT s’est trompée d’environ 14 % : une bande construite sur la volatilité passée ne dit rien d’une réévaluation du titre.
+## Des jours comptés en trop
 
-![Éventail de prévision AAPL](images/img-007.png)
+En relisant le notebook, j'ai trouvé une erreur en ma faveur. Le modèle apprend sur des jours de bourse, les seuls qui ont un prix. J'ai ensuite simulé 364 pas et je les ai posés sur 364 jours de calendrier. Or le marché a été ouvert 250 jours en 2023 : la simulation avait donc vécu presque un an et demi de bourse quand je l'ai comparée à une année réelle.
 
-![Éventail de prévision MSFT](images/img-008.png)
+La même croissance moyenne appliquée sur 250 pas donne environ 179 $ plutôt que 206 $. L'écart reste autour de 7 %, mais il change de signe : trop optimiste devient trop pessimiste. Un chiffre flatteur peut tomber juste pour une mauvaise raison.
 
-La distribution finale donne des **prix par quantile** et des percentiles de rendement par rapport à la dernière clôture d’entraînement. C’est utile pour mesurer « à quel point le modèle se trompe », pas comme signal d’achat.
+## À quoi sert l'éventail
 
-## Quand le Monte Carlo GBM ne suffit pas
+Je garderais la simulation et j'arrêterais de citer sa moyenne. Ce qui sert, c'est la largeur : jusqu'où le prix pourrait dériver si la volatilité restait la même et si rien de surprenant n'arrivait. Les deux hypothèses tombent régulièrement, puisque la volatilité arrive par vagues et que les jours de résultats font sauter les prix.
 
-| Limite | Réalité |
-|--------|---------|
-| Volatilité constante | Les marchés regroupent la volatilité |
-| Pas de sauts | Les publications de résultats créent des écarts |
-| Un seul titre | La diversification est ignorée |
-| Pas un test de stratégie | À combiner avec les [billets de backtesting]({{< ref "/posts/experimentation-indicateurs-backtesting/index.fr.md" >}}) |
+Je referais aussi le test à partir de nombreuses dates de départ, en comptant combien de fois le vrai prix tombe entre le 5e et le 95e percentile. Une année et deux titres ne suffisent pas pour trancher. C'est le même piège que de [lire le haut d'un palmarès de backtests]({{< ref "/posts/batchbacktesting-engine/index.fr.md" >}}), et comme cet article-là, celui-ci parle de méthode : il ne conseille d'acheter aucun des deux titres.
 
-## À retenir
+Cette bande est facile à imaginer. On trie les mille prix simulés pour une même journée, on écarte les 50 plus bas et les 50 plus hauts, et on garde les 900 du milieu. Si le modèle évalue bien son incertitude, le vrai prix devrait tomber dans la bande environ neuf fois sur dix.
 
-Monte Carlo mesure la **largeur du risque modèle** sur une fenêtre de validation ; le backtesting mesure le **PnL d’une règle**. Gardez les deux questions séparées.
-
-## Articles liés
-
-- [Bibliothèque Python MarketWatch]({{< ref "/posts/marketwatch-python-trading/index.fr.md" >}})
-- [Backtesting de plusieurs indicateurs]({{< ref "/posts/multiple-indicators-backtesting/index.fr.md" >}})
-
-## Références
-
-- Landauskas, M. et Valakevičius, E. (2011). [*Modelling of Stock Prices by MCMC*](https://ojs.mruni.eu/ojs/intellectual-economics/article/view/817)
-- [Investopedia — Monte Carlo basics](https://www.investopedia.com/articles/investing/112514/monte-carlo-simulation-basics.asp)
-
----
-
-*Publié à l’origine sur [Medium](https://medium.com/@antoine.boucher012/predicting-stock-prices-with-monte-carlo-simulations-0884ef32c35b) (en anglais). Le code complet du notebook est dans le dépôt et sur Medium.*
+Les [notebooks de MarkokChainMonteCarlo]({{< ref "/projects/notes/markokchainmontecarlo/index.fr.md" >}}) contiennent le code. La suite logique serait l'approche de Landauskas et Valakevičius, dont l'[article de 2011](https://ojs.mruni.eu/ojs/intellectual-economics/article/view/817) estime la forme de la distribution des prix à partir des données et tire dedans, là où ma version suppose une courbe en cloche. Une version antérieure de ce texte a paru en anglais sur [Medium](https://medium.com/@antoine.boucher012/predicting-stock-prices-with-monte-carlo-simulations-0884ef32c35b).

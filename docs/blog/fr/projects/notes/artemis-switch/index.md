@@ -1,63 +1,176 @@
-# Artemis-Switch : Une image du PC à l’écran
+# Artemis-Switch : jouer à ses jeux PC sur une Nintendo Switch
 
-> Artemis-Switch est un fork de la famille Moonlight. L’hôte exécute le jeu; le client reçoit l’audio et la vidéo compressés tout en renvoyant les…
+> Un client de diffusion de jeux pour Switch : le PC exécute le jeu, la console l'affiche et renvoie vos commandes, avec mise à l'échelle et télémétrie.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/artemis-switch/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/artemis-switch/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/Artemis-Switch
-- Licence: GPL-3.0
-- Révision inspectée: 33e6854781a47e86ae349e0a7646ff00bd924ddd
+- Créé: 2026-08-08. Dernière activité: 2026-12-22. Fork de XITRIX/Moonlight-Switch
+- Commits : 665. Étoiles : 46. Licence : GPL-3.0
+- Langages : C++ 54%, C 31%, Java 5%, Python 3%, CMake 3%, Objective-C++ 2%
 
-## Résumé
 
-Artemis-Switch est un fork de la famille Moonlight. L’hôte exécute le jeu. Le client reçoit la vidéo et l’audio compressés, affiche les images et renvoie les commandes.
 
-**Pourquoi il existe:** Client GameStream C++ accéléré matériellement avec calage d'images NVN pour une fluidité sans saccade.
+## Une fenêtre sur un ordinateur plus puissant
 
-**Cas d’usage:** Diffusion de jeux PC vers Nintendo Switch en mode portable avec latence minimale.
+Un PC de jeu peut dessiner ce qu'une Switch ne peut pas. La diffusion de jeux en profite : le PC exécute le jeu, compresse chaque image en vidéo et l'envoie sur le réseau. La Switch lit la vidéo et renvoie vos boutons. C'est comme un appel vidéo où la manette parle et le jeu répond.
 
-## Cas d’utilisation
+Artemis Switch est le programme du côté de la console. Il parle le protocole Moonlight et GameStream, donc il se connecte à des hôtes comme Sunshine, Apollo ou Vibepollo. Il vise une personne qui a déjà un hôte à la maison et veut une meilleure image et des chiffres clairs sur la console portable.
 
-Fork de Moonlight-Switch qui diffuse des jeux PC sur Nintendo Switch, avec mise à l’échelle FSR, profils de flux et télémétrie.
+## Mon point de départ et ce que j'ai ajouté
 
-- **Jumeler un hôte et diffuser** (Joueur sur Switch, PC hôte GameStream): GameStreamClient.cpp et MoonlightSession.cpp gèrent le jumelage par NIP et les sessions avec Sunshine, Apollo, Vibeshine ou Punktfunk ; DiscoverManager trouve les hôtes et WakeOnLanManager peut les réveiller.
-- **Régler l’affichage vidéo** (Joueur sur Switch): Fit, Fill, Stretch, zoom et panoramique, rotation et plage complète passent par un seul chemin de présentation deko3d, avec mise à l’échelle FSR/EASU, netteté RCAS et tramage après le décodage NVDEC.
-- **Enregistrer des profils** (Joueur sur Switch, PC hôte GameStream): Les profils nommés enregistrent FPS (30 à 120), résolution, débit, codec et présentation dans profile.json ; on peut les associer à un hôte, les modifier, les importer ou les exporter (StreamProfileStore.cpp, ProfileEditorDialog.cpp).
-- **Exporter un banc d’essai** (Joueur sur Switch): La page Performance affiche débit, latence, file d’images, temps GPU et fréquences de la Switch ; les commandes Benchmark démarrer, arrêter et enregistrer écrivent un fichier via app/src/benchmark/BenchmarkExport.cpp.
-- **Compiler et tester l’appli** (Développeur): Avec devkitA64 et CMake, la cible Moonlight.nro construit le binaire Switch, publié par la CI sous le nom Artemis-Switch.nro ; tests/ contient des tests unitaires portables lancés avec ctest, plus des vérifications Python d’i18n et de publication.
+La base est [Moonlight-Switch](https://github.com/XITRIX/Moonlight-Switch), de XITRIX. On y trouvait déjà l'interface (avec la bibliothèque Borealis), le transport de la diffusion, le décodage vidéo matériel, le rendu deko3d et la gestion des manettes. C'est le cœur difficile, et il n'est pas de moi.
 
-### Scénario : Diffuser un jeu PC sur Switch
+Mon fork travaille sur la dernière partie du trajet, de l'image décodée à l'écran, et sur ce qu'on peut voir et régler :
 
-1. Copier Artemis-Switch.nro dans sdmc:/switch/Artemis-Switch/ et lancer hbmenu par redirection de titre.
-2. Ouvrir Artemis Switch, choisir le PC hôte et terminer le jumelage par NIP dans l’interface web de l’hôte.
-3. Créer un profil de flux (par exemple 60 FPS, H.265, Fit avec FSR) et l’associer à cet hôte.
-4. Lancer une application et appuyer ensemble sur - et + pour ouvrir la surcouche.
-5. Ouvrir Performance pour suivre le débit et la latence du pipeline, puis lancer et enregistrer un Benchmark.
+- Ajuster, remplir, étirer, zoomer et pivoter dans un seul chemin d'affichage.
+- Des filtres de mise à l'échelle (FSR, SGSR, NIS), de la netteté et du tramage.
+- Des profils de diffusion nommés, assignables à chaque hôte.
+- Une page de performance et un banc d'essai qui exporte en JSON ou en CSV.
+- L'accès à distance par NetBird, et la découverte des pairs NetBird à l'ajout d'un hôte.
 
-## Langages (octets GitHub Linguist)
+D'autres ont contribué depuis. La prise en charge de Tailscale, notée expérimentale, l'option du gyroscope de la console OLED et une correction pour fermer la session à la déconnexion sont venues de la communauté. Je réintègre aussi les changements du projet d'origine.
 
-| Langage | % |
-| --- | ---: |
-| C++ | 53.78 |
-| C | 33.23 |
-| Java | 5.69 |
-| CMake | 3.51 |
-| Objective-C++ | 1.95 |
-| Shell | 0.75 |
-| Swift | 0.38 |
-| Python | 0.35 |
-| GLSL | 0.34 |
-| Makefile | 0.02 |
-| PowerShell | 0.01 |
+## Ce qui marche et ce qu'il reste à vérifier sur console
 
-## Démarrage (commandes du dépôt, non exécutées ici)
+Le dépôt distingue ce qu'un test prouve de ce que seul le matériel peut prouver.
 
-### README.md · Developer build
+| Partie | État, selon le README |
+| --- | --- |
+| Diffusion depuis des hôtes de type Sunshine | Disponible |
+| Modes d'affichage et profils | Intégrés, avec tests unitaires |
+| Vidéo à plage complète | À valider sur un appareil |
+| Cadence à faible latence | Optionnelle, désactivée par défaut, gain non mesuré |
+| Plusieurs manettes à la fois | Testé dans le code, à confirmer avec chaque hôte |
+| Gyroscope de la console en secours | Désactivé par défaut, essai sur matériel à faire |
+| Version Switch 2 | Vient du projet d'origine, non testée avec les ajouts d'Artemis |
+
+## Une image, du PC jusqu'à vos yeux
+
+**Un bouton et l'image qui répond**
+
+```text
+actors: Vous | Artemis | PC hôte | Écran
+== Avant de jouer
+Artemis -> PC hôte: Jumelage avec un NIP
+Artemis -> PC hôte: Demande un jeu, une taille, une cadence
+== Pendant le jeu
+Vous -> Artemis: Appui sur un bouton
+Artemis -> PC hôte: Envoie la commande
+PC hôte -> PC hôte: Exécute le jeu et encode une image
+PC hôte --> Artemis: Vidéo et son compressés
+Artemis -> Artemis: Décode sur la puce vidéo et met en file
+Artemis -> Artemis: Choisit l'image due
+Artemis -> Écran: Redimensionne, affûte et affiche
+```
+
+## Les morceaux
+
+*Schéma : Les commandes montent vers l'hôte, les images descendent. La file décide de la fluidité.*
+
+La console n'a pas de puissance à perdre, donc le travail est réparti entre les puces. Le décodeur vidéo transforme le H.264, le H.265 ou l'AV1 (quand l'hôte et la console le permettent) en images. La puce graphique les remet en forme et les filtre. Le processeur déplace surtout les données et fait tourner l'interface.
+
+Une diffusion est en direct : une image en retard vaut moins qu'une image fraîche. On voit ce choix dans la file d'images.
+
+*Schéma : Avec la cadence à faible latence, l'écran garde l'image précédente tant que la plus vieille image en attente n'est pas due, puis saute à la plus récente.*
+
+## Le bogue où les nouvelles images bloquaient l'écran
+
+Imaginez un autobus qui attend cinq minutes de plus à chaque passager qui arrive. S'il y en a assez, il ne part jamais. Une version précédente de la cadence faisait ça : elle jetait d'abord les vieilles images, puis regardait l'heure prévue de la plus récente, que chaque arrivée repoussait. La correction consiste à vérifier l'heure de la plus vieille image avant de toucher à la file.
+
+[app/src/streaming/LowLatencyFrameSelection.hpp](https://github.com/antoinebou12/Artemis-Switch/blob/75e15aeabc1496a5ffd24e4e434370a412e8a015/app/src/streaming/LowLatencyFrameSelection.hpp#L10-L36)
+
+```cpp
+// Preserve the oldest deadline until a frame can actually be released. Moving
+// to the newest frame before checking the gate can continually move that
+// deadline forward as new frames arrive, starving presentation.
+template <class Frame, class DropFrame>
+    requires std::invocable<DropFrame&, Frame&>
+bool prepareLatestFrame(std::deque<Frame>& queue,
+                        std::chrono::steady_clock::time_point now,
+                        std::chrono::nanoseconds lead,
+                        std::size_t targetBufferedFrames,
+                        DropFrame&& dropFrame) {
+    if (queue.empty()) {
+        return false;
+    }
+
+    const bool backlogged = queue.size() - 1 > targetBufferedFrames;
+    if (!backlogged && now < queue.front().timeEstimate - lead) {
+        return false;
+    }
+
+    // Once eligible, favor freshness over the newest frame's own deadline.
+    // A backlog bypasses the gate so a stalled renderer can catch up.
+    while (queue.size() > 1) {
+        dropFrame(queue.front());
+        queue.pop_front();
+    }
+    return true;
+}
+```
+
+- Lignes 1-3 : La raison de l'ordre des vérifications, écrite à côté du code.
+- Lignes 11-13 : Rien à montrer. L'appelant garde la dernière image à l'écran.
+- Lignes 15 : Un arriéré veut dire que plus d'images attendent que prévu, par exemple après un blocage du rendu.
+- Lignes 16-18 : La barrière. L'heure de la plus vieille image décide, moins une petite avance pour le temps de dessin.
+- Lignes 22-26 : Dès qu'une image est due, les plus vieilles sont jetées et la plus récente reste. L'appelant reçoit chaque image jetée pour recycler sa mémoire.
+
+## Quand commencer à dessiner
+
+L'avance de cette barrière n'est pas fixe. Elle vient du temps que le dessin a pris récemment sur la console, plus une marge qui grandit quand les images arrivent de façon irrégulière.
+
+[app/src/streaming/PresentDeadline.hpp](https://github.com/antoinebou12/Artemis-Switch/blob/75e15aeabc1496a5ffd24e4e434370a412e8a015/app/src/streaming/PresentDeadline.hpp#L19-L41)
+
+```cpp
+inline double clampPresentLeadMs(double renderP95Ms, double gpuSubmitP95Ms,
+                                 bool havePresentSamples,
+                                 const PresentDeadlineParams& p = {}) {
+    if (!havePresentSamples ||
+        (!std::isfinite(renderP95Ms) && !std::isfinite(gpuSubmitP95Ms))) {
+        return p.defaultLeadMs;
+    }
+    const double render = std::isfinite(renderP95Ms) ? std::max(0.0, renderP95Ms) : 0.0;
+    const double gpu =
+        std::isfinite(gpuSubmitP95Ms) ? std::max(0.0, gpuSubmitP95Ms) : 0.0;
+    return std::clamp(render + gpu + p.safetyMs, p.minLeadMs, p.maxLeadMs);
+}
+
+inline double presentGateLeadMs(double renderP95Ms, double gpuSubmitP95Ms,
+                                bool havePresentSamples, double jitterMs,
+                                const PresentDeadlineParams& p = {}) {
+    const double base =
+        clampPresentLeadMs(renderP95Ms, gpuSubmitP95Ms, havePresentSamples, p);
+    const double jitter =
+        std::clamp(std::isfinite(jitterMs) ? std::max(0.0, jitterMs) : 0.0, 0.0,
+                   p.maxJitterMs);
+    return base + p.jitterMultiplier * jitter;
+}
+```
+
+- Lignes 4-7 : Tant qu'aucune mesure n'existe, l'avance par défaut est de 3 ms.
+- Lignes 8-11 : Les temps récents de rendu et de soumission graphique (95e centile) plus une milliseconde, gardés entre 1,5 et 8 ms.
+- Lignes 19-21 : La gigue mesure l'irrégularité des arrivées. Les valeurs invalides ou négatives comptent pour zéro, avec un plafond de 8 ms.
+- Lignes 22 : On ajoute une fois et demie la gigue : un réseau instable a droit à plus de marge.
+
+Cette approche de file et de barrière s'appuie sur le travail du projet d'origine et sur un chemin de synchronisation de cadence porté de la branche Moonlight-Switch de nyanpasu64, comme l'indique le fichier source.
+
+## L'installer sur une console
+
+Il faut une Switch qui exécute déjà des applications maison (homebrew) et un PC avec un hôte de diffusion. Ces étapes viennent du README.
+
+1. Télécharger la dernière version et copier `Artemis-Switch.nro` dans `sdmc:/switch/Artemis-Switch/`.
+2. Ouvrir le Homebrew Menu avec toute la mémoire, pas depuis l'applet de l'album.
+3. Lancer Artemis Switch, ajouter le PC et taper le NIP dans la page web de l'hôte.
+
+## Le compiler
+
+La compilation demande Git, CMake 3.20 ou plus récent et la chaîne d'outils devkitPro. Je n'ai pas lancé ces commandes pour cette page.
 
 ```bash
 git clone --recursive https://github.com/antoinebou12/Artemis-Switch.git
@@ -66,97 +179,21 @@ cmake -B build/switch -DCMAKE_BUILD_TYPE=Release -DPLATFORM_SWITCH=ON -DUSE_DEKO
 cmake --build build/switch --target Moonlight.nro --parallel
 ```
 
-### README.md · Developer validation
+Une bonne partie de la logique (géométrie d'affichage, cadence, profils) ne dépend pas de la console. Elle est donc testée sur un ordinateur ordinaire, avec des détecteurs d'erreurs mémoire et de comportement indéfini dans l'intégration continue. Il n'y a aucun serveur de ma part à héberger : le logiciel hôte sur votre PC sert de serveur.
 
-```bash
-python tests/i18n_consistency_test.py
-python tests/release_contract_test.py
-cmake -S tests -B build/tests -DCMAKE_BUILD_TYPE=Debug
-cmake --build build/tests --parallel
-ctest --test-dir build/tests --output-on-failure
-```
+## Les accès demandés
 
-### README.md · Developer validation
+| Il utilise | Pour | Attention à |
+| --- | --- | --- |
+| Le réseau local | Trouver les hôtes, jumeler, vidéo, son, commandes | Ne jumeler qu'avec un PC qui vous appartient |
+| Des clés de jumelage sur la carte SD | Prouver plus tard qu'il s'agit de la même console | Qui les copie peut essayer de se faire passer pour votre console |
+| Le réveil réseau (Wake-on-LAN) | Réveiller un PC en veille | Il faut l'adresse MAC du PC et un réseau qui laisse passer le paquet |
+| Clé NetBird ou fichier WireGuard (optionnel) | Joindre le PC de l'extérieur | La clé ouvre votre réseau privé. Gardez le fichier pour vous |
 
-```bash
-python -m pip install ruff==0.12.10
-python scripts/lint.py
-cmake -S tests -B build/lint -DCMAKE_BUILD_TYPE=Debug -DARTEMIS_STRICT_WARNINGS=ON -DARTEMIS_ENABLE_CLANG_TIDY=ON
-cmake --build build/lint --parallel
-```
+Sur la Switch, ce genre de VPN ne peut servir que l'application elle-même. Le tunnel est donc intégré à Artemis et des relais locaux passent son trafic au code de diffusion.
 
-### README.md · Developer validation
+## Pour lire le code
 
-```bash
-cmake -S ci/integration -B build/integration -DCMAKE_BUILD_TYPE=Debug
-cmake --build build/integration --parallel
-ctest --test-dir build/integration --output-on-failure
-```
-
-### app/platforms/android-project/README.md · Building
-
-```bash
-cd android-project
-```
-
-### app/platforms/android-project/README.md · Building
-
-```bash
-./build_libromfs_generator.sh
-```
-
-### app/platforms/android-project/README.md · Building
-
-```bash
-export JAVA_HOME=/Applications/Android\ Studio.app/Contents/jbr/Contents/Home
-export ANDROID_SDK_ROOT=~/Library/Android/sdk
-./gradlew assembleDebug
-./gradlew installDebug
-```
-
-
-## Fonctions et composants
-
-- **Session et interface** — L’interface Borealis gère le choix de l’hôte et les réglages. MoonlightSession coordonne le streaming et son fournisseur Switch choisit les implémentations vidéo et audio. L’interface et le traitement des médias ont des cycles de vie différents.
-- **Sortie propre à la plateforme** — Le fournisseur construit FFmpegVideoDecoder. Avec BOREALIS_USE_DEKO3D, il choisit ArtemisDKVideoRenderer; d’autres options choisissent d’autres moteurs. L’audio Switch utilise AudrenAudioRenderer. Ces choix sont explicites à la compilation.
-
-## Architecture
-
-Composants et connexions vérifiés dans le dépôt.
-
-- Hôte GameStream → Session de streaming
-- Session de streaming → Décodeur vidéo FFmpeg
-- Décodeur vidéo FFmpeg → Rendu deko3d
-- Rendu deko3d → Écran Switch
-- Commandes manette → Session de streaming
-- Session de streaming → Hôte GameStream
-
-```mermaid
-flowchart LR
-  n0["Hôte GameStream"]
-  n1["Session de streaming"]
-  n2["Décodeur vidéo FFmpeg"]
-  n3["Rendu deko3d"]
-  n4["Écran Switch"]
-  n5["Commandes manette"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
-  n5 --> n1
-  n1 --> n0
-```
-
-**Un parcours dans le code:** Lisez les méthodes du fournisseur pour identifier le moteur compilé, puis suivez les images décodées vers ce moteur. Les délais réseau, de décodage et d’affichage doivent être mesurés séparément pour expliquer un flux lent.
-
-## Limites et points à vérifier
-
-Une compilation réussie ne mesure ni la latence matérielle ni la stabilité ou les codecs de chaque cible. Le crédit des auteurs Moonlight d’origine est conservé.
-
-## Fichiers à lire
-
-- [app/src/main.cpp](https://github.com/antoinebou12/Artemis-Switch/blob/main/app/src/main.cpp)
-- [app/src/streaming/MoonlightSession.cpp](https://github.com/antoinebou12/Artemis-Switch/blob/main/app/src/streaming/MoonlightSession.cpp)
-- [app/src/streaming/switch/SwitchMoonlightSessionDecoderAndRenderProvider.cpp](https://github.com/antoinebou12/Artemis-Switch/blob/main/app/src/streaming/switch/SwitchMoonlightSessionDecoderAndRenderProvider.cpp)
+Commencez par `app/src/streaming/` pour la session, les profils et la file d'images, puis `app/src/streaming/switch/` pour le rendu de la console. Les réglages se trouvent dans `app/src/utils/`, et l'accès à distance dans `app/src/remote_access/`.
 
 

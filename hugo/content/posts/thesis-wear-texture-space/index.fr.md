@@ -1,74 +1,72 @@
 ---
-image_alt: "Pipeline usure — contact, vitesse, traction, intégration texture, atlas et validation GelSight"
-post_kind: article
-title: "Mémoire — couplage contact-apparence pour l'usure en espace texture"
+title: "Apprendre à une surface simulée à se souvenir du contact"
 date: 2026-08-14T14:00:00-04:00
-lastmod: 2026-09-02T16:00:00-04:00
-description: "Mémoire ÉTS sur l'usure de surface en temps réel en simulation interactive — dissipation frictionnelle, atlas GPU, validation GelSight, WearPaper et TextureFriction."
+lastmod: 2026-12-23T12:00:00-05:00
+description: "Mon mémoire à l'ÉTS : une simulation en temps réel où l'usure apparaît là où les objets ont frotté, comparée à de vrais échantillons usés."
 translationKey: thesis-wear-texture-space
+topic: graphics
+post_kind: article
+aliases:
+  - /posts/thesis-submitted-ets/
+  - /posts/caec-2026-optics-poster/
 tags:
   - Mémoire
   - ÉTS
   - infographie
   - frottement
-  - usure
   - GelSight
-  - OpenGL
 images:
-  - images/wear-pipeline-flow.svg
+  - images/scratched-floor.jpg
+image_alt: "Plancher poli dont la moitié rouge est traversée de longues rayures pâles"
+image_caption: "Des rayures dans un plancher, tirées des premières diapositives d'une présentation sur ce travail. Chaque ligne marque un endroit où l'on a traîné quelque chose."
 ---
 
-**Couplage contact-apparence pour l'usure de surfaces microstructurées en simulation interactive** — mon mémoire de maîtrise à l'ÉTS (titre anglais du résumé : *Visual Appearance Evolution from Wear on Microstructured Surfaces in Texture Space*). Direction : **Sheldon Andrews**. Soutenance le **14 août 2026**. L'idée centrale : donner aux cartes de matériau une **mémoire locale persistante** du contact. La distance parcourue par le corps ne suffit pas à prédire où l'usure apparaît.
+Traînez une caisse cent fois sur le plancher d'un jeu vidéo : il reste impeccable. Un vrai plancher garderait une trace. Mon mémoire de maîtrise à l'ÉTS comble une partie de cet écart en donnant à une surface simulée la mémoire du contact, pour que les rayures apparaissent là où les objets ont vraiment frotté.
 
 <!--more-->
 
-## Le décalage
+## Le solveur sait, puis oublie
 
-Une surface réelle garde la trace du frottement et du glissement. En simulation interactive, cette information disparaît souvent à la fin du pas de calcul. Le solveur de contact calcule déjà impulsions, vitesse relative, traction tangentielle et dissipation — puis met à jour le mouvement des corps rigides et s'arrête. Les cartes matériau (albédo, rugosité, normales) restent fixes sauf si un artiste peint l'usure à la main.
+Un moteur physique travaille fort sur chaque contact. Il trouve où deux corps se touchent, à quelle vitesse ils glissent l'un sur l'autre, combien la friction résiste et combien d'énergie elle dissipe. Ensuite, il déplace les corps et jette ces valeurs avant le pas de temps suivant.
 
-Le mémoire boucle ce circuit : la résolution mécanique du contact alimente l'évolution d'apparence en **espace texture**, là où le contact a réellement eu lieu.
+Pendant ce temps, les images qui donnent son apparence à la surface (la couleur, la rugosité, le petit relief d'une carte normale) ne bougent pas. Si le plancher doit avoir l'air usé, un artiste peint l'usure à la main.
 
-## Pipeline (vue d'ensemble)
+L'information existe, l'image aussi, mais elles ne se rencontrent jamais. Le mémoire les relie, sous la direction de Sheldon Andrews, dont un travail antérieur, mené avec des collègues, allait dans l'autre sens et [se servait de l'apparence d'une surface pour déterminer sa friction](https://doi.org/10.1145/3480138).
 
-Les contacts épars sont regroupés en patchs locaux, projetés vers des atlas matériau, et reconstruits en vitesse tangentielle, traction effective et dissipation frictionnelle sur une grille GPU. Ces champs pilotent l'accumulation du glissement, de la direction dominante et de l'usure — puis la mise à jour progressive des cartes **sans remaillage global**.
+## Écrire le contact dans une texture
 
+Le raccourci évident consiste à suivre l'objet et à noircir son trajet. Il échoue vite. Une boîte posée sur une arête et une boîte à plat peuvent faire le même parcours en touchant des zones très différentes du plancher. La distance parcourue ne dit presque rien de l'endroit où vont les marques.
 
+Ma méthode travaille à l'échelle du contact. Les points de contact voisins sont regroupés en une petite région, projetée sur la texture de chaque objet. Là où les deux silhouettes se recouvrent, les surfaces se touchent réellement.
 
-Source : [`wear-pipeline-flow.mmd`](./images/wear-pipeline-flow.mmd) (même chaîne que [GraphQuon 2025]({{< ref "/posts/graphquon-2025-university-of-toronto/index.fr.md" >}})). L'implémentation interactive **TextureFriction** impose un ordre d'exécution plus strict : passes FBO pré-résolution → solveur PGS ou AVBD → vitesse/traction post-résolution → dépôt glissement/usure/direction → rendu.
+![Un tore au-dessus d'un plan sombre avec une marque en anneau derrière lui; trois petites vues montrent le tore du dessus, du dessous, et l'anneau blanc de leur recouvrement](images/torus-contact-mask.webp "Un tore qui glisse sur un plan. Les petites vues à droite observent le contact du dessus et du dessous; leur intersection est la zone qui peut s'user.")
 
-![Masque de contact réel — du contact simulé à la grille de patch](./images/real-contact-mask.svg)
+Dans cette région, le GPU reconstruit la vitesse de glissement et la force de friction de chaque petite cellule. Ensemble, elles donnent l'énergie perdue en frottement, une bonne raison physique pour qu'une surface s'use. Le résultat s'ajoute à des cartes qui persistent d'une image à l'autre : distance glissée, direction principale, usure accumulée. Le matériau affiché évolue avec elles, sans qu'on touche au maillage 3D.
 
-![Reconstruction de traction sur le patch (WLS) — champ local avant dépôt texture](./images/traction-reconstruction-wls.svg)
+![Un anneau laisse une traînée pâle de cercles superposés sur un sol sombre, entouré de lignes colorées](images/ring-contact-path.webp "La trace laissée par un anneau dans le simulateur, avec les lignes de débogage activées.")
 
-## Trois contributions
+Le simulateur est une application de bureau construite avec Qt 6 et OpenGL.
 
-1. **Accumulation locale fondée sur la dissipation** — relie glissement, traction reconstruite et évolution visuelle de la surface en espace texture.
-2. **Architecture de projection contact → atlas** — regroupement en patchs, tampons GPU, mémoire matériau persistante sur maillage fixe ; glissement, direction et usure écrits là où le recouvrement indique un contact.
-3. **Acquisition et comparaison GelSight** — captures sur banc d'usure contrôlé pour le jeu **Wear Surface Texture Datasets** et la calibration des motifs simulés face à la microgéométrie mesurée.
+## Fabriquer de vraies rayures pour comparer
 
-## Deux bases de code
+Une carte d'usure peut sembler convaincante et être fausse. Il me fallait donc de vraies surfaces usées. Le montage du laboratoire est un petit banc d'abrasion : un échantillon fait des allers-retours contre du papier sablé sous un poids connu, puis passe sous un capteur GelSight, qui presse un gel souple sur la surface pour en saisir le relief. On le fait glisser un peu plus, on numérise encore.
 
-| Dépôt | Rôle |
-|-------|------|
-| **WearPaper** (non public) | Sources LaTeX du mémoire, article ACM, diapositives Beamer de soutenance et bibliographie de référence. |
-| **TextureFriction** (local, `E:\master\TextureFriction`) | Simulateur Qt6 + OpenGL 4.3+ : contact PGS/AVBD, passes FBO par cluster, dépôt GPU dans les atlas glissement/usure/direction. Build : `just build`, exécution : `just run-build`. |
+![Un disque orange dans un support vert imprimé en 3D, sous une caméra et au-dessus d'une plaque de verre](images/gelsight-sample-capture.jpg "Le montage de capture, avec un support imprimé sous la caméra.")
 
-WearPaper est la **trace écrite** ; TextureFriction est la boucle interactive.
+On obtient une série de surfaces de plus en plus usées, pour des matériaux comme le carton, la mousse, le MDF, le PLA et le bois tendre, avec des charges de 10 à 200 grammes. Elles servent à calibrer les motifs simulés sur le relief mesuré. Le [jeu de données est public]({{< ref "/projects/notes/wearsurfacesdatasets/index.fr.md" >}}), tout comme les [fichiers CAO du banc]({{< ref "/projects/notes/wearmachine/index.fr.md" >}}). Lire et aligner les numérisations est devenu un projet à part entière, [TrueMapData]({{< ref "/posts/truemapdata-height-maps/index.fr.md" >}}).
 
-## Validation
+## Ce que les essais ont montré
 
-Des acquisitions sur un banc d'abrasion réciproque alimentent cartes normales mesurées et progression d'usure par stades. Jeu public : [ETSim/WearSurfacesDatasets](https://github.com/ETSim/WearSurfacesDatasets). La métrologie de surface rejoint mon travail CV sur [**TrueMapData**](https://github.com/ETSim/TrueMapData) et l'intégration **surfalize**.
+Dans les scènes testées, le nombre de cellules de texture écrites par le contact suivait mieux l'usure accumulée que la distance parcourue par l'objet. La forme du contact changeait aussi les marques, ce qu'une trace peinte rate complètement.
 
-## Résultats (aperçu)
+Un cube ou un tore sur un plan tourne à une vitesse interactive. Le coût grimpe nettement quand il faut traiter plusieurs groupes de contacts ensemble, et c'est le premier point que je reprendrais. La méthode est un modèle d'apparence : elle utilise des grandeurs physiques pour placer et orienter les marques, sans prédire combien de matière une pièce va perdre. Elle dépend aussi d'un bon dépliage UV, puisque la mémoire vit dans la texture.
 
-Dans les scénarios testés, les **texels écrits** suivent mieux l'usure cumulée que la trajectoire du corps seul ; la topologie du contact modifie le dépôt. Un cube ou un tore sur plan reste dans un **budget interactif** ; le coût augmente fortement quand plusieurs regroupements de contact sont traités en parallèle. La méthode est un **modèle d'apparence** physiquement motivé, pas une simulation tribologique complète — limites autour de la reconstruction de champs effectifs, de la calibration et de la paramétrisation UV.
+## Une affiche, une soutenance, beaucoup d'aide
 
-## Documents de recherche
+Le travail a été montré par morceaux avant d'être un mémoire. Je l'ai présenté sous le titre [*Where to Wear?* à GraphQuon, à Toronto]({{< ref "/posts/graphquon-2025-university-of-toronto/index.fr.md" >}}), en novembre 2025, puis sous forme d'affiche au CAÉC 2026, le congrès annuel des étudiantes et étudiants en recherche, où j'ai obtenu la deuxième place dans la catégorie Optique.
 
-Les sources du manuscrit, l'article et les diapositives de soutenance sont dans **WearPaper**, qui n'est pas public.
+J'ai soutenu le mémoire le 14 août 2026 et je l'ai déposé le 10 octobre 2026. Son titre est *Couplage contact-apparence pour l'usure de surfaces microstructurées en simulation interactive*. Le manuscrit n'est pas public.
 
-## Voir aussi
+![Quatre personnes devant deux écrans qui affichent la diapositive titre du mémoire, à côté d'un lutrin de l'ÉTS](images/thesis-title-slide-group.webp "À l'ÉTS, devant la diapositive titre.")
 
-- [GraphQuon 2025 — Where to Wear?]({{< ref "/posts/graphquon-2025-university-of-toronto/index.fr.md" >}}) — présentation conférence sur la même ligne de recherche
-- [Parcours ingénierie logicielle]({{< ref "/posts/software-engineering-journey/index.fr.md" >}}) — fil maîtrise ÉTS (rendu, physique, usure)
-- Ligne mémoire sur le CV : *Usure de surface en temps réel dans des simulations physiques interactives, avec frottement et textures dynamiques*
+Merci à Sheldon Andrews, qui a dirigé le mémoire, et à Paul Kry, Yinchu Liu, Loïc Nassif, Nicolas Rosset, Quoc-Minh Ton-That, Alexandre Mercier-Aubin et Mélissa Katz, qui m'ont conseillé et aidé tout au long du projet.

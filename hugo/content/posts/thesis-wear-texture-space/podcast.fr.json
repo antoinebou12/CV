@@ -1,68 +1,76 @@
 {
-  "title": "Donner aux surfaces une mémoire du contact",
+  "title": "Le plancher qui se souvient",
   "lines": [
     {
       "speaker": "A",
-      "text": "Pense à une marche de pierre usée au milieu. Personne ne l'a peinte comme ça : ce sont des milliers de pas qui ont glissé au même endroit. Comment une simulation ou un jeu pourrait-il reproduire ça ?"
+      "text": "Imagine que tu traînes une grosse caisse sur le plancher d'un jeu vidéo. Cent fois. Et le plancher reste impeccable."
     },
     {
       "speaker": "B",
-      "text": "En général, un artiste peint les éraflures à la main, non ?"
+      "text": "Dans un vrai entrepôt, il y aurait une belle rainure. Pourquoi le jeu ne garde rien?"
     },
     {
       "speaker": "A",
-      "text": "C'est justement le décalage que traite le mémoire d'Antoine à l'ÉTS, dirigé par Sheldon Andrews et soutenu le 14 août 2026. Le solveur de contact d'un simulateur calcule déjà impulsions, vitesse de glissement et frottement. Puis il déplace les objets et oublie tout ça."
+      "text": "Parce que le moteur physique oublie. À chaque contact, il calcule où deux objets se touchent, à quelle vitesse ils glissent, combien la friction retient. Il déplace les objets, puis il jette tout ça."
     },
     {
       "speaker": "B",
-      "text": "Le mémoire garde cette information."
+      "text": "Donc l'information existe, mais juste une fraction de seconde."
     },
     {
       "speaker": "A",
-      "text": "Oui. L'idée : donner aux cartes de matériau, comme la couleur, la rugosité et les normales, une mémoire locale persistante du contact. La mécanique du contact alimente la texture, exactement là où le contact a eu lieu."
+      "text": "C'est ça. Et c'est ce qu'Antoine Boucher est allé chercher dans son mémoire de maîtrise à l'ÉTS. Il attrape ces nombres avant qu'ils disparaissent et il les écrit dans la surface."
     },
     {
       "speaker": "B",
-      "text": "Ça marche comment, étape par étape ?"
+      "text": "Il creuse le modèle 3D?"
     },
     {
       "speaker": "A",
-      "text": "Les contacts épars sont regroupés en petits patchs locaux, puis projetés dans des atlas de texture. Sur une grille GPU, le système reconstruit la vitesse tangentielle, la traction et la dissipation par frottement. Ces champs pilotent l'accumulation du glissement, de la direction dominante et de l'usure, et les cartes se mettent à jour progressivement, sans remailler le modèle."
+      "text": "Non, la forme ne bouge pas. Il écrit dans les textures, les images qui enveloppent l'objet. C'est comme un carnet collé au plancher. Chaque fois que ça frotte, la simulation note la distance glissée, la direction, l'énergie perdue."
     },
     {
       "speaker": "B",
-      "text": "Il y a trois contributions, c'est ça ?"
+      "text": "On ne pourrait pas simplement dessiner une ligne derrière l'objet?"
     },
     {
       "speaker": "A",
-      "text": "Oui. D'abord, une accumulation locale de l'usure fondée sur la dissipation. Ensuite, une architecture qui projette les contacts vers les atlas et garde la mémoire sur un maillage fixe. Enfin, des mesures GelSight sur un banc d'usure contrôlé, qui servent à construire le jeu de données Wear Surface Texture Datasets et à comparer les motifs simulés à la microgéométrie mesurée."
+      "text": "Les marques seraient à la mauvaise place. Une boîte traînée sur une arête et une boîte à plat peuvent suivre le même chemin et rayer des endroits très différents. Alors il compare les deux formes au point de contact, et il marque seulement la zone où elles se touchent pour vrai."
     },
     {
       "speaker": "B",
-      "text": "Et côté logiciel ?"
+      "text": "Et comment on sait que les rayures sont crédibles?"
     },
     {
       "speaker": "A",
-      "text": "Deux bases de code. WearPaper contient les sources du mémoire, l'article, les diapositives de soutenance et la bibliographie. TextureFriction est le simulateur interactif, en Qt six et OpenGL, avec la résolution de contact, les passes GPU et les atlas d'usure en temps réel."
+      "text": "On en fabrique de vraies. Au laboratoire, un petit banc frotte des échantillons sur du papier sablé, avec un poids connu. De la mousse, du carton, du bois tendre. Ensuite, un capteur presse un gel souple sur la surface pour en saisir le relief. On frotte encore un peu, on numérise encore."
     },
     {
       "speaker": "B",
-      "text": "Et les résultats ?"
+      "text": "Un journal de l'usure réelle, à mettre à côté de l'usure simulée."
     },
     {
       "speaker": "A",
-      "text": "Dans les scénarios testés, les texels écrits suivent mieux l'usure cumulée que la simple distance parcourue par le corps, et la forme du contact change le motif. Un cube ou un tore sur un plan reste dans un budget interactif."
+      "text": "Voilà, et ces données sont publiques. Dans ses essais, les marques suivaient mieux l'usure accumulée que la distance parcourue. Et un cube qui glisse sur un plan tourne à une vitesse interactive."
     },
     {
       "speaker": "B",
-      "text": "Où voir les mesures ?"
+      "text": "Il l'avait montré avant la soutenance?"
     },
     {
       "speaker": "A",
-      "text": "Le jeu de données public est sur GitHub, sous WearSurfacesDatasets. L'article complet a le schéma du pipeline et le lien vers la présentation GraphQuon."
+      "text": "Oui, à Toronto en 2025. Puis son affiche a pris la deuxième place en Optique dans un congrès étudiant en 2026. Il a soutenu son mémoire au mois d'août."
+    },
+    {
+      "speaker": "B",
+      "text": "Je vais regarder mon plancher de cuisine autrement ce soir."
+    },
+    {
+      "speaker": "A",
+      "text": "Ça arrive à tout le monde. L'article écrit montre les images : le tore qui glisse, le contact vu du dessus et du dessous, et le montage de capture au laboratoire."
     }
   ],
-  "source_hash": "4ab1ff9ed30549fe",
-  "audio_hash": "e1dfb4bc5d4ccfa0",
-  "duration_seconds": 153
+  "audio_hash": "7f6fdbf93e68d2a8",
+  "duration_seconds": 150,
+  "source_hash": "a40a6e2da3db483a"
 }

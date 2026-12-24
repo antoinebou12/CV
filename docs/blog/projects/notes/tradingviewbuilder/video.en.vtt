@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script d08e576acd1629de
+
+00:00:00.500 --> 00:00:02.595
+Chart scripts you can paste and adjust
+
+00:00:03.865 --> 00:00:08.541
+Two lines cross on a stock chart, and you wonder whether that signal ever meant anything.
+
+00:00:08.861 --> 00:00:14.914
+TradingViewBuilder, from the AlgoÉTS club, gathers short TradingView scripts, one file per technique.
+
+00:00:16.184 --> 00:00:21.051
+You copy a script file into the Pine Editor, the code panel that sits under a TradingView chart.
+
+00:00:21.371 --> 00:00:27.059
+Once added, it draws its lines on the chart, and the strategy versions also mark simulated trades.
+
+00:00:28.329 --> 00:00:32.928
+Plot the RSI or the MACD with its levels, and get used to reading it.
+
+00:00:33.248 --> 00:00:36.229
+Run a crossover on past prices and look at every entry.
+
+00:00:36.549 --> 00:00:39.856
+Open the gear icon and try another period without touching the code.
+
+00:00:41.126 --> 00:00:48.652
+Most of the scripts target an older version of Pine, so a few need repairs. And a tidy backtest promises nothing about tomorrow.

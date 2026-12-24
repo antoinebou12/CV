@@ -1,44 +1,60 @@
 {
-  "title": "From green screen to transparent frames",
+  "title": "A dancing dog without the green sheet",
   "lines": [
     {
       "speaker": "A",
-      "text": "You filmed something in front of a green screen. Now you want it on a transparent background. What's the path?"
+      "text": "A dog is dancing in front of a green sheet. You want the dog in your living room, through your phone camera. You don't want the sheet."
     },
     {
       "speaker": "B",
-      "text": "Chroma key, I guess?"
+      "text": "Sounds like a job for scissors. Very patient scissors."
     },
     {
       "speaker": "A",
-      "text": "Right, and that's what Antoine's pipeline does with OpenCV. It reads the green-screen video, extracts the frames, and keys out the green."
+      "text": "One pair per frame of video, yes. Antoine wrote a program for it instead. You give it a video, and it gives back a stack of images where the green has become transparent."
     },
     {
       "speaker": "B",
-      "text": "And the result?"
+      "text": "How does it know what counts as green? Real sheets have shadows."
     },
     {
       "speaker": "A",
-      "text": "A sequence of PNG images with an alpha channel, so the background is truly transparent."
+      "text": "It sets brightness aside. A shadow on the sheet is darker, but its colour is still green. So it compares only the colour, using the top left corner of the picture as the reference."
     },
     {
       "speaker": "B",
-      "text": "Why stop at PNGs?"
+      "text": "And then it's yes or no, green or not green?"
     },
     {
       "speaker": "A",
-      "text": "Because they're a flexible middle step. From those frames you can build a GIF, or feed a video codec that supports alpha. Capture, keying and final encoding stay separate."
+      "text": "That would give you the scissors look. There are three answers here. Very close to the reference, the pixel disappears. Far from it, the pixel stays. In between, it's partly transparent, and that's what keeps hair looking soft."
     },
     {
       "speaker": "B",
-      "text": "Clean split."
+      "text": "Is there a green glow left around the dog?"
     },
     {
       "speaker": "A",
-      "text": "The written page has the details."
+      "text": "There would be, so a second step takes away some of the green, more of it where the pixel is more transparent."
+    },
+    {
+      "speaker": "B",
+      "text": "Then I get my animation."
+    },
+    {
+      "speaker": "A",
+      "text": "The images stay on your disk first. You can throw out a bad one or retouch it, then turn the lot into a GIF or a video."
+    },
+    {
+      "speaker": "B",
+      "text": "Who's it for?"
+    },
+    {
+      "speaker": "A",
+      "text": "People making augmented reality effects, in Snapchat's Lens Studio for example, or editing video. Just keep the dog out of that top left corner."
     }
   ],
-  "audio_hash": "1309a19104c312f6",
-  "duration_seconds": 44,
-  "source_hash": "beaf4d2ccefc7d0e"
+  "audio_hash": "287b9bb34ede7b2d",
+  "duration_seconds": 87,
+  "source_hash": "cb237fedd37e94e1"
 }

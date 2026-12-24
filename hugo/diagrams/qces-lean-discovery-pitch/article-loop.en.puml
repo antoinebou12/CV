@@ -1,0 +1,8 @@
+start
+:Fill in the canvas with guesses;
+repeat
+  :Choose the guess to check;
+  :Interview people who may\nhave the problem;
+repeat while (Did the answers change the canvas?) is (yes, correct it) not (no)
+:Build the smallest useful test;
+stop

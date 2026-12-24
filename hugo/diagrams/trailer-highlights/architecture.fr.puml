@@ -1,0 +1,18 @@
+rectangle "D’où vient la bande-annonce" {
+  component "Un fichier vidéo" as f
+  component "Un lien" as l
+  component "Films populaires" as p
+}
+component "Vidéo d’origine" as o
+component "Petites copies en\nnoir et blanc" as s
+component "Note de chaque\npaire d’images" as n
+component "Fenêtre de dix secondes\nau plus grand total" as w
+component "Extrait, avec le son" as c
+f -down-> o
+l -down-> o
+p -down-> o
+o -down-> s
+s -down-> n
+n -down-> w
+w -down-> c : où couper
+o -down-> c

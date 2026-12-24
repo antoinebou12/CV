@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 12ab46aff6bd0841
+
+00:00:00.500 --> 00:00:02.925
+Ask Québec's open data in plain words
+
+00:00:04.195 --> 00:00:07.313
+How many public trees does each Montréal borough have?
+
+00:00:07.633 --> 00:00:16.906
+The answer sits in a public dataset, somewhere behind a catalogue and a table with cryptic column names, and this server lets your AI assistant go and count for you.
+
+00:00:18.176 --> 00:00:24.777
+Your assistant calls the server, which knows how to search the Données Québec and Montréal portals and query their tables.
+
+00:00:25.097 --> 00:00:30.144
+For anything geographic, it also reaches Québec's map services and address finder.
+
+00:00:31.414 --> 00:00:35.136
+Search either catalogue by topic, without learning how it is organized.
+
+00:00:35.456 --> 00:00:38.792
+Ask for a total by borough, and the assistant writes the query.
+
+00:00:39.112 --> 00:00:42.875
+Turn an address into coordinates, or get a map image of a layer.
+
+00:00:44.145 --> 00:00:51.005
+This is a fork, and the original project keeps its credit. The data is public too, so you can always check the count.

@@ -1,67 +1,68 @@
 {
-  "title": "WearTrails : voir l’usure apparaître sur le sol",
+  "title": "Le plancher a de la mémoire",
   "lines": [
     {
       "speaker": "A",
-      "text": "Posez un cube sur un plancher et poussez-le. Dans la vraie vie, il laisserait une éraflure. Et si un navigateur pouvait la dessiner, exactement là où le cube a touché, et seulement là ?"
+      "text": "Tu déplaces une boîte sur un plancher de bois. Tu la soulèves. Le plancher, lui, sait exactement par où elle est passée."
     },
     {
       "speaker": "B",
-      "text": "Dans un navigateur, sans logiciel spécial ?"
+      "text": "Et le propriétaire aussi."
     },
     {
       "speaker": "A",
-      "text": "C’est WearTrailsExperiments. Ce sont des prototypes web, publiés sous ETSim, qui transforment le contact entre un corps qui glisse et le sol en cartes persistantes d’usure et de flux. Ils explorent en JavaScript l’idée de la recherche de maîtrise d’Antoine à l’ÉTS sur l’usure dans l’espace texture."
+      "text": "Dans un jeu vidéo, cette trace est souvent peinte à la main. Les expériences d’Antoine essaient plutôt de la calculer à partir du contact. Tout se passe dans le navigateur, et l’idée vient de sa recherche de maîtrise."
     },
     {
       "speaker": "B",
-      "text": "C’est quoi, l’idée de base ?"
+      "text": "Concrètement, je fais quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Les zones de contact, la vitesse tangentielle et la traction sont écrites dans une texture, là où le contact a réellement eu lieu. L’usure découle donc du contact simulé lui-même, pas d’un masque peint par quelqu’un."
+      "text": "Tu lâches un cube, une sphère, un cône ou ton propre modèle. Tu règles la gravité, le frottement, la vitesse. Et tu regardes le sol se marquer."
     },
     {
       "speaker": "B",
-      "text": "Qu’est-ce qu’on peut laisser tomber sur le sol ?"
+      "text": "Comment le programme sait-il où ça touche ?"
     },
     {
       "speaker": "A",
-      "text": "Un cube, un cube mou volumique, une sphère, un palet torique, un palet cylindrique, un cône, ou son propre modèle GLB. On règle la gravité, le frottement, la restitution, la vitesse et la force, on appuie sur Start, et le moteur physique Ammo.js fait le calcul pendant que three.js dessine."
+      "text": "Avec deux caméras de plus. Une regarde d’en haut, l’autre d’en bas. Un pixel visible dans les deux vues, c’est un contact."
     },
     {
       "speaker": "B",
-      "text": "Et comment on voit l’usure ?"
+      "text": "C’est presque trop simple."
     },
     {
       "speaker": "A",
-      "text": "La page affiche huit petites vignettes en même temps. Masques de contact, vitesse tangentielle, traction instantanée, distance de glissement cumulée, usure locale, et d’autres. L’usure s’accumule au sol comme traction fois vitesse, avec une direction de glissement lissée dans le temps."
+      "text": "L’usure suit la même logique : plus on appuie, plus ça frotte, plus ça glisse loin, plus ça marque. Et chaque pixel retient le sens du dernier passage. Si tu repasses dans le même sens, l’usure va plus vite, jusqu’à trois fois."
     },
     {
       "speaker": "B",
-      "text": "Ça fait juste une tache grise ?"
+      "text": "Et si je change de direction ?"
     },
     {
       "speaker": "A",
-      "text": "Non, ça peut aussi piloter l’aspect du sol. Un sol GLB avec des variantes de matériaux est mélangé selon la carte d’usure, et les textures pivotent dans le sens du flux. On peut aussi exporter les cartes d’usure et les tampons en PNG."
+      "text": "Il oublie son habitude et recommence. Attention, cette partie-là est un choix visuel, pas une loi mesurée. Ce sont des prototypes de recherche, sans étalonnage sur de vrais échantillons."
     },
     {
       "speaker": "B",
-      "text": "Tout ça dans une seule application ?"
+      "text": "C’est pour qui ?"
     },
     {
       "speaker": "A",
-      "text": "Il y a l’application modulaire, plus neuf pages d’expériences autonomes. Masques de contact, traces UV, champs vectoriels de glissement, peinture multicouche et mélange avec des champs de flux."
+      "text": "Pour la recherche en infographie, et pour les développeurs curieux qui n’ont pas envie de construire un simulateur complet."
     },
     {
       "speaker": "B",
-      "text": "Et il ne faut rien de natif ?"
+      "text": "Un conseil avant de commencer ?"
     },
     {
       "speaker": "A",
-      "text": "Seulement un serveur web local, puisque les pages utilisent des modules ES, et une connexion Internet pour les bibliothèques. C’est justement le but : les chercheurs en rendu peuvent essayer ces idées sans construire de simulateur natif. La page écrite détaille chaque module et chacune des huit vues."
+      "text": "Monte le frottement. Il commence à zéro, et sans frottement, le plancher ne retient rien. Le reste est sur la page."
     }
   ],
-  "audio_hash": "7a3394c41cf1bc28",
-  "duration_seconds": 145
+  "audio_hash": "22d28c355570e9a6",
+  "duration_seconds": 104,
+  "source_hash": "7b9368b936143cf6"
 }

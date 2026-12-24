@@ -1,0 +1,25 @@
+left to right direction
+class "Member" as User {
+  name, email
+  avatar
+  admin
+}
+class "Link" as Link {
+  title, url
+  description
+  file
+}
+class "Comment" as Comment {
+  body
+}
+class "Vote" as Vote {
+  up or down
+}
+class "View" as View {
+  session
+}
+User "1" --> "*" Link : posts
+User "1" --> "*" Comment : writes
+Link "1" --> "*" Comment
+Link "1" --> "*" Vote
+Link "1" --> "*" View

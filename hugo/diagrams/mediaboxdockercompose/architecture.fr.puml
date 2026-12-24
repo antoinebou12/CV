@@ -1,0 +1,19 @@
+left to right direction
+actor "Maisonnée" as you
+rectangle "Un hôte, docker compose" {
+  component "Pages de demande\nOmbi, Jellyseerr" as ask
+  component "Gestionnaires\nSonarr, Radarr, Lidarr..." as arr
+  component "Indexeurs et clients\nde téléchargement" as dl
+  component "Lecteurs\nPlex, Jellyfin" as play
+  component "Outils\nNetdata, FileBrowser..." as tools
+  folder "Dossier ROOT sur le disque" as root
+}
+you --> ask
+you --> play
+you --> tools
+ask --> arr
+arr --> dl
+dl --> root
+arr --> root
+play --> root
+tools --> root

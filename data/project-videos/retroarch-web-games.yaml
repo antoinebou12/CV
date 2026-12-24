@@ -1,0 +1,32 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "A retro game player in your browser"
+  goal:
+    - "Setting up a retro emulator on one computer is fine, until everyone in the house wants it on theirs."
+    - "This Docker image puts the web version of RetroArch on one machine, and the others only need a browser."
+  parts: ["Build scripts", "Docker image", "Web server", "Your browser"]
+  how:
+    - "Scripts fetch the RetroArch web player and folders of games, then pack them into one Docker image."
+    - "When the container starts, it lists its files, and a small web server sends the player to your browser."
+  uses:
+    - { label: "Play without installing", say: "Open the page, choose a system, load a game and play." }
+    - { label: "Share one server", say: "Host it once at home for every computer on your network." }
+    - { label: "Use a small board", say: "Run it on an ARM machine as well as on a regular PC." }
+  close: "Two warnings. The image weighs about 10 gigabytes, and the project is now archived, so treat it as an example that no longer gets updates."
+  number: { value: "15,500", unit: "Docker Hub pulls" }
+fr:
+  tagline: "Un lecteur de jeux rétro dans votre navigateur"
+  goal:
+    - "Installer un émulateur rétro sur un ordinateur, ça va, jusqu'à ce que toute la maison veuille le sien."
+    - "Cette image Docker place la version web de RetroArch sur une seule machine, et un navigateur suffit aux autres."
+  parts: ["Scripts de construction", "Image Docker", "Serveur web", "Votre navigateur"]
+  how:
+    - "Des scripts vont chercher le lecteur web de RetroArch et des dossiers de jeux, puis rangent le tout dans une image Docker."
+    - "Au démarrage, le conteneur dresse la liste de ses fichiers, et un petit serveur web envoie le lecteur à votre navigateur."
+  uses:
+    - { label: "Jouer sans installation", say: "Ouvrez la page, choisissez un système, chargez un jeu et jouez." }
+    - { label: "Partager un serveur", say: "Hébergez-le une fois, pour tous les ordinateurs de la maison." }
+    - { label: "Prendre une petite carte", say: "Faites-le tourner sur une machine ARM aussi bien que sur un PC." }
+  close: "Deux avertissements. L'image pèse environ 10 gigaoctets, et le projet est archivé : prenez-le comme un exemple qui n'est plus mis à jour."
+  number: { value: "15 500", unit: "téléchargements Docker Hub" }

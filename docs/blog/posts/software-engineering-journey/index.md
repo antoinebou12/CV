@@ -1,102 +1,89 @@
-# My journey in software engineering
+# From Flash games to cloud platforms and graphics research
 
-> From Flash games and Unity demos to Algolux, ÉTS capstones, co-ops, and today’s backend, platform, and DevSecOps work—a personal timeline with project links.
+> How I went from Flash games and a school makerspace to cloud platforms, teaching DevSecOps and a master's thesis in computer graphics.
 
 - HTML page: https://antoineboucher.info/CV/blog/posts/software-engineering-journey/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/software-engineering-journey/index.md
 - Published: 2023-12-30
-- Updated: 2026-05-22
-- Tags: Software Engineering, Career, Learning, Backend, DevSecOps, Platform Engineering
-- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)I did not start in Kubernetes. I started in browser tabs, game loops, and a makerspace that smelled like hot PLA. This post is the longer version of that path—**backend**, **platform**, and **DevSecOps** are where I landed, but the steps in between matter.
+- Updated: 2026-12-24
+- Tags: Software Engineering, Career, Teaching, DevSecOps, Computer Graphics
+- Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-## The arc (one glance)
 
-Career flow ([Mermaid source](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/images/career-journey-flow.mmd)):
 
-![Career journey from Flash games and college makerspace to backend platform work today](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/images/career-journey-flow.svg)
+The first programs I cared about were small Flash games, written in high school around 2010. In August 2026 I defended a master's thesis on surface wear in real-time graphics and, the same month, started an internship at La Caisse, where I help move applications to AWS containers. This is the road between the two, including the stops that looked like detours: a makerspace, a hovercraft, an imaging lab and a trading club.
 
-*Figure: milestones from browser games and makerspace demos through ÉTS capstones, co-ops, and today’s platform/backend focus. Rendered from [`career-journey-flow.mmd`](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/images/career-journey-flow.mmd).*
+The stops overlap, so here they are in order before the stories.
 
-*Color key:* green personal · blue school · purple club · gray co-op · slate full-time job · orange contract · pink teaching · amber today.
+| When | Where | What I did there |
+| --- | --- | --- |
+| Around 2010 | High school | Flash games |
+| 2017 and 2018 | A makerspace, then Algolux | 3D printers, then automated camera tests |
+| 2017 to 2023 | ÉTS and co-op jobs | A hovercraft, a bachelor's degree, systems to connect |
+| 2023 to 2025 | AlgoÉTS | President of the trading club |
+| From August 2023 | ÉTS | Master's degree in graphics, defended in August 2026 |
+| From February 2024 | ÉTS, then Polytechnique Montréal | Teaching assistant |
+| March 2025 to January 2026 | IMC2 | Pipelines and cloud infrastructure |
+| August 2026 to January 2027 | La Caisse | Moving applications to AWS containers |
 
-The diagram is the map; the sections below are the stories I tell in interviews when someone asks “how did you end up doing platform work?”
+## Games first, then a makerspace
 
-## ~2010 — Game developer energy, Flash and the web
+Flash was a generous place to start. A loop ran, a score went up, and a friend could click on the result. I picked up HTML and JavaScript along the way, then moved to heavier engines around 2015 and rebuilt old favourites in Unity, CryEngine and Unreal, where a single asset could take a week to look right.
 
-In high school I was already building small **browser games in Flash** and picking up **HTML and JavaScript**. Progress meant something you could click: a loop that runs, a score that updates, a page that loads without embarrassing you in front of friends.
+I never quite left that period behind. My [FlashGames page](https://antoinebou12.github.io/FlashGames/) plays Flash in the browser again, and [retroarch-web-games](https://antoineboucher.info/CV/blog/projects/notes/retroarch-web-games/), a Docker image that serves classic consoles from a web page, had 15,588 Docker Hub pulls as of December 2026.
 
-That habit—ship something playable, then fix what feels wrong—never really left. Years later I packaged some of that nostalgia as [FlashGames](https://antoinebou12.github.io/FlashGames/) (Ruffle in the browser) and a https://antoineboucher.info/CV/blog/projects/retroarch-web-games/ Docker setup for classic consoles.
+Around 2017 I managed the makerspace at Collégial International Sainte-Anne. The job was 3D printers, VR headsets and students stuck on their wiring late on a Friday. I also built a remote-controlled car that ran over Wi-Fi. When it only steered left, the cause could be the firmware or a loose piece of the mechanism, and I had to check both. That was the year I got serious about web development, and the year I started making [Snapchat lenses](https://antoineboucher.info/CV/blog/posts/snapchat-lens-creator/).
 
-## ~2015 — A game portfolio, then bigger engines
+## Two summers in an imaging lab
 
-By college I was curating a **portfolio of game projects** and redoing favorites in **Unity**, **CryEngine**, and **Unreal**. Same motivation, heavier tools: lighting, physics, assets that take a week to look “fine.”
+Algolux, a Montréal company working on computational photography, took me on as an engineering intern for two summers, from May to August 2017 and again in 2018. A camera does a lot of work between the sensor and the picture you see, and somebody has to check that work. I automated part of the checking: Ansible scripts to set up the machines, small Flask services to trigger a capture or display a test image remotely, and Python tools to look at raw colour values.
 
-It taught me scope. A jam game and a semester demo do not owe each other the same bar—but both owe you honest playtesting.
+I also helped build an outdoor image dataset of about 12,000 pictures. A game is right when it feels right. Here the software had to agree with a measurement, which is a habit I kept.
 
-That scope sense shows up later when I refuse to boil the ocean on a single microservice migration — I want a playable milestone every week.
+![Research poster in French about improving image quality with artificial intelligence, with the Algolux and Collégial International Sainte-Anne logos](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/images/algolux-research-poster.png "The poster I made at Collégial International Sainte-Anne about the work at Algolux.")
 
-## ~2017 — Makerspace, WiFi RC, web as a serious path
+## A hovercraft before the microservices
 
-At **Collégial International Sainte-Anne** I managed the **makerspace**: 3D printers, VR gear, students stuck on wiring at 4 p.m. on a Friday. I also built a **WiFi-controlled RC car**—the kind of project where firmware, mechanical slack, and “why does it only steer left?” share the same afternoon.
+I came to École de technologie supérieure (ÉTS) through its technological path in 2017–2018, and what I remember from it is a hovercraft. It had a wooden deck, a blue plastic skirt, a yellow lift fan, foam around the propeller and a great deal of red tape. It was a lesson in integration: lift, thrust and electronics all had to work in the same small space at the same time.
 
-That year I leaned into **web development** for real: less “scene in a game engine,” more “product someone uses every week.”
+![Small hovercraft prototype on a gym floor, with a blue skirt, a yellow lift fan and a ring of blue foam around the rear propeller](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/images/ets-hydroglisseur-prototype.png "The ÉTS hovercraft: lift fan in the middle, electronics in the box, tape everywhere else.")
 
-## 2018 — Algolux internship (computational imaging)
+I have met the same problem in software ever since. During the bachelor's degree (2018 to 2023), my co-ops were mostly about joining systems that had not been designed for each other. At Wandrian it was payments and a new booking interface for Italian train tickets, plus the Selenium tests that caught regressions in it. At Power Go it was a parser for supplier feeds arriving as XML, JSON, CSV or Excel. At Intact, in 2022, it was a six-step signup flow and login services in Kotlin, on microservices with more than 10,000 active users.
 
-My **Algolux** internship was five weeks inside computational photography: Python tools, RAW color analysis, capture workflows, Ansible stacks for ISP validation. I still have the research poster from that period—it is the bridge between “I like code” and “I like systems that touch the physical world.”
+The supplier feeds are a good example of what joining means. One supplier sends a price in an Excel column, another in an XML tag, a third in a JSON field. The parser reads each format in its own way and hands the rest of the program one kind of product. After that, nobody downstream needs to know where it came from.
 
-![Research poster — AI for image quality optimization, Algolux internship, Collégial Sainte-Anne](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/images/algolux-research-poster.png)
+In the summer of 2023 I joined IONODES as a cloud developer on a video and IoT platform. I designed its three-tier subscription model with Auth0 and connected its C# logs to Sentry, a combination I still work on as an [open-source .NET package](https://antoineboucher.info/CV/blog/posts/serilog-sentrysdk-structured-errors/).
 
-Concrete leftovers on this site: https://antoineboucher.info/CV/blog/projects/rawanalyser/ (RAW clipping and calibration helpers, Algolux-era lineage). Lab work was spreadsheets, cameras, and scripts—not shiny product pages—but it trained the same loop I use today: **measure, automate, document**.
+Meanwhile I was running a student club. I was president of AlgoÉTS, the algorithmic trading club, from January 2023 to January 2025. We gave Python workshops, ran our own infrastructure and held a [paper-trading competition](https://antoineboucher.info/CV/blog/posts/algoets-markets-first-competition/) that brought in more than 170 participants and 4,154 orders.
 
-## ÉTS — Hydroglisseur, AlgoÉTS, and the web stack
+![Classroom screen showing the AlgoÉTS logo and the title Python 101, Science des données](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/images/algoets-python-101.png "Setting up for Python 101, one of the club's workshops.")
 
-**École de technologie supérieure (ÉTS)** is where school projects stacked into something like a career.
+## Twenty teams on one GitLab
 
-**Technological path (2017–2018)** — capstone **hydroglisseur** (hovercraft): blue skirt, lift fan, 3D-printed parts, wood and foam and stubborn debugging. The kind of build that teaches integration before microservices.
+I started teaching in February 2024, as a teaching assistant at ÉTS on mobile development, integrator projects and databases. That September I took a second position at Polytechnique Montréal, in the DevSecOps course (LOG 8100).
 
-![ÉTS hydroglisseur prototype — lift fan, wooden deck, and blue inflatable skirt on the workshop floor](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/images/ets-hydroglisseur-prototype.png)
+The Polytechnique job was partly classroom, partly operations. About twenty teams worked at the same time in a GitLab workspace that I built and maintained: the repositories, the CI/CD templates and the runners that execute them. A mistake in a template lands in twenty projects at once. The runners have to hold during deadline week, and a lab that only works on my laptop is not a lab. In class I helped students debug Docker and Kubernetes, and we worked through security scenarios based on the OWASP guidance on common risks.
 
-**Bachelor (2018–2023)** — coursework plus clubs. I helped run **[AlgoÉTS](https://algoets.etsmtl.ca/)** (algorithmic trading); we ran workshops like **Python 101 for data science** for members who wanted to move from “I use Python” to “I trust my pandas.”
+CI/CD means that a machine builds, checks and delivers the code each time somebody changes it. The list of steps is written in a file, and a runner is the program that carries them out. Most of those steps are the same for every team, so they live in one template that each project borrows.
 
-![AlgoÉTS Python 101 — Science des données session on a classroom display](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/images/algoets-python-101.png)
+*Diagram: One file feeds every project. A fix reaches all of them at once, and so does a mistake.*
 
-That club work connects to open source I still maintain: the https://antoineboucher.info/CV/blog/projects/marketwatch/ Python library for the stock-market game. Same itch—**automate the boring path so humans can focus on decisions**.
+![Students and a guest speaker in front of a screen reading Les assistants AI et la sécurité, during a session with Arctiq at Polytechnique Montréal](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/images/arctiq-guest-session.png "A guest session with Arctiq on AI assistants and security, in the DevSecOps course.")
 
-**Co-ops (2019–2022)** — [Wandrian](https://wandrian.com/), [Power Go](https://www.powergo.ca/), [Intact](https://www.intact.ca/): parsers, APIs, ELK dashboards, and backend work where the titles finally matched the daily grind.
+From March 2025 to January 2026 I did the same kind of work for IMC2, a cybersecurity research institute. I split a monolith into one repository per service, ran five GitLab pipelines across two Kubernetes clusters on Google Cloud, and described the network and the monitoring in Terraform so that a release could be repeated. For most of that year I was explaining pipelines to students while depending on my own.
 
-**Full-time (2023)** — [IONODES](https://ionodes.com/): cloud developer on an IoT platform—Auth0 tiers, Sentry, ONVIF/WebRTC, Azure DevOps.
+A monolith is one large program where everything ships together. Cut into services, each part can be changed and released without waiting for the others. The price is that there is now a network between them, and somebody has to write down how it is set up. Terraform is that written description: you state which machines and rules you want, and it creates what is missing.
 
-**Master (2023–2026)** — ÉTS: **real-time rendering**, **interactive physics**, and **surface wear in real time**, with dynamic friction and textures—the thread that ties graphics back to the path.
+## Back to graphics, with a thesis
 
-## 2020s — Platform, security, teaching
+The master's degree at ÉTS, which I began in August 2023, brought me back to what the games were about: something on screen that reacts. My thesis is about real-time surface wear in interactive physics simulations. When two objects rub in a simulation, the solver works out how hard and in which direction, then usually throws that away. I keep it and use it to change the texture and the friction where the contact happened. The [thesis article](https://antoineboucher.info/CV/blog/posts/thesis-wear-texture-space/) shows the result.
 
-After graduation the problems moved up a layer:
+Part of the work went back into shared code. My pull request adding friction that depends on direction was merged into the [IPC Toolkit](https://antoineboucher.info/CV/blog/posts/ipc-toolkit-contact-library/), a C++ library for contact simulation, in April 2026.
 
-- **GitLab CI/CD**, **GCP**, Java microservices, **Playwright** tests (IMC2 research).
-- **DevSecOps labs** at Polytechnique Montréal—GitLab templates for ~20 teams, Docker/Kubernetes, OWASP-minded reviews.
-- **Teaching** at ÉTS: distributed databases, mobile UX labs, integrator projects—courseware is also software delivery.
-- The [GraphQuon conference website](https://graphquon.github.io/).
+## At La Caisse
 
-## What stayed constant (the “human” part)
+From August 2026 to January 2027 I am a software developer intern at La Caisse, in Digital and Analytics Solutions. I have been modernizing how applications are deployed on AWS, with the infrastructure written in AWS CDK and the services packaged as containers. I also built an AI-assisted documentation system that maps the company's technologies and data, and I work on process automation in TypeScript and C#. The offices carry a lot of Québec art, which gives the place a character of its own.
 
-Early on I measured progress in **features shipped**. Now I care whether the system stays understandable when you are not in the room:
+What I want next is work that keeps both halves together: platforms that other people can build on, and graphics code where you can see at once whether you got it right.
 
-- **Backend** — boundaries, failure modes, APIs that do not surprise the next team.
-- **Platform** — CI, logging, local dev that works without a heroic README.
-- **DevSecOps** — secrets, dependencies, and deploy paths that are boring on purpose.
-
-Reliability is trust. Security is not a final gate—it is habits in the pipeline. I still write posts and draw flows because explaining something badly is how I notice what I do not understand.
-
-## What I optimize for next
-
-Sharper platforms, safer delivery, legible systems as they grow. If you are early in the path: follow problems where you see the **whole loop**—code, deploy, operate, improve. I happened to start that loop with Flash and a hovercraft; you might start somewhere else. The loop is the job.
-
-More concrete write-ups live under [posts](https://antoineboucher.info/CV/blog/posts/) and [projects](https://antoineboucher.info/CV/blog/projects/) on this site.
-
-## Related posts
-
-- [GraphQuon 2024 — ÉTS](https://antoineboucher.info/CV/blog/posts/graphquon-2024-ets/) and [GraphQuon 2025 — Toronto](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/) — graphics research community
-- [CodePen demos](https://antoineboucher.info/CV/blog/posts/codepen-demos-antoinebou13/) — early web experiments
-- [Professional résumé + JSON Resume](https://antoineboucher.info/CV/blog/posts/professional-resume-json-resume/) — how this timeline becomes a CV

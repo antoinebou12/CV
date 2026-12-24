@@ -1,0 +1,72 @@
+{
+  "title": "Turning a page of numbers into a landscape",
+  "lines": [
+    {
+      "speaker": "B",
+      "text": "If I gave you a page full of numbers, could you find the scratch in it?"
+    },
+    {
+      "speaker": "A",
+      "text": "Not a chance. But if you turned every number into a little hill, I'd see it in a second. That's what this viewer was for."
+    },
+    {
+      "speaker": "B",
+      "text": "A map of heights?"
+    },
+    {
+      "speaker": "A",
+      "text": "Yes. A grid where each number says how high the surface is at that spot. In March 2025, Antoine spent about ten days seeing how far a web browser could go with that. Could it feel like a real desktop program, with nothing to install?"
+    },
+    {
+      "speaker": "B",
+      "text": "What does it do with the numbers?"
+    },
+    {
+      "speaker": "A",
+      "text": "Start with a flat sheet made of tiny triangles. Each corner of the sheet reads one number and rises by that much. Then it gets a colour that depends on its height."
+    },
+    {
+      "speaker": "B",
+      "text": "Like a map in an atlas, with the green valleys and the brown mountains."
+    },
+    {
+      "speaker": "A",
+      "text": "That's one of its six palettes. And before choosing the colour, it brings every height between zero and one. Lowest point zero, highest point one. So the same palette works for a mountain or a coin."
+    },
+    {
+      "speaker": "B",
+      "text": "And I can turn it?"
+    },
+    {
+      "speaker": "A",
+      "text": "You can, and it feels light. The shape is already on your graphics card, so when you turn the view, only the camera moves."
+    },
+    {
+      "speaker": "B",
+      "text": "Where do the landscapes come from?"
+    },
+    {
+      "speaker": "A",
+      "text": "Formulas. Soft hills, waves, steps, circles, even a Mandelbrot set. It also opens 3D models, the kind you'd send to a printer, and tells you their size and how many triangles they have."
+    },
+    {
+      "speaker": "B",
+      "text": "So what happened to it?"
+    },
+    {
+      "speaker": "A",
+      "text": "It did its job. It was a prototype, and its best ideas moved into the demo on the TrueMapData page, where you can turn real measured surfaces."
+    },
+    {
+      "speaker": "B",
+      "text": "He kept the good parts."
+    },
+    {
+      "speaker": "A",
+      "text": "And a lesson with them: show one good view before you build ten panels. The page has the diagrams, from the first number to the landscape."
+    }
+  ],
+  "source_hash": "fc9a28a306ed6711",
+  "audio_hash": "8ffabc286f24d45a",
+  "duration_seconds": 108
+}

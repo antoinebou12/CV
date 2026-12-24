@@ -1,73 +1,117 @@
 ---
-title: "WearBlender: Blender scenes for wear effects"
+title: "WearBlender: Blender scenes that fake wear"
 date: 2026-11-05T12:00:00-05:00
-description: "Example Blender files showing edge wear, scratches, rotated normal maps, flow maps and painted wear with shaders and geometry nodes."
+lastmod: 2026-12-23
+description: "Small Blender files that show artists and students how worn edges, scratches and rotated normal maps are built with shader and geometry nodes."
 translationKey: repository-note-wearblender
 repository_note: "WearBlender"
+docs: true
+mermaid: true
 ---
 
-# WearBlender
+## Wear without physics
 
-<div class="repo-status-row"><span class="repo-badge kind">Blender scenes</span></div>
+Look closely at a prop in a game. The corners are chipped and the metal is scratched, yet the object never touched anything. An artist told the material where to look old.
 
-<div class="repo-tech-badges"><span class="tag tool">Blender</span><span class="tag tool">Shader nodes</span><span class="tag tool">Geometry nodes</span></div>
+These scenes show how, one idea per file, for learning and teaching. They are the artist's side of a question I also study with simulation: how to show a surface that has been worn. In the other three repositories of that theme, [WearMachine]({{< ref "/projects/notes/wearmachine/index.md" >}}) wears real samples, [WearSurfacesDatasets]({{< ref "/projects/notes/wearsurfacesdatasets/index.md" >}}) stores their scans and [WearTrailsExperiments]({{< ref "/projects/notes/weartrailsexperiments/index.md" >}}) computes contact in a browser. Here nothing is computed from contact: the look is designed.
 
-WearBlender is a set of Blender scenes, published under [ETSim](https://github.com/ETSim), for learning and teaching how artists usually fake wear: worn edges, scratches, rotated normal maps, painted marks and proximity effects. It sits beside the [ÉTS master's research on wear in texture space]({{< ref "/posts/thesis-wear-texture-space/index.md" >}}), where wear comes from simulated contact rather than hand-built masks.
+A shader is the small program that decides the colour of each point of a surface. In Blender you build it by wiring boxes called nodes. A **mask** is a black and white picture that says where an effect goes, like painter's tape.
 
-## Overview {#overview}
+## Which file does what
 
-The repository holds only `.blend` files, a README and an MIT licence. The README lists five themes. The node types stored in each file show how the scenes cover them:
+I read the node graphs stored in the files to write this table.
 
-- `Edge wear.blend`: a worn-edge mask from **Bevel** and **Geometry** nodes, a color ramp and a roughness image texture on a plane.
-- `Scratched.blend`: procedural micro-scratches on a Suzanne mesh from **Voronoi** and **Noise** textures, color ramps and **Bump** nodes.
-- `NormalRotation.blend`: an image normal map whose vectors are turned with **Vector Rotate** and **Vector Math** nodes.
-- `WeightPainting.blend`: geometry-node trees that read a painted attribute with **Named Attribute**, and a material that mixes shaders through an **Attribute** node.
-- `flowmap.blend`: vector nodes that split and recombine coordinates to push a texture along a flow image.
-- `SurfaceCameraProjection.blend`: a second camera, a `CameraProjectionMaterial` with an emission shader and a rigid-body world.
+| File | What is inside |
+| --- | --- |
+| `Edge wear.blend` | A worn-edge mask from Bevel and Geometry nodes, shaped by a colour ramp; an image varies the bevel radius |
+| `Scratched.blend` | Procedural scratches from Voronoi and Noise textures, sent to a Bump node, on a subdivided mesh |
+| `NormalRotation.blend` | A normal map whose vectors are turned with Vector Rotate |
+| `WeightPainting.blend` | Geometry nodes pass a named attribute to the material, which mixes several shaders with it |
+| `flowmap.blend` | A flow image shifts the coordinates used to read a texture |
+| `flowmap_vector field.blend` | Geometry nodes scatter small objects and turn each one along the flow image |
+| `SurfaceCameraProjection.blend` | A second camera projects an image onto a surface, with a UV Project modifier and rigid bodies |
+| `Sliding_cube.blend` | Image-based materials with normal maps |
+| `Wrapping project.blend` | A Shrinkwrap modifier and a displacement map |
 
-Three more scenes, `Sliding_cube.blend`, `Wrapping project.blend` and `flowmap_vector field.blend`, are larger files. Their names suggest a sliding-cube setup, a wrapping test and a vector-field flowmap variant. The README does not describe them separately.
+## How the worn edge is found
 
-## Getting started {#installation}
+An edge is where the surface turns quickly. The Bevel node computes the direction the surface would face if the edge were rounded. The Geometry node gives the true direction. On a flat face they agree. Near an edge they differ, and that difference is the mask.
 
-Nothing needs to be built. Clone the repository and open any file in Blender; the README says the scenes were tested in Blender 4.5 LTS.
+{{< diagram "edgewear" "The mask comes from comparing two surface directions. No one paints the edges." >}}
+
+The comparison is a dot product, a single number that is 1 when two directions agree and smaller as they separate. A colour ramp then turns that number into a colour.
+
+## From opening a file to seeing the effect
+
+{{< sequence title="Studying one scene" >}}
+actors: You | Blender | Node graph | Object
+You -> Blender: Opens `Edge wear.blend`
+Blender -> Node graph: Loads the material
+Node graph -> Object: Computes a colour for each point
+Object --> You: Shows the worn edges
+You -> Node graph: Moves a stop of the colour ramp
+Node graph -> Object: Computes the colours again
+Object --> You: The worn band grows or shrinks
+You -> Node graph: Copies nodes into your own material
+{{< /sequence >}}
+
+## What the README promises
+
+{{< walk lang="markdown" file="README.md" url="https://github.com/ETSim/WearBlender/blob/422ce0f0c2cf80045564859171ee26773ea4469f/README.md#L9-L22" >}}
+- **Edge Wear in Shaders**:
+Based on popular tutorials, shows how to simulate worn edges using curvature and masks.
+
+- **Scratches on Surfaces**:
+Realistic micro-scratches using procedural textures and shader tricks.
+
+- **Rotating Normal Maps**:
+Demonstrates how to animate or rotate normal maps in shaders for dynamic surface details.
+
+- **Dynamic Paint**:
+Interactive wear and marks using Blender’s dynamic paint system.
+
+- **Geometry Nodes – Proximity Wear**:
+Use object proximity to drive shader or geometry-based wear effects.
+===
+1-2 | Matches `Edge wear.blend`.
+4-5 | Matches `Scratched.blend`.
+7-8 | Matches `NormalRotation.blend`, where a number feeds the angle of a Vector Rotate node.
+10-11 | I found no Dynamic Paint modifier in any of the files.
+13-14 | I found no proximity node either. The geometry node files use named attributes and instances.
+{{< /walk >}}
+
+So two of the five themes are announced but do not seem to be in the files yet. The table above lists what each file really contains.
+
+## Open the scenes
+
+Nothing needs to be built. The README says the scenes were tested in Blender 4.5 LTS. These commands are not ones I ran for this page.
 
 ```bash
 git clone https://github.com/ETSim/WearBlender
 blender "WearBlender/Edge wear.blend"
 ```
 
-Then, as the README suggests, look at the Shader Editor or Geometry Nodes editor, toggle visibility or play the animation, and reuse the node setups in your own materials.
+Then switch to the Shader Editor or the Geometry Nodes editor and follow the wires from right to left, starting at the output. Changing one value and watching the object is the fastest way to learn what a node does.
 
-## Repository guide {#reader-guide}
+## What it needs
 
-- `Edge wear.blend` covers curvature and bevel-based edge wear.
-- `Scratched.blend` covers procedural scratches with bump.
-- `NormalRotation.blend` covers rotating normal maps in a shader.
-- `WeightPainting.blend` covers wear driven by painted attributes and geometry nodes.
-- `flowmap.blend` and `flowmap_vector field.blend` cover texture flow maps.
-- `SurfaceCameraProjection.blend` covers projecting a camera texture onto a surface.
-- `Sliding_cube.blend` and `Wrapping project.blend` are additional scenes named after a sliding cube and a wrapping project.
-- `README.md` lists the themes and how to use the files.
+| Need | Note |
+| --- | --- |
+| Blender 4.4 or newer | The files were saved by Blender 4.4 and 4.5 |
+| A graphics card that handles the viewport | The scenes are small; the largest file is under 2 MB |
+| Nothing else | No add-on, account or network |
 
-## Features {#features}
-
-- Edge wear from curvature, bevel and color ramps.
-- Procedural scratches from Voronoi and noise textures.
-- Rotated normal maps for dynamic surface detail.
-- Wear driven by painted attributes and geometry nodes.
-- Flow-map texture offsets.
-- Camera texture projection onto a surface.
+A `.blend` file can contain Python scripts. Keep Blender's automatic script execution off for files you did not make, including these.
 
 ## Limits {#limits}
 
-- The repository contains scenes only: no scripts, add-on or rendered previews.
-- The README describes five themes but does not map them to file names, and it mentions a dynamic-paint scene without naming the file.
-- The scenes reproduce artist-driven wear looks. They are not physical wear models.
-- The files were saved by Blender 4.4 and 4.5, so older Blender versions may not open them.
+- These are looks, not physical wear models. Nothing wears because something touched it.
+- There are no rendered previews and no written guide for each node graph.
+- The README does not say which file covers which theme.
+- The files are binary, so a change between versions cannot be read line by line on GitHub.
 
 ## Sources {#sources}
 
-- [GitHub repository](https://github.com/ETSim/WearBlender)
 - [README](https://github.com/ETSim/WearBlender/blob/main/README.md)
 - [`Edge wear.blend`](https://github.com/ETSim/WearBlender/blob/main/Edge%20wear.blend)
 - [`Scratched.blend`](https://github.com/ETSim/WearBlender/blob/main/Scratched.blend)

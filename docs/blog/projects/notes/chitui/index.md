@@ -1,135 +1,163 @@
-# ChitUI: A local bridge to resin printers
+# ChitUI: a browser front end for resin printers
 
-> ChitUI places a browser interface in front of SDCP resin printers. A Python process serves the web assets, discovers printers on the local network and…
+> A web page on your own network that finds SDCP resin 3D printers, sends them files and starts prints, with a forked branch that adds accounts.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/chitui/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/chitui/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/ChitUI
-- Inspected revision: a4236172836c65116a88dcd39a934441691be34c
+- Created: 2025-05-01. Last activity: 2025-05-04. Fork of jangrewe/ChitUI
+- Commits: 9. Stars: 0. License: -
+- Languages: JavaScript 49%, HTML 25%, Python 23%, CSS 4%
 
-## Summary
 
-ChitUI places a browser interface in front of SDCP resin printers. A Python process serves the web assets, discovers printers on the local network and translates browser actions into printer communication.
 
-**Why it exists:** Full-featured web control interface for Chitubox SDCP 3.0 resin printers with LAN UDP discovery.
+## Printing without walking a USB stick around
 
-**Best fit:** Headless remote management and real-time print monitoring for SLA 3D printers.
+A resin printer builds an object one thin layer at a time by shining light into a tank of liquid. Newer ones are on the network and speak a protocol called SDCP. ChitUI is a small program you run on a computer at home: open its page, pick the printer, send a file, press print.
 
-## Use cases
+ChitUI is Jan Grewe's project, and this repository is a fork. Two things live in it:
 
-Flask web UI that finds Chitubox SDCP 3.0 resin printers on the LAN, uploads files and starts prints.
+- The default branch, `master`, is the original code, unchanged.
+- The `changes` branch is where my work is. In May 2025 I rebuilt the app around user accounts and more printer controls. I proposed it to the original project as pull request 5, which was still open when this page was written.
 
-- **Discover printers on the LAN** (Printer operator, SDCP resin printer): At start-up, discover_printers in main.py broadcasts M99999 over UDP port 3000, saves the replies and opens a WebSocket to each printer at ws://<ip>:3030/websocket.
-- **Watch printer status** (Printer operator, SDCP resin printer): The browser asks over Socket.IO; main.py sends SDCP commands 0 (status) and 1 (attributes) and relays printer messages to web/js/chitui.js and sdcp.js.
-- **Upload a print file** (Printer operator, SDCP resin printer): POST /upload accepts .ctb, .goo and .prz files, computes an MD5 and sends 1 MB parts to http://<ip>:3030/uploadFile/upload; /progress streams the percentage.
-- **List and delete files** (Printer operator, SDCP resin printer): printer_files sends SDCP command 258 with a storage path; action_delete sends command 259 with the file list.
-- **Start a print** (Printer operator, SDCP resin printer): action_print sends SDCP command 128 with the file name and StartLayer 0.
+The rest of this page says which of the two it is talking about.
 
-### Scenario: Send a sliced model to a resin printer from a browser
+## The original app
 
-1. Install requirements.txt in a virtualenv and run python main.py, or use docker run --net=host so UDP broadcast works.
-2. At start-up, ChitUI broadcasts M99999 on UDP port 3000 and connects to each printer’s WebSocket on port 3030.
-3. Open http://127.0.0.1:54780/ to see the discovered printers and their status.
-4. Upload a .ctb file; ChitUI saves it to /tmp and sends it in 1 MB parts with an MD5 check.
-5. Pick the file in the printer’s file list and start the print.
+## What the changes branch adds
 
-## Languages (GitHub Linguist bytes)
+| Area | `master` | `changes` |
+| --- | --- | --- |
+| Sign in | None | Accounts with admin and user roles, admin page |
+| Print control | Start | Start, pause, resume, stop, and a waiting queue |
+| Finding printers | Broadcast at start | Per network interface, LAN scan, add by address |
+| Camera | None | Passes the video of camera-equipped models through |
+| Extra | | Scheduled jobs, database backups, API description page, `.goo` file viewer |
+| Storage | Memory only | SQLite by default |
 
-| Language | % |
-| --- | ---: |
-| JavaScript | 48.61 |
-| HTML | 24.57 |
-| Python | 22.86 |
-| CSS | 3.51 |
-| Dockerfile | 0.45 |
+These are features present in the code. I did not run either branch or test them against a printer, and the branch is one weekend of fast work, so expect rough edges.
 
-## Verified technologies
+## Sending a file and printing it
 
-- SDCP 3.0 — README title
-- Docker — README Docker section
-- Browser UI — README Usage, default port 54780
-- Local network — README Docker host networking for UDP discovery
+**From the browser to the printer, on the changes branch**
 
-## Getting started (repository commands, not run here)
+```text
+actors: You | Browser | ChitUI | Printer
+ChitUI -> Printer: Broadcasts "who is there?"
+Printer --> ChitUI: Name, model and address
+You -> Browser: Sign in and choose a file
+Browser -> ChitUI: Uploads the file
+ChitUI -> Printer: Sends it in parts, with a checksum
+ChitUI --> Browser: Progress
+You -> Browser: Press print
+Browser -> ChitUI: `action_print`
+ChitUI -> Printer: Start command over the WebSocket
+Printer --> ChitUI: Status and layer number
+```
 
-### README.md · Setup
+*Diagram: ChitUI sits between the two: the browser never talks to the printer itself.*
+
+The camera follows the same rule. ChitUI fetches the video from the printer and forwards it.
+
+## Refusing strangers on the live channel
+
+Protecting web pages is not enough when buttons also send messages over Socket.IO, a live two-way connection. The branch checks the login there too.
+
+[app/socket_handlers.py](https://github.com/antoinebou12/ChitUI/blob/6c9c7301b5794da23fc3d94b4f095a96d3fe32ba/app/socket_handlers.py#L21-L33)
+
+```python
+@socketio.on('connect')
+def handle_connect():
+    """Handle client connection event."""
+    if not current_user.is_authenticated:
+        return False  # Reject connection
+
+    logger.info(f"Client connected: {current_user.username}")
+    emit('printers', printers)
+
+    # Send active uploads
+    for task_id, task in upload_progress.items():
+        if task['status'] not in ['complete', 'error'] or task['progress'] < 100:
+            emit('upload_progress', task)
+```
+
+- Lines 1-2: Runs when a browser opens the live connection.
+- Lines 4-5: No signed-in user, no connection. Every later command travels over this connection.
+- Lines 8: A newcomer immediately receives the known printers.
+- Lines 10-13: Uploads already running are replayed, so a reloaded page picks up the progress bar.
+
+## A queue, one file after another
+
+[app/printer_manager.py](https://github.com/antoinebou12/ChitUI/blob/6c9c7301b5794da23fc3d94b4f095a96d3fe32ba/app/printer_manager.py#L641-L664)
+
+```python
+def queue_print(pid: str, filename: str):
+    """Enqueue *filename*; start immediately if printer idle."""
+    with printer_lock:
+        if printers[pid]["machine_status"] not in ("PRINTING", "PAUSED"):
+            # Idle → print immediately
+            logger.info(f"Queue empty, starting {filename} on {pid}")
+            _ws_send(pid, "START_PRINT", {"Filename": filename, "StartLayer": 0})
+        else:
+            # Add to queue
+            job_queues[pid].append(filename)
+            logger.info(f"Queued {filename} on {pid} (len={len(job_queues[pid])})")
+
+    _broadcast_queue(pid)
+
+def _start_next(pid: str):
+    """Start the next print job in the queue."""
+    with printer_lock:
+        if job_queues[pid]:
+            nxt = job_queues[pid].pop(0)
+            logger.info(f"Auto‑starting next job {nxt} on {pid}")
+            _ws_send(pid, "START_PRINT", {"Filename": nxt, "StartLayer": 0})
+
+    _broadcast_queue(pid)
+```
+
+- Lines 3: A lock stops two requests from changing the queue at once.
+- Lines 4-7: Printer not printing or paused: start right away.
+- Lines 8-11: Busy: remember the file name for later.
+- Lines 13: Tells every open page what is waiting.
+- Lines 16-22: Called when the printer goes from printing to idle, it starts the oldest waiting file.
+
+The queue lives in memory, so restarting ChitUI empties it. A resin printer also needs a person between jobs, to remove the part and check the tank. As I read the code, a print you stop by hand also ends in idle, which would start the next file. I would not queue prints without standing next to the machine.
+
+## Run it
+
+For the branch with accounts, its README gives a Python setup (3.10 or newer):
 
 ```bash
-python -mvenv .venv
+git clone -b changes https://github.com/antoinebou12/ChitUI.git
+cd ChitUI
+python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+python main.py run
 ```
 
-### README.md · Usage
+I took these from the repository and did not run them. The page is on port 54780. There is also a Dockerfile and a Compose file. Discovery works by broadcasting on the local network, so the container needs host networking, which means it shares the computer's network with no separation.
 
-```bash
-python main.py
-```
+## Access and safety
 
+| What | Detail |
+| --- | --- |
+| Network | UDP broadcast on port 3000 to find printers; HTTP and WebSocket to each printer on port 3030; camera on port 8899 |
+| Listening | All network interfaces, port 54780, plain HTTP |
+| `master` | No login at all. Anyone who reaches the page can print and delete files |
+| `changes` default login | `admin` / `admin` unless you set `ADMIN_PASSWORD`. Change it first |
+| `changes` roles | Adding users is admin only, but printer actions and the log are open to any signed-in user |
+| Session key | Random at each start unless `SECRET_KEY` is set |
+| Hardening missing | No protection against forged cross-site form posts |
 
-### Docker
+Whoever controls this page controls a machine that heats, moves and uses a chemical resin. Keep it on your home network, do not expose it to the Internet, and use a VPN if you need it from elsewhere.
 
-```bash
-docker build -t chitui:latest .
-docker run --rm --name chitui --net=host chitui:latest
-```
-
-## Features and components
-
-- **Browser and local server** — main.py builds a Flask application with web as its static folder and attaches Flask-SocketIO. Printer and WebSocket registries live in process memory. Discovery uses the local network, which explains the README’s Docker host-network requirement.
-- **File transfer** — The upload route validates the extension and saves the incoming file temporarily. The printer upload helper calculates an MD5 checksum and sends one-megabyte parts with offsets. A separate event-stream route reports upload progress.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- Browser UI → Flask and SocketIO
-- Flask and SocketIO → Printer discovery and session
-- Printer discovery and session → SDCP printer
-- SDCP printer → Printer discovery and session
-
-```mermaid
-flowchart LR
-  n0["Browser UI"]
-  n1["Flask and SocketIO"]
-  n2["Printer discovery and session"]
-  n3["SDCP printer"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n2
-```
-
-**One path through the code:** Follow /upload through the temporary file and the printer transfer helper. Transfer progress is global in this implementation, so simultaneous uploads would need per-job state to avoid mixing their percentages.
-
-## Workflow
-
-1. **Choose a file** — Select a supported print file for a discovered printer. The upload handler accepts multipart fields named file and printer.
-2. **Validate the request** — The handler checks missing file or printer fields and the allowed extensions ctb, goo and prz before continuing.
-3. **Store temporarily** — The server receives the file into temporary storage before starting transfer to the printer.
-4. **Transfer to printer** — The helper sends chunks to the selected printer on the local network. Progress events are available on GET /progress as text/event-stream.
-5. **Confirm the outcome** — Check the response and verify the file on the printer. The helper may report success after a failed part; treat the success body alone as incomplete proof of delivery.
-
-## API
-
-
-- `POST /upload`
-- `GET /upload`
-- `GET /progress`
-
-## Constraints and checks
-
-Treat this fork as a local-network prototype. A reachable web interface does not confirm compatibility with a particular printer firmware or safe remote access.
-
-## Files to read
-
-- [main.py](https://github.com/antoinebou12/ChitUI/blob/master/main.py)
-- [Dockerfile](https://github.com/antoinebou12/ChitUI/blob/master/Dockerfile)
-- [requirements.txt](https://github.com/antoinebou12/ChitUI/blob/master/requirements.txt)
+The branch declares a licence in its README but includes no licence file, and the original has none that GitHub detects.
 
 

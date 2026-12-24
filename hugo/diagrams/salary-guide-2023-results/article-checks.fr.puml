@@ -1,0 +1,14 @@
+start
+:Lire une ligne avec\nses en-têtes de colonne;
+if (Les en-têtes sont-ils débutant,\nintermédiaire et senior ?) then (non)
+  :Garder le vrai en-tête :\nrevenus ou années;
+endif
+if (Est-ce payé à l'heure ?) then (oui)
+  :Mettre dans le\ngroupe horaire;
+endif
+if (Le haut dépasse-t-il\n3 fois le bas ?) then (oui)
+  :Avertir, une personne vérifie;
+else (non)
+  :Garder la ligne;
+endif
+stop

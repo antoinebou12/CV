@@ -1,0 +1,9 @@
+component "1. Data arrived" as a
+component "2. Decoded" as b
+queue "Short queue" as q
+component "3. Picked" as c
+component "4. Drawn" as d
+a --> b : decoding
+b --> q : starts to wait
+q --> c : the wait ends
+c --> d : drawing

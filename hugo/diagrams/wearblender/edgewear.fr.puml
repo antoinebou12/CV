@@ -1,0 +1,16 @@
+left to right direction
+rectangle "Texture image" as T
+rectangle "Math\ndivision" as M
+rectangle "Nœud Bevel\ndirection arrondie" as B
+rectangle "Nœud Geometry\ndirection réelle" as G
+rectangle "Produit scalaire" as D
+rectangle "Mix" as X
+rectangle "Rampe de couleurs" as R
+rectangle "Couleur de base" as C
+T --> M
+M --> B : rayon
+B --> D
+G --> D
+D --> X : facteur
+X --> R : masque
+R --> C

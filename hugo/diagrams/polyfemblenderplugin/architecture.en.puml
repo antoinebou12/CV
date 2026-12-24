@@ -1,0 +1,17 @@
+left to right direction
+package "Blender" {
+  component "Panel and properties" as a
+  component "Export operator" as j
+  component "Run and import operators" as r
+}
+folder "Shared folder\nmeshes, JSON, VTU" as f
+node "TetWild\nDocker" as t
+node "PolyFEM\nDocker" as p
+a --> j
+a --> r
+j --> t
+t --> f
+j --> f
+r --> p
+p <--> f
+f --> r

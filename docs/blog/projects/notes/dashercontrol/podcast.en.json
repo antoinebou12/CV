@@ -1,40 +1,68 @@
 {
-  "title": "DasherControl, a dashboard for your homelab",
+  "title": "Ten tabs, one page",
   "lines": [
     {
       "speaker": "A",
-      "text": "You've got a homelab full of services, and a dozen browser tabs to reach them. What if they all lived in one saved workspace?"
+      "text": "Count your open browser tabs. Go ahead, I'll wait."
     },
     {
       "speaker": "B",
-      "text": "That's DasherControl. It gathers homelab links and embedded applications into workspaces you can save and come back to."
+      "text": "I'd rather not say the number out loud."
     },
     {
       "speaker": "A",
-      "text": "How is it built?"
+      "text": "If you run a server at home, it's worse. The media server is a tab. The download manager is a tab. The container manager is another one. Antoine wanted to see them all on a single page."
     },
     {
       "speaker": "B",
-      "text": "Three clean pieces. A Vue three interface on the front, a Rust and Rocket API in the middle, and PostgreSQL storing the layout through Diesel."
+      "text": "Like a control panel?"
     },
     {
       "speaker": "A",
-      "text": "And Docker?"
+      "text": "More like the desktop gadgets of Windows Vista. DasherControl is a grid of tiles. You drag them, you resize them, and your layout is saved under your account."
     },
     {
       "speaker": "B",
-      "text": "It has its own separate path. The Rust backend talks to the Docker daemon, so the dashboard can control containers without tangling that with the layout code."
+      "text": "What goes in a tile?"
     },
     {
       "speaker": "A",
-      "text": "So the screen, the data and the container control each stay in their own lane."
+      "text": "Another web app, a shortcut, a text editor, or a list of your Docker containers with buttons to stop and start them."
     },
     {
       "speaker": "B",
-      "text": "Right. Clear boundaries make the whole thing easy to follow. The full write-up has the diagrams."
+      "text": "So every kind of tile needs its own spot in the database?"
+    },
+    {
+      "speaker": "A",
+      "text": "No, and that's the tidy part of the design. For the database, a tile is only a rectangle with a bit of text that describes it. A new kind of tile fits in without a new table."
+    },
+    {
+      "speaker": "B",
+      "text": "And when I come back the next day?"
+    },
+    {
+      "speaker": "A",
+      "text": "You sign in, pick a named workspace, and the page rebuilds the grid from the saved positions and sizes."
+    },
+    {
+      "speaker": "B",
+      "text": "What's it made of?"
+    },
+    {
+      "speaker": "A",
+      "text": "Rust on the server, Vue in the browser. A few parts are still unfinished, like the web terminal."
+    },
+    {
+      "speaker": "B",
+      "text": "Would you put it on your main server?"
+    },
+    {
+      "speaker": "A",
+      "text": "Antoine says to treat it as a learning project, for a machine only you can reach. It controls Docker, and that's a lot of power to hand to a web page. For seeing how a dashboard is built, though, it's a good read."
     }
   ],
-  "audio_hash": "9aa79edd3cd490a5",
-  "duration_seconds": 51,
-  "source_hash": "a34e3b157452aa35"
+  "audio_hash": "e37135a778ea3bb0",
+  "duration_seconds": 88,
+  "source_hash": "76bb7a17046b702c"
 }

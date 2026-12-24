@@ -1,0 +1,16 @@
+left to right direction
+actor "GPT personnalisé" as gpt
+actor "Application ChatGPT\nou client MCP" as mcpc
+rectangle "Diagram2Code sur Vercel" {
+  component "POST /generate_diagram" as http
+  component "Outil /mcp" as tool
+  component "render_diagram\nfonction commune" as core
+}
+cloud "uml-mcp\n(par défaut)" as uml
+cloud "PlantUML, mermaid.ink,\nKroki" as direct
+gpt --> http
+mcpc --> tool
+http --> core
+tool --> core
+core --> uml
+core ..> direct : UML_MCP_URL vide

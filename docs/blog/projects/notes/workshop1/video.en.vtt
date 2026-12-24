@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 630ab58a113ad552
+
+00:00:00.500 --> 00:00:03.097
+Learn Python by charting a real stock
+
+00:00:04.367 --> 00:00:07.724
+You can learn what a loop is and still wonder what Python is good for.
+
+00:00:08.044 --> 00:00:14.430
+This beginner workshop from the AlgoÉTS club, in French, takes you from a first variable to a chart of Apple's share price.
+
+00:00:15.700 --> 00:00:19.488
+You start with the basics, then learn to ask a web service for real prices.
+
+00:00:19.808 --> 00:00:24.774
+The answer becomes a table in pandas, and the table becomes a chart with a smoothed average on top.
+
+00:00:26.044 --> 00:00:29.377
+Open the first notebook in Google Colab, right in your browser.
+
+00:00:29.697 --> 00:00:32.842
+Practise filtering a table and dealing with missing values.
+
+00:00:33.162 --> 00:00:37.424
+Work out a moving average yourself and see how it trails behind the price.
+
+00:00:38.694 --> 00:00:43.896
+You'll need your own key for the price service. The chart won't tell you what to buy, but you'll know how it was made.

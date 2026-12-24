@@ -1,68 +1,76 @@
 {
-  "title": "From a canvas to a ninety-second pitch",
+  "title": "Learning to ask before pitching, at QcES",
   "lines": [
     {
       "speaker": "A",
-      "text": "Here's a challenge: explain your startup idea in ninety seconds, out loud, with no slides. That was one of the exercises in QcES, an entrepreneurship program Antoine joined in spring 2024."
+      "text": "Give an engineer an idea for a product, and what happens next?"
     },
     {
       "speaker": "B",
-      "text": "No slides at all? That sounds scary."
+      "text": "They start building it. Tonight, probably."
     },
     {
       "speaker": "A",
-      "text": "It's meant to force clarity early. The program covered a whole toolkit, and his post is a personal recap of it. It starts with the Business Model Canvas, a one-page map with nine blocks: who you serve, what you promise, channels, revenue, and so on."
+      "text": "Right. So in the spring of 2024, during his master's, he joined a Québec program called QcES that introduces researchers to entrepreneurship. And it asks a different question first: who has this problem, and have you talked to them?"
     },
     {
       "speaker": "B",
-      "text": "So you fill it in once and you're done?"
+      "text": "Ouch. That's a fair one."
     },
     {
       "speaker": "A",
-      "text": "No, and that's the point. You state a hypothesis, talk to people, adjust your customer segments and value proposition, then decide what goes on a roadmap. The canvas moves when the market moves."
+      "text": "It starts with a single page, the Business Model Canvas. Nine boxes: your customers, what you promise them, what it costs, and so on. You'd think you fill it in and you're done."
     },
     {
       "speaker": "B",
-      "text": "Why talk to people so much?"
+      "text": "And you're not?"
     },
     {
       "speaker": "A",
-      "text": "Interviews were the heart of the cohort for Antoine. They fill the gaps a first canvas always has. You don't pitch your fix on the call. You learn how the other person lives the problem. The line he still repeats is: fall in love with the problem, not the solution."
+      "text": "No, every box is a guess. You write down what you believe, then you go and find out which ones are wrong. And the customer box is the easiest to get wrong."
     },
     {
       "speaker": "B",
-      "text": "And who do you interview?"
+      "text": "Because people write something like \"doctors\"."
     },
     {
       "speaker": "A",
-      "text": "Beyond the ideal customer too: users of substitutes, experts, suppliers, communities. Segmentation helps. Splitting business customers from consumers turns a vague label like doctors or parents into a group you can actually find and email."
+      "text": "Exactly, or \"parents\". Try writing to \"parents\". A useful group is one you can actually find, contact and sit down with."
     },
     {
       "speaker": "B",
-      "text": "What about proof of concept, prototype, MVP? They always get mixed up."
+      "text": "So then you go and interview them. And pitch your idea?"
     },
     {
       "speaker": "A",
-      "text": "Three different beats. A proof of concept asks whether the approach can work. A prototype explores how people interact with it. An MVP is the smallest version you put in front of real users, to learn fast."
+      "text": "That's the trap. You don't mention your solution at all. You ask how they deal with the problem today, what they've already tried, and you let them talk. The line that stayed with him is \"connect, don't convince\"."
     },
     {
       "speaker": "B",
-      "text": "And the pitch itself?"
+      "text": "Because the second you start selling, everybody gets polite."
     },
     {
       "speaker": "A",
-      "text": "Hook, Believe, Join. Hook with the problem and why it matters. Believe with your solution, what makes it different, and evidence like traction or team. Join with a specific ask: money, expertise, an introduction."
+      "text": "And polite answers don't help you. The best sign is somebody who's already patched together their own workaround. That person knows the problem is real."
     },
     {
       "speaker": "B",
-      "text": "Any advice he'd give a founder friend?"
+      "text": "And at some point you do have to pitch."
     },
     {
       "speaker": "A",
-      "text": "Run five interviews with the same script, update the canvas once with real evidence, and practice the ninety-second pitch aloud. Consistency beats polish. The full write-up has the canvas flow and a week-by-week table."
+      "text": "Ninety seconds, no slides. Start with the problem and who it hurts. Then give people a reason to believe you. Then ask for something specific, like an introduction, or access to a lab."
+    },
+    {
+      "speaker": "B",
+      "text": "I like the feedback rule too. One thing that worked, and one thing that would make it stronger."
+    },
+    {
+      "speaker": "A",
+      "text": "It's small, and it makes criticism so much easier to hear. So next time you have a great idea, try naming one person who has the problem, and ask about their day. The article goes through the rest, including the three words engineers love to mix up."
     }
   ],
-  "source_hash": "9d735e7204af33f3",
-  "audio_hash": "2d74903956ddf9c4",
-  "duration_seconds": 134
+  "audio_hash": "d4db1d7929a9c1a4",
+  "duration_seconds": 123,
+  "source_hash": "bd9434c2b5259e28"
 }

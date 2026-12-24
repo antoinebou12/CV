@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 674f99832be93900
+
+00:00:00.500 --> 00:00:02.162
+Une petite appli web pour enseigner
+
+00:00:03.432 --> 00:00:08.038
+Votre équipe a son premier projet web à remettre, et personne n'a jamais fait de page de connexion.
+
+00:00:08.358 --> 00:00:14.305
+Cette démo est un petit exemple complet, avec un site, une base de données et une application Android.
+
+00:00:15.575 --> 00:00:20.571
+La page ou l'application envoie une demande, et un court routeur en PHP choisit le bon script.
+
+00:00:20.891 --> 00:00:24.643
+Ce script vérifie le compte dans une base MariaDB et ouvre une session.
+
+00:00:25.913 --> 00:00:30.217
+Suivez une connexion du formulaire à la base de données, sans cadriciel dans le chemin.
+
+00:00:30.537 --> 00:00:35.296
+Entrez comme administrateur pour voir les comptes, puis comme client pour voir la porte se fermer.
+
+00:00:35.616 --> 00:00:40.077
+Poussez sur la branche principale, et GitHub Actions envoie l'application sur Azure.
+
+00:00:41.347 --> 00:00:47.797
+Une des pages ne fait que montrer une image au hasard, parfois un chat. C'est quand même une vraie leçon sur les API.

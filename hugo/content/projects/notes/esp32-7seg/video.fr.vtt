@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 3b1d349b25b29f89
+
+00:00:00.500 --> 00:00:02.296
+Une minuterie qui se pilote par Wi-Fi
+
+00:00:03.566 --> 00:00:09.151
+Vous chronométrez un exposé, et l'écran du cellulaire s'éteint juste quand tout le monde veut savoir le temps qui reste.
+
+00:00:09.471 --> 00:00:13.897
+Ce projet met le compte à rebours sur un afficheur à sept segments et vous laisse les commandes en main.
+
+00:00:15.167 --> 00:00:20.529
+Vous appuyez sur départ dans une page web ou dans l'application Android, et la demande passe par votre Wi-Fi.
+
+00:00:20.849 --> 00:00:25.408
+Une petite carte ESP32 la reçoit, fait tourner la minuterie et allume les chiffres.
+
+00:00:26.678 --> 00:00:30.751
+Réglez cinq minutes, lancez le décompte et mettez-le en pause pendant une question.
+
+00:00:31.071 --> 00:00:34.101
+Comptez vers le haut, pour savoir combien de temps ça prend vraiment.
+
+00:00:34.421 --> 00:00:37.793
+Envoyez des minutes et des secondes, et l'afficheur les montre aussitôt.
+
+00:00:39.063 --> 00:00:46.215
+Le câblage, c'est votre affaire. Pour recevoir le mot de passe du Wi-Fi, la carte ouvre d'abord son propre petit réseau.

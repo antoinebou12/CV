@@ -36,7 +36,7 @@ def main():
             for source in ROOT.glob(extension):
                 shutil.copy2(source, site / source.name)
         for name in ("css", "js", "linktree", "papers", "images"):
-            shutil.copytree(ROOT / name, site / name)
+            shutil.copytree(ROOT / name, site / name, ignore=skip_report_sources)
         os.environ.update(HUGO_ENV="production", HUGO_PARAMS_GITHUBPAGESREPO="CV")
         run("hugo", "--gc", "--minify", "-s", "hugo", "-d", str(site / "blog"),
             "-b", "https://antoineboucher.info/CV/blog/")
@@ -85,6 +85,17 @@ def main():
         shutil.copytree(site, DEST, dirs_exist_ok=True)
         print(f"Production website built in {DEST}; removed {removed} stale generated files; "
               "existing documentation preserved.")
+
+
+def skip_report_sources(directory, names):
+    """The ray tracing report is a blog page (hugo/content/reports/); keep its 130 MB of
+    original renders in the repository and publish only the redirects and the CV thumbnail."""
+    relative = Path(directory).relative_to(ROOT).as_posix()
+    if relative == "papers/rapport":
+        return [name for name in names if not name.endswith(".html") and name != "images"]
+    if relative == "papers/rapport/images":
+        return [name for name in names if name != "ray-tracing-spheres-scene-640.webp"]
+    return []
 
 
 def prune_generated(site):

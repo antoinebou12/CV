@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 00db3c56994b566e
+
+00:00:00.500 --> 00:00:03.610
+Read, measure and render scanned surfaces
+
+00:00:04.880 --> 00:00:11.361
+A dime feels almost flat, until a scanner records every bump on it and leaves you with a file full of heights.
+
+00:00:11.681 --> 00:00:17.297
+TrueMapData opens that file in Python, so you can measure the surface or turn it into something to look at.
+
+00:00:18.567 --> 00:00:25.477
+A TrueMap or GelSight scan is read as a grid, with one height per cell and the real-world scale kept alongside.
+
+00:00:25.797 --> 00:00:31.684
+That same grid feeds the wear and roughness measurements, and also the images and 3D models.
+
+00:00:32.954 --> 00:00:37.275
+Compare scans of one sample over time and see how much material is gone.
+
+00:00:37.595 --> 00:00:41.389
+Slice across the surface and read its height along the line.
+
+00:00:41.709 --> 00:00:45.055
+Turn a measured surface into a 3D model for your scene.
+
+00:00:46.325 --> 00:00:52.531
+No lab scanner at home? The repository comes with sample scans, and yes, the dime is one of them.

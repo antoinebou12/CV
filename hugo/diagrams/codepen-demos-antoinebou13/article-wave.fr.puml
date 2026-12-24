@@ -1,0 +1,8 @@
+start
+repeat
+  :Donner à chaque cube une hauteur\ntirée du sinus;
+  :Tourner ses coins\navec deux rotations;
+  :Trier les cubes,\nle plus loin d'abord;
+  :Les peindre dans cet ordre,\nle proche par-dessus le loin;
+repeat while (Ça joue encore ?) is (oui, image suivante) not (en pause)
+stop

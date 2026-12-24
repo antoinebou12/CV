@@ -1,0 +1,16 @@
+left to right direction
+file "Capture brute\nfichier .raw" as raw
+file "Fichier de points\njson/points.json" as pts
+component "Surveillance\ndu dossier" as w
+component "Tri des couleurs" as c
+component "Écrêtage" as clip
+component "Estimation\ndu gamma" as g
+component "Vignettage\ncarte .npy" as v
+component "Histogramme\nservice Plotly" as h
+raw --> w
+pts --> c
+w --> c
+c --> clip
+c --> g
+w --> v
+w --> h

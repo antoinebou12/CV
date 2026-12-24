@@ -1,0 +1,14 @@
+start
+:You describe the diagram;
+repeat
+  :The assistant writes the source;
+  :uml-mcp checks the syntax;
+repeat while (Valid?) is (no, here is the error) not (yes)
+:Draw it, return the image
+and an editable link;
+if (Do the arrows tell the truth?) then (yes)
+  :Keep it with the code;
+else (no)
+  :Correct the source;
+endif
+stop

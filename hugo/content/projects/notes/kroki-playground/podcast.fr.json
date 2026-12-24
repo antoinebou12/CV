@@ -1,36 +1,68 @@
 {
-  "title": "Un terrain de jeu pour diagrammes textuels",
+  "title": "L'image qui suit vos doigts",
   "lines": [
     {
       "speaker": "A",
-      "text": "On tape quelques lignes de texte, et un diagramme apparaît. C'est tout le principe de kroki-playground."
+      "text": "Vous tapez vite. À chaque touche, une demande part vers un serveur, et une image revient. Sauf que la plus lente peut arriver la dernière."
     },
     {
       "speaker": "B",
-      "text": "Qui dessine ?"
+      "text": "Et remplacer la bonne image par une vieille."
     },
     {
       "speaker": "A",
-      "text": "Kroki, un service qui produit des diagrammes à partir de texte. Antoine a construit autour une interface Next.js : un éditeur d'un côté, un aperçu de l'autre."
+      "text": "C'est le petit casse-tête de Kroki playground, un éditeur qu'Antoine a fait pour les diagrammes écrits en texte."
     },
     {
       "speaker": "B",
-      "text": "Et au milieu ?"
+      "text": "Kroki, c'est quoi au juste ?"
     },
     {
       "speaker": "A",
-      "text": "Une route serveur. Elle vérifie le type de diagramme et le format demandés, encode la source, puis récupère le rendu auprès de Kroki."
+      "text": "Un service web. On lui donne du texte, il dessine un diagramme, dans plein de notations. Mais il faut compresser ce texte dans une adresse web, et personne ne fait ça à la main. Ici, on choisit un type, on écrit en haut et on regarde en bas."
     },
     {
       "speaker": "B",
-      "text": "C'est donc à la fois une page et une petite API."
+      "text": "Il y a beaucoup de types ?"
     },
     {
       "speaker": "A",
-      "text": "Exactement. C'est écrit en TypeScript, déployé sans serveur sur Vercel, avec un aperçu instantané. L'article complet montre comment les pièces s'assemblent."
+      "text": "Vingt-sept, dont PlantUML et Mermaid."
+    },
+    {
+      "speaker": "B",
+      "text": "Revenons aux réponses en retard."
+    },
+    {
+      "speaker": "A",
+      "text": "Chaque version du texte a son drapeau. Dès que vous tapez autre chose, l'ancien drapeau passe à « annulé ». Quand la vieille réponse arrive enfin, la page regarde le drapeau et la laisse tomber."
+    },
+    {
+      "speaker": "B",
+      "text": "Comme un plat qui arrive après qu'on a changé la commande."
+    },
+    {
+      "speaker": "A",
+      "text": "Exactement, il retourne en cuisine. Et pour partager, on copie l'adresse. Tout le diagramme est dedans, et l'autre personne ouvre le même dessin."
+    },
+    {
+      "speaker": "B",
+      "text": "Tout le diagramme ? Donc tout le monde peut le lire ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Quiconque a le lien, oui. C'est compressé, pas chiffré. Le texte passe aussi par le serveur de Kroki. Pour du contenu confidentiel, choisissez un serveur à qui vous faites confiance."
+    },
+    {
+      "speaker": "B",
+      "text": "Et un programme peut s'en servir ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Il a sa propre porte d'entrée. La page montre comment les deux s'assemblent."
     }
   ],
-  "audio_hash": "191d87e5af07e557",
-  "duration_seconds": 47,
-  "source_hash": "78a148adf577586b"
+  "audio_hash": "e05afcfa25f807a0",
+  "duration_seconds": 101,
+  "source_hash": "364b71e4127210c3"
 }

@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Your PC games on a New 3DS"
+  goal:
+    - "There may be a New 3DS asleep in a drawer, and a PC full of games in the next room."
+    - "Artemis N3DS, a fork of Moonlight Embedded, sends the picture from one to the other over Wi-Fi."
+  parts: ["PC with Sunshine", "Wi-Fi link", "Top screen video", "Bottom screen controls"]
+  how:
+    - "A program called Sunshine runs on the PC and sends the game as video over your Wi-Fi."
+    - "The console decodes it for the top screen, while the bottom one becomes a gamepad, a mouse or a keyboard."
+  uses:
+    - { label: "Play a PC game", say: "Pair the two with a PIN, choose a game, and use the buttons of the console." }
+    - { label: "Read tiny text", say: "Turn on the magnifier when a menu gets too small." }
+    - { label: "Measure the stream", say: "Save the performance numbers to the memory card and compare your settings." }
+  close: "You need custom firmware, and older 3DS models show fewer images per second. The drawer can stay closed for those."
+fr:
+  tagline: "Vos jeux PC sur une New 3DS"
+  goal:
+    - "Il y a peut-être une New 3DS qui dort dans un tiroir, et un PC plein de jeux dans la pièce d'à côté."
+    - "Artemis N3DS, un fork de Moonlight Embedded, envoie l'image de l'un à l'autre par le Wi-Fi."
+  parts: ["PC avec Sunshine", "Lien Wi-Fi", "Vidéo en haut", "Commandes en bas"]
+  how:
+    - "Un logiciel appelé Sunshine tourne sur le PC et envoie le jeu en vidéo par votre Wi-Fi."
+    - "La console la décode pour l'écran du haut, pendant que celui du bas devient une manette, une souris ou un clavier."
+  uses:
+    - { label: "Lancer un jeu PC", say: "Jumelez les deux avec un NIP, choisissez un jeu et jouez avec la console." }
+    - { label: "Lire les petits textes", say: "Sortez la loupe quand un menu pensé pour un moniteur devient minuscule." }
+    - { label: "Mesurer la diffusion", say: "Enregistrez les mesures de performance sur la carte mémoire et comparez vos réglages." }
+  close: "Il faut un micrologiciel modifié, et les anciennes 3DS affichent moins d'images par seconde. Celles-là peuvent rester au tiroir."

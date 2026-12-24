@@ -1,0 +1,32 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: Your bathroom scale, inside Home Assistant
+  number: { value: "14", unit: "GitHub stars" }
+  goal:
+    - "You step on the scale in the morning, and the number stays in a phone app you rarely open."
+    - "This integration brings it into Home Assistant, with the rest of the house."
+  parts: [Scale and Renpho app, Renpho cloud, Home Assistant, One sensor per measurement]
+  how:
+    - "Your weigh-in goes from the scale to the Renpho app, and from there to Renpho's cloud."
+    - "At the interval you choose, Home Assistant signs in, picks up what's new and turns each measurement into a sensor."
+  uses:
+    - { label: Chart your weight, say: "Put your weight on a dashboard, in kilos or pounds, with body fat beside it." }
+    - { label: Share the scale, say: "Pick the right person when several people use the same account." }
+    - { label: Go through a proxy, say: "Take another route if Renpho's server blocks your address." }
+  close: "It depends on Renpho's older app and cloud, so it lasts as long as they do. This version is a fork of someone else's integration."
+fr:
+  tagline: Votre pèse-personne dans Home Assistant
+  number: { value: "14", unit: "étoiles GitHub" }
+  goal:
+    - "Vous montez sur la balance le matin, et le chiffre reste dans une application que vous n'ouvrez presque jamais."
+    - "Cette intégration l'amène dans Home Assistant, avec le reste de la maison."
+  parts: [Balance et appli Renpho, Nuage de Renpho, Home Assistant, Un capteur par mesure]
+  how:
+    - "La pesée passe de la balance à l'application Renpho, puis au nuage de Renpho."
+    - "À l'intervalle que vous choisissez, Home Assistant s'y connecte, prend les nouveautés et fait de chaque mesure un capteur."
+  uses:
+    - { label: Suivre son poids, say: "Affichez votre poids en kilos ou en livres, avec la masse grasse juste à côté." }
+    - { label: Partager la balance, say: "Choisissez la bonne personne quand plusieurs se servent du même compte." }
+    - { label: Passer par un mandataire, say: "Prenez un autre chemin si le serveur de Renpho bloque votre adresse." }
+  close: "Tout repose sur l'ancienne application de Renpho et son nuage, alors ça durera tant qu'ils dureront. Et c'est une version dérivée du projet de quelqu'un d'autre."

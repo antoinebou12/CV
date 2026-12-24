@@ -1,61 +1,134 @@
 ---
-title: "Workshop1: Python learning notebooks"
+title: "Workshop1: from first Python line to a price chart"
 date: 2026-10-24T12:00:00-04:00
-description: "Workshop1 is an AlgoETS notebook series that moves from Python fundamentals and APIs to pandas, charts and an EMA exercise."
+lastmod: 2026-12-23
+description: "Nine French Jupyter notebooks for AlgoÉTS that take a beginner from Python basics through APIs and pandas to stock price charts."
 translationKey: repository-note-workshop1
 repository_note: "Workshop1"
+docs: true
+mermaid: true
 ---
 
-# Workshop1
+## A workshop where each idea has somewhere to go
 
-Workshop1 is an [AlgoÉTS](https://github.com/AlgoETS) notebook-based Python workshop. The sequence moves from setup through API calls, pandas and visualisation, and ends with an Apple-price EMA exercise. Facts below come from the repository as read for the [companion article]({{< ref "/posts/algoets-python-workshop/index.md" >}}).
+Learning Python from lists of rules is dull. This [AlgoÉTS](https://github.com/AlgoETS) workshop gives every new idea a job: a web request becomes a table, the table becomes a column of averages, the column becomes a line on a chart. The notebooks are in French and are meant for people who are new to Python, especially those curious about markets. The club's story is told in [this article]({{< ref "/posts/algoets-markets-first-competition/index.md" >}}).
 
-## Overview
+A notebook is a document where text and runnable code take turns. You run a block, look at the result, change a number and run it again.
 
-**Why it exists.** A beginner workshop where each new concept has somewhere to go: a request becomes a table, the table becomes a chart.
+## The path through the folders
 
-**Best fit.** First contact with Python for finance students, before moving to a batch experiment such as [BatchBacktesting]({{< ref "/projects/notes/batchbacktesting/index.md" >}}).
+| Folder | Notebooks | What you practise |
+| --- | --- | --- |
+| `0.0-install` | 2 | Virtual environments, Anaconda, Jupyter in the cloud |
+| `1.0-basic` | 2 | Variables, loops, classes, then generators, decorators, tests, async, scraping, SQLite |
+| `2.0-api` | 1 | Authentication, `requests` and `httpx`, market data services, WebSockets |
+| `3.0-data` | 1 | pandas DataFrames, cleaning, technical indicators, a look at Polars |
+| `4.0-visualisation` | 2 | Matplotlib, Seaborn, Plotly and candlestick charts |
+| `5.0-project` | 1 | Exponential moving averages of the Apple share price |
 
-## Getting started
+Each notebook has a Markdown copy beside it, so you can read it on GitHub without running anything.
 
-- Open the first notebook in Colab: [1.1_python_basic.ipynb](https://colab.research.google.com/github/AlgoETS/Workshop1/blob/main/1.0-basic/1.1_python_basic.ipynb) (linked from the README).
-- Or clone the repository and run local Jupyter; the setup notebooks cover the environment.
+{{< diagram "path" "Each folder hands something to the next one. The last project uses nearly all of them." >}}
 
-API availability, keys and package versions can change since the original workshop. The notebooks are teaching material to inspect and adapt.
+## The final project in one picture
 
-## Features and components
+{{< sequence title="Drawing moving averages" >}}
+actors: You | Notebook | Market API | CSV file
+You -> Notebook: Runs the first cells
+Notebook -> Market API: Asks for Apple's price history
+Market API --> Notebook: JSON, or an error
+Notebook -> CSV file: On error, reads the saved prices
+Notebook -> Notebook: Sorts rows by date
+Notebook -> Notebook: Adds one column per average
+Notebook --> You: Draws price and averages
+You -> Notebook: Changes a span and runs again
+{{< /sequence >}}
 
-Nine Jupyter notebooks across six numbered directories:
+The saved CSV file is what makes the lesson survive: no key, an expired key or a changed service still leaves you with data.
 
-| Stage | Notebooks |
-| --- | --- |
-| Environment and cloud setup | 2 |
-| Python basics and advanced concepts | 2 |
-| Reading API responses | 1 |
-| Cleaning and exploring with pandas | 1 |
-| Visualisation | 2 |
-| Final project | 1 — [`5.1_project_ema.ipynb`](https://github.com/AlgoETS/Workshop1/blob/main/5.0-project/5.1_project_ema.ipynb) plots Apple closing prices with 12-, 26-, 50-, 100- and 200-day EMA curves |
+## What a moving average remembers
 
-These are counts of checked-in material, not attendance or completion statistics.
+An exponential moving average (EMA) is a running average that trusts recent days more. With a span of 20, each new price gets a weight of 2 / 21, about 0.095, and the previous average keeps the rest. If the average was 100 and today closes at 110, the new average is about 100.95. It moves toward the price, slowly. A span of 200 moves even more slowly.
 
-## Architecture
+The project plots 9, 12, 20, 26, 50, 100 and 200 day averages so you can see that lag. A crossing of two lines does not prove that a trade would make money.
 
-```mermaid
-flowchart TD
-  S["Environment and cloud notebooks"] --> P["Python basics and advanced concepts"]
-  P --> A["Read API responses"]
-  A --> D["Clean and explore with pandas"]
-  D --> V["Visualize the data"]
-  V --> E["Apple prices and EMA project"]
+## Indicators in a few lines
+
+The visualisation notebook computes two classic indicators on eight made-up prices. It is small enough to check by hand.
+
+{{< walk lang="python" file="4.0-visualisation/4.2_visualisation_analyse.md" url="https://github.com/AlgoETS/Workshop1/blob/7858d0e73ce4bee9bff9d6cf455118b8a6cef5f1/4.0-visualisation/4.2_visualisation_analyse.md#L164-L190" >}}
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Sample data
+donnees = pd.DataFrame({'Clôture': [100, 110, 105, 115, 120, 130, 125, 135]})
+
+# Calculate RSI (simplified)
+delta = donnees['Clôture'].diff(1)
+gain = (delta.where(delta > 0, 0)).rolling(window=3, min_periods=1).mean()
+loss = (-delta.where(delta < 0, 0)).rolling(window=3, min_periods=1).mean()
+rs = gain / loss
+donnees['RSI'] = 100 - (100 / (1 + rs))
+
+# Calculate MACD (simplified)
+donnees['EMA_12'] = donnees['Clôture'].ewm(span=12, adjust=False).mean()
+donnees['EMA_26'] = donnees['Clôture'].ewm(span=26, adjust=False).mean()
+donnees['MACD'] = donnees['EMA_12'] - donnees['EMA_26']
+
+# Plotting
+plt.subplot(2, 1, 1)
+plt.plot(donnees['Clôture'], label='Prix')
+plt.legend()
+
+plt.subplot(2, 1, 2)
+plt.plot(donnees['RSI'], label='RSI')
+plt.plot(donnees['MACD'], label='MACD')
+plt.legend()
+===
+4-5 | Eight closing prices, typed in so the result never changes.
+8 | Each day's change from the day before.
+9-10 | Average of the rises and of the falls over the last 3 days.
+11-12 | RSI squeezes the ratio of rises to falls into a number from 0 to 100.
+15-17 | MACD is the gap between a fast average and a slow one.
+20-27 | Price on top, the two indicators below.
+{{< /walk >}}
+
+With only eight prices, a 26-day average is mostly a lesson about the formula, not about a market.
+
+## Run it
+
+You can open the [Python basics notebook in Colab](https://colab.research.google.com/github/AlgoETS/Workshop1/blob/main/1.0-basic/1.1_python_basic.ipynb) without installing anything. To work locally, the README gives these commands, which I did not run for this page:
+
+```bash
+git clone https://github.com/AlgoETS/Workshop1.git
+cd Workshop1
+pip install -r requirements.txt
+jupyter notebook
 ```
 
-## Constraints and checks
+It asks for Python 3.10 or newer.
 
-- The final exercise connects a request, tabular data, indicator columns and a labelled chart. It does not establish that any crossover is profitable.
-- Classroom checks worth keeping: ordered dates, intentional handling of missing values, why a longer EMA responds more slowly, and whether every curve uses the same observations.
+## Keys, network and care
 
-## Links
+| Some cells need | For |
+| --- | --- |
+| Internet | Every call to a web service |
+| A Financial Modeling Prep key | Price history and company figures |
+| Finnhub or Binance keys | The API examples |
+| Disk access | Small text, SQLite and CSV files written by the examples |
 
-- [Repository](https://github.com/AlgoETS/Workshop1)
-- [Python basics notebook](https://github.com/AlgoETS/Workshop1/blob/main/1.0-basic/1.1_python_basic.ipynb)
+Replace the placeholder keys in your own copy and never commit a real one. A Binance key can have trading rights; for learning, create it read-only.
+
+## Known rough edges {#limits}
+
+- The project notebook looks for its backup file at `./5.0-project/apple_stock_data.csv`. Jupyter usually starts a notebook in its own folder, where that path does not exist. Shorten it to the file name.
+- Some examples use addresses such as `api.exemple.com` that are placeholders and will not answer.
+- Versions in `requirements.txt` are not fixed, and market services change. Older cells may need updating.
+- The final cell of the Markdown copy of the indicator example has a missing parenthesis.
+- The notebooks have no automated tests.
+
+## Sources {#sources}
+
+- [README](https://github.com/AlgoETS/Workshop1/blob/main/README.md)
 - [EMA project notebook](https://github.com/AlgoETS/Workshop1/blob/main/5.0-project/5.1_project_ema.ipynb)
+- [`requirements.txt`](https://github.com/AlgoETS/Workshop1/blob/main/requirements.txt)

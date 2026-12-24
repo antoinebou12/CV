@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: Check what a camera sensor really recorded
+  goal:
+    - "A picture can look fine on your screen and still hide burnt highlights, crushed blacks or dark corners."
+    - "RawAnalyser reads the raw file from the sensor, before any retouching, and points those problems out."
+  parts: [Marked gray patches, Watched capture folder, Separate color channels, Warnings and TIFF image]
+  how:
+    - "You click the gray patches of a test chart once, and the script starts watching a folder."
+    - "Each new capture is split into its color channels and checked, then you get the warnings and an image you can open."
+  uses:
+    - { label: Catch clipping, say: "See which color channel has hit pure black or pure white." }
+    - { label: Fix dark corners, say: "Even out the light with a saved vignetting map, and keep the corrected image." }
+    - { label: Question one pixel, say: "Point at one suspicious pixel and read its exact value." }
+  close: "The scripts are written for Python 2, so they show their age. Light, at least, still behaves the same way."
+fr:
+  tagline: Voir ce qu'un capteur photo a vraiment capté
+  goal:
+    - "Une image peut sembler correcte à l'écran et cacher des blancs brûlés, des noirs bouchés ou des coins sombres."
+    - "RawAnalyser lit le fichier brut du capteur, avant toute retouche, et signale ces problèmes."
+  parts: [Gris repérés, Dossier surveillé, Canaux de couleur séparés, Alertes et image TIFF]
+  how:
+    - "Vous cliquez une fois sur les gris d'une mire, et le script se met à surveiller un dossier."
+    - "Chaque nouvelle capture est séparée en canaux de couleur et vérifiée, puis vous recevez les alertes et une image facile à ouvrir."
+  uses:
+    - { label: Repérer l'écrêtage, say: "Voyez quel canal de couleur a touché le noir ou le blanc complet." }
+    - { label: Corriger les coins, say: "Égalisez la lumière avec une carte de vignettage, et gardez l'image corrigée." }
+    - { label: Interroger un pixel, say: "Pointez un pixel louche et lisez sa valeur exacte." }
+  close: "Les scripts sont écrits pour Python 2, alors ils font leur âge. La lumière, elle, n'a pas changé ses habitudes."

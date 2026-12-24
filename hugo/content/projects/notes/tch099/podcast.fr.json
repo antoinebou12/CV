@@ -1,67 +1,60 @@
 {
-  "title": "Une petite appli PHP pour apprendre le web",
+  "title": "Suivre un clic jusqu’au fond",
   "lines": [
     {
       "speaker": "A",
-      "text": "De quelle partie d’un cadriciel web a-t-on vraiment besoin pour faire un système de connexion ? TCH099 répond avec deux fichiers pour le routage et une poignée de scripts pour le travail."
+      "text": "Prends le bouton « Se connecter » le plus banal que tu connaisses. Combien de choses se passent quand on clique dessus ?"
     },
     {
       "speaker": "B",
-      "text": "Pas de cadriciel du tout ? C’est quoi, au juste, TCH099 ?"
+      "text": "Aucune idée, et je vis très bien avec ça."
     },
     {
       "speaker": "A",
-      "text": "C’est une petite application web en PHP, conçue comme démonstration à déployer sur Azure. Elle sert quelques pages HTML, une API JSON pour l’inscription, la connexion, la déconnexion et les détails de l’utilisateur, et une page d’administration qui liste tous les comptes. Une application Android parle à la même API."
+      "text": "Pour une première équipe de projet, c’est gênant. Alors Antoine a écrit une petite application web comme matériel pour le cours TCH099. Elle est petite exprès : on peut suivre ce clic jusqu’à la base de données, et retour."
     },
     {
       "speaker": "B",
-      "text": "Et elle s’adresse à qui ?"
+      "text": "D’habitude, on apprend avec un gros cadriciel."
     },
     {
       "speaker": "A",
-      "text": "Aux étudiants qui commencent un projet d’équipe. Elle a son propre site de documentation, avec des histoires utilisateur, la référence de l’API, une initiation aux outils de développement du navigateur, la configuration d’Android et les étapes de déploiement sur Azure."
+      "text": "Qui cache justement tout ça. Ici, même le routeur tient en une vingtaine de lignes. Il coupe l’adresse à chaque barre oblique et compare les morceaux avec sa liste. Le premier qui correspond gagne."
     },
     {
       "speaker": "B",
-      "text": "Comment fonctionne ce routeur écrit à la main ?"
+      "text": "D’accord. Et le mot de passe ?"
     },
     {
       "speaker": "A",
-      "text": "Un fichier liste chaque route sous forme d’appel simple, comme get login ou post api login. Quand une requête arrive, le routeur vérifie la méthode, découpe l’adresse en segments, et la première route qui correspond exécute sa page ou son script, puis tout s’arrête. Un segment qui commence par un signe de dollar capte une valeur dans l’adresse."
+      "text": "La base ne le garde pas. Elle garde une empreinte à sens unique. Le programme vérifie que ce que tu as tapé correspond à l’empreinte."
     },
     {
       "speaker": "B",
-      "text": "Tu as un exemple ?"
+      "text": "Et à la page suivante, il se souvient de moi ?"
     },
     {
       "speaker": "A",
-      "text": "Tu envoies une requête hello-world avec un code de langue dans l’adresse, et ce code devient une variable. Avec le code es, la réponse arrive sous la forme Hola Mundo suivi du nom de la personne."
+      "text": "Il garde une fiche de son côté et remet à ton navigateur un témoin avec le numéro de la fiche. L’application Android du projet doit faire pareil. Sinon, elle serait une inconnue à chaque appel."
     },
     {
       "speaker": "B",
-      "text": "Et la connexion, les rôles ?"
+      "text": "Je peux m’en servir pour mon site ?"
     },
     {
       "speaker": "A",
-      "text": "Le script de connexion cherche le nom d’utilisateur dans la base, vérifie l’empreinte du mot de passe et range les détails de l’utilisateur dans la session. Il y a deux rôles, administrateur et client, et la page d’administration renvoie une page d’accès refusé aux clients. Les mots de passe sont hachés et chaque requête utilise une requête préparée."
+      "text": "Non, c’est une démo de cours. La page dresse même la liste de ce qu’il faut corriger, comme exercices. Par contre, il y a un guide en français qui accompagne une équipe étudiante jusqu’à la mise en ligne sur Azure."
     },
     {
       "speaker": "B",
-      "text": "Et l’appli Android reste connectée ?"
+      "text": "Bref, on lit tout, et on comprend tout."
     },
     {
       "speaker": "A",
-      "text": "Oui, parce qu’elle garde un seul client HTTP avec un gestionnaire de témoins, de sorte que le témoin de session PHP survit d’un appel à l’autre."
-    },
-    {
-      "speaker": "B",
-      "text": "Comment ça arrive sur Azure ?"
-    },
-    {
-      "speaker": "A",
-      "text": "Chaque envoi vers la branche principale déclenche un flux GitHub Actions qui compresse l’application PHP et la déploie sur une application web Azure. Un second flux publie la documentation sur GitHub Pages. L’article complet a les schémas du routeur et du parcours de connexion."
+      "text": "C’est l’idée. Sur la page, la connexion est dessinée étape par étape."
     }
   ],
-  "audio_hash": "848f950caeeaae69",
-  "duration_seconds": 149
+  "audio_hash": "47e7c9d015260f21",
+  "duration_seconds": 99,
+  "source_hash": "81680eb09ae6069c"
 }

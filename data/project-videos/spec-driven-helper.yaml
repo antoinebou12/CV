@@ -1,0 +1,36 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Decide what to build before building it"
+  goal:
+    - "Give a coding agent a two-line idea, and it will fill the gaps with guesses."
+    - "SDD Studio asks the questions first, and turns the answers into a design document your team can approve."
+  parts: ["Interview", "Document", "Proposal", "Approval"]
+  how:
+    - "A guided interview covers 14 modules, in English or in French."
+    - "An agent can read the document and propose a change, but a person decides whether it goes in."
+  uses:
+    - { label: "Start a project", say: "Write down who it is for, what it must do and how to test it." }
+    - { label: "Guide an agent", say: "Give your coding agent a clear document instead of a wish." }
+    - { label: "Merge two edits", say: "Compare two versions field by field, and settle the conflicts." }
+  close: "The agent suggests, a person decides. It works for software, and for pizza toppings."
+  image: images/sign-in.webp
+  image_alt: "SDD Studio sign-in page with a short summary of the workflow"
+  number: { value: "14", unit: "interview modules" }
+fr:
+  tagline: "Décider quoi construire avant de construire"
+  goal:
+    - "Donnez une idée de deux lignes à un agent de programmation, et il comblera les trous en devinant."
+    - "SDD Studio pose les questions d'abord, et fait des réponses un document de conception que votre équipe peut approuver."
+  parts: ["Entrevue", "Document", "Proposition", "Approbation"]
+  how:
+    - "Une entrevue guidée couvre 14 modules, en français ou en anglais."
+    - "Un agent peut lire le document et proposer un changement, mais c'est une personne qui l'accepte."
+  uses:
+    - { label: "Lancer un projet", say: "Écrivez à qui il s'adresse, ce qu'il doit faire et comment le tester." }
+    - { label: "Guider un agent", say: "Donnez à votre agent un document clair au lieu d'un souhait." }
+    - { label: "Fusionner deux versions", say: "Comparez deux versions champ par champ, et réglez les conflits." }
+  close: "L'agent propose, une personne décide. Ça vaut pour les logiciels, et pour les garnitures de pizza."
+  image: images/sign-in.webp
+  image_alt: "Page de connexion de SDD Studio avec un résumé de la démarche"
+  number: { value: "14", unit: "modules d'entrevue" }

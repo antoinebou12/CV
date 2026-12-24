@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script cb46957f3fd3e3b9
+
+00:00:00.500 --> 00:00:03.391
+One trading rule, replayed on hundreds of stocks
+
+00:00:04.661 --> 00:00:08.761
+A trading rule that looks brilliant on one stock may simply have been lucky.
+
+00:00:09.081 --> 00:00:15.510
+BatchBacktesting, a set of notebooks from the AlgoÉTS club, replays the same rule across the S&P 500.
+
+00:00:16.780 --> 00:00:21.111
+It starts from a list of symbols, then downloads the daily price history of each one.
+
+00:00:21.431 --> 00:00:27.734
+The backtests run in parallel, and every result lands in a CSV file, with a chart if you want one.
+
+00:00:29.004 --> 00:00:33.541
+Run one strategy across the index and rank the simulated returns.
+
+00:00:33.861 --> 00:00:37.253
+Pick a single stock and run all twenty-three strategies on it.
+
+00:00:37.573 --> 00:00:41.208
+Put the top results beside plain buy and hold over the same period.
+
+00:00:42.478 --> 00:00:49.735
+Every number here is a backtest, computed on the past with fixed assumptions. The rows that lose money deserve a look as well.

@@ -1,40 +1,60 @@
 {
-  "title": "What you're listening to, as an image",
+  "title": "The picture that's never the same twice",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imagine a GitHub profile that shows the song you're playing right now, with matching colors."
+      "text": "A GitHub profile can't run any code. So why are there little equalizer bars dancing on Antoine's?"
     },
     {
       "speaker": "B",
-      "text": "That's novatorem, and Antoine maintains a fork of it. It builds a music status widget as an SVG image you can embed in a README."
+      "text": "Is it a video?"
     },
     {
       "speaker": "A",
-      "text": "Where does the music data come from?"
+      "text": "It's an image. The profile asks a server for a picture, and nothing says the server has to send the same picture every time. This one checks what he's listening to and draws a fresh card, with the album cover, the title, the artist and the bars."
     },
     {
       "speaker": "B",
-      "text": "Spotify or Last.fm. Each has its own module, and a small Flask app picks one and handles the rendering."
+      "text": "And the movement?"
     },
     {
       "speaker": "A",
-      "text": "And the colors?"
+      "text": "The image is written as text: shapes, letters and a bit of style. Each bar is a rectangle whose animation starts at a slightly different moment, so the row looks alive. Even the colours are taken from the album cover."
     },
     {
       "speaker": "B",
-      "text": "The album artwork does double duty. It's shown in the widget, and its colors are used to style the SVG, so the card matches the cover."
+      "text": "Did he come up with that?"
     },
     {
       "speaker": "A",
-      "text": "So it updates as you listen."
+      "text": "No, this is a fork of novatorem, written mainly by Andrew Novac with other contributors. The card and the music connections are their work. Antoine added what keeps his own copy running."
     },
     {
       "speaker": "B",
-      "text": "Yes, it's a live listening status. It's mostly Python with Jinja templates, and the upstream author is credited. The page has more."
+      "text": "What would stop it?"
+    },
+    {
+      "speaker": "A",
+      "text": "Spotify gives the server a long-lived key, so it can check your music without you signing in again. According to the project's notes, that key now ends after six months. So one day, the sign-in is refused."
+    },
+    {
+      "speaker": "B",
+      "text": "And the card breaks."
+    },
+    {
+      "speaker": "A",
+      "text": "Before, you'd get a broken image. Now, if Last F M is set up, the card switches to it while the key is renewed. If not, it tells you what's wrong."
+    },
+    {
+      "speaker": "B",
+      "text": "A backup singer."
+    },
+    {
+      "speaker": "A",
+      "text": "Pretty much. One thing before you copy the idea: the card is public. Anyone with the address sees what you're playing, guilty pleasures included."
     }
   ],
-  "audio_hash": "890f8692e8572f4d",
-  "duration_seconds": 45,
-  "source_hash": "723084e31a233527"
+  "audio_hash": "3757a99ceafb301b",
+  "duration_seconds": 94,
+  "source_hash": "19746a39edd1d281"
 }

@@ -1,67 +1,68 @@
 {
-  "title": "BatchBacktesting: one strategy, many instruments",
+  "title": "Seven losses, three wins",
   "lines": [
     {
       "speaker": "A",
-      "text": "Say you have a trading idea and you want to know how it behaves on a dozen different instruments, not just the first one you tried. Doing that by hand is tedious. BatchBacktesting turns it into a single repeatable run."
+      "text": "Ten trades. Seven lose, three win. Would you keep that rule?"
     },
     {
       "speaker": "B",
-      "text": "Repeatable how? What's the recipe?"
+      "text": "Seven losses out of ten? I'd delete the file."
     },
     {
       "speaker": "A",
-      "text": "Four steps. Choose your instruments, fetch and clean their prices, run a strategy on each, and save results you can compare. It's an AlgoÉTS repository, written in Python, and it keeps every step visible instead of hiding it behind a dashboard."
+      "text": "Not so fast. Say each loss costs ten points and each win brings twenty-five. You lose seventy, you gain seventy-five."
     },
     {
       "speaker": "B",
-      "text": "So where does the work happen?"
+      "text": "So I'm ahead. Barely."
     },
     {
       "speaker": "A",
-      "text": "In a runner. For each instrument it picks a price adapter, stock or crypto, cleans the observations, and builds a backtest. The instruments run in parallel through a pool of workers, four by default."
+      "text": "Then take off the fees, and only one point is left. That's why you replay a rule on past prices before believing in it. It's called a backtest, and one stock isn't enough, because any rule looks clever on some chart."
     },
     {
       "speaker": "B",
-      "text": "And every run uses the same assumptions?"
+      "text": "So you test it on many."
     },
     {
       "speaker": "A",
-      "text": "That's the point. The defaults are one hundred thousand in starting cash and a commission of two tenths of a percent. Each result is tagged with the instrument and the strategy name, so comparisons stay fair."
+      "text": "That's BatchBacktesting, from AlgoETS, the student trading club at ÉTS that Antoine led. It runs the same rule on hundreds of stocks and cryptocurrencies and puts the results in one table."
     },
     {
       "speaker": "B",
-      "text": "What does a strategy look like?"
+      "text": "What if one of them has bad data?"
     },
     {
       "speaker": "A",
-      "text": "The default one is a moving average crossover. It tracks a fast average over twenty periods and a slow one over eighty. When the fast one crosses above the slow one, it closes any position and buys, with a stop ten percent below and a target twenty-five percent above. The mirror image sells short."
+      "text": "Each one is handled alone. If one fails, the program notes it and moves on. And they all start with the same cash and the same commission, so the rows can be compared."
     },
     {
       "speaker": "B",
-      "text": "Only one strategy, then?"
+      "text": "Which column do I look at first?"
     },
     {
       "speaker": "A",
-      "text": "No, the strategy file defines twenty-three, built on indicators like RSI, Bollinger Bands and MACD. Most follow the same pattern, so swapping one for another is easy."
+      "text": "Buy and hold. That's what you'd have earned by simply keeping the stock. If the rule gains a little while the stock gains a lot, the rule didn't help."
     },
     {
       "speaker": "B",
-      "text": "What do you get at the end?"
+      "text": "That's humbling. And if one rule wins everywhere?"
     },
     {
       "speaker": "A",
-      "text": "A CSV per instrument, an aggregate CSV per strategy, and optionally an HTML chart. There are helpers to rank the instruments, and a published example chart for Apple covering five years, from April 2018 to April 2023."
+      "text": "Stay suspicious. The list holds today's companies, so the ones that dropped out are missing, and that flatters the results. Try enough rules and you'll also find a lucky one."
     },
     {
       "speaker": "B",
-      "text": "And if someone is new to all this?"
+      "text": "So it won't tell me what to buy."
     },
     {
       "speaker": "A",
-      "text": "There's a set of beginner notebooks called Workshop1 that leads right into this runner. The written page has the flow diagram and the details of the crossover maths."
+      "text": "No. It's a study tool, not investment advice. It's for people learning to test an idea before they believe it."
     }
   ],
-  "audio_hash": "20a4ee3912ea7f54",
-  "duration_seconds": 125
+  "audio_hash": "712d9cedb6a55caf",
+  "duration_seconds": 95,
+  "source_hash": "576b294beee5bfe8"
 }

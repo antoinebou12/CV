@@ -1,0 +1,18 @@
+start
+:Write the new configuration
+beside the live one;
+if (Valid in the same Caddy build?) then (no)
+  :Stop. The old one
+never left;
+  stop
+else (yes)
+endif
+:Swap the files and reload;
+if (Does a page that matters
+answer correctly?) then (no)
+  :Restore the backup;
+  stop
+else (yes)
+endif
+:Keep the new configuration;
+stop

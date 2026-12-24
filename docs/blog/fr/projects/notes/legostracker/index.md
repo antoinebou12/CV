@@ -1,41 +1,159 @@
-# LegosTracker : catalogue LEGO et historique des prix des ensembles
+# LegosTracker : suivre le prix des ensembles LEGO dans le temps
 
-> LegosTracker réunit les exports du catalogue Rebrickable, un collecteur Playwright des prix BrickEconomy et des carnets qui modélisent la valeur des sets LEGO.
+> Un collecteur, un export de catalogue et des carnets qui suivent le prix des ensembles LEGO au fil des ans, pour collectionneurs et curieux.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/legostracker/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/legostracker/index.md
 - Publié: 2026-11-05
-- Mis à jour: 2026-11-05
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/AlgoETS/LegosTracker
-- Révision inspectée: c24d7e7693e838f9fd3888dd566926e7dea1fd7d
+- Créé: 2024-02-27. Dernière activité: 2026-11-26
+- Commits : 15. Étoiles : 1. Licence : MIT
+- Langages : Jupyter Notebook 99%, Python 1%
 
 
-## Cas d’utilisation
 
-Carnets et collecteur Playwright pour étudier les ensembles LEGO avec Rebrickable et l’historique de prix BrickEconomy.
+## Pourquoi ce projet
 
-- **Collecter les prix des sets** (Collectionneur LEGO, Site BrickEconomy): brickeconomy.py lit set_list.txt, ouvre chaque set sur BrickEconomy avec Playwright Chromium, écrit <set>_history.csv et <set>_new.csv à partir des graphiques et ajoute détails et prix à lego_sets.csv.
-- **Explorer le catalogue LEGO** (Collectionneur LEGO, Exports Rebrickable): general.ipynb charge les tables CSV Rebrickable de datasets/ (couleurs, inventaires, pièces, sets, thèmes) et trace des décomptes, par exemple couleurs transparentes ou opaques.
-- **Modéliser le prix d’un set** (Collectionneur LEGO): analyse.ipynb nettoie data/001-1_history.csv, ajuste des régressions linéaire et gradient boosting sur les dates, projette jusqu’en 2030, lance un Monte Carlo sur les rendements et trace les bandes de prix de data/001-1_new.csv.
-- **Comparer les prix collectés** (Collectionneur LEGO): analyse.ipynb charge data/lego_sets.csv, retire les symboles monétaires et donne le prix Quick Buy le plus bas et le plus haut ainsi que la moyenne de Pricing.
-- **Mettre à jour sa collection** (Collectionneur LEGO, Site BrickEconomy): price.ipynb lit mycollection.csv, cherche chaque set sur BrickEconomy avec requests et BeautifulSoup pour le prix de détail et la valeur actuelle, puis écrit updated_mycollection.csv.
+Un ensemble LEGO quitte le magasin et garde un prix. Certains se revendent plus cher des années plus tard, d'autres moins. Pour le voir, il faut deux choses : la liste de ce qui existe, et le prix de chaque ensemble à différentes dates.
 
-### Scénario : Suivre le prix du set 001-1
+LegosTracker est un projet de données d'[AlgoÉTS](https://github.com/AlgoETS), le club étudiant de trading algorithmique de l'ÉTS, que j'ai dirigé. La liste vient des exports du catalogue Rebrickable, les prix du site BrickEconomy, et des carnets les explorent. Il vise les collectionneurs et ceux qui apprennent la science des données sur un sujet sympathique. L'article [Économie des boîtes LEGO avec science des données](https://antoineboucher.info/CV/blog/fr/posts/economics-lego-data-science/) raconte la démarche avec des graphiques. Rien ici ne dit ce que vaudra un ensemble.
 
-1. Installer playwright, pydantic et aiohttp puis lancer playwright install, comme dans brickeconomy.ipynb.
-2. Inscrire les numéros de sets, par exemple 001-1, dans set_list.txt, un par ligne.
-3. Lancer python brickeconomy.py ; une fenêtre Chromium visible cherche sur BrickEconomy et ouvre la page de chaque set.
-4. Déplacer 001-1_history.csv, 001-1_new.csv et lego_sets.csv dans data/, où analyse.ipynb les lit.
-5. Exécuter analyse.ipynb pour tracer l’historique, ajuster les régressions et simuler les prix futurs.
+![Tables de la base LEGO : ensembles, inventaires, pièces, couleurs, figurines et thèmes, reliées entre elles](https://antoineboucher.info/CV/blog/projects/notes/legostracker/images/schema.webp "Comment les tables de Rebrickable s'emboîtent.")
 
-## Langages (octets GitHub Linguist)
+## Suivre un prix : un petit exemple
 
-| Langage | % |
-| --- | ---: |
-| Jupyter Notebook | 98.94 |
-| Python | 1.06 |
+L'historique de l'ensemble 001-1, sorti en 1965, indique 67,50 dollars canadiens le 28 juin 2016 et 108,00 le 22 mars 2018.
+
+- La variation est de 108 / 67,5 = 1,60, soit 60 % de plus.
+- Ces dates sont séparées d'environ 1,73 an. Le taux annuel constant qui donne le même résultat vaut 1,60 à la puissance 1 / 1,73, environ 1,31, soit 31 % par an.
+- Le *rendement logarithmique* vaut ln(1,60), environ 0,47. On s'en sert souvent parce que ces rendements s'additionnent : deux étapes de suite, c'est leur somme.
+
+Deux points donnent un taux, pas une tendance. C'est pourquoi le projet garde tous les points qu'il trouve.
+
+## Ce qui marche aujourd'hui
+
+| Élément | Rôle | État |
+| --- | --- | --- |
+| `brickeconomy.py` | Enregistre l'historique de valeur et les panneaux de chaque ensemble | Dépend du HTML actuel du site |
+| `general.ipynb` | Trace des décomptes à partir des tables Rebrickable | Marche sur l'export enregistré |
+| `analyse.ipynb` | Nettoie les prix, ajuste des modèles, trace des bandes de prix | Modélise un seul ensemble, le 001-1 |
+| `price.ipynb` | Met à jour la valeur d'une collection personnelle | Ne lit que le premier tableau d'une page de recherche |
+
+Les données collectées couvrent neuf ensembles. Aucun fichier de dépendances : elles viennent des cellules `!pip install`. Je n'ai pas lancé le collecteur pour cette page ; je ne peux donc pas dire si le site a encore la même mise en page.
+
+## D'un numéro d'ensemble à un fichier CSV
+
+**Collecter un ensemble**
+
+```text
+actors: Vous | Collecteur | BrickEconomy | Fichiers CSV
+Vous -> Collecteur: Inscrivez les numéros dans `set_list.txt`
+Collecteur -> BrickEconomy: Cherche le numéro dans un navigateur visible
+BrickEconomy --> Collecteur: Une liste d'ensembles
+Collecteur -> BrickEconomy: Ouvre la page correspondante
+BrickEconomy --> Collecteur: Page avec les données du graphique
+Collecteur -> Collecteur: Extrait les lignes datées
+Collecteur -> Fichiers CSV: Écrit le fichier d'historique
+Collecteur -> Fichiers CSV: Ajoute les détails de l'ensemble
+Fichiers CSV --> Vous: Des données pour les carnets
+```
+
+## Comment c'est construit
+
+*Schéma : Les prix viennent d'un site, le catalogue d'un téléchargement. Les deux ne se rejoignent que dans les carnets.*
+
+`brickeconomy.ipynb` contient le même collecteur que le script, avec les commandes d'installation.
+
+## Lire les données derrière un graphique
+
+La page dessine son graphique de prix en JavaScript : les nombres se trouvent donc dans un script, sous la forme `data.addRows([...])`. Le collecteur lit ce texte plutôt que l'image.
+
+[brickeconomy.py](https://github.com/AlgoETS/LegosTracker/blob/c24d7e7693e838f9fd3888dd566926e7dea1fd7d/brickeconomy.py#L99-L123)
+
+```python
+pattern = r"data\.addRows\((\[.*?\]\));"
+matches = re.findall(pattern, desired_script_content, re.DOTALL)
+if matches:
+    history_data = matches[0].replace("\n", "").replace("null", "'null'")
+
+    history_entries = []
+    pattern_date = re.compile(r"new Date\((\d+), (\d+), (\d+)\), (\d+\.?\d*), '([^']*)', '([^']*)'(?:, '([^']*)')?(?:, '([^']*)')?")
+
+    for match in pattern_date.finditer(history_data):
+        year, month, day = map(int, match.groups()[:3])
+        month += 1
+        date = datetime(year, month, day)
+        value = match.group(4)
+        currency_value = match.group(5)
+        status = match.group(6) if match.group(6) else None
+        description = match.group(7) if match.group(7) else None
+        history_entries.append(
+            HistoryEntry(
+                date=date,
+                number=value,
+                tooltip=currency_value,
+                annotation=status,
+                annotationText=description,
+            )
+        )
+```
+
+- Lignes 1 : Repère le bloc de lignes qui alimente le graphique.
+- Lignes 2 : `DOTALL` permet à la recherche de franchir les sauts de ligne.
+- Lignes 4 : Retire les sauts de ligne et met `null` entre guillemets pour le motif suivant.
+- Lignes 7 : Une ligne : une date JavaScript, un nombre, deux textes et deux textes facultatifs.
+- Lignes 10-11 : JavaScript compte les mois à partir de 0. Sans le 1 ajouté, chaque prix tomberait un mois trop tôt.
+- Lignes 13-14 : Le nombre tracé et son étiquette, comme `C$67.50`.
+- Lignes 17-25 : Chaque ligne devient un `HistoryEntry`. Pydantic vérifie les types : un texte qui n'est pas un nombre lève une erreur.
+
+Si la page a un second bloc, le collecteur l'enregistre aussi, avec quatre courbes de prix. Les carnets les nomment le plus bas, moyen, au-dessus de la moyenne et le plus haut.
+
+## Ce que les carnets en font
+
+`analyse.ipynb` tire trois sortes de courbes de l'historique de l'ensemble 001-1 :
+
+- Une **régression linéaire** fait passer une droite par les points, puis la prolonge jusqu'en 2030.
+- Un modèle de **gradient boosting** additionne de nombreux petits arbres de décision. Il colle au passé, mais au-delà de la dernière date un arbre ne peut que répéter une valeur déjà vue.
+- Une simulation **Monte Carlo** tire des pas futurs au hasard selon la moyenne et la dispersion des rendements passés. Ici, cinq trajectoires sur trois jours.
+
+Ce sont des exercices sur le comportement de chaque méthode, pas des prévisions. Un seul ensemble et quelques dizaines de points ne permettent pas davantage. Deux détails à connaître : le carnet renomme les valeurs en `C$` « USD Value » sans les convertir, et il traite des points irrégulièrement espacés comme des pas quotidiens.
+
+## Le lancer
+
+Ces étapes viennent du dépôt. Je ne les ai pas relancées pour cette page.
+
+```bash
+pip install playwright pydantic aiohttp pandas matplotlib seaborn scikit-learn
+playwright install
+python brickeconomy.py
+```
+
+Le script écrit ses CSV dans le dossier courant, mais les carnets les lisent dans `data/` : déplacez-les d'abord. Ouvrez ensuite `jupyter notebook`. `price.ipynb` demande aussi `requests` et `beautifulsoup4`.
+
+## Les accès nécessaires
+
+| Il utilise | Pour | À surveiller |
+| --- | --- | --- |
+| Le réseau vers BrickEconomy | Les prix | Lisez les conditions du site et limitez les requêtes |
+| Une fenêtre Chromium visible | Le collecteur | Tel quel, il ne tourne pas sur un serveur sans écran |
+| Des fichiers CSV locaux | Données et résultats | `lego_sets.csv` est vidé à chaque démarrage |
+| `mycollection.csv` | Vos ensembles et prix d'achat | C'est personnel. Gardez votre copie hors d'un dépôt public |
+
+Aucun compte ni clé n'est nécessaire.
+
+## Limites et leçons
+
+Un collecteur est lié aux sélecteurs de la page : quand une recherche ne renvoie aucun lien, le script s'arrête sur une erreur. Les fichiers du catalogue sont un instantané daté, et aucun script ne les met à jour.
+
+## Où regarder dans le code
+
+- [`analyse.ipynb`](https://github.com/AlgoETS/LegosTracker/blob/main/analyse.ipynb) : nettoyage, modèles et bandes de prix.
+- [`general.ipynb`](https://github.com/AlgoETS/LegosTracker/blob/main/general.ipynb) : les tables du catalogue.
+- [`price.ipynb`](https://github.com/AlgoETS/LegosTracker/blob/main/price.ipynb) : la mise à jour de la collection.
+- [Exploring the data of LEGO history](https://github.com/hevalhazalkurt/exploring_the_data_of_LEGO_history), cité dans le README.
 
 

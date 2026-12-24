@@ -1,0 +1,158 @@
+---
+title: "Spec-Driven-Helper : écrire la conception avant le code"
+date: 2026-12-23T12:00:00-04:00
+lastmod: 2026-12-23
+description: "SDD Studio est un espace auto-hébergé pour rédiger des documents de conception, où l'IA et les agents proposent et les personnes approuvent."
+translationKey: repository-note-spec-driven-helper
+repository_note: "Spec-Driven-Helper"
+docs: true
+mermaid: true
+aliases:
+  - /projects/spec-driven-helper/
+---
+
+## Pourquoi ce projet
+
+Un agent de code construit ce qu'on lui dit. Si la consigne est une idée de deux lignes, il comble les vides par des suppositions. Un document de conception logicielle (SDD, pour « software design document ») écrit d'abord les réponses : qui utilise le système, ce qu'il doit faire, quelles décisions ont été prises et comment les tester.
+
+En écrire un à partir d'une page blanche est difficile. L'application de ce dépôt, SDD Studio, en fait une entrevue guidée de 14 modules, en anglais ou en français, comme la liste d'un inspecteur en bâtiment qui change selon le type d'immeuble. Le résultat se remet à une équipe et à ses agents.
+
+![Page de connexion de SDD Studio, avec un résumé de la démarche à gauche](images/sign-in.webp "La porte d'entrée.")
+
+## Qui fait quoi
+
+{{< diagram "usecases" "Trois rôles. Il y a cinq rôles de compte en tout : Owner, Admin, Editor, Reviewer et Viewer." >}}
+
+## Ce qu'il fait
+
+| Domaine | En pratique |
+| --- | --- |
+| Entrevue | Les questions s'adaptent au type de projet et aux technologies choisies |
+| Traçabilité | Exigences, cas d'utilisation, décisions et tests sont reliés (`REQ-001`, `UC-001`, ...) |
+| Aide de l'IA | OpenAI, Anthropic, NVIDIA NIM, Claude Agent ou Ollama local proposent des changements |
+| Versions de référence | Des instantanés figés d'une spécification révisée |
+| Livraison | Exportations, tableau de mise en œuvre, publication Git par demandes de fusion |
+| Agents | Un serveur MCP avec des outils pour lire, proposer et déplacer des cartes |
+
+## L'agent propose, une personne décide
+
+{{< sequence title="Un changement proposé par un agent de code" >}}
+actors: Agent | SDD Studio | Base de données | Révision
+Agent -> SDD Studio: Se connecte avec un jeton de projet
+Agent -> SDD Studio: `get_section`
+SDD Studio --> Agent: Texte et version actuels
+Agent -> SDD Studio: `propose_change`
+SDD Studio -> Base de données: Garde une proposition en attente
+SDD Studio --> Agent: Proposition enregistrée
+Révision -> SDD Studio: Ouvre la proposition
+SDD Studio --> Révision: Changements et conflits
+Révision -> SDD Studio: Accepte
+SDD Studio -> Base de données: Fusionne dans une nouvelle version
+{{< /sequence >}}
+
+C'est la règle principale du projet. Les spécifications ne changent que par des écritures qui vérifient la version, et les importations, l'IA et les agents produisent des propositions.
+
+## Comment c'est construit
+
+{{< diagram "architecture" "L'API est la partie qui modifie les spécifications ; le travailleur exécute les longues tâches d'IA." >}}
+
+Les règles du domaine sont dans `packages/shared` et ne font aucune entrée ni sortie : le navigateur et le serveur exécutent le même code. Deux autres services facultatifs tournent à part : un exécuteur d'agent pour les sessions Claude Agent dans un espace jetable, et un générateur de PDF sans accès réseau pendant le rendu.
+
+## Fusionner les changements de deux personnes
+
+Supposons qu'un fichier dans Git a été modifié pendant que quelqu'un d'autre modifiait la même spécification dans le navigateur. Une fusion à trois voies compare les deux avec la version de départ, champ par champ.
+
+{{< walk lang="typescript" file="packages/shared/src/domain.ts" url="https://github.com/antoinebou12/Spec-Driven-Helper/blob/abff462a7926e0ead1ddaa83ba40bdd62ade030d/packages/shared/src/domain.ts#L574-L600" >}}
+const all = new Set([...b.keys(), ...l.keys(), ...r.keys()]);
+for (const path of all) {
+  const [bv, lv, rv] = [b.get(path), l.get(path), r.get(path)].map((v) => comparable(path, v));
+  if (rv === bv || rv === lv) continue; // remote unchanged, or both made the same change
+  if (lv !== bv) {
+    conflicts.push({ path, base: b.get(path), current: l.get(path), yours: r.get(path) });
+    continue;
+  }
+  const value = structuredClone(r.get(path));
+  const parts = path.split('.');
+  if (parts[0] === 'sections') {
+    const s = sectionPatch(parts[1]);
+    if (parts[2] === 'answers') {
+      // Removing an answer is not representable as a merge patch; keep local (conservative).
+      if (value !== undefined) (s.answers ??= {})[parts.slice(3).join('.')] = value as any;
+    } else (s as any)[parts[2]] = value;
+  } else if (parts[0] === 'items') {
+    if (value === undefined) (patch.removeItems ??= []).push(parts.slice(1).join('.'));
+    else (patch.items ??= []).push(value as Item);
+  } else if (parts[0] === 'links') {
+    if (value === undefined) (patch.removeLinks ??= []).push(parts.slice(1).join('.'));
+    else (patch.links ??= []).push(value as Link);
+  } else if (parts[0] === 'customQuestions') {
+    if (value === undefined) (patch.removeCustomQuestions ??= []).push(parts.slice(1).join('.'));
+    else (patch.customQuestions ??= []).push(value as any);
+  } else (patch as any)[path] = value;
+}
+===
+1 | Chaque champ présent dans l'une des trois versions.
+3-4 | Si le côté entrant ne l'a pas changé, ou si les deux ont fait le même changement, rien à faire.
+5-8 | Les deux l'ont changé différemment : on garde la valeur locale et on signale un conflit.
+9-11 | Sinon, on prend la valeur entrante.
+12-16 | Les réponses sont fusionnées une à une ; une réponse retirée reste, par prudence.
+17-26 | Les listes d'éléments, de liens et de questions notent ajouts et retraits à part.
+{{< /walk >}}
+
+## Surveiller le budget d'IA
+
+Avant de mettre une tâche d'IA en file, le serveur vérifie les règles.
+
+{{< walk lang="typescript" file="apps/api/src/ai.ts" url="https://github.com/antoinebou12/Spec-Driven-Helper/blob/abff462a7926e0ead1ddaa83ba40bdd62ade030d/apps/api/src/ai.ts#L58-L71" >}}
+await requireFeature('ai');
+if (b.provider === 'claude-agent') await requireFeature('agentRunner');
+if (p.spec.localOnly && b.provider !== 'ollama') throw new HttpError(403, 'This project permits local Ollama only');
+const since = new Date(Date.now() - 86400000).toISOString();
+// Conversation turns (kind "chat") count toward the token budget only.
+const used = await db.collection('jobs').countDocuments({ projectId: p.id, createdAt: { $gte: since }, kind: { $ne: 'chat' } });
+if (used >= p.aiRunLimit) throw new HttpError(429, 'Daily project AI run limit reached');
+const usage = await projectUsage(p.id);
+if (usage.tokens >= p.aiTokenBudget) throw new HttpError(429, 'Monthly project AI token budget reached');
+try {
+  await checkCapabilities(b.provider, b.model, p.spec);
+} catch (error) {
+  throw new HttpError(error instanceof ProviderError ? 503 : 500, (error as Error).message);
+}
+===
+1-2 | Les fonctions d'IA doivent être activées.
+3 | Un projet marqué local seulement accepte Ollama et rien d'autre.
+4-7 | Une limite quotidienne de tâches.
+8-9 | Un budget mensuel de jetons.
+10-14 | Le modèle doit pouvoir faire le travail ; sinon, la raison est retournée.
+{{< /walk >}}
+
+## Le lancer
+
+Ces commandes viennent du README ; je ne les ai pas lancées.
+
+```bash
+git clone https://github.com/antoinebou12/Spec-Driven-Helper.git
+cd Spec-Driven-Helper
+cp .env.example .env
+docker compose up -d --build
+```
+
+Avant la dernière commande, définissez `ENCRYPTION_KEY` (64 caractères hexadécimaux), `BOOTSTRAP_EMAIL` et `BOOTSTRAP_PASSWORD` (12 caractères ou plus) dans `.env`. L'application répond sur `http://localhost:3001`. Ajoutez `--profile ollama` pour faire tourner les modèles dans un conteneur. Pour le développement, il faut Node.js 24 et pnpm : `corepack enable && pnpm install`, puis `pnpm dev`.
+
+## Les accès nécessaires et les précautions
+
+| Accès | Détail |
+| --- | --- |
+| Base de données | PostgreSQL 17 avec pgvector, démarrée par Compose |
+| Ports | 3001 pour l'application, 5433 pour la base, limités à la machine locale |
+| Connexion | Un premier compte Owner, ou OpenID Connect et Google |
+| Clés facultatives | Fournisseurs d'IA, hébergeurs Git et outils comme Jira ou Notion |
+| Secrets | Chiffrés avec votre `ENCRYPTION_KEY` : sauvegardez-la avec la base |
+
+Le mot de passe d'exemple de la base dans Compose sert à l'usage local ; changez-le partout ailleurs. Les fournisseurs d'IA infonuagiques reçoivent les parties de la spécification qu'on leur envoie. Un projet local seulement les bloque, ainsi que le rendu externe des diagrammes.
+
+## Limites
+
+- Le projet en est à la version 0.1.0 ; je ne l'ai pas lancé.
+- Une fusion ne supprime jamais une réponse : les retraits demandent un coup d'œil.
+- Les petits modèles locaux reçoivent un contexte réduit et peuvent être lents sur un processeur.

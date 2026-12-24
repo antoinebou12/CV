@@ -1,67 +1,66 @@
-# GraphQuon 2025 — Université de Toronto
+# Deux ans de GraphQuon, du site web au podium
 
-> Présentation Where to Wear? à l’atelier pré-SIGGRAPH Québec–Ontario à Toronto — usure frictionnelle, textures et diapositives GraphQuon 2025.
+> J'ai aidé à accueillir GraphQuon 2024 à l'ÉTS et refait son site web, puis présenté Where to Wear? à Toronto en 2025. Diapositives incluses.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/posts/graphquon-2025-university-of-toronto/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/index.md
 - Publié: 2025-11-15
-- Mis à jour: 2026-05-22
-- Tags: Conférences, GraphQuon, Université De Toronto, SIGGRAPH, Infographie, Friction, ÉTS
-- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)![Badge GraphQuon 2025 — Antoine Boucher, École de technologie supérieure, skyline de Toronto](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/graphquon-name-badge.png)
+- Mis à jour: 2026-12-24
+- Tags: Conférences, GraphQuon, Infographie, ÉTS
+- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-**GraphQuon** est l’atelier annuel Québec–Ontario pré-SIGGRAPH. L’édition **2025** s’est tenue les **15 et 16 novembre 2025** à l’**Université de Toronto** ([page de la série](https://www.dgp.toronto.edu/graphquon/)). J’y ai **présenté** avec **Sheldon Andrews** (ÉTS) : **Where to Wear?** — comment le contact frictionnel écrit l’histoire d’une surface, et comment en faire un retour utile en infographie et en génie.
 
-## Ce que j’ai présenté
 
-Titre : **Where to Wear?** (sous-titre sur la première diapo : *Every surface has a biography written by frictional contact*).
+GraphQuon est un atelier où les laboratoires d'infographie du Québec et de l'Ontario se montrent des travaux en cours avant la date limite de SIGGRAPH. En novembre 2024, j'étais du côté des hôtes à Montréal et je m'occupais du site web. Un an plus tard, je présentais à Toronto.
 
-L’idée est simple à dire et exigeante à simuler : le **temps**, le **contact** et la **dissipation d’énergie** modifient l’apparence et le comportement d’une surface — des traces d’usure dans des salles de bain d’école d’ingénierie aux rayures sur outils, matériaux de jeu et préhenseurs robotiques. Les diapos vont de la motivation à la mécanique (usure d’Archard, lois énergétiques), puis à un **pipeline orienté rendu** (masque de contact, volumes orthographiques, champs de vitesse et de traction tangentiels, intégration en texture), et à des pistes de validation (**capture GelSight**, interpolation d’atlas de matériaux).
+## Montréal, 2024 : accueillir, un horaire à la fois
 
-![Diapo d’ouverture — Where to Wear? Antoine Boucher et Sheldon Andrews, ÉTS](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/slide-01.png)
+L'édition 2024 a eu lieu les 9 et 10 novembre à l'ÉTS. Ma part du travail était le site de l'événement, hébergé sur GitHub Pages. Je l'ai réécrit en composants web, j'ai déplacé tout le programme dans un seul fichier JSON pour qu'un changement de dernière minute touche des données plutôt que du balisage, et je lui ai donné un arrière-plan 3D, de circonstance pour un public d'infographie.
 
-### Pipeline (en un coup d’œil)
+JSON est un format de texte simple pour les listes de faits. Une ligne du programme ressemble à ceci dans [le fichier](https://github.com/GRAPHQUON/graphquon.github.io/blob/main/2024/schedule.json) :
 
-Pipeline d’usure ([source Mermaid](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/wear-pipeline-flow.mmd)) :
+```json
+{ "time": "09:00 - 09:20", "name": "Opening" }
+```
 
-![Pipeline de simulation d’usure — contact, vitesse, traction, texture, atlas](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/wear-pipeline-flow.svg)
+La page lit le fichier et en tire l'horaire affiché. Si l'ouverture est décalée de dix minutes, quelqu'un change l'heure entre les guillemets. Personne n'a à chercher le bon endroit dans la mise en page, ni à risquer de la briser la veille.
 
-![Diapo pipeline — des entrées de contact à l’usure en texture](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/slide-15.png)
+Cinq de mes demandes de fusion ont été acceptées dans [le dépôt du site](https://github.com/GRAPHQUON/graphquon.github.io/pulls?q=is%3Apr+author%3Aantoinebou12+is%3Amerged). Leurs dates racontent la vie de n'importe quel site d'événement : la réécriture en octobre, le nouvel horaire le 2 novembre, les commanditaires le 5, puis une petite correction pour les téléphones la veille de l'ouverture. La dernière, le 19, a ajouté les prix à l'horaire. Le [site de 2024](https://graphquon.github.io/2024/) est toujours en ligne.
 
-![Diapo exemple](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/slide-22.png)
+![L'auditorium de l'ÉTS entre deux séances : plancher orange, rangées de chaises blanches, scène et lutrin éclairé](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/ets-auditorium-2024.webp "L'auditorium de l'ÉTS pendant GraphQuon 2024.")
 
-### Pourquoi GraphQuon
+Entre deux séances, j'ai discuté avec Masha Shugrina, de NVIDIA, l'une des deux conférencières invitées, de [Diffusion Texture Painting](https://research.nvidia.com/labs/toronto-ai/DiffusionTexturePainting/) : un pinceau qui peint sur un objet 3D avec un modèle de diffusion et fond un matériau dans le suivant. Ma propre recherche portait sur la façon dont une texture devrait changer avec le temps, alors la conversation tombait bien.
 
-GraphQuon, c’est l’endroit où les **labos d’infographie du Québec et de l’Ontario** partagent leurs travaux avant la saison SIGGRAPH — exposés courts, affiches et retours francs de gens qui construisent simulateurs et moteurs de rendu. Après avoir contribué au site **[GraphQuon 2024](https://antoineboucher.info/CV/blog/fr/posts/graphquon-2024-ets/)** à l’ÉTS, présenter à Toronto en 2025, c’était la même communauté, de l’autre côté du trajet.
+## Toronto, 2025 : Where to Wear?
 
-Ce fil de recherche rejoint mon travail à l’**ÉTS** sur la **fabrication et validation de surfaces 3D avec frottement** ([description du projet](https://www.etsmtl.ca/recherche/etudes-superieures-et-recherche/projets-de-recherche-pour-etudiants/3d-fabrication-and-validation-of-frictional-su-1)).
+L'édition suivante se tenait à l'[Université de Toronto](https://www.dgp.toronto.edu/graphquon/) les 15 et 16 novembre 2025. J'y ai présenté *Where to Wear?*, préparé avec mon directeur de recherche, Sheldon Andrews.
 
-## Diapositives et téléchargements
+![Diapositive titre : Where to Wear?, Antoine Boucher, Sheldon Andrews, ÉTS, à côté d'un gros plan de surface rayée](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/where-to-wear-title.webp "La première diapositive.")
 
-| Format | Fichier | Notes |
-|--------|---------|--------|
-| **PowerPoint** | [graphquon-final.pptx](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/graphquon-final.pptx) | Présentation éditable d’origine (~116 Mo). Téléchargement ci-dessous. |
+J'ai commencé par des objets qu'on a chez soi. Les rayures d'un bol à mélanger tournent en rond. Celles d'un plat à lasagne suivent des lignes. La deuxième diapositive le dit en une phrase : chaque surface a une biographie écrite par le frottement.
 
-**PowerPoint (.pptx)** — présentation complète avec actifs embarqués :
+![L'intérieur d'un bol à mélanger pâle couvert de fines rayures circulaires](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/mixing-bowl-scratches.jpg "Le bol à mélanger des diapositives. Ses rayures suivent le mouvement du brassage.")
 
-## Toronto, novembre 2025
+Venait ensuite la question pour une salle d'infographistes : une simulation peut-elle écrire cette biographie toute seule, pendant qu'elle tourne? La présentation suit les étapes. Quand deux corps se touchent, on compare leur dureté, et seul le plus mou s'use. On trouve la zone exacte du contact. On calcule à quelle vitesse elle glisse et à quel point la friction tire. On ajoute le résultat à la texture.
 
-Quelques photos du séjour — badge, architecture près du campus, et promenades en centre-ville entre les sessions.
+Une texture, ici, est l'image enroulée autour d'un objet 3D, comme du papier autour d'un cadeau. Écrire dedans change l'apparence de l'objet et laisse sa forme tranquille.
 
-![Centre-ville de Toronto la nuit — Tour CN et immeuble Bell Media](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/toronto-cn-tower-night.png)
+*Schéma : On se pose les mêmes questions pour chacun des deux corps, pendant que la simulation tourne.*
 
-![Sharp Centre for Design (OCAD) la nuit — bâtiment « table » sur pilotis colorés](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/ocad-sharp-centre-night.png)
+Le bol et le plat suivent cette liste. Une cuillère glisse en rond, alors les marques sont courbes. Un couteau glisse tout droit, alors elles suivent des lignes. Les marques gardent la trace de l'endroit du contact et de son sens.
 
-![Place Yonge–Dundas la nuit — écrans publicitaires et trottoir mouillé](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/yonge-dundas-square-night.png)
+![Un cube gris avec des rayures sombres et orientées, concentrées au milieu de chaque face](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/worn-cube-render.webp "Un cube usé, tiré de la diapositive de conclusion.")
 
-![Murale musique — secteur Yonge Street](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/toronto-music-mural.png)
+## La question qui est revenue
 
-![Rencontre informelle avec d’autres participant·es](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/graphquon-social-gathering.png)
+GraphQuon existe pour les commentaires, et ceux que j'ai reçus portaient sur la preuve. Comment valider ce genre d'usure sur de vraies choses, des vêtements par exemple, au lieu de rester en simulation?
 
-![Bord de l’eau en Ontario — maisons reliées par une passerelle au crépuscule](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/ontario-waterfront-bridge.png)
+Les diapositives contenaient un début de réponse : un capteur GelSight, un banc qui frotte des échantillons contre un abrasif et un atlas d'états d'usure entre lesquels interpoler. Le sujet méritait plus de place et il l'a eue. Les échantillons mesurés sont une partie entière du [mémoire que j'ai soutenu l'été suivant](https://antoineboucher.info/CV/blog/fr/posts/thesis-wear-texture-space/).
 
-## Liens
+![Deux personnes en manteau d'hiver dans un stationnement du centre-ville de Toronto la nuit, avec la Tour CN éclairée en rouge](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/toronto-cn-tower-night.webp "Centre-ville de Toronto, novembre 2025.")
 
-- [GraphQuon 2025 — DGP, Université de Toronto](https://www.dgp.toronto.edu/graphquon/)
-- [GraphQuon 2024 à l’ÉTS (Montréal)](https://antoineboucher.info/CV/blog/fr/posts/graphquon-2024-ets/) · [graphquon.github.io](https://graphquon.github.io/)
-- [ÉTS — projet surfaces à frottement](https://www.etsmtl.ca/recherche/etudes-superieures-et-recherche/projets-de-recherche-pour-etudiants/3d-fabrication-and-validation-of-frictional-su-1)
+## Les diapositives
+
+La présentation compte 28 diapositives et garde ses vidéos d'origine, ce qui explique son poids.
+

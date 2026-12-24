@@ -1,139 +1,149 @@
-# another-install-script : Un menu d’installation pour le homelab
+# another-install-script : monter un serveur à partir d'un menu
 
-> another-install-script propose un menu shell pour choisir des opérations système et installer des conteneurs. Les menus et les définitions de services…
+> Un menu Bash qui installe outils de base, Docker et services auto-hébergés sur un serveur Linux personnel, pour ne plus refaire la même installation.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/another-install-script/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/another-install-script/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/another-install-script
-- Licence: GPL-3.0
-- Révision inspectée: 6e1e193260504106593f6b92bb799aacafdf0e2b
+- Créé: 2020-01-10. Dernière activité: 2026-12-09
+- Commits : 87. Étoiles : 3. Licence : GPL-3.0
+- Langages : Shell 94%, Dockerfile 3%, Python 3%
 
-## Résumé
 
-another-install-script propose un menu shell pour choisir des opérations système et installer des conteneurs. Les menus et les définitions de services sont séparés, ce qui évite de placer toutes les commandes dans setup.sh.
 
-**Pourquoi il existe:** Installateur shell interactif (TUI) automatisant le déploiement de conteneurs Docker et de configurations serveur.
+## Encore un serveur neuf
 
-**Cas d’usage:** Déploiement rapide de serveurs et d'environnements homelab en une commande.
+Le README raconte le début : je venais d'acheter un serveur virtuel pour héberger TeamSpeak et Minecraft, j'ai parcouru la communauté de l'auto-hébergement et trouvé bien des services que Docker peut installer. Chacun demandait ses propres commandes. Ce projet en fait des cases à cocher.
 
-## Cas d’utilisation
+On choisit dans une fenêtre texte qui fonctionne par SSH, et le script tape les commandes. Il convient à un utilisateur de Linux qui veut essayer des services vite sur une machine qu'il peut se permettre de réinstaller.
 
-Menu whiptail en Bash qui installe des outils de base et des services Docker Compose sur un serveur Ubuntu personnel.
+![Menu en mode texte dans un terminal : Installation, Add Extra, Uninstall, Help, Exit](https://antoineboucher.info/CV/blog/projects/notes/another-install-script/images/menu.webp "Le menu, qui se pilote avec les flèches.")
 
-- **Installer les outils de base** (Admin du serveur): L’entrée Installation de main_setup_menu (src/menu.sh) affiche une liste à cocher : paquets de base, Docker, Cockpit, LXDE, Ansible, Dokku, Vagrant, etc. ; src/install.sh exécute les choix.
-- **Déployer des conteneurs** (Admin du serveur, Moteur Docker): Add Container liste les dossiers de containers/ ; chaque <nom>.sh lance docker-compose up -d sur le docker-compose.yml voisin (par exemple containers/gogs/).
-- **Ouvrir les ports au pare-feu** (Admin du serveur, Pare-feu UFW): Après l’ajout de conteneurs, manage_firewall_ports_allow_list (src/firewall.sh) lit leurs ports dans config.yml et les autorise ; si system.firewall vaut yes, ufw refuse le reste du trafic entrant sauf SSH, 2222, HTTP et HTTPS.
-- **Retirer des conteneurs** (Admin du serveur, Moteur Docker): remove_container_menu affiche les conteneurs installés ; chaque fonction remove_docker_<nom> lance docker-compose down sur ce service.
-- **Tout désinstaller** (Admin du serveur, Moteur Docker, Pare-feu UFW): L’entrée Uninstall lance uninstall.sh, qui charge les modules de src/ pour défaire l’installation. L’entrée Backup appelle pour l’instant le même script ; les fonctions de src/backup.sh ne sont pas reliées au menu.
+![Liste de conteneurs à cocher dans un terminal, de cloud-torrent à komga](https://antoineboucher.info/CV/blog/projects/notes/another-install-script/images/containers.webp "On coche les services à installer.")
 
-### Scénario : Préparer un VPS avec quelques services auto-hébergés
+## Ce qu'il propose
 
-1. Cloner le dépôt et lancer sudo bash setup.sh ; main_setup_menu s’ouvre car bashmenu vaut yes dans config.yml.
-2. Choisir Installation et garder basic et docker cochés ; le choix de docker ouvre ensuite la liste des conteneurs.
-3. Cocher des services comme gogs et bookstack ; chaque script lance docker-compose up -d.
-4. Laisser l’étape pare-feu autoriser les ports listés dans config.yml et activer ufw.
-5. Plus tard, utiliser Remove Container pour arrêter un service avec docker-compose down.
+| Entrée du menu | Ce qui se passe |
+| --- | --- |
+| Installation | Paquets de base, Docker et Compose, et des options comme Cockpit, un bureau, Ansible, Dokku ou Vagrant |
+| Add Container | Une liste à cocher de services auto-hébergés |
+| Remove Container | Arrête et retire ceux qu'on choisit |
+| Uninstall, Backup | Les deux lancent `uninstall.sh` ; le code de sauvegarde n'est pas encore relié au menu |
 
-## Langages (octets GitHub Linguist)
+Il y a environ 80 dossiers de services : gestionnaire de mots de passe, serveurs Git, notes, lecteurs multimédias, surveillance, clavardage et plus. Le README présente le projet comme un travail en cours, testé seulement sur Ubuntu 18.04.
 
-| Langage | % |
-| --- | ---: |
-| Shell | 93.8 |
-| Dockerfile | 3.12 |
-| Python | 3.07 |
+## La première utilisation
 
-## Démarrage (commandes du dépôt, non exécutées ici)
+*Schéma : Le parcours de l'entrée Installation. Choisir Docker mène directement à la liste des services.*
 
-### README.md · How to install
+**Ajouter un service**
+
+```text
+actors: Vous | Menu | Dossier du service | Docker | Pare-feu
+Vous -> Menu: Coche un service
+Menu -> Dossier du service: Charge son script
+Menu -> Dossier du service: Appelle sa fonction de création
+Dossier du service -> Docker: `docker-compose up -d`
+Docker --> Vous: Conteneur en marche
+Menu -> Pare-feu: Autorise les ports de `config.yml`
+```
+
+## Un dossier par service
+
+*Schéma : Le menu ne sait rien d'aucun service en particulier. Tout ce qui est propre à un service vit dans son dossier.*
+
+Cette convention est l'idée centrale. Un nouveau service, c'est un dossier avec un fichier Compose et un court script qui définit `create_docker_name` et `remove_docker_name`. Le code principal les trouve par leur nom, comme on trouve un manteau à l'étiquette de son crochet.
+
+[src/containers.sh](https://github.com/antoinebou12/another-install-script/blob/6e1e193260504106593f6b92bb799aacafdf0e2b/src/containers.sh#L69-L84)
 
 ```bash
-git clone https://github.com/antoinebou13/another-install-script.git
+local FUNC_CREATE="create_docker_"
+exec_root touch /tmp/containers.txt
+containers=()
+mapfile -t containers <<<"$1"
+for container_name in "${containers[@]}"; do
+	echo "$container_name"
+	print_line
+	echo "$container_name" | exec_root  tee -a /tmp/containers.txt
+	source "$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)/../containers/$container_name/$container_name.sh"
+	"$FUNC_CREATE""$container_name"
+	print_line
+done
+
+[ -d /home/"$UDOCKER"/ ] && exec_root cp /tmp/containers.txt /home/"$UDOCKER"/config/containers.txt
+
+manage_firewall_ports_allow_list
+```
+
+- Lignes 1 : Toute fonction d'installation commence par ce préfixe.
+- Lignes 2-4 : Une liste dans `/tmp` retient les choix. Les réponses du menu arrivent un nom par ligne et deviennent un tableau.
+- Lignes 8 : Note le service.
+- Lignes 9 : Charge `containers/nom/nom.sh`, pour que ses fonctions existent.
+- Lignes 10 : Colle le préfixe au nom et exécute le résultat : `create_docker_sonarr`, par exemple.
+- Lignes 14-16 : Copie la liste dans le dossier de l'usager Docker, puis ouvre le pare-feu.
+
+## N'être root qu'au besoin
+
+Installer des paquets demande les droits d'administrateur. La plus grande partie du script les demande une commande à la fois.
+
+[src/utils.sh](https://github.com/antoinebou12/another-install-script/blob/6e1e193260504106593f6b92bb799aacafdf0e2b/src/utils.sh#L107-L121)
+
+```bash
+exec_root() {
+    local command="$*"
+    if [[ ! "$#" -eq 0 ]]; then
+        if [[ "$UID" -gt 0 ]]; then
+            echo "sudo $command"
+            sudo $command
+        else
+            echo "$command"
+            $command
+        fi
+        return 0
+    fi
+    return 1
+
+}
+```
+
+- Lignes 2 : Réunit tous les arguments en une ligne de commande.
+- Lignes 4 : `$UID` vaut 0 pour root.
+- Lignes 5-6 : Un usager normal reçoit `sudo`, et la commande est affichée d'abord : on voit ce qui s'exécute en root.
+- Lignes 11 : La fonction annonce un succès quoi qu'il arrive : une installation ratée n'arrête pas le script.
+
+## Installer
+
+```bash
+git clone https://github.com/antoinebou12/another-install-script.git
 cd another-install-script
 sudo bash setup.sh
 ```
 
-### README.md · Project Structure
+Ceci vient du README ; je ne l'ai pas exécuté. Lisez d'abord `config.yml` et les dossiers des services voulus. Pour défaire, lancez `sudo bash uninstall.sh`, puis vérifiez à la main.
 
-```bash
-+-- docs
-|   +-- vendor
-|       +-- ...
-|   +-- docs.md
-|   +-- generate_docs.md
-|   +-- ...
-+-- containers
-|   +-- $container_name
-|   |   |   +-- docker-compose.yml
-|   |   |   +-- $container_name.sh
-|   |   |   +-- ...
-+-- src
-```
+## Ce qu'il prend sur votre machine
 
-### README.md · How to run coverage and tests
+| Accès | Pourquoi | À savoir |
+| --- | --- | --- |
+| Root, par `sudo` | Paquets, usagers, pare-feu, fichiers dans `/usr/local/bin` | Considérez que le script est maître de la machine |
+| Un nouvel usager, `udocker` | Détient les fichiers des conteneurs | Il entre dans les groupes `docker` et `sudo`. À cause d'un bogue, son mot de passe devient son propre nom : changez-le tout de suite |
+| Téléchargements | Dépôt Docker, Compose 1.25.0, dry, ctop, emojify et autres | Certains sont envoyés directement à un interpréteur |
+| Socket Docker | Portainer et Statping, si choisis | Contrôler Docker, c'est contrôler l'hôte |
+| Conteneur privilégié | Le service qBittorrent avec RPV, si choisi | Presque les mêmes droits que l'hôte |
+| Ports ouverts | Chaque service ajouté | HTTP simple par défaut |
+| `ipinfo.io` | Trouver l'adresse publique à afficher | Un tiers apprend l'adresse de votre serveur |
 
-```bash
-cd tests
-bash test.sh
-```
+Une mise en garde sur le pare-feu. Docker écrit ses propres règles réseau : un port publié par un conteneur peut rester joignable même quand `ufw` semble le bloquer. De plus, le script ne configure `ufw` que s'il n'est pas déjà installé, alors qu'Ubuntu l'a d'habitude. Vérifiez les ports ouverts depuis une autre machine.
 
-### README.md · How to run coverage and tests
+## Ce qui risque de casser
 
-```bash
-cd tests
-bash coverage.sh
-```
+Le code vise une version d'Ubuntu maintenant ancienne. La branche Ubuntu de l'étape Docker pointe vers le dépôt Debian de Docker, et Compose 1.25.0 est dépassé depuis longtemps. Les fonctions de mandataire inverse ne font qu'afficher leur nom.
 
-### README.md · How to generate the documentation
-
-```bash
-git submodule update --init --recursive
-git pull --recurse-submodules
-git submodule update --remote
-cd docs/generator
-chmod +x generate_docs.sh
-bash generate_docs.sh ../docs.md
-```
-
-
-## Fonctions et composants
-
-- **Point d’entrée et menus** — setup.sh charge src/menu.sh et appelle main_setup_menu. Le script racine traite les arguments, tandis que le module chargé pilote la navigation. config.yml constitue le fichier de configuration placé à côté du lanceur.
-- **Définitions des services** — Le dossier containers contient les éléments d’installation propres aux services. Cette séparation facilite l’ajout de services, mais chaque installation modifie tout de même l’hôte ou son environnement Docker.
-
-## Architecture
-
-Composants et connexions vérifiés dans le dépôt.
-
-- setup.sh → src/menu.sh
-- src/menu.sh → Configuration et sélection
-- Configuration et sélection → Installation du conteneur
-
-```mermaid
-flowchart LR
-  n0["setup.sh"]
-  n1["src/menu.sh"]
-  n2["Configuration et sélection"]
-  n3["Installation du conteneur"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-```
-
-**Un parcours dans le code:** Partez de l’appel à main_setup_menu, puis inspectez le service choisi dans containers avant de l’exécuter. Le menu distribue les actions; le service choisi détermine les changements réels.
-
-## Limites et points à vérifier
-
-Le README présente le projet comme un travail en cours et mentionne une ancienne version d’Ubuntu. Ces notes ne prouvent pas sa compatibilité avec un serveur actuel.
-
-## Fichiers à lire
-
-- [setup.sh](https://github.com/antoinebou12/another-install-script/blob/master/setup.sh)
-- [src/menu.sh](https://github.com/antoinebou12/another-install-script/blob/master/src/menu.sh)
-- [config.yml](https://github.com/antoinebou12/another-install-script/blob/master/config.yml)
+La feuille de route du README mentionne Traefik avec un sous-domaine par conteneur, des mises à jour et sauvegardes automatiques, de meilleurs tests et une réécriture en Python. Le README désigne aussi [DasherControl](https://github.com/antoinebou12/DasherControl) comme successeur.
 
 

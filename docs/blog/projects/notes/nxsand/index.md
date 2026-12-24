@@ -1,131 +1,162 @@
-# nxsand: A GPU grid for falling sand
+# nxsand: a falling-sand toy that runs on the graphics chip
 
-> nxsand is a falling-sand simulation for Switch with a desktop development target. Materials live in an integer grid. Simulation passes update that grid,…
+> A falling-sand sandbox for Nintendo Switch homebrew and desktop: paint sand, water, fire and lava, and watch thousands of grains react.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/nxsand/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/nxsand/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/nxsand
-- Inspected revision: af70da331e9e74ce0d5bd0365e1447f42cfc97d0
+- Created: 2026-05-27. Last activity: 2026-06-21
+- Commits: 30. Stars: 0. License: -
+- Languages: C++ 80%, GLSL 10%, Python 4%, PowerShell 3%, Makefile 2%
 
-## Summary
 
-nxsand is a falling-sand simulation for Switch with a desktop development target. Materials live in an integer grid. Simulation passes update that grid, and a separate rendering path turns material identifiers into the displayed image.
 
-**Why it exists:** Cellular automaton sand physics simulation engine running on libnx with touch and controller input.
+## A sandbox made of numbers
 
-**Best fit:** Interactive physics simulations on handheld console touchscreens.
+Paint some sand and it piles up. Pour water on it and the water finds its level. Drop lava in the water and you get stone and smoke. Each pixel of the screen is one small grain that follows a few rules, and the interesting behaviour comes from thousands of grains following them at once.
 
-## Use cases
+nxsand is that toy for a Switch that runs homebrew, with a desktop build for faster development. You paint with the touchscreen or a Joy-Con, choose a material from a ring, and save up to three worlds.
 
-Falling-sand sandbox for Nintendo Switch homebrew, simulated on the GPU with OpenGL ES 3.0, with desktop builds.
+![NXSAND banner: the title in falling sand, water and lava](https://antoineboucher.info/CV/blog/projects/notes/nxsand/images/banner.webp "The project's banner.")
 
-- **Paint materials on the grid** (Player, GPU (OpenGL ES 3.0)): Touch, Joy-Con or mouse input becomes brush strokes (source/sim/brush_stroke.cpp) written into the grid by shaders/paint.frag; the X button opens the material ring (source/ui/material_wheel.cpp).
-- **Watch materials react** (Player, GPU (OpenGL ES 3.0)): A Margolus cellular automaton runs on ping-pong GL_R8UI textures in shaders/sim.frag or sim.comp, with reactions such as lava plus water giving stone in shaders/sim_common.glsl and the sim_rules_body.glsl it includes.
-- **Save and load worlds** (Player): source/save/save.cpp stores up to three slots as JSON with base64 grids in sdmc:/switch/nxsand/ (./nxsand_save/ on desktop); Y or F5 quick-saves.
-- **Tune performance settings** (Player, GPU (OpenGL ES 3.0)): settings.json and the Engine menu set sim resolution, substeps, active tiles, fragment or compute backend and the Battery Saver, Balanced or Quality presets.
-- **Import a Powder Toy stamp** (Homebrew developer): nx::importTptStampJson in source/save/tpt_stamp_import.cpp maps The Powder Toy element IDs to NXSand materials and scales the stamp into the grid.
-- **Build and test the NRO** (Homebrew developer): make builds build/NXSand.nro with devkitPro; make desktop and make test build the SDL2 desktop version and the CPU reference tests in tests/; CI does the same in .github/workflows/native-nro.yml.
+## Why the graphics chip does the work
 
-### Scenario: Build NXSand and play a first world
+A grid of even a few hundred cells on each side holds tens of thousands of grains, updated many times a second. A processor would visit them one after another. A graphics chip is built to run the same small program for many pixels at once. So the world lives in a texture, one integer per cell, and the rules are a shader written in GLSL for OpenGL ES 3.0.
 
-1. Install devkitPro, then run dkp-pacman -S switch-dev switch-sdl2 switch-mesa switch-glm switch-freetype switch-harfbuzz.
-2. Run make at the repository root to get build/NXSand.nro.
-3. Copy it to sdmc:/switch/NXSand.nro and launch it from the Homebrew Menu.
-4. Press X to pick Lava, paint with A, then switch to Water and pour it on the lava to see stone and smoke form.
-5. Press Y to quick-save the world into sdmc:/switch/nxsand/.
+There is a catch. Pixels computed in parallel cannot talk to each other. If two grains decide on their own to move into the same empty cell, one of them vanishes or gets copied.
 
-## Languages (GitHub Linguist bytes)
+## Little squares that agree
 
-| Language | % |
-| --- | ---: |
-| C++ | 80.07 |
-| GLSL | 10 |
-| Python | 4.44 |
-| PowerShell | 3.32 |
-| Makefile | 1.63 |
-| Shell | 0.31 |
-| Just | 0.23 |
+The answer is an old idea called a Margolus cellular automaton. The grid is cut into blocks of 2 by 2 cells, and grains only move inside their block. All four pixels of a block run the same calculation with the same random numbers, so they reach the same result, and each one keeps its own quarter of it.
 
-## Getting started (repository commands, not run here)
+[shaders/sim_rules_body.glsl](https://github.com/antoinebou12/nxsand/blob/af70da331e9e74ce0d5bd0365e1447f42cfc97d0/shaders/sim_rules_body.glsl#L620-L652)
 
-### README.md · Reference versions (June 2026)
+```glsl
+uint simulateBlockCell(ivec2 c) {
+    ivec2 rel = c - uPhase;
+    ivec2 block = ivec2(
+        rel.x >= 0 ? (rel.x / 2) : ((rel.x - 1) / 2),
+        rel.y >= 0 ? (rel.y / 2) : ((rel.y - 1) / 2)
+    );
+    ivec2 origin = block * 2 + uPhase;
+    ivec2 local = c - origin;
 
-```bash
-dkp-pacman -Q libnx switch-sdl2
-dkp-pacman -Syu    # pull newer libnx / switch-sdl2 when available
+    if (local.x < 0 || local.x > 1 || local.y < 0 || local.y > 1 ||
+        origin.x < 0 || origin.y < 0 ||
+        origin.x + 1 >= uGridSize.x || origin.y + 1 >= uGridSize.y) {
+        return react(cell(c), c);
+    }
+
+    uint v00 = react(cell(origin + ivec2(0, 0)), origin + ivec2(0, 0));
+    uint v10 = react(cell(origin + ivec2(1, 0)), origin + ivec2(1, 0));
+    uint v01 = react(cell(origin + ivec2(0, 1)), origin + ivec2(0, 1));
+    uint v11 = react(cell(origin + ivec2(1, 1)), origin + ivec2(1, 1));
+
+    verticalSwap(v00, v01, origin, 60u);
+    verticalSwap(v10, v11, origin + ivec2(1, 0), 62u);
+    diagonalSwap(v00, v01, v10, v11, origin, 32u);
+    horizontalSwap(v00, v10, origin, 30u);
+    horizontalSwap(v01, v11, origin + ivec2(0, 1), 31u);
+    verticalSwap(v00, v01, origin + ivec2(0, 1), 64u);
+    verticalSwap(v10, v11, origin + ivec2(1, 1), 66u);
+
+    if (local.x == 0 && local.y == 0) return v00;
+    if (local.x == 1 && local.y == 0) return v10;
+    if (local.x == 0 && local.y == 1) return v01;
+    return v11;
+}
 ```
 
-### README.md · 2. Install Switch libraries
+- Lines 2-7: Which block am I in? The offset `uPhase` shifts where blocks begin.
+- Lines 10-14: At the edge of the world there is no full block, so the cell only reacts.
+- Lines 16-19: Read all four cells and apply chemistry first, such as fire spreading.
+- Lines 21-27: Move grains: fall, slide diagonally, spread sideways, then fall again.
+- Lines 29-32: Each pixel returns only its own cell. The other three pixels computed the same four values and keep theirs.
 
-```bash
-dkp-pacman -S switch-dev switch-sdl2 switch-mesa switch-glm switch-freetype switch-harfbuzz
+Blocks alone would trap a grain in its square forever. So each step runs four passes, and the block borders shift every time: (0,0), (1,0), (0,1), then (1,1). A grain that hits the edge of one block is in the middle of another on the next pass.
+
+## One rule of thumb for falling
+
+The movement rules are short. This one makes a heavy material sink below a lighter one, and hot gas rise into empty space.
+
+[shaders/sim_rules_body.glsl](https://github.com/antoinebou12/nxsand/blob/af70da331e9e74ce0d5bd0365e1447f42cfc97d0/shaders/sim_rules_body.glsl#L541-L558)
+
+```glsl
+void verticalSwap(inout uint bottom, inout uint top, ivec2 bottomPos, uint salt) {
+    ivec2 topPos = bottomPos + ivec2(0, 1);
+    if (isMovable(top) && density(top) > density(bottom) &&
+        rand01(bottomPos, salt) < fallChanceAt(top, topPos)) {
+        uint t = bottom;
+        bottom = top;
+        top = t;
+        return;
+    }
+    if (isMovable(bottom) && (bottom == M_FIRE || bottom == M_SMOKE || bottom == M_STEAM ||
+        bottom == M_EMBER) &&
+        top == M_EMPTY &&
+        rand01(bottomPos, salt + 1u) < fallChanceAt(bottom, bottomPos)) {
+        uint t = bottom;
+        bottom = top;
+        top = t;
+    }
+}
 ```
 
-### README.md · 3. Build the NRO
+- Lines 2-9: If the upper cell can move and is denser, swap the two, with a chance that depends on the material. That chance is why some things fall slower.
+- Lines 10-17: Fire, smoke, steam and embers go the other way, into empty cells only.
 
-```bash
-make
+Because rules are written as swaps, grains are never created or lost by moving. Only reactions change what a grain is.
+
+## A stroke of the thumb, on screen
+
+**Painting sand and seeing it fall**
+
+```text
+actors: Player | Game loop | Simulation | Screen
+Player -> Game loop: Drags a finger
+Game loop -> Game loop: Turns it into a brush stroke
+Game loop -> Simulation: Stamps sand into the grid
+Game loop -> Simulation: Runs a step of four passes
+Simulation -> Simulation: Reads one texture, writes the other
+Game loop -> Screen: Colours each cell with a palette
+Screen --> Player: Sand falls
 ```
 
-### README.md · Desktop (optional)
+The grid exists twice. Each pass reads one copy and writes the other, then they swap. This is called ping-pong, and it keeps a pixel from reading a half-updated world.
+
+*Diagram: The player changes the grid on one side, the renderer only reads it on the other.*
+
+## Not working when nothing moves
+
+A still world costs power for nothing. The simulation tracks which tiles of the grid changed. With the Stable or Fast setting, after 30 quiet frames it stops running the rules until you paint or load something.
+
+*Diagram: Painting or loading wakes the world. Stillness lets it sleep.*
+
+There are also settings for bloom, upscaling and dynamic resolution, so a handheld can trade looks for smoothness. A separate copy of the rules runs on the processor, used only by tests to check behaviour without a graphics chip.
+
+## Run it
+
+On a Switch that already runs homebrew, copy `NXSand.nro` from a release to `sdmc:/switch/` and start it from the Homebrew Menu. On Linux, macOS or WSL with SDL2, OpenGL ES and FreeType installed, the README gives:
 
 ```bash
+git clone https://github.com/antoinebou12/nxsand.git
+cd nxsand
 make desktop
 ./build/NXSand
-make test         # CPU reference tests, no GPU
+make test
 ```
 
-### README.md · Desktop (optional)
+I did not run these for this page. The Switch build uses `make` with devkitPro.
 
-```bash
-pacman -S --needed mingw-w64-x86_64-gcc mingw-w64-x86_64-make mingw-w64-x86_64-SDL2 mingw-w64-x86_64-freetype mingw-w64-x86_64-angleproject
-```
+## Access and limits
 
+It needs no account and no network. It reads its shaders and sounds from its own bundle and writes saves and settings to `sdmc:/switch/nxsand/`, or `./nxsand_save/` on a computer. You can also import a small stamp exported from The Powder Toy, as JSON; only the material types are mapped, not pressure or temperature.
 
-## Features and components
-
-- **Simulation state** — SimState holds dimensions, tick state and brush parameters. SimPipeline owns two textures and framebuffers and exposes paint, step, readback and upload operations. Ping-pong storage keeps the previous grid available while producing the next.
-- **Backend and tests** — The fragment path uses GL_R8UI; the compute path uses GL_R32UI for imageStore. Active-tile tracking and fallback state are exposed in the pipeline. The Makefile separates CPU tests, GPU tests and the Switch application build.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- Brush commands → Integer material grid
-- Integer material grid → Simulation pass
-- Simulation pass → Next grid texture
-- Next grid texture → Integer material grid
-- Next grid texture → Render pipeline
-
-```mermaid
-flowchart LR
-  n0["Brush commands"]
-  n1["Integer material grid"]
-  n2["Simulation pass"]
-  n3["Next grid texture"]
-  n4["Render pipeline"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n1
-  n3 --> n4
-```
-
-**One path through the code:** Follow paintDisk into grid modification, then step into the selected backend. readTexture identifies the current grid for rendering. Save readback must also account for OpenGL row orientation rather than copying a displayed screenshot.
-
-## Constraints and checks
-
-GPU feature support and performance depend on the device and backend. The desktop test target does not substitute for Switch hardware measurements.
-
-## Files to read
-
-- [source/gpu/sim_pipeline.hpp](https://github.com/antoinebou12/nxsand/blob/main/source/gpu/sim_pipeline.hpp)
-- [source/sim/sim_state.hpp](https://github.com/antoinebou12/nxsand/blob/main/source/sim/sim_state.hpp)
-- [Makefile](https://github.com/antoinebou12/nxsand/blob/main/Makefile)
+The same rules drive both a fragment shader and a compute shader from one shared file. That is worth copying: two versions of the same physics would slowly disagree.
 
 

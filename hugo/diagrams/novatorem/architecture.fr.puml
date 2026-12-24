@@ -1,0 +1,18 @@
+left to right direction
+actor "Visiteur du profil" as reader
+rectangle "Application Flask" {
+  component "Route de la carte" as route
+  component "Lecteur de couleurs" as colors
+  component "Gabarits SVG" as tpl
+  component "Client Spotify" as sp
+  component "Client Last.fm" as lf
+}
+cloud "API Spotify" as spapi
+cloud "API Last.fm" as lfapi
+reader --> route
+route --> sp
+route --> lf
+route --> colors
+route --> tpl
+sp --> spapi
+lf --> lfapi

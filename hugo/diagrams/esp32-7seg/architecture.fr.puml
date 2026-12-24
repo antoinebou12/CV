@@ -1,0 +1,16 @@
+left to right direction
+actor "Navigateur" as web
+component "Application Android" as app
+rectangle "Carte ESP32" {
+  component "Serveur web\nHTTP + WebSocket" as srv
+  component "Tâche minuterie\ndisplay.cpp" as task
+  component "Réseau Wi-Fi\nwifi.cpp" as wifi
+  database "NVS\nréseau enregistré" as nvs
+}
+component "Afficheur 4 chiffres\nI2C 0x70" as seg
+web --> srv
+app --> srv : esptimer.local
+srv --> task
+srv --> wifi
+wifi --> nvs
+task --> seg

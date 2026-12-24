@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script e038276824ade9b9
+
+00:00:00.500 --> 00:00:02.240
+A small web app made for teaching
+
+00:00:03.510 --> 00:00:08.153
+Your team has a first web project to hand in, and nobody has ever built a login page.
+
+00:00:08.473 --> 00:00:14.280
+This demo is a small, complete example, with a website, a database and an Android app.
+
+00:00:15.550 --> 00:00:20.674
+The page or the phone app sends a request, and a short PHP router picks the right script.
+
+00:00:20.994 --> 00:00:25.058
+That script checks the account in a MariaDB database and opens a session.
+
+00:00:26.328 --> 00:00:31.064
+Trace a login from the form to the database and back, with no framework in the way.
+
+00:00:31.384 --> 00:00:37.206
+Sign in as an administrator to list the accounts, then as a client to see the door close.
+
+00:00:37.526 --> 00:00:41.393
+Push to the main branch, and GitHub Actions sends the app to Azure.
+
+00:00:42.663 --> 00:00:47.916
+One page only shows a random picture, sometimes a cat. It's still a lesson in calling an API.

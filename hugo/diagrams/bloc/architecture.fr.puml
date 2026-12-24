@@ -1,0 +1,18 @@
+left to right direction
+package "Blender" {
+  component "Panneau latéral" as pa
+  component "Opérateurs" as o
+  database "Préférences\nconnexions et clés" as pr
+  component "Scène 3D" as s
+}
+component "minio" as mc
+component "boto3" as bc
+cloud "Serveur MinIO" as m
+cloud "Amazon S3" as a
+pa --> o
+o --> pr
+o --> mc
+o --> bc
+o --> s
+mc --> m
+bc --> a

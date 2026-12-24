@@ -1,0 +1,34 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Read a pull request as one map"
+  goal:
+    - "A pull request arrives as a list in alphabetical order, so a page, its table and its test end up far apart."
+    - "Review Helper groups the files that work together, and draws how they connect."
+  parts: ["Pull request", "Review Helper", "File graph", "Reviewer"]
+  how:
+    - "It reads the change from the Git host, finds the links between files and suggests a reading order."
+    - "You open a file, read its changes and its comments, mark it done and move to the next."
+  uses:
+    - { label: "Review in a browser", say: "Follow the change file by file on a graph." }
+    - { label: "Review from a chat", say: "Let your assistant open the same view and fetch one section at a time." }
+    - { label: "Trust, but check", say: "A plan that forgets a file or invents one is refused." }
+  close: "It is a prototype, version 0.1. But alphabetical order was never a good way to tell a story."
+  image: images/graph.webp
+  image_alt: "Graph of a pull request, with files as boxes joined by lines"
+fr:
+  tagline: "Lire une demande de fusion comme une carte"
+  goal:
+    - "Une demande de fusion arrive en ordre alphabétique, et une page, sa table et son test se retrouvent loin l'un de l'autre."
+    - "Review Helper regroupe les fichiers qui travaillent ensemble, et dessine leurs liens."
+  parts: ["Demande de fusion", "Review Helper", "Graphe", "Réviseur"]
+  how:
+    - "Il lit le changement chez l'hébergeur Git, trouve les liens entre les fichiers et propose un ordre de lecture."
+    - "Vous ouvrez un fichier, vous lisez ses changements et ses commentaires, vous le cochez, et vous passez au suivant."
+  uses:
+    - { label: "Dans un navigateur", say: "Suivez le changement fichier par fichier sur un graphe." }
+    - { label: "Depuis un clavardage", say: "Laissez votre assistant ouvrir la même vue et lire une section à la fois." }
+    - { label: "Vérifier le plan", say: "Un plan qui oublie un fichier ou en invente un est refusé." }
+  close: "C'est un prototype, version 0.1. Mais l'ordre alphabétique n'a jamais été une bonne façon de raconter une histoire."
+  image: images/graph.webp
+  image_alt: "Graphe d'une demande de fusion, avec des boîtes de fichiers reliées par des lignes"

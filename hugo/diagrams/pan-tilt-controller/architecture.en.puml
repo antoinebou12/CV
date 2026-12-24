@@ -1,0 +1,16 @@
+left to right direction
+actor "Operator" as op
+rectangle "Windows computer" {
+  component "Desktop window\npantiltcontroller.py" as gui
+  component "Text prompt\nPTC-command.py" as cli
+  component "Old Kivy screen\nold/PTC.py" as old
+  component "Serial port COM3\n9600 baud" as com
+}
+component "PTU-46-17.5\npan and tilt motors" as ptu
+op --> gui
+op --> cli
+op --> old
+gui --> com
+cli --> com
+old --> com
+com <--> ptu : text commands

@@ -1,76 +1,68 @@
 {
-  "title": "Créer son premier token Ethereum en une soirée",
+  "title": "Fabriquer un jeton en une soirée",
   "lines": [
     {
       "speaker": "A",
-      "text": "Le 11 mars 2024, une salle de l'ÉTS s'est transformée en mini-économie. Chacun avait créé son propre token et se l'échangeait avec ses voisins."
+      "text": "Une salle de cours à Montréal, un soir de mars 2024. Des portables ouverts, du code au grand écran. À la fin, les gens s'envoient des jetons qui n'existaient pas à leur arrivée."
     },
     {
       "speaker": "B",
-      "text": "Attends, une salle de débutants qui déploie un token en une soirée ?"
+      "text": "Du vrai argent ?"
     },
     {
       "speaker": "A",
-      "text": "C'était le tout premier workshop Ethereum de Byzantium, animé par Khalil Anis Zabat, et Antoine en fait le retour. Novices comme avancés sont repartis avec quelque chose de déployé pour de vrai."
+      "text": "De la vraie technologie, de l'argent pour rire. C'était le premier atelier Ethereum de Byzantium, le club de blockchain de l'ÉTS. Khalil Anis Zabat l'animait, et Antoine Boucher était dans la salle à suivre les étapes."
     },
     {
       "speaker": "B",
-      "text": "Par où on commence ? Ethereum, ça fait beaucoup d'installation."
+      "text": "Et on fabrique un jeton sans passer la nuit à installer des logiciels ?"
     },
     {
       "speaker": "A",
-      "text": "Justement, on démarre dans Remix, directement dans le navigateur. On compile et on déploie sans rien installer, et on peut refaire les étapes chez soi. Ensuite, un environnement local avec éditeur et outils, la version plus professionnelle du même exercice."
+      "text": "On commence dans le navigateur. Ils ont utilisé Remix, un éditeur où tu écris un contrat, tu cliques, et ça tourne. C'est seulement après qu'ils ont repris le même contrat dans un environnement plus professionnel."
     },
     {
       "speaker": "B",
-      "text": "Et le token vit où ? On n'allait pas dépenser de l'argent réel en classe."
+      "text": "Un contrat, ici, c'est un programme ?"
     },
     {
       "speaker": "A",
-      "text": "Non, ils ont utilisé Sepolia, un réseau de test. On récupère de l'ETH gratuit sur un faucet, MetaMask sert de portefeuille, et un service comme Infura fait la passerelle avec le réseau."
+      "text": "Un petit programme qui vit dans un registre public et partagé. Le leur faisait une dizaine de lignes. Tu choisis un nom, un symbole et le nombre de jetons, un million dans ce cas-ci. Le reste vient d'OpenZeppelin, une bibliothèque de morceaux tout prêts que beaucoup de gens ont déjà vérifiés."
     },
     {
       "speaker": "B",
-      "text": "Et le code, il est intimidant ?"
+      "text": "Comme une tarte avec une bonne pâte du commerce. Toi, tu choisis la garniture."
     },
     {
       "speaker": "A",
-      "text": "Il est minuscule. L'astuce, c'est OpenZeppelin, une bibliothèque commune de standards. Plutôt que de réécrire les transferts, le contrat hérite d'un ERC-20 éprouvé. On choisit un nom, un symbole, les décimales, et une réserve initiale créée pour celui qui déploie."
+      "text": "L'image est bonne. Et ils l'ont cuite sur Sepolia, une version d'entraînement d'Ethereum. Tout se passe comme sur le vrai réseau, mais la monnaie ne vaut rien, alors on peut essayer sans crainte."
     },
     {
       "speaker": "B",
-      "text": "C'est comme choisir une voiture sur catalogue et sa couleur, plutôt que de construire le moteur."
+      "text": "À quel moment ça devient concret ?"
     },
     {
       "speaker": "A",
-      "text": "Bonne image. Ensuite, la partie amusante : on s'échange les adresses de contrat et on s'envoie des tokens jusqu'à ce que la salle ressemble à un petit marché."
+      "text": "Quand tu envoies un jeton à la personne d'à côté et que tu le retrouves dans un explorateur public. Il est là, avec un expéditeur, un destinataire, des frais et un numéro de bloc. Pour Antoine, c'est là que tout a pris son sens. Son propre jeton est toujours en lien dans l'article."
     },
     {
       "speaker": "B",
-      "text": "Et après, on peut vérifier ce qu'on a fait ?"
+      "text": "Les gens avaient des questions ?"
     },
     {
       "speaker": "A",
-      "text": "Oui, sur un explorateur de blocs. Chaque transaction est une ligne : qui a envoyé quoi, à qui, combien de gas, dans quel bloc. Tant qu'on n'a pas vu cette ligne, Solidity reste de la syntaxe. Après, c'est un registre public avec son adresse dedans."
+      "text": "Des bonnes. Par exemple, où garder une image ? D'habitude ailleurs, avec seulement son adresse sur la chaîne, parce que la place y coûte cher."
     },
     {
       "speaker": "B",
-      "text": "Des questions sont sorties au-delà des bases ?"
+      "text": "Ça donne envie de refaire la soirée ailleurs."
     },
     {
       "speaker": "A",
-      "text": "Plusieurs. Le gas empêche un contrat de tourner sans fin. L'ABI dit aux applications quelles fonctions existent. Et les grosses données restent hors chaîne : on y stocke seulement une référence."
-    },
-    {
-      "speaker": "B",
-      "text": "Et la suite ?"
-    },
-    {
-      "speaker": "A",
-      "text": "Byzantium prévoit d'autres ateliers, avec d'autres types de tokens et du Solidity plus poussé. Cette soirée, c'était la rampe d'accès. L'article complet montre le contrat et les photos de la salle."
+      "text": "Il garderait la même recette : d'abord un résultat qui marche, ensuite l'installation complète. C'est un bon ordre pour enseigner à peu près n'importe quoi. L'article complet a les dix lignes de code et des photos de la salle."
     }
   ],
-  "source_hash": "14eccbfbe12c56da",
-  "audio_hash": "f36b92f1112f66a9",
-  "duration_seconds": 157
+  "audio_hash": "506d92258ec6f0b8",
+  "duration_seconds": 139,
+  "source_hash": "1d395feb449baa3b"
 }

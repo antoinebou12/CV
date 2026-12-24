@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script eaf54e8b1f10d015
+
+00:00:00.500 --> 00:00:02.256
+See how good your Switch's Wi-Fi is
+
+00:00:03.526 --> 00:00:09.400
+A download crawls on your Nintendo Switch, and you can't tell if the router, the channel or the console is to blame.
+
+00:00:09.720 --> 00:00:13.953
+switch-wifi is a homebrew app that measures the connection from the console itself.
+
+00:00:15.223 --> 00:00:21.229
+The app asks the Switch's own system services about the link, the signal and Bluetooth, and fills a dashboard.
+
+00:00:21.549 --> 00:00:25.783
+Then it times a download and an upload with a speed server, and can save a report.
+
+00:00:27.053 --> 00:00:31.952
+Run the test, change the channel on your router, run it again and compare the graphs.
+
+00:00:32.272 --> 00:00:35.519
+See which channels the console accepts, and which ones overlap.
+
+00:00:35.839 --> 00:00:39.729
+Save the network details in a file, without any password in it.
+
+00:00:40.999 --> 00:00:45.514
+It only runs on a Switch that can launch homebrew. Moving the router is still your job.

@@ -1,92 +1,121 @@
-# novatorem : Des données musicales à un widget SVG
+# novatorem : la chanson que j'écoute, en image
 
-> Ce fork novatorem produit des widgets musicaux depuis des services externes. Un orchestrateur Flask gère le rendu; Spotify et Last.fm ont des modules…
+> Un petit service Web qui dessine votre morceau Spotify ou Last.fm du moment en carte animée à placer dans un profil GitHub.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/novatorem/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/novatorem/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/novatorem
-- Licence: Unlicense
-- Révision inspectée: 5496fe08e19da0da1042236b2600e77b6df39f5d
+- Créé: 2020-09-07. Dernière activité: 2026-09-03. Fork de novatorem/novatorem
+- Commits : 141. Étoiles : 1. Licence : Unlicense
+- Langages : Python 82%, Jinja 16%, HTML 2%
 
-## Résumé
 
-Ce fork novatorem produit des widgets musicaux depuis des services externes. Un orchestrateur Flask gère le rendu; Spotify et Last.fm ont des modules distincts. La pochette fournit une image et des couleurs au SVG.
 
-**Pourquoi il existe:** Générateur dynamique mettant à jour le profil GitHub avec l'écoute Spotify en temps réel.
+## Une image vivante sur une page fixe
 
-**Cas d’usage:** Personnalisation dynamique de profil GitHub via webhooks.
+Un profil GitHub est un fichier Markdown. Il ne peut pas exécuter de code. Il peut afficher une image, et rien n'oblige cette image à être toujours la même. novatorem est un petit serveur qui répond à une demande d'image par une carte fraîchement dessinée : pochette, titre, artiste et barres d'égaliseur en mouvement. Mon profil s'en sert, à [cette adresse](https://novatorem-antoinebou13.vercel.app/api/spotify).
 
-## Cas d’utilisation
+## Qui a fait quoi
 
-Service Flask qui génère une carte SVG « en écoute » depuis Spotify ou Last.fm pour un README de profil GitHub.
+C'est un fork de [novatorem/novatorem](https://github.com/novatorem/novatorem), écrit surtout par Andrew Novac avec des contributions d'autres personnes, dont AlexandrosAlexiou, Ethan Shoham et Lloyd Owen. La carte, les gabarits, les clients Spotify et Last.fm et la redirection viennent d'eux.
 
-- **Afficher le titre en écoute** (Propriétaire du profil, API Web Spotify): La route générique de api/orchestrator.py lit le morceau en cours, tire les couleurs de la pochette et renvoie une carte image/svg+xml ; vercel.json y associe /api/spotify.
-- **Personnaliser les couleurs** (Propriétaire du profil): Les paramètres background_color, border_color, background_type, show_status et compact sont validés dans api/config.py avant le rendu du gabarit Jinja2 choisi dans api/templates.json.
-- **Utiliser Last.fm comme source** (Propriétaire du profil, API Last.fm): Si seuls LAST_FM_API_KEY et LAST_FM_USERNAME sont définis, ou si l’authentification Spotify échoue, get_now_playing passe à api/lastfm.py, qui peut chercher la pochette sur Deezer.
-- **Ouvrir le morceau en cours** (Propriétaire du profil, API Web Spotify): GET /redirect envoie le visiteur vers l’URL du morceau, ou vers le dépôt d’origine si rien ne joue.
-- **Renouveler le jeton Spotify** (Propriétaire du profil, API Web Spotify): scripts/spotify_local_auth.py capte le code OAuth sur http://127.0.0.1:8000/callback et écrit un nouveau jeton, avec option --update-vercel pour le pousser vers Vercel.
-- **Prévisualiser en local** (Propriétaire du profil): python start.py crée .venv, installe les dépendances, lance Flask sur le port 5000 et ouvre /preview ; docker-compose.yml exécute la même application avec une vérification /health.
+Mes changements gardent ma copie en marche :
 
-### Scénario : Ajouter une carte Spotify à un profil GitHub
+- un message clair quand le jeton de renouvellement Spotify est expiré, au lieu d'une image brisée ;
+- un repli sur Last.fm en attendant ;
+- des scripts pour renouveler le jeton et l'envoyer à Vercel sans l'afficher ;
+- la version de Node exigée par Vercel, le README et les règles qui écartent les fichiers secrets.
 
-1. Créer une application Spotify avec l’URI de redirection http://127.0.0.1:8000/callback.
-2. Copier .env.example vers .env et remplir SPOTIFY_CLIENT_ID et SPOTIFY_SECRET_ID.
-3. Lancer python scripts/spotify_local_auth.py pour obtenir SPOTIFY_REFRESH_TOKEN.
-4. Lancer python start.py et vérifier la carte sur http://127.0.0.1:5000/preview.
-5. Déployer sur Vercel et intégrer <déploiement>/api/spotify comme image liée à /redirect dans le README du profil.
+## De la demande à la carte
 
-## Langages (octets GitHub Linguist)
+**Dessiner la carte**
 
-| Langage | % |
-| --- | ---: |
-| Python | 81.61 |
-| Jinja | 16.06 |
-| HTML | 1.64 |
-| Dockerfile | 0.64 |
-| Procfile | 0.04 |
-
-## Fonctions et composants
-
-- **Fournisseur et présentation** — api/orchestrator.py contient Flask et les fonctions de rendu. Les modules des fournisseurs sont à côté. La configuration pilote modèles et palettes, séparant l’accès propre au service de l’apparence du SVG.
-- **Traitement de la pochette** — ImageData récupère la pochette une fois par objet et réutilise les octets pour le base64 et les palettes ColorThief. load_image_with_fallback essaie l’image, un remplacement, puis des couleurs par défaut en cas d’échec.
-
-## Architecture
-
-Composants et connexions vérifiés dans le dépôt.
-
-- Spotify ou Last.fm → Données du fournisseur
-- Données du fournisseur → Orchestrateur Flask
-- Orchestrateur Flask → Pochette et palette de repli
-- Pochette et palette de repli → Réponse SVG
-
-```mermaid
-flowchart LR
-  n0["Spotify ou Last.fm"]
-  n1["Données du fournisseur"]
-  n2["Orchestrateur Flask"]
-  n3["Pochette et palette de repli"]
-  n4["Réponse SVG"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
+```text
+actors: Page de profil | Application Flask | Spotify | Last.fm
+Page de profil -> Application Flask: Demande l'image
+Application Flask -> Spotify: Échange le jeton contre un accès
+Application Flask -> Spotify: Qu'est-ce qui joue ?
+Spotify --> Application Flask: Le morceau, ou le dernier écouté
+Application Flask -> Last.fm: Seulement si Spotify refuse la connexion
+Application Flask -> Application Flask: Tire les couleurs de la pochette
+Application Flask --> Page de profil: Une carte SVG, en cache une seconde
 ```
 
-**Un parcours dans le code:** Suivez ImageData._fetch vers get_base64 et get_palette. Réutiliser les octets évite des téléchargements répétés dans cet objet, sans constituer un cache persistant entre requêtes.
+Le **SVG** est une image écrite en texte : formes, lettres et CSS. Voilà pourquoi un serveur peut en fabriquer une avec un gabarit, et pourquoi les barres bougent sans vidéo. Chaque barre est un rectangle dont l'animation commence à un moment légèrement différent : la rangée semble vivante. Les couleurs viennent de la pochette.
 
-## Limites et points à vérifier
+Un **jeton de renouvellement** est une clé durable qui permet au serveur d'obtenir un accès court sans que vous vous reconnectiez. Selon les notes du dépôt, Spotify y met maintenant fin après six mois.
 
-La récupération d’image désactive actuellement la vérification TLS avec verify=False. Ce point doit être corrigé avant de s’appuyer sur des pochettes distantes en production.
+## Comment c'est construit
 
-## Fichiers à lire
+*Schéma : Une seule route dessine la carte ; les deux services de musique sont interchangeables derrière elle.*
 
-- [api/orchestrator.py](https://github.com/antoinebou12/novatorem/blob/master/api/orchestrator.py)
-- [api/spotify.py](https://github.com/antoinebou12/novatorem/blob/master/api/spotify.py)
-- [api/lastfm.py](https://github.com/antoinebou12/novatorem/blob/master/api/lastfm.py)
+## Rester debout quand une clé expire
+
+Cette fonction est la partie que j'ai ajoutée au trajet de la demande.
+
+[api/orchestrator.py](https://github.com/antoinebou12/novatorem/blob/5496fe08e19da0da1042236b2600e77b6df39f5d/api/orchestrator.py#L562-L584)
+
+```python
+def get_now_playing() -> dict[str, Any]:
+    """
+    Fetch now-playing data from the preferred service.
+
+    Prefers Spotify when configured. If Spotify authentication fails and
+    Last.fm is also configured, falls back to Last.fm so the widget stays up
+    while a refresh token is renewed.
+    """
+    from . import lastfm, spotify
+    from .exceptions import AuthenticationError
+
+    if spotify.is_configured():
+        try:
+            return spotify.get_now_playing()
+        except AuthenticationError:
+            if lastfm.is_configured():
+                return lastfm.get_now_playing()
+            raise
+
+    if lastfm.is_configured():
+        return lastfm.get_now_playing()
+
+    raise ServiceNotConfiguredError()
+```
+
+- Lignes 9-10 : Importés dans la fonction : chaque service n'est chargé qu'au besoin.
+- Lignes 12-14 : Spotify passe en premier dès qu'il est configuré.
+- Lignes 15-18 : Si la connexion échoue et que Last.fm est prêt, on l'utilise. Sinon l'erreur remonte, pour que la carte dise ce qui ne va pas.
+- Lignes 20-23 : Sans Spotify, on prend Last.fm. Sans aucun des deux, on le dit.
+
+Seules les erreurs de connexion déclenchent le repli. Une panne réseau ailleurs donne toujours une carte d'erreur.
+
+## Le lancer ou l'héberger
+
+Copiez `.env.example` vers `.env`, remplissez l'un des deux services, puis :
+
+```bash
+python start.py
+```
+
+Le script crée un environnement virtuel, installe les dépendances et ouvre un aperçu à `http://127.0.0.1:5000/preview`. Pour l'héberger, ce fork se déploie sur Vercel, où `/api/spotify` mène à l'application. Il y a aussi un `Procfile` et un Dockerfile ; à la lecture du code, la commande de démarrage du Dockerfile ne convient pas aux importations relatives du paquet, attendez-vous à la corriger. Ces étapes viennent du dépôt ; je ne les ai pas exécutées.
+
+Les couleurs et la mise en page se règlent dans l'adresse : `background_color`, `border_color`, `background_type`, `show_status` et `compact`.
+
+## Les accès nécessaires
+
+| Il utilise | Pour | À savoir |
+| --- | --- | --- |
+| Identifiant, secret et jeton Spotify | Lire votre écoute | Permissions : morceau en cours et écoutes récentes |
+| Clé d'API et nom d'utilisateur Last.fm | L'autre source | Lecture seulement |
+| Ports 5000 et 8000 | Serveur local et retour de connexion | Spotify exige `127.0.0.1`, pas `localhost` |
+| Un projet Vercel | Hébergement | Les clés vont dans des variables d'environnement, jamais dans le code |
+
+## Les limites
+
+La carte est publique : quiconque a l'adresse voit ce que vous écoutez. Les caches d'images, comme celui de GitHub, peuvent aussi mettre la carte en retard sur votre musique.
 
 

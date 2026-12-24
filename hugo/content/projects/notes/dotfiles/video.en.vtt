@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 1649ab8ee2c953b3
+
+00:00:00.500 --> 00:00:02.574
+A fresh Linux machine, set up your way
+
+00:00:03.844 --> 00:00:09.876
+A new machine starts bare, and the first evening goes to reinstalling the same editor, shell and tools.
+
+00:00:10.196 --> 00:00:14.068
+These scripts keep that evening in one repository, ready to run again.
+
+00:00:15.338 --> 00:00:20.179
+The script first looks at which Linux it is on, because each family installs software differently.
+
+00:00:20.499 --> 00:00:25.544
+Then it runs the step you asked for, such as the editor, the terminal or a programming language.
+
+00:00:26.814 --> 00:00:30.166
+Install only the editor settings, and leave the rest alone.
+
+00:00:30.486 --> 00:00:33.967
+Add tools like Python, Docker or the cloud command lines.
+
+00:00:34.287 --> 00:00:37.844
+See how one function hides the differences between Linux families.
+
+00:00:39.114 --> 00:00:42.940
+Read the scripts before you run them. They ask for administrator rights, and they mean it.

@@ -1,60 +1,152 @@
-# Artemis-N3DS: Streaming within a dual-screen client
+# Artemis-N3DS: stream PC games to a Nintendo 3DS
 
-> Artemis-N3DS adapts Moonlight Embedded to the Nintendo 3DS family. It combines host discovery and pairing with a console-specific interface, input…
+> A game streaming client for the Nintendo 3DS family: video on the top screen, touch controls, settings and performance figures on the bottom one.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/artemis-n3ds/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/artemis-n3ds/index.md
 - Published: 2026-10-23
-- Updated: 2026-10-23
+- Updated: 2026-12-23
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/Artemis-N3DS
-- License: GPL-3.0
-- Inspected revision: c5eb0205ba4eb00f4fff96097d987b3267a7be08
+- Created: 2026-08-27. Last activity: 2026-10-18. Fork of zoeyjodon/moonlight-N3DS
+- Commits: 942. Stars: 0. License: GPL-3.0
+- Languages: C++ 76%, C 16%, CMake 4%, Makefile 3%
 
-## Summary
 
-Artemis-N3DS adapts Moonlight Embedded to the Nintendo 3DS family. It combines host discovery and pairing with a console-specific interface, input handling and video presentation. The New 3DS hardware path is a particular concern.
 
-**Why it exists:** Constrained systems engineering streaming 60fps video over 802.11n Wi-Fi to a dual-screen ARM11 device.
+## A handheld with two screens and little power
 
-**Best fit:** Remote desktop and gaming on legacy Nintendo New 3DS hardware.
+Your PC runs the game and encodes each picture as H.264 video. The 3DS decodes it, shows it and sends your inputs back. That lets a small handheld play, at its own size, things it could never run.
 
-## Use cases
+The 3DS adds two twists. It has a second screen, a touch one, under the picture. And the whole machine is modest: a New 3DS can decode video in hardware, while the original models must do it on the processor, with far fewer frames per second.
 
-Moonlight Embedded fork that streams games from a Sunshine PC to a New 3DS, with a bottom-screen helper UI.
+## Three layers of work, and mine on top
 
-- **Install the CIA or 3DSX** (3DS player): dist/INSTALL.md describes installing artemis.cia from the HOME Menu with FBI, or copying artemis.3dsx to sd:/3ds/artemis/ for the Homebrew Launcher; custom firmware is required.
-- **Pair with a host** (3DS player, Sunshine host PC): The player adds a host by LAN IP (host_discovery.cpp can also scan the network) and chooses pair; pair_host in src/n3ds_main.cpp shows a PIN to type into Sunshine and keeps a pair record.
-- **Stream a game or desktop** (3DS player, Sunshine host PC): Video plays on the top screen using the New 3DS hardware H.264 decoder; older 3DS models fall back to software decode at lower frame rates, per the README.
-- **Switch touch input modes** (3DS player, Sunshine host PC): The SELECT hub on the bottom screen switches between gamepad, mouse, keyboard, magnify and mirror handlers in src/input/touch/, plus Fit, Fill, Stretch and zoom display options.
-- **Save performance as CSV** (3DS player): From the Session tab, the performance overlay shows stream telemetry; export_stream_benchmark_csv in src/stream_benchmark.cpp writes benchmark_<time>.csv to the SD card.
-- **Build with devkitPro** (Developer): docker build of the Dockerfile gives a devkitPro image; make inside it produces artemis.3dsx, artemis.cia and artemis.elf. A local devkitPro 3ds-dev setup with bannertool and makerom also works.
+- [Moonlight Embedded](https://github.com/moonlight-stream/moonlight-embedded) and moonlight-common-c provide the streaming protocol and client.
+- [moonlight-N3DS](https://github.com/zoeyjodon/moonlight-N3DS) by zoeyjodon brought it to the 3DS: decoding, rendering, touch input, and the stretch, magnify and mirror views.
+- My fork reworks the experience around that: a graphical host and settings menu, finding hosts on your network, stream profiles saved per host, Fit and Fill modes, a shortcut menu for Windows and macOS in place of the mirror view, a performance page with CSV export, and fixes and speed work in decoding and drawing.
 
-### Scenario: Play a PC game on a New 3DS over Wi-Fi
+## From a touch to a picture
 
-1. Copy artemis.cia to the SD card and install it in FBI with Install and delete CIA.
-2. Open Artemis, press A to add a host and enter the PC’s LAN IP address.
-3. Choose pair and type the PIN shown on the 3DS into Sunshine’s PIN page.
-4. Choose stream and pick an app; the video plays on the top screen.
-5. Press SELECT to switch to Mouse or Magnify, or open the performance overlay and save a CSV.
-6. Quit from the Session tab to end the stream.
+**Connecting and playing**
 
-## Languages (GitHub Linguist bytes)
+```text
+actors: You | 3DS app | Sunshine PC
+You -> 3DS app: Pick a found host or type its address
+3DS app -> Sunshine PC: Asks to pair and shows a PIN
+You -> Sunshine PC: Types the PIN on its web page
+You -> 3DS app: Choose a game or the desktop
+3DS app -> Sunshine PC: Asks for a stream
+Sunshine PC --> 3DS app: Video and audio
+3DS app -> 3DS app: Decodes and draws the top screen
+You -> 3DS app: Touches the bottom screen
+3DS app -> Sunshine PC: Sends mouse, keys or gamepad
+```
 
-| Language | % |
-| --- | ---: |
-| C++ | 76.05 |
-| C | 15.71 |
-| CMake | 4.36 |
-| Makefile | 2.84 |
-| Shell | 0.64 |
-| Dockerfile | 0.4 |
+To find a PC without typing, the app tries the streaming port on addresses of your local network. Do that only on a network that is yours.
 
-## Getting started (repository commands, not run here)
+## How it is put together
 
-### README.md · Docker (easiest)
+*Diagram: The host is on the right. On the console, the video goes to the top screen and your touches go back from the bottom one.*
+
+## Fitting a wide picture on a small screen
+
+The stream and the screen rarely have the same shape. Imagine hanging a wide photo in a narrower frame. Fit shows the whole photo with blank bands. Fill covers the frame and trims the sides. Stretch squeezes it. Magnify looks through a window that you can move.
+
+The renderer does this with numbers between 0 and 1 that say which part of the video to show.
+
+[src/presentation_state.cpp](https://github.com/antoinebou12/Artemis-N3DS/blob/c5eb0205ba4eb00f4fff96097d987b3267a7be08/src/presentation_state.cpp#L86-L110)
+
+```cpp
+case PresentationMode::Fill:
+    if (source_aspect > destination_aspect) {
+        const float visible = destination_aspect / source_aspect;
+        geometry.source_u_min = (1.0f - visible) * 0.5f;
+        geometry.source_u_max = 1.0f - geometry.source_u_min;
+    } else if (source_aspect < destination_aspect) {
+        const float visible = source_aspect / destination_aspect;
+        geometry.source_v_min = (1.0f - visible) * 0.5f;
+        geometry.source_v_max = 1.0f - geometry.source_v_min;
+    }
+    break;
+
+case PresentationMode::Magnify: {
+    const float visible_x = 1.0f / state.zoom;
+    const float visible_y = 1.0f / state.zoom;
+    const float max_offset_x = (1.0f - visible_x) * 0.5f;
+    const float max_offset_y = (1.0f - visible_y) * 0.5f;
+    const float center_x = 0.5f + state.pan_x * max_offset_x;
+    const float center_y = 0.5f + state.pan_y * max_offset_y;
+    geometry.source_u_min = center_x - visible_x * 0.5f;
+    geometry.source_u_max = center_x + visible_x * 0.5f;
+    geometry.source_v_min = center_y - visible_y * 0.5f;
+    geometry.source_v_max = center_y + visible_y * 0.5f;
+    break;
+}
+```
+
+- Lines 1-11: Fill. If the picture is wider than the screen, keep only the middle share of its width, or of its height if it is taller. The same amount is cut on both sides.
+- Lines 13-15: Magnify. At zoom 2, half of the width and half of the height are visible.
+- Lines 16-19: Pan runs from -1 to 1. It can only move the window as far as the hidden part allows.
+- Lines 20-23: The four edges of the window, ready for the graphics chip.
+
+For example, a 16:9 stream on the 5:3 top screen loses about 3 percent on each side in Fill mode.
+
+## One frame can be several messages
+
+H.264 video arrives in small units. A single decode request may hold settings first and the picture after them. The hardware decoder reports how many bytes it has not read yet, and the app must keep going until a picture is ready. Stopping after the first unit means showing nothing, or something old.
+
+[src/video/n3ds_video_mvd.cpp](https://github.com/antoinebou12/Artemis-N3DS/blob/c5eb0205ba4eb00f4fff96097d987b3267a7be08/src/video/n3ds_video_mvd.cpp#L137-L169)
+
+```cpp
+for (int iteration = 0; remaining > 0 && iteration < 64; ++iteration) {
+    MVDSTD_ProcessNALUnitOut output{};
+
+    // Flag 0 is the normal browser-style H.264 path. Flag 1 tells MVD to
+    // short-circuit coded non-IDR slices with MVD_STATUS_NALUPROCFLAG,
+    // which is inappropriate for normal game-stream frames.
+    const int ret =
+        mvdstdProcessVideoFrame(cursor, remaining, 0, &output);
+    if (!MVD_CHECKNALUPROC_SUCCESS(ret)) {
+        return DecodeReturnStatus::ERROR;
+    }
+
+    if (ret == MVD_STATUS_FRAMEREADY) {
+        const int render_ret =
+            mvdstdRenderVideoFrame(&mvdstd_config, true);
+        return render_ret == MVD_STATUS_OK ? DecodeReturnStatus::SUCCESS
+                                           : DecodeReturnStatus::ERROR;
+    }
+
+    // When MVD leaves bytes unconsumed, advance to exactly that remainder.
+    // This handles SPS/PPS followed by the coded slice in the same decode
+    // unit without presenting stale RGB data for the parameter NALs.
+    if (output.remaining_size > 0 && output.remaining_size < remaining) {
+        const size_t consumed = remaining - output.remaining_size;
+        cursor += consumed;
+        remaining = output.remaining_size;
+        continue;
+    }
+
+    // PARAMSET/OK/NALUPROCFLAG without a remainder consumed this input but
+    // did not produce a complete display frame.
+    return DecodeReturnStatus::NO_FRAME_PRODUCED;
+}
+```
+
+- Lines 1: At most 64 rounds, so bad data cannot trap the app in a loop.
+- Lines 6-10: Give the decoder what is left and stop on a real error.
+- Lines 12-16: A complete picture is ready: draw it and report success.
+- Lines 21-27: Bytes remain: move forward to exactly that point and go again.
+- Lines 29-32: Everything was read without making a picture, which is normal for settings data.
+
+## Install and build
+
+On a 3DS that already runs homebrew, the repository ships two packages in `dist/`: a `.cia` for the home menu, installed with a title installer, and a `.3dsx` for the Homebrew Launcher. You also need a PC with Sunshine on the same network.
+
+The README builds with Docker. I did not run these commands.
 
 ```bash
 docker build --network=host -t moonlight-n3ds .
@@ -62,52 +154,15 @@ docker run --rm -it -v .:/moonlight-N3DS -w /moonlight-N3DS moonlight-n3ds:lates
 make
 ```
 
-### README.md · Local (devkitPro)
+The geometry code has no console dependency, so smoke tests check it on a computer.
 
-```bash
-make
-```
+## Access it needs
 
+| It uses | For | Be careful about |
+| --- | --- | --- |
+| Wi-Fi on your local network | Discovery, pairing, streaming | Use it at home, with your own PC |
+| SD card, `sd:/3ds/moonlight/` | Hosts, profiles, settings, diagnostics | The `keys` folder identifies your console to the PC. Do not share it |
 
-## Features and components
-
-- **Control plane** — n3ds_main.cpp brings together host discovery, pair records, profiles and connection state. The selected host and application determine the stream request. Graphics lifecycle state is tracked separately from stream configuration.
-- **Media and interaction** — Audio, input and video live in separate src modules. Hardware capabilities influence the guidance shown to the user. The UI can return from a stream, while explicit system-close handling must unwind the application instead.
-
-## Architecture
-
-Components and connections verified in the repository.
-
-- Host discovery and pairing → Selected app and profile
-- Selected app and profile → GameStream connection
-- GameStream connection → Video and audio backends
-- Video and audio backends → 3DS screens and controls
-- 3DS screens and controls → GameStream connection
-
-```mermaid
-flowchart LR
-  n0["Host discovery and pairing"]
-  n1["Selected app and profile"]
-  n2["GameStream connection"]
-  n3["Video and audio backends"]
-  n4["3DS screens and controls"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
-  n4 --> n2
-```
-
-**One path through the code:** Follow SelectedHost and stream-profile selection before entering the media path. System close and a normal return to the menu are different transitions; the explicit close flag exists to keep those paths apart.
-
-## Constraints and checks
-
-The original and New 3DS have different decoding capabilities. Suggested presets in code are not measured guarantees of frame rate or network performance.
-
-## Files to read
-
-- [src/n3ds_main.cpp](https://github.com/antoinebou12/Artemis-N3DS/blob/n3ds-main/src/n3ds_main.cpp)
-- [src/hardware_capabilities.cpp](https://github.com/antoinebou12/Artemis-N3DS/blob/n3ds-main/src/hardware_capabilities.cpp)
-- [src/video/video.hpp](https://github.com/antoinebou12/Artemis-N3DS/blob/n3ds-main/src/video/video.hpp)
+The folder keeps its old Moonlight name so that existing pairings still work after an update.
 
 

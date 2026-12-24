@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 1136f338d3ab8803
+
+00:00:00.500 --> 00:00:02.615
+Read a pull request as one map
+
+00:00:03.885 --> 00:00:10.729
+A pull request arrives as a list in alphabetical order, so a page, its table and its test end up far apart.
+
+00:00:11.049 --> 00:00:14.878
+Review Helper groups the files that work together, and draws how they connect.
+
+00:00:16.148 --> 00:00:21.543
+It reads the change from the Git host, finds the links between files and suggests a reading order.
+
+00:00:21.863 --> 00:00:27.103
+You open a file, read its changes and its comments, mark it done and move to the next.
+
+00:00:28.373 --> 00:00:30.539
+Follow the change file by file on a graph.
+
+00:00:30.859 --> 00:00:34.751
+Let your assistant open the same view and fetch one section at a time.
+
+00:00:35.071 --> 00:00:38.028
+A plan that forgets a file or invents one is refused.
+
+00:00:39.298 --> 00:00:45.147
+It is a prototype, version 0.1. But alphabetical order was never a good way to tell a story.

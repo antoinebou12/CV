@@ -1,40 +1,68 @@
 {
-  "title": "Roles and dashboards in Laravel",
+  "title": "The badge, the doors and the sticker",
   "lines": [
     {
       "speaker": "A",
-      "text": "Log in as a normal user and you see your dashboard. Log in as an admin and you see something different. How does the app decide?"
+      "text": "You walk into an office building. Someone checks your badge at the front desk. What did they just do?"
     },
     {
       "speaker": "B",
-      "text": "That's the heart of AuthLaravel, a learning project Antoine built to practice access control with Laravel."
+      "text": "Decided I'm allowed in?"
     },
     {
       "speaker": "A",
-      "text": "So Laravel on the back, and what on the front?"
+      "text": "They checked who you are. That's authentication. Which rooms your badge opens is a separate question, called authorization. And the visitor sticker on your jacket, so nobody asks again at every door? That's a session."
     },
     {
       "speaker": "B",
-      "text": "Vue pages delivered through Inertia, which lets the backend serve pages without a separate API layer. The routes show the path: authenticated users reach their dashboard, and administrators get their own view."
+      "text": "Three ideas I always mix up, in one lobby."
     },
     {
       "speaker": "A",
-      "text": "And the security side?"
+      "text": "AuthLaravel is where Antoine practised all three. It's a lab from a security course, GTI619. The site has sign up, sign in, password reset, and an admin page that lists the accounts."
     },
     {
       "speaker": "B",
-      "text": "It works as a clean authentication template with sessions, JWT and role-based policies. It's mostly PHP, with TypeScript for the Vue pages."
+      "text": "What's the most interesting door in the building?"
     },
     {
       "speaker": "A",
-      "text": "A tidy starting point for any app that needs users and roles."
+      "text": "The one that gets tired of you. Fail five times for the same account from the same address, and the site makes you wait."
     },
     {
       "speaker": "B",
-      "text": "Right. The full page has the route details."
+      "text": "So a program can't just try thousands of passwords."
+    },
+    {
+      "speaker": "A",
+      "text": "It's slowed right down. And there's a quieter protection. When you sign in, you get a brand new sticker, a new session number."
+    },
+    {
+      "speaker": "B",
+      "text": "Why bother? I already had one."
+    },
+    {
+      "speaker": "A",
+      "text": "Because someone could have planted a sticker they know on you before you came in. If the number didn't change, they could follow you inside. That trick is called session fixation."
+    },
+    {
+      "speaker": "B",
+      "text": "I'll never look at a visitor sticker the same way."
+    },
+    {
+      "speaker": "A",
+      "text": "Under the hood, Laravel decides who may see what, and React draws the page. It started from Laravel's official sign-in starter kit."
+    },
+    {
+      "speaker": "B",
+      "text": "Could I use it for my own site?"
+    },
+    {
+      "speaker": "A",
+      "text": "No, it's coursework and some parts are unfinished. It's a place to learn, not a base for a real site."
     }
   ],
-  "audio_hash": "c6eb1393e3b816cc",
-  "duration_seconds": 52,
-  "source_hash": "e36a2609e678bb77"
+  "audio_hash": "7e0dbdd971f7badd",
+  "duration_seconds": 93,
+  "source_hash": "f860aa38b8d3f848"
 }

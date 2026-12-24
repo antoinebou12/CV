@@ -1,126 +1,181 @@
 ---
-title: "Salary: exploring Canadian salary guides and wage data"
+title: "Salary: compare Canadian pay from salary guides"
 date: 2026-11-05T12:00:00-05:00
-description: "Salary extracts Canadian salary guide PDFs and Job Bank wage tables with Python, then compares pay by job, province and region in notebooks."
-lastmod: 2026-11-06T00:30:00-05:00
+lastmod: 2026-12-23
+description: "Python scripts and notebooks that pull pay tables out of Canadian salary guide PDFs and compare jobs by province, region and level."
 translationKey: repository-note-salary
 repository_note: "Salary"
+docs: true
+mermaid: true
 ---
 
-# Salary
+## Why it exists
 
-<div class="repo-status-row"><span class="repo-badge kind">Data analysis</span><span class="repo-badge api">API</span><span class="repo-badge docker">Docker</span></div>
+"What does a cloud architect earn in Montréal?" The answer often sits in a salary guide: a long PDF where a recruitment firm prints a table of jobs and pay ranges for each region. You can read one table. You cannot sort it, filter it or set two regions side by side.
 
-<div class="repo-tech-badges"><span class="tag tool">Python</span><span class="tag tool">pandas</span><span class="tag tool">Polars</span><span class="tag tool">PyPDF2</span><span class="tag tool">Jupyter</span><span class="tag tool">FastAPI</span><span class="tag tool">BeautifulSoup</span><span class="tag tool">pre-commit</span></div>
+Salary is a data project from [AlgoÉTS](https://github.com/AlgoETS), the student algorithmic trading club at ÉTS, which I led. Another contributor, mrBlackHat777, also has commits in it. It turns guide PDFs and federal wage tables (CSV) into data frames, then compares jobs across provinces, regions and experience levels. The README states a further goal, a model that predicts pay from region, experience and education. No such model is in the repository yet.
 
-Salary is an AlgoÉTS data project about pay in Canada. It turns recruitment-firm salary guides (PDF) and federal wage tables (CSV) into data frames, then compares jobs across provinces, regions and experience levels. It is useful to anyone who wants to see how a job such as cloud architect is paid from one region to another, and to readers interested in extracting tables from PDF reports.
+{{< usecases >}}
 
-## Overview {#overview}
+## Reading a range: a small example
 
-The PDF path is handled by one script per guide edition. `src/pdf_salary_scraper_2023_1.py` and `src/pdf_salary_scraper_2024_1.py` read a guide in `data/pdf/` with PyPDF2, track the current province and region from fixed name lists, split each line into a job title and three salary ranges (entry, mid and senior) and save the result as a pickle in `data/pickle/`. `src/pdf.py` is an earlier PyMuPDF experiment that tags text by font size to find headings.
+A guide gives a range for each level. To compare two rows, take the middle of the range. These are the 2023 guide's numbers for a cloud architect in Montréal, in thousands of dollars a year:
 
-`src/wages_in_time.py` loads the Job Bank wage files `data/csv/wage_2012.csv` to `wage_2022.csv` with Polars, harmonizes column names across years, caches the combined table in `data/pickle/wages.pkl` and prints the best-paid jobs per year and the best-paid engineering jobs per province. `src/stackoverflow_scraper.py` scrapes the salary table of the 2022 Stack Overflow survey.
+| Level | Printed range | Midpoint |
+| --- | --- | --- |
+| Entry | 99.1 to 125.0 | (99.1 + 125.0) / 2 = 112.05 |
+| Mid | 112.2 to 143.1 | 127.65 |
+| Senior | 127.6 to 160.0 | 143.8 |
 
-Analysis happens in `sandbox/salary_exploration_2023.ipynb` and `sandbox/salary_exploration_2024.ipynb`, with helper versions of the same functions in `src/analyse.py`: split the ranges, compute means per level, rank jobs, filter engineering and Québec jobs, compare one job across regions and provinces, and find the jobs with the widest regional spread. `api/app.py` exposes the 2023 and 2024 pickles as JSON through FastAPI, and `web/` holds two static HTML pages.
+Senior divided by entry is 143.8 / 112.05, about 1.28: a senior midpoint about 28% above the entry one. A *median* does the next step. It sorts many midpoints and takes the one in the middle, so one odd value cannot drag it far.
 
-## Results from the 2023 guide {#results}
+## What works today
 
-The repository keeps the raw text of the 2023 guide (the README names Randstad as the source) in `sandbox/output/output.txt`: one line per table cell, tagged with the heading level it came from. Re-reading that file with the table headers kept, instead of assuming every row is entry / mid / senior, gives the numbers below. All amounts are the guide's own, in thousands of dollars per year, and each figure is the median of range midpoints (for "75.0 - 90.0", the midpoint is 82.5). The companion article, [What a Canadian salary guide says once the tables are read correctly]({{< ref "/posts/salary-guide-2023-results/index.md" >}}), tells the same story with more context.
+| Piece | What it does | State |
+| --- | --- | --- |
+| 2023 and 2024 extraction scripts | Read a guide with PyPDF2, track province and region, save a pickle | Produce files, with parsing errors (below) |
+| `src/pdf.py` | Earlier PyMuPDF experiment that tags text by font size | Experiment |
+| `src/wages_in_time.py` | Combines the Job Bank wage files of 2012 to 2022 | Written for an older Polars version |
+| `src/stackoverflow_scraper.py` | Reads the 2022 Stack Overflow survey salary table | Small and separate |
+| Notebooks in `sandbox/` | Rank jobs, filter engineering and Québec, compare regions | Saved outputs |
+| `api/app.py` | Serves the 2023 and 2024 data as JSON | Two routes |
+| Salary prediction model | The README's goal | Not written |
 
-**What is in the file.**
+## From a PDF page to a table
+
+{{< sequence title="Extracting the 2023 guide" >}}
+actors: You | Script | PDF guide | Pickle file
+You -> Script: Run the 2023 scraper
+Script -> PDF guide: Extract text page by page
+PDF guide --> Script: Lines of lower-case text
+Script -> Script: Remember the province and region seen
+Script -> Script: Split each line into job and numbers
+Script -> Pickle file: Save one row per job
+You -> Pickle file: Open it in a notebook
+Pickle file --> You: Data to sort and compare
+{{< /sequence >}}
+
+## How it is put together
+
+There is no central program. Each script reads files from `data/`, writes a pickle (a saved Python object), and the notebooks and the API read those pickles.
+
+{{< diagram "architecture" "The pickle files are the meeting point: scripts write them, notebooks and the API read them." >}}
+
+## Splitting a line of text
+
+PDF text has no table cells. A row arrives as one string, such as `administrative assistant43.6 - 56.449.9 - 61.355.2 - 66.7`. This code cuts it back into a job and three ranges.
+
+{{< walk lang="python" file="src/pdf_salary_scraper_2023_1.py" url="https://github.com/AlgoETS/Salary/blob/40b10f4d6a2a6670400b960c2476d9b7e494eaa1/src/pdf_salary_scraper_2023_1.py#L54-L81" >}}
+regex = r"^(\D+)(.*)$"
+
+# Extract job title
+match = re.match(regex, line)
+job_title = match.group(1).strip()
+
+# Split remaining numbers
+numbers = match[2]
+
+# 14.25 - 18.0 16.0 - 21.0 18.0 -21.0
+pattern = r'(\d+\.\d+)\s*-\s*(\d+\.\d+)'
+
+# Find all matches of the pattern in the line
+numbers = re.findall(pattern, numbers)
+
+if len(numbers) == 3:
+    entry_range = numbers[0][0] + "-" + numbers[1][1]
+    mid_range = numbers[1][0] + "-" + numbers[1][1]
+    senior_range = numbers[2][0] + "-" + numbers[2][1]
+elif (len(numbers) == 4):
+    continue
+#print(f"job: {job_title}, entry: {entry_range}, mid: {mid_range}, senior: {senior_range}")
+data['job'].append(job_title)
+data['entry'].append(entry_range)
+data['mid'].append(mid_range.strip())
+data['senior'].append(senior_range.strip())
+data['province'].append(current_province)
+data['region'].append(current_region)
+===
+1 | The pattern splits at the first digit: letters on the left, numbers on the right.
+4-5 | The left part is the job title.
+8 | The right part is everything that follows.
+11 | A range is two decimal numbers around a dash, with or without spaces.
+14 | All the ranges found in the line, in order.
+16-19 | Three ranges mean entry, mid and senior. Line 17 is wrong: it ends the entry range with the second range's high.
+20-21 | Lines with four ranges are skipped.
+23-28 | Adds the row. With fewer than three ranges, the previous line's values are used again.
+{{< /walk >}}
+
+Line 17 matters. On the Montréal cloud architect row, the entry range becomes 99.1 to 143.1. Its midpoint is 121.1 instead of 112.05, so every analysis of entry pay built on this file reads too high.
+
+## What a second reading of the 2023 guide shows
+
+The repository also keeps the raw text of the 2023 guide, which the README credits to Randstad, in `sandbox/output/output.txt`. Reading it with the table headers kept, instead of assuming every row is entry, mid and senior, gives cleaner figures. The article [What a Canadian salary guide says once the tables are read correctly]({{< ref "/posts/salary-guide-2023-results/index.md" >}}) tells that analysis with more context. All amounts are thousands of dollars a year, as medians of range midpoints.
 
 | Count | Rows |
 | --- | --- |
 | Rows with salary ranges | 19,387 |
-| In entry / mid / senior tables | 17,915 |
-| In tables by years of experience (1, 3, 5, 10 years) | 760 |
-| In tables by company revenue (10 M$, 100 M$, 1,000 M$) | 677 |
+| In entry, mid and senior tables | 17,915 |
+| In tables by years of experience | 760 |
+| In tables by company revenue | 677 |
 | Exact duplicates (same job, region and province) | 3,607 |
-| Broken ranges (high above three times low, or below low) | 3 |
-| Clean job-and-region rows left | 14,305 |
+| Broken ranges | 3 |
+| Clean job and region rows left | 14,305 |
 
-The 1,437 rows from the experience and revenue tables are finance and HR roles. The extraction scripts read them as entry, mid and senior, which is how a chief financial officer at a company with 1,000 M$ in revenue (594.1k at the top of the range) ends up as a "senior" salary in the notebooks. Of the clean rows, the 1,242 in the industrial support family are hourly rates ($19.8, $22.3 and $24.9 an hour at the three levels), so they are kept apart from the 13,063 annual rows, which cover 371 jobs in 57 regions.
+At least 35 rows fit none of these three kinds of table. The 1,437 rows from the experience and revenue tables are finance and HR roles. Read as entry, mid and senior, they turn a chief financial officer of a very large company (594.1k at the top) into a "senior" salary. Among the clean rows, 1,242 are hourly rates, so they stay apart from the 13,063 yearly ones, which cover 371 jobs in 57 regions.
 
-**Levels.** The median midpoint is 66.2k at entry level, 75.9k at mid level and 86.8k at senior level. The step between levels is very regular: senior pay is 1.30 times entry pay for the median job, and 80% of rows fall between 1.22 and 1.36.
+The median midpoint is 66.2k at entry, 75.9k at mid level and 86.8k at senior level. For the median job, senior pay is 1.30 times entry pay.
 
-![Horizontal bar chart of median mid-level pay by job family: technologies 97.2k, engineering 81.8k, marketing 81.7k, human resources 76.5k, manufacturing 75.3k, sales 64.7k, healthcare 57.0k, business support 54.8k, customer experience 54.8k](images/pay-by-job-family.svg "Median mid-level pay by job family in the 2023 guide. Technology roles sit about 15k above engineering and marketing.")
+![Horizontal bar chart of median mid-level pay by job family: technologies 97.2k, engineering 81.8k, marketing 81.7k, human resources 76.5k, manufacturing 75.3k, sales 64.7k, healthcare 57.0k, business support 54.8k, customer experience 54.8k](images/pay-by-job-family.svg "Median mid-level pay by job family in the 2023 guide.")
 
-**Provinces.** Alberta has the highest median mid-level midpoint (85.2k), then British Columbia (81.8k) and Saskatchewan (78.4k); Québec (71.4k) and Prince Edward Island (70.3k) are lowest. These medians mix whatever jobs each region lists, and Québec alone has 16 regions, most of them outside Montréal, so the gap is partly a difference in which jobs and places are counted, not only in pay for the same job.
+![Horizontal bar chart of median mid-level pay by province, from Alberta at 85.2k to Prince Edward Island at 70.3k](images/pay-by-province.svg "By province. The job mix differs between provinces, so compare the same job before drawing conclusions.")
 
-![Horizontal bar chart of median mid-level pay by province, from Alberta at 85.2k to Prince Edward Island at 70.3k](images/pay-by-province.svg "Median mid-level pay by province. The job mix differs between provinces, so compare the same job across cities before drawing conclusions.")
+Comparing one job across cities removes that mix. A mid-level full stack developer is at 112.4k in Montréal, 120.2k in Greater Toronto, 115.1k in Greater Vancouver and 111.7k in Calgary. A mid-level help desk analyst is at 61.6k in Montréal against 78.7k in Greater Toronto.
 
-**Same job, four cities.** Comparing one job across regions removes the job-mix effect. For developer and architect roles the four metro areas are within about 10% of each other: a mid-level full stack developer is at 112.4k in Montréal, 120.2k in Greater Toronto, 115.1k in Greater Vancouver and 111.7k in Calgary, and DevOps (development) is highest in Montréal at 110.0k. The exception is support work: a mid-level help desk analyst is at 61.6k in Montréal against 78.7k in Greater Toronto.
+![Grouped bar chart of mid-level pay for seven tech roles in Montréal, Greater Toronto, Greater Vancouver and Calgary](images/tech-pay-by-city.svg "Seven tech roles in four metro areas. Developer pay is close across cities; help desk pay is not.")
 
-![Grouped bar chart of mid-level pay for seven tech roles in Montréal, Greater Toronto, Greater Vancouver and Calgary](images/tech-pay-by-city.svg "Mid-level midpoints for seven tech roles in four metro areas. Developer pay is close across cities; help desk pay is not.")
+Among jobs listed in at least 25 regions, the highest mid-level medians are director of operations (190.4k), e-commerce director (159.7k) and construction director (153.6k). In technology, IT director leads (151.8k), then technical lead (143.1k).
 
-**Best-paid jobs.** Among jobs listed in at least 25 regions, the highest median mid-level midpoints are director of operations (190.4k), e-commerce director (159.7k), construction director (153.6k), manufacturing director (153.3k) and procurement director (152.3k). The best-paid technology roles are IT director (151.8k), technical lead (143.1k) and application architect (132.2k).
+## A trap in the comparison notebook
 
-**What the comparison notebook shows instead.** `sandbox/compare_2023_to_2024.ipynb` compares the 2023 and 2024 pickles directly. Its maximum-salary chart puts "receptionist (bilingual)" at 713k, the broken Simcoe County row, and shows the same 713k for 2024 because the 2024 minimum and maximum lists read their senior value from `df_sorted_2023`. In the 2024 pickle, `entry_max` has exactly the same mean (94.67) and standard deviation as `mid_max`, which points to an entry range assembled from the wrong numbers. The 2024 guide is also in French (`ingénieur·e chimiste`) while 2023 is in English, so jobs cannot be matched across the two years by title.
+`sandbox/compare_2023_to_2024.ipynb` shows 713k as the top "receptionist (bilingual)" salary for both years. The 2023 value comes from one broken row. The 2024 one appears because the notebook's 2024 lists read their senior value from the 2023 frame. The 2024 guide is also in French and the 2023 one in English, so jobs cannot be matched by title.
 
-![Notebook bar chart of maximum salaries in 2023 and 2024, with 713k for both years at senior level](images/notebook-max-salaries.png "The saved notebook chart: both senior bars show the 713k outlier, the 2024 one because of a copy-paste of the 2023 frame.")
+![Notebook bar chart of maximum salaries in 2023 and 2024, with 713k for both years at senior level](images/notebook-max-salaries.png "Both senior bars show the same outlier, the 2024 one because of a copy and paste.")
 
-## Getting started {#installation}
+A chart is only as good as the parsing under it. A value that large is a reason to open the PDF.
 
-The README lists these steps:
+## Run it
+
+These steps come from the repository. I did not run them again for this page. Start from the root, since scripts use paths such as `data/pdf/2023_salary_guide.pdf`.
 
 ```bash
 pip install -r requirements.txt
-python src/pdf.py
+python src/pdf_salary_scraper_2023_1.py
 jupyter notebook
 ```
 
-Run the extraction scripts from the repository root, since they use paths such as `data/pdf/2023_salary_guide.pdf`:
-
-```bash
-python src/pdf_salary_scraper_2023_1.py
-python src/wages_in_time.py
-```
-
-`api/setup.md` describes Docker and Vercel deployment of the API; locally, it can be started with uvicorn from the `api/` directory:
+`requirements.txt` lacks PyMuPDF, Polars and BeautifulSoup, which some scripts import. The README also names two scripts that do not exist under those names. For the API:
 
 ```bash
 cd api
 uvicorn app:app --reload
 ```
 
-## Repository guide {#reader-guide}
+Start it from `api/`: it reads the pickles through `../data`. The Docker and Vercel files disagree with that layout (the Dockerfile calls `unicorn`, Compose maps another port), so expect to fix them before hosting.
 
-- `src/pdf_salary_scraper_2023_1.py` and `src/pdf_salary_scraper_2024_1.py` extract the 2023 and 2024 guides (the README names Randstad as the source); the `_2` and `generic_wip` scripts are function-based variants.
-- `src/wages_in_time.py` combines the 2012–2022 Job Bank wage tables.
-- `src/stackoverflow_scraper.py` scrapes the Stack Overflow survey salary table.
-- `src/analyse.py` and `src/utils.py` hold analysis and pickle helpers; `src/__init__.py` lists provinces and regions.
-- `sandbox/` contains the 2023 and 2024 exploration notebooks and a 2023-to-2024 comparison.
-- `data/pdf/`, `data/csv/`, `data/pickle/` and `data/geo/` hold source guides from several recruitment firms, wage tables, extracted pickles and province shapefiles; `data/csv/README.md` documents the wage columns.
-- `api/` contains the FastAPI app, Dockerfile, Compose file and deployment notes.
-- `web/index.html` shows 2023 results as static text; `web/job_search.html` is a search form mock-up.
+## Access it needs
 
-## Features {#features}
+| It uses | For | What to be careful about |
+| --- | --- | --- |
+| Local files in `data/` | Guides, wage tables, results | The repository is large |
+| Pickle files | Sharing data between steps | Loading a pickle can run code. Only load files you trust or built |
+| Network | The Stack Overflow scraper | One public page |
+| An HTTP port | The API | No login, and any website may call it (CORS is open) |
 
-- extract job, province, region and entry, mid and senior ranges from salary guide PDFs;
-- combine eleven years of Job Bank wage tables into one Polars data frame;
-- rank jobs by maximum salary, overall, per year, per province and for engineering roles;
-- compare one job across regions and provinces and find the widest regional gaps;
-- scrape Stack Overflow survey salaries;
-- serve the extracted 2023 and 2024 guides as JSON through FastAPI.
+The salary guides belong to the firms that published them. Read their terms before you reuse their tables.
 
-## Limits {#limits}
+## Where to look in the code
 
-- The README states the goal of a salary prediction model by region, experience and education; the repository contains extraction and exploration code, but no model.
-- The README commands name `src/pdf_salary_scraper.py` and a root `stackoverflow_scraper.py`, which do not exist under those names.
-- `requirements.txt` misses PyMuPDF, Polars and BeautifulSoup, which the scripts import; `src/wages_in_time.py` uses an older Polars API.
-- Province and region come from the first name in a fixed list found anywhere on the page, the entry range joins the low of the first pair with the high of the second, and four-range lines are skipped. The README and `web/index.html` list a bilingual receptionist at $713,000 as the top 2023 salary, which points to extraction errors.
-- `src/wages_in_time.py` annualizes hourly wages with 40 × 45 hours in one function and 45 × 45 in another, and flags the 2017 and 2018 files as badly formatted.
-- Deployment files disagree: `vercel.json` builds a root `app.py` while the app is `api/app.py`, the Dockerfile runs `unicorn` on port 8000 while Compose maps 5000, and the API reads pickles through `../data` relative paths.
-- `src/test.py` imports functions that do not exist, and `setup.py` still points to a `code` package directory and a template description.
-
-## Sources {#sources}
-
-- [GitHub repository](https://github.com/AlgoETS/Salary)
-- [README](https://github.com/AlgoETS/Salary/blob/main/README.md)
-- [`src/pdf_salary_scraper_2024_1.py`](https://github.com/AlgoETS/Salary/blob/main/src/pdf_salary_scraper_2024_1.py)
-- [`src/wages_in_time.py`](https://github.com/AlgoETS/Salary/blob/main/src/wages_in_time.py)
-- [`sandbox/salary_exploration_2023.ipynb`](https://github.com/AlgoETS/Salary/blob/main/sandbox/salary_exploration_2023.ipynb)
-- [`sandbox/compare_2023_to_2024.ipynb`](https://github.com/AlgoETS/Salary/blob/main/sandbox/compare_2023_to_2024.ipynb)
-- [`sandbox/output/output.txt`](https://github.com/AlgoETS/Salary/blob/main/sandbox/output/output.txt)
-- [`api/app.py`](https://github.com/AlgoETS/Salary/blob/main/api/app.py)
-- [`data/csv/README.md`](https://github.com/AlgoETS/Salary/blob/main/data/csv/README.md)
+- [`src/pdf_salary_scraper_2024_1.py`](https://github.com/AlgoETS/Salary/blob/main/src/pdf_salary_scraper_2024_1.py): the 2024 extraction.
+- [`src/wages_in_time.py`](https://github.com/AlgoETS/Salary/blob/main/src/wages_in_time.py): wages over time. It annualizes hourly pay with 40 × 45 hours in one function and 45 × 45 in another.
+- [`src/analyse.py`](https://github.com/AlgoETS/Salary/blob/main/src/analyse.py): ranking and comparison helpers.
+- [`data/csv/README.md`](https://github.com/AlgoETS/Salary/blob/main/data/csv/README.md): the wage columns.

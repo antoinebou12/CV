@@ -1,0 +1,11 @@
+{{- /* Short project video: video.<lang>.mp4 in the page bundle, made by scripts/build/generate_project_videos.py.
+       Nothing downloads before play except the poster. Captions come from video.<lang>.vtt. */ -}}
+{{- $page := . -}}{{- $fr := eq .Lang "fr" -}}
+{{- with .Resources.GetMatch (printf "video.%s.mp4" .Lang) -}}
+<figure class="proj-video">
+  <video controls playsinline preload="none" width="1280" height="720"{{ with $page.Resources.GetMatch (printf "video.%s.webp" $page.Lang) }} poster="{{ .RelPermalink }}"{{ end }} aria-label="{{ if $fr }}Vidéo de présentation{{ else }}Project video{{ end }}">
+    <source src="{{ .RelPermalink }}" type="video/mp4">
+    {{ with $page.Resources.GetMatch (printf "video.%s.vtt" $page.Lang) }}<track kind="captions" src="{{ .RelPermalink }}" srclang="{{ $page.Lang }}" label="{{ if $fr }}Français{{ else }}English{{ end }}">{{ end }}
+  </video>
+</figure>
+{{- end -}}

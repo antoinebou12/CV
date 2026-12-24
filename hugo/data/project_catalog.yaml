@@ -1,0 +1,70 @@
+# Projects page: which group each project belongs to. [EN, FR] pairs.
+# Every folder in content/projects/notes must appear once in groups (the build stops otherwise).
+# Numbers checked on 2026-12-23: NuGet, pepy.tech, Docker Hub and GitHub.
+downloads:
+  serilog-sinks-sentrysdk: ["302,000 downloads", "302 000 téléchargements"]
+  marketwatch: ["39,000 downloads", "39 000 téléchargements"]
+# Card pictures: a file of the page bundle, or a path under static/. Projects not listed show their first diagram.
+pictures:
+  uml-mcp: images/projects/uml-mcp-chat.webp
+  reviewhelper: images/graph.webp
+  spec-driven-helper: images/sign-in.webp
+  serilog-sinks-sentrysdk: images/projects/serilog-sinks-sentrysdk.webp
+  ipc-toolkit: images/projects/ipc-toolkit.webp
+  dimension: images/projects/play-dimension.webp
+  truemapdata: images/projects/play-truemapdata.webp
+  mistubavideo: images/cube-throw.webp
+  wearmachine: images/assembly-iso.png
+  retroarch-web-games: images/projects/play-retroarch.webp
+  artemis-switch: images/projects/artemis-switch.webp
+  nxsand: images/banner.webp
+  another-install-script: images/menu.webp
+  marketwatch: images/projects/marketwatch.webp
+  simulateur: images/market-overview.png
+  nova-backtest: images/profits.webp
+  legostracker: images/schema.webp
+  similityvectorembedding: images/tsne-qdrant.png
+  maestro: images/app.webp
+
+# Demos inside project pages. `anchor` is the heading above the demo, per language.
+playable:
+  - { slug: dimension, img: images/projects/play-dimension.webp, anchor: [try-it-here, essayez-le-ici], title: ["Robot arms, jellies and a mountain route", "Bras robotisés, gelées et chemin de montagne"], text: ["Four small demos running Dimension's own Rust code.", "Quatre petites démos qui exécutent le code Rust de Dimension."] }
+  - { slug: truemapdata, img: images/projects/play-truemapdata.webp, anchor: [turn-a-real-surface-in-your-browser, tournez-une-vraie-surface-dans-votre-navigateur], title: ["Turn a measured coin", "Tournez une pièce mesurée"], text: ["Real scanned surfaces to turn and cut open, with their roughness.", "De vraies surfaces numérisées à tourner et à couper, avec leur rugosité."] }
+  - { slug: retroarch-web-games, img: images/projects/play-retroarch.webp, anchor: [play-it-here, jouez-ici], title: ["A Game Boy puzzle in RetroArch", "Un casse-tête Game Boy dans RetroArch"], text: ["The real emulator, running a free game. Works with a keyboard or by touch.", "Le vrai émulateur, avec un jeu libre. Au clavier ou au doigt."] }
+groups:
+  - id: tools
+    label: ["Developer tools", "Outils de développement"]
+    repos: [uml-mcp, serilog-sinks-sentrysdk, comfyui-uml, d2copenaiplugin, kroki-playground, uml-skill, donneesqc-mcp, reviewhelper, spec-driven-helper, githubsimplefiledownloader, dotfiles]
+  - id: graphics
+    label: ["Graphics and simulation", "Infographie et simulation"]
+    repos: [ipc-toolkit, dimension, truemapdata, polyfemblenderplugin, mistubavideo, bloc, greenscreenvideotoalphapngs, llm2svg]
+  - id: wear
+    label: ["Surface wear research", "Recherche sur l’usure"]
+    repos: [weartrailsexperiments, wearsurfacesdatasets, wearmachine, wearblender]
+  - id: games
+    label: ["Games and handhelds", "Jeux et consoles"]
+    repos: [retroarch-web-games, artemis-switch, sm64coopdx-switch-n3ds, flashgames, nxsand, artemis-n3ds, switch-wifi]
+  - id: home
+    label: ["Home lab and devices", "Homelab et appareils"]
+    repos: [hass-renpho, hdr-10bpp-display-test, mediaboxdockercompose, dashercontrol, esp32-7seg, chitui, pan-tilt-controller, rawanalyser, another-install-script]
+  - id: data
+    label: ["Markets and data", "Marchés et données"]
+    repos: [ainewstracker, marketwatch, tradingviewbuilder, batchbacktesting, simulateur, markokchainmontecarlo, kelly-rm, similityvectorembedding, legostracker, salary, sport-arbitrage, nova-backtest, audiotranscript]
+  - id: teaching
+    label: ["Teaching", "Enseignement"]
+    repos: [workshop1, tch099, architecture]
+  - id: web
+    label: ["Web apps", "Applications web"]
+    repos: [cv, authlaravel, springbootfilesuploader, linkshare, wordsenigma, maestro, novatorem, jsonresume-theme-kendall]
+# Pull requests by antoinebou12 that maintainers of other projects merged (checked with the GitHub API).
+upstream:
+  - { repo: ipc-toolkit, url: "https://github.com/ipc-sim/ipc-toolkit", prs: [210, 208, 144, 136, 123], what: ["Anisotropic friction, GPU collision fixes, adhesion docs and a dev container", "Frottement anisotrope, correctifs de collision sur GPU, documentation de l’adhésion et conteneur de développement"] }
+  - { repo: Scalable-CCD, url: "https://github.com/Continuous-Collision-Detection/Scalable-CCD", prs: [5], what: ["CUDA build fix on Windows", "Correctif de compilation CUDA sous Windows"] }
+  - { repo: Moonlight-Switch, url: "https://github.com/XITRIX/Moonlight-Switch", prs: [286], what: ["Support for Switch system version 21.2.0", "Prise en charge du système 21.2.0 de la Switch"] }
+  - { repo: surfalize, url: "https://github.com/fredericjs/surfalize", prs: [20], what: ["Reads TrueMap height maps", "Lecture des cartes de hauteur TrueMap"] }
+# These repositories are not public. Their pages explain the idea and how it works, without names, links or code.
+private:
+  - { page: trailer-highlights, name: ["Trailer highlights", "Moments forts d’une bande-annonce"], text: ["Finds the liveliest ten seconds of a film trailer by measuring how fast the picture moves and changes.", "Trouve les dix secondes les plus vivantes d’une bande-annonce en mesurant la vitesse à laquelle l’image bouge et change."] }
+  - { page: shared-free-time, name: ["Shared free time", "Temps libre en commun"], text: ["Compares two weekly calendars and shows when both people are free.", "Compare deux calendriers de la semaine et montre quand les deux personnes sont libres."] }
+  - { page: film-suggestions, name: ["Film suggestions", "Suggestions de films"], text: ["Suggests films from people who rated like you, or from titles close in meaning.", "Propose des films selon les gens qui notent comme vous, ou selon le sens d’un titre."] }
+  - { page: surface-viewer, name: ["Surface viewer", "Visionneuse de surfaces"], text: ["An early browser workspace for terrains and 3D models. Its ideas live on in the TrueMapData demo.", "Un premier espace de travail web pour les terrains et les modèles 3D. Ses idées vivent dans la démo de TrueMapData."] }

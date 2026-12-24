@@ -1,0 +1,9 @@
+[*] --> Stopped
+Stopped --> Countdown : start
+Stopped --> Stopwatch : start (stopwatch)
+Countdown --> Paused : pause
+Stopwatch --> Paused : pause
+Paused --> Countdown : start\n(new task)
+Countdown --> Stopped : stop
+Stopwatch --> Stopped : stop
+Paused --> Stopped : stop

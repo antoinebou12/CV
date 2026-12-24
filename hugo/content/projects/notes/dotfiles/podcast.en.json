@@ -1,36 +1,68 @@
 {
-  "title": "Dotfiles: a shell setup in one script",
+  "title": "The evening you lose to a new computer",
   "lines": [
     {
       "speaker": "A",
-      "text": "New machine, same terminal you love, in a single command. That's the idea behind Antoine's dotfiles."
+      "text": "There's a special kind of lost evening. It comes right after you get a new computer."
     },
     {
       "speaker": "B",
-      "text": "What does the installer actually do?"
+      "text": "Install the editor, install the theme, install the thing that installs the other things."
     },
     {
       "speaker": "A",
-      "text": "It manages packages, configuration files and upstream projects, so a fresh machine ends up with his shell and editor setup."
+      "text": "Antoine got tired of it, so he wrote it down as scripts. The project is called dotfiles, after the settings files on Linux whose names start with a dot."
     },
     {
       "speaker": "B",
-      "text": "Does it only work on one Linux flavour?"
+      "text": "Why the dot?"
     },
     {
       "speaker": "A",
-      "text": "No. It supports apt, dnf and pacman, so it covers several distributions. And it's idempotent, meaning you can run it again safely and it only does what's missing."
+      "text": "It's how those files are named, and it became a nickname. People keep them in a repository so the evening shrinks to a command."
     },
     {
       "speaker": "B",
-      "text": "And the config itself?"
+      "text": "And one command installs everything?"
     },
     {
       "speaker": "A",
-      "text": "Modular Zsh and Vim setups, all in shell scripts under the MIT license. The written page has the layout."
+      "text": "You choose a step at a time. Say you want the text editor Vim, ready to use. The script installs it, fetches a ready-made set of settings by someone else, and runs their installer."
+    },
+    {
+      "speaker": "B",
+      "text": "Does it work on any Linux?"
+    },
+    {
+      "speaker": "A",
+      "text": "That's the interesting part. Each family of Linux has its own tool for installing software, and they don't agree. So one function reads a small file where the system says who it is, then picks the right tool."
+    },
+    {
+      "speaker": "B",
+      "text": "So the rest of the script doesn't have to care."
+    },
+    {
+      "speaker": "A",
+      "text": "Right. Everything else just says \"install this\", and that function does the translating."
+    },
+    {
+      "speaker": "B",
+      "text": "Should I run it on my laptop tonight?"
+    },
+    {
+      "speaker": "A",
+      "text": "Read it first, because it asks for administrator rights. Try it in a throwaway virtual machine. Some of the versions it installs date from 2021, and the uninstaller removes a lot more than settings."
+    },
+    {
+      "speaker": "B",
+      "text": "So a good notebook to borrow ideas from."
+    },
+    {
+      "speaker": "A",
+      "text": "And a good excuse to start your own."
     }
   ],
-  "audio_hash": "cdc1d2ea55518505",
-  "duration_seconds": 41,
-  "source_hash": "484cb0d1d83dd5c6"
+  "audio_hash": "0d024a49a8434672",
+  "duration_seconds": 86,
+  "source_hash": "674c526b1c32d9f5"
 }

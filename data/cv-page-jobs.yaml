@@ -1,0 +1,157 @@
+# Full text of each role on the CV page, [EN, FR]. The PDF uses the shorter bullets in cv-page.yaml.
+la-caisse:
+  lead: [Internship supporting application delivery for Digital and Analytics Solutions in Montréal., Stage à Montréal au sein du secteur Solutions numériques et analytiques.]
+  highlights:
+  - ['Modernized application deployment on AWS with AWS CDK, packaging services as container images in Amazon ECR and running them on Amazon ECS', 'Modernisé le déploiement d''applications sur AWS avec AWS CDK, en publiant les images de conteneurs dans Amazon ECR et en les exécutant sur Amazon ECS']
+  - ['Built an AI-assisted documentation system that maps the company''s technologies and data, supporting security-risk audits and showing how teams connect', 'Développé un système de documentation automatique assisté par IA qui cartographie les technologies et les données de l''entreprise, pour l''audit des risques de sécurité et la vue des liens entre équipes']
+  - ['Developed business-process automation with SharePoint, TypeScript, C# and .NET', 'Automatisé des processus d''affaires avec SharePoint, TypeScript, C# et .NET']
+  - [Contributed to API integrations with Microsoft Graph and migration work from SnapLogic, Contribué aux intégrations par API avec Microsoft Graph et aux travaux de migration depuis SnapLogic]
+  - [Worked with a cross-functional team to turn business needs into application and integration requirements, 'Précisé les besoins de développement et d''intégration avec une équipe transversale, à partir des besoins d''affaires']
+  - ['Extracted guidelines from existing documentation into one shared reference, and worked with several teams on refactoring projects and cross-team initiatives in French and English', 'Extrait les lignes directrices de la documentation existante pour les regrouper dans un référentiel commun, et travaillé avec plusieurs équipes sur des refactorisations et des chantiers transversaux, en français comme en anglais']
+  tech:
+  - [AWS CDK, 'AWS (ECR, ECS)', Python, AI documentation, SharePoint, Microsoft Graph, TypeScript, C#, .NET, SnapLogic, API integrations]
+  - [AWS CDK, 'AWS (ECR, ECS)', Python, Documentation par IA, SharePoint, Microsoft Graph, TypeScript, C#, .NET, SnapLogic, Intégrations API]
+  soft:
+  - [Cross-functional collaboration, Requirements clarification, Stakeholder communication, Bilingual collaboration (FR/EN)]
+  - [Collaboration interfonctions, Clarification des besoins, Communication avec les parties prenantes, Collaboration bilingue (FR/EN)]
+imc2:
+  lead: ['Owned secure research delivery on GCP: GitLab CI/CD, automated testing, and analyst-facing risk tooling.', 'Piloté la livraison sécurisée de plateformes de recherche sur GCP : CI/CD GitLab, tests automatisés et outils de risque pour les analystes.']
+  highlights:
+  - [Split a monolith into per-service repos and ran 5 GitLab CI/CD pipelines with dedicated runners on GCP across two GKE clusters; Terraform handled networking and observability so cloud releases stayed repeatable, Scindé un monolithe en dépôts par service et piloté 5 pipelines GitLab CI/CD avec runners dédiés sur GCP sur deux clusters GKE; réseau et observabilité en Terraform pour des mises en production reproductibles]
+  - ['Containerized workloads on Docker, ran research GKE on GCP with workload networking, and rolled out services through Terraform to ship infrastructure changes with less risk', 'Containerisé les charges sur Docker, exploité les clusters GKE de recherche sur GCP (réseau des charges) et déployé les services via Terraform pour livrer les changements d''infrastructure avec moins de risque']
+  - [Added JUnit and Playwright E2E coverage across 5 Java microservices so regressions surfaced before release, Ajouté couverture JUnit et tests E2E Playwright sur 5 microservices Java pour faire remonter les régressions avant mise en production]
+  - ['Wired Android builds into GitLab CI/CD and promoted them into the Terraform-managed GKE stack on GCP, keeping mobile releases aligned with Kubernetes-backed backends', 'Raccordé les builds Android à GitLab CI/CD et les a promus vers la pile GKE gérée par Terraform sur GCP, alignant le mobile sur les backends sous Kubernetes']
+  - ['Built scripted cybersecurity risk analysis across 1000+ risks and 181+ threat categories: weighted scoring, star-based prioritization, and an Angular triage UI so analysts worked from consistent context', 'Livré une analyse scriptée des risques cybersécurité sur 1000+ risques et 181+ catégories de menaces : score pondéré, priorisation par étoiles et interface Angular de triage pour un contexte homogène entre analystes']
+  tech:
+  - [Java, Kotlin, Android, Docker, Kubernetes, Terraform, GitLab CI/CD, GCP, JUnit, Playwright, Angular]
+  - [Java, Kotlin, Android, Docker, Kubernetes, Terraform, GitLab CI/CD, GCP, JUnit, Playwright, Angular]
+  soft:
+  - [Cross-functional collaboration, Stakeholder communication, Prioritization with research analysts]
+  - [Collaboration interfonctions, Communication avec les parties prenantes, Priorisation avec les analystes de recherche]
+polytechnique:
+  lead: null
+  highlights:
+  - ['Under LOG 8100 secure-delivery goals, authored and refreshed DevSecOps-aligned lab and lecture artifacts so students practiced current release-security patterns', 'Sous les objectifs LOG 8100 de livraison sécurisée, rédigé et actualisé travaux et supports alignés DevSecOps pour ancrer les pratiques industrielles de sécurité en livraison']
+  - ['Across approximately 20 concurrent teams, built and maintained the GitLab workspace layout (repos, CI/CD templates, runners, workflows) with permissioning, reducing admin friction during the term', 'Pour environ 20 équipes en parallèle, structuré et maintenu l''espace GitLab (dépôts, modèles CI/CD, runners, workflows) avec gestion des droits, réduisant friction administrative durant la session']
+  - ['When project teams stalled on platform basics, coached container build, deploy, and debug flows in Docker and Kubernetes, unblocking lab milestones', 'Lorsque des équipes bloquaient sur les fondamentaux plateforme, coaché construction, déploiement et débogage sous Docker et Kubernetes, débloquant jalons de laboratoire']
+  - ['Taught security with OWASP-driven examples (common risks, safe defaults, remediation) tied to hands-on lab scenarios', 'Enseigné la sécurité avec exemples OWASP (risques fréquents, pratiques sûres, remédiation) reliés à des scénarios de laboratoire']
+  - [Graded labs and coached on assignments so resubmissions came back cleaner and faster, Corrigé travaux pratiques et coaché sur les livrables pour des remises plus propres et plus rapides]
+  tech:
+  - [GitLab, CI/CD, DevSecOps, Docker, Kubernetes, OWASP, Secure coding, Linux]
+  - [GitLab, CI/CD, DevSecOps, Docker, Kubernetes, OWASP, Codage sécurisé, Linux]
+  soft:
+  - [Team coaching, Constructive feedback, Classroom facilitation]
+  - [Coaching d'équipe, Rétroaction constructive, Animation en salle de classe]
+ets:
+  lead: null
+  highlights:
+  - ['Taught labs, integrator-project support, and office hours on mobile/UX, integrator-project, and distributed-data tracks across multiple ÉTS terms (e.g., TCH 057 Winter 2024; IND 500 Fall 2025; TCH 099 Summer 2024, Winter 2025, Summer 2025; GTI 660 Summer 2024; GTI 320 Winter 2026)', 'Animé laboratoires, soutenu le projet intégrateur et tenu des permanences sur les parcours mobile/UX, intégrateur et données distribuées sur plusieurs sessions à l''ÉTS (p. ex. TCH 057 hiver 2024; IND 500 automne 2025; TCH 099 été 2024, hiver 2025, été 2025; GTI 660 été 2024; GTI 320 hiver 2026)']
+  - ['When distributed-data labs needed modernization, authored and refreshed SQL, MongoDB, Kafka, and PostgreSQL exercises with rubrics and actionable feedback for IND 500, GTI 660, and related cohorts, matching assessments to learning outcomes', 'Face au renouvellement des laboratoires données distribuées, conçu et mis à jour exercices SQL, MongoDB, Kafka et PostgreSQL avec grilles et rétroaction actionnable pour IND 500, GTI 660 et cohortes associées, accordant l''évaluation aux résultats d''apprentissage']
+  - ['For TCH 099 integrator teams blocked by integration issues, debugged architecture and backend/data pipelines, sustained Azure-backed course infrastructure, and coached milestones and SCRUM routines so students shipped end-to-end features', 'Pour équipes intégrateur TCH 099 bloquées sur l''intégration, débogué architecture et pipelines backend/données; maintenu l''infrastructure de cours sur Azure et le coaching SCRUM; guidé les jalons pour que les étudiants livrent des parcours bout-en-bout']
+  - ['Facilitated TCH 057 mobile/UX labs and GTI 320 (Winter 2026) delivery, keeping sessions on track by resolving tooling and concept questions quickly', 'Animé laboratoires mobile/UX TCH 057 et GTI 320 (hiver 2026), en résolvant rapidement questions d''outillage et de concepts']
+  tech:
+  - [SQL, MongoDB, Kafka, PostgreSQL, Distributed databases, Azure, Android Studio, UI/UX, SCRUM]
+  - [SQL, MongoDB, Kafka, PostgreSQL, bases de données distribuées, Microsoft Azure, Android Studio, UI/UX, SCRUM]
+  soft:
+  - [Student mentorship, Rubric-driven feedback, Patience under deadline pressure]
+  - [Mentorat étudiant, Rétroaction fondée sur les grilles, Patience sous échéances serrées]
+ionodes:
+  lead: ['IoT platform engineering: tenant-aware subscriptions, observability, streaming protocols, and safer releases.', 'Plateforme IoT : accès multi-organisation, observabilité, protocoles de streaming et livraisons plus sûres.']
+  highlights:
+  - ['Addressed organization-scoped access for an IoT platform by designing a three-tier Auth0 subscription model, gating product capabilities per tenant', 'Répondu aux besoins d''accès multi-organisation sur plateforme IoT en concevant un modèle d''abonnement Auth0 à trois niveaux, segmentant les capacités par locataire']
+  - [Integrated Sentry SDK in C# with Serilog so production errors were easier to trace for support and engineering, Intégré le SDK Sentry en C# avec Serilog pour tracer les erreurs en production (support et développement)]
+  - [Worked through ONVIF and WebRTC constraints for IoT-scale video streaming, Travaillé les contraintes ONVIF et WebRTC pour le streaming vidéo à l'échelle IoT]
+  - [Ran Azure DevOps pipelines with feature flags and repeatable promotion workflows, Exploité Azure DevOps avec feature flags et promotions reproductibles]
+  tech:
+  - [C#, .NET, Azure DevOps, Auth0, Sentry, Serilog, UML, Microservices, ONVIF, WebRTC]
+  - [C#, .NET, Azure DevOps, Auth0, Sentry, Serilog, UML, Microservices, ONVIF, WebRTC]
+  soft:
+  - [Requirements clarification, Partner communication, Calm under production pressure]
+  - [Clarification des besoins, Communication avec partenaires, Sang-froid en production]
+intact:
+  lead: ['Co-op backend work on onboarding, legacy enrollment, mobile auth, and operational visibility for microservices.', 'Stage backend : intégration nouveaux clients, systèmes hérités, authentification mobile et visibilité opérationnelle.']
+  highlights:
+  - ['Built a 6-step signup flow and mobile-app observability on Kotlin/Spring Boot microservices for 10,000+ active users', Construit un parcours d'inscription en 6 étapes et l'observabilité mobile sur microservices Kotlin/Spring Boot pour 10 000+ utilisateurs actifs]
+  - [Built signup-date-aware onboarding campaigns for first-touch marketing, 'Pour l''intégration nouveaux clients, conçu campagnes sensibles aux dates d''inscription, personnalisant le premier contact sur canaux marketing']
+  - [Added enrollment API flows on legacy systems so new clients reached active coverage faster, Ajouté des flux API d'inscription sur systèmes hérités pour activer les nouveaux clients plus vite]
+  - [Built Kotlin login and MFA APIs for mobile clients while keeping policy controls in place, Construit API connexion et MFA Kotlin pour applis mobiles en conservant les contrôles de politique]
+  - [Extended ELK with Kibana dashboards and harmonized microservice error codes so ops had consistent incident signals, Enrichi la pile ELK avec tableaux Kibana et codes d'erreur harmonisés pour des signaux d'incident cohérents côté opérations]
+  tech:
+  - [Kotlin, Spring Boot, GraphQL, MongoDB, Microservices, Docker Swarm, Jira, ELK, Kibana, SAFe]
+  - [Kotlin, Spring Boot, GraphQL, MongoDB, Microservices, Docker Swarm, Jira, ELK, Kibana, SAFe]
+  soft:
+  - [Agile teamwork, Incident communication, Cross-team coordination]
+  - [Travail en équipe agile, Communication d'incidents, Coordination interéquipes]
+divine-essence:
+  lead: ['CommerceBuild storefront: UX refresh, SEO-oriented merchandising, checkout flows, and support tooling.', 'Vitrine CommerceBuild : UX, merchandising orienté SEO, parcours d''achat et outils de support.']
+  highlights:
+  - [Redesigned the FR/EN blog on a bilingual CommerceBuild site for clearer navigation and better accessibility, 'Modernisé site commerce bilingue en refondant blog FR/EN pour navigation plus claire et accessibilité renforcée, améliorant expérience d''achat de base']
+  - [Added CommerceBuild dynamic sales labels tuned for search/SEO on product pages, Déployé étiquettes de vente dynamiques CommerceBuild optimisées recherche/SEO sur les fiches produit]
+  - [Implemented a custom Add-to-Cart API on CommerceBuild to shorten checkout, Implémenté un flux API « Ajouter au panier » sur CommerceBuild pour raccourcir le passage en caisse]
+  - ['Trained staff on HTML/CSS/JS and handled storefront support, which cut repeat maintenance questions', 'Formé l''équipe en HTML/CSS/JS et assuré le support vitrine, ce qui a réduit les questions répétées sur la maintenance']
+  - ['Fixed popup, banner, and grid regressions and added a 3CX chatbot for self-serve support', 'Corrigé régressions pop-up, bannière et grille et ajouté un chatbot 3CX pour le support en libre-service']
+  tech:
+  - [HTML, CSS, JavaScript, CommerceBuild, 3CX, SEO]
+  - [HTML, CSS, JavaScript, CommerceBuild, 3CX, SEO]
+  soft:
+  - [Client communication, UX empathy, Staff training]
+  - [Communication client, Empathie UX, Formation du personnel]
+power-go:
+  lead: ['Co-op inventory platform: multi-format ingestion, marketplace integrations, and FX-aware pricing.', 'Stage inventaire : formats multiples d''import, places de marché et prix multi-devises.']
+  highlights:
+  - ['Built a Python/Django/Vue.js/PostgreSQL parser for supplier feeds (XML, JSON, CSV, Excel), replacing one-off scripts', 'Construit un analyseur Python/Django/Vue.js/PostgreSQL pour flux fournisseurs (XML, JSON, CSV, Excel), remplaçant scripts ponctuels']
+  - [Integrated Facebook Shop and Marketplace APIs so catalog data synced without double entry, Intégré les APIs Facebook Shop et Marketplace pour synchroniser le catalogue sans double saisie]
+  - [Added an exchange-rate service tied to inventory and effective dates to keep CAD/USD catalogs aligned, Ajouté un service de taux de change lié à l'inventaire et aux dates d'effet pour garder les catalogues CAD/USD alignés]
+  tech:
+  - [Python, Django, Vue.js, PostgreSQL, MongoDB, JavaScript, REST API, Git, Jira, Full-stack development]
+  - [Python, Django, Vue.js, PostgreSQL, MongoDB, JavaScript, REST API, Git, Jira, développement full-stack]
+  soft:
+  - [Remote collaboration, Supplier-facing problem solving]
+  - [Collaboration à distance, Résolution de problèmes avec fournisseurs]
+wandrian:
+  lead: null
+  highlights:
+  - ['On the Italiarail stack with Railkey Tech: integrated Braintree, updated ticketing UI to new brand guidelines, extended purchase APIs, and tightened booking flow performance', 'Sur billetterie Italiarail, collaboré avec Railkey Tech pour performance et UX, intégré Braintree, aligné UI aux nouvelles lignes directrices et étendu APIs d''achat, stabilisant parcours réservation bout-en-bout']
+  - ['Accelerated internal support by building Django, Pyramid, and jQuery tools plus a currency-usage dashboard, replacing ad hoc spreadsheets for CS and finance', 'Accéléré support interne en construisant outils Django, Pyramid et jQuery plus tableau d''analyse d''usage des devises, remplaçant feuilles ad hoc pour service client et finance']
+  - ['During co-op, rebuilt the Selenium end-to-end harness and, while part-time, expanded automated coverage, catching UI regressions before release', 'En stage, réécrit infrastructure Selenium bout-en-bout puis à temps partiel étendu couverture automatisée, interceptant régressions UI avant production']
+  tech:
+  - [Python, Django, Pyramid, JavaScript, jQuery, Selenium, MongoDB, REST API, Git, Jira, Test automation]
+  - [Python, Django, Pyramid, JavaScript, jQuery, Selenium, MongoDB, REST API, Git, Jira, automatisation de tests]
+  soft:
+  - [QA partnership, Detail-oriented delivery]
+  - [Partenariat QA, Livraison soucieuse des détails]
+algolux:
+  lead: null
+  highlights:
+  - ['Automated camera/ISP validation by combining Ansible with Linux/QEMU UEFI VM installs, HDR 10bpp Nexus 6 test imagery, and Flask REST services for remote capture and display, shrinking manual validation loops', 'Automatisé validation caméra/ISP en combinant Ansible, VM Linux/QEMU UEFI pour déploiements REST, imagerie HDR 10 bpp Nexus 6 et services REST Flask pour capture et affichage à distance, réduisant boucles manuelles']
+  - ['Built outdoor vision datasets (~12,000 images) with capture/annotation, Python RAW-color tooling, and rig control for multi-viewpoint experiments', 'Construit jeux de données vision extérieure (~12 000 images) avec capture/annotation, outillage Python couleur RAW et commande de rigs pour expériences multi-points de vue']
+  - ['Sustained imaging lab throughput with QNAP-backed Ubuntu workstations, networking support, and Linux/Windows servers powering experiments and REST tooling', 'Maintenu débit du laboratoire d''imagerie avec sauvegardes QNAP pour postes Ubuntu, support réseau et serveurs Linux/Windows pour expériences et outillage REST']
+  tech:
+  - [Python, C++, CUDA, OpenCV, Flask, Ansible, Linux, Windows, REST APIs]
+  - [Python, C++, CUDA, OpenCV, Flask, Ansible, Linux, Windows, REST APIs]
+  soft:
+  - [Research discipline, Clear lab documentation]
+  - [Rigueur en recherche, Documentation de laboratoire claire]
+algoets:
+  lead: null
+  highlights:
+  - ['Maintains club infrastructure and web presence; supports projects in trading, data, and engineering education', 'Maintient l''infrastructure et la présence web du club; soutient des projets autour du trading, des données et de la formation en ingénierie']
+  - ['Leads development and support for internal tools (platform, strategies, workshops, automation)', 'Dirige le développement et le soutien d''outils internes (plateforme, stratégies, ateliers, automatisation)']
+  - ['First MarkÉTS paper-trading competition at ÉTS: 4,154 orders, 170+ participants, 99%+ platform uptime, 15+ live features, club grown to 20 members.', 'Première compétition de paper trading MarkÉTS à l''ÉTS : 4 154 ordres, 170+ participants, disponibilité 99 %+, 15+ fonctionnalités en live, club porté à 20 membres.']
+  - [ÉTS recognized this involvement with its Génie+ distinction, Engagement reconnu par l'ÉTS avec la distinction Génie+]
+  tech:
+  - [Python, Data and visualization, Web, Infrastructure, Workshop automation]
+  - [Python, Données et visualisation, Web, Infrastructure, Automatisation d'ateliers]
+  soft:
+  - [Community leadership, Workshop facilitation, Volunteer coordination]
+  - [Leadership communautaire, Animation d'ateliers, Coordination bénévole]
+ets-memes:
+  lead: null
+  highlights:
+  - ['Community page management, content creation, moderation, and operations', 'Gestion de page communautaire, création de contenu, modération et opérations']
+  tech:
+  - [Content tooling, Page operations]
+  - [Outils de contenu, Exploitation de page]
+  soft:
+  - [Community moderation, Clear written communication]
+  - [Modération communautaire, Communication écrite claire]

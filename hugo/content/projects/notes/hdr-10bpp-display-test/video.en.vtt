@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script fb1420428d44c8b5
+
+00:00:00.500 --> 00:00:02.924
+Check if your screen really shows 10 bits
+
+00:00:04.194 --> 00:00:09.484
+The box says HDR, but on Linux it's hard to know if the extra shades reach the screen.
+
+00:00:09.804 --> 00:00:13.283
+These small scripts let you see the answer, in shades of gray.
+
+00:00:14.553 --> 00:00:20.968
+First, a script starts the Linux display server at 30 bits per pixel, which is ten for each color.
+
+00:00:21.288 --> 00:00:27.632
+Then a Python viewer opens an image or a video, packs the colors in that same format and draws them on your monitor.
+
+00:00:28.902 --> 00:00:34.222
+Open the gray gradient: if it flows smoothly, the ten-bit chain works from end to end.
+
+00:00:34.542 --> 00:00:38.049
+Open the same gradient in 8 bits and look for the difference.
+
+00:00:38.369 --> 00:00:42.350
+Play a clip in the viewer, frame by frame, at ten bits per color.
+
+00:00:43.620 --> 00:00:48.787
+You have to shut down your desktop session first. After that, the measuring instrument is your eye.

@@ -1,0 +1,17 @@
+left to right direction
+actor "Person" as person
+actor "Script" as script
+rectangle "Next.js app" {
+  component "Playground page\neditor and preview" as page
+  component "/api/generate-diagram" as api
+  component "lib/kroki\nencode and validate" as lib
+}
+database "Browser URL\nand local storage" as store
+cloud "Kroki" as kroki
+person --> page
+script --> api
+page --> lib
+api --> lib
+page --> store
+page --> kroki
+api --> kroki

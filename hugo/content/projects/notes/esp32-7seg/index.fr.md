@@ -1,10 +1,134 @@
 ---
-title: "ESP32-7SEG : Une horloge embarquée avec configuration réseau"
+title: "ESP32-7SEG : un décompte Wi-Fi sur quatre chiffres"
 date: 2026-10-23T12:00:00-04:00
-description: "ESP32-7SEG relie une horloge sur ESP32 à une configuration réseau et une interface HTTP. Le démarrage détermine si les paramètres Wi-Fi sauvegardés…"
+lastmod: 2026-12-23
+description: "Un micrologiciel et une application Android qui font d'une carte ESP32 et d'un afficheur à quatre chiffres une minuterie commandée par Wi-Fi."
 translationKey: repository-note-esp32-7seg
 repository_note: "ESP32-7SEG"
+docs: true
 mermaid: true
+aliases:
+  - /projects/esp32-7seg/
 ---
 
-{{< repository-note >}}
+## Une minuterie qu'on règle de l'autre bout de la pièce
+
+Une minuterie de cuisine oblige à se lever. Celle-ci reste là où tout le monde peut la lire, et on la démarre depuis son téléphone. Un ESP32, une petite carte peu coûteuse avec Wi-Fi intégré, pilote un afficheur à quatre chiffres comme ceux d'un réveil, en minutes et secondes.
+
+La carte est son propre site web. Aucun service infonuagique, aucun compte.
+
+![La page web servie par la carte, avec les boutons chronomètre, décompte et préréglages](images/featured.png)
+
+{{< usecases >}}
+
+## Ce qu'elle fait, et ce qui est fragile
+
+| Fonction | État dans le code |
+| --- | --- |
+| Première configuration Wi-Fi dans un navigateur | La carte ouvre son propre réseau et liste ceux des environs |
+| Décompte et chronomètre | Roulent dans une tâche de fond, jusqu'à 99 minutes 59 secondes à l'écran |
+| Mises à jour en direct | Envoyées aux navigateurs et à l'application par WebSocket |
+| Application Android | Commandes natives, préréglages et notification |
+| Pause | Suspend la minuterie ; « start » repart des valeurs envoyées, sans reprendre |
+| Bluetooth | Une fonction de balayage existe, mais rien ne l'appelle |
+
+Un avertissement franc : dans le code actuel, le traitement de la pause dans `web_server.cpp` utilise une variable jamais déclarée ; je m'attends donc à ce que la compilation échoue là tant qu'elle n'est pas ajoutée. Un `firmware.bin` compilé en février 2024 se trouve dans `firmware/v0.0.1.zip`.
+
+## Démarrer un décompte
+
+{{< sequence title="Cinq minutes, depuis le téléphone" >}}
+actors: Vous | Téléphone ou navigateur | ESP32 | Afficheur
+Vous -> Téléphone ou navigateur: Choisit 5 minutes, démarre
+Téléphone ou navigateur -> ESP32: `POST /timer-action`
+ESP32 -> ESP32: Crée la tâche de minuterie
+ESP32 --> Téléphone ou navigateur: « Timer started » par WebSocket
+ESP32 -> Afficheur: Montre 05:00
+ESP32 -> Afficheur: Une mise à jour par seconde
+ESP32 --> Téléphone ou navigateur: Temps restant à chaque tic
+{{< /sequence >}}
+
+## Les pièces
+
+{{< diagram "architecture" "La page web et l'application Android utilisent les mêmes adresses HTTP : la carte n'a qu'une interface à entretenir." >}}
+
+{{< diagram "states" "La vie prévue de la minuterie. L'arrêt la ramène toujours au départ." >}}
+
+## Compter sans dériver
+
+L'ESP32 fait tourner FreeRTOS, qui permet à plusieurs tâches de se relayer. La minuterie a la sienne, et le serveur web reste disponible pendant qu'elle compte.
+
+{{< walk lang="cpp" file="src/display.cpp" url="https://github.com/antoinebou12/ESP32-7SEG/blob/6cac20eed8dc6293d011a0c8a8341654e0870b80/src/display.cpp#L77-L92" >}}
+unsigned long now = millis();
+int elapsedTime = (now - startTime) / 1000;
+
+switch (currentMode)
+{
+    case COUNTDOWN:
+    {
+        int remainingTime = max(setTimeSeconds - elapsedTime, 0);
+        int remainingMinutes = remainingTime / 60;
+        int remainingSeconds = remainingTime % 60;
+        updateDisplay(remainingMinutes, remainingSeconds, callbacks->displayCallback);
+        if (remainingTime <= 0)
+        {
+            stopTimeTask(callbacks->timerCallback);
+        }
+        break;
+===
+1-2 | `millis()` est le temps écoulé depuis l'allumage. La durée est calculée depuis le départ, donc un tic en retard ne s'accumule pas.
+4-5 | La suite dépend du mode.
+8-10 | Décompte : ce qui reste, jamais sous zéro, séparé en minutes et secondes.
+11 | Écrit les chiffres et avertit les abonnés.
+12-15 | À zéro, la tâche s'arrête elle-même.
+{{< /walk >}}
+
+Il y a une subtilité. S'arrêter « soi-même » supprime sur-le-champ la tâche en cours : les lignes qui effacent l'afficheur et remettent le mode à l'arrêt ne sont pas atteintes à la fin d'un décompte. Les chiffres restent à zéro.
+
+## Trouver le réseau
+
+{{< walk lang="cpp" file="src/main.cpp" url="https://github.com/antoinebou12/ESP32-7SEG/blob/6cac20eed8dc6293d011a0c8a8341654e0870b80/src/main.cpp#L17-L30" >}}
+// Attempt to load saved WiFi credentials
+String ssid, password;
+if (loadWiFiCredentials(ssid, password)) {
+    if (!connectToWiFi(ssid.c_str(), password.c_str())) {
+        Serial.println("Failed to connect with saved credentials. Switching to AP mode.");
+        setupWiFi();
+    }
+} else {
+    Serial.println("No stored WiFi credentials found. Setting up as AP.");
+    setupWiFi();
+}
+
+startClockDisplay();
+setupWebServer();
+===
+3 | Lit le nom et le mot de passe du réseau gardés dans la NVS, la petite mémoire permanente de la carte.
+4-7 | Les essaie. S'ils échouent, après un déménagement par exemple, la carte ouvre plutôt son propre réseau.
+8-10 | Rien d'enregistré : premier démarrage, même repli.
+13-14 | Ensuite seulement démarrent l'afficheur et le serveur web.
+{{< /walk >}}
+
+## La construire
+
+Il faut une carte ESP32 (le README utilise une FireBeetle), un afficheur à 7 segments Adafruit avec module I2C, des fils et PlatformIO.
+
+```bash
+git clone https://github.com/antoinebou12/ESP32-7SEG.git
+cd ESP32-7SEG
+pio run --target upload
+pio device monitor
+```
+
+Ce sont les commandes habituelles de PlatformIO appliquées au `platformio.ini` du projet ; je ne les ai pas exécutées. Au premier démarrage, rejoignez le réseau `ESPTimer` et ouvrez l'adresse affichée dans le moniteur série. Choisissez votre Wi-Fi, puis utilisez `http://esptimer.local`, le nom que la carte annonce sur votre réseau. Le dossier `android` s'ouvre dans Android Studio.
+
+## Accès et prudence
+
+| Quoi | Détail |
+| --- | --- |
+| Réseau de configuration ouvert | `ESPTimer` n'a pas de mot de passe. N'importe qui à proximité peut s'y joindre tant qu'il existe |
+| Serveur web sur le port 80 | HTTP simple, sans connexion. Toute personne du réseau peut piloter la minuterie ou effacer les réglages Wi-Fi |
+| Toute origine web permise | D'autres pages ouvertes dans votre navigateur peuvent appeler la carte |
+| Mot de passe Wi-Fi enregistré | Gardé dans la NVS, sans chiffrement de la part de ce code |
+| Permissions Android | Position et Wi-Fi (Android exige la position pour balayer les réseaux), internet et notifications |
+
+Gardez-la sur un réseau domestique de confiance et ne redirigez jamais son port sur le routeur. Un réseau invité ou réservé aux objets connectés lui convient bien.

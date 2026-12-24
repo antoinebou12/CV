@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 5646f7252d6fb611
+
+00:00:00.500 --> 00:00:02.633
+A recipe card for an agent that draws
+
+00:00:03.903 --> 00:00:10.784
+Ask an agent for a diagram, and it may invent a type that doesn't exist, or cram forty boxes in one picture.
+
+00:00:11.104 --> 00:00:16.627
+This skill is a folder of instructions it reads first, like a recipe card before cooking.
+
+00:00:17.897 --> 00:00:22.249
+The agent reads the skill, picks the right kind of diagram and keeps it small.
+
+00:00:22.569 --> 00:00:28.256
+Then it asks the uml-mcp server to draw, or builds a link by itself if no server is there.
+
+00:00:29.526 --> 00:00:32.286
+Ask for a sign-in sequence and get a picture you can show.
+
+00:00:32.606 --> 00:00:37.691
+The rules stay near 25 or 30 boxes, with a label on every branch.
+
+00:00:38.011 --> 00:00:41.233
+A short script can turn the text into a link that draws it.
+
+00:00:42.503 --> 00:00:46.892
+The server draws, the skill explains how to work. Neither will wash the whiteboard.

@@ -1,0 +1,399 @@
+# Content of the HTML CV (index-en.html / index-fr.html). Text pairs are [English, French].
+# Build: python scripts/build/build_cv_page.py
+# Figures marked `checked` were read from the public API of the source on that date.
+
+updated: "2026-12-23"
+
+
+github: { contributions: "617", stars: "327", forks: "74" }  # antoinebou12, checked 2026-12-23
+
+basics:
+  name: Antoine Boucher
+  role: ["Software Engineer", "Ingénieur logiciel"]
+  focus: ["Full stack, DevOps and graphics", "Full stack, DevOps et infographie"]
+  place: ["Montréal, Québec", "Montréal (Québec)"]
+  pitch: ["I build web services, the cloud platforms that run them, and real-time graphics tools, across TypeScript, .NET, Java and Kotlin, Python, Docker and Kubernetes. My master's research focuses on interactive graphics with C++, OpenGL and Blender, especially surface wear, friction and textures. Outside work, I enjoy games and travelling.", "Je développe des services web, les plateformes cloud qui les font tourner et des outils graphiques en temps réel, avec TypeScript, .NET, Java et Kotlin, Python, Docker et Kubernetes. Ma maîtrise porte sur l'infographie interactive avec C++, OpenGL et Blender, surtout l'usure des surfaces, le frottement et les textures. En dehors du travail, j'aime les jeux et les voyages."]
+  email: antoine@antoineboucher.info
+  linkedin: https://www.linkedin.com/in/antoineboucher12
+  github: https://github.com/antoinebou12
+  booking: https://cal.com/antoine-boucher-dev/30min
+
+resume_summary:
+  - "Software engineer working across full-stack development, DevOps and graphics. I have split a monolith into five tested services on Kubernetes, built sign-up and login APIs for an app with 10,000+ users, and moved applications to containers on AWS. My open-source .NET packages have 300,000+ downloads, and my master's research put real-time surface wear into physics simulations."
+  - "Ingénieur logiciel en développement full stack, DevOps et infographie. J'ai découpé un monolithe en cinq services testés sur Kubernetes, développé les API d'inscription et de connexion d'une application de plus de 10 000 utilisateurs et migré des applications vers des conteneurs sur AWS. Mes paquets .NET open source comptent plus de 300 000 téléchargements, et ma maîtrise a porté sur l'usure de surface en temps réel."
+
+title: ["Antoine Boucher, Software Engineer in Montréal | CV", "Antoine Boucher, ingénieur logiciel à Montréal | CV"]
+description:
+  - "CV of Antoine Boucher, software engineer in Montréal: full-stack services, DevOps on AWS and GCP, real-time graphics, and open source with 300,000+ downloads."
+  - "CV d'Antoine Boucher, ingénieur logiciel à Montréal : full stack, DevOps sur AWS et GCP, infographie temps réel et open source (300 000+ téléchargements)."
+
+work:
+  - id: la-caisse
+    start: "2026-08"
+    location: "Montréal, QC"
+    name: La Caisse
+    full: ["Caisse de dépôt et placement du Québec", "Caisse de dépôt et placement du Québec"]
+    url: https://www.lacaisse.com/
+    logo: tiles/la-caisse.webp
+    dates: ["Aug 2026 – Present", "août 2026 – aujourd'hui"]
+    role: ["Software developer intern, digital and analytics solutions", "Stagiaire développeur, solutions numériques et analytiques"]
+    result: ["Moving applications to containers on AWS, and mapping the company's technologies for security-risk audits.", "Passage d'applications aux conteneurs sur AWS et cartographie des technologies de l'entreprise pour les audits de risques."]
+    bullets:
+      - { text: ["Modernized application deployment with AWS CDK: services ship as container images in Amazon ECR and run on Amazon ECS.", "Modernisation du déploiement avec AWS CDK : les services sont livrés en images de conteneurs dans Amazon ECR et tournent sur Amazon ECS."] }
+      - { text: ["Built an AI-assisted documentation system that maps technologies, data and team links, used to support security-risk audits.", "Conception d'un système de documentation assisté par IA qui cartographie les technologies, les données et les liens entre équipes, en appui aux audits de risques."] }
+      - { text: ["Automated business processes with SharePoint, TypeScript, C# and .NET, and integrated Microsoft Graph APIs while moving flows off SnapLogic.", "Automatisation de processus d'affaires avec SharePoint, TypeScript, C# et .NET, et intégration des API Microsoft Graph pendant la migration depuis SnapLogic."] }
+    tech: [AWS CDK, ECS, ECR, TypeScript, "C#", .NET, Python, Microsoft Graph, SnapLogic]
+
+  - id: imc2
+    start: "2025-03"
+    end: "2026-01"
+    location: "Montréal, QC"
+    name: IMC2
+    full: ["Cybersecurity research institute", "Institut de recherche en cybersécurité"]
+    url: https://i-mc2.ca/en/
+    logo: tiles/imc2.webp
+    dates: ["Mar 2025 – Jan 2026", "mars 2025 – janv. 2026"]
+    role: ["Research assistant, secure cloud platforms", "Auxiliaire de recherche, plateformes cloud sécurisées"]
+    result: ["Split a monolith into five services with their own pipelines, tests and repeatable releases on Google Cloud.", "Découpage d'un monolithe en cinq services, avec leurs pipelines, leurs tests et des livraisons reproductibles sur Google Cloud."]
+    bullets:
+      - { text: ["Split a monolith into one repository per service and ran 5 GitLab CI/CD pipelines on dedicated runners across two GKE clusters.", "Découpage d'un monolithe en un dépôt par service et exploitation de 5 pipelines GitLab CI/CD sur des runners dédiés, sur deux clusters GKE."] }
+      - { text: ["Described networking and observability in Terraform, so an environment can be rebuilt from code.", "Description du réseau et de l'observabilité en Terraform, pour reconstruire un environnement à partir du code."] }
+      - { text: ["Added JUnit and Playwright end-to-end tests to 5 Java microservices, and brought the Android builds into the same pipelines.", "Ajout de tests JUnit et Playwright de bout en bout à 5 microservices Java, et intégration des builds Android aux mêmes pipelines."] }
+      - { text: ["Scored 1,000+ risks across 181 threat categories by script, with an Angular screen where analysts sort and prioritize them.", "Évaluation par script de plus de 1 000 risques dans 181 catégories de menaces, avec un écran Angular où les analystes les trient et les priorisent."] }
+    tech: [Java, Kotlin, Android, Angular, Docker, Kubernetes, Terraform, GitLab CI/CD, GCP, JUnit, Playwright]
+
+  - id: polytechnique
+    group: teaching
+    start: "2024-09"
+    end: "2026-01"
+    location: "Montréal, QC"
+    name: Polytechnique Montréal
+    url: https://www.polymtl.ca/
+    logo: tiles/polytechnique.webp
+    dates: ["Sep 2024 – Jan 2026", "sept. 2024 – janv. 2026"]
+    role: ["Teaching assistant, DevSecOps (LOG 8100)", "Chargé de travaux pratiques, DevSecOps (LOG 8100)"]
+    result: ["Ran the GitLab platform behind the course for about 20 teams at a time.", "Exploitation de la plateforme GitLab du cours pour une vingtaine d'équipes à la fois."]
+    bullets:
+      - { text: ["Built and maintained the GitLab workspace: repositories, CI/CD templates, runners and permissions for about 20 concurrent teams.", "Mise en place et maintien de l'espace GitLab : dépôts, modèles CI/CD, runners et permissions pour une vingtaine d'équipes en parallèle."] }
+      - { text: ["Coached teams through building, deploying and debugging on Docker and Kubernetes, with labs built on OWASP scenarios.", "Accompagnement des équipes pour construire, déployer et déboguer sur Docker et Kubernetes, avec des laboratoires fondés sur des scénarios OWASP."] }
+    tech: [GitLab CI/CD, Docker, Kubernetes, OWASP, Linux]
+
+  - id: ets
+    group: teaching
+    start: "2024-02"
+    end: "2026-04"
+    location: "Montréal, QC"
+    name: ÉTS
+    full: ["École de technologie supérieure", "École de technologie supérieure"]
+    url: https://www.etsmtl.ca/
+    logo: tiles/ets.webp
+    dates: ["Feb 2024 – Apr 2026", "févr. 2024 – avr. 2026"]
+    role: ["Teaching assistant, five courses", "Chargé de travaux pratiques, cinq cours"]
+    result: ["Taught mobile development, databases, distributed data and integrator projects.", "Enseignement du développement mobile, des bases de données, des données distribuées et des projets intégrateurs."]
+    bullets:
+      - { text: ["Wrote and updated SQL, MongoDB, Kafka and PostgreSQL exercises, with grading rubrics (IND 500, GTI 660).", "Rédaction et mise à jour d'exercices SQL, MongoDB, Kafka et PostgreSQL, avec grilles de correction (IND 500, GTI 660)."] }
+      - { text: ["Unblocked integrator teams on architecture, back end and data, and kept the Azure course infrastructure running (TCH 099).", "Déblocage des équipes de projet intégrateur sur l'architecture, le back end et les données, et maintien de l'infrastructure Azure du cours (TCH 099)."] }
+      - { text: ["Led labs in mobile UX (TCH 057) and in mathematical programming (GTI 320).", "Animation de laboratoires en UX mobile (TCH 057) et en programmation mathématique (GTI 320)."] }
+    tech: [PostgreSQL, MongoDB, Kafka, Azure, Android]
+
+  - id: ionodes
+    start: "2023-05"
+    end: "2023-08"
+    location: "Laval, QC"
+    name: IONODES
+    url: https://www.ionodes.com/
+    logo: tiles/ionodes.webp
+    dates: ["May 2023 – Aug 2023", "mai 2023 – août 2023"]
+    role: ["Cloud developer", "Développeur cloud"]
+    result: ["Subscription tiers, error tracking and video streaming for an IoT platform.", "Paliers d'abonnement, suivi des erreurs et diffusion vidéo pour une plateforme IoT."]
+    bullets:
+      - { text: ["Designed a three-tier Auth0 subscription model that opens product features per organization.", "Conception d'un modèle d'abonnement Auth0 à trois niveaux qui ouvre les fonctions du produit par organisation."] }
+      - { text: ["Connected Sentry to the C# services through Serilog, so production errors arrive structured and traceable.", "Raccordement de Sentry aux services C# par Serilog, pour des erreurs de production structurées et traçables."] }
+      - { text: ["Worked on ONVIF and WebRTC streaming, and released behind feature flags with Azure DevOps.", "Travail sur la diffusion ONVIF et WebRTC, et livraisons derrière des feature flags avec Azure DevOps."] }
+    tech: ["C#", .NET, Auth0, Sentry, Serilog, WebRTC, Azure DevOps]
+
+  - id: intact
+    start: "2022-01"
+    end: "2022-05"
+    location: "Montréal, QC"
+    name: Intact
+    url: https://www.intact.ca/
+    logo: tiles/intact.webp
+    dates: ["Jan 2022 – May 2022", "janv. 2022 – mai 2022"]
+    role: ["Back-end developer, co-op", "Développeur back end, stage"]
+    result: ["Sign-up, login and monitoring for a mobile app with 10,000+ active users.", "Inscription, connexion et surveillance pour une application mobile de plus de 10 000 utilisateurs actifs."]
+    bullets:
+      - { text: ["Delivered a 6-step sign-up flow on Kotlin and Spring Boot microservices serving 10,000+ active users.", "Livraison d'un parcours d'inscription en 6 étapes sur des microservices Kotlin et Spring Boot servant plus de 10 000 utilisateurs actifs."] }
+      - { text: ["Built the login and multi-factor authentication APIs used by the client mobile apps.", "Développement des API de connexion et d'authentification multifacteur des applications mobiles."] }
+      - { text: ["Aligned error codes between services and added Kibana dashboards, giving operations one view of incidents.", "Harmonisation des codes d'erreur entre services et ajout de tableaux Kibana, pour une vue unique des incidents."] }
+    tech: [Kotlin, Spring Boot, GraphQL, MongoDB, ELK]
+
+  - id: power-go
+    start: "2020-09"
+    end: "2021-04"
+    location: "Montréal, QC"
+    name: Power Go
+    url: https://www.powergo.ca/
+    logo: tiles/power-go.webp
+    dates: ["Sep 2020 – Apr 2021", "sept. 2020 – avr. 2021"]
+    role: ["Full-stack developer, co-op", "Développeur full stack, stage"]
+    result: ["One importer for every supplier format, synced with Facebook Shop and Marketplace.", "Un seul importateur pour tous les formats de fournisseurs, synchronisé avec Facebook Shop et Marketplace."]
+    bullets:
+      - { text: ["Built a Django and Vue.js importer that reads supplier feeds in XML, JSON, CSV and Excel, replacing one-off scripts.", "Développement d'un importateur Django et Vue.js qui lit les flux de fournisseurs en XML, JSON, CSV et Excel, en remplacement de scripts ponctuels."] }
+      - { text: ["Added an exchange-rate service tied to inventory dates, so CAD and USD catalogues stay aligned.", "Ajout d'un service de taux de change lié aux dates d'inventaire, pour garder les catalogues CAD et USD alignés."] }
+    tech: [Python, Django, Vue.js, PostgreSQL]
+
+  - id: divine-essence
+    start: "2020-06"
+    end: "2020-12"
+    location: "Dorval, QC"
+    name: Divine Essence
+    url: https://www.divineessence.com/
+    logo: tiles/divine-essence.webp
+    dates: ["Jun 2020 – Dec 2020", "juin 2020 – déc. 2020"]
+    role: ["Web specialist", "Spécialiste web"]
+    result: ["Bilingual online store: accessibility, search visibility and a shorter checkout.", "Boutique en ligne bilingue : accessibilité, référencement et passage en caisse plus court."]
+    bullets:
+      - { text: ["Redesigned the bilingual blog, added a custom add-to-cart API to shorten checkout, and trained staff on HTML, CSS and JavaScript.", "Refonte du blog bilingue, ajout d'une API d'ajout au panier pour raccourcir l'achat, et formation du personnel en HTML, CSS et JavaScript."] }
+    tech: [JavaScript, HTML, CSS, SEO]
+
+  - id: wandrian
+    start: "2019-05"
+    end: "2020-01"
+    location: "Montréal, QC"
+    name: Wandrian
+    url: https://www.wandrian.com/
+    logo: tiles/wandrian.webp
+    dates: ["May 2019 – Jan 2020", "mai 2019 – janv. 2020"]
+    role: ["Full-stack developer, co-op then part-time", "Développeur full stack, stage puis temps partiel"]
+    result: ["Train-ticket sales for Italiarail: payments, purchase APIs and browser tests.", "Vente de billets de train pour Italiarail : paiements, API d'achat et tests navigateur."]
+    bullets:
+      - { text: ["Integrated Braintree payments and extended the purchase APIs of the Italiarail ticketing site.", "Intégration des paiements Braintree et extension des API d'achat du site de billetterie Italiarail."] }
+      - { text: ["Rebuilt the Selenium end-to-end suite, catching interface regressions before release.", "Réécriture de la suite Selenium de bout en bout, pour attraper les régressions d'interface avant la mise en production."] }
+    tech: [Python, Django, Selenium, MongoDB]
+
+  - id: algolux
+    start: "2017-05"
+    end: "2018-08"
+    location: "Montréal, QC"
+    name: Algolux
+    url: https://torc.ai/
+    logo: tiles/algolux.webp
+    dates: ["Summers 2017 and 2018", "Étés 2017 et 2018"]
+    role: ["Engineering intern, imaging lab", "Stagiaire en ingénierie, laboratoire d'imagerie"]
+    result: ["Automated camera testing and a 12,000-image outdoor vision dataset.", "Automatisation des tests de caméras et jeu de données de vision extérieure de 12 000 images."]
+    bullets:
+      - { text: ["Built Python, C++ and OpenCV tools for camera and image-processor validation, including HDR test images and RAW colour analysis.", "Développement d'outils Python, C++ et OpenCV pour valider caméras et processeurs d'image, dont des images de test HDR et l'analyse de couleur RAW."] }
+      - { text: ["Automated lab machines with Ansible and Flask services for remote capture, replacing manual test loops.", "Automatisation des machines du laboratoire avec Ansible et des services Flask de capture à distance, en remplacement de boucles manuelles."] }
+    tech: [Python, C++, CUDA, OpenCV, Ansible]
+
+community:
+  - id: algoets
+    name: AlgoÉTS
+    logo: tiles/algoets.webp
+    url: https://github.com/AlgoETS
+    dates: ["2023 – 2025", "2023 – 2025"]
+    kind: ["President, algorithmic trading club", "Président, club de trading algorithmique"]
+    text: ["The club's MarkÉTS trading competition drew 170+ participants and 4,154 orders over four months, with 99%+ uptime and 15+ features shipped while it ran. ÉTS recognized this involvement with its Génie+ distinction.", "La compétition boursière MarkÉTS du club a réuni plus de 170 participants et 4 154 ordres en quatre mois, avec plus de 99 % de disponibilité et plus de 15 fonctions livrées en cours de route. L'ÉTS a souligné cet engagement par sa mention Génie+."]
+    post: algoets-markets-first-competition
+  - id: zk-hack
+    page: false  # told in the Byzantium article, and kept in the PDF
+    name: ZK Hack Montréal
+    logo: ets.png
+    url: https://zkhack.dev/
+    dates: ["2024", "2024"]
+    kind: ["Hackathon, NovaNet grand prize", "Hackathon, grand prix NovaNet"]
+    text: ["With the ÉTS Byzantium team I helped build zkAds, which finds an audience for an ad without revealing people's data to the platform.", "Avec l'équipe Byzantium de l'ÉTS, j'ai participé à zkAds, qui trouve le public d'une publicité sans révéler les données des gens à la plateforme."]
+  - id: ets-memes
+    name: ETS Memes
+    logo: tiles/ets-memes.webp
+    dates: ["2017 – 2025", "2017 – 2025"]
+    kind: ["Co-creator and administrator", "Cocréateur et administrateur"]
+    text: ["Community page management, content creation and moderation.", "Gestion de page communautaire, création de contenu et modération."]
+    page_only: true
+
+projects:
+  - name: uml-mcp
+    note: uml-mcp
+    big: ["112", "112"]
+    unit: ["stars on GitHub, and 29 forks", "étoiles sur GitHub, et 29 forks"]
+    tech: [Python, MCP, Docker]
+    repo: https://github.com/antoinebou12/uml-mcp
+    img: images/projects/uml-mcp-chat.webp
+    alt: ["A request in a chat, and the component diagram that answers it", "Une demande dans un clavardage et le diagramme de composants qui y répond"]
+    text: ["A server that lets AI assistants draw real diagrams, in dozens of types, from Cursor, ChatGPT or any MCP client.", "Un serveur qui permet aux assistants IA de dessiner de vrais diagrammes de dizaines de types, dans Cursor, ChatGPT ou tout client MCP."]
+    result: ["112 stars, 29 forks", "112 étoiles, 29 forks"]
+  - name: Serilog.Sinks.SentrySDK
+    note: serilog-sinks-sentrysdk
+    big: ["302,931", "302 931"]
+    unit: ["downloads across five NuGet packages", "téléchargements, cinq paquets NuGet"]
+    tech: ["C#", .NET, Sentry]
+    repo: https://github.com/antoinebou12/Serilog.Sinks.SentrySDK
+    img: images/projects/serilog-sinks-sentrysdk.webp
+    alt: ["A .NET log line becoming a structured error in Sentry", "Une ligne de journal .NET devient une erreur structurée dans Sentry"]
+    text: ["A .NET library that sends an application's logs to Sentry as structured errors. Five NuGet packages, .NET 6 and 10.", "Une bibliothèque .NET qui envoie les journaux d’une application à Sentry sous forme d’erreurs structurées. Cinq paquets NuGet, .NET 6 et 10."]
+    result: ["302,931 downloads", "302 931 téléchargements"]
+  - name: Artemis-Switch
+    note: artemis-switch
+    big: ["46", "46"]
+    unit: ["stars on GitHub, and one fix merged upstream", "étoiles sur GitHub, et un correctif fusionné en amont"]
+    tech: [C++, OpenGL]
+    repo: https://github.com/antoinebou12/Artemis-Switch
+    img: images/projects/artemis-switch.webp
+    alt: ["Artemis performance menu on a Nintendo Switch: bitrate, Wi-Fi and latency", "Menu de performance d'Artemis sur Nintendo Switch : débit, Wi-Fi et latence"]
+    text: ["Play PC games on a Nintendo Switch over Wi-Fi. My fork adds image upscaling, stream profiles and live latency figures.", "Jouer à ses jeux PC sur Nintendo Switch par Wi-Fi. Mon fork ajoute la mise à l'échelle, des profils et la latence en direct."]
+    result: ["46 stars, one fix merged upstream", "46 étoiles, un correctif fusionné en amont"]
+  - name: IPC Toolkit
+    note: ipc-toolkit
+    big: ["5", "5"]
+    unit: ["pull requests merged", "contributions fusionnées"]
+    tech: [C++, Python]
+    repo: https://github.com/ipc-sim/ipc-toolkit
+    img: images/projects/ipc-toolkit.webp
+    alt: ["Plot of friction strength by sliding direction, strong sideways and weak lengthwise", "Graphique du frottement selon la direction, fort dans un sens et faible dans l'autre"]
+    text: ["A C++ library for simulating contact, used in graphics research. I added friction that depends on sliding direction.", "Une bibliothèque C++ de simulation de contact, utilisée en recherche. J'y ai ajouté un frottement qui dépend de la direction du glissement."]
+    result: ["5 pull requests merged", "5 contributions fusionnées"]
+  - name: ["Snapchat lenses", "Lentilles Snapchat"]
+    post: snapchat-lens-creator
+    big: ["14.07 M", "14,07 M"]
+    unit: ["plays, and 20.48 M views", "utilisations, et 20,48 M de vues"]
+    tech: [JavaScript]
+    img: images/projects/snapchat-lenses.webp
+    alt: ["Three of the lenses: face ghosting, big smile and an old paint program", "Trois des lentilles : visage fantôme, grand sourire et vieux logiciel de dessin"]
+    text: ["42 augmented-reality lenses made for fun and for clients between 2017 and 2020. You can try them on your phone.", "42 lentilles de réalité augmentée, pour le plaisir et pour des clients, entre 2017 et 2020. À essayer sur téléphone."]
+    result: ["14.07 M plays, 20.48 M views", "14,07 M d'utilisations, 20,48 M de vues"]
+
+skills:
+  # `also` holds the tools Antoine rates as intermediate. `page` and `page_also` are shown on the web page only, not in the PDF.
+  # Where a tool was used comes from the `tech` lists above and in cv-page-jobs.yaml.
+  - { id: fs, name: ["Full stack", "Full stack"], items: [TypeScript, JavaScript, Python, Java, Kotlin, Spring Boot, FastAPI, Flask, Angular, React, MCP], also: ["C#", .NET, Django, Vue.js, GraphQL, Android], page: [HTML, jQuery, SnapLogic, Microsoft Graph, SharePoint, Auth0, WebRTC, ONVIF], page_also: [CSS] }
+  - { id: do, name: ["DevOps and cloud", "DevOps et cloud"], items: [Docker, Kubernetes, GitLab CI/CD, GitHub Actions, AWS, Google Cloud, Azure, Linux, Ansible], also: [Terraform, Azure DevOps], page: [Docker Swarm, Git] }
+  - { id: da, name: ["Data", "Données"], items: [PostgreSQL, SQL, MongoDB, Redis, Kafka] }
+  - { id: qa, name: ["Quality and monitoring", "Qualité et surveillance"], items: [Playwright, JUnit, Selenium, Grafana, Prometheus, ELK, OWASP], also: [Sentry], page: [Serilog] }
+  - { id: gx, name: ["Graphics", "Infographie"], items: [C++, OpenGL, GLSL], also: [Blender, CUDA, OpenCV, Rust] }
+
+education:
+  - degree: ["Master's in Information Technology Engineering", "Maîtrise en génie des technologies de l'information"]
+    short: ["M.Sc., Information Technology Engineering", "M. Sc., génie des technologies de l'information"]
+    school: École de technologie supérieure (ÉTS)
+    url: https://www.etsmtl.ca/
+    dates: ["2023 – 2026", "2023 – 2026"]
+    text: ["Thesis: real-time surface wear in interactive physics simulations, with dynamic friction and textures.", "Mémoire : usure de surface en temps réel dans des simulations physiques interactives, avec frottement et textures dynamiques."]
+    story:
+      - ["My thesis is about real-time surface wear in interactive physics simulations, with dynamic friction and textures. Supervised by Sheldon Andrews.", "Mon mémoire porte sur l'usure de surface en temps réel dans des simulations physiques interactives, avec frottement et textures dynamiques. Sous la direction de Sheldon Andrews."]
+      - ["Along the way I taught labs, presented at conferences and contributed to the open-source IPC Toolkit.", "En parallèle, j'ai donné des laboratoires, présenté à des conférences et contribué au projet libre IPC Toolkit."]
+    img: ets-research-presentation.png
+    caption: ["At ÉTS, presenting the surface wear research.", "À l'ÉTS, lors de la présentation de la recherche sur l'usure des surfaces."]
+  - degree: ["Bachelor's in Information Technology Engineering", "Baccalauréat en génie des technologies de l'information"]
+    short: ["Bachelor's degree, Information Technology Engineering", "Baccalauréat, génie des technologies de l'information"]
+    school: École de technologie supérieure (ÉTS)
+    url: https://www.etsmtl.ca/
+    dates: ["2018 – 2023", "2018 – 2023"]
+
+# Newest first, like the rest of the page. `degree` is the position in `education`.
+path:
+  - { degree: 0, year: ["Aug 2026", "août 2026"], text: ["Defended my thesis", "Soutenance de mon mémoire"] }
+  - { degree: 0, year: ["2026", "2026"], text: ["2nd place in Optics for my poster at the CAÉC research congress", "2e place en optique pour mon affiche au congrès de recherche CAÉC"] }
+  - { degree: 0, year: ["Nov 2025", "nov. 2025"], text: ["Presented my research at the University of Toronto, at GraphQuon", "Présentation de ma recherche à l'Université de Toronto, à GraphQuon"], post: graphquon-2025-university-of-toronto, img: images/education/graphquon-2025.webp }
+  - { degree: 0, year: ["Nov 2024", "nov. 2024"], text: ["Built the website of the GraphQuon conference and helped host it at ÉTS", "Création du site de la conférence GraphQuon et aide à son accueil à l'ÉTS"], post: graphquon-2025-university-of-toronto, img: images/education/ets-auditorium.webp }
+  - { degree: 0, year: ["Feb 2024", "févr. 2024"], text: ["Started teaching labs at ÉTS", "Début comme chargé de travaux pratiques à l'ÉTS"], job: ets }
+  - { degree: 0, year: ["Aug 2023", "août 2023"], text: ["Started the master's", "Début de la maîtrise"] }
+  - { degree: 1, year: ["Apr 2023", "avr. 2023"], text: ["Finished the bachelor's", "Fin du baccalauréat"] }
+  - { degree: 1, year: ["Jan 2023", "janv. 2023"], text: ["Became president of AlgoÉTS, the algorithmic trading club", "Président d'AlgoÉTS, le club de trading algorithmique"], job: algoets, img: images/education/algoets.webp }
+  - { degree: 1, year: ["Jan 2022", "janv. 2022"], text: ["Co-op at Intact: sign-up and login for a mobile app", "Stage chez Intact : inscription et connexion d'une application mobile"], job: intact }
+  - { degree: 1, year: ["Sep 2020", "sept. 2020"], text: ["Co-op at Power Go: importing supplier inventories", "Stage chez Power Go : importation des inventaires de fournisseurs"], job: power-go }
+  - { degree: 1, year: ["May 2019", "mai 2019"], text: ["First co-op, at Wandrian: train-ticket sales", "Premier stage, chez Wandrian : vente de billets de train"], job: wandrian }
+  - { degree: 1, year: ["2018", "2018"], text: ["Started the bachelor's at ÉTS", "Début du baccalauréat à l'ÉTS"] }
+
+certifications:
+  - group: ["AWS", "AWS"]
+    items:
+      - { name: "AWS Certified Cloud Practitioner", note: ["valid to April 2027", "valide jusqu'en avril 2027"], img: images/certifications/b57717b2-640e-459b-be04-6de7062b1564.png, href: https://www.credly.com/badges/b57717b2-640e-459b-be04-6de7062b1564 }
+      - { name: "Cloud Practitioner", note: ["Cloud Quest", "Cloud Quest"], img: images/certifications/5f355856-1c00-4322-87db-b79af4919f54.png, href: https://www.credly.com/badges/5f355856-1c00-4322-87db-b79af4919f54 }
+      - { name: "Data Analytics", note: ["Cloud Quest", "Cloud Quest"], img: images/certifications/53058a73-f07d-4773-8a8c-4c6067bac2a7.png, href: https://www.credly.com/badges/53058a73-f07d-4773-8a8c-4c6067bac2a7 }
+      - { name: "Machine Learning", note: ["Cloud Quest", "Cloud Quest"], img: images/certifications/85e788b1-b632-4396-8b21-2bc651eb43ea.png, href: https://www.credly.com/badges/85e788b1-b632-4396-8b21-2bc651eb43ea }
+      - { name: "Serverless Developer", note: ["Cloud Quest", "Cloud Quest"], img: images/certifications/3d3e6765-8c1b-4935-ae11-4cdf9ec780b8.png, href: https://www.credly.com/badges/3d3e6765-8c1b-4935-ae11-4cdf9ec780b8 }
+      - { name: "Networking", note: ["Cloud Quest", "Cloud Quest"], img: images/certifications/3c080879-5c3b-46d2-9f77-6479ece661f5.png, href: https://www.credly.com/badges/3c080879-5c3b-46d2-9f77-6479ece661f5 }
+      - { name: "Solutions Architect", note: ["Cloud Quest", "Cloud Quest"], img: images/certifications/a71d6cf3-b1ed-414f-855f-4a79d516e171.png, href: https://www.credly.com/badges/a71d6cf3-b1ed-414f-855f-4a79d516e171 }
+  - group: ["Claude Academy", "Claude Academy"]
+    items:
+      - { name: "Claude Code 101", note: ["2026", "2026"], img: images/tech-icons/anthropic.svg }
+      - { name: "Introduction to Model Context Protocol", note: ["2026", "2026"], img: images/tech-icons/anthropic.svg }
+      - { name: "Building with the Claude API", note: ["2026", "2026"], img: images/tech-icons/anthropic.svg }
+      - { name: "Claude Platform 101", note: ["2026", "2026"], img: images/tech-icons/anthropic.svg }
+  - group: ["Business and privacy", "Entrepreneuriat et vie privée"]
+    items:
+      - { name: "QcES", note: ["science entrepreneurship, 2024", "entrepreneuriat scientifique, 2024"], img: images/certifications/qces-logo.png, href: https://verified.sertifier.com/fr/verify/37471918795197/ }
+      - { name: ["GDPR", "RGPD"], note: ["Wandrian, 2019", "Wandrian, 2019"] }
+
+recommendation:
+  quote: ["Antoine stands out not only for his technical expertise, but above all for his relational intelligence. He shows that an excellent developer can also be an exceptional teammate and a real boost to team morale.", "Antoine se distingue non seulement par son expertise technique, mais surtout par son intelligence relationnelle. Il est la preuve qu'un excellent développeur mais aussi un coéquipier exceptionnel et un véritable moteur pour le moral de l'équipe."]
+  author: Farah Bouaiche
+  role: ["ServiceNow developer and consultant, on the cybercitizen project, November 2025", "Développement et consultation ServiceNow, projet cybercitoyen, novembre 2025"]
+
+events:
+  presented:
+    - { name: ["GraphQuon 2025, University of Toronto", "GraphQuon 2025, Université de Toronto"], text: ["Talk with Sheldon Andrews: \"Where to Wear?\", on simulating how surfaces wear.", "Conférence avec Sheldon Andrews : « Where to Wear? », sur la simulation de l'usure des surfaces."], date: ["Nov 2025", "nov. 2025"], post: graphquon-2025-university-of-toronto }
+    - { name: ["CAÉC 2026, student research congress", "CAÉC 2026, congrès de recherche étudiante"], text: ["Poster on real-time wear, 2nd place in Optics.", "Affiche sur l'usure en temps réel, 2e place en optique."], date: ["2026", "2026"] }
+  attended:
+    - { name: ["GraphQuon 2024, ÉTS", "GraphQuon 2024, ÉTS"], text: ["Helped host it and built its website.", "Aide à l'accueil et création du site web."], date: ["Nov 2024", "nov. 2024"], post: graphquon-2025-university-of-toronto }
+    - { name: ["Ethereum workshop, Byzantium ÉTS", "Atelier Ethereum, Byzantium ÉTS"], text: ["Deployed a first token on a test network.", "Déploiement d'un premier jeton sur un réseau de test."], date: ["Mar 2024", "mars 2024"], post: byzantium-solidity-ethereum-workshop }
+    - { name: ["GitHub Copilot evening, Cédille ÉTS", "Soirée GitHub Copilot, Cédille ÉTS"], text: ["With GitHub and Arctiq.", "Avec GitHub et Arctiq."], date: ["Sep 2023", "sept. 2023"], post: runai-aws-inference-webinar }
+    - { name: ["Snowflake Data for Breakfast, Montréal", "Snowflake Data for Breakfast, Montréal"], text: ["How companies share governed data.", "Comment les entreprises partagent des données gouvernées."], date: ["Mar 2023", "mars 2023"], post: runai-aws-inference-webinar }
+    - { name: ["Run:ai webinar, inference on AWS", "Webinaire Run:ai, inférence sur AWS"], text: ["Sharing one GPU between several models.", "Partager un GPU entre plusieurs modèles."], date: ["2023", "2023"], post: runai-aws-inference-webinar }
+
+talks:
+  - { name: ["Ray Tracing Engine", "Moteur de lancer de rayons"], detail: ["Report, 2023. A path tracer with area lights, glass and caustics.", "Rapport, 2023. Un moteur de rendu avec lumières surfaciques, verre et caustiques."], img: papers/rapport/images/ray-tracing-spheres-scene-640.webp, alt: ["Render of glass and metal spheres lit by area lights", "Rendu de sphères de verre et de métal éclairées par des lumières surfaciques"], href: blog/fr/reports/ray-tracer-2023/, lab: ray-tracer }
+  - { name: ["A 3D variant of Vogel's model to observe prime patterns", "Variante 3D du modèle de Vogel pour observer les nombres premiers"], detail: ["Paper, 2017. Plots integers on a spiral in space, so primes line up along its arms.", "Article, 2017. Place les entiers sur une spirale dans l'espace, où les nombres premiers suivent les bras."], img: images/projects/prime-spiral.webp, alt: ["Whole numbers placed on a 3D spiral, with one arm of primes in orange", "Nombres entiers placés sur une spirale 3D, avec un bras de nombres premiers en orange"], video: mHnxP8Gl0_A, href: papers/A_3D_variant_of_Vogel_s_model_to_observe_prime_patterns_in_a_spherical_coordinate_system.pdf, lab: prime-spiral }
+  - { name: ["Peaceful and violent subjects in Wikipedia's path to Philosophy", "Sujets pacifiques et violents sur le chemin de Wikipédia vers « Philosophie »"], detail: ["Paper, 2017, with Dino Ronco. A Python crawler counts the clicks from an article to Philosophy.", "Article, 2017, avec Dino Ronco. Un robot Python compte les clics entre un article et « Philosophie »."], compare: [[["13.7", "13,7"], ["clicks from violent subjects", "clics depuis les sujets violents"]], [["15.1", "15,1"], ["clicks from peaceful ones", "clics depuis les sujets pacifiques"]]], href: papers/Algorithmic_Study_of_the_Relation_of_Peaceful_and_Violent_Subjects_to_Philosophy_Using_Wikipedia_and_a_Python_Crawler.pdf, lab: philosophy-links }
+
+interests: ["Basketball, cycling, skating and soccer. Overwatch, CS:GO, Battlefield and indie games. Guitar and piano.", "Basketball, vélo, patin et soccer. Overwatch, CS:GO, Battlefield et jeux indépendants. Guitare et piano."]
+
+ui:
+  nav: { work: ["Experience", "Expérience"], projects: ["Projects", "Projets"], skills: ["Skills", "Compétences"], blog: ["Blog", "Blog"], contact: ["Contact", "Contact"] }
+  skip: ["Skip to main content", "Aller au contenu principal"]
+  download: ["Download CV", "Télécharger le CV"]
+  book: ["Book a 30-minute call", "Réserver un appel de 30 min"]
+  try_lab: ["Try it in the browser", "Essayer dans le navigateur"]
+  work: ["Experience", "Expérience"]
+  group_work: ["Industry and research", "Entreprises et recherche"]
+  group_teaching: ["Teaching", "Enseignement"]
+  group_clubs: ["Student clubs", "Vie étudiante"]
+  years: ["Jump to a year", "Aller à une année"]
+  projects: ["Selected projects", "Projets choisis"]
+  all_projects: ["All projects, with a short video for each", "Tous les projets, avec une courte vidéo pour chacun"]
+  skills: ["Competences", "Compétences"]
+  education: ["Education", "Formation"]
+  certs: ["Certifications", "Certifications"]
+  talks: ["Publications", "Publications"]
+  contact: ["Contact", "Contact"]
+  wear: ["Rub this panel: it wears where you touch it.", "Frottez ce panneau : il s'use là où vous le touchez."]
+  copy_address: ["Copy the address", "Copier l'adresse"]
+  copied: ["Copied", "Copiée"]
+  email: ["Email", "Courriel"]
+  call: ["Call", "Appel"]
+  cv_file: ["CV", "CV"]
+  contact_text: ["I am open to software, full-stack and DevOps roles in Montréal or remote, in French or English.", "Ouvert aux postes en développement logiciel, full stack et DevOps, à Montréal ou à distance, en français ou en anglais."]
+  updated: ["Last updated", "Dernière mise à jour"]
+  highlights: ["Highlights", "Points saillants"]
+  technical: ["Technical", "Technique"]
+  soft: ["Soft skills", "Compétences relationnelles"]
+  recommendation: ["Recommendation", "Recommandation"]
+  events: ["Conferences and events", "Conférences et événements"]
+  presented: ["Presented", "Présentateur"]
+  attended: ["Attended", "Participant"]
+  play: ["Play the video", "Lire la vidéo"]
+  interests: ["Outside work", "Hors du travail"]
+  contributions: ["GitHub contributions in 12 months", "contributions GitHub en 12 mois"]
+  stars: ["stars", "étoiles"]
+  forks: ["forks", "forks"]
+  read_project: ["See the project", "Voir le projet"]
+  read_story: ["Read the story", "Lire l'histoire"]
+  read_thesis: ["Read about the thesis", "Lire l'article sur le mémoire"]
+  pick: ["Pick a tool to see where I used it.", "Choisissez un outil pour voir où je l'ai utilisé."]
+  jobs: ["Where I used it", "Où je l'ai utilisé"]
+  in_projects: ["In projects", "Dans des projets"]
+  no_use: ["Used in coursework and personal projects.", "Utilisé dans des cours et des projets personnels."]
+  level: ["Intermediate level", "Niveau intermédiaire"]
+  motion: ["Pause the background", "Mettre l'arrière-plan en pause"]
+  theme: ["Dark mode", "Mode sombre"]

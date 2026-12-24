@@ -131,7 +131,7 @@
       sections.forEach((section) => observer.observe(section));
     }
   }
-  for (const pre of document.querySelectorAll('.repo-note pre:not(.repo-mermaid-source), .repo-auto-docs pre:not(.repo-mermaid-source), .journal-article pre')) {
+  for (const pre of document.querySelectorAll('.repo-note pre:not(.repo-mermaid-source), .repo-auto-docs pre:not(.repo-mermaid-source), .journal-article pre, .proj .highlight pre')) {
     if (pre.dataset.copyReady || pre.querySelector('code.language-mermaid') || pre.closest('.terminal')) continue;
     pre.dataset.copyReady = '1';
     const control = document.createElement('button');
@@ -147,7 +147,8 @@
         control.textContent = frPage ? 'Sélectionnez le texte' : 'Select the text';
       }
     });
-    pre.append(control);
+    // On project pages the button stays put while long commands scroll sideways.
+    (pre.closest('.proj .highlight') || pre).append(control);
   }
   const blocks = [...document.querySelectorAll('pre > code.language-mermaid')].map(block => {
     const original = block.parentElement;

@@ -1,154 +1,84 @@
 ---
-post_kind: article
-title: "Figurines IA pour impression 3D"
+title: "D'une photo à une figurine en résine avec des outils d'IA"
 date: 2026-05-22T10:00:00-04:00
-lastmod: 2026-10-27T12:00:00-04:00
-description: Figurines chibi, ComfyUI avec OmniGen2 et Hunyuan3D v2, et notes d’impression résine.
+lastmod: 2026-12-24T09:00:00-05:00
+description: "Comment je transforme une photo en petit jouet imprimé : une image de style jouet, un maillage généré par IA, puis une impression à environ un dollar."
 translationKey: ai-figurines-3d-printing
+topic: maker
+post_kind: article
 tags:
   - Impression 3D
   - IA
   - Hunyuan3D
   - ComfyUI
-  - Chibi
 images:
-  - images/featured.jpeg
+  - images/printed-pair-closeup.jpg
+image_alt: "Gros plan de deux figurines souriantes en résine grise, en complet, tenues entre les doigts"
+image_caption: "La fin du parcours : deux personnages imprimés en résine, assez petits pour tenir entre deux doigts."
 ---
 
-Une image de jouet en 2D bien définie donne au modèle image→3D un point de départ utile. Suivez les étapes avec les [diapositives](./make-figurines-using-ai-for-3d-printing.pptx) et le [workflow ComfyUI](./workflows/image_omnigen2_image_edit.json).
+Je voulais fabriquer une figurine à partir d'une photo sans apprendre à sculpter. Une photo, une image de style jouet et une imprimante à résine suffisent, à condition de faire une étape qui a l'air d'un détour : transformer la photo en jouet avant de demander quoi que ce soit en 3D.
 
 <!--more-->
 
-## Pipeline (ordre)
+J'ai mis la démarche en diapositives en juin 2025; elles sont à la fin de l'article. Les outils changent tous les quelques mois. L'ordre des étapes, lui, a tenu.
 
-1. **Photo de référence** — profil ou face nette.
-2. **Rendu chibi vinyle** — ChatGPT, Midjourney ou ComfyUI (OmniGen2).
-3. **Maillage** — Hunyuan3D v2 (ComfyUI local ou outils en ligne).
-4. **Impression** — orientation, supports, résine ; îlots avec **[UVtools](https://github.com/sn4k3/UVtools)** si besoin.
+{{< diagram "article-steps" "Le parcours au complet. La boucle est en haut exprès : y recommencer prend quelques secondes." >}}
 
-![Photo vers objet — photo, image IA jouet, modèle 3D, impression résine](./images/photo-to-object-pipeline.png)
+## D'abord, en faire un jouet
 
-Diagramme de séquence ([source Mermaid](./images/figurine-pipeline-sequence.mmd)) :
+Les outils qui construisent un modèle 3D à partir d'une seule image doivent deviner tout ce que la caméra n'a pas vu. Des cheveux au vent, un tissu froissé et un arrière-plan chargé leur donnent bien des occasions de se tromper. Un jouet en vinyle a une grosse tête, des surfaces lisses et un contour net : il reste beaucoup moins à inventer.
 
-```mermaid
-sequenceDiagram
-    autonumber
-    actor User
-    participant Photo as Reference photo
-    participant ComfyUI
-    participant OmniGen2 as OmniGen2 stage
-    participant Hunyuan3D as Hunyuan3D v2 stage
-    participant Slicer as Resin slicer
-    participant Printer
-
-    User->>Photo: Side or front reference
-    User->>ComfyUI: Load chibi workflow + reference-photo.jpg
-    ComfyUI->>OmniGen2: ReferenceLatent + chibi vinyl prompt
-    OmniGen2-->>ComfyUI: PNG (white background)
-    ComfyUI->>Hunyuan3D: CLIPVision + image-to-mesh
-    Hunyuan3D-->>ComfyUI: GLB (VoxelToMesh 0.7 / 0.6)
-    ComfyUI-->>User: mesh/ComfyUI*.glb
-    User->>Slicer: Orient, supports, hollow
-    Slicer-->>User: Sliced job
-    User->>Printer: Resin print
-    Printer-->>User: Chibi figurine
-```
-
-**Diapositives** (~17 Mo) — captures et liens outils de la présentation :
-
-{{< deck src="make-figurines-using-ai-for-3d-printing.pptx" title="Make figurines using AI for 3D printing" label="Télécharger les diapositives (.pptx)" size="~17 Mo" >}}
-
-## Étape 1 — Jouet / chibi en 2D
+Je pars d'une photo nette, bien éclairée, prise de face, et je demande ceci au générateur d'images de ChatGPT :
 
 > Convert this image into a toy-style plastic figure. Keep features but simplify and smoothen as if molded in plastic.
 
-![Avant / après](./images/slide03-upload-before.png) ![Résultat](./images/slide03-upload-after.png)
+![Dessin de deux hommes en complet foncé qui se serrent la main, aux formes rondes de jouet, sur un fond jaune uni](images/toy-pair-handshake.webp "La version jouet d'une poignée de main. C'est cette image que reçoit l'outil 3D.")
 
-**Prompt chibi :** figurine vinyle chibi, plastique lisse, fond blanc, un personnage, pose stable sur socle.
+Demander un style « chibi », un fond uni et une pose qui tient debout aide encore plus. Cela fonctionne aussi pour autre chose que des personnes.
 
-![Bernois](./images/gallery/chibi-bernese-puppy-snow.png) ![Golden](./images/gallery/chibi-golden-retriever-puppy.png) ![Cowboy](./images/gallery/chibi-cowboy-no-name.png) ![Piscine](./images/gallery/chibi-pool-tube-cigar.png) ![Araignée](./images/gallery/chibi-spider-toy.png)
+![Une araignée brune de dessin animé, avec de grands yeux sympathiques et huit pattes épaisses](images/toy-spider.webp "Des pattes épaisses se reconstruisent mieux en 3D, et s'impriment beaucoup mieux.")
 
-## Étape 2 — ComfyUI (un graphe)
+## Laisser un modèle deviner le dos
 
-**Télécharger :** [image_omnigen2_image_edit.json](./workflows/image_omnigen2_image_edit.json) — *Load* dans ComfyUI (OmniGen2 + Hunyuan3D v2). Photo dans `input/` : **`reference-photo.jpg`**.
+Vient ensuite le maillage. J'ai surtout utilisé [Hunyuan3D 2](https://github.com/Tencent-Hunyuan/Hunyuan3D-2), que Tencent publie avec des poids ouverts. On dépose l'image, on appuie sur un bouton, et une sculpture grise apparaît.
 
-| Étape | Rôle |
-|-------|------|
-| **A** | OmniGen2 + `ReferenceLatent` → PNG chibi |
-| **B** | Hunyuan3D v2 → deux GLB (`mesh/ComfyUI*.glb`) |
+Un maillage est la peau d'un objet 3D, faite de nombreux petits triangles plats collés les uns aux autres. Le logiciel d'impression remplit cette peau et la découpe en couches. Un trou ou un pli dans le maillage peut donc se retrouver dans l'impression.
 
-Prompts et graines dans le JSON. Nœuds Hunyuan3D-2 ([GitHub](https://github.com/Tencent-Hunyuan/Hunyuan3D-2)). Sur 8–12 Go VRAM, baisser `octree_resolution` ou `num_chunks`.
+![L'interface de Hunyuan3D-2 : à gauche, un homme dessiné dans une bouée; à droite, la même figure en modèle 3D gris](images/hunyuan3d-shape-settings.webp "Hunyuan3D 2, avec l'image source à gauche et la forme générée à droite.")
 
-## Étape 3 — Image vers 3D (hébergé)
+J'ai aussi regardé des services en ligne comme [Hyper3D Rodin](https://hyper3d.ai/), [Tripo](https://studio.tripo3d.ai/) et [Meshy](https://www.meshy.ai/), ainsi que deux projets de recherche, [Sparc3D](https://lizhihao6.github.io/Sparc3D/) et [Hi3DGen](https://arxiv.org/abs/2503.22236). Le second repose sur une idée que j'aime bien : estimer d'abord dans quelle direction chaque point de la surface est tourné, puis construire la forme à partir de là. Avec tous ces outils, une image de jouet propre comptait plus que le choix du service.
 
-![Hunyuan3D et Rodin](./images/slide05-hunyuan-rodin.png)
+![Les deux personnages qui se serrent la main, en rotation, sous forme de modèle 3D](images/slide10-settings.gif "La même poignée de main en modèle 3D. Il vaut la peine d'en faire le tour avant d'imprimer : c'est au dos que se cachent les suppositions.")
 
-La clarté du PNG jouet compte plus que la marque du générateur.
+## Les mêmes étapes sur mon propre GPU
 
-| Outil | Lien | Notes |
-|------|------|--------|
-| **Hunyuan3D-2** | [GitHub](https://github.com/Tencent-Hunyuan/Hunyuan3D-2) | Poids ouverts, local ou hébergé |
-| **RodinHD** | [Démo](https://rodinhd.github.io/) | Figurines / avatars détaillés |
-| **Hi3DGen** | [Space](https://huggingface.co/spaces/Stable-X/Hi3DGen) | Prior 2D + cohérence géométrie ([CHI 2024](https://doi.org/10.1145/3641520.3665304)) |
-| **Hyper3D** | [hyper3d.ai](https://hyper3d.ai/) | Commercial rapide |
-| **Meshy** | [meshy.ai](https://www.meshy.ai/) | Texte/image → 3D, remaillage |
-| **Tripo3D** | [studio.tripo3d.ai](https://studio.tripo3d.ai/) | Studio navigateur |
-| **Sparc3D** | [lizhihao6.github.io/Sparc3D](https://lizhihao6.github.io/Sparc3D/) | Reconstruction multi-vues |
+Pour plusieurs figurines, passer d'un site à l'autre devient lassant. J'ai monté un seul graphe ComfyUI qui fait les deux étapes localement : OmniGen2 redessine la photo en jouet de vinyle, puis Hunyuan3D 2 transforme le résultat en maillage. Il enregistre deux fichiers GLB, produits avec des seuils légèrement différents, et on garde le meilleur.
 
-![Tripo3D](./images/slide06-tripo3d.png)
+Le seuil mérite une explication. Avant de tracer le moindre triangle, l'outil pose une fine grille 3D sur l'espace et donne à chaque point une note, plus haute s'il semble faire partie de l'objet. Le seuil est la note qu'un point doit dépasser pour compter comme plein. Mes deux fichiers utilisent 0,7 et 0,6. Le plus bas accepte plus de points, la forme en sort donc un peu plus pleine, et le bon choix dépend de la figurine.
 
-![Hyper3D](./images/slide07-hyper3d.png)
+Vous pouvez [télécharger le graphe](./workflows/image_omnigen2_image_edit.json) et l'ouvrir dans ComfyUI. Placez votre image dans le dossier `input` sous le nom `reference-photo.jpg`. Avec 8 à 12 Go de mémoire vidéo, il faut réduire `octree_resolution` ou `num_chunks`.
 
-![Sparc3D](./images/slide08-sparc3d.png)
+Le premier réglage est la finesse de cette grille, 512 dans mon fichier. Un nombre plus bas demande beaucoup moins de mémoire et perd les petits détails. Le second est le nombre de points calculés à la fois : plus bas, il ménage la carte graphique et prend plus de temps.
 
-![Meshy](./images/slide09-meshy.png)
+## Les îlots, et d'autres façons de gaspiller de la résine
 
-## Quand utiliser quoi
+Une imprimante à résine construit la figurine à l'envers, une mince couche à la fois. On incline le modèle pour qu'aucune couche ne change de taille trop brusquement, et de fins supports retiennent tout ce qui pendrait dans le vide.
 
-| Situation | Piste |
-|----------|--------|
-| VRAM 8–12 Go, une photo | ComfyUI local (workflow fourni) |
-| Test rapide sans GPU | Hi3DGen / Tripo3D en ligne |
-| Figurine chibi déjà propre | Hunyuan3D ou RodinHD |
-| Impression résine fine | Réduire faces, vérifier îlots UVtools |
+![Un modèle 3D bleu d'un personnage jouet, incliné sur un plateau d'impression et tenu par de nombreux supports fins](images/slicer-supports.webp "Incliné et soutenu dans le trancheur. L'estimation pour celui-ci : 36 ml de résine, 1 h 46 et 1,20 $ sur une Elegoo Saturn 4 Ultra 16K.")
 
-## Pièges
+Le piège s'appelle un îlot : un point qui commence au milieu d'une couche sans rien en dessous. À l'écran, c'est un petit point blanc. Dans l'imprimante, c'est un bout de résine durcie qui flotte dans le bac. Mentons, doigts et mèches de cheveux sont les endroits habituels.
 
-- **Photo de profil floue** — le maillage fond les traits.
-- **GLB énormes dans git** — garder hors dépôt ; exporter depuis `mesh/`.
-- **Sous-estimer les supports** — cheveux et capes = îlots en slicer.
+![À gauche, le modèle coupé à une couche. À droite, cette couche en noir et blanc, avec quelques points blancs à l'écart de la forme principale](images/slicer-islands.webp "Une couche de l'impression. Les points blancs isolés à droite sont des îlots et demandent un support.")
 
-## Aperçu maillage
+Je parcours les couches avant d'imprimer, et [UVtools](https://github.com/sn4k3/UVtools) sait trouver les îlots et les corriger dans le fichier tranché.
 
-Les **GLB** d’exemple (Hunyuan3D, RodinHD, Hyper3D, Hi3DGen) ne sont pas versionnés ici (20–75 Mo chacun). Utilisez l’aperçu des outils ou exportez depuis ComfyUI (`mesh/ComfyUI*.glb`).
+![Deux figurines grises en complet qui se serrent la main, tenues entre le pouce et les doigts](images/printed-pair-in-hand.jpg "La poignée de main, imprimée.")
 
-![Aperçu maillage dans l’UI](./images/slide11-preview.gif)
+## Ce que je garderais
 
-## Étape 4 — Réglages maillage
+S'il fallait réduire la démarche à une règle, ce serait de passer du temps sur la première image. Tous les outils suivants recopient ses défauts, et refaire une image prend quelques secondes, alors qu'une impression ratée prend des heures. Pour des pièces aux dimensions exactes, je reviendrais à la CAO, comme pour mon [support à planches]({{< ref "/posts/skate-rack-cad-to-object/index.fr.md" >}}).
 
-![Réglages (animé)](./images/slide10-settings.gif)
+Les diapositives montrent l'écran de chaque outil tel qu'il était en juin 2025.
 
-Ajuster faces, symétrie et remaillage avant export GLB/OBJ.
-
-## Étape 5 — Impression résine
-
-![Préparation impression](./images/slide13-print-1.png)
-
-![Plateau](./images/slide13-print-2.png)
-
-Résine pour petites pièces ; incliner les porte-à-faux vers le plateau.
-
-![Îlots](./images/slide14-islands.png)
-
-Vérifier les îlots avec le slicer ou **[UVtools](https://github.com/sn4k3/UVtools)**.
-
-## Résultats
-
-![Figurine 1](./images/slide15-result-1.jpeg)
-
-![Figurine 2](./images/slide15-result-2.jpeg)
-
-## Références
-
-- Gao et al. (2024). *Hi3DGen.* CHI 2024. https://doi.org/10.1145/3641520.3665304
-- Tencent Hunyuan. *Hunyuan3D-2.* https://github.com/Tencent-Hunyuan/Hunyuan3D-2
+{{< deck src="make-figurines-using-ai-for-3d-printing.pptx" title="Make figurines using AI for 3D printing" label="Télécharger les diapositives (.pptx)" size="~17 Mo" >}}

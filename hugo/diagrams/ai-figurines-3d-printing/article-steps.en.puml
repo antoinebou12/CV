@@ -1,0 +1,13 @@
+start
+repeat
+  :Ask for a toy-style image;
+repeat while (Clean outline, simple shapes?) is (no, try again) not (yes)
+:Build a 3D mesh from the image;
+:Turn it around, check the back;
+:Tilt it and add supports;
+if (Islands in the layers?) then (yes)
+  :Support or repair them;
+else (no)
+endif
+:Print it in resin;
+stop

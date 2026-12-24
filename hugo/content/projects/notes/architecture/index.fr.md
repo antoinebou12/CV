@@ -1,10 +1,102 @@
 ---
-title: "architecture : L’architecture comme documentation modifiable"
+title: "architecture : un laboratoire maison dessiné en texte"
 date: 2026-10-23T12:00:00-04:00
-description: "Ce dépôt archivé conserve un diagramme d’infrastructure domestique dans plusieurs formats. Son architecture est celle d’un flux documentaire: des…"
+lastmod: 2026-12-23
+description: "Un instantané archivé de mon labo maison en schémas : une version texte en C4 PlantUML et une version dessinée dans draw.io, pour qui documente des serveurs."
 translationKey: repository-note-architecture
 repository_note: "architecture"
+docs: true
 mermaid: true
 ---
 
-{{< repository-note >}}
+## Pourquoi dessiner ses propres serveurs
+
+Un laboratoire maison grandit une machine à la fois : un petit serveur loué, un hyperviseur à la maison (un logiciel qui fait tourner des machines virtuelles), une boîte de stockage, quelques conteneurs. Six mois plus tard, on ne sait plus qui parle à qui. Un schéma, c'est la carte qu'on lit avant de débrancher quelque chose.
+
+Ce dépôt contient une telle carte, telle que je l'avais en 2022 et 2023. Il est archivé : voyez-le comme une photo de cette époque, pas de ce qui tourne aujourd'hui. Il sert à qui cherche un exemple de documentation d'un labo, avec deux outils côte à côte.
+
+## Deux façons de dessiner la même chose
+
+| Fichier | Ce que c'est |
+| --- | --- |
+| `architecture.plantuml` | Du texte qui produit un schéma, dans le style de déploiement C4 |
+| `home architecture.png` | Un rendu de ce genre de schéma |
+| `architecture.drawio` | Un schéma placé à la main, dans draw.io |
+| `architecture.drawio.html`, `.png` | Sa visionneuse web et son image exportée |
+
+Les schémas en texte se comparent facilement d'une version à l'autre, mais c'est l'ordinateur qui place les boîtes. Ceux dessinés à la main ont l'air voulu, mais un changement se lit mal dans Git. C4 est une convention pour dessiner des logiciels à différents niveaux de zoom : personnes, systèmes, conteneurs et les liens entre eux.
+
+## Le chemin d'entrée
+
+{{< diagram "access" "Un seul chemin mène de l'Internet vers l'intérieur, et il passe par le serveur loué." >}}
+
+{{< sequence title="Deux sortes de visiteurs" >}}
+actors: Visiteur | Cloudflare | VPS | Maison
+Visiteur -> Cloudflare: Demande une page en HTTPS
+Cloudflare -> VPS: La transmet en HTTPS
+VPS -> Maison: La fait passer par un tunnel WireGuard
+Maison --> VPS: Réponse
+VPS --> Cloudflare: Réponse
+Cloudflare --> Visiteur: Page
+== l'administrateur
+VPS -> VPS: L'admin se connecte en SSH par Teleport
+{{< /sequence >}}
+
+Cloudflare joue le rôle du portier à l'entrée. WireGuard est un tunnel privé entre deux machines. Teleport décide qui peut ouvrir un terminal à distance. Voilà ce que décrit le schéma ; je n'ai rien vérifié sur un système en marche.
+
+## Un piège du format texte
+
+{{< walk lang="plantuml" file="architecture.plantuml" url="https://github.com/antoinebou12/architecture/blob/a511b1a730ced19f6340548d5a46e20ae6e2df9b/architecture.plantuml#L40-L57" >}}
+System_Boundary(cloud, "Cloud", $tags="cloud") {
+    Deployment_Node(azure, "Azure", $tags="azure") {
+        Container(blob, "Blob Storage", "Stores CVs & papers", $tags="storage")
+        AddProperty("Storage Capacity", "10GB")
+    }
+}
+
+System_Boundary(ovh, "OVH", $tags="cloud") {
+    AddProperty("Cost", "$6 per month")
+    AddProperty("CPU", "1")
+    AddProperty("RAM", "2GB")
+    AddProperty("Disk", "20GB")
+    Deployment_Node(vps, "OVH VPS", "Virtual Private Server", $tags="hypervisor") {
+        Container(teleport, "Teleport", "Access management for SSH", $tags="teleport")
+        Container(uptime, "Uptime Kuma", "Uptime monitoring", $tags="docker")
+        Container(caddy, "Caddy", "Reverse Proxy", $tags="docker")
+    }
+}
+===
+1-4 | Une frontière nommée Cloud, avec le stockage de fichiers Azure à l'intérieur.
+3-4 | La propriété est écrite après la boîte de stockage. Dans cette bibliothèque, une propriété s'attache à l'élément déclaré ensuite : elle atterrit ailleurs.
+8-11 | Coût, processeur, mémoire et disque, écrits avant le serveur.
+12 | Le serveur loué. Dans l'image rendue, il affiche aussi la capacité de stockage destinée à Azure.
+13-15 | Ses trois services : accès à distance, surveillance de disponibilité et mandataire inverse, le programme qui envoie chaque requête web au bon endroit.
+{{< /walk >}}
+
+Une bonne raison de regarder l'image rendue et pas seulement la source.
+
+## Le dessiner soi-même
+
+```bash
+git clone https://github.com/antoinebou12/architecture
+plantuml architecture/architecture.plantuml
+```
+
+Je n'ai pas lancé ces commandes pour cette page. PlantUML demande Java, et ce fichier télécharge des icônes et la bibliothèque C4 depuis GitHub pendant le rendu. Ouvrez `architecture.drawio` dans [diagrams.net](https://app.diagrams.net/).
+
+## Prudence en publiant une carte
+
+Le schéma de votre propre réseau indique à un inconnu quoi chercher. Laissez de côté les adresses, les noms de comptes et les versions exactes, ou gardez la copie détaillée privée.
+
+## Limites {#limits}
+
+- C'est un instantané. Rien ne le compare aux vraies machines.
+- Les deux versions ne montrent pas les mêmes services.
+- Certaines propriétés tombent sur les mauvaises boîtes dans la version texte, comme on l'a vu.
+- Le premier lien du README vise un ancien nom de compte et pourrait ne pas fonctionner.
+
+## Sources {#sources}
+
+- [README](https://github.com/antoinebou12/architecture/blob/main/README.md)
+- [`architecture.plantuml`](https://github.com/antoinebou12/architecture/blob/main/architecture.plantuml)
+- [Image rendue](https://github.com/antoinebou12/architecture/blob/main/home%20architecture.png)

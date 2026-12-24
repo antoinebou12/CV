@@ -1,67 +1,68 @@
 {
-  "title": "Une API de fichiers qui fait plus que téléverser",
+  "title": "Le vestiaire à fichiers",
   "lines": [
     {
       "speaker": "A",
-      "text": "Certains projets portent le nom de leur première tâche, puis grandissent en douce. SpringBootFilesUploader a commencé comme un moyen de téléverser des fichiers, et il est devenu une petite console de contrôle pour un serveur."
+      "text": "Au vestiaire, personne ne te demande de décrire ton manteau. Tu montres ton numéro, et le manteau revient."
     },
     {
       "speaker": "B",
-      "text": "Commençons par le début. Que fait la partie téléversement ?"
+      "text": "Sauf la fois où j’ai récupéré celui d’un autre."
     },
     {
       "speaker": "A",
-      "text": "C’est une API en Kotlin, construite sur Spring Boot. Tu lui envoies un fichier, elle en place les octets dans un compartiment compatible S3, par exemple MinIO, et elle range sa description dans MongoDB. Plus tard, tu redemandes le fichier par son identifiant et elle te le rend."
+      "text": "Un bon registre aide à éviter ça. C’est l’image que la page utilise pour ce projet, un serveur de fichiers qu’Antoine a écrit en Kotlin. Le fichier, c’est le manteau : il va dans un service de stockage. La fiche va dans une base de données."
     },
     {
       "speaker": "B",
-      "text": "Pourquoi séparer ça en deux endroits ?"
+      "text": "Pourquoi ne pas tout mettre au même endroit ?"
     },
     {
       "speaker": "A",
-      "text": "Chaque stockage fait ce qu’il fait de mieux. Le compartiment garde le contenu lourd sous un nom de dossier unique, et la base de données garde l’information légère : nom, extension, type de contenu et taille. Les recherches restent rapides et les téléchargements simples."
+      "text": "Chacun son métier. Le stockage garde le fichier lui-même. La base retient le nom, la taille, le type et l’endroit où il est rangé."
     },
     {
       "speaker": "B",
-      "text": "Et qui a le droit de téléverser ?"
+      "text": "Et si on est deux à envoyer un fichier du même nom ?"
     },
     {
       "speaker": "A",
-      "text": "Tout est derrière une authentification JWT à trois rôles. Les modérateurs et les administrateurs peuvent téléverser, tout utilisateur connecté peut télécharger, et seul un administrateur peut créer un autre compte administrateur. Le téléversement vérifie aussi l’extension du fichier selon une liste qui couvre les chiffriers, les documents Word, les PDF, les images courantes, la vidéo, l’audio et les archives."
+      "text": "Chaque envoi va dans un dossier au nom tiré au hasard. Ton rapport n’écrase pas le mien."
     },
     {
       "speaker": "B",
-      "text": "Tu disais que ça dépasse le téléversement. Comment ça ?"
+      "text": "On m’a dit que ce vestiaire faisait aussi autre chose."
     },
     {
       "speaker": "A",
-      "text": "La même application pilote aussi Docker. Par le moteur Docker, elle peut lister des conteneurs, en créer, les démarrer, les arrêter, les redémarrer et les renommer. Modérateurs et administrateurs en font la plus grande partie, mais créer et renommer sont réservés aux administrateurs."
+      "text": "Il a pris du galon, oui. La même application peut lister des conteneurs Docker, les démarrer, les arrêter, et lancer des commandes sur d’autres machines."
     },
     {
       "speaker": "B",
-      "text": "Donc une requête web peut démarrer un conteneur ?"
+      "text": "C’est rendu une salle de contrôle, ton vestiaire."
     },
     {
       "speaker": "A",
-      "text": "Oui. Elle interroge aussi un serveur Caddy par son interface d’administration, et elle peut exécuter des commandes sur des machines distantes par SSH, ce qui est réservé aux administrateurs. Le tout est décrit dans une page OpenAPI générée automatiquement, ce qui permet d’explorer les points d’accès."
+      "text": "À moitié, et cette moitié-là est réservée à l’administration. On se connecte, on reçoit un laissez-passer signé, et il y a trois rôles."
     },
     {
       "speaker": "B",
-      "text": "On dirait un couteau suisse pour serveur maison."
+      "text": "Ça s’installe en production ?"
     },
     {
       "speaker": "A",
-      "text": "L’image est juste. Le code est bien rangé en couches, avec des contrôleurs, des services et des dépôts, et la page énumère les six contrôleurs avec ce que chacun a le droit de faire."
+      "text": "Non. Le dernier changement date de février 2022, et ça doit rester sur un réseau d’essai privé. C’est surtout une bonne lecture pour comprendre comment un service de fichiers se construit."
     },
     {
       "speaker": "B",
-      "text": "Où trouve-t-on les détails ?"
+      "text": "Je garde mon numéro, alors."
     },
     {
       "speaker": "A",
-      "text": "Dans l’article écrit. Il contient un schéma du parcours complet d’un téléversement et d’un téléchargement, la structure du projet et les services externes attendus, avec leurs adresses par défaut."
+      "text": "Garde-le bien. La page a le schéma complet, de l’envoi au téléchargement."
     }
   ],
-  "audio_hash": "45bbcff7ab48e314",
-  "duration_seconds": 156
+  "audio_hash": "bd03cc7a9713263c",
+  "duration_seconds": 101,
+  "source_hash": "db9b73e58e146ceb"
 }

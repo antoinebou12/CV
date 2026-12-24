@@ -1,104 +1,65 @@
 ---
-post_kind: article
-title: "Plateformes de chat en direct et de support (3CX, ManyChat, Kommunicate, Chatwoot)"
-date: 2022-09-06T10:00:00-04:00
-lastmod: 2026-05-22T22:45:00-04:00
-description: "Notes pour choisir chat web, bot et boîte d’équipe — différences entre 3CX, ManyChat, Kommunicate et Chatwoot, avec visuels et liens."
+title: "Choisir un clavardage pour une boutique en ligne bilingue"
+date: 2020-09-15T10:00:00-04:00
+lastmod: 2026-12-24T09:00:00-05:00
+description: "3CX, ManyChat, Kommunicate et Chatwoot ajoutent tous une bulle de clavardage à un site. Comment j’ai choisi pour une boutique bilingue."
 translationKey: livechat-platform-notes
+post_kind: article
+topic: platform
 tags:
   - Live Chat
   - Chatbot
   - Customer Support
   - Open Source
-  - 3CX
-  - Chatwoot
 images:
-  - images/featured.png
+  - images/chatwoot-inbox.png
+image_alt: "Page de réglages de Chatwoot listant des boîtes pour Telegram, Line, WhatsApp, Messenger et le clavardage web"
+show_hero: false
 ---
 
-![Boîte de réception Chatwoot — vue unifiée des conversations (capture du projet open source, interface 2024)](./images/chatwoot-inbox.png)
-
-J’ai rédigé ces notes en aidant une équipe de boutique bilingue à choisir un **chat en direct**, un **bot** et un outil que les agents pourraient vraiment utiliser. Les quatre produits ci-dessous ne sont **pas** interchangeables : l’un est une téléphonie avec du chat, l’un fait de l’automatisation marketing, l’un gère le passage bot → humain en SaaS, et le dernier est un helpdesk open source auto-hébergeable. **Tarifs et canaux changent souvent** — servez-vous de ce texte comme carte, puis validez chez chaque éditeur.
+En 2020, je travaillais sur le site d’une boutique qui vend en français et en anglais, et l’équipe avait besoin d’un clavardage, d’un robot et d’un outil avec lequel ses agents pourraient vraiment travailler. Quatre produits promettaient une bulle de clavardage sur le site. C’étaient en fait quatre sortes de produits différentes, et c’est en comprenant laquelle était laquelle que le choix s’est fait.
 
 <!--more-->
 
-## Commencer par le besoin, pas par le logo
+## Quatre produits derrière la même bulle
 
-Avant la matrice de fonctionnalités, clarifiez ce que vous achetez vraiment :
+3CX est un système téléphonique. Il gère les postes, le routage des appels et les réunions, et son clavardage web arrive chez les mêmes agents qui répondent au téléphone.
 
-- **Une seule file pour la voix et le chat web** → pile téléphonie.
-- **Campagnes et croissance sur Instagram/Facebook** → marketing conversationnel.
-- **Le bot ouvre, l’humain finit** → SaaS CX géré.
-- **Boîte partagée sur votre propre infra** → desk open source.
+ManyChat est un outil de marketing. Il automatise des conversations sur Instagram et Facebook pour recueillir des contacts et mener des campagnes. Il est bon pour lancer des conversations, et n’a jamais été pensé comme un service de soutien.
 
-Schéma de décision ([source Mermaid](./images/platform-picker-flow.mmd)) :
+Kommunicate fait passer le robot en premier. Il répond à ce qu’il peut, puis transfère la conversation à une personne. L’entreprise héberge le tout, donc il n’y a rien à exploiter soi-même.
 
-![Quelle plateforme de chat selon votre objectif — arbre de décision 3CX, ManyChat, Kommunicate, Chatwoot](./images/platform-picker-flow.svg)
+Chatwoot est une boîte de réception partagée. Le clavardage du site, les courriels et les messageries arrivent dans une seule liste qu’une équipe peut se répartir. Le cœur est ouvert sous licence MIT, et on peut payer la version hébergée ou l’installer sur son propre serveur.
 
-| | | |
-|:---:|:---:|:---:|
-| ![Logo 3CX](./images/logo-3cx.svg) | **ManyChat** · [manychat.com](https://manychat.com) | **Kommunicate** · [kommunicate.io](https://www.kommunicate.io) |
-| | ![Logo Chatwoot](./images/logo-chatwoot-brand.svg) | |
+![Page de réglages de Chatwoot listant des boîtes pour Telegram, Line, le clavardage web, WhatsApp et Messenger](images/chatwoot-inbox.png "Chatwoot traite chaque canal comme une boîte de réception. Capture du projet, interface de 2024.")
 
-## 3CX — la téléphonie d’abord, le chat dans la même file
+Côte à côte, les quatre donnent ceci :
 
-![Logo 3CX — communications d’entreprise et PBX](./images/logo-3cx.svg)
+| Produit | Ce qu’il est d’abord | Le plus fort quand | À éviter si |
+| --- | --- | --- | --- |
+| 3CX | Un système téléphonique | Les mêmes personnes répondent aux appels et au clavardage | Les demandes durent plusieurs jours |
+| ManyChat | Un outil de marketing | On mène des campagnes sur les réseaux sociaux | Il vous faut un service de soutien |
+| Kommunicate | Un robot, puis une personne | Beaucoup de questions reviennent | Vous voulez l’héberger vous-même |
+| Chatwoot | Une boîte de réception partagée | Une équipe se répartit plusieurs canaux | Personne ne peut s’occuper d’un serveur |
 
-[3CX](https://www.3cx.com), c’est d’abord de l’**UCaaS / PBX** : postes, réunions, routage d’appels. Le **chat web** et les widgets **Talk** vivent dans cet écosystème. Si la voix passe déjà par 3CX, ajouter le chat peut donner **un fournisseur, un poste agent, un ensemble de files** au lieu d’empiler une inbox séparée.
+## Ce dont l’équipe avait besoin
 
-C’était l’intérêt quand j’ai configuré **Live Chat and Talk** sur un site CommerceBuild : ventes et support restaient dans une pile déjà payée, avec un **chatbot 3CX** pour les questions simples. Le revers : vous achetez une **plateforme de communications**, pas un helpdesk neutre. Profondeur de ticketing, flexibilité CRM et scénarios « seulement courriel + chat SaaS » passent au second plan.
+Je les ai comparés à partir de quatre questions. Combien de temps faudrait-il pour former les personnes qui répondent ? Pourraient-elles travailler dans les deux langues ? Qui s’occuperait du serveur ? Et à qui appartiendrait le robot, au soutien ou au marketing ?
 
-**Mise en place :** pour WordPress et autres plugins CMS, suivez la [documentation 3CX](https://www.3cx.com/docs/) **à jour** — les libellés d’assistant et les noms d’intégration bougent entre versions. J’avais des **notes FR** pour le plugin Live Chat and Talk d’après un ancien guide ; à **recouper avec la doc officielle** avant la prod.
+Aucun produit ne gagnait partout. ManyChat est conçu pour les campagnes, et notre problème était de répondre à des questions. Chatwoot offrait le plus de contrôle, mais l’héberger veut dire prendre en charge les sauvegardes, les mises à jour et la sécurité, et c’est un vrai travail pour une équipe dont le métier est de vendre.
 
-**Connexe (hors 3CX) :** scénarios **Microsoft** bots + analytique : [YouTube — Microsoft ChatBot (Power BI)](https://www.youtube.com/watch?v=nWxguR5B5-s).
+## Pourquoi le système téléphonique a gagné
 
-## ManyChat — campagnes et Meta, pas un helpdesk
+L’entreprise payait déjà 3CX. Ajouter son clavardage n’amenait ni nouveau fournisseur ni deuxième écran à surveiller, et les personnes qui connaissaient les clients seraient celles qui répondent. J’ai configuré le clavardage sur le site de la boutique et ajouté un robot 3CX pour les questions simples, afin que les clients puissent d’abord se débrouiller seuls.
 
-[ManyChat](https://manychat.com) sert au **marketing conversationnel** : diffusions, séquences, capture de leads, surtout sur **Meta** (Instagram, Facebook). On l’utilise pour faire grandir et automatiser les DM, pas pour un desk support sobre avec SLA sur courriel, téléphone et web au même endroit.
+{{< sequence title="Une question sur le site de la boutique" >}}
+actors: Client | Robot | Personne à la boutique
+Client -> Robot: Pose une question
+Robot --> Client: Répond si elle est simple
+Robot -> Personne à la boutique: Sinon, la transmet
+Personne à la boutique --> Client: Répond, en français ou en anglais
+{{< /sequence >}}
 
-**Adapté :** croissance, entonnoirs, scripts support orientés réseaux sociaux.  
-**Moins adapté :** « une inbox open-core pour web + courriel + téléphone avec ticketing poussé ».
+Il y avait un prix à payer. Un système téléphonique avec un clavardage est moins bon qu’un vrai outil de soutien pour suivre une demande sur plusieurs jours, et plus difficile à relier à autre chose. Pour cette équipe, avoir le moins de choses nouvelles à apprendre comptait davantage.
 
-Voir la [tarification ManyChat](https://manychat.com/pricing) (sièges, contacts) avant de bâtir des flux dessus.
-
-## Kommunicate — bot d’abord, humain quand ça compte
-
-[Kommunicate](https://www.kommunicate.io) vise la **collaboration humain + bot** : le bot prend le premier tour, puis **transfère** vers des agents sur le site et les canaux de messagerie courants. Vous intégrez un **SaaS géré** — pas de week-end Kubernetes obligatoire.
-
-Utile pour du câblage **type Dialogflow** et une interface agent soignée sans exploiter la pile. Comparez **coût total**, **résidence des données** et **dépendance aux modèles** (plusieurs fournisseurs LLM annoncés) à l’auto-hébergement si la conformité compte.
-
-## Chatwoot — inbox partagée, cloud ou Docker maison
-
-![Logo Chatwoot — engagement client open source](./images/logo-chatwoot-brand.svg)
-
-[Chatwoot](https://www.chatwoot.com) est une suite **AGPL**. **Chatwoot Cloud** ou **auto-hébergement** (Docker, guides opérateur dans la doc développeur).
-
-C’est plutôt **« boîte partagée + fils omnicanaux »**, proche d’Intercom/Zendesk qu’un PBX ou un bot marketing pur :
-
-- **Inbox unifiée** pour widget web, courriel et autres canaux (liste exacte évolutive — voir leur doc).
-- **Équipes, étiquettes, automatisations** et historique pour support et suivi commercial.
-- **API et webhooks** quand l’UI par défaut ne suffit plus.
-
-![Liste inbox Chatwoot — thème clair, rafraîchissement UI 2024 (capture via GitHub Chatwoot)](./images/chatwoot-inbox.png)
-
-**Compromis :** l’auto-hébergement donne la maîtrise et peut réduire le coût par siège, mais vous assumez **sauvegardes, mises à jour et sécurité**. Voix et certaines intégrations CRM enterprise peuvent arriver après les grandes suites propriétaires — vérifiez vos must-have sur leur feuille de route.
-
-- [Chatwoot sur GitHub](https://github.com/chatwoot/chatwoot)
-- [Documentation développeur Chatwoot](https://developers.chatwoot.com)
-
-## Comparaison rapide
-
-| | Cœur de métier | Déploiement typique | Open source |
-|---|----------------|---------------------|-------------|
-| **3CX** | Téléphonie + UC + chat web dans une même pile | PBX cloud ou sur site + agents | Non |
-| **ManyChat** | Automatisation marketing, souvent Meta d’abord | SaaS | Non |
-| **Kommunicate** | Transfert bot → humain, CX géré | SaaS | Non |
-| **Chatwoot** | Inbox omnicanale, orientée support | SaaS (cloud) ou auto-hébergé | Oui (AGPL) |
-
-## Liens à vérifier avant d’acheter
-
-- [Documentation 3CX](https://www.3cx.com/docs/)
-- [Tarification ManyChat](https://manychat.com/pricing)
-- [Kommunicate](https://www.kommunicate.io)
-- [Chatwoot](https://www.chatwoot.com) · [GitHub](https://github.com/chatwoot/chatwoot) · [Documentation développeur](https://developers.chatwoot.com)
-- [Microsoft ChatBot + Power BI (YouTube)](https://www.youtube.com/watch?v=nWxguR5B5-s)
+Je poserais les mêmes quatre questions aujourd’hui, et je vérifierais les prix et les canaux sur le site de chaque fournisseur, parce que les deux changent souvent. Si la boutique n’avait pas de système téléphonique, je commencerais par Chatwoot.

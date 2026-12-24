@@ -1,0 +1,11 @@
+start
+:Lire le dernier prix;
+:Mettre à jour la moyenne courte (20)\net la moyenne longue (80);
+if (La courte vient de\npasser au-dessus ?) then (oui)
+  :Acheter 100 actions;
+elseif (La courte vient de\npasser en dessous ?) then (oui)
+  :Vendre 100 actions;
+else (non)
+  :Ne rien faire;
+endif
+stop

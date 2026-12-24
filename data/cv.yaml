@@ -7,8 +7,8 @@ person:
   github: https://github.com/antoinebou12
   linkedin: https://www.linkedin.com/in/antoineboucher12
   position:
-    en: "Software Engineer · Platform and graphics"
-    fr: "Ingénieur logiciel · Plateforme et infographie"
+    en: "Software Engineer · Full stack, DevOps and graphics"
+    fr: "Ingénieur logiciel · Full stack, DevOps et infographie"
 
 certifications:
   - id: aws-ccp
@@ -60,34 +60,29 @@ skills:
 skill_groups:
   # PDF stays short: core tools only. Full subdomain detail lives on the HTML CV.
   latex_en:
-    - category: Languages
-      skill_ids: []
-      latex_line: "Python, C++, TypeScript, Java, Kotlin"
-    - category: Application
-      latex_line: "Spring Boot, Angular, React · Int.: .NET"
-    - category: "Graphics / 3D"
-      latex_line: "OpenGL, GLSL, C++ · Int.: Blender, CUDA"
-    - category: "Platform \\& DevOps"
-      latex_line: "Docker, Kubernetes, GitLab CI/CD, GitHub Actions, AWS, GCP, Azure"
-    - category: Data
-      latex_line: "SQL, PostgreSQL, Kafka"
-    - category: Quality
-      latex_line: "Playwright, Grafana, Prometheus"
+    - category: "Full stack"
+      latex_line: "TypeScript, JavaScript, Python, Java, Kotlin, Spring Boot, FastAPI, Angular, React · Int.: C\\#, .NET, Django, Vue.js, GraphQL, Android"
+    - category: "DevOps and cloud"
+      latex_line: "Docker, Kubernetes, GitLab CI/CD, GitHub Actions, AWS, GCP, Azure, Linux, Ansible · Int.: Terraform, Azure DevOps"
+    - category: "Data"
+      latex_line: "PostgreSQL, SQL, MongoDB, Redis, Kafka"
+    - category: "Quality"
+      latex_line: "Playwright, JUnit, Selenium, Grafana, Prometheus, ELK, OWASP"
+    - category: "Graphics"
+      latex_line: "C++, OpenGL, GLSL · Int.: Blender, CUDA, OpenCV, Rust"
     - category: Certifications
       generated: certifications
   latex_fr:
-    - category: Langages
-      latex_line: "Python, C++, TypeScript, Java, Kotlin"
-    - category: Applicatif
-      latex_line: "Spring Boot, Angular, React · Int. : .NET"
-    - category: "Graphismes / 3D"
-      latex_line: "OpenGL, GLSL, C++ · Int. : Blender, CUDA"
-    - category: "Plateforme et DevOps"
-      latex_line: "Docker, Kubernetes, GitLab CI/CD, GitHub Actions, AWS, GCP, Azure"
-    - category: Données
-      latex_line: "SQL, PostgreSQL, Kafka"
-    - category: Qualité
-      latex_line: "Playwright, Grafana, Prometheus"
+    - category: "Full stack"
+      latex_line: "TypeScript, JavaScript, Python, Java, Kotlin, Spring Boot, FastAPI, Angular, React · Int. : C\\#, .NET, Django, Vue.js, GraphQL, Android"
+    - category: "DevOps et cloud"
+      latex_line: "Docker, Kubernetes, GitLab CI/CD, GitHub Actions, AWS, GCP, Azure, Linux, Ansible · Int. : Terraform, Azure DevOps"
+    - category: "Données"
+      latex_line: "PostgreSQL, SQL, MongoDB, Redis, Kafka"
+    - category: "Qualité"
+      latex_line: "Playwright, JUnit, Selenium, Grafana, Prometheus, ELK, OWASP"
+    - category: "Infographie"
+      latex_line: "C++, OpenGL, GLSL · Int. : Blender, CUDA, OpenCV, Rust"
     - category: Certifications
       generated: certifications
 

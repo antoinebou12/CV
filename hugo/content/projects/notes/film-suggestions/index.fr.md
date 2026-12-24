@@ -1,0 +1,72 @@
+---
+title: "Suggestions de films : par les goûts et par le sens"
+linkTitle: "Suggestions de films"
+date: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24
+description: "Une petite application web qui propose des films de deux façons : selon les gens qui notent comme vous, ou selon le sens d’un titre."
+translationKey: private-film-suggestions
+private: true
+docs: true
+---
+
+## Pourquoi ce projet
+
+Je l’ai fait en quelques jours, en mai 2024, pour comprendre la **recherche vectorielle**, la technique derrière bien des listes « vous aimerez aussi ». Les films sont un bon sujet, parce qu’on peut juger la réponse soi-même : on sait si une suggestion a du sens.
+
+Un **vecteur** est une liste de nombres qui place une chose sur une carte. Deux choses qui se ressemblent tombent près l’une de l’autre. L’application utilise cette idée de deux façons.
+
+{{< diagram "architecture" "Une application, deux recherches, et une base de données faite pour trouver des voisins." >}}
+
+## Première façon : les gens qui notent comme vous
+
+Vous dites quels films vous avez aimés ou non. Chaque personne devient un point sur la carte, placé par ses notes. L’application trouve les 20 personnes les plus proches de vous, puis additionne ce qu’elles ont pensé des films que vous n’avez pas notés. Les cinq meilleurs totaux deviennent vos suggestions.
+
+Les notes de 1 à 5 passent d’abord sur une échelle de -1 à 1. Un 5 devient 1, un 3 devient 0 et un 1 devient -1. Une mauvaise note compte alors contre un film, et une note tiède ne compte pas.
+
+Voici un tout petit exemple inventé. Vous avez aimé le film A, mais pas le film B :
+
+| Personne | Film A | Film B | Film C | Proche de vous ? |
+| --- | --- | --- | --- | --- |
+| Vous | 1 | -1 | pas vu | C’est vous |
+| Personne 1 | 1 | -1 | 1 | Oui, mêmes goûts |
+| Personne 2 | -1 | 1 | -1 | Non, l’inverse |
+
+La personne 1 est d’accord avec vous et a adoré le film C : le film C est proposé. Personne n’a eu à décrire de quoi parlent les films.
+
+## Deuxième façon : des titres au sens proche
+
+Vous tapez un titre ou quelques mots. Un modèle de langage transforme le texte en 384 nombres qui résument son sens, puis l’application cherche les films aux nombres les plus proches. Les mots n’ont pas à être les mêmes, seul leur sens compte.
+
+{{< sequence title="Demander des films proches d’un titre" >}}
+actors: Vous | Application | Modèle de langage | Base vectorielle
+Vous -> Application: Un titre ou quelques mots
+Application -> Application: Enlève la ponctuation et les petits mots
+Application -> Modèle de langage: Les mots qui restent
+Modèle de langage --> Application: 384 nombres
+Application -> Base vectorielle: Qu’y a-t-il près de ce point ?
+Base vectorielle --> Application: Les 20 films les plus proches
+Application --> Vous: Les cinq premiers, avec leur note
+{{< /sequence >}}
+
+## Les données
+
+Les notes viennent de [MovieLens](https://grouplens.org/datasets/movielens/), un jeu de données public fait pour la recherche par l’Université du Minnesota. Le projet sait aussi charger les fichiers publics d’IMDb, pour les acteurs, les réalisateurs et les genres.
+
+On crée un compte et on peut garder une liste de films. Il faut être connecté pour avoir des suggestions, et chaque liste appartient à un seul compte.
+
+## Ses limites
+
+- Sur MovieLens, la recherche par le sens connaît seulement le titre et la date de sortie, pas l’histoire. Elle trouve des titres semblables plus que des histoires semblables. Ajouter des résumés serait la première amélioration.
+- Un film que personne n’a noté ne peut jamais sortir de la première façon. C’est le problème classique du **démarrage à froid**.
+- C’était un projet d’apprentissage de quelques jours, pas un service. Il n’est pas en ligne, et je n’ai pas mesuré la qualité de ses suggestions.
+
+Je raconte ce que j’ai appris sur ce type de recherche dans [Trouver des films similaires, et ce que cache un score]({{< ref "/posts/vector-databases-similar-movies/index.md" >}}).
+
+## En bref
+
+| | |
+| --- | --- |
+| Période | Mai 2024 |
+| Langage | Python |
+| Outils principaux | FastAPI pour le site, Qdrant pour les vecteurs, MongoDB pour les comptes et les films, un modèle de phrases MiniLM |
+| Où il tourne | Sur un ordinateur, avec Docker |

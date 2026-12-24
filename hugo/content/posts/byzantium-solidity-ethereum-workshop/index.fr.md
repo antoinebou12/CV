@@ -1,49 +1,28 @@
 ---
-post_kind: conference
-title: "Premier atelier Byzantium — Solidity et token ERC-20 sur Ethereum"
-date: 2024-03-11T18:30:00-04:00
-lastmod: 2026-10-24T16:00:00-04:00
-description: "Retour sur le premier workshop Byzantium sur Ethereum — Remix et Sepolia, ERC-20 OpenZeppelin, déploiement et échanges de tokens. Animation : Khalil Anis Zabat."
+title: "Déployer un jeton au premier atelier Ethereum de Byzantium"
+date: 2024-03-04T18:30:00-05:00
+lastmod: 2026-12-24T09:00:00-05:00
+description: "Une soirée à l'ÉTS avec le club de blockchain : écrire un petit contrat ERC-20, le déployer sur un réseau de test et s'échanger des jetons."
 translationKey: byzantium-solidity-ethereum-workshop
-tags:
-  - Byzantium
-  - Solidity
-  - Ethereum
-  - Conference
-  - Education
-  - OpenZeppelin
-  - ERC-20
-images:
-  - images/featured.png
+topic: career
+post_kind: conference
+tags: ["Byzantium", "Solidity", "Ethereum", "Conference", "Education"]
+images: ["images/live-demo.jpg"]
+image_alt: "Présentateur à côté d'un éditeur de code projeté dans une salle de l'ÉTS, avec des participants qui suivent sur leur portable"
+show_hero: false
 ---
 
-![Diapositive d’ouverture — Workshop sur Solidity (Ethereum), salle ÉTS](./images/workshop-title-slide.png)
-
-Retour sur notre tout premier workshop sur Ethereum.
-
-Lundi dernier (11 mars 2024), notre tout premier workshop sur Ethereum a eu lieu à l’ÉTS : novices comme avancés ont pu créer et déployer leur propre token sur la blockchain et s’échanger leurs tokens entre eux. Nous tenons à remercier tout le monde d’avoir assisté à cet atelier. Merci également à **Khalil Anis Zabat** d’avoir animé et organisé l’atelier !
-
-
+En mars 2024, Byzantium, le club de blockchain de l'ÉTS, a tenu son premier atelier sur Ethereum. J'ai suivi les étapes et j'en suis reparti avec [mon propre jeton](https://sepolia.etherscan.io/token/0xb9fa1c1e4ed54ffb3fc2a73a6a18657521df21e2) sur un réseau de test public. Le contrat lui-même était la partie facile.
 
 <!--more-->
 
-Nous prévoyons d’organiser une suite à cet atelier avec d’autres types de tokens, incluant des techniques plus avancées. Dites-nous (ou écrivez-nous) si vous seriez intéressés par une reprise — et si vous avez des suggestions pour de prochains ateliers.
+## Commencer dans le navigateur
 
-## Le déroulé
+Khalil Anis Zabat a organisé et animé la soirée pour une salle mixte, des vrais débutants aux personnes plus avancées. Nous avons commencé dans [Remix](https://remix.ethereum.org/), un éditeur qui compile et déploie depuis un onglet : tout le monde avait quelque chose qui fonctionnait avant de devoir installer un outil. Le même contrat est ensuite passé dans un éditeur local, plus près de la façon dont un projet se construit vraiment.
 
-Khalil avait structuré l’atelier en deux temps :
+![Présentateur à côté d'un éditeur de code projeté dans une salle de l'ÉTS, avec des participants qui suivent sur leur portable](images/live-demo.jpg "Le contrat au grand écran pendant la démonstration.")
 
-1. **Remix dans le navigateur** — compiler et déployer sans installer toute la chaîne d’outils, pour pouvoir refaire les étapes chez soi.
-2. **Environnement de dev local** — l’équivalent « pro » avec éditeur et tooling, sur le même contrat ERC-20.
-3. **Sepolia** — ETH de test via faucet, **MetaMask** comme portefeuille, **Infura** comme passerelle RPC.
-4. **OpenZeppelin** — ne pas réécrire `transfer` ; hériter d’un **ERC-20** éprouvé et se concentrer sur nom, symbole, décimales et premier `mint`.
-5. **Transferts entre pairs** — déployer, échanger les adresses de contrat et **s’envoyer des tokens** jusqu’à ce que la salle ressemble à une mini-économie.
-
-Tant que tu n’as pas signé une transaction et vu la ligne sur un explorateur, Solidity reste de la syntaxe. Après, c’est un registre public avec ton adresse dedans.
-
-## Le contrat de départ
-
-Squelette minimal montré à l’atelier :
+## Dix lignes, presque toutes empruntées
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -58,36 +37,51 @@ contract MyToken is ERC20 {
 }
 ```
 
-Tu choisis **nom** et **symbole**, les **décimales** (souvent 18), et tu **émet** une réserve initiale au déployeur (`msg.sender`). OpenZeppelin, c’est la bibliothèque partagée de la communauté pour les standards — même logique que l’**ERC-721** pour les NFT, mais ici on est resté sur un jeton fongible.
+On choisit un nom, un symbole et le nombre de jetons à créer. Les transferts, les soldes et les autorisations viennent d'[OpenZeppelin](https://docs.openzeppelin.com/contracts), une bibliothèque de contrats partagée. Quand du code détient de la valeur et ne peut plus être modifié après sa publication, hériter d'une version que beaucoup d'autres ont déjà examinée est le choix raisonnable.
 
-![Démo live — éditeur et contrat projetés en salle](./images/demo-mytoken-vscode.png)
+Deux choses dans ces lignes méritent qu'on s'y arrête. ERC-20 est une liste commune de fonctions, comme « quel est le solde de cette adresse ? » et « envoie ce montant ». Un portefeuille qui connaît la liste peut afficher n'importe quel jeton qui la respecte, même un jeton créé dix minutes plus tôt dans une salle de cours.
 
-## Ce qui est sorti des questions (pédagogie live)
+L'autre est `1000000 * 10 ** decimals()`. Le contrat ne manipule que des nombres entiers. Les montants y sont donc écrits en toutes petites unités, comme une banque pourrait compter en cents plutôt qu'en dollars. Un jeton ERC-20 a 18 décimales par défaut : un jeton s'écrit 1 suivi de 18 zéros. La ligne en crée un million et les donne tous à `msg.sender`, la personne qui déploie.
 
-**Explorateurs de blocs (Etherscan, Sepolia).** Chaque transaction est une ligne : qui a envoyé quoi, à qui, le gas, le numéro de bloc.
+Un jeton est donc un tableau à l'intérieur du contrat. Aucune pièce ne voyage. Si j'en envoie 5 à la personne assise à côté, deux lignes changent :
 
-**Gas et limites.** En pratique, les contrats ne sont pas des machines de Turing illimitées — une boucle infinie consomme le gas et bloque. **Sepolia** gardait l’atelier abordable.
+| Adresse | Avant | Après |
+| --- | --- | --- |
+| La mienne | 1 000 000 | 999 995 |
+| Celle de ma voisine | 0 | 5 |
 
-**ABI = le squelette.** Après déploiement, l’ABI dit quelles fonctions existent pour les apps (ou les bots).
+## La partie compliquée, c'est tout le reste
 
-**Données on-chain vs hors chaîne.** Stocker gros sur la chaîne coûte cher ; on pointe souvent vers des **références** (IPFS, chaînes de stockage).
+Le reste, c'était de la plomberie : un portefeuille MetaMask, de la monnaie de test tirée d'un robinet, une connexion au réseau Sepolia, une confirmation de plus à approuver. Sepolia fonctionne comme Ethereum avec de l'argent qui ne vaut rien : une transaction ratée ne coûte que de la patience.
 
-## Ambiance
+{{< sequence title="Qui fait quoi, de l'éditeur au jeton" >}}
+actors: Moi | Éditeur | MetaMask | Sepolia
+Moi -> Éditeur: Déployer
+Éditeur -> MetaMask: Voici une transaction à signer
+MetaMask -> Moi: Montre les frais et demande
+Moi --> MetaMask: Je confirme
+MetaMask -> Sepolia: Transaction signée, avec le contrat
+Sepolia --> Éditeur: L'adresse du nouveau contrat
+== Envoyer des jetons à une voisine
+Moi -> MetaMask: 5 jetons, à cette adresse
+MetaMask -> Sepolia: Appel signé au contrat
+Sepolia -> Sepolia: Le contrat met à jour ses deux lignes
+{{< /sequence >}}
 
-Tables, prises et laptops ouverts — propice au **pair programming** quand Remix ou MetaMask demandait une confirmation de plus.
+L'éditeur ne détient jamais la clé du portefeuille. Il prépare une transaction, et seul MetaMask peut la signer. Voilà pourquoi il reste toujours un bouton à presser.
 
-![Quelques participant·e·s après l’atelier](./images/group-chalkboard.png)
+Nous avons ensuite copié des adresses de contrat et nous nous sommes envoyé des jetons. Jusque-là, Solidity n'était que de la syntaxe. Voir ma transaction dans un explorateur de blocs, avec un expéditeur, un destinataire, des frais et un numéro de bloc, a donné un sens au reste.
 
-![Salle pendant la présentation](./images/audience-wide.png)
+Les questions qui ont suivi étaient bonnes. Pourquoi une boucle infinie échoue-t-elle ? Parce que chaque étape coûte du gaz et qu'il finit par manquer. Où ranger une image ? D'habitude ailleurs, avec seulement son adresse ou son empreinte sur la chaîne, parce que le stockage y coûte cher.
 
-Byzantium annonçait d’**autres ateliers** sur d’autres types de tokens et du Solidity plus avancé. Celui-ci était la rampe d’accès.
+![Six personnes devant le tableau, à côté de la diapositive intitulée Workshop sur Solidity (Ethereum)](images/group.jpg "Une partie du groupe à la fin de la soirée.")
 
-## Liens
+Le club disait vouloir continuer avec d'autres types de jetons et des techniques plus avancées. Je garderais la formule : d'abord un résultat qui marche dans le navigateur, ensuite l'installation professionnelle. Le bilan du club est sur [LinkedIn](https://www.linkedin.com/posts/antoineboucher12_retour-sur-notre-tout-premier-workshop-activity-7173128307155156992-tQy4).
 
-- [Publication LinkedIn / retour Byzantium](https://www.linkedin.com/posts/antoineboucher12_retour-sur-notre-tout-premier-workshop-activity-7173128307155156992-tQy4)
-- [Mon contrat déployé (lien court)](https://lnkd.in/e-9T5-MX)
-- [OpenZeppelin Contracts](https://docs.openzeppelin.com/contracts)
-- [Remix IDE](https://remix.ethereum.org/)
-- [Explorateur Sepolia](https://sepolia.etherscan.io/)
+## La suite : un grand prix
 
-Merci à **Khalil** d’avoir enseigné dans le chaos utile (portefeuilles, faucets, transactions qui échouent), et à tou·te·s les participant·e·s pour cette première soirée chain chez Byzantium.
+Plus tard en 2024, j'ai rejoint l'équipe Byzantium à [ZK Hack Montréal](https://zkhack.dev/), un hackathon sur les preuves à divulgation nulle de connaissance. L'idée : prouver qu'une chose est vraie sans montrer les données qui la rendent vraie.
+
+Nous avons créé zkAds, qui trouve le bon public pour une publicité sans dire à la plateforme qui sont ces personnes. NovaNet, un des commanditaires, lui a remis son grand prix.
+
+![Diapositive des gagnants NovaNet, avec zkAds de Byzantium ETS sous Grand Prize](images/zk-hack-winners.webp "Les gagnants NovaNet au grand écran, avec zkAds sous le grand prix.")

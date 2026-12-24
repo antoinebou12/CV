@@ -1,37 +1,136 @@
 ---
-title: "WearTrailsExperiments: contact-driven wear trails in the browser"
+title: "WearTrailsExperiments: wear trails from contact, in the browser"
 date: 2026-11-05T12:00:00-05:00
-description: "three.js and Ammo.js experiments that turn rigid-body contact, traction and sliding into wear, sliding-distance and flow maps on a ground texture."
+lastmod: 2026-12-23
+description: "Browser experiments with three.js and Ammo.js that drop objects on a floor and turn their contact, friction and sliding into wear and direction maps."
 translationKey: repository-note-weartrailsexperiments
 repository_note: "WearTrailsExperiments"
+docs: true
+mermaid: true
 ---
 
-# WearTrailsExperiments
+## A mark only where something touched
 
-<div class="repo-status-row"><span class="repo-badge kind">Web experiments</span></div>
+Push a box across a wooden floor. It leaves a mark where it touched, darker where it pushed hard and slid far. Games often paint that mark by hand. These prototypes try to compute it from the contact.
 
-<div class="repo-tech-badges"><span class="tag tool">JavaScript</span><span class="tag tool">three.js</span><span class="tag tool">Ammo.js</span><span class="tag tool">WebGL</span><span class="tag tool">glTF / GLB</span></div>
+They explore, in JavaScript, an idea from my master's research: write contact information into a texture, the image wrapped on a surface, only where contact happens. The repository is for graphics researchers and curious developers who want to try this without building a native simulator. You open a page, drop a shape, and watch the floor remember it.
 
-WearTrailsExperiments gathers browser prototypes that turn the contact between a sliding body and the ground into persistent wear and flow maps. They explore, in JavaScript, the idea behind the [ÉTS master's research on wear in texture space]({{< ref "/posts/thesis-wear-texture-space/index.md" >}}): contact patches, tangential velocity and traction written into a texture where contact actually happened. The repository is published under [ETSim](https://github.com/ETSim) for graphics researchers who want to try those ideas without building a native simulator.
+It belongs to a set of four repositories about surfaces wearing under sliding objects. [WearMachine]({{< ref "/projects/notes/wearmachine/index.md" >}}) wears real samples, [WearSurfacesDatasets]({{< ref "/projects/notes/wearsurfacesdatasets/index.md" >}}) stores their scans, and [WearBlender]({{< ref "/projects/notes/wearblender/index.md" >}}) imitates the look by hand. Nothing here is calibrated against those scans.
 
-## Overview {#overview}
+## What you can play with
 
-There are two parts.
+- Drop a cube, a soft cube, a sphere, a ring puck, a cylinder puck, a cone or your own GLB model.
+- Change gravity, friction, restitution (bounciness), speed and force.
+- Pick how the contact patch is boxed: an axis-aligned box, a box turned to the patch with principal component analysis, a tightest rectangle found with rotating calipers, an eight-sided KDOP-8, or a hybrid.
+- Watch eight small views: the top, bottom and overlap masks, tangential velocity, traction, accumulated and local sliding distance, and local wear.
+- Load a ground model with material variants and let wear blend between them.
+- Export stamps and wear maps as PNG.
 
-**`docs/`, the modular application.** `docs/index.html` loads three.js 0.158 and Ammo.js from a CDN and starts `js/main-clean-complete.js`. A body (cube, soft volumetric cube, sphere, torus puck, cylinder puck, cone or custom GLB) is dropped on a plane with chosen gravity, friction, restitution, speed and force. Each frame:
+## One frame of the simulation
 
-- `js/contacts.js` samples contact points and their centre;
-- `js/bounding-box/` fits the contact patch with AABB, PCA-based OBB, rotating-calipers OMBB, KDOP-8 or a hybrid method;
-- `js/pip/` renders eight picture-in-picture views: top, bottom and intersection masks, tangential velocity, instant traction (τ = μ σ<sub>n</sub>), accumulated sliding distance, local sliding distance with direction vectors, and local wear;
-- `js/managers/flow-accumulation-manager.js` accumulates wear as K × traction × velocity on the ground, keeps a time-smoothed sliding direction and encodes both as HSVA or RGBA;
-- `js/managers/ground-variant-manager.js` loads a GLB ground with material variants and blends them with the wear map, rotating textures along the flow direction;
-- `js/shaders/wear-map-shader.js` colours the sliding-distance map with optional logarithmic scaling.
+{{< sequence title="From a falling object to a mark on the floor" >}}
+actors: Physics | Contacts | Small views | Wear map
+Physics -> Contacts: Object touches the floor
+Contacts -> Contacts: Collects the contact points
+Contacts -> Contacts: Fits a box around them
+Contacts -> Small views: Renders the patch from above and below
+Small views -> Wear map: Pixels present in both views
+Wear map -> Wear map: Adds wear from friction and sliding
+Wear map -> Wear map: Updates the sliding direction
+Wear map -> Wear map: Repaints the floor texture
+{{< /sequence >}}
 
-**`experiments/`, single-file prototypes.** Nine standalone HTML pages named after their content: contact masks, dynamic paint with UV trails and OBB hulls, slip vector fields, multi-layer paint with GLB support, directional and hardness-based wear simulations, and GLB/flow-field blending. `docs/glb_khr_variants_blend.html` is a smaller test of blending glTF material variants with a grayscale map.
+A "picture in picture" view is a second camera drawn in a small corner. Here those views do real work: a pixel counts as contact when it appears both seen from above and from below.
 
-## Getting started {#installation}
+{{< diagram "architecture" "The wear map is computed in JavaScript arrays and painted on a 2048 by 2048 canvas over the floor." >}}
 
-The pages use ES modules, so they need a local web server. From the README in `docs/`:
+## The wear rule
+
+The idea is old and simple: wear grows with how hard something presses, how much friction there is, and how far it slides.
+
+{{< walk lang="javascript" file="docs/js/main-clean-complete.js" url="https://github.com/ETSim/WearTrailsExperiments/blob/065ad38507733d951f35359059dd7d33c809c5b6/docs/js/main-clean-complete.js#L674-L693" >}}
+// Get friction coefficient from physics simulation
+const mu = window.bodyManager ? window.bodyManager.friction : 0.5;
+
+// No wear if no friction
+if (mu <= 0) {
+  continue;
+}
+
+// Calculate tangential traction (shear stress): τ = μ × σ_n
+const tangential_traction = mu * pressure;
+
+// Calculate energy dissipation (power per unit area)
+const energyDissipation = tangential_traction * velMag;
+
+// Sliding distance = velocity × time
+const slidingDistance = velMag * dt;
+
+// Base wear rate = K × traction × sliding distance
+// Wear ∝ Force × Distance = (μ × σ_n) × (v × δt)
+const wearRate = this.K * tangential_traction * slidingDistance;
+===
+1-2 | Reads the friction you set with the slider.
+4-7 | With no friction, this pixel records nothing. The slider starts at zero.
+9-10 | Traction is friction times pressure: the sideways drag on each bit of floor.
+12-13 | Power lost to friction. The next lines do not use this value.
+15-16 | Speed times the time since the last stamp gives the distance slid.
+18-20 | The new wear: a constant `K`, the drag and the distance.
+{{< /walk >}}
+
+Pressure here is an estimate. The code takes mass times gravity, adds a bonus when the object is falling, and divides by the contact area. It does not ask the physics engine for the real contact forces.
+
+## Scratches that keep going the same way
+
+A second rule makes repeated sliding in one direction wear faster than random rubbing.
+
+{{< walk lang="javascript" file="docs/js/main-clean-complete.js" url="https://github.com/ETSim/WearTrailsExperiments/blob/065ad38507733d951f35359059dd7d33c809c5b6/docs/js/main-clean-complete.js#L715-L746" >}}
+// Get stored direction
+const storedDirX = this.flowDirX[canvasIdx];
+const storedDirZ = this.flowDirZ[canvasIdx];
+const storedMag = Math.sqrt(storedDirX * storedDirX + storedDirZ * storedDirZ);
+
+let directionMultiplier = 1.0;
+
+// Calculate cosine similarity if we have an existing direction
+if (storedMag > 0.01) {
+  const storedDirX_norm = storedDirX / storedMag;
+  const storedDirZ_norm = storedDirZ / storedMag;
+
+  // Cosine similarity: dot product of normalized vectors
+  const cosineSimilarity = normDirX * storedDirX_norm + normDirZ * storedDirZ_norm;
+
+  if (cosineSimilarity >= this.cosineSimilarityThreshold) {
+    // Consistent direction → reinforce wear (1.0 to 3.0x multiplier)
+    directionMultiplier = 1.0 + this.directionSaturation[canvasIdx] * 2.0;
+
+    // Increase saturation for next time
+    this.directionSaturation[canvasIdx] = Math.min(1.0,
+      this.directionSaturation[canvasIdx] + this.saturationGrowthRate
+    );
+  } else {
+    // Direction changed → reset saturation
+    this.directionSaturation[canvasIdx] = this.minSaturation;
+  }
+}
+
+// Apply direction multiplier and bilinear weight to wear
+const finalWearRate = wearRate * directionMultiplier * weight;
+this.wearAccumulation[canvasIdx] += finalWearRate;
+===
+1-4 | Each pixel of floor remembers the direction things last slid across it.
+9-11 | Shrinks that memory to length one.
+14 | Compares old and new directions. A result of 1 means the same way, 0 means a right angle.
+16-23 | Close enough (0.7 or more): wear is multiplied, up to 3 times, and the "habit" grows by a small step.
+24-26 | A new direction wipes the habit.
+30-32 | Adds the result, shared between neighbouring pixels by `weight`.
+{{< /walk >}}
+
+This multiplier is a visual choice in the code, not a measured law of tribology, the study of friction and wear.
+
+## Run it
+
+The pages use ES modules, so a browser will not load them straight from disk. These commands come from the README in `docs/`; I did not run them for this page.
 
 ```bash
 cd docs
@@ -39,42 +138,39 @@ python -m http.server 8000
 # open http://localhost:8000
 ```
 
-Click **Start**, adjust the controls in the left panel and watch the PiP views. **Pause**, **Step Frame** and **Apply Angular Impulse** help follow one contact, and **Export Wear Map** or **Save Stamps** save the ground maps as PNG. The pages in `experiments/` open the same way. An internet connection is required for the CDN libraries.
+Click **Start**, then raise the **friction** slider above zero, or no wear appears. **Pause**, **Step Frame** and **Apply Angular Impulse** help you follow one contact. **Export Wear Map** and **Save Stamps** save PNG files.
 
-## Repository guide {#reader-guide}
+## What it needs and where it lives
 
-- `docs/index.html` is the main application page with its control panel.
-- `docs/js/main-clean-complete.js` is the entry module. `docs/js/main.js` is an alternative entry module that `index.html` does not load.
-- `docs/js/bodies/` creates the physics bodies, `docs/js/body-manager.js` handles their lifecycle.
-- `docs/js/bounding-box/` holds the contact-patch fitting algorithms.
-- `docs/js/pip/` holds the eight picture-in-picture renderers.
-- `docs/js/managers/` holds the scene, physics, ground, stamping, field/flow, wear accumulation and GLB variant managers.
-- `docs/js/shaders/wear-map-shader.js` is the GLSL wear-map shader.
-- `experiments/` holds the standalone HTML prototypes.
+| Need | Why |
+| --- | --- |
+| A browser with WebGL | Draws the scene and the small views |
+| A local web server | ES modules |
+| Internet access | three.js and Ammo.js come from the jsDelivr CDN |
+| Some memory | Several 2048 by 2048 arrays and canvases |
 
-## Features {#features}
+There is no account, no server code and no build step. To try a new ground, load your own GLB file from the page.
 
-- Rigid and soft bodies on Ammo.js physics, including custom GLB models.
-- Five contact-patch fitting methods, with velocity-based OBB alignment.
-- Live views of contact masks, tangential velocity, traction, sliding distance and wear.
-- Persistent wear accumulation on the ground, cleared only on demand, with a time-smoothed sliding direction.
-- GLB material-variant blending driven by accumulated wear.
-- PNG export of stamps, wear and flow maps.
+## Finding your way in the code
+
+- `docs/index.html` is the application and its control panel.
+- `docs/js/main-clean-complete.js` is the entry file. It also contains the wear classes the page really uses.
+- `docs/js/bodies/`, `bounding-box/` and `pip/` hold the shapes, the box fitting and the small views.
+- Some files in `docs/js/managers/`, such as `flow-accumulation-manager.js`, hold an earlier version of the same ideas. The page does not load them.
+- `experiments/` has nine single-file prototypes: contact masks, paint trails, slip vector fields, layered paint and wear simulations.
 
 ## Limits {#limits}
 
-- These are research prototypes: the wear model is a visual heuristic in canvas buffers, not a calibrated tribology model.
-- `docs/README.md` describes an older layout (`stamp/`, `field-flow/`, six PiP views) that no longer matches the files, and the top-level README is one sentence.
-- Libraries are loaded from CDNs, including Ammo.js from a moving branch (`@HEAD` or `@main`) in several pages, so results can change without a code change.
-- Most experiments use three.js 0.160 while the application uses 0.158.
-- The README notes that the OBB angle can jitter at low speed and that custom GLB models should be convex.
-- There are no tests or build step.
+- These are research prototypes. The wear values are a visual heuristic, not a calibrated model.
+- Frame timing matters: the stamp runs on the browser's clock, and very fast spins make the page skip contact updates.
+- `docs/README.md` describes an older layout with six small views, and the root README is one sentence.
+- Ammo.js is loaded from a moving branch (`@HEAD` or `@main`) in several pages, so behaviour can change without a commit.
+- The application uses three.js 0.158 while most experiments use 0.160.
+- There are no tests.
 
 ## Sources {#sources}
 
-- [GitHub repository](https://github.com/ETSim/WearTrailsExperiments)
 - [README](https://github.com/ETSim/WearTrailsExperiments/blob/main/README.md)
 - [`docs/README.md`](https://github.com/ETSim/WearTrailsExperiments/blob/main/docs/README.md)
 - [`docs/js/main-clean-complete.js`](https://github.com/ETSim/WearTrailsExperiments/blob/main/docs/js/main-clean-complete.js)
-- [`docs/js/managers/flow-accumulation-manager.js`](https://github.com/ETSim/WearTrailsExperiments/blob/main/docs/js/managers/flow-accumulation-manager.js)
 - [`docs/js/managers/ground-variant-manager.js`](https://github.com/ETSim/WearTrailsExperiments/blob/main/docs/js/managers/ground-variant-manager.js)

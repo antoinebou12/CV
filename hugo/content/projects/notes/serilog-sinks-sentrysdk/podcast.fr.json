@@ -1,40 +1,64 @@
 {
-  "title": "Les logs Serilog directement dans Sentry",
+  "title": "Des journaux qui arrivent à quelqu’un",
   "lines": [
     {
-      "speaker": "A",
-      "text": "Votre application journalise déjà avec Serilog. Et si ces logs arrivaient dans Sentry sans toucher au code appelant ?"
-    },
-    {
       "speaker": "B",
-      "text": "C'est Serilog point Sinks point Sentry S D K."
+      "text": "J’ai une application qui note toutes ses erreurs dans un fichier. Très consciencieuse."
     },
     {
       "speaker": "A",
-      "text": "Ça fait quoi ?"
+      "text": "Et qui lit le fichier ?"
     },
     {
       "speaker": "B",
-      "text": "C'est un sink, un module branché sur le pipeline de journalisation de Serilog. Il convertit les événements structurés dans la forme que comprend le SDK Sentry."
+      "text": "Personne. C’est bien ça, le problème."
     },
     {
       "speaker": "A",
-      "text": "L'application continue donc de journaliser comme avant."
+      "text": "Antoine a un paquet dot NET pour ça. D’un côté, il y a Serilog, une bibliothèque qui écrit les journaux. De l’autre, Sentry, un service qui recueille les erreurs et t’avise. Le paquet relie les deux."
     },
     {
       "speaker": "B",
-      "text": "Oui. Les points d'appel restent sur Serilog, et Sentry reçoit la télémétrie d'erreurs. C'est une bibliothèque dot NET en C sharp, disponible en paquet NuGet, avec des tests xUnit."
+      "text": "Il faut que je repasse dans tout mon code ?"
     },
     {
       "speaker": "A",
-      "text": "Une petite colle, un gros bénéfice."
+      "text": "Non. Dans Serilog, une destination s’appelle un puits. Un fichier est un puits, la console aussi. Ici, le puits, c’est Sentry. Tu ajoutes une ligne à la configuration, et le code qui journalise déjà ne bouge pas."
     },
     {
       "speaker": "B",
-      "text": "C'est ça. L'article complet détaille le reste."
+      "text": "Et entre les deux, qu’est-ce qui se passe ?"
+    },
+    {
+      "speaker": "A",
+      "text": "De la traduction. Un journal, c’est un niveau, un message et des valeurs, comme un numéro de commande. Le paquet range chaque morceau dans le bon champ de Sentry."
+    },
+    {
+      "speaker": "B",
+      "text": "Les détails d’une erreur ne risquent pas de coller à la suivante ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Pense à un papillon adhésif. Il écrit sur un papillon neuf, enregistre l’événement, puis jette le papillon."
+    },
+    {
+      "speaker": "B",
+      "text": "Il est parti de rien ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Non, d’un puits communautaire qui existait déjà pour Sentry. Et il y a un paquet compagnon pour les applications web."
+    },
+    {
+      "speaker": "B",
+      "text": "Je l’installe les yeux fermés ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Garde-les ouverts pour les réglages. Par défaut, il envoie plus que les erreurs, et il peut inclure des renseignements personnels. La page a un tableau de ce qui part, et de ce qu’on peut désactiver."
     }
   ],
-  "audio_hash": "ef72dd00d9bf468b",
-  "duration_seconds": 49,
-  "source_hash": "646fe698e215a25e"
+  "audio_hash": "680c76408854d7bd",
+  "duration_seconds": 98,
+  "source_hash": "7b563d7e956fb242"
 }

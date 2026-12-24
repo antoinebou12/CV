@@ -1,0 +1,16 @@
+rectangle "Your .NET app" {
+  component "Serilog logger" as log
+  component "AddSentryContext\nmiddleware" as mid
+}
+rectangle "Serilog.Sinks.SentrySDK" {
+  component "SentrySink\nlevels, tags, extras" as sink
+  component "SentrySdkWrapper\nreplaced in tests" as wrap
+}
+component "Sentry .NET SDK\nqueue and sending" as sdk
+cloud "Sentry" as sentry
+log -down-> sink
+mid .left.> log : adds the request
+sink -right-> wrap
+wrap -down-> sdk
+sink .down.> sdk : scope
+sdk -right-> sentry

@@ -1,0 +1,17 @@
+package "Jeu commun (projet d'origine)" {
+  component "Moteur Mario 64" as engine
+  component "Coopération\net mods Lua" as coop
+  component "Interface réseau" as net
+}
+package "Couches Switch" {
+  component "Image, son,\ncommandes, veille" as sw
+  component "CoopNet, direct,\nsans-fil local" as swnet
+}
+package "Couches New 3DS" {
+  component "Citro3D, NDSP,\ndeux écrans" as ctr
+}
+engine --> coop
+coop --> net
+net --> swnet
+engine --> sw
+engine --> ctr

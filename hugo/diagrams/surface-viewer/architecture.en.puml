@@ -1,0 +1,13 @@
+rectangle "In the browser" {
+  component "Panels and layouts" as p
+  component "3D view" as v
+  component "STL and PLY files" as s
+}
+rectangle "Server" {
+  component "Accounts" as a
+  database "Files\nwith a size limit" as f
+}
+p -right-> v : settings
+s -up-> v
+p -down-> a : sign in
+a -right-> f

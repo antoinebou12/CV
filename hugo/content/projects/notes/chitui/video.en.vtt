@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script dbe3228a8be1971a
+
+00:00:00.500 --> 00:00:02.224
+Run your resin printer from a browser
+
+00:00:03.494 --> 00:00:09.777
+The resin printer is in the basement, the file is on your laptop, and nobody wants to carry down a USB stick.
+
+00:00:10.097 --> 00:00:14.056
+ChitUI finds the printer on your network and gives you a web page to run it.
+
+00:00:15.326 --> 00:00:18.994
+Every click in your browser goes to a small Python server on your network.
+
+00:00:19.314 --> 00:00:23.767
+The server translates it for the printer, then sends the printer's answers back to the page.
+
+00:00:25.037 --> 00:00:28.114
+Upload a sliced model and watch the percentage climb.
+
+00:00:28.434 --> 00:00:31.899
+Pick the file in the printer's own list and start the job from your chair.
+
+00:00:32.219 --> 00:00:36.031
+See what the printer is doing, and delete old files when the list gets long.
+
+00:00:37.301 --> 00:00:44.781
+It's a fork of someone else's project, for printers that speak Chitubox's network protocol. Washing the resin off is still done by hand.

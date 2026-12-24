@@ -1,73 +1,133 @@
 ---
-title: "TradingViewBuilder : indicateurs et stratégies en Pine Script"
+title: "TradingViewBuilder : des règles de trading en courts scripts Pine"
 date: 2026-11-05T12:00:00-05:00
-description: "TradingViewBuilder rassemble des indicateurs et stratégies Pine Script (EMA, MACD, RSI, Bollinger, RVI …) à coller dans TradingView."
+lastmod: 2026-12-23
+description: "Des indicateurs et stratégies Pine Script (EMA, MACD, RSI, bandes de Bollinger) à coller dans TradingView pour comprendre les règles de trading."
 translationKey: repository-note-tradingviewbuilder
 repository_note: "TradingViewBuilder"
+docs: true
+mermaid: true
 ---
 
-# TradingViewBuilder
+## Pourquoi ce projet
 
-<div class="repo-status-row"><span class="repo-badge kind">Scripts</span></div>
+« Acheter quand la moyenne rapide croise la lente » se dit facilement et s'applique mal. Un script force à choisir : quelle moyenne, sur combien de barres, et que devient la position ensuite.
 
-<div class="repo-tech-badges"><span class="tag tool">Pine Script</span><span class="tag tool">TradingView</span></div>
+Ce dépôt est une petite étagère de ces choix, un fichier par technique, écrit en Pine Script, le langage du site de graphiques TradingView. Il appartient à AlgoÉTS, le club étudiant de trading algorithmique de l'ÉTS que j'ai dirigé. On colle un fichier dans TradingView, on regarde les lignes tracées et on change les nombres.
 
-TradingViewBuilder est une collection d’indicateurs et de stratégies TradingView écrits en Pine Script, un fichier par technique. C’est un dépôt [AlgoÉTS](https://github.com/AlgoETS) pour les traders qui cherchent des points de départ lisibles pour des règles techniques courantes, à coller dans le Pine Editor, appliquer à un graphique et ajuster.
+{{< usecases >}}
 
-## Aperçu {#overview}
+## Ce qu'est un croisement
 
-Les fichiers `.indicator` déclarent un `study()` (ou `indicator()`) qui se contente de tracer des valeurs. Les fichiers `.strategy` déclarent un `strategy()` qui place aussi des ordres `strategy.entry` selon des règles de croisement :
+Une moyenne mobile est la moyenne des derniers cours de clôture. Une courte réagit vite, une longue réagit lentement. Un croisement est le moment où la rapide passe du dessous de la lente au-dessus.
 
-| Technique | Règle de la stratégie | Fichiers |
-| :-- | :-- | :-- |
-| Croisement EMA | Achat quand l’EMA 9 passe au-dessus de l’EMA 21, vente à découvert au croisement inverse | `ema.strategy`, `ema.indcator` |
-| Croisement SMA | Achat quand la SMA 10 passe au-dessus de la SMA 20, fermeture au croisement inverse | `mac.strategy` |
-| MACD | Achat ou vente quand le MACD (12, 26) croise sa ligne de signal sur 9 périodes | `macd.strategy`, `macd.indicator` |
-| RSI | Achat quand le RSI 14 repasse au-dessus de 30, vente quand il passe sous 70 | `rsi.strategy`, `rsi.indicator` |
-| Bandes de Bollinger | Achat quand la clôture repasse au-dessus de la bande basse (20, 2σ), vente sous la bande haute | `bollingerbands.strategy` |
-| Régression linéaire | Même règle autour d’une régression linéaire sur 20 barres ± 2 écarts-types | `linearregression.strategy`, `linearregression.indicator` |
-| Relative Vigor Index | Achat ou vente quand le RVI (10) croise sa ligne de signal sur 4 périodes | `rvi.strategy`, `rvi.indicator` |
-| Écart-type | Bandes à la clôture ± l’écart-type sur 20 barres | `standarddeviation.strategy`, `standarddeviation.indicator` |
+Prenons les clôtures 10, 9, 8, 9, 11 et des moyennes sur 2 et 3 barres :
 
-`TimeSeriesMomentumEffect.strategy` est un brouillon plus ambitieux : il liste 60 contrats à terme, mesure le rendement de chacun sur 12 × 21 barres, achète les gagnants, vend à découvert les perdants et dimensionne les positions avec une cible de volatilité et un plafond de levier.
+| Clôture | 10 | 9 | 8 | 9 | 11 |
+| --- | --- | --- | --- | --- | --- |
+| Moyenne sur 2 | | 9,50 | 8,50 | 8,50 | 10,00 |
+| Moyenne sur 3 | | | 9,00 | 8,67 | 9,33 |
 
-## Démarrage {#installation}
+À la quatrième clôture, la moyenne rapide, 8,50, est encore sous la lente, 8,67. À la cinquième, elle est au-dessus : 10,00 contre 9,33. Cette barre est le signal. Il arrive tard : le creux était deux barres plus tôt.
 
-Rien à installer. Les étapes du README :
+{{< walk lang="javascript" file="ema.strategy" url="https://github.com/AlgoETS/TradingViewBuilder/blob/2b5bed6ac9672d4bdb6e3e8e61dc3494dc70edc0/ema.strategy#L8-L19" >}}
+// Calculate EMAs
+shortTermEMA = ema(close, shortTermLength)
+longTermEMA = ema(close, longTermLength)
 
-1. Se connecter à TradingView et ouvrir l’onglet **Pine Editor** sous un graphique.
-2. Copier le contenu d’un fichier `.indicator` ou `.strategy` du dépôt et le coller dans l’éditeur.
-3. Cliquer sur **Add to Chart** (et sur **Save** pour conserver le script sous un nom).
-4. Utiliser l’icône d’engrenage à côté du nom du script pour modifier périodes, sources, niveaux et couleurs.
+// Buy and sell conditions
+longCondition = crossover(shortTermEMA, longTermEMA)
+if (longCondition)
+    strategy.entry("Long", strategy.long)
 
-## Guide du dépôt {#reader-guide}
+shortCondition = crossunder(shortTermEMA, longTermEMA)
+if (shortCondition)
+    strategy.entry("Short", strategy.short)
+===
+1-3 | Deux moyennes exponentielles de la clôture, sur 9 et 21 barres par défaut. Contrairement à la moyenne simple ci-dessus, elles pèsent davantage les barres récentes.
+5-8 | `crossover` n'est vrai que sur la barre où la première ligne passe au-dessus de la seconde. `strategy.entry` inscrit alors un achat.
+10-12 | Le croisement inverse inscrit une vente. En Pine, une entrée dans l'autre sens ferme aussi la position en cours : ce fichier est donc toujours dans le marché après son premier signal.
+{{< /walk >}}
 
-- `*.indicator` (et `ema.indcator`) : versions d’affichage seul de l’EMA, de la régression linéaire, du MACD, du RSI, du RVI et de l’écart-type.
-- `*.strategy` : versions de trading avec règles d’entrée pour l’EMA, le croisement de SMA (`mac`), le MACD, le RSI, les bandes de Bollinger, la régression linéaire, le RVI et l’écart-type.
-- `TimeSeriesMomentumEffect.strategy` : brouillon de momentum multiactif en séries temporelles.
-- `README.md` : liste des techniques et étapes de configuration dans TradingView.
-- `docs/about.md` : page d’attente qui ne contient qu’un titre.
+## L'étagère
 
-## Fonctionnalités {#features}
+| Technique | Règle du fichier de stratégie |
+| --- | --- |
+| Croisement d'EMA (`ema`) | Acheter ou vendre au croisement des 9 et 21 barres |
+| Croisement de moyennes simples (`mac`) | Acheter quand la 10 passe la 20, fermer au croisement inverse |
+| MACD | Écart de deux moyennes (12 et 26) qui croise sa ligne de signal à 9 barres |
+| RSI | Acheter quand le RSI à 14 barres repasse au-dessus de 30, vendre quand il passe sous 70 |
+| Bandes de Bollinger, régression linéaire | Acheter quand le prix remonte au-dessus de la bande basse, vendre quand il passe sous la haute |
+| RVI | Relative Vigor Index qui croise sa ligne de signal |
+| Écart type | Bandes à un écart type autour de la clôture |
 
-- huit techniques classiques, la plupart offertes en indicateur et en stratégie ;
-- paramètres modifiables (`input()`) pour chaque période, multiplicateur et seuil ;
-- tracés sur le graphique : bandes, moyennes mobiles, lignes de signal et niveaux de surachat et de survente ;
-- une idée de momentum en séries temporelles rédigée avec ciblage de volatilité.
+La plupart ont un jumeau `.indicator` qui trace les mêmes lignes sans passer d'ordre. Les fichiers MACD lissent la ligne de signal avec une moyenne simple, alors que la version habituelle des manuels en utilise une exponentielle : les valeurs peuvent différer d'autres graphiques.
 
-## Limites {#limits}
+## Coller un script dans TradingView
 
-- La plupart des fichiers visent Pine Script v4. `mac.strategy` déclare `@version=5` mais utilise des appels v4, et `ema.indcator` déclare `@version=4` mais utilise des appels v5 (`indicator`, `input.int`, `ta.ema`) ; il faut corriger l’en-tête de version avant de les compiler.
-- `standarddeviation.strategy` compare `close` à `close ± std` ; comme les bandes encadrent toujours la clôture, les conditions de croisement ne se déclenchent jamais et la stratégie ne place aucun ordre telle qu’écrite.
-- `TimeSeriesMomentumEffect.strategy` emploie une syntaxe que Pine refuse (fonctions entre accolades, `length()` sur des tableaux) : c’est plutôt du pseudocode qu’un script exécutable.
-- Le README parle de « Relative Volatility Index » pour le RVI, alors que le code calcule le Relative Vigor Index ; `mac.strategy` ne figure pas dans le README, et l’extension de `ema.indcator` contient une coquille.
-- Les stratégies entrent en position puis s’inversent au signal opposé (seul `mac.strategy` ferme plutôt) ; il n’y a ni stop, ni dimensionnement, ni réglage de commission, et le dépôt ne contient aucun résultat de backtest.
+Les étapes viennent du README. Il faut un compte TradingView, et rien à installer.
 
-## Sources {#sources}
+{{< sequence title="Essayer une stratégie sur un graphique" >}}
+actors: Vous | GitHub | Éditeur Pine | Graphique
+Vous -> GitHub: Ouvre `ema.strategy` et le copie
+GitHub --> Vous: Le texte du script
+Vous -> Éditeur Pine: Colle, puis « Add to Chart »
+Éditeur Pine -> Éditeur Pine: Compile le script
+Éditeur Pine -> Graphique: L'exécute sur chaque barre passée
+Graphique --> Vous: Lignes, flèches et opérations simulées
+Vous -> Graphique: Change une période avec l'engrenage
+Graphique --> Vous: Tout l'historique est recalculé
+{{< /sequence >}}
 
-- [Dépôt GitHub](https://github.com/AlgoETS/TradingViewBuilder)
-- [README](https://github.com/AlgoETS/TradingViewBuilder/blob/main/README.md)
-- [`macd.strategy`](https://github.com/AlgoETS/TradingViewBuilder/blob/main/macd.strategy)
-- [`rsi.strategy`](https://github.com/AlgoETS/TradingViewBuilder/blob/main/rsi.strategy)
-- [`bollingerbands.strategy`](https://github.com/AlgoETS/TradingViewBuilder/blob/main/bollingerbands.strategy)
-- [`TimeSeriesMomentumEffect.strategy`](https://github.com/AlgoETS/TradingViewBuilder/blob/main/TimeSeriesMomentumEffect.strategy)
+{{< diagram "files" "Les fichiers d'indicateur ne font que dessiner. Les stratégies alimentent aussi le testeur." >}}
+
+## Une position, deux sens
+
+{{< diagram "position" "La plupart des fichiers passent directement d'acheteur à vendeur. Seul mac.strategy revient hors du marché." >}}
+
+Les fichiers ne fixent ni seuil de perte, ni taille d'ordre, ni commission.
+
+## Une règle qui ne peut jamais se déclencher
+
+Un fichier enseigne quelque chose par son erreur.
+
+{{< walk lang="javascript" file="standarddeviation.strategy" url="https://github.com/AlgoETS/TradingViewBuilder/blob/2b5bed6ac9672d4bdb6e3e8e61dc3494dc70edc0/standarddeviation.strategy#L5-L22" >}}
+// Standard Deviation calculation
+std = stdev(close, n1)
+
+// Plotting the Standard Deviation
+plot(close + std, title="Upper StdDev", color=color.blue, linewidth=2)
+plot(close - std, title="Lower StdDev", color=color.red, linewidth=2)
+
+// Strategy implementation
+strategy("Standard Deviation Strategy", shorttitle="StdDev-S", overlay=true)
+
+// Trading strategy conditions
+longCondition = crossover(close, close + std)
+if (longCondition)
+    strategy.entry("Long", strategy.long)
+
+shortCondition = crossunder(close, close - std)
+if (shortCondition)
+    strategy.entry("Short", strategy.short)
+===
+1-2 | L'écart type mesure la dispersion des 20 dernières clôtures. Il n'est jamais négatif.
+4-6 | Les deux bandes entourent la clôture du moment, pas une moyenne.
+11-14 | Un achat exige que la clôture passe au-dessus d'elle-même augmentée de cet écart. Elle ne peut jamais être au-dessus : cela n'arrive pas.
+16-18 | Même problème du côté vente. Le fichier trace des lignes et ne passe aucun ordre. Des bandes autour d'une moyenne mobile, comme dans le fichier Bollinger, donneraient à la règle quelque chose à croiser.
+{{< /walk >}}
+
+## Avant de se fier à un script
+
+J'ai lu ces fichiers ; je ne les ai pas compilés pour cette page.
+
+- La plupart visent la version 4 de Pine. `mac.strategy` annonce la version 5 mais est écrit à l'ancienne, et `ema.indcator` annonce la 4 mais utilise des appels de la 5. Attendez-vous à des erreurs tant que la première ligne ne correspond pas au code.
+- `linearregression.strategy` et `standarddeviation.strategy` donnent deux fois la valeur par défaut à `input`, ce que le compilateur peut refuser.
+- `TimeSeriesMomentumEffect.strategy` esquisse une règle de momentum sur 12 mois pour 60 contrats à terme, avec une cible de volatilité. Sa syntaxe n'existe pas en Pine : c'est du pseudocode.
+- Le README dit « Relative Volatility Index » là où le code calcule le Relative Vigor Index, et il ne mentionne pas `mac.strategy`.
+
+Un testeur de stratégie rejoue un seul passé, déjà connu. Si l'on ajuste les périodes jusqu'à obtenir une belle courbe, on a collé au passé. Un backtest ne promet rien pour l'avenir, et ces fichiers sont des exemples de code, pas des conseils de placement.
+
+## Ce qu'il faut
+
+Un navigateur et un compte TradingView. Les scripts s'exécutent sur les serveurs de TradingView, lisent les prix du graphique et ne demandent aucune clé. Ils ne passent aucun ordre réel : `strategy.entry` ne pilote que la simulation, sauf si vous reliez vous-même quelque chose à ses alertes.

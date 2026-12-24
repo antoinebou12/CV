@@ -1,73 +1,117 @@
 ---
-title: "WearBlender : des scènes Blender pour les effets d’usure"
+title: "WearBlender : des scènes Blender qui imitent l'usure"
 date: 2026-11-05T12:00:00-05:00
-description: "Fichiers Blender d’exemple pour l’usure des arêtes, les rayures, les normal maps pivotées, les flowmaps et l’usure peinte, en shaders et geometry nodes."
+lastmod: 2026-12-23
+description: "De petits fichiers Blender qui montrent aux artistes et aux étudiants comment construire arêtes usées, rayures et normales tournées avec des nœuds."
 translationKey: repository-note-wearblender
 repository_note: "WearBlender"
+docs: true
+mermaid: true
 ---
 
-# WearBlender
+## De l'usure sans physique
 
-<div class="repo-status-row"><span class="repo-badge kind">Scènes Blender</span></div>
+Regardez de près un accessoire de jeu vidéo. Les coins sont ébréchés, le métal est rayé, et pourtant l'objet n'a jamais rien touché. Un artiste a dit au matériau où paraître vieux.
 
-<div class="repo-tech-badges"><span class="tag tool">Blender</span><span class="tag tool">Nœuds de shader</span><span class="tag tool">Geometry nodes</span></div>
+Ces scènes montrent comment, une idée par fichier, pour apprendre et pour enseigner. C'est le côté artiste d'une question que j'étudie aussi par simulation : comment montrer une surface usée. Dans les trois autres dépôts de ce thème, [WearMachine]({{< ref "/projects/notes/wearmachine/index.fr.md" >}}) use de vrais échantillons, [WearSurfacesDatasets]({{< ref "/projects/notes/wearsurfacesdatasets/index.fr.md" >}}) conserve leurs numérisations et [WearTrailsExperiments]({{< ref "/projects/notes/weartrailsexperiments/index.fr.md" >}}) calcule le contact dans un navigateur. Ici, rien n'est calculé à partir d'un contact : l'aspect est dessiné.
 
-WearBlender est un ensemble de scènes Blender, publié sous [ETSim](https://github.com/ETSim), pour apprendre et enseigner les façons habituelles de simuler l’usure à la main : arêtes usées, rayures, normal maps pivotées, marques peintes et effets de proximité. Il accompagne la [recherche de maîtrise à l’ÉTS sur l’usure dans l’espace texture]({{< ref "/posts/thesis-wear-texture-space/index.fr.md" >}}), où l’usure découle du contact simulé plutôt que de masques construits à la main.
+Un shader est le petit programme qui décide de la couleur de chaque point d'une surface. Dans Blender, on le construit en reliant des boîtes appelées nœuds. Un **masque** est une image en noir et blanc qui dit où un effet s'applique, comme du ruban de peintre.
 
-## Aperçu {#overview}
+## Quel fichier fait quoi
 
-Le dépôt ne contient que des fichiers `.blend`, un README et une licence MIT. Le README annonce cinq thèmes. Les types de nœuds enregistrés dans chaque fichier montrent comment les scènes les couvrent :
+J'ai lu les graphes de nœuds enregistrés dans les fichiers pour dresser ce tableau.
 
-- `Edge wear.blend` : un masque d’arêtes usées construit avec les nœuds **Bevel** et **Geometry**, une rampe de couleur et une texture de rugosité sur un plan.
-- `Scratched.blend` : des micro-rayures procédurales sur une Suzanne, à partir de textures **Voronoi** et **Noise**, de rampes de couleur et de nœuds **Bump**.
-- `NormalRotation.blend` : une normal map image dont les vecteurs pivotent avec les nœuds **Vector Rotate** et **Vector Math**.
-- `WeightPainting.blend` : des arbres de geometry nodes qui lisent un attribut peint avec **Named Attribute**, et un matériau qui mélange des shaders par un nœud **Attribute**.
-- `flowmap.blend` : des nœuds vectoriels qui séparent puis recombinent les coordonnées pour faire glisser une texture selon une image de flux.
-- `SurfaceCameraProjection.blend` : une seconde caméra, un `CameraProjectionMaterial` avec shader d’émission et un monde de corps rigides.
+| Fichier | Ce qu'il contient |
+| --- | --- |
+| `Edge wear.blend` | Un masque d'arête usée à partir des nœuds Bevel et Geometry, mis en forme par une rampe de couleurs ; une image fait varier le rayon du biseau |
+| `Scratched.blend` | Des rayures procédurales à partir de textures Voronoi et Noise, envoyées à un nœud Bump, sur un maillage subdivisé |
+| `NormalRotation.blend` | Une carte de normales dont les vecteurs sont tournés avec Vector Rotate |
+| `WeightPainting.blend` | Les Geometry Nodes transmettent un attribut nommé au matériau, qui mélange plusieurs shaders avec |
+| `flowmap.blend` | Une image de flux décale les coordonnées qui lisent une texture |
+| `flowmap_vector field.blend` | Les Geometry Nodes sèment de petits objets et les orientent selon l'image de flux |
+| `SurfaceCameraProjection.blend` | Une deuxième caméra projette une image sur une surface, avec un modificateur UV Project et des corps rigides |
+| `Sliding_cube.blend` | Des matériaux à base d'images avec cartes de normales |
+| `Wrapping project.blend` | Un modificateur Shrinkwrap et une carte de déplacement |
 
-Trois autres scènes plus lourdes, `Sliding_cube.blend`, `Wrapping project.blend` et `flowmap_vector field.blend`, évoquent par leur nom un cube qui glisse, un essai d’enveloppement et une variante de flowmap en champ vectoriel. Le README ne les décrit pas séparément.
+## Comment l'arête usée est trouvée
 
-## Démarrage {#installation}
+Une arête, c'est là où la surface tourne vite. Le nœud Bevel calcule vers où la surface pointerait si l'arête était arrondie. Le nœud Geometry donne la vraie direction. Sur une face plate, les deux concordent. Près d'une arête, elles diffèrent, et cet écart est le masque.
 
-Rien à compiler. Il suffit de cloner le dépôt et d’ouvrir un fichier dans Blender ; selon le README, les scènes ont été testées dans Blender 4.5 LTS.
+{{< diagram "edgewear" "Le masque vient de la comparaison de deux directions de surface. Personne ne peint les arêtes." >}}
+
+La comparaison est un produit scalaire, un seul nombre qui vaut 1 quand deux directions concordent et diminue quand elles s'écartent. Une rampe de couleurs transforme ensuite ce nombre en couleur.
+
+## De l'ouverture du fichier à l'effet
+
+{{< sequence title="Étudier une scène" >}}
+actors: Vous | Blender | Graphe de nœuds | Objet
+Vous -> Blender: Ouvre `Edge wear.blend`
+Blender -> Graphe de nœuds: Charge le matériau
+Graphe de nœuds -> Objet: Calcule une couleur par point
+Objet --> Vous: Montre les arêtes usées
+Vous -> Graphe de nœuds: Déplace un repère de la rampe
+Graphe de nœuds -> Objet: Recalcule les couleurs
+Objet --> Vous: La bande usée s'élargit ou rétrécit
+Vous -> Graphe de nœuds: Copie des nœuds dans votre matériau
+{{< /sequence >}}
+
+## Ce que le README annonce
+
+{{< walk lang="markdown" file="README.md" url="https://github.com/ETSim/WearBlender/blob/422ce0f0c2cf80045564859171ee26773ea4469f/README.md#L9-L22" >}}
+- **Edge Wear in Shaders**:
+Based on popular tutorials, shows how to simulate worn edges using curvature and masks.
+
+- **Scratches on Surfaces**:
+Realistic micro-scratches using procedural textures and shader tricks.
+
+- **Rotating Normal Maps**:
+Demonstrates how to animate or rotate normal maps in shaders for dynamic surface details.
+
+- **Dynamic Paint**:
+Interactive wear and marks using Blender’s dynamic paint system.
+
+- **Geometry Nodes – Proximity Wear**:
+Use object proximity to drive shader or geometry-based wear effects.
+===
+1-2 | Correspond à `Edge wear.blend`.
+4-5 | Correspond à `Scratched.blend`.
+7-8 | Correspond à `NormalRotation.blend`, où un nombre alimente l'angle d'un nœud Vector Rotate.
+10-11 | Je n'ai trouvé de modificateur Dynamic Paint dans aucun fichier.
+13-14 | Je n'ai pas trouvé non plus de nœud de proximité. Les fichiers à Geometry Nodes utilisent des attributs nommés et des instances.
+{{< /walk >}}
+
+Deux des cinq thèmes sont donc annoncés mais ne semblent pas encore présents dans les fichiers. Le tableau plus haut dit ce que chaque fichier contient vraiment.
+
+## Ouvrir les scènes
+
+Rien à construire. Le README indique que les scènes ont été testées dans Blender 4.5 LTS. Je n'ai pas lancé ces commandes pour cette page.
 
 ```bash
 git clone https://github.com/ETSim/WearBlender
 blender "WearBlender/Edge wear.blend"
 ```
 
-Ensuite, comme le propose le README, on explore le Shader Editor ou l’éditeur de Geometry Nodes, on bascule la visibilité ou on lance l’animation, puis on réutilise les montages de nœuds dans ses propres matériaux.
+Passez ensuite à l'éditeur de shaders ou de Geometry Nodes et suivez les fils de droite à gauche, à partir de la sortie. Changer une valeur et observer l'objet est la façon la plus rapide de comprendre un nœud.
 
-## Guide du dépôt {#reader-guide}
+## Ce qu'il faut
 
-- `Edge wear.blend` : usure des arêtes par courbure et biseau.
-- `Scratched.blend` : rayures procédurales avec relief.
-- `NormalRotation.blend` : rotation d’une normal map dans un shader.
-- `WeightPainting.blend` : usure pilotée par attributs peints et geometry nodes.
-- `flowmap.blend` et `flowmap_vector field.blend` : flowmaps de texture.
-- `SurfaceCameraProjection.blend` : projection d’une texture caméra sur une surface.
-- `Sliding_cube.blend` et `Wrapping project.blend` : scènes supplémentaires, nommées d’après un cube glissant et un projet d’enveloppement.
-- `README.md` : liste des thèmes et mode d’emploi.
+| Il faut | Remarque |
+| --- | --- |
+| Blender 4.4 ou plus récent | Les fichiers ont été enregistrés avec Blender 4.4 et 4.5 |
+| Une carte graphique capable d'afficher la vue 3D | Les scènes sont petites ; le plus gros fichier fait moins de 2 Mo |
+| Rien d'autre | Aucune extension, aucun compte, aucun réseau |
 
-## Fonctionnalités {#features}
-
-- Usure des arêtes par courbure, biseau et rampes de couleur.
-- Rayures procédurales à partir de textures Voronoi et de bruit.
-- Normal maps pivotées pour des détails de surface dynamiques.
-- Usure pilotée par attributs peints et geometry nodes.
-- Décalage de texture par flowmap.
-- Projection d’une texture caméra sur une surface.
+Un fichier `.blend` peut contenir des scripts Python. Laissez désactivée l'exécution automatique des scripts de Blender pour les fichiers que vous n'avez pas faits, y compris ceux-ci.
 
 ## Limites {#limits}
 
-- Le dépôt ne contient que des scènes : ni script, ni extension, ni rendu d’aperçu.
-- Le README décrit cinq thèmes sans les associer aux fichiers, et mentionne une scène de dynamic paint sans nommer le fichier.
-- Les scènes reproduisent des looks d’usure créés par l’artiste, pas un modèle physique d’usure.
-- Les fichiers ont été enregistrés avec Blender 4.4 et 4.5 ; des versions plus anciennes risquent de ne pas les ouvrir.
+- Ce sont des apparences, pas des modèles physiques d'usure. Rien ne s'use parce que quelque chose l'a touché.
+- Aucun aperçu rendu ni guide écrit pour chaque graphe de nœuds.
+- Le README ne dit pas quel fichier couvre quel thème.
+- Les fichiers sont binaires : un changement entre deux versions ne se lit pas ligne par ligne sur GitHub.
 
 ## Sources {#sources}
 
-- [Dépôt GitHub](https://github.com/ETSim/WearBlender)
 - [README](https://github.com/ETSim/WearBlender/blob/main/README.md)
 - [`Edge wear.blend`](https://github.com/ETSim/WearBlender/blob/main/Edge%20wear.blend)
 - [`Scratched.blend`](https://github.com/ETSim/WearBlender/blob/main/Scratched.blend)

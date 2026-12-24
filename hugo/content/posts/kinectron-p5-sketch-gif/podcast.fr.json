@@ -1,76 +1,72 @@
 {
-  "title": "Un clap, et des feux d'artifice apparaissent",
+  "title": "Reconnaître un clap et une main levée avec une Kinect et p5.js",
   "lines": [
     {
       "speaker": "A",
-      "text": "On applaudit devant un capteur et des feux d'artifice éclatent à l'écran. On lève la main et des bulles montent. C'est le sketch qu'Antoine a construit pour un cours de creative coding."
+      "text": "On se place devant un écran, on tape des mains, et des feux d'artifice partent de là. C'était l'idée, pour un projet de cours."
     },
     {
       "speaker": "B",
-      "text": "Comment l'ordinateur sait-il qu'on a applaudi ?"
+      "text": "Je suis partant. Mais comment l'ordinateur sait que j'ai tapé des mains ?"
     },
     {
       "speaker": "A",
-      "text": "Une caméra Kinect v2 suit le corps comme un squelette de vingt-cinq articulations. Un outil nommé Kinectron envoie ces articulations dans le navigateur, où p5 point js dessine chacune sous forme de point."
+      "text": "Il y a une Kinect, la caméra de profondeur, qui voit le corps comme vingt-cinq points. Un petit serveur appelé Kinectron envoie ces points à une page web, et la page les dessine avec p5, une bibliothèque de programmation créative."
     },
     {
       "speaker": "B",
-      "text": "Un bonhomme en pointillés, en somme."
+      "text": "Donc la page ne me voit pas, moi. Elle voit des points."
     },
     {
       "speaker": "A",
-      "text": "Exactement. Et à chaque image, le sketch pose six questions simples : les mains se touchent-elles, la main est-elle au-dessus des hanches, les deux mains sont-elles au-dessus de la tête, etc. Chaque question est une petite fonction qui compare des positions d'articulations."
+      "text": "Voilà. Et chaque geste devient une petite question. Un clap : est-ce que les deux mains sont à moins de cinq pour cent de l'image l'une de l'autre ? Les deux mains levées : est-ce qu'elles sont au-dessus de la tête ?"
     },
     {
       "speaker": "B",
-      "text": "Un clap, ça ressemble à quoi pour un ordinateur ?"
+      "text": "C'est tout simple, finalement. Et il y en a six ?"
     },
     {
       "speaker": "A",
-      "text": "À une simple distance. Les positions sont des nombres entre zéro et un. Quand les deux mains se rapprochent à moins d'une petite fraction de l'image, c'est un clap, et cinquante particules de feu d'artifice jaillissent de la main droite."
+      "text": "Six. Pour en ajouter un, on écrit une petite fonction et on ajoute un mot à une liste. Le programme retrouve la fonction par son nom."
     },
     {
       "speaker": "B",
-      "text": "Et les autres gestes ?"
+      "text": "Alors, où est la difficulté ?"
     },
     {
       "speaker": "A",
-      "text": "Une main au-dessus des hanches libère des bulles qui montent. Une main en dessous fait tomber des étoiles. Le sketch affiche même le nom des gestes détectés en haut du canevas, ce qui rend la démo très parlante."
+      "text": "Dans le temps ! On tape des mains une fois, mais le capteur voit les mains jointes pendant plusieurs images de suite. Il faut donc que le programme se rappelle que ce clap a déjà compté. Dans sa première version, il l'oubliait à l'image suivante : en gardant les mains jointes, on avait des feux d'artifice sans arrêt."
     },
     {
       "speaker": "B",
-      "text": "Et sans Kinect sous la main ?"
+      "text": "Comme spectateur, je ne me serais pas plaint."
     },
     {
       "speaker": "A",
-      "text": "Il y a un mode enregistré. Le sketch rejoue un fichier de squelette image par image, avec des boutons Stop et Play, pour faire la démo n'importe où."
+      "text": "L'autre que j'aime bien : on lève un bras et on baisse l'autre. C'est une main levée ou une main baissée ? Les deux, et le programme répond les deux. Dans l'enregistrement, on voit trois étiquettes pour une seule pose."
     },
     {
       "speaker": "B",
-      "text": "Et la partie GIF ?"
+      "text": "Donc il ne se trompe pas, il ne sait juste pas ce qu'on voulait dire."
     },
     {
       "speaker": "A",
-      "text": "Un bouton appelle saveGif : cinq secondes du canevas sont enregistrées et téléchargées en GIF. Idéal pour partager un projet de cours."
+      "text": "Exactement. Et l'idée la plus utile du projet ne contient aucun geste. Il a enregistré un squelette dans un fichier, pour rejouer le même mouvement autant de fois qu'il voulait, sans retourner devant la caméra."
     },
     {
       "speaker": "B",
-      "text": "On m'a parlé d'un appareil connecté."
+      "text": "Ça, c'est malin. On change un nombre et on regarde le même clap de nouveau."
     },
     {
       "speaker": "A",
-      "text": "Une petite expérience en bonus. Un clap peut envoyer une requête à un mini serveur Node qui, avec une bibliothèque nommée tuyapi, allume ou éteint un appareil du réseau local. Clap pour allumer, clap pour éteindre."
+      "text": "Et la page peut s'enregistrer elle-même en animation. C'est comme ça qu'est née l'image en haut de l'article."
     },
     {
       "speaker": "B",
-      "text": "Alors, ce qu'on retient ?"
-    },
-    {
-      "speaker": "A",
-      "text": "Des données de squelette et quelques règles simples suffisent pour monter vite une pièce interactive. Le tutoriel complet détaille chaque étape et le code."
+      "text": "Donc, si vous construisez quelque chose qui réagit aux gens, enregistrez d'abord quelqu'un, puis ajustez. Allez voir le petit bonhomme de points taper des mains, il est dans l'article."
     }
   ],
-  "source_hash": "b35a3f17fdd31634",
-  "audio_hash": "3f322ed32b7eae26",
-  "duration_seconds": 131
+  "audio_hash": "0a8ebea9975bdb94",
+  "duration_seconds": 140,
+  "source_hash": "4f3c3c475121561e"
 }

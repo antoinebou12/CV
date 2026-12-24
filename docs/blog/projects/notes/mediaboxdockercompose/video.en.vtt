@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 04b5498b452bdebd
+
+00:00:00.500 --> 00:00:02.686
+A whole home media server from one file
+
+00:00:03.956 --> 00:00:11.066
+Building a home media server means installing a library, a download tool and a subtitle finder that agree on folders.
+
+00:00:11.386 --> 00:00:16.148
+This Docker Compose file describes about twenty of those services and starts them together.
+
+00:00:17.418 --> 00:00:23.202
+You write your time zone, your user and your media folder in one settings file, and the containers read it.
+
+00:00:23.522 --> 00:00:30.999
+The download tools then sort series, films, music and subtitles into that folder, and Plex or Jellyfin plays them.
+
+00:00:32.269 --> 00:00:34.842
+Give the family a page where they can ask for a film.
+
+00:00:35.162 --> 00:00:38.464
+Check how the server is doing and browse its files from the web.
+
+00:00:38.784 --> 00:00:43.920
+Bolt on network shares, remote access or speech transcription, each from its own file.
+
+00:00:45.190 --> 00:00:50.690
+Twenty containers are still twenty things to update. At least they're all written down in one place.

@@ -1,78 +1,41 @@
 ---
 name: cv-hero
 description: >-
-  Edits the static CV hero and editorial date badges: name, role, place,
-  portrait, actions, and Experience/Education .year capsules.
-  Use when changing #photo-header, butter-name motion, hero CSS,
-  cv-interactions.js, .year / .year-range / .year-duration, or the top of
-  index-en.html / index-fr.html.
+  Edits the HTML CV: hero, jobs, project row, skills, talks, theme and motion
+  buttons. Use when changing index.html, index-en.html, index-fr.html,
+  data/cv-page.yaml, cv-page.html.j2, cv-page.css or cv-page.js.
 ---
 
-# CV hero
+# HTML CV
 
-The hero is `#photo-header` at the top of `index-en.html` and `index-fr.html`. Screen styling is `css/cv-editorial.css` inside `@media screen` (load after `css/design-tokens.css` and `css/cv-main.css`). Theme and motion controls are in `js/cv-interactions.js`.
+`index.html`, `index-en.html` and `index-fr.html` are generated. Never edit them.
 
-`index-en.html` and `index-fr.html` are canonical. After an English hero change, run `python scripts/html/sync_index_html.py` so `index.html` matches English. Mirror French in the same edit.
+| Change | Edit |
+| --- | --- |
+| Text, dates, links, projects, skills | `data/cv-page.yaml` (pairs are `[English, French]`) |
+| Full list of tasks under a job | `data/cv-page-jobs.yaml` |
+| Structure | `templates/cv-page.html.j2` |
+| Look | `css/cv-page.css`; colours and type come from `design/tokens.json` |
+| Behaviour | `js/cv-page.js` |
+| Hidden lead and dates for answer engines | `data/aeo.yaml` |
 
-There are no standalone About HTML pages (`about-en.html` / `about-fr.html`).
+Then run:
 
-## Date badges (Experience / Education)
-
-Each job and education row uses one Apple-style capsule (HIG secondary fill, not Liquid Glass):
-
-```html
-<div class="year" aria-label="…full spoken range and duration…">
-  <span class="year-range">Mon YYYY – Mon YYYY</span>
-  <span class="year-duration">N mo</span>
-</div>
+```bash
+python scripts/build/build_cv_page.py
+python scripts/build/build_resume.py   # the PDF résumé and JSON Resume use the same data
 ```
 
-- Show **how long** in `.year-duration` (EN `3 mo` / `1 yr 5 mo`; FR `3 mois` / `1 an 5 mois`). Count months inclusively.
-- Mark ongoing roles with `cv-job--current` on the `<details class="cv-job">` so the capsule picks up the accent tint.
-- Keep FR months abbreviated consistently (`sept.`, `janv.`, `fév.`, `avr.`, `déc.`). Clean dual seasons as `mai–août 2017 · mai–août 2018`.
-- Styles: `css/cv-editorial.css` (screen) and matching capsule rules in `css/cv-main.css` (print / fallback). Documented in `DESIGN.md` under **CV date badges**.
+## Rules
 
-## Markup
-
-Keep this order inside `#text-header`:
-
-1. `h1` with `.butter-name` (given name, family name) and `.butter-role` on the second line.
-2. `.hero-place` — `Montréal, Québec`.
-3. `.hero-actions` — primary download of the language PDF only.
-
-Role line, in the hero and in letters:
-
-- English: `Software Engineer · Platform and graphics`
-- French: `Ingénieur logiciel · Plateforme et infographie`
-
-Each animated word is `<span class="butter-word" style="--i:N">`. The early inline script sets `document.documentElement.dataset.motion = 'paused'` when `prefers-reduced-motion: reduce` or `localStorage` `cv-motion-paused` is true. Content must read correctly in that state and with JavaScript off.
-
-Portrait: `antoine-portrait.png`, 160×160, `fetchpriority="high"`. Desktop frame is 208px; at `max-width: 767px` the photo drops to 104px and stacks above the name.
-
-## What not to put in the hero
-
-- No cover-letter links. The page stays PDF- and contact-oriented.
-- No About-page secondary CTA.
-- No open-source maintainer line. GitHub stats stay in Contact if present.
-- No long tool list. Breadth belongs in the About section and the body.
-- Site nav on the CV is the Blog pill plus EN | FR.
-
-## Motion
-
-- Do not add ambient particles, glow-on-load, or portrait blur. The hero is static. `cv-interactions.js` still exposes a Pause control for the remaining short disclosures, and it respects `prefers-reduced-motion` and `html[data-motion='paused']`.
-- Do not restore `#particles-js` or `js/vendor/particles.min.js` on the CV pages.
-- `forced-colors` and `[data-motion='paused']` still kill leftover animation. Do not remove those blocks.
-
-## Layout contract
-
-Desktop (`css/cv-editorial.css`): two columns, text left, 208px photo right, paper panel on the slate canvas (`--editorial-canvas`). The header is left-aligned. `h1 br` is hidden; the role is a block under the name.
-
-Below 768px: one column, photo then text, actions wrap, hit targets stay at least 44px.
-
-Tokens already in `:root`: `--editorial-canvas`, `--editorial-paper`, `--editorial-ink`, `--editorial-muted`, `--editorial-accent`, Fraunces for the name, Open Sans for the role. Do not introduce a second display face.
-
-`cv-main.css` still has older `#photo-header` rules. Screen hero changes belong in `cv-editorial.css`, which loads later. Change `cv-main.css` only when print or a no-editorial path must match.
+- One booking link on the page. No cover-letter link, no About page.
+- A new job needs its logo in `images/org-logos/`; a new skill, its icon in `images/tech-icons/`.
+- Every figure has a source and a date in the YAML comments.
+- Motion stops with the pause button (`html[data-motion="paused"]`) and with the reduced-motion setting. The page reads completely without JavaScript.
+- Buttons and links are at least 44px high.
 
 ## Verify
 
-Open `index-en.html` and `index-fr.html` locally. Check reduced-motion, mobile width, and that the PDF download still works.
+```bash
+cd tools/ux-audit && npm test -- e2e/cv.spec.ts
+```

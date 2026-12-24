@@ -1,67 +1,60 @@
 {
-  "title": "From a Blender scene to a physics simulation",
+  "title": "Bending a shape without leaving Blender",
   "lines": [
     {
       "speaker": "A",
-      "text": "Picture a scene you've built in Blender: a soft block, a metal plate, a little contact between them. You want to know how it actually deforms. Normally that means leaving Blender and juggling files and command lines."
+      "text": "Say you've modelled a rubber duck in Blender. How exactly does it squash when it hits the floor?"
     },
     {
       "speaker": "B",
-      "text": "Which sounds like a lot of switching between tools. Is there a shortcut?"
+      "text": "Badly, I imagine. Who would really know?"
     },
     {
       "speaker": "A",
-      "text": "That's exactly what PolyFEMBlenderPlugin is for. It's an experimental Blender extension that turns your selected objects, their materials and the contact settings into a setup file for PolyFEM, a finite-element solver. Then it runs the simulation without you leaving Blender."
+      "text": "A solver like PolyFEM. It cuts a solid into many small pieces and computes how each one bends and pushes on its neighbours. But it expects a settings file written by hand, plus the shapes in the right format."
     },
     {
       "speaker": "B",
-      "text": "Why did Antoine build it?"
+      "text": "So there's a gap between the tool that draws and the tool that computes."
     },
     {
       "speaker": "A",
-      "text": "He wrote it for the simulation work at the ÉTS lab. It's meant for people who prepare their scenes in Blender but solve them with PolyFEM. It's published under the ETSim group on GitHub."
+      "text": "And this add-on sits in it. It was written for simulation work in a lab at ÉTS. You select your objects, choose a material such as steel or copper, and it writes the files, starts the solver and brings the result back."
     },
     {
       "speaker": "B",
-      "text": "So what do I actually see inside Blender?"
+      "text": "Does it send my duck as is?"
     },
     {
       "speaker": "A",
-      "text": "A PolyFEM panel in the Physics tab. You pick the objects, give each one elastic properties, either from presets like steel, copper or aluminium, or with your own values. Then there are collapsible sections for contact, time, boundary conditions, the solver and the output."
+      "text": "Your duck is only a skin, and elasticity needs the inside too. So another program, TetWild, can fill it with tiny pyramids first."
     },
     {
       "speaker": "B",
-      "text": "And the meshes themselves? A solver needs a particular kind."
+      "text": "And while it computes, is Blender frozen?"
     },
     {
       "speaker": "A",
-      "text": "Right. The add-on exports each mesh as STL or OBJ, or it can fill it with tetrahedra using TetWild and save it as an MSH file. Then it writes the full PolyFEM setup file, and you can even export only the objects you've selected."
+      "text": "No. The solver runs on the side, and its messages land in a queue. Blender checks that queue now and then, like a mailbox. You can keep working."
     },
     {
       "speaker": "B",
-      "text": "Does Blender freeze while the simulation runs?"
+      "text": "How does the shape come back?"
     },
     {
       "speaker": "A",
-      "text": "No. PolyFEM runs in a background thread, either through Docker or as a local program, so the interface stays usable. Docker is the default, which means you don't have to install the solver yourself."
+      "text": "For every point, the solver writes how far it moved. Add that to the starting position, and you have the bent shape. Do it for each time step, show one per frame, and you get an animation."
     },
     {
       "speaker": "B",
-      "text": "And when it's done, do you get the results back in the scene?"
+      "text": "Ready for everyone?"
     },
     {
       "speaker": "A",
-      "text": "Yes, and that's the nice part. A Render Animation button reads each time step, converts it to a mesh, and keyframes them so the deformation plays back as an animation right in Blender."
-    },
-    {
-      "speaker": "B",
-      "text": "So the whole loop, scene, solver and playback, lives in one place."
-    },
-    {
-      "speaker": "A",
-      "text": "Exactly. It needs Blender 4.2 or later, and the written page walks through the installation and the repository layout if you want to try it."
+      "text": "The project calls itself experimental, and it hasn't changed since November 2024. The page shows the full trip, from selection to animation."
     }
   ],
-  "audio_hash": "39a8eda06c2b1770",
-  "duration_seconds": 131
+  "audio_hash": "e88cdf5c95aff482",
+  "duration_seconds": 91,
+  "source_hash": "3c8fcef47bed1375"
 }

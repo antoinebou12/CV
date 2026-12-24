@@ -1,40 +1,68 @@
 {
-  "title": "DasherControl, un tableau de bord pour son homelab",
+  "title": "Dix onglets, une seule page",
   "lines": [
     {
       "speaker": "A",
-      "text": "Un homelab plein de services, et une douzaine d'onglets pour y accéder. Et si tout vivait dans un seul espace de travail sauvegardé ?"
+      "text": "Compte tes onglets ouverts, pour voir."
     },
     {
       "speaker": "B",
-      "text": "C'est DasherControl. Il réunit les liens du homelab et des applications intégrées dans des espaces de travail qu'on peut enregistrer."
+      "text": "On peut passer à une autre question ?"
     },
     {
       "speaker": "A",
-      "text": "Comment c'est construit ?"
+      "text": "Avec un serveur à la maison, c'est pire. Un onglet pour les films, un pour les téléchargements, un pour les conteneurs. Antoine voulait tout voir sur une seule page."
     },
     {
       "speaker": "B",
-      "text": "Trois blocs bien séparés. Une interface Vue trois devant, une API en Rust avec Rocket au milieu, et PostgreSQL qui garde la disposition grâce à Diesel."
+      "text": "Un genre de tableau de bord."
     },
     {
       "speaker": "A",
-      "text": "Et Docker ?"
+      "text": "Oui, qui rappelle les gadgets de bureau de Windows Vista. DasherControl, c'est une grille de tuiles. On les déplace, on les agrandit, et la disposition est gardée dans son compte."
     },
     {
       "speaker": "B",
-      "text": "Il a son propre parcours. Le backend Rust parle au démon Docker, donc le tableau de bord peut piloter des conteneurs sans mélanger ça avec la gestion de la disposition."
+      "text": "On met quoi dans une tuile ?"
     },
     {
       "speaker": "A",
-      "text": "L'écran, les données et le contrôle des conteneurs restent chacun dans leur couloir."
+      "text": "Une autre application web, un raccourci, un éditeur de texte, ou la liste des conteneurs Docker avec des boutons pour les arrêter et les repartir."
     },
     {
       "speaker": "B",
-      "text": "Exactement. Des frontières nettes, c'est plus facile à suivre. L'article complet a les schémas."
+      "text": "Si j'invente une nouvelle sorte de tuile, il faut refaire la base de données ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Non, et c'est la belle idée du projet. Pour la base de données, une tuile est un rectangle et un petit texte qui la décrit. Une nouvelle sorte entre dans la même case."
+    },
+    {
+      "speaker": "B",
+      "text": "Et le lendemain, je retrouve tout à sa place ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Tu te connectes, tu choisis un espace de travail, et la page reconstruit la grille avec les positions et les tailles enregistrées."
+    },
+    {
+      "speaker": "B",
+      "text": "C'est bâti avec quoi ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Du Rust côté serveur, Vue dans le navigateur. Certaines parties sont inachevées, comme le terminal web."
+    },
+    {
+      "speaker": "B",
+      "text": "Je l'installe sur mon serveur principal, alors ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Vois-le plutôt comme un projet d'apprentissage, sur une machine que toi seul peux joindre. Une page qui commande Docker a beaucoup de pouvoir. Mais pour comprendre comment on monte un tableau de bord, ça vaut le détour."
     }
   ],
-  "audio_hash": "88f610e36211cf5c",
-  "duration_seconds": 56,
-  "source_hash": "b01a00b08ae8ba25"
+  "audio_hash": "4d51b82052809411",
+  "duration_seconds": 100,
+  "source_hash": "1d7ecc59c038f6b8"
 }

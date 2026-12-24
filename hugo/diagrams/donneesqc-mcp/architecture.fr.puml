@@ -1,0 +1,16 @@
+left to right direction
+actor "Agent IA" as agent
+actor "Navigateur" as browser
+rectangle "Serveur" {
+  component "tools/\nqc, mtl, common" as tools
+  component "helpers/\nclient HTTP, contrôle SQL, formats" as helpers
+}
+cloud "Portails CKAN\nQuébec, Montréal" as ckan
+cloud "Cartes IGO\net géocodeur" as igo
+cloud "Autres API et\npages publiques" as other
+agent --> tools : MCP sur /mcp
+browser --> tools : /montreal
+tools --> helpers
+helpers --> ckan
+helpers --> igo
+helpers --> other

@@ -1,164 +1,165 @@
 ---
-title: "SpringBootFilesUploader: file uploads, and a small server console"
+title: "SpringBootFilesUploader: file uploads and a small server console"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-11-06T02:30:00-05:00
-description: "A Kotlin Spring Boot 2.6 API that stores uploaded files in S3 or MinIO with metadata in MongoDB, behind JWT roles, and also drives Docker, Caddy and SSH. Structure, request flow and dependencies checked against the code."
+lastmod: 2026-12-23
+description: "A Kotlin Spring Boot API that stores uploaded files in S3 or MinIO, behind sign-in and roles, and can also drive Docker and run SSH commands."
 translationKey: repository-note-springbootfilesuploader
 repository_note: "SpringBootFilesUploader"
+docs: true
 mermaid: true
 ---
 
-# SpringBootFilesUploader
+## A coat check for files
 
-<div class="repo-status-row"><span class="repo-badge kind">Backend API</span><span class="repo-badge api">API</span><span class="repo-badge docker">Docker</span></div>
+The first job is in the name: accept a file, keep it, give it back later. It works like a coat check. The coat goes on a rack (an S3-compatible store such as MinIO), and a ticket goes in a ledger (MongoDB) that says whose number is which coat. You sign in and give the number to get it back.
 
-<div class="repo-tech-badges"><span class="tag tool">Kotlin 1.6</span><span class="tag tool">Spring Boot 2.6</span><span class="tag tool">Spring Security</span><span class="tag tool">JWT</span><span class="tag tool">MongoDB</span><span class="tag tool">S3 / MinIO</span><span class="tag tool">docker-java</span><span class="tag tool">Apache MINA SSHD</span><span class="tag tool">springdoc</span><span class="tag tool">Gradle</span></div>
+The code grew past the name. The same application also lists and controls Docker containers, pings a Caddy web server and runs commands on other machines over SSH, all behind JWT sign-in with three roles. That makes it a small server console as much as an uploader. The last commit dates from February 2022 and the README is one line, so this page comes from the source.
 
-SpringBootFilesUploader is a Kotlin REST API built on Spring Boot 2.6.3. The name describes its first job: accept a file upload, put the bytes in an S3-compatible bucket and the description in MongoDB, and serve the file back by id. The code goes further than the name. The same application also lists and controls Docker containers, pings a Caddy server and runs commands over SSH, all behind JWT authentication with three roles. The last commit dates from February 2022, and the README is a single line, so everything below comes from the source.
+{{< usecases >}}
 
-## Overview {#overview}
+## The endpoints
 
-Six controllers make up the API. Paths are relative to the server root; `/auth/**` and the API docs are public, everything else needs a bearer token (`SecurityConf.kt`).
+`/auth/**` and the API documentation are public. Everything else needs a token.
 
-| Controller | Endpoints | Roles in `@PreAuthorize` |
+| Controller | Endpoints | Who may call |
 | --- | --- | --- |
-| `AuthController` (`/auth`) | `POST /signin`, `POST /signup`, `POST /signup/admin` | public; `/signup/admin` needs `ADMIN` |
-| `FilesController` (`/files`) | `POST /documents` (multipart field `document`), `GET /{id}` | upload: `MODERATOR` or `ADMIN`; download: any role |
-| `UserController` (`/user`) | `GET /{id}/page`, `GET /profile`, `GET /mod`, `GET /admin` | per endpoint |
-| `DockerController` (`/containers`) | `GET /ping`, `GET /list`, `PUT /create`, `POST /start/{name}`, `/stop/{name}`, `/restart/{name}`, `/rename/{name}/{newName}` | `MOD` or `ADMIN`; create and rename `ADMIN` |
-| `CaddyController` (`/caddy`) | `GET /ping` | authenticated |
-| `SSHController` (`/ssh`) | `POST /cli` | `ADMIN` |
+| Auth (`/auth`) | `POST /signin`, `POST /signup`, `POST /signup/admin` | Public; the last one needs an admin |
+| Files (`/files`) | `POST /documents`, `GET /{id}` | Upload: moderator or admin. Download: any role |
+| User (`/user`) | `GET /{id}/page`, `/profile`, `/mod`, `/admin` | Varies per endpoint |
+| Docker (`/containers`) | ping, list, create, start, stop, restart, rename | Admin, see the role bug below |
+| Caddy (`/caddy`) | `GET /ping` | Any signed-in user |
+| SSH (`/ssh`) | `POST /cli` | Admin |
 
-The OpenAPI page is served by springdoc at `/api-docs` (`application.yml`).
+springdoc serves the interactive API documentation at `/api-docs`.
 
-## How an upload works {#upload}
+## From upload to download
 
-```mermaid
-sequenceDiagram
-  participant C as Client
-  participant F as JWT filter
-  participant FC as FilesController
-  participant FS as FilesService
-  participant S3 as FileS3 (S3 / MinIO)
-  participant M as FilesMongo (MongoDB)
-  C->>F: POST /files/documents, Bearer token, multipart "document"
-  F->>FC: authenticated user with roles
-  FC->>FC: @PreAuthorize MODERATOR or ADMIN, extension regex check
-  FC->>FS: addDocument(bytes, name, ext, contentType, size)
-  FS->>S3: putObject(bucket "fus", "files/{uuid}/{name}")
-  FS->>M: getNewFileId() = count + 1, save FileModel
-  FS-->>C: 200 {fileId, fileName}
-  C->>FC: GET /files/{fileId}
-  FC->>M: getFile(id) → path, name, type, size
-  FC->>S3: getObject(path)
-  FC-->>C: bytes with Content-Disposition attachment
-```
+A **JWT** (JSON Web Token) is a signed pass: the server hands it out at sign-in and can later check the signature without keeping a session.
 
-1. `AuthTokenFilter` reads the bearer token, `JwtUtils` validates it with the `jwtSecret` from the configuration, and the user's roles come from MongoDB.
-2. `FilesController.addDocument` rejects a missing part and checks the filename against `DOC_FILE_EXTENSION_REGEX`: spreadsheets, Word documents, PDF, common images, MP4, MOV, ZIP, MP3, WAV, ISO and RAR. Only the extension is checked, not the content. The size check is commented out.
-3. `FilesService.addDocument` builds the object key `files/{random UUID}/{original name}` and writes the bytes through the `FileRepository` interface, implemented by `FileS3` with the AWS SDK. `FileS3` creates the bucket at startup if it does not exist.
-4. The service then asks `FilesMongo` for an id, which is the number of documents in the collection plus one, and saves a `FileModel` (id, path, name, extension, UUID, content type, size).
-5. A download looks the id up in MongoDB, reads the object from its stored path and returns it with the saved content type and length.
+{{< sequence title="Storing a file and getting it back" >}}
+actors: Client | API | File store | MongoDB
+Client -> API: Uploads a document with its token
+API -> API: Checks role and file extension
+API -> File store: Saves the bytes under a random folder
+API -> MongoDB: Counts files to make the next id
+API -> MongoDB: Saves name, type, size and path
+API --> Client: File id and name
+Client -> API: `GET /files/{id}`
+API -> MongoDB: Looks the id up
+API -> File store: Reads the object
+API --> Client: The file as an attachment
+{{< /sequence >}}
 
-The bytes are written before the metadata. If the MongoDB save fails, the object stays in the bucket with nothing pointing to it.
+## How it is put together
 
-## Project structure {#structure}
+Controllers check who is calling, services do the work, and repositories talk to the outside. File storage sits behind a `FileRepository` interface, so another store could replace S3 without touching the service.
 
-Checked against the repository tree. Everything lives under `src/main/kotlin/com/api/project/`, including two Java files.
+{{< diagram "architecture" "One application, several outside services. The file feature uses only the top two." >}}
 
-```text
-SpringBootFilesUploader/
-├── build.gradle.kts, settings.gradle.kts, gradlew   Gradle Kotlin DSL build (version 0.0.3)
-├── Dockerfile                                         openjdk11 image running build/libs/project-0.0.2.jar
-├── docker-compose.yml                                 empty
-└── src/
-    ├── main/kotlin/com/api/project/
-    │   ├── Application.kt
-    │   ├── config/            S3Config, DockerConfig, WebClientConfig, SpringDocOpenAPI, GeneralConfig
-    │   │   └── security/      SecurityConf (JWT filter, stateless sessions, public paths)
-    │   ├── constants/         MAX_DOCUMENT_FILE_SIZE, DOC_FILE_EXTENSION_REGEX
-    │   ├── controller/        Auth, Files, User, Docker, Caddy, SSH (+ an empty DockerComposeController.java)
-    │   │   └── dto/           FileDTO, DockerDTO, SSHDTO, request/ (login, sign-up), response/ (JWT, message)
-    │   ├── exception/         ApiError, BasicException
-    │   ├── models/            UserModel, RoleModel, FileModel, DockerModel, SSHModel, enum/ (ERole, DockerStatus, FilesStatus)
-    │   ├── repository/
-    │   │   ├── file/          FileRepository (interface), FileS3, FilesMongo
-    │   │   ├── user/          UserRepository, RoleRepository (Spring Data MongoDB)
-    │   │   ├── docker/        DockerClientAPI, DockerMongo, DockerCompose.java (stub)
-    │   │   ├── caddy/         CaddyMongo
-    │   │   └── SSHRepository.kt
-    │   └── service/
-    │       ├── FilesService, SSHService
-    │       ├── docker/        DockerService, DockerComposeService
-    │       ├── caddy/         CaddyAPI, CaddyService, config mappers and JSON model
-    │       └── jwt/           JwtUtils, AuthTokenFilter, AuthEntryPointJwt, UserDetails*
-    ├── main/resources/        application.yml, application-local.yml
-    └── test/kotlin/.../ApplicationTests.kt   a single contextLoads() test
-```
+## Two places for every file
 
-## External services {#services}
+{{< walk lang="kotlin" file="src/main/kotlin/com/api/project/service/FilesService.kt" url="https://github.com/antoinebou12/SpringBootFilesUploader/blob/3be3bbc6d828edf840ab6edaffee661db671d7db/src/main/kotlin/com/api/project/service/FilesService.kt#L14-L37" >}}
+fun addDocument(
+    document: ByteArray,
+    fileName: String,
+    extType: String,
+    contentType: String,
+    size: Long
+): FileModel {
 
-The application expects these to be reachable, with the defaults from `application.yml` and `application-local.yml`:
+    val fileUUID = UUID.randomUUID().toString()
+    val filePath = "files/${fileUUID}/${fileName}"
+    fileRepository.putDocument(filePath, document)
 
-| Service | Default | Used by |
-| --- | --- | --- |
-| MongoDB | `mongodb://localhost:27017/demo` | users, roles, file metadata, Docker and Caddy records |
-| S3-compatible storage (MinIO) | `http://localhost:9000`, bucket `fus`, `minioadmin` keys | file bytes |
-| Docker Engine API | `tcp://127.0.0.1:2375` | `/containers` endpoints through docker-java |
-| Caddy admin API | `localhost:2019` | `/caddy/ping` and config mapping |
-| Spring Cloud Config server | `http://localhost:8888` (local profile) | external configuration |
-| SSH hosts | given in each `/ssh/cli` request | `SSHService` through Apache MINA SSHD |
+    val filesModel = FileModel(
+        fileId = filesMongo.getNewFileId(),
+        filePath = filePath,
+        fileName = fileName,
+        extType = extType,
+        fileUUID = fileUUID,
+        contentType = contentType,
+        fileSize = size
+    )
+    filesMongo.saveFile(filesModel)
+    return filesModel
+}
+===
+9 | A random folder name, so two files both called `report.pdf` do not overwrite each other.
+10-11 | The bytes go to the store first.
+13-22 | Then the ticket: id, path, name, type and size.
+14 | The id is "number of files so far, plus one". Two uploads at the same moment can get the same one.
+{{< /walk >}}
 
-## Dependencies {#dependencies}
+If saving the ticket fails, the bytes stay in the store with nothing pointing to them. Writing to two systems has no shared undo, so real services plan a cleanup for this.
 
-From `build.gradle.kts`. Versions without a number come from the Spring Boot 2.6.3 and Spring Cloud 2021.0.1 BOMs.
+## A sign-up that trusts the request
 
-| Library | Version | Purpose |
-| --- | --- | --- |
-| [Spring Boot](https://spring.io/projects/spring-boot) starters: web, webflux, security, data-mongodb, validation | 2.6.3 | HTTP API, reactive WebClient, security, MongoDB repositories, request validation |
-| [Kotlin](https://kotlinlang.org/) JVM, `plugin.spring`, `kotlin-reflect`, `kotlin-stdlib-jdk8` | 1.6.10 | Language and Spring integration, Java 11 target |
-| [Spring Cloud](https://spring.io/projects/spring-cloud-config) `starter-config`, `starter-bootstrap` | 2021.0.1 | Configuration from a config server |
-| `spring-security-oauth2-jose` | BOM | JOSE / JWT support classes |
-| [`io.jsonwebtoken:jjwt`](https://central.sonatype.com/artifact/io.jsonwebtoken/jjwt/0.9.1) | 0.9.1 | Signing and parsing the access tokens |
-| [`com.amazonaws:aws-java-sdk-s3`](https://central.sonatype.com/artifact/com.amazonaws/aws-java-sdk-s3/1.12.159) | 1.12.159 | S3 / MinIO client for file bytes |
-| [`com.github.docker-java:docker-java`](https://central.sonatype.com/artifact/com.github.docker-java/docker-java/3.2.13) + `transport-httpclient5` | 3.2.13 | Docker Engine API client |
-| [`org.apache.sshd:sshd-core`](https://central.sonatype.com/artifact/org.apache.sshd/sshd-core/2.8.0) | 2.8.0 | SSH client for `/ssh/cli` |
-| [`org.springdoc:springdoc-openapi-ui`](https://central.sonatype.com/artifact/org.springdoc/springdoc-openapi-ui/1.6.6) + `-webflux-ui` | 1.6.6 | OpenAPI document and Swagger UI |
-| [`com.squareup.okhttp3:okhttp`](https://central.sonatype.com/artifact/com.squareup.okhttp3/okhttp/4.9.3) | 4.9.3 | HTTP client |
-| [`com.googlecode.json-simple:json-simple`](https://central.sonatype.com/artifact/com.googlecode.json-simple/json-simple/1.1.1) | 1.1.1 | `JSONArray` responses for container lists |
-| Test: `spring-boot-starter-test`, `spring-security-test`, `io.mockk:mockk` 1.12.2, `com.ninja-squad:springmockk` 3.1.0, OkHttp `mockwebserver` | | Test tooling, mostly unused |
+This part is a good lesson in why the server must decide roles, not the visitor.
 
-`spring-boot-starter-parent` is declared as an `implementation` dependency although it is a parent POM, and a Testcontainers BOM (1.15.3) is imported without any Testcontainers dependency.
+{{< walk lang="kotlin" file="src/main/kotlin/com/api/project/controller/AuthController.kt" url="https://github.com/antoinebou12/SpringBootFilesUploader/blob/3be3bbc6d828edf840ab6edaffee661db671d7db/src/main/kotlin/com/api/project/controller/AuthController.kt#L84-L102" >}}
+val strRoles: Set<String> = signUpRequest.roles
+val roles: MutableSet<RoleModel> = HashSet()
+strRoles.forEach(Consumer { role: String? ->
+    when (role) {
+        "mod" -> {
+            val modRole: RoleModel? = roleRepository.findByName(ERole.ROLE_MODERATOR)
+            if (modRole != null) {
+                roles.add(modRole)
+            }
+        }
+        else -> {
+            val userRole: RoleModel? = roleRepository.findByName(ERole.ROLE_USER)
+            if (userRole != null) {
+                roles.add(userRole)
+            }
+        }
+    }
+})
+user.roles = roles
+===
+1-2 | The list of roles comes straight from the request body.
+5-11 | Asking for `"mod"` is enough to become a moderator, and `/signup` is public. So anyone can get upload rights.
+12-17 | Any other word gives the ordinary user role.
+19 | The admin role is not reachable here; it has its own endpoint that requires an admin.
+{{< /walk >}}
 
-## Getting started {#installation}
+## Run it
 
-Start MongoDB and MinIO locally (the repository's `docker-compose.yml` is empty), then run the app with the `local` profile, which `application.yml` activates by default:
+You need Java 11, MongoDB and an S3-compatible store. The Compose file in the repository is empty, so start the two services yourself. I did not run these commands.
 
 ```bash
 docker run -d -p 27017:27017 mongo
-docker run -d -p 9000:9000 -e MINIO_ROOT_USER=minioadmin -e MINIO_ROOT_PASSWORD=minioadmin minio/minio server /data
+docker run -d -p 9000:9000 -e MINIO_ROOT_USER=minioadmin \
+  -e MINIO_ROOT_PASSWORD=minioadmin minio/minio server /data
 ./gradlew bootRun
 ```
 
-The `local` profile also points to a Spring Cloud Config server on port 8888. Roles are read from MongoDB's role collection and nothing in the code creates them, so insert `ROLE_USER`, `ROLE_MODERATOR` and `ROLE_ADMIN` before signing up.
+The default `local` profile also points to a Spring Cloud Config server on port 8888. Roles are read from MongoDB and nothing creates them, so insert `ROLE_USER`, `ROLE_MODERATOR` and `ROLE_ADMIN` before signing up.
 
-## Limits {#limits}
+The `Dockerfile` copies `project-0.0.2.jar` while the build now produces version 0.0.3, so fix that name before building an image.
 
-- **Self-service moderator role.** `POST /auth/signup` maps a requested role `"mod"` to `ROLE_MODERATOR`, so anyone can create an account allowed to upload files.
-- **Role names that never match.** `DockerController` checks `hasRole('MOD')`, but the roles are `ROLE_USER`, `ROLE_MODERATOR` and `ROLE_ADMIN`; only admins pass those checks.
-- **Sequential, racy file ids.** `getNewFileId()` returns the document count plus one: two concurrent uploads can get the same id, and a deletion makes the next id collide.
-- **Unbounded uploads in memory.** Multipart limits are set to 500,000 MB, the size check is commented out, and `document.bytes` loads the whole file into memory before it is sent to S3.
-- **Remote command execution by design.** `/ssh/cli` opens a shell on any host and runs the given command for an admin, and `/containers` talks to an unauthenticated Docker TCP socket.
-- **Committed defaults.** `jwtSecret: secret`, MinIO `minioadmin` keys, a config-server password and a personal email are in the YAML files.
-- **Build and docs.** The Dockerfile copies `project-0.0.2.jar` while the build produces version 0.0.3, the Compose file and README are empty, and the only test checks that the context loads.
+## Access it needs
 
-## Sources {#sources}
+| Service | Default | Used by |
+| --- | --- | --- |
+| MongoDB | `localhost:27017` | Users, roles, file and server records |
+| MinIO or S3 | `localhost:9000`, bucket `fus` | File bytes; the bucket is created at start |
+| Docker Engine API | `127.0.0.1:2375`, no password | Container endpoints |
+| Caddy admin API | `localhost:2019` | Ping and configuration mapping |
+| SSH hosts | Given in each request, with username and password | The command endpoint |
 
-- [GitHub repository](https://github.com/antoinebou12/SpringBootFilesUploader)
-- [`build.gradle.kts`](https://github.com/antoinebou12/SpringBootFilesUploader/blob/main/build.gradle.kts)
-- [`FilesController.kt`](https://github.com/antoinebou12/SpringBootFilesUploader/blob/main/src/main/kotlin/com/api/project/controller/FilesController.kt)
-- [`FilesService.kt`](https://github.com/antoinebou12/SpringBootFilesUploader/blob/main/src/main/kotlin/com/api/project/service/FilesService.kt)
-- [`FileS3.kt`](https://github.com/antoinebou12/SpringBootFilesUploader/blob/main/src/main/kotlin/com/api/project/repository/file/FileS3.kt)
-- [`SecurityConf.kt`](https://github.com/antoinebou12/SpringBootFilesUploader/blob/main/src/main/kotlin/com/api/project/config/security/SecurityConf.kt)
-- [`AuthController.kt`](https://github.com/antoinebou12/SpringBootFilesUploader/blob/main/src/main/kotlin/com/api/project/controller/AuthController.kt)
-- [`application.yml`](https://github.com/antoinebou12/SpringBootFilesUploader/blob/main/src/main/resources/application.yml)
+Access to the Docker port is close to full control of the machine, and the SSH endpoint runs whatever an admin sends. Keep this on a private test network.
+
+## Built with
+
+Kotlin 1.6 on Spring Boot 2.6.3, with Spring Security and Spring Data MongoDB. The AWS SDK talks to S3 or MinIO, `docker-java` to Docker, Apache MINA SSHD to remote hosts, `jjwt` signs the tokens and springdoc writes the API documentation. These are the versions of early 2022.
+
+## Limits
+
+- **Moderator by asking**, as shown above.
+- **Role names that never match.** The Docker controller checks for `MOD`, but the role is `MODERATOR`, so only admins get through.
+- **No file ownership.** Any signed-in user can download any file, and the ids are 1, 2, 3.
+- **Huge uploads held in memory.** The limit is 500,000 MB, the size check is commented out and the whole file is loaded before it is sent on.
+- **Only the extension is checked**, not what is inside the file.
+- **Default secrets in the configuration files**, including the token signing key. Replace them all.
+- **Almost no tests**: one checks that the application starts.

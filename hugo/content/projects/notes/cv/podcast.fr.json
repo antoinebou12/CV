@@ -1,52 +1,72 @@
 {
-  "title": "Un seul dépôt derrière tout le site CV",
+  "title": "Le site où tu es peut-être en ce moment",
   "lines": [
     {
       "speaker": "A",
-      "text": "Voici un site qui contient un CV en deux langues, une version PDF, un CV lisible par les machines et un blog. Et tout sort d'un seul dépôt."
+      "text": "Il y a de bonnes chances que tu nous écoutes sur le site dont on va parler."
     },
     {
       "speaker": "B",
-      "text": "Ça doit être compliqué à garder synchronisé."
+      "text": "Allô de l'intérieur !"
     },
     {
       "speaker": "A",
-      "text": "C'est justement le but du projet. Les pages du CV sont du HTML statique. Les PDF sont écrits en LaTeX. Le CV existe aussi en données structurées, et il y a un blog Hugo par-dessus."
+      "text": "Le dépôt s'appelle CV, tout simplement. Il contient le CV d'Antoine et un blogue, avec une page pour chacun de ses projets publics."
     },
     {
       "speaker": "B",
-      "text": "Et comment tout ça est publié ?"
+      "text": "Un dépôt complet pour un CV, c'est pas un peu gros ?"
     },
     {
       "speaker": "A",
-      "text": "Un script local compile et valide le CV et le blog, puis les publie ensemble depuis le dossier docs de la branche main. Une commande, un résultat."
+      "text": "Pense à ceux qui le lisent. Un recruteur veut un PDF, un téléphone veut une page web, un programme veut des données. Et tout ça en français et en anglais."
     },
     {
       "speaker": "B",
-      "text": "Pourquoi du statique ?"
+      "text": "Ça fait beaucoup de copies à garder à jour."
     },
     {
       "speaker": "A",
-      "text": "Le projet se présente comme un portfolio bilingue, performant et accessible, sans coût d'exécution. Rien ne tourne sur un serveur quand on ouvre la page, donc elle charge vite."
+      "text": "Et des copies, ça finit par se contredire. Alors tout est au même endroit, et des scripts vérifient que les deux langues restent alignées."
     },
     {
       "speaker": "B",
-      "text": "C'est écrit dans un seul langage ?"
+      "text": "Quand il corrige quelque chose, ça se passe comment ?"
     },
     {
       "speaker": "A",
-      "text": "Non, et c'est amusant. JavaScript, HTML, Python et TeX occupent chacun une vraie part du code, surtout l'outillage de build et les pages."
+      "text": "Une seule commande, depuis son ordinateur. Elle construit le site, le vérifie et le publie. À la première erreur, tout s'arrête."
     },
     {
       "speaker": "B",
-      "text": "Et la vérification ?"
+      "text": "Elle vérifie quoi, par exemple ?"
     },
     {
       "speaker": "A",
-      "text": "Le pipeline contrôle automatiquement le tout, avec unittest de Python parmi les outils. L'article complet explique les chemins de publication."
+      "text": "Les liens vers ses projets. Un lien réservé à lui s'ouvrirait très bien sur sa machine, parce qu'il est connecté. Le script pose donc la question à GitHub sans se connecter, et il voit ce qu'un visiteur verrait."
+    },
+    {
+      "speaker": "B",
+      "text": "J'aurais fait l'erreur, c'est certain."
+    },
+    {
+      "speaker": "A",
+      "text": "Il fait aussi le ménage. Une page renommée laisserait l'ancienne en ligne pour toujours. La construction retire donc ce qu'elle ne produit plus."
+    },
+    {
+      "speaker": "B",
+      "text": "Et le résultat, il va où ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Dans un seul dossier de fichiers tout simples, que GitHub sert aux visiteurs. Antoine n'a aucun serveur à entretenir."
+    },
+    {
+      "speaker": "B",
+      "text": "Bon, bien nous autres, on reste dans la machine."
     }
   ],
-  "audio_hash": "7385d83e486709e7",
-  "duration_seconds": 78,
-  "source_hash": "29c7d6e5d63691bd"
+  "audio_hash": "88081fd7c52d233e",
+  "duration_seconds": 99,
+  "source_hash": "08a30d9869878ff1"
 }

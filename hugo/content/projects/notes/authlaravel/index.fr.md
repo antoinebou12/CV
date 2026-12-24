@@ -1,10 +1,133 @@
 ---
-title: "AuthLaravel : Sessions, rôles et pages Inertia"
+title: "AuthLaravel : un laboratoire sur la connexion, les rôles et les sessions"
 date: 2026-10-23T12:00:00-04:00
-description: "AuthLaravel est un projet d’apprentissage du contrôle d’accès avec Laravel et des pages Vue servies par Inertia. Les routes montrent comment les…"
+lastmod: 2026-12-23
+description: "Un laboratoire Laravel et React pour un cours de sécurité : s'inscrire, se connecter avec un nombre d'essais limité et voir une page d'administration."
 translationKey: repository-note-authlaravel
 repository_note: "AuthLaravel"
+docs: true
 mermaid: true
 ---
 
-{{< repository-note >}}
+## Un laboratoire de sécurité
+
+C'est le laboratoire 5 du cours GTI619. L'énoncé, recopié dans le README, demande une application avec trois rôles (administrateur, préposé aux clients résidentiels, préposé aux clients d'affaires), des mots de passe sûrs, des sessions sûres et une protection contre les essais massifs.
+
+Pensez à un immeuble. **L'authentification** est le contrôle du badge à l'entrée. **L'autorisation** décide des pièces que ce badge ouvre. **La session** est l'autocollant de visiteur qui évite de redemander le badge à chaque porte. Le projet sert à pratiquer les trois.
+
+{{< usecases >}}
+
+## Ce qui marche et ce qui ne marche pas
+
+Le point de départ est Laravel Breeze, la trousse officielle de connexion, avec des pages React écrites en TypeScript et servies par Inertia. Le code y ajoute des rôles, une trace de chaque connexion et une limite d'essais.
+
+| Fonction | État dans le code |
+| --- | --- |
+| Inscription, connexion, déconnexion, réinitialisation et changement de mot de passe | Présent |
+| Vérification du courriel avant le tableau de bord | Présent |
+| Page d'administration qui liste les comptes | Présent |
+| Blocage après 5 échecs pour un courriel et une adresse | Présent |
+| Listes des clients résidentiels et d'affaires | Non construites ; seuls les noms de rôles existent |
+| Authentification à deux facteurs | Colonnes en base et un panneau, aucun code vérifié |
+| Règles de mot de passe (majuscules, chiffres, symboles) | Écrites, mais pas appliquées |
+| reCAPTCHA sur le formulaire d'inscription | Affiché dans la page, non vérifié par le serveur |
+
+La ligne sur les mots de passe mérite un arrêt. Les réglages sont renvoyés comme une simple liste, alors que Laravel attend ici un objet de règle et ignore le reste. Seul son minimum par défaut de 8 caractères s'applique. Un réglage de sécurité peut avoir l'air correct et ne rien faire : il faut un test qui essaie un mot de passe faible.
+
+## Se connecter
+
+{{< sequence title="Une demande de connexion" >}}
+actors: Navigateur | Requête de connexion | Laravel Auth | Base
+Navigateur -> Requête de connexion: Courriel ou nom et mot de passe
+Requête de connexion -> Requête de connexion: Trop d'essais pour ce courriel et cette IP ?
+Requête de connexion -> Base: Note essai, navigateur, système, IP
+Requête de connexion -> Laravel Auth: Vérifie le mot de passe
+Laravel Auth -> Base: Compare avec le hachage bcrypt
+Laravel Auth --> Requête de connexion: Bon ou mauvais
+Requête de connexion -> Base: Si bon : remet le compteur à zéro
+Requête de connexion --> Navigateur: Nouvel ID de session, tableau de bord
+{{< /sequence >}}
+
+Le nouvel identifiant de session compte. Sans lui, une personne qui aurait placé chez vous une session connue avant la connexion pourrait en profiter ensuite. Cette ruse s'appelle la fixation de session.
+
+## Comment c'est construit
+
+Laravel décide qui voit quoi, puis remet à React les données d'une page. Il n'y a pas d'API publique distincte entre les deux.
+
+{{< diagram "architecture" "Chaque requête passe par les routes et les intergiciels avant d'atteindre un contrôleur ou une page." >}}
+
+## Ralentir les essais répétés
+
+On peut deviner un mot de passe en en essayant beaucoup. Cette méthode s'exécute avant chaque vérification.
+
+{{< walk lang="php" file="AuthLaravel/app/Http/Requests/Auth/LoginRequest.php" url="https://github.com/antoinebou12/AuthLaravel/blob/2ec4e5d4367341fa789c0027d17ecd43ba80cf01/AuthLaravel/app/Http/Requests/Auth/LoginRequest.php#L71-L101" >}}
+public function ensureIsNotRateLimited(): void
+{
+
+    $user = User::where("email", $this->input('email'))->first();
+    if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
+        // $user = User::where("email", $this->input('email'))->orWhere("username", $this->input('username'))->first();
+        if ($user) {
+            $user->login_attempts++;
+            $user->browser = $this->getBrowser( $this->header('User-Agent') );
+            $user->os = $this->getOS( $this->header('User-Agent') );
+            $user->ip = $this->ip();
+            $user->last_login = now();
+            $user->save();
+        }
+        return;
+    }
+    if ($user) {
+        $user->login_attempts++;
+    }
+
+    event(new Lockout($this));
+
+    $seconds = RateLimiter::availableIn($this->throttleKey());
+
+    throw ValidationException::withMessages([
+        'email' => trans('auth.throttle', [
+            'seconds' => $seconds,
+            'minutes' => ceil($seconds / 60),
+        ]),
+    ]);
+}
+===
+4 | Trouve le compte par courriel, pour y laisser une trace.
+5 | Le limiteur compte les échecs par clé : le courriel saisi plus l'adresse du visiteur. Sous cinq, la demande continue.
+7-13 | Chaque essai sur un compte connu note qui a frappé : navigateur, système, adresse et heure.
+21 | Annonce un blocage, pour qu'un autre code puisse envoyer une alerte.
+23-30 | Refuse en indiquant le nombre de secondes à attendre.
+{{< /walk >}}
+
+Un détail : l'heure est enregistrée dans `last_login` même quand le mot de passe est mauvais. Cela note le dernier essai, ce qui n'est pas la même chose. La recherche se fait aussi par courriel seulement : une connexion par nom d'utilisateur ne laisse aucune trace, et tous les noms essayés depuis une adresse partagent un même compteur.
+
+## Le lancer
+
+L'application se trouve dans le sous-dossier `AuthLaravel/`. Il faut PHP 8.1 ou plus récent, Composer, Node et Docker. Les commandes suivent le README et les fichiers du projet ; je ne les ai pas exécutées pour cette page.
+
+```bash
+cd AuthLaravel
+composer install
+npm install
+cp .env.example .env
+./vendor/bin/sail up -d
+./vendor/bin/sail artisan key:generate
+./vendor/bin/sail artisan migrate --seed
+npm run dev
+```
+
+Le script de données crée un compte de démonstration par rôle, tous avec le même mot de passe faible. Gardez cela sur votre machine.
+
+## Les accès nécessaires
+
+| Il utilise | Pour | À savoir |
+| --- | --- | --- |
+| Ports 80 et 5173 | Application et Vite | Définis par le fichier Compose de Sail |
+| MariaDB et Redis | Comptes et services | Leurs ports sont aussi publiés, 3306 et 6379 |
+| Mailpit, port 8025 | Lire les courriels envoyés par l'application | Une boîte de développement, rien ne sort de la machine |
+| reCAPTCHA | Formulaire d'inscription | Un service de Google |
+
+## Avant de le réutiliser
+
+C'est un travail de cours, pas une base pour un vrai site. En plus des manques ci-dessus, il faudrait retirer le code de débogage, et la page d'administration ne devrait envoyer que les champs qu'elle montre.

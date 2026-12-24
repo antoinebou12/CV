@@ -1,52 +1,60 @@
 {
-  "title": "ipc-toolkit : la partie collision d'un simulateur",
+  "title": "Contact, frottement et sens du grain",
   "lines": [
     {
       "speaker": "A",
-      "text": "Quand deux objets se touchent dans une simulation physique, quelqu'un doit déterminer où et comment. ipc-toolkit est la bibliothèque qui répond à ça."
+      "text": "Dans un programme de physique, laissez tomber une nappe sur une table. Elle passe à travers. Personne ne lui a dit que la table était là."
     },
     {
       "speaker": "B",
-      "text": "C'est un simulateur complet ?"
+      "text": "Il faut donc une règle pour le contact."
     },
     {
       "speaker": "A",
-      "text": "Non, et c'est voulu. Elle fournit des briques géométriques pour la simulation avec contacts. Votre propre simulation garde la gestion du temps et la boucle de résolution, et appelle la bibliothèque pour les questions de collision."
+      "text": "C'est ce que fournit I P C Toolkit, une bibliothèque en C plus plus et en Python pour les gens qui écrivent des simulateurs. Elle trouve les surfaces proches et dit avec quelle force elles doivent se repousser."
     },
     {
       "speaker": "B",
-      "text": "Quel genre de questions ?"
+      "text": "Comment elle dose cette force ?"
     },
     {
       "speaker": "A",
-      "text": "Elle gère des maillages de collision, une étape large qui repère vite quelles pièces pourraient se toucher, et la détection continue, qui attrape un choc survenu entre deux images. Elle fournit aussi des énergies de contact et la friction."
+      "text": "Pensez à deux aimants qui se repoussent seulement de tout près. De loin, rien. Plus l'écart rétrécit, plus le coût grimpe, jusqu'à l'infini. Le solveur cherche le coût le plus bas, alors il ne choisira jamais de toucher."
     },
     {
       "speaker": "B",
-      "text": "Pourquoi c'est utile ?"
+      "text": "C'est la bibliothèque d'Antoine ?"
     },
     {
       "speaker": "A",
-      "text": "Le projet se décrit comme une boîte à outils de friction et de contact pour l'infographie et la simulation par éléments finis. Des frontières nettes, c'est facile à brancher dans le solveur de quelqu'un d'autre."
+      "text": "Non. Elle appartient au projet I P C Sim et à ses auteurs, avec Zachary Ferguson comme mainteneur. Antoine travaille à partir d'un fork, et cinq de ses contributions ont été fusionnées dans l'original."
     },
     {
       "speaker": "B",
-      "text": "Quel est le lien avec Antoine ?"
+      "text": "Laquelle faut-il retenir ?"
     },
     {
       "speaker": "A",
-      "text": "C'est un fork, avec le crédit du projet amont. Surtout du C plus plus, compilé avec CMake, avec une couche Python et des tests Catch2."
+      "text": "Le frottement qui dépend de la direction. Le bois ne résiste pas pareil dans le sens du grain et en travers. Son modèle donne deux coefficients à chaque contact et les combine en ellipse."
     },
     {
       "speaker": "B",
-      "text": "Une bibliothèque bien ciblée, donc."
+      "text": "Avec des chiffres ?"
     },
     {
       "speaker": "A",
-      "text": "Oui. La page complète détaille la frontière de la bibliothèque."
+      "text": "Disons zéro virgule huit dans un sens et zéro virgule quatre dans l'autre. À mi-chemin, on obtient environ zéro virgule soixante-trois. La révision a été longue, et certains commits de cette branche sont du mainteneur."
+    },
+    {
+      "speaker": "B",
+      "text": "Et le reste de la physique ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Il reste chez vous. Votre programme gère le temps, la masse et le solveur, et c'est vous qui choisissez les distances et la raideur. La page montre le coût qui monte, chiffres à l'appui."
     }
   ],
-  "audio_hash": "b8510011eedbf64f",
-  "duration_seconds": 77,
-  "source_hash": "aee2641505d89686"
+  "audio_hash": "c1600b2510dad19f",
+  "duration_seconds": 102,
+  "source_hash": "99ff97cc549250d5"
 }

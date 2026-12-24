@@ -1,67 +1,68 @@
 {
-  "title": "WearTrails: watching wear appear on the ground",
+  "title": "The floor remembers where you slid",
   "lines": [
     {
       "speaker": "A",
-      "text": "Drop a cube on a floor and push it. In real life, it would leave a scuff behind. What if a browser could draw that scuff, exactly where the cube touched, and only there?"
+      "text": "Push a box across a wooden floor, and the floor keeps a record. A mark where it touched, darker where it pressed hard."
     },
     {
       "speaker": "B",
-      "text": "In a browser, with no special software?"
+      "text": "And a landlord with questions."
     },
     {
       "speaker": "A",
-      "text": "That's WearTrailsExperiments. It's a set of browser prototypes, published under ETSim, that turn the contact between a sliding body and the ground into persistent wear and flow maps. They explore, in JavaScript, the idea behind Antoine's master's research at ÉTS on wear in texture space."
+      "text": "In video games, that mark is often painted by hand. Antoine's experiments try to compute it from the contact itself. They run in a web browser, and they explore an idea from his master's research."
     },
     {
       "speaker": "B",
-      "text": "What's the core idea?"
+      "text": "What do I do with them?"
     },
     {
       "speaker": "A",
-      "text": "Contact patches, tangential velocity and traction get written into a texture where contact actually happened. So wear comes from the simulated contact itself, not from a mask someone painted."
+      "text": "You drop a shape on a floor. A cube, a sphere, a cone, your own model. You change the friction or the gravity, and you watch the floor wear."
     },
     {
       "speaker": "B",
-      "text": "What can I drop on the ground?"
+      "text": "How does it know which bit of floor was touched?"
     },
     {
       "speaker": "A",
-      "text": "A cube, a soft volumetric cube, a sphere, a torus puck, a cylinder puck, a cone, or your own GLB model. You choose gravity, friction, restitution, speed and force, press Start, and it runs on the Ammo.js physics engine with three.js drawing it."
+      "text": "Two extra cameras, one looking from above and one from below. If a pixel shows up in both views, that's contact."
     },
     {
       "speaker": "B",
-      "text": "And how do you see the wear?"
+      "text": "Oh, that's simple."
     },
     {
       "speaker": "A",
-      "text": "The page shows eight small picture-in-picture views at once. Contact masks, tangential velocity, instant traction, accumulated sliding distance, local wear, and more. The wear accumulates on the ground as traction times velocity, and it keeps a sliding direction that is smoothed over time."
+      "text": "The wear rule is simple as well. More pressure, more friction, more distance, more wear. And every pixel remembers the direction of the last slide. Keep going the same way, and the mark grows faster, up to three times."
     },
     {
       "speaker": "B",
-      "text": "Does it just make a gray smudge?"
+      "text": "So a habit digs a groove."
     },
     {
       "speaker": "A",
-      "text": "No, it can drive the look of the ground too. A GLB ground with material variants gets blended according to the wear map, with textures rotating along the flow direction. And you can export the wear maps and stamps as PNG."
+      "text": "And a new direction wipes the habit. Be careful, though: that part is a visual choice, not a measured law. These are research prototypes, and they aren't calibrated on real samples."
     },
     {
       "speaker": "B",
-      "text": "Is that all in one app?"
+      "text": "Who are they for?"
     },
     {
       "speaker": "A",
-      "text": "There's the modular application, plus nine standalone experiment pages. Contact masks, dynamic paint with UV trails, slip vector fields, multi-layer paint, directional and hardness-based wear, and blending with flow fields."
+      "text": "Graphics researchers, and curious developers who'd like to try the idea without building a whole simulator."
     },
     {
       "speaker": "B",
-      "text": "And it needs nothing native?"
+      "text": "Anything I'll get wrong the first time?"
     },
     {
       "speaker": "A",
-      "text": "Just a local web server, since the pages use ES modules, and an internet connection for the libraries. That's the point: graphics researchers can try the ideas without building a native simulator. The written page lists every module and each of the eight views."
+      "text": "The friction slider. It starts at zero, and with no friction there's no wear. The page tells you where to begin."
     }
   ],
-  "audio_hash": "b1cad11da2737e0c",
-  "duration_seconds": 139
+  "audio_hash": "9ce3af480f1a2162",
+  "duration_seconds": 92,
+  "source_hash": "74ede1daa9b6eaba"
 }

@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 3de931a929f5d672
+
+00:00:00.500 --> 00:00:02.784
+Une fiche de recette pour un agent qui dessine
+
+00:00:04.054 --> 00:00:10.363
+Demandez un diagramme à un agent, et il peut inventer un type qui n'existe pas, ou tasser quarante boîtes dans une image.
+
+00:00:10.683 --> 00:00:15.182
+Cette compétence est un dossier de consignes qu'il lit d'abord, comme une recette avant de cuisiner.
+
+00:00:16.452 --> 00:00:20.270
+L'agent lit les consignes, choisit le bon type de diagramme et le garde petit.
+
+00:00:20.590 --> 00:00:26.118
+Il demande ensuite au serveur uml-mcp de dessiner, ou fabrique un lien lui-même s'il n'y a pas de serveur.
+
+00:00:27.388 --> 00:00:30.836
+Demandez une séquence de connexion, et recevez une image à montrer.
+
+00:00:31.156 --> 00:00:35.319
+Les règles visent 25 ou 30 boîtes, avec une étiquette sur chaque branche.
+
+00:00:35.639 --> 00:00:38.753
+Un court script transforme le texte en un lien qui le dessine.
+
+00:00:40.023 --> 00:00:45.611
+Le serveur dessine, la compétence explique comment travailler. Aucun des deux n'essuie le tableau.

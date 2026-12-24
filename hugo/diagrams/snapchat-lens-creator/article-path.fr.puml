@@ -1,0 +1,13 @@
+start
+:Une idée qui tient sur un visage;
+if (Effet animé ?) then (oui)
+  :Script : découper la vidéo en images\net rendre le vert transparent;
+endif
+:Lens Studio : attacher le dessin\nau visage suivi;
+:L'envoyer à la révision de Snapchat;
+if (Acceptée ?) then (oui)
+  :Publiée, et les gens y jouent;
+else (non)
+  :Un exercice pour la suivante;
+endif
+stop

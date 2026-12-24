@@ -1,0 +1,19 @@
+left to right direction
+actor "Household" as you
+rectangle "One host, docker compose" {
+  component "Request pages\nOmbi, Jellyseerr" as ask
+  component "Library managers\nSonarr, Radarr, Lidarr..." as arr
+  component "Indexers and\ndownload clients" as dl
+  component "Players\nPlex, Jellyfin" as play
+  component "Tools\nNetdata, FileBrowser..." as tools
+  folder "ROOT folder on disk" as root
+}
+you --> ask
+you --> play
+you --> tools
+ask --> arr
+arr --> dl
+dl --> root
+arr --> root
+play --> root
+tools --> root

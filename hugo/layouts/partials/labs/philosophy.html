@@ -1,0 +1,23 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo" data-lab="philosophy" hidden>
+  <section aria-labelledby="lab-plot">
+    <h2 id="lab-plot">{{ if $fr }}À combien de clics de Philosophie ?{{ else }}How many clicks from Philosophy?{{ end }}</h2>
+    <div class="demo-row"><div class="demo-choice" data-wiki role="group" aria-label="{{ if $fr }}Édition de Wikipédia{{ else }}Wikipedia edition{{ end }}"></div><div class="demo-choice" data-groups role="group" aria-label="{{ if $fr }}Groupe d’articles{{ else }}Group of articles{{ end }}"></div></div>
+    <div class="demo-plot" data-plot></div>
+    <p class="demo-say" data-say role="status"></p>
+    <details class="proj-more"><summary>{{ if $fr }}Voir les chiffres{{ else }}See the numbers{{ end }}</summary><div class="demo-scroll"><table><thead><tr><th scope="col">Article</th><th scope="col">{{ if $fr }}Groupe{{ else }}Group{{ end }}</th><th scope="col">{{ if $fr }}Clics{{ else }}Clicks{{ end }}</th></tr></thead><tbody data-table></tbody></table></div></details>
+  </section>
+  <section class="proj-section" aria-labelledby="lab-shuffle">
+    <h2 id="lab-shuffle">{{ if $fr }}Vraie différence, ou hasard ?{{ else }}Real difference, or luck?{{ end }}</h2>
+    <p>{{ if $fr }}Gardez les mêmes nombres de clics, mais redistribuez au hasard les étiquettes « violent » et « pacifique ». Si le hasard produit souvent un écart aussi grand, l’écart de l’article ne prouve rien.{{ else }}Keep the same click counts, but hand out the labels “violent” and “peaceful” at random. If luck often produces a gap this big, the paper's gap proves nothing.{{ end }}</p>
+    <p class="demo-row"><button type="button" data-once>{{ if $fr }}Mélanger une fois{{ else }}Shuffle once{{ end }}</button><button type="button" data-many>{{ if $fr }}Mélanger 1 000 fois{{ else }}Shuffle 1,000 times{{ end }}</button></p>
+    <div class="demo-plot" data-hist></div>
+    <p class="demo-say" data-verdict role="status"></p>
+  </section>
+  <section class="proj-section" aria-labelledby="lab-game">
+    <h2 id="lab-game">{{ if $fr }}Lequel est le plus proche ?{{ else }}Which one is closer?{{ end }}</h2>
+    <p>{{ if $fr }}Choisissez l’article qui atteint Philosophie en moins de clics sur Wikipédia en anglais.{{ else }}Pick the article that reaches Philosophy in fewer clicks on English Wikipedia.{{ end }}</p>
+    <div class="demo-game" data-game></div>
+    <p class="demo-say" data-score role="status"></p>
+  </section>
+</div>

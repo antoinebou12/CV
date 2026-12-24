@@ -1,0 +1,33 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+image: images/similar-to-the-matrix.png
+en:
+  tagline: Find films close to one you liked
+  goal:
+    - The credits roll, you loved it, and now you want another film in the same vein.
+    - These notebooks from the AlgoÉTS club turn 631 films into lists of numbers, so similar ones end up close.
+  parts: [Film catalog, Language model, Vector database, Closest films]
+  how:
+    - Each film in the catalog becomes a short text with its summary and its cast, and a language model turns that text into a vector.
+    - A vector database keeps them all, and hands back the closest films when you give it a title.
+  uses:
+    - { label: Start from a title, say: "Type The Matrix, even a bit wrong, and its two sequels come out first." }
+    - { label: Mix your tastes, say: "Rate several films, and the search leans toward your favorites." }
+    - { label: Compare methods, say: "Put keyword search and a graph of shared actors beside the vectors." }
+  close: Right after the sequels, the computer suggests The Mummy. You be the judge.
+  image_alt: Bar chart of the nine films closest to The Matrix, with the two sequels first
+fr:
+  tagline: Trouver des films proches de vos préférés
+  goal:
+    - Le générique défile, vous avez adoré, et vous en voulez un autre du même genre.
+    - Ces carnets du club AlgoÉTS transforment 631 films en listes de nombres, et les films semblables se retrouvent voisins.
+  parts: [Catalogue de films, Modèle de langue, Base de vecteurs, Films voisins]
+  how:
+    - Chaque film du catalogue devient un court texte avec son résumé et ses acteurs, et un modèle de langue en fait un vecteur.
+    - Une base de vecteurs les garde tous, et ressort les films voisins quand vous lui donnez un titre.
+  uses:
+    - { label: Partir d'un titre, say: "Tapez The Matrix, même un peu de travers, et ses deux suites arrivent en premier." }
+    - { label: Mélanger vos goûts, say: "Notez plusieurs films, et la recherche penche vers ceux que vous avez préférés." }
+    - { label: Comparer les méthodes, say: "Mettez les mots-clés et un graphe d'acteurs communs à côté des vecteurs." }
+  close: Juste après les suites, l'ordinateur propose The Mummy. À vous de juger.
+  image_alt: Diagramme à barres des neuf films les plus proches de The Matrix, avec les deux suites en tête

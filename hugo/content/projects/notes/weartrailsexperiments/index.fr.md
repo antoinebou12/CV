@@ -1,80 +1,176 @@
 ---
-title: "WearTrailsExperiments : des traces d’usure pilotées par le contact, dans le navigateur"
+title: "WearTrailsExperiments : des traces d'usure nées du contact, dans le navigateur"
 date: 2026-11-05T12:00:00-05:00
-description: "Expériences three.js et Ammo.js qui transforment contact, traction et glissement de corps rigides en cartes d’usure, de distance glissée et de flux."
+lastmod: 2026-12-23
+description: "Expériences web avec three.js et Ammo.js : des objets tombent sur un sol, et contact, frottement et glissement deviennent des cartes d'usure et de direction."
 translationKey: repository-note-weartrailsexperiments
 repository_note: "WearTrailsExperiments"
+docs: true
+mermaid: true
 ---
 
-# WearTrailsExperiments
+## Une trace seulement là où il y a eu contact
 
-<div class="repo-status-row"><span class="repo-badge kind">Expériences web</span></div>
+Poussez une boîte sur un plancher de bois. Elle laisse une marque là où elle a touché, plus foncée où elle a appuyé fort et glissé loin. Les jeux peignent souvent cette marque à la main. Ces prototypes essaient de la calculer à partir du contact.
 
-<div class="repo-tech-badges"><span class="tag tool">JavaScript</span><span class="tag tool">three.js</span><span class="tag tool">Ammo.js</span><span class="tag tool">WebGL</span><span class="tag tool">glTF / GLB</span></div>
+Ils explorent en JavaScript une idée de ma recherche de maîtrise : écrire l'information de contact dans une texture, l'image posée sur une surface, seulement là où le contact se produit. Le dépôt s'adresse aux chercheurs en infographie et aux développeurs curieux qui veulent essayer sans construire un simulateur natif. On ouvre une page, on lâche une forme, et le sol s'en souvient.
 
-WearTrailsExperiments regroupe des prototypes web qui transforment le contact entre un corps qui glisse et le sol en cartes persistantes d’usure et de flux. Ils explorent en JavaScript l’idée de la [recherche de maîtrise à l’ÉTS sur l’usure dans l’espace texture]({{< ref "/posts/thesis-wear-texture-space/index.fr.md" >}}) : zones de contact, vitesse tangentielle et traction écrites dans une texture, là où le contact a réellement eu lieu. Le dépôt est publié sous [ETSim](https://github.com/ETSim) pour les chercheurs en rendu qui veulent essayer ces idées sans construire de simulateur natif.
+Il fait partie d'un ensemble de quatre dépôts sur les surfaces qui s'usent sous des objets glissants. [WearMachine]({{< ref "/projects/notes/wearmachine/index.fr.md" >}}) use de vrais échantillons, [WearSurfacesDatasets]({{< ref "/projects/notes/wearsurfacesdatasets/index.fr.md" >}}) conserve leurs numérisations, et [WearBlender]({{< ref "/projects/notes/wearblender/index.fr.md" >}}) imite l'aspect à la main. Rien ici n'est étalonné sur ces numérisations.
 
-## Aperçu {#overview}
+## Ce qu'on peut essayer
 
-Le dépôt a deux parties.
+- Lâcher un cube, un cube mou, une sphère, un palet en anneau, un palet cylindrique, un cône ou votre propre modèle GLB.
+- Régler la gravité, le frottement, la restitution (le rebond), la vitesse et la force.
+- Choisir comment encadrer la zone de contact : une boîte alignée sur les axes, une boîte tournée selon la zone par analyse en composantes principales, le plus petit rectangle trouvé par pieds à coulisse tournants, un KDOP-8 à huit côtés ou une méthode hybride.
+- Suivre huit vignettes : les masques du dessus, du dessous et du recouvrement, la vitesse tangentielle, la traction, la distance glissée cumulée et locale, et l'usure locale.
+- Charger un sol à variantes de matériaux et laisser l'usure passer de l'une à l'autre.
+- Exporter les tampons et les cartes d'usure en PNG.
 
-**`docs/`, l’application modulaire.** `docs/index.html` charge three.js 0.158 et Ammo.js depuis un CDN et lance `js/main-clean-complete.js`. Un corps (cube, cube mou volumique, sphère, palet torique, palet cylindrique, cône ou GLB personnalisé) tombe sur un plan avec gravité, frottement, restitution, vitesse et force réglables. À chaque image :
+## Une image de la simulation
 
-- `js/contacts.js` échantillonne les points de contact et leur centre ;
-- `js/bounding-box/` ajuste la zone de contact par AABB, OBB par ACP, OMBB par calipers tournants, KDOP-8 ou une méthode hybride ;
-- `js/pip/` affiche huit vignettes : masques du dessus, du dessous et d’intersection, vitesse tangentielle, traction instantanée (τ = μ σ<sub>n</sub>), distance de glissement cumulée, distance de glissement locale avec vecteurs de direction, et usure locale ;
-- `js/managers/flow-accumulation-manager.js` cumule l’usure au sol sous la forme K × traction × vitesse, garde une direction de glissement lissée dans le temps et encode le tout en HSVA ou RGBA ;
-- `js/managers/ground-variant-manager.js` charge un sol GLB à variantes de matériaux et les mélange selon la carte d’usure, en faisant pivoter les textures dans le sens du flux ;
-- `js/shaders/wear-map-shader.js` colore la carte de distance glissée, avec une échelle logarithmique en option.
+{{< sequence title="D'un objet qui tombe à une marque au sol" >}}
+actors: Physique | Contacts | Vignettes | Carte d'usure
+Physique -> Contacts: L'objet touche le sol
+Contacts -> Contacts: Rassemble les points de contact
+Contacts -> Contacts: Ajuste une boîte autour
+Contacts -> Vignettes: Rend la zone vue de dessus et de dessous
+Vignettes -> Carte d'usure: Pixels présents dans les deux vues
+Carte d'usure -> Carte d'usure: Ajoute l'usure selon frottement et glissement
+Carte d'usure -> Carte d'usure: Met à jour la direction de glissement
+Carte d'usure -> Carte d'usure: Repeint la texture du sol
+{{< /sequence >}}
 
-**`experiments/`, des prototypes en un seul fichier.** Neuf pages HTML autonomes, nommées d’après leur contenu : masques de contact, dynamic paint avec traces UV et enveloppes OBB, champs vectoriels de glissement, peinture multicouche avec prise en charge des GLB, simulations d’usure directionnelle et selon la dureté, et mélange GLB/champ de flux. `docs/glb_khr_variants_blend.html` est un test plus court de mélange de variantes de matériaux glTF avec une carte en niveaux de gris.
+Une vignette « incrustée » est une deuxième caméra dessinée dans un coin. Ici, elles font un vrai travail : un pixel compte comme contact s'il apparaît à la fois vu de dessus et vu de dessous.
 
-## Démarrage {#installation}
+{{< diagram "architecture" "La carte d'usure est calculée dans des tableaux JavaScript puis peinte sur un canevas de 2048 par 2048 au-dessus du sol." >}}
 
-Les pages utilisent des modules ES et ont donc besoin d’un serveur web local. D’après le README de `docs/` :
+## La règle d'usure
+
+L'idée est ancienne et simple : l'usure augmente avec la force d'appui, le frottement et la distance de glissement.
+
+{{< walk lang="javascript" file="docs/js/main-clean-complete.js" url="https://github.com/ETSim/WearTrailsExperiments/blob/065ad38507733d951f35359059dd7d33c809c5b6/docs/js/main-clean-complete.js#L674-L693" >}}
+// Get friction coefficient from physics simulation
+const mu = window.bodyManager ? window.bodyManager.friction : 0.5;
+
+// No wear if no friction
+if (mu <= 0) {
+  continue;
+}
+
+// Calculate tangential traction (shear stress): τ = μ × σ_n
+const tangential_traction = mu * pressure;
+
+// Calculate energy dissipation (power per unit area)
+const energyDissipation = tangential_traction * velMag;
+
+// Sliding distance = velocity × time
+const slidingDistance = velMag * dt;
+
+// Base wear rate = K × traction × sliding distance
+// Wear ∝ Force × Distance = (μ × σ_n) × (v × δt)
+const wearRate = this.K * tangential_traction * slidingDistance;
+===
+1-2 | Lit le frottement réglé avec le curseur.
+4-7 | Sans frottement, ce pixel n'enregistre rien. Le curseur commence à zéro.
+9-10 | La traction est le frottement multiplié par la pression : la traînée latérale sur chaque parcelle.
+12-13 | Puissance perdue par frottement. La suite n'utilise pas cette valeur.
+15-16 | La vitesse multipliée par le temps depuis le dernier tampon donne la distance glissée.
+18-20 | La nouvelle usure : une constante `K`, la traînée et la distance.
+{{< /walk >}}
+
+La pression est ici une estimation. Le code prend la masse multipliée par la gravité, ajoute un surplus quand l'objet tombe, puis divise par l'aire de contact. Il ne demande pas au moteur physique les vraies forces de contact.
+
+## Des rayures qui gardent le même sens
+
+Une deuxième règle fait qu'un glissement répété dans une direction use plus vite qu'un frottement au hasard.
+
+{{< walk lang="javascript" file="docs/js/main-clean-complete.js" url="https://github.com/ETSim/WearTrailsExperiments/blob/065ad38507733d951f35359059dd7d33c809c5b6/docs/js/main-clean-complete.js#L715-L746" >}}
+// Get stored direction
+const storedDirX = this.flowDirX[canvasIdx];
+const storedDirZ = this.flowDirZ[canvasIdx];
+const storedMag = Math.sqrt(storedDirX * storedDirX + storedDirZ * storedDirZ);
+
+let directionMultiplier = 1.0;
+
+// Calculate cosine similarity if we have an existing direction
+if (storedMag > 0.01) {
+  const storedDirX_norm = storedDirX / storedMag;
+  const storedDirZ_norm = storedDirZ / storedMag;
+
+  // Cosine similarity: dot product of normalized vectors
+  const cosineSimilarity = normDirX * storedDirX_norm + normDirZ * storedDirZ_norm;
+
+  if (cosineSimilarity >= this.cosineSimilarityThreshold) {
+    // Consistent direction → reinforce wear (1.0 to 3.0x multiplier)
+    directionMultiplier = 1.0 + this.directionSaturation[canvasIdx] * 2.0;
+
+    // Increase saturation for next time
+    this.directionSaturation[canvasIdx] = Math.min(1.0,
+      this.directionSaturation[canvasIdx] + this.saturationGrowthRate
+    );
+  } else {
+    // Direction changed → reset saturation
+    this.directionSaturation[canvasIdx] = this.minSaturation;
+  }
+}
+
+// Apply direction multiplier and bilinear weight to wear
+const finalWearRate = wearRate * directionMultiplier * weight;
+this.wearAccumulation[canvasIdx] += finalWearRate;
+===
+1-4 | Chaque pixel du sol retient dans quel sens on a glissé dessus la dernière fois.
+9-11 | Ramène cette mémoire à une longueur de un.
+14 | Compare l'ancienne et la nouvelle direction. 1 signifie le même sens, 0 un angle droit.
+16-23 | Assez proche (0,7 ou plus) : l'usure est multipliée, jusqu'à 3 fois, et l'« habitude » grandit d'un petit cran.
+24-26 | Une nouvelle direction efface l'habitude.
+30-32 | Ajoute le résultat, partagé entre pixels voisins selon `weight`.
+{{< /walk >}}
+
+Ce multiplicateur est un choix visuel du code, pas une loi mesurée de la tribologie, l'étude du frottement et de l'usure.
+
+## Lancer le projet
+
+Les pages utilisent des modules ES : un navigateur ne les charge pas directement depuis le disque. Ces commandes viennent du README de `docs/` ; je ne les ai pas relancées pour cette page.
 
 ```bash
 cd docs
 python -m http.server 8000
-# ouvrir http://localhost:8000
+# open http://localhost:8000
 ```
 
-Cliquer sur **Start**, régler les contrôles du panneau de gauche et observer les vignettes. **Pause**, **Step Frame** et **Apply Angular Impulse** aident à suivre un contact, et **Export Wear Map** ou **Save Stamps** enregistrent les cartes du sol en PNG. Les pages de `experiments/` s’ouvrent de la même façon. Une connexion Internet est nécessaire pour les bibliothèques chargées par CDN.
+Cliquez sur **Start**, puis montez le curseur de **friction** au-dessus de zéro, sinon aucune usure n'apparaît. **Pause**, **Step Frame** et **Apply Angular Impulse** aident à suivre un contact. **Export Wear Map** et **Save Stamps** enregistrent des PNG.
 
-## Guide du dépôt {#reader-guide}
+## Ce qu'il faut et où ça tourne
 
-- `docs/index.html` : page principale avec son panneau de contrôle.
-- `docs/js/main-clean-complete.js` : module d’entrée. `docs/js/main.js` est un autre module d’entrée que `index.html` ne charge pas.
-- `docs/js/bodies/` crée les corps physiques, `docs/js/body-manager.js` gère leur cycle de vie.
-- `docs/js/bounding-box/` : algorithmes d’ajustement de la zone de contact.
-- `docs/js/pip/` : les huit rendus en vignette.
-- `docs/js/managers/` : gestionnaires de scène, de physique, de sol, de tamponnage, de champ et flux, d’accumulation d’usure et de variantes GLB.
-- `docs/js/shaders/wear-map-shader.js` : shader GLSL de la carte d’usure.
-- `experiments/` : les prototypes HTML autonomes.
+| Il faut | Pourquoi |
+| --- | --- |
+| Un navigateur avec WebGL | Dessine la scène et les vignettes |
+| Un serveur web local | Les modules ES |
+| Un accès Internet | three.js et Ammo.js viennent du CDN jsDelivr |
+| Un peu de mémoire | Plusieurs tableaux et canevas de 2048 par 2048 |
 
-## Fonctionnalités {#features}
+Aucun compte, aucun code serveur, aucune étape de construction. Pour essayer un autre sol, chargez votre propre fichier GLB dans la page.
 
-- Corps rigides et mous sur la physique Ammo.js, y compris des modèles GLB personnalisés.
-- Cinq méthodes d’ajustement de la zone de contact, avec alignement de l’OBB sur la vitesse.
-- Vues en direct des masques de contact, de la vitesse tangentielle, de la traction, de la distance glissée et de l’usure.
-- Usure cumulée au sol de façon persistante, effacée seulement sur demande, avec une direction de glissement lissée dans le temps.
-- Mélange de variantes de matériaux GLB piloté par l’usure cumulée.
-- Export PNG des tampons et des cartes d’usure et de flux.
+## S'y retrouver dans le code
+
+- `docs/index.html` : l'application et son panneau de réglages.
+- `docs/js/main-clean-complete.js` : le fichier d'entrée. Il contient aussi les classes d'usure que la page utilise réellement.
+- `docs/js/bodies/`, `bounding-box/` et `pip/` : les formes, l'ajustement des boîtes et les vignettes.
+- Certains fichiers de `docs/js/managers/`, comme `flow-accumulation-manager.js`, contiennent une version antérieure des mêmes idées. La page ne les charge pas.
+- `experiments/` : neuf prototypes en un seul fichier (masques de contact, traces peintes, champs de glissement, peinture en couches, simulations d'usure).
 
 ## Limites {#limits}
 
-- Ce sont des prototypes de recherche : le modèle d’usure est une heuristique visuelle dans des tampons de canevas, pas un modèle tribologique calibré.
-- `docs/README.md` décrit une ancienne organisation (`stamp/`, `field-flow/`, six vignettes) qui ne correspond plus aux fichiers, et le README principal tient en une phrase.
-- Les bibliothèques viennent de CDN, dont Ammo.js tiré d’une branche mouvante (`@HEAD` ou `@main`) dans plusieurs pages ; le comportement peut donc changer sans modification du code.
-- La plupart des expériences utilisent three.js 0.160, l’application la version 0.158.
-- Le README signale que l’angle de l’OBB peut trembler à basse vitesse et que les GLB personnalisés devraient être convexes.
-- Ni tests ni étape de build.
+- Ce sont des prototypes de recherche. Les valeurs d'usure sont une heuristique visuelle, pas un modèle étalonné.
+- Le rythme d'affichage compte : le tampon suit l'horloge du navigateur, et les rotations très rapides font sauter des mises à jour du contact.
+- `docs/README.md` décrit une ancienne organisation à six vignettes, et le README principal tient en une phrase.
+- Ammo.js est tiré d'une branche mouvante (`@HEAD` ou `@main`) dans plusieurs pages : le comportement peut changer sans aucun commit.
+- L'application utilise three.js 0.158, la plupart des expériences 0.160.
+- Aucun test.
 
 ## Sources {#sources}
 
-- [Dépôt GitHub](https://github.com/ETSim/WearTrailsExperiments)
 - [README](https://github.com/ETSim/WearTrailsExperiments/blob/main/README.md)
 - [`docs/README.md`](https://github.com/ETSim/WearTrailsExperiments/blob/main/docs/README.md)
 - [`docs/js/main-clean-complete.js`](https://github.com/ETSim/WearTrailsExperiments/blob/main/docs/js/main-clean-complete.js)
-- [`docs/js/managers/flow-accumulation-manager.js`](https://github.com/ETSim/WearTrailsExperiments/blob/main/docs/js/managers/flow-accumulation-manager.js)
 - [`docs/js/managers/ground-variant-manager.js`](https://github.com/ETSim/WearTrailsExperiments/blob/main/docs/js/managers/ground-variant-manager.js)

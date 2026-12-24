@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 8cd19dfbe53c0e33
+
+00:00:00.500 --> 00:00:02.519
+Apprendre à imiter l'usure dans Blender
+
+00:00:03.789 --> 00:00:10.284
+Regardez de près un objet de jeu vidéo : les coins sont écaillés, le métal est rayé, et il n'est jamais sorti d'un ordinateur.
+
+00:00:10.604 --> 00:00:15.231
+Cette série de scènes Blender montre comment on imite ce genre d'usure, un truc par fichier.
+
+00:00:16.501 --> 00:00:20.545
+Ouvrez une scène et vous trouvez un objet simple, avec le graphe de nœuds qui le vieillit.
+
+00:00:20.865 --> 00:00:26.170
+Le graphe fabrique un masque qui dit où va l'usure, et le matériau s'en sert pour mélanger le propre et l'abîmé.
+
+00:00:27.440 --> 00:00:31.492
+Déplacez une rampe de couleur et voyez les arêtes usées s'élargir ou rétrécir.
+
+00:00:31.812 --> 00:00:35.133
+Mettez l'usure où vous voulez au pinceau, et le matériau suit vos traits.
+
+00:00:35.453 --> 00:00:38.097
+Copiez les nœuds dans votre propre matériau et partez de là.
+
+00:00:39.367 --> 00:00:44.846
+Rien de tout ça n'est de la vraie physique. C'est une illusion bien faite, et on vous montre le truc.

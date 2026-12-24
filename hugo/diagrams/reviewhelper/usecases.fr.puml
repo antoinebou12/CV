@@ -1,0 +1,20 @@
+left to right direction
+actor "Personne qui révise" as r
+actor "Agent de clavardage" as a
+actor "Hébergeur Git" as p
+rectangle "Review Helper" {
+  usecase "Ouvrir une demande de\ntirage par son URL" as u1
+  usecase "Voir le changement\nen graphe" as u2
+  usecase "Lire un diff et\nses commentaires" as u3
+  usecase "Marquer les fichiers\nrévisés" as u4
+  usecase "Regrouper les fichiers\npar fonctionnalité" as u5
+  usecase "Lire une section\nà la fois" as u6
+}
+r --> u1
+r --> u2
+r --> u3
+r --> u4
+a --> u1
+a --> u5
+a --> u6
+u1 --> p

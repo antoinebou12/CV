@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 1cbad1838e673b2a
+
+00:00:00.500 --> 00:00:01.998
+Couper là où personne ne parle
+
+00:00:03.268 --> 00:00:08.754
+Les services de transcription aiment les extraits courts, mais en coupant aux trente secondes, on tranche des mots en deux.
+
+00:00:09.074 --> 00:00:12.495
+Cette petite expérience en Python cherche plutôt les pauses, et coupe là.
+
+00:00:13.765 --> 00:00:18.898
+Elle mesure le volume moyen de l'enregistrement, et considère comme du silence tout ce qui est bien en dessous.
+
+00:00:19.218 --> 00:00:24.401
+Chaque extrait doit partir vers un service de reconnaissance, et les réponses sont réunies en un seul texte.
+
+00:00:25.671 --> 00:00:29.108
+Transformez un long fichier en extraits qui commencent et finissent sur une pause.
+
+00:00:29.428 --> 00:00:33.285
+Voyez comment les décibels aident un programme à distinguer une voix d'une pièce calme.
+
+00:00:33.605 --> 00:00:36.573
+Prenez le découpage comme base pour un outil de transcription.
+
+00:00:37.843 --> 00:00:44.588
+Le découpage est la partie réussie. Le lien avec le service de reconnaissance reste à réparer, et la page dit où.

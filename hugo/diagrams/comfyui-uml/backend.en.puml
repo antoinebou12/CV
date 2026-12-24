@@ -1,0 +1,15 @@
+start
+:Code from the widget or the wire;
+:Keep only the fenced block;
+if (Backend is local?) then (yes)
+  if (Graphviz or Mermaid,\nand tools installed?) then (yes)
+    :Draw on your machine;
+  else (no)
+    :Send to Kroki;
+  endif
+else (no)
+  :Send to Kroki;
+endif
+:Save under output/uml;
+:Turn the bytes into a ComfyUI image;
+stop

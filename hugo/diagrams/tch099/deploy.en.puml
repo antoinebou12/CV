@@ -1,0 +1,12 @@
+left to right direction
+rectangle "Push to main" as G
+rectangle "Build job\nzip without MyMobileApp" as B
+rectangle "Deploy job" as DJ
+cloud "Azure Web App\nnginx + PHP 8.2" as AZ
+rectangle "Pages workflow" as PW
+cloud "GitHub Pages\ndocs/" as GP
+G --> B
+B --> DJ
+DJ --> AZ
+G --> PW
+PW --> GP

@@ -1,0 +1,14 @@
+left to right direction
+component "Votre stratégie\n(sous-classe)" as me
+component "BackTest\nbacktest.py" as bt
+component "Clients des\nplateformes" as cl
+cloud "API des plateformes" as api
+database "Cache CSV\ndes bougies" as db
+component "Plafond et\nstatistiques" as st
+file "Résultats\nCSV et JSON" as out
+me --> bt : 3 méthodes
+bt --> cl
+cl --> api
+bt --> db
+bt --> st
+st --> out

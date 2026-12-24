@@ -36,27 +36,22 @@ its host added to the CSP in `hugo/static/_headers`, `vercel.json` and
 
 ## Tier 1: what the site already has
 
-Reference: `docs/development/ui-library.md`.
+Reference: `DESIGN.md`.
 
 | Task | Use | Where |
 | --- | --- | --- |
-| Button, link styled as a button | `.ui-btn`, `.ui-btn--primary`, `.ui-btn--quiet` | `hugo/assets/ui.css` |
-| Small label, status, count | `.ui-chip`, `.ui-chip--accent` | `hugo/assets/ui.css` |
-| Row of headline numbers | `dl.ui-stats` with `data-count` | `ui.css`, `ui.js` |
-| Flat bordered surface | `.ui-panel` | `hugo/assets/ui.css` |
-| Home page hero | `partials/home-hero.html` | `hugo/layouts/partials/` |
-| Section intro (eyebrow, h1, lede) | `.journal-intro`, `.journal-eyebrow` | `hugo/assets/editorial.css` |
-| Post or project card | `partials/post-list-item.html` | `hugo/layouts/partials/` |
-| Featured repositories | `partials/home-featured-projects.html` | `hugo/layouts/partials/` |
+| Main button of a project page | `.proj-btn` | `hugo/assets/project.css` |
+| List with search and groups | `[data-catalog]` | `catalog.css`, `catalog.js` |
+| Link to a web demo | `demos` shortcode | see `docs/development/blog-embeds.md` |
+| Shader in a page | `shader` shortcode | see `docs/development/blog-embeds.md` |
+| Table of contents | `article-toc.js` | `hugo/assets/` |
+| CV page | the `cv-hero` skill | `css/cv-page.css` |
 | Audio episode player | `partials/podcast-player.html` | see `docs/development/podcasts.md` |
-| Running web demo in a page | `demos` shortcode | see `docs/development/blog-embeds.md` |
 | 3D model | `modelviewer` shortcode (model-viewer) | see `docs/development/blog-embeds.md` |
 | Diagram | Mermaid fence, `partials/mermaid.html` | Hugo |
 | Sortable or wide table | `dynamic-tables.js` | `hugo/assets/` |
 | Scroll reveal | `data-reveal`, `data-reveal-group` | `hugo/assets/motion.js` |
-| Reading tools, table of contents | `reader-tools.js`, `article-toc.js` | `hugo/assets/` |
 | Colour, spacing, radius, easing | tokens from `design/tokens.json` | `scripts/build/sync_design_tokens.py` |
-| CV hero and date badges | the `cv-hero` skill | `css/cv-editorial.css` |
 
 ## Tier 2: specialists that work without React
 
@@ -65,12 +60,10 @@ Reference: `docs/development/ui-library.md`.
 | Dialog, drawer, popover, menu | native `<dialog>`, `popover` attribute, `<details>` | The browser handles focus and Escape. No library. |
 | Toast or notification | a `role="status"` region plus one CSS transition | Sonner is React only. Copy its restraint: one line, bottom corner, auto-dismiss, pause on hover. |
 | Command menu or search | the existing search page (`layouts/_default/search.html`) | cmdk is React only. Extend the search page first. |
-| Animated number | `data-count` in `ui.js` | For digit-by-digit rolls, NumberFlow ships a vanilla web component (`number-flow`). |
 | Animation with springs or exits | CSS transitions first, then [Motion](https://motion.dev) vanilla `animate()` | A hover or fade never needs a library. |
 | Syntax highlighting | the bundled highlight.js | Shiki only if a build step is added. |
 | Charts | inline SVG written by the build script | No chart runtime on a static page. |
 | 3D globe | [Cobe](https://cobe.vercel.app) | Vanilla, about 5 kB. |
-| Particles background | the bundled `particles.min.js` | Already skipped under reduced motion. |
 | Social preview images | [Satori](https://github.com/vercel/satori) in a build script | Never at runtime. |
 
 For a React project elsewhere, use Emil's original list: Base UI, cmdk, Sonner,

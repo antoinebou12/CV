@@ -1,0 +1,10 @@
+start
+:sudo bash setup.sh;
+:Choisir « Installation »;
+:Cocher paquets et outils;
+:Les installer par apt ou téléchargement;
+:Créer l'usager Docker « udocker »;
+:Cocher les services voulus;
+:docker-compose up -d pour chacun;
+:Ouvrir leurs ports, activer le pare-feu;
+stop

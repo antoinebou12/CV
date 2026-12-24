@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 3e227eaad88bc801
+
+00:00:00.500 --> 00:00:02.076
+Un jeu boursier qu'on joue en Python
+
+00:00:03.346 --> 00:00:08.884
+Faire ses erreurs avec de l'argent fictif, c'est quand même mieux, et MarketWatch propose un jeu boursier pour ça.
+
+00:00:09.204 --> 00:00:12.663
+Cette bibliothèque Python a été écrite pour y jouer avec un script.
+
+00:00:13.933 --> 00:00:18.748
+Votre script appelle le client, qui charge les pages du site MarketWatch et lit les chiffres affichés.
+
+00:00:19.068 --> 00:00:23.856
+Dans l'autre sens, il a été conçu pour envoyer des ordres fictifs à votre portefeuille du jeu.
+
+00:00:25.126 --> 00:00:29.999
+Demandez le prix d'une action, la partie que la documentation donne comme fonctionnelle sans connexion.
+
+00:00:30.319 --> 00:00:33.993
+Voyez comment des pages web ordinaires deviennent des appels Python bien propres.
+
+00:00:34.313 --> 00:00:38.232
+Regardez le petit robot fourni, qui joue quand deux moyennes mobiles se croisent.
+
+00:00:39.502 --> 00:00:46.561
+Un captcha bloque maintenant la connexion, donc le côté jeu est coincé et le projet est archivé. Il aura bien servi.

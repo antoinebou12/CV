@@ -1,0 +1,14 @@
+left to right direction
+actor "Musician" as U
+rectangle "Web page\nReact" as W
+rectangle "Server\nSpring Boot" as S
+rectangle "Audiveris\nscore reading" as A
+rectangle "music21 script\nPython" as P
+database "Temporary files\nIn and Out" as F
+U --> W
+W --> S : HTTP
+S --> A : command
+S --> P : command
+S --> F
+A --> F : MusicXML
+P --> F : MIDI

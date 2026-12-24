@@ -1,0 +1,14 @@
+left to right direction
+file "Video file or link" as v
+folder "Frames\n0.png, 1.png..." as f
+component "Chroma key" as k
+folder "Transparent frames" as a
+file "GIF" as g
+file "MOV with alpha" as m
+component "Lens Studio" as lens
+v --> f
+f --> k
+k --> a
+a --> g
+a --> m
+a ..> lens

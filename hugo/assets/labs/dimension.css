@@ -1,0 +1,11 @@
+[data-lab="dimension"] .demo-stage { margin-top: 1rem; }
+[data-lab="dimension"] .demo-canvas { aspect-ratio: 16/10; background: color-mix(in srgb, var(--journal-soft, #e6f0ee) 60%, transparent); }
+[data-lab="dimension"] .demo-hint { min-height: 1.7em; margin-top: 1rem; }
+[data-lab="dimension"] .demo-canvas:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 3px; }
+[data-lab="dimension"] .demo-controls .demo-row button { flex: 0 1 auto; }
+[data-lab="dimension"] .demo-say { min-height: 1.7em; }
+[data-lab="dimension"] button:disabled { opacity: .55; }
+@media (max-width: 640px) {
+  [data-lab="dimension"] .demo-canvas { aspect-ratio: 1; }
+  [data-lab="dimension"] :is(.demo-hint, .demo-say) { min-height: 5.1em; }
+}

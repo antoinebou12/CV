@@ -1,60 +1,68 @@
 {
-  "title": "4 154 ordres, aucun vrai dollar",
+  "title": "Le club qui a bâti sa propre bourse",
   "lines": [
     {
       "speaker": "A",
-      "text": "Imaginez tout un campus qui joue à la bourse, sans un seul vrai dollar en jeu. C'est ce qui s'est passé à l'ÉTS."
+      "text": "Deux étudiants entrent dans un club de trading. L'un programme, mais n'a jamais lu un graphique boursier. L'autre suit le marché tous les matins et n'a jamais ouvert un terminal."
     },
     {
       "speaker": "B",
-      "text": "Attends, ça marche comment ? Tout le monde fait semblant d'investir ?"
+      "text": "Et aucun des deux ne peut finir le projet tout seul."
     },
     {
       "speaker": "A",
-      "text": "En gros, oui. On appelle ça du paper trading. Les étudiants reçoivent de l'argent virtuel, passent des ordres sur une plateforme nommée MarkÉTS et se comparent sur des classements. C'était la première compétition du genre pour AlgoÉTS, le club dont Antoine était président."
+      "text": "C'est cette salle-là qu'Antoine Boucher a trouvée à AlgoÉTS, le club de trading algorithmique de l'ÉTS, à Montréal. Il en a été président pendant deux ans, à partir de janvier 2023. Première réponse, toute simple : enseigner le même Python à tout le monde."
     },
     {
       "speaker": "B",
-      "text": "Un jeu, donc, mais avec une vraie réflexion de marché."
+      "text": "Des cours du soir ?"
     },
     {
       "speaker": "A",
-      "text": "Exactement. Sur près de quatre mois, les participants ont passé 4 154 ordres. Plus de 170 personnes ont joué, et les meilleurs rendements des classements frôlaient 60 %."
+      "text": "Trois soirées, à l'automne 2023. L'astuce est au début. Les ateliers pour débutants se noient souvent dans l'installation, alors les leçons s'ouvraient directement dans le navigateur. Ensuite, un seul chemin : les bases, aller chercher des données, les nettoyer, les dessiner."
     },
     {
       "speaker": "B",
-      "text": "C'est beaucoup de trafic pour un projet étudiant."
+      "text": "Et à la fin, on repart avec quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Et voici ce dont Antoine est le plus fier. La plateforme a été construite et entretenue par des étudiants, et elle est restée en ligne plus de 99 % du temps. L'équipe a aussi livré plus de 15 fonctionnalités pendant que la compétition roulait."
+      "text": "Un graphique du cours d'Apple avec ses moyennes mobiles. Neuf notebooks qui mènent tous à cette image. Un débutant peut la montrer et dire : c'est moi qui l'ai faite."
     },
     {
       "speaker": "B",
-      "text": "C'est comme changer le moteur de la voiture en pleine course."
+      "text": "C'est bien, mais un graphique ne te demande pas de trancher."
     },
     {
       "speaker": "A",
-      "text": "Bien dit. En chemin, six nouveaux développeurs se sont joints au club, qui est passé à 20 membres. L'ÉTS et FÉRIQUE étaient partenaires."
+      "text": "Voilà la deuxième moitié de l'histoire. Pour s'exercer à décider, il faut un marché, et du monde dedans. Des étudiants du club ont donc développé leur propre plateforme, MarkÉTS, et ouvert une compétition avec de l'argent virtuel à toute l'école."
     },
     {
       "speaker": "B",
-      "text": "Et la suite pour le club ?"
+      "text": "Il est venu du monde ?"
     },
     {
       "speaker": "A",
-      "text": "Le bilan parle de plus de travail sur la plateforme, de stratégies en apprentissage automatique et en IA, et d'autres concours."
+      "text": "Plus de cent soixante-dix personnes. En près de quatre mois, elles ont passé quatre mille cent cinquante-quatre ordres. Et la plateforme est restée debout plus de quatre-vingt-dix-neuf pour cent du temps."
     },
     {
       "speaker": "B",
-      "text": "Donc, un club étudiant peut faire tourner une vraie plateforme fiable et enseigner le trading en même temps."
+      "text": "Tenue par des étudiants, entre les cours et les examens."
     },
     {
       "speaker": "A",
-      "text": "C'est ça. L'article complet a tous les chiffres et une photo du public lors d'un événement."
+      "text": "Et voici le détail qu'Antoine préfère. Pendant que la compétition roulait, avec de vraies personnes qui attendaient leurs ordres, l'équipe a livré plus de quinze nouveautés et améliorations. Six développeurs se sont joints en chemin."
+    },
+    {
+      "speaker": "B",
+      "text": "C'est un emploi, ça. Un emploi avec un classement."
+    },
+    {
+      "speaker": "A",
+      "text": "À peu près. Il en garde un ordre des choses : enseigner quelque chose d'assez petit pour une soirée, puis donner aux gens un endroit où ça compte. L'article complet montre l'affiche, les photos et le lien vers les leçons, ouvertes à tous."
     }
   ],
-  "source_hash": "cbc075c40b08c3e1",
-  "audio_hash": "8949287881b8a6ef",
-  "duration_seconds": 106
+  "audio_hash": "93f21df0fff9dec7",
+  "duration_seconds": 139,
+  "source_hash": "d869fcf560dfe26f"
 }

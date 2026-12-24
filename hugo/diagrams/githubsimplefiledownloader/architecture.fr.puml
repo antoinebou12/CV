@@ -1,0 +1,18 @@
+left to right direction
+file "manifest.json" as man
+rectangle "Scripts de contenu" {
+  component "Script GitHub" as gh
+  component "Script GitLab" as gl
+  component "Script Bitbucket" as bb
+  file "inject.css" as css
+}
+cloud "github.com" as ghs
+cloud "gitlab.com" as gls
+cloud "bitbucket.org" as bbs
+man --> gh
+man --> gl
+man --> bb
+man --> css
+gh --> ghs
+gl --> gls
+bb --> bbs

@@ -1,116 +1,79 @@
-# Run:ai sur AWS — notes de webinaire (inférence et autoscaling)
+# Notes de terrain : trois événements techno en 2023
 
-> Notes d’un webinaire Run:ai — inférence GPU sur AWS, tableaux de bord, CLI et montée en charge.
+> Un webinaire Run:ai, un déjeuner Snowflake et une soirée GitHub Copilot : ce qu’ils ont changé dans ma façon de voir les GPU, les données et l’IA.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/posts/runai-aws-inference-webinar/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/runai-aws-inference-webinar/index.md
-- Publié: 2022-09-06
-- Mis à jour: 2026-05-22
-- Tags: Run:ai, AWS, Machine Learning, Inference, Kubernetes, Conférences
-- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)J’ai suivi un **webinaire Run:ai** (Amériques) sur l’**inférence ML** et son **autoscaling sur AWS**. À l’époque j’étais plongé dans des projets GPU/containers, mais l’inférence en prod ressemblait encore à « quelqu’un a SSH sur une machine ». La session a été utile parce qu’elle cadrait l’inférence comme un problème de **capacité et d’ordonnancement** — pas seulement d’export de modèle.
+- Publié: 2023-09-28
+- Mis à jour: 2026-12-24
+- Tags: Conférences, Run:ai, Snowflake, GitHub Copilot, Kubernetes
+- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-## Pourquoi j’ai regardé
 
-L’entraînement fait le buzz ; **l’inférence** coûte cher tant que l’endpoint reste ouvert. Sur AWS, ça passe souvent par EKS, des groupes de nœuds GPU, du scaling type HPA/KEDA, et une finance qui demande pourquoi l’utilisation est à 12 % pendant que la latence grimpe. **Run:ai** se présente comme couche de contrôle Kubernetes pour **clusters GPU partagés** : files équitables, visibilité sur la consommation, politiques pour que l’inférence ne soit pas affamée par le batch — ou l’inverse.
 
-Je n’ai pas déployé Run:ai ensuite ; ces notes servent pour du travail plateforme plus tard (quotas, observabilité, vocabulaire de refacturation). Pour d’autres notes de conférence en 2022, voir [Snowflake Data-for-Breakfast](https://antoineboucher.info/CV/blog/fr/posts/snowflake-data-for-breakfast/) ; côté appli ML, [recherche vectorielle / RAG](https://antoineboucher.info/CV/blog/fr/posts/vector-databases-similar-movies/).
+En 2023, j’ai suivi un webinaire sur les GPU, un déjeuner sur les entrepôts de données et une soirée sur Copilot. Sur papier, ils n’avaient pas grand-chose en commun. Chacun a pourtant pris ce que je voyais comme un problème d’outil et m’a montré la question de partage ou de responsabilité qui se trouvait derrière.
 
-## Ce que Run:ai optimise (en bref)
+## Run:ai : un GPU, c’est trop pour un seul modèle
 
-Les équipes achètent des GPU chers, traitent Kubernetes comme du CPU générique, puis s’étonnent des **pics de latence** ou des **nœuds vides**. Run:ai ajoute placement, priorisation et reporting sur les jobs GPU — entraînement, fine-tuning et **services d’inférence** dans le même parc. Sur AWS, ça rejoint la façon dont vous provisionnez les instances et exposez les modèles (conteneurs, réplicas).
+Le webinaire, donné par Run:ai, portait sur le déploiement de modèles sur AWS, avec un cluster de démonstration monté en mars. Je travaillais sur des projets de cours et des projets personnels qui touchaient aux GPU et aux conteneurs. Pour moi, l’inférence en production, c’était encore un modèle sur une machine à laquelle quelqu’un s’était connecté.
 
-## Tableau de bord — jobs et utilisation
+L’*inférence*, c’est l’usage quotidien d’un modèle : une demande arrive, le modèle déjà entraîné répond. Les demandes viennent souvent par petites vagues, et la carte passe une bonne partie de sa journée à attendre.
 
-Les slides UI = le « cerveau ops » : quoi tourne, quoi attend, et si les GPU sont **utilisés** ou seulement **réservés**.
+La présentation partait du gaspillage. Une entreprise se retrouve avec beaucoup de modèles, chacun déployé sur sa propre carte, et l’essentiel du calcul et de la mémoire reste inutilisé. La réponse proposée : découper le GPU en fractions et laisser Kubernetes répartir les conteneurs sur les tranches.
 
-- **Liste / statut des jobs** — réplicas d’inférence et batch comme objets visibles, pas seulement des pods anonymes.
-- **Utilisation** — l’écart *alloué* vs *utilisé* est là où l’argent fuit ; le tableau de bord vise les propriétaires de plateforme.
-- **Deuxième vue** — découpe **cluster** vs **équipe/projet** (utile pour défendre des quotas).
+![Diapositive de Run:ai montrant quatre conteneurs, chacun associé à une tranche d’un même GPU](https://antoineboucher.info/CV/blog/posts/runai-aws-inference-webinar/images/runai-fractional-gpus.jpeg "GPU fractionné : plusieurs conteneurs se partagent une carte, chacun avec sa tranche.")
 
-![Tableau de bord Run:ai](https://antoineboucher.info/CV/blog/posts/runai-aws-inference-webinar/images/dashboard.jpeg)
+La démonstration a rendu l’idée concrète. Sur un cluster EKS, chaque serveur d’inférence demandait 0,4 GPU. Avec un seul en marche, le tableau de bord affichait un nœud et 0,4 GPU alloué. Plus tard, il affichait 1,2 GPU alloué, soit trois tranches, sur deux nœuds : une troisième tranche n’entre plus sur une seule carte, et le cluster s’était donc agrandi.
 
-![Tableau de bord — autre vue](https://antoineboucher.info/CV/blog/posts/runai-aws-inference-webinar/images/dashboard1.jpeg)
+*Schéma : Deux tranches de 0,4 laissent 0,2 de libre sur la première carte. Le serveur suivant demande 0,4 et reçoit donc une deuxième machine.*
 
-**Bilan perso :** si je ne peux pas répondre « qui tient le GPU ? » en moins d’une minute, ce n’est pas une plateforme d’inférence — c’est un serveur partagé déguisé.
+![Tableau de bord Run:ai avec deux nœuds GPU, 1,2 GPU alloué, deux charges d’inférence en cours et 46,5 % d’utilisation du calcul GPU](https://antoineboucher.info/CV/blog/posts/runai-aws-inference-webinar/images/runai-dashboard-two-gpus.jpeg "Deux GPU dans le cluster, 1,2 alloué, 46,5 % du calcul utilisé.")
 
-## CLI — automatisation et pipelines
+Cet écran contient trois nombres différents. Il y a 2 cartes dans le cluster. De ces cartes, 1,2 est réservé, soit 60 %. Et la jauge de calcul indique 46,5 %. Le premier nombre est ce qu’on paie, le deuxième ce qu’on a promis à quelqu’un, et le troisième ce qui travaille à ce moment-là.
 
-La CLI reprend les objets de l’UI : soumettre des charges, inspecter les files, brancher les pipelines. L’**autoscaling d’inférence** n’est pas que du HPA : il faut aussi des déploiements versionnés, des canaries et du teardown quand un modèle est retiré.
+Je n’ai jamais déployé Run:ai, mais j’ai retenu cet écart entre ce qui est alloué et ce qui sert. Si je ne peux pas dire qui occupe un GPU et à quel point il travaille, j’ai un serveur partagé, pas une plateforme. Je m’entendrais aussi sur une cible de latence avant de choisir ce qui déclenche la mise à l’échelle.
 
-Patterns évoqués :
+La latence est le temps qui passe entre une demande et sa réponse. L’ordre compte, parce qu’une carte peut être très occupée et répondre vite, ou sembler calme pendant que des gens attendent. Si la cible est une réponse dans un délai fixé, c’est cette attente qui indique quand ajouter une machine.
 
-- CI construit l’image → CLI/API enregistre une **charge d’inférence** avec bornes CPU/GPU/RAM.
-- Règles de scale sur **profondeur de file**, **SLO de latence** ou plages horaires.
-- Politiques cluster côté plateforme ; artefacts modèle côté équipes ML.
+## Snowflake : partager sans copier
 
-![CLI Run:ai](https://antoineboucher.info/CV/blog/posts/runai-aws-inference-webinar/images/cli.jpeg)
+Le 29 mars, Snowflake tenait son Data for Breakfast au Four Seasons de Montréal. Je connaissais assez de SQL pour être dangereux et je venais entendre des histoires de production. La présentation d’ouverture mettait de l’avant la gouvernance, la sécurité et la confidentialité, et les clients ont ensuite montré pourquoi.
 
-## Modèles — packaging et multi-instance
+Sharethrough a montré son architecture réelle : des événements qui arrivent par AWS, Airflow et Fivetran qui alimentent Snowflake, puis des tables qui repartent vers Looker et vers des exports sur trois nuages.
 
-Vue **centrée modèle** : un service logique, N réplicas. C’est la différence entre « un pod sur un g5 » et « un service qui survit à la perte d’un nœud ».
+![Diapositive de l’architecture de données de Sharethrough, d’AWS et Airflow à Snowflake, puis vers des exports, Looker et SignalFx](https://antoineboucher.info/CV/blog/posts/runai-aws-inference-webinar/images/snowflake-sharethrough.jpeg "La diapositive d’architecture de Sharethrough, avec l’entrepôt au centre.")
 
-Le slide **multi-instance** = scale **horizontal** quand le trafic monte — dupliquer les workers, répartir sur les nœuds, garder la planification sensible à la **mémoire GPU** (gros LLM vs petit modèle CV).
+Infostrux, un partenaire de services-conseils, a enchaîné avec les problèmes observés chez ses clients : des données copiées d’un endroit à l’autre par des scripts, une logique dispersée dans plusieurs systèmes et des pipelines limités par le plus faible d’entre eux. Quelques histoires me sont restées. Un client du secteur de la santé partageait des données avec des partenaires sur trois continents. Une équipe du domaine fiscal chargeait de très gros volumes avant de savoir quelles questions elle poserait. Dans une *clean room*, deux entreprises comparent des données qui se recoupent sans que l’une ou l’autre remette ses tables brutes.
 
-![Vue modèle](https://antoineboucher.info/CV/blog/posts/runai-aws-inference-webinar/images/model.jpeg)
+Une *clean room* s’imagine mieux comme une conversation. Disons que deux entreprises veulent savoir combien de clients elles ont en commun :
 
-![Scaling multi-instance](https://antoineboucher.info/CV/blog/posts/runai-aws-inference-webinar/images/multi.jpeg)
+**Compter les clients communs dans une clean room**
 
-Questions notées :
+```text
+actors: Entreprise A | Clean room | Entreprise B
+Entreprise A -> Clean room: Branche sa table de clients
+Entreprise B -> Clean room: Branche sa table de clients
+Entreprise A -> Clean room: Combien de clients avons-nous en commun ?
+Clean room -> Clean room: Vérifie que cette question est permise
+Clean room --> Entreprise A: Un seul total, sans aucun nom
+```
 
-- Cold start au montage des poids (S3/EFS) ?
-- Plafond de réplicas limité par la **fragmentation GPU** ?
-- Scale-down : drain des requêtes ou arrêt brutal (SLO vs coût) ?
+Pour moi, partager des données, c’était envoyer un fichier. Ce matin-là, c’est devenu donner accès à une seule copie gouvernée, avec des règles sur qui voit quelles lignes. Un entrepôt vaut son prix quand plusieurs équipes ou partenaires ont besoin des mêmes données, et il faut encore quelqu’un pour surveiller le calcul resté allumé.
 
-## Workloads — files, plafonds, équité
+| | Envoyer un fichier | Donner accès |
+| --- | --- | --- |
+| Nombre de copies | Une de plus à chaque envoi | Toujours une seule |
+| Quand une ligne est corrigée | L’ancien fichier reste faux | Tout le monde voit la correction |
+| Quand un partenaire s’en va | Le fichier est encore sur son disque | L’accès est retiré |
 
-**Gestion des workloads** : quotas par équipe, priorités, préemption, fenêtres horaires. C’est le contrat social quand **10 équipes partagent 8 GPU**.
+## Copilot : un brouillon dont quelqu’un doit répondre
 
-- L’inférence veut souvent **socle stable + burst** ; l’entraînement veut de **longs blocs**.
-- Une bonne plateforme montre la **position dans la file** et une estimation de départ — pas seulement un échec après six heures.
+Le dernier se passait plus près de chez moi. Le 28 septembre, Cédille, un club étudiant de l’ÉTS, recevait GitHub et Arctiq pour présenter les nouveautés de Copilot. Nous étions une douzaine dans une salle de cours, avec une partie de la présentation en visioconférence.
 
-![Gestion des workloads](https://antoineboucher.info/CV/blog/posts/runai-aws-inference-webinar/images/managing.jpeg)
+![Salle de cours de l’ÉTS pendant la soirée Copilot, des étudiants avec leur portable devant un éditeur de code projeté et un appel vidéo](https://antoineboucher.info/CV/blog/posts/runai-aws-inference-webinar/images/copilot-cedille-room.jpeg "Le 28 septembre 2023, au local A-1302 de l’ÉTS.")
 
-## Infrastructure — serveurs et facture
+Copilot Chat était le sujet principal : expliquer et remanier du code dans l’éditeur, au-delà de la complétion de la ligne en cours. La démonstration qui a fait réagir, c’est `/createNotebook`, qui rédige un premier notebook Jupyter à partir du code déjà présent dans le dépôt. Les questions étaient pratiques. On voulait savoir ce qui quitte la machine, qui répond de la licence du code généré, et si l’outil était permis dans les travaux ou en stage.
 
-Vue **serveurs / cluster** : nœuds Kubernetes, types d’instances, santé. Sur AWS, à recouper avec :
+Merci à Thierry Madkaud et à Eldrick Wega pour la présentation. J’en suis sorti en voyant Copilot comme un premier jet rapide. Il est bon pour expliquer du code inconnu et pour préparer des tests, et la personne qui fait le commit doit comprendre chaque ligne. Ce printemps-là, j’avais déjà commencé à [faire dessiner des diagrammes à ChatGPT](https://antoineboucher.info/CV/blog/fr/posts/uml-mcp/), où la même règle vaut pour chaque flèche.
 
-- **Groupes de nœuds** (g5.xlarge vs cartes plus grosses, mix d’instances).
-- **Cluster autoscaler** vs remplissage d’abord par le **scheduler** Run:ai.
-- **Spot** pour le batch tolérant aux pannes vs **on-demand** pour l’inférence sensible à la latence.
-
-![Vue serveurs / cluster](https://antoineboucher.info/CV/blog/posts/runai-aws-inference-webinar/images/servers.jpeg)
-
-## Démo et défis (le slide honnête)
-
-La **démo** enchaînait déploiement ou scale d’inférence, mouvement du tableau de bord, parité CLI. Le slide **défis** valait le détour :
-
-| Défi | Impact |
-|------|--------|
-| **Faible utilisation GPU** | Payer des cartes idle avec des files d’attente |
-| **Voisins bruyants** | Pics training qui tuent les SLO d’inférence |
-| **Trou d’observabilité** | Prometheus voit des pods, pas « latence modèle v3 » |
-| **Lag d’autoscaling** | Nouveaux nœuds GPU lents ; réplicas inutiles si non planifiables |
-| **Attribution des coûts** | Finance par produit ; labels et quotas dès le jour 1 |
-| **Colle MLOps** | Registry, monitoring et scheduler = trois outils |
-
-![Démo](https://antoineboucher.info/CV/blog/posts/runai-aws-inference-webinar/images/demo.jpeg)
-
-![Défis](https://antoineboucher.info/CV/blog/posts/runai-aws-inference-webinar/images/challenges.jpeg)
-
-## Ce que j’en retirerais aujourd’hui
-
-1. **Pools nœuds inference séparés** (ou taints) avant de mélanger avec le training.
-2. **SLO d’abord** (p95, temps max en file), puis signaux d’autoscaler.
-3. **Labels refacturation** (`team`, `model`, `env`) dès le départ.
-4. Traiter le **partage GPU** comme décision produit : cartes dédiées vs quotas partagés.
-
-## Références
-
-- [Documentation Run:ai](https://docs.run.ai/)
-- [AWS Marketplace](https://aws.amazon.com/marketplace) (chercher « Run:ai »)
-- [Planification GPU Kubernetes](https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/)
-
----
-
-*Notes de septembre 2022 ; noms produit et chemins AWS peuvent avoir changé depuis.*

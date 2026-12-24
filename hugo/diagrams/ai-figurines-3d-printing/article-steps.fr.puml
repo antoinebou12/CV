@@ -1,0 +1,13 @@
+start
+repeat
+  :Demander une image de jouet;
+repeat while (Contour net, formes simples ?) is (non, on refait) not (oui)
+:Construire le maillage 3D;
+:En faire le tour, vérifier le dos;
+:L'incliner et ajouter des supports;
+if (Des îlots dans les couches ?) then (oui)
+  :Les soutenir ou les corriger;
+else (non)
+endif
+:Imprimer en résine;
+stop

@@ -1,67 +1,68 @@
 {
-  "title": "TrueMapData: one format for measured surfaces",
+  "title": "A map of every bump on a coin",
   "lines": [
     {
+      "speaker": "B",
+      "text": "Is that a photo of a coin?"
+    },
+    {
       "speaker": "A",
-      "text": "A scanner measures a coin down to its tiniest bumps. Now how do you use that same measurement in a lab report and in a game engine?"
+      "text": "It looks like one, but no. It's a grid of heights. Some sensors don't give you a picture. They measure how high the surface is at every point, and Antoine's Python library, TrueMapData, reads those files."
     },
     {
       "speaker": "B",
-      "text": "That sounds like two different worlds. Is there one answer for both?"
+      "text": "Why does that need a library?"
     },
     {
       "speaker": "A",
-      "text": "That's the idea behind TrueMapData. It's a Python library and a command line tool, maintained under ETSim, for height maps from TrueMap and GelSight captures. It reads them as NumPy arrays, so one representation serves both metrology and graphics."
+      "text": "Because the TrueMap format isn't one that everyday tools open. The library turns the file into a plain grid of numbers. A capture of 400 by 400 points is 160,000 heights."
     },
     {
       "speaker": "B",
-      "text": "What's a height map, exactly?"
+      "text": "And what do you do with 160,000 heights?"
     },
     {
       "speaker": "A",
-      "text": "A grid where each cell stores how high the surface is at that spot, plus the spacing between cells. So you keep the physical scale. The library's own file format is just a small header, that spatial information, and the grid of heights."
+      "text": "Depends who you are. If you study friction and wear, you want roughness, or how much material is gone. If you do 3D graphics, you want a model with the bumps of a real surface."
     },
     {
       "speaker": "B",
-      "text": "And once it's loaded, what can you do with it?"
+      "text": "How do you measure something that's gone?"
     },
     {
       "speaker": "A",
-      "text": "Look at it first. A 2D heatmap, a 3D surface, profiles along a row or a column, contours, even comparisons between files. Then you can derive things for graphics, like normal maps and displacement maps, or export a mesh, all with the scale preserved."
+      "text": "Scan the surface, rub it, scan it again. Wherever the second scan is lower, something left. Add up those little differences, and you have a volume."
     },
     {
       "speaker": "B",
-      "text": "Is it only for pictures, though? You mentioned metrology."
+      "text": "That assumes both scans line up."
     },
     {
       "speaker": "A",
-      "text": "No, it also measures. There's an optional roughness add-on that follows the ISO 25178 standard for areal roughness. And a second command, called tmd-wear, compares captures of the same surface over time."
+      "text": "It does, and a bad alignment shows up as false wear. So the library can line up the two scans before it subtracts."
     },
     {
       "speaker": "B",
-      "text": "Wear, like a surface slowly getting scuffed?"
+      "text": "Can I try it without installing anything?"
     },
     {
       "speaker": "A",
-      "text": "Right. The repository ships three GelSight captures taken after zero, one hundred fifty and three hundred millimetres of sliding at one hundred grams. One command compares them and reports how much material was lost compared with the first capture."
+      "text": "Yes. The page has a demo in the browser. You turn a measured surface, drag a cross-section over it, and read the roughness. If you open your own file, it stays in your browser."
     },
     {
       "speaker": "B",
-      "text": "How would I try it?"
+      "text": "And to install it?"
     },
     {
       "speaker": "A",
-      "text": "It's on PyPI under the name truemapdata, with an MIT licence. You install it with pip, and the page has a short script that builds a two hundred by two hundred height map in memory, saves it, loads it back and crops it, so you don't even need a capture file."
+      "text": "Take it from GitHub for now, not from the Python package index. The page gives the commands."
     },
     {
       "speaker": "B",
-      "text": "So the takeaway is one surface format that goes from a microscope to a render."
-    },
-    {
-      "speaker": "A",
-      "text": "That's the idea. The full write-up has the example figures and the list of extras."
+      "text": "I'm going to go spin a coin."
     }
   ],
-  "audio_hash": "978c5dba063c8c6f",
-  "duration_seconds": 128
+  "audio_hash": "b0737fcd40b93706",
+  "duration_seconds": 92,
+  "source_hash": "9bf8c50c847a4362"
 }

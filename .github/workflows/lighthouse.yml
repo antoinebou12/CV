@@ -22,7 +22,8 @@ on:
     paths:
       - "index-en.html"
       - "index-fr.html"
-      - "css/**"
+      - "hugo/layouts/**"
+      - "hugo/assets/**"
   workflow_dispatch:
 
 permissions:

@@ -1,0 +1,11 @@
+start
+:Nouvelle barre quotidienne;
+if (L'EMA 20 passe au-dessus de l'EMA 80 ?) then (oui)
+  :Fermer la position, acheter\nseuil 90 %, objectif 125 %;
+elseif (L'EMA 80 passe au-dessus de l'EMA 20 ?) then (oui)
+  :Fermer la position, vendre à découvert\nseuil 110 %, objectif 75 %;
+else (non)
+  :Ne rien faire;
+endif
+:La bibliothèque surveille seuil\net objectif aux barres suivantes;
+stop

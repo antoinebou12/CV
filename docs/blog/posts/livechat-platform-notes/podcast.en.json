@@ -1,68 +1,60 @@
 {
-  "title": "Four chat tools, four different jobs",
+  "title": "Four chat bubbles, four different products",
   "lines": [
     {
       "speaker": "A",
-      "text": "If someone says they need live chat for their website, which product should they buy? Antoine's answer is that it depends on the job, not the logo."
+      "text": "You know that little chat bubble in the corner of an online store? In 2020, Antoine had to choose which one to put on a shop that sells in French and English."
     },
     {
       "speaker": "B",
-      "text": "Fair, but they all do chat, don't they?"
+      "text": "How hard can it be? It's a bubble."
     },
     {
       "speaker": "A",
-      "text": "Not really. He wrote these notes while helping a bilingual storefront team pick live chat, a bot, and something agents could actually work from. The four products he looked at aren't interchangeable."
+      "text": "That's the trap. He looked at four products with the same bubble, and behind it they were four different things."
     },
     {
       "speaker": "B",
-      "text": "Okay, walk me through them."
+      "text": "Okay, tell me."
     },
     {
       "speaker": "A",
-      "text": "3CX is a phone system at heart, with web chat in the same queue. If you already run voice on it, that's one vendor and one agent desk. The catch is you're buying a communications platform, not a neutral helpdesk."
+      "text": "The first one, 3CX, is really a phone system with chat attached. ManyChat is a marketing tool for Instagram and Facebook. Kommunicate starts with a bot, then hands over to a person. And Chatwoot is a shared inbox, open source, that you can run on your own server."
     },
     {
       "speaker": "B",
-      "text": "And ManyChat?"
+      "text": "So comparing them line by line doesn't make much sense."
     },
     {
       "speaker": "A",
-      "text": "Conversational marketing, leaning hard on Instagram and Facebook. Great for growth flows and lead capture. Not what you want for a support desk with email, phone and web in one place."
+      "text": "Right. So he asked four plain questions. How long to train the people answering? Does it work in both languages? Who looks after the server? And who owns the bot, support or marketing?"
     },
     {
       "speaker": "B",
-      "text": "Then Kommunicate and Chatwoot."
+      "text": "And the winner?"
     },
     {
       "speaker": "A",
-      "text": "Kommunicate is bot first, human when it matters. The bot takes the first turn, then hands off to an agent, and it's managed SaaS, so no server to run. Chatwoot is an open-source shared inbox. You can use their cloud or self-host with Docker."
+      "text": "The phone system. The store already paid for it, and the people answering calls could answer chats on the same screen. He set it up on the site and added a bot for the simple questions."
     },
     {
       "speaker": "B",
-      "text": "Self-hosting sounds cheaper."
+      "text": "The least new stuff to learn."
     },
     {
       "speaker": "A",
-      "text": "It can cut per-seat cost, but then you own backups, upgrades and security. And voice may lag behind the big proprietary suites."
+      "text": "For that team, that was what counted. And for a store without a phone system, he'd start with Chatwoot."
     },
     {
       "speaker": "B",
-      "text": "So which one won for that team?"
+      "text": "I like that the answer depends on who's sitting at the desk."
     },
     {
       "speaker": "A",
-      "text": "No vendor won every row. He scored on agent training time, French and English inbox, who owns the server, and whether marketing owns the bot. The winner was the least new moving parts, which is why 3CX and Chatwoot came up most."
-    },
-    {
-      "speaker": "B",
-      "text": "Prices change, though."
-    },
-    {
-      "speaker": "A",
-      "text": "They do, and the page says so. Use it as a map, then confirm with each vendor. The full write-up has the decision flowchart and a comparison table."
+      "text": "That's the part worth keeping. The article has the four questions if you're facing the same choice."
     }
   ],
-  "source_hash": "25b9847a9cacd11d",
-  "audio_hash": "3ebe6d105f5fc9e3",
-  "duration_seconds": 110
+  "audio_hash": "e850dc6ec3e7f452",
+  "duration_seconds": 84,
+  "source_hash": "b8c285c83cabb3e3"
 }

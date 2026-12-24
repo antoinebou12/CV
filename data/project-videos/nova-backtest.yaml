@@ -1,0 +1,34 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Replay a rule on yesterday's prices"
+  goal:
+    - "A trading rule always sounds brilliant when you explain it to a friend."
+    - "This library replays the rule on past prices, trade by trade, and shows what would have happened."
+  parts: ["Past prices", "Your rule", "Trades", "Statistics"]
+  how:
+    - "It downloads price candles, and your rule marks where to enter, where to stop and where to take the gain."
+    - "A signal is filled at the next candle, so the rule cannot use a price it has not seen yet."
+  uses:
+    - { label: "Learn how it works", say: "Follow how a program finds the end of every trade." }
+    - { label: "Read the numbers", say: "See which statistics come out, and what each one means." }
+    - { label: "Avoid a trap", say: "Understand why peeking at the future ruins a test." }
+  close: "NovaLabs wrote it, and this is an archived fork. It describes the past. The future has not been consulted."
+  image: images/profits.webp
+  image_alt: "Chart of total, long and short profit from August 2022 to January 2023"
+fr:
+  tagline: "Rejouer une règle sur les prix d'hier"
+  goal:
+    - "Une règle de transaction semble toujours brillante quand on l'explique à un ami."
+    - "Cette bibliothèque la rejoue sur des prix passés, transaction par transaction, et montre ce qui serait arrivé."
+  parts: ["Prix passés", "Votre règle", "Transactions", "Statistiques"]
+  how:
+    - "Elle télécharge les prix, et votre règle marque où entrer, où s'arrêter et où prendre le gain."
+    - "Un signal est exécuté au pas de temps suivant, et la règle ne peut donc pas utiliser un prix qu'elle n'a pas encore vu."
+  uses:
+    - { label: "Comprendre la mécanique", say: "Suivez comment un programme trouve la fin de chaque transaction." }
+    - { label: "Lire les chiffres", say: "Voyez quelles statistiques en sortent, et ce que chacune veut dire." }
+    - { label: "Éviter un piège", say: "Comprenez pourquoi regarder le futur fausse un essai." }
+  close: "NovaLabs l'a écrite, et ceci est un fork archivé. Elle décrit le passé. Le futur n'a pas été consulté."
+  image: images/profits.webp
+  image_alt: "Graphique du profit total, à l'achat et à la vente, d'août 2022 à janvier 2023"

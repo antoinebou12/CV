@@ -1,0 +1,68 @@
+{
+  "title": "Les dix secondes qui bougent le plus",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Imagine une bande-annonce sans le son. Tu peux quand même montrer du doigt le moment fou, non ? Des autos qui volent, des coupes rapides, quelqu’un qui saute d’un toit."
+    },
+    {
+      "speaker": "B",
+      "text": "Oui, mais moi, j’ai des yeux. Un programme, il fait comment ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Il triche un peu. L’outil d’Antoine n’essaie jamais de comprendre l’histoire. Il se pose une seule question : quand est-ce que l’image bouge le plus ?"
+    },
+    {
+      "speaker": "B",
+      "text": "Et une vidéo, c’est juste des images fixes, l’une après l’autre."
+    },
+    {
+      "speaker": "A",
+      "text": "Voilà. Il prend donc chaque image et la compare à la précédente. Est-ce que les choses se sont déplacées loin ? Est-ce qu’elles ont accéléré d’un coup ? Est-ce que beaucoup de pixels ont changé ? Ces trois réponses donnent une note."
+    },
+    {
+      "speaker": "B",
+      "text": "Pour chaque image ? Ça doit être long."
+    },
+    {
+      "speaker": "A",
+      "text": "En pleine taille, oui. Il mesure donc sur de petites copies en noir et blanc, d’au plus 480 pixels de côté. Mais l’extrait final est découpé dans la vidéo d’origine, avec le son."
+    },
+    {
+      "speaker": "B",
+      "text": "Sauf qu’un simple éclair aurait une note énorme."
+    },
+    {
+      "speaker": "A",
+      "text": "C’est pour ça qu’il ne choisit pas une image. Imagine un cadre de carton que tu fais glisser le long d’une pellicule, et qui montre dix secondes à la fois. Tu additionnes les notes que tu vois dedans, et tu gardes l’endroit où le total est le plus grand."
+    },
+    {
+      "speaker": "B",
+      "text": "Et tu refais toute l’addition à chaque petit pas ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Même pas. Une note entre à droite, une autre sort à gauche, et c’est tout. Le travail reste le même, même avec un cadre plus long."
+    },
+    {
+      "speaker": "B",
+      "text": "Les bandes-annonces viennent d’où ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Tu peux lui donner un fichier ou un lien. Ou rien du tout : il parcourt alors une liste de films populaires, trouve leurs bandes-annonces et colle les meilleurs moments dans une seule vidéo."
+    },
+    {
+      "speaker": "B",
+      "text": "Ça fait une soirée mouvementée."
+    },
+    {
+      "speaker": "A",
+      "text": "Tu peux la calmer. Chaque poids se règle, donc c’est toi qui décides si la vitesse compte plus que les coupes. La page écrite a le schéma, et un petit exemple à vérifier au crayon."
+    }
+  ],
+  "source_hash": "8a91d3bb88ba0cc7",
+  "audio_hash": "d5b8d56af88cce71",
+  "duration_seconds": 121
+}

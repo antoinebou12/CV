@@ -1,10 +1,9 @@
 # Antoine Boucher
 
-Ingénieur logiciel: Plateforme et infographie
+Ingénieur logiciel, Full stack, DevOps et infographie
 
 ## Coordonnées
 - Email: antoine@antoineboucher.info
-- Phone: +1 438 491 8831
 - Web: https://antoineboucher.info/CV/index-fr.html
 - Location: Montréal, QC, CA
 - GitHub: https://github.com/antoinebou12
@@ -12,66 +11,81 @@ Ingénieur logiciel: Plateforme et infographie
 
 ## Profil
 
-Ingénieur plateforme et infographie : livraison en TypeScript, .NET, Java/Kotlin, Python et Docker/Kubernetes ; recherche de M. Sc. en infographie interactive avec C++/OpenGL et Blender (usure de surface en temps réel, frottement et textures).
+Ingénieur logiciel en développement full stack, DevOps et infographie. J'ai découpé un monolithe en cinq services testés sur Kubernetes, développé les API d'inscription et de connexion d'une application de plus de 10 000 utilisateurs et migré des applications vers des conteneurs sur AWS. Mes paquets .NET open source comptent plus de 300 000 téléchargements, et ma maîtrise a porté sur l'usure de surface en temps réel.
 
 ## Expérience
 
-### Stagiaire, Développeur Solutions numériques et analytiques @ La Caisse (Caisse de dépôt et placement du Québec)
+### Stagiaire développeur, solutions numériques et analytiques @ La Caisse (Caisse de dépôt et placement du Québec)
 
-2026-08 — 2027-01 | Montréal, QC
-- Modernisé le déploiement d’applications sur AWS avec AWS CDK, en publiant les images de conteneurs dans Amazon ECR et en les exécutant sur Amazon ECS
-- Développé un système de documentation automatique assisté par IA qui cartographie les technologies et les données de l’entreprise, pour l’audit des risques de sécurité et la vue des liens entre équipes
-- Automatisé des processus d’affaires avec SharePoint, TypeScript, C# et .NET
-- Contribué aux intégrations par API avec Microsoft Graph et aux travaux de migration depuis SnapLogic
-- Précisé les besoins de développement et d’intégration avec une équipe transversale, à partir des besoins d’affaires
-- Extrait les lignes directrices de la documentation existante pour les regrouper dans un référentiel commun, et travaillé avec plusieurs équipes sur des refactorisations et des chantiers transversaux, en français comme en anglais
+2026-08 — aujourd'hui | Montréal, QC
+- Modernisation du déploiement avec AWS CDK : les services sont livrés en images de conteneurs dans Amazon ECR et tournent sur Amazon ECS.
+- Conception d'un système de documentation assisté par IA qui cartographie les technologies, les données et les liens entre équipes, en appui aux audits de risques.
+- Automatisation de processus d'affaires avec SharePoint, TypeScript, C# et .NET, et intégration des API Microsoft Graph pendant la migration depuis SnapLogic.
 
-### Plateformes cloud sécurisées @ IMC2 — Institut multidisciplinaire en cybersécurité et cyberrésilience
+### Auxiliaire de recherche, plateformes cloud sécurisées @ IMC2 (Institut de recherche en cybersécurité)
 
-2025-03 — 2026-01 | Montréal, QC (Télétravail)
-- Scindé un monolithe en dépôts par service et piloté 5 pipelines GitLab CI/CD avec runners dédiés sur deux clusters GKE sur GCP ; réseau et observabilité en Terraform
-- Ajouté couverture JUnit et Playwright E2E sur 5 microservices Java ; raccordé les builds Android via GitLab vers la pile GKE gérée par Terraform
-- Livré une analyse scriptée des risques cybersécurité sur 1000+ risques et 181+ catégories de menaces avec interface Angular de triage
+2025-03 — 2026-01 | Montréal, QC
+- Découpage d'un monolithe en un dépôt par service et exploitation de 5 pipelines GitLab CI/CD sur des runners dédiés, sur deux clusters GKE.
+- Description du réseau et de l'observabilité en Terraform, pour reconstruire un environnement à partir du code.
+- Ajout de tests JUnit et Playwright de bout en bout à 5 microservices Java, et intégration des builds Android aux mêmes pipelines.
+- Évaluation par script de plus de 1 000 risques dans 181 catégories de menaces, avec un écran Angular où les analystes les trient et les priorisent.
 
-### Chargé de travaux pratiques — DevSecOps (LOG 8100) @ Polytechnique Montréal
+### Chargé de travaux pratiques, DevSecOps (LOG 8100) @ Polytechnique Montréal
 
-2024-09 — 2026-01 | Montréal, QC (Sur place)
-- Structuré et maintenu l'espace GitLab pour environ 20 équipes en parallèle
-- Coaching Docker et Kubernetes selon LOG 8100 avec exemples inspirés d'OWASP
-- Actualisé travaux et supports DevSecOps ; correction de TP et coaching sur remises
+2024-09 — 2026-01 | Montréal, QC
+- Mise en place et maintien de l'espace GitLab : dépôts, modèles CI/CD, runners et permissions pour une vingtaine d'équipes en parallèle.
+- Accompagnement des équipes pour construire, déployer et déboguer sur Docker et Kubernetes, avec des laboratoires fondés sur des scénarios OWASP.
 
-### Chargé de travaux pratiques @ École de technologie supérieure (ÉTS)
+### Chargé de travaux pratiques, cinq cours @ ÉTS (École de technologie supérieure)
 
-2024-02 — 2026-04 | Montréal, QC (Hybride)
-- Animé laboratoires, soutenu le projet intégrateur et tenu des permanences (TCH 057, IND 500, TCH 099, GTI 660, GTI 320)
-- Conçu et mis à jour des exercices SQL, MongoDB, Kafka et PostgreSQL avec grilles d'évaluation
-- Débloqué équipes intégrateur sur architecture et pipelines ; maintenu l'infrastructure de cours sur Azure
+2024-02 — 2026-04 | Montréal, QC
+- Rédaction et mise à jour d'exercices SQL, MongoDB, Kafka et PostgreSQL, avec grilles de correction (IND 500, GTI 660).
+- Déblocage des équipes de projet intégrateur sur l'architecture, le back end et les données, et maintien de l'infrastructure Azure du cours (TCH 099).
+- Animation de laboratoires en UX mobile (TCH 057) et en programmation mathématique (GTI 320).
 
 ### Développeur cloud @ IONODES
 
-2023-05 — 2023-08 | Laval, QC (Hybride)
-- Conçu un modèle d'abonnement Auth0 à trois niveaux pour l'accès IoT multi-organisation
-- Intégré Sentry en C# avec Serilog pour erreurs structurées en production
-- Renforcé streaming ONVIF et WebRTC à l'échelle IoT avec Azure DevOps et feature flags
+2023-05 — 2023-08 | Laval, QC
+- Conception d'un modèle d'abonnement Auth0 à trois niveaux qui ouvre les fonctions du produit par organisation.
+- Raccordement de Sentry aux services C# par Serilog, pour des erreurs de production structurées et traçables.
+- Travail sur la diffusion ONVIF et WebRTC, et livraisons derrière des feature flags avec Azure DevOps.
 
-### Développeur Back End (Coopérative) @ Intact
+### Développeur back end, stage @ Intact
 
-2022-01 — 2022-05 | Montréal, QC (Hybride)
-- Livré un parcours d'inscription en 6 étapes et l'observabilité mobile sur microservices Kotlin/Spring Boot pour 10 000+ utilisateurs actifs
-- Implémenté des API Kotlin de connexion et MFA pour applis mobiles client
-- Enrichi la pile ELK avec tableaux Kibana et codes d'erreur harmonisés entre microservices
+2022-01 — 2022-05 | Montréal, QC
+- Livraison d'un parcours d'inscription en 6 étapes sur des microservices Kotlin et Spring Boot servant plus de 10 000 utilisateurs actifs.
+- Développement des API de connexion et d'authentification multifacteur des applications mobiles.
+- Harmonisation des codes d'erreur entre services et ajout de tableaux Kibana, pour une vue unique des incidents.
 
-### Stagiaire en génie @ Algolux
+### Développeur full stack, stage @ Power Go
 
-2017-05 — 2018-08 | Montréal, QC (Sur place)
-- Outils C++/CUDA/OpenCV pour validation caméra/ISP et jeu de données vision d'environ 12 000 images
+2020-09 — 2021-04 | Montréal, QC
+- Développement d'un importateur Django et Vue.js qui lit les flux de fournisseurs en XML, JSON, CSV et Excel, en remplacement de scripts ponctuels.
+- Ajout d'un service de taux de change lié aux dates d'inventaire, pour garder les catalogues CAD et USD alignés.
+
+### Spécialiste web @ Divine Essence
+
+2020-06 — 2020-12 | Dorval, QC
+- Refonte du blog bilingue, ajout d'une API d'ajout au panier pour raccourcir l'achat, et formation du personnel en HTML, CSS et JavaScript.
+
+### Développeur full stack, stage puis temps partiel @ Wandrian
+
+2019-05 — 2020-01 | Montréal, QC
+- Intégration des paiements Braintree et extension des API d'achat du site de billetterie Italiarail.
+- Réécriture de la suite Selenium de bout en bout, pour attraper les régressions d'interface avant la mise en production.
+
+### Stagiaire en ingénierie, laboratoire d'imagerie @ Algolux
+
+2017-05 — 2018-08 | Montréal, QC
+- Développement d'outils Python, C++ et OpenCV pour valider caméras et processeurs d'image, dont des images de test HDR et l'analyse de couleur RAW.
+- Automatisation des machines du laboratoire avec Ansible et des services Flask de capture à distance, en remplacement de boucles manuelles.
 
 ## Formation
 
 ### M. Sc., Génie des technologies de l'information — École de technologie supérieure (ÉTS)
 
 2023-08 — 2026-09
-- Mémoire : usure de surface en temps réel dans des simulations physiques interactives, avec frottement et textures dynamiques
+- Mémoire : usure de surface en temps réel dans des simulations physiques interactives, avec frottement et textures dynamiques.
 
 ### Baccalauréat, Génie des technologies de l'information — École de technologie supérieure (ÉTS)
 
@@ -80,73 +94,47 @@ Ingénieur plateforme et infographie : livraison en TypeScript, .NET, Java/Kotli
 - Axes du programme : génie logiciel, systèmes distribués, bases de données et livraison en équipe
 
 ## Compétences
-- **Langages:** Java, Kotlin, Python, C++, JavaScript, TypeScript
-- **Backend et API:** Spring Boot, microservices, C#, .NET, Android, GraphQL, Django
-- **Infographie et 3D:** OpenGL, GLSL, rendu temps réel, Blender, CUDA, OpenCV
-- **Web:** Angular, React, Vue.js
-- **Cloud et plateforme:** Docker, Kubernetes, Terraform, GCP, Azure, AWS
-- **CI/CD et livraison:** Git, GitLab CI/CD, GitHub Actions, Azure DevOps
-- **Données:** PostgreSQL, MongoDB, Redis, Kafka, SQL
-- **Tests et observabilité:** Playwright, JUnit, ELK, Grafana, Prometheus
-- **Sécurité et pratiques:** Linux, OWASP, DevSecOps, Agile, SCRUM, Kanban, UML, logiciel libre
+- **Full stack:** TypeScript, JavaScript, Python, Java, Kotlin, Spring Boot, FastAPI, Flask, Angular, React, MCP, C#, .NET, Django, Vue.js, GraphQL, Android
+- **DevOps et cloud:** Docker, Kubernetes, GitLab CI/CD, GitHub Actions, AWS, Google Cloud, Azure, Linux, Ansible, Terraform, Azure DevOps
+- **Données:** PostgreSQL, SQL, MongoDB, Redis, Kafka
+- **Qualité et surveillance:** Playwright, JUnit, Selenium, Grafana, Prometheus, ELK, OWASP, Sentry
+- **Infographie:** C++, OpenGL, GLSL, Blender, CUDA, OpenCV, Rust
 
 ## Projets sélectionnés
 
-### [Dimension](https://github.com/antoinebou12/Dimension)
-
-Workspace Rust exploratoire pour l’algèbre linéaire, les méthodes numériques et un moteur wgpu ciblant les fenêtres natives et WebAssembly.
-
-### [DasherControl](https://github.com/antoinebou12/DasherControl)
-
-Expérience de tableau de bord homelab avec applets Vue, backend Rust/Rocket, espaces de travail sauvegardés et interface Docker.
-
-### [bloc](https://github.com/antoinebou12/bloc)
-
-Fork de MrKuros/Blender-Cloud-Storage avec connexions S3 et MinIO, navigation par dossiers, recherche approximative et import de maillages dans Blender.
-
 ### [uml-mcp](https://github.com/antoinebou12/uml-mcp)
 
-Serveur MCP open source qui produit des diagrammes UML et apparentés (Mermaid, PlantUML, Kroki) depuis une interface de chat, pour Cursor et ChatGPT.
-
-### [Artemis-Switch](https://github.com/antoinebou12/Artemis-Switch)
-
-Fork homebrew de Moonlight-Switch pour streaming PC Apollo/Sunshine sur Nintendo Switch, avec surcouche et stats performance.
-
-### [Artemis-N3DS](https://github.com/antoinebou12/Artemis-N3DS)
-
-Fork maintenu de zoeyjodon/moonlight-N3DS: expérimentations client GameStream pour homebrew New 3DS.
-
-### [sm64coopdx-switch-N3DS](https://github.com/antoinebou12/sm64coopdx-switch-N3DS)
-
-Port homebrew Nintendo Switch de coop-deluxe/sm64coopdx (SM64 coop en ligne ; ROM fournie par l utilisateur).
-
-### [MediaBoxDockerCompose](https://github.com/antoinebou12/MediaBoxDockerCompose)
-
-Pile homelab Docker Compose pour bibliothèque média (Servarr, Plex/Jellyfin, surveillance) avec scripts d'installation.
-
-### [TrueMapData](https://github.com/ETSim/TrueMapData)
-
-Contributions acceptées sur la structure ETSim, le flux de release et le support TrueMap dans surfalize.
-
-### [ipc-toolkit](https://github.com/antoinebou12/ipc-toolkit)
-
-Contribution au frottement anisotrope dans IPC Toolkit (C++/Eigen, liaisons Python ipctk).
-
-### [hass_renpho](https://github.com/antoinebou12/hass_renpho)
-
-Intégration Home Assistant HACS maintenue pour capteurs Renpho (poids, composition corporelle).
+Un serveur qui permet aux assistants IA de dessiner de vrais diagrammes de dizaines de types, dans Cursor, ChatGPT ou tout client MCP.
 
 ### [Serilog.Sinks.SentrySDK](https://github.com/antoinebou12/Serilog.Sinks.SentrySDK)
 
-Sink Serilog .NET vers Sentry pour centraliser journaux et erreurs (plusieurs paquets NuGet).
+Une bibliothèque .NET qui envoie les journaux d’une application à Sentry sous forme d’erreurs structurées. Cinq paquets NuGet, .NET 6 et 10.
+
+### [Artemis-Switch](https://github.com/antoinebou12/Artemis-Switch)
+
+Jouer à ses jeux PC sur Nintendo Switch par Wi-Fi. Mon fork ajoute la mise à l'échelle, des profils et la latence en direct.
+
+### [IPC Toolkit](https://github.com/ipc-sim/ipc-toolkit)
+
+Une bibliothèque C++ de simulation de contact, utilisée en recherche. J'y ai ajouté un frottement qui dépend de la direction du glissement.
+
+### [Lentilles Snapchat](https://antoineboucher.info/CV/blog/fr/posts/snapchat-lens-creator/)
+
+42 lentilles de réalité augmentée, pour le plaisir et pour des clients, entre 2017 et 2020. À essayer sur téléphone.
 
 ## Certifications
+- Claude Academy: Claude Code 101
 - Claude Academy: Introduction to Model Context Protocol
 - Claude Academy: Building with the Claude API
 - Claude Academy: Claude Platform 101
 - [AWS Certified Cloud Practitioner](https://www.credly.com/badges/b57717b2-640e-459b-be04-6de7062b1564)
 - [Programme québécois d'entrepreneuriat scientifique (QcES)](https://verified.sertifier.com/fr/verify/37471918795197/)
-- [Parcours Cloud Quest (Cloud Practitioner, Data Analytics, Machine Learning, Serverless Developer, Networking, Solutions Architect)](https://www.credly.com/users/antoine-boucher/badges)
+- [AWS Cloud Quest: Cloud Practitioner](https://www.credly.com/badges/5f355856-1c00-4322-87db-b79af4919f54)
+- [AWS Cloud Quest: Data Analytics](https://www.credly.com/badges/53058a73-f07d-4773-8a8c-4c6067bac2a7)
+- [AWS Cloud Quest: Machine Learning](https://www.credly.com/badges/85e788b1-b632-4396-8b21-2bc651eb43ea)
+- [AWS Cloud Quest: Serverless Developer](https://www.credly.com/badges/3d3e6765-8c1b-4935-ae11-4cdf9ec780b8)
+- [AWS Cloud Quest: Networking](https://www.credly.com/badges/3c080879-5c3b-46d2-9f77-6479ece661f5)
+- [AWS Cloud Quest: Solutions Architect](https://www.credly.com/badges/a71d6cf3-b1ed-414f-855f-4a79d516e171)
 
 ---
 

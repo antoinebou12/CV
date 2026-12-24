@@ -1,0 +1,14 @@
+component "Page web" as w
+rectangle "L’application" {
+  component "Par les notes\ndes gens comme vous" as a
+  component "Par le sens\ndes titres comme celui-ci" as b
+}
+component "Modèle de langage\ndu texte à 384 nombres" as l
+database "Base vectorielle\npersonnes et films" as q
+database "Comptes et\nlistes de films" as m
+w -down-> a
+w -down-> b
+w -right-> m
+b -down-> l
+l -down-> q
+a -down-> q

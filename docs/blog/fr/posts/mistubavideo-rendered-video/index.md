@@ -1,77 +1,76 @@
-# MistubaVideo : rendre des enregistrements de simulation avec Mitsuba
+# Filmer une simulation une fois qu'elle est terminée
 
-> Des poses et champs de surface enregistrés aux images, cartes de chaleur et vidéos.
+> MistubaVideo rejoue des simulations enregistrées dans le moteur Mitsuba 3. Le profilage a fait passer une image de 1,3 s à 0,5 s.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/posts/mistubavideo-rendered-video/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/mistubavideo-rendered-video/index.md
 - Publié: 2026-10-24
-- Mis à jour: 2026-10-24
-- Tags: Mitsuba, Vidéo
-- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)MistubaVideo transforme les sorties de simulation en images et vidéos avec Mitsuba 3. Son moteur par lots traite des séquences OBJ. Le module `mitsuba-video` rejoue les poses des corps et les champs de surface, comme l’usure.
+- Mis à jour: 2026-12-24
+- Tags: Mitsuba, Vidéo, Python, Infographie
+- Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
-## La place du rendu
 
-La simulation calcule le mouvement et les changements de surface. Le rendu montre les déplacements, les régions modifiées dans l’atlas UV et l’évolution des matériaux. Un enregistrement permet de changer la caméra ou l’éclairage sans relancer la simulation.
 
-`python main.py multi --folder exports` traite une séquence OBJ. Les vues, la résolution et les échantillons par pixel règlent le rendu; FFmpeg assemble les images en vidéo ou en GIF. Le rendu de champs ajoute les transformations et textures de chaque image.
+Une simulation qui tourne en temps réel a l'air d'une simulation qui tourne en temps réel. Un article ou une présentation demande le même mouvement avec une lumière réaliste, sans qu'on relance la physique chaque fois que la caméra bouge. J'ai construit MistubaVideo pour ça : on enregistre une fois, puis on filme autant de fois qu'il le faut.
 
-![Un matériau conducteur rugueux rendu avec Mitsuba.](https://antoineboucher.info/CV/blog/posts/mistubavideo-rendered-video/images/roughconductor.png)
+## D'un dossier de fichiers OBJ à un enregistrement
 
-## Le module de rendu
+La première version, en mars 2025, faisait une seule chose. Elle prenait un dossier de fichiers OBJ numérotés, un par pas de temps, rendait chacun avec [Mitsuba 3](https://www.mitsuba-renderer.org/) et assemblait les images en vidéo avec FFmpeg. (Le nom du dépôt contient une coquille depuis ce premier jour. C'est bien Mitsuba.)
 
-| Étape | Données |
-| --- | --- |
-| Entrée | Maillages, matériaux, poses enregistrées et champs de surface |
-| Traitement | Adaptateur de source, mélange des matériaux et rendu Mitsuba |
-| Sortie | Images, CSV de surface, paramètres et MP4 |
+Cela suffit pour des formes qui bougent. Cela ne pouvait pas montrer le sujet de [mon mémoire](https://antoineboucher.info/CV/blog/fr/posts/thesis-wear-texture-space/), où la forme reste la même et où la surface change. En octobre 2026, j'ai ajouté un second moteur qui lit une autre sorte d'entrée : un maillage par objet, la position de chaque objet à chaque image, et une petite image qui indique à quel point chaque endroit de sa surface est usé. Pour chaque image de la vidéo, il place les objets, mélange un matériau propre et un matériau usé selon cette carte, et laisse Mitsuba calculer la lumière.
 
-Le paquet `mitsuba-video` lit un manifeste versionné ou un enregistrement TextureFriction grâce à un adaptateur de source. Le manifeste décrit les corps, maillages, matériaux, poses et images de champs. `ManifestWriter` permet à un autre simulateur de produire ce format.
+*Schéma : La physique se calcule une seule fois, en haut. Tout ce qui suit l'enregistrement peut être refait sans elle.*
 
-Pour chaque image sélectionnée, le module applique les poses enregistrées, mélange les matériaux de base et affectés selon le champ de surface, puis effectue le rendu. Il peut ajouter une carte de chaleur, un panneau d’atlas UV et une courbe de surface couverte avant l’encodage MP4.
+La petite image d'usure fonctionne comme un gradateur. Là où sa valeur est basse, le moteur montre le matériau propre. Là où elle est haute, il montre le matériau usé, et entre les deux il les mélange. Quand les valeurs montent au fil de la vidéo, l'usure apparaît.
 
-```mermaid
-flowchart TD
-  subgraph Inputs[Sorties de simulation]
-    R[Enregistrement TextureFriction]
-    M[Manifeste : maillages, poses et champs]
-  end
-  subgraph Helper[Module mitsuba-video]
-    A[Adaptateur de source]
-    B[Poses et mélange des matériaux]
-    C[Tracé de chemins Mitsuba 3]
-    D[Atlas et courbe de surface couverte]
-  end
-  R --> A
-  M --> A
-  A --> B --> C --> D
-  D --> E[Images et MP4]
-```
+![Un objet sombre au fini métallique rugueux, avec des reflets doux sur ses arêtes](https://antoineboucher.info/CV/blog/posts/mistubavideo-rendered-video/images/roughconductor.png "Un métal rugueux rendu dans Mitsuba. L'usure s'affiche en passant graduellement d'un matériau de ce genre à un autre.")
 
-`inspect` vérifie les entrées et `preview` permet de vérifier le cadrage. `render` produit la séquence; `encode` modifie l’assemblage vidéo à partir des images existantes. Les préréglages comprennent `preview`, `draft` et `paper`.
+Il peut aussi placer à côté de l'image une carte de chaleur et une courbe de la surface couverte. La courbe compte la surface elle-même, y compris les parties que la caméra ne voit pas.
+
+## Trois niveaux de qualité, une habitude
+
+Le tracé de chemins envoie de nombreux rayons aléatoires dans chaque pixel, et l'image se nettoie à mesure qu'on en envoie. Il est donc facile de brûler un après-midi sur une vidéo mal cadrée. Les préréglages servent à l'éviter.
+
+Un *échantillon* est un de ces rayons. S'il y en a trop peu, les pixels voisins ne s'accordent pas et l'image a du grain, comme une photo prise dans le noir. Le dernier préréglage utilise 16 fois plus d'échantillons par pixel que le premier, sur 4 fois plus de pixels.
+
+| Préréglage | Résolution | Échantillons par pixel | Ce que je vérifie |
+| --- | --- | ---: | --- |
+| `preview` | 960 × 540 | 16 | Le cadrage et le mouvement |
+| `draft` | 1280 × 720 | 64 | La séquence complète |
+| `paper` | 1920 × 1080 | 256 | Le rendu final |
+
+Une image `paper` demande 64 fois plus d'échantillons qu'une image `preview`. Le rendu et l'encodage sont aussi des commandes séparées, alors changer la cadence n'oblige pas à tout rendre de nouveau :
 
 ```bash
-mitsuba-video inspect path/to/manifest.json
-mitsuba-video preview path/to/manifest.json
-mitsuba-video render path/to/manifest.json -q preview
+mitsuba-video fixture output/demo --kind cube-throw --frames 24
+mitsuba-video render output/demo -q preview --look plain --no-encode
+mitsuba-video encode output/demo/render_plain --fps 40 --hold 0
 ```
 
-## Lire les résultats
+La première ligne génère un petit exemple, un cube lancé dans les airs, pour essayer l'outil sans aucun simulateur. Si un long rendu est interrompu, `--resume` reprend les images terminées et refuse de les mélanger avec d'autres réglages.
 
-Les sorties comprennent les images de la scène, les images composites, un CSV de surface couverte et `render_config.json`, avec les paramètres et temps de calcul. Les images EXR linéaires sont optionnelles. La courbe mesure la surface couverte du champ enregistré. Elle ne mesure pas la surface visible de l’objet à l’écran.
+![Une boîte blanche et une plus petite boîte grise dans une pièce sombre, entre un mur vert et un mur rouge](https://antoineboucher.info/CV/blog/posts/mistubavideo-rendered-video/images/spotlight.png "Un essai d'éclairage. Les lumières et les caméras appartiennent au moteur de rendu : on peut les changer sans toucher à l'enregistrement.")
 
-Conservez les paramètres d’affichage pour comparer des vidéos : changer l’échelle de la carte de chaleur peut donner une apparence différente au même champ.
+## Le calcul de la lumière était innocent
 
-![Illustration d’un éclairage ponctuel Mitsuba issue du rapport.](https://antoineboucher.info/CV/blog/posts/mistubavideo-rendered-video/images/spotlight.png)
+Quand un traceur de chemins est lent, on soupçonne d'abord le calcul de la lumière. Le profilage d'un enregistrement de vingt cubes sur une plaque a dit autre chose. Une image prenait 1,3 seconde, dont seulement 0,19 pour la lumière. Le reste servait à préparer les textures : chaque image reconstruisait toute la surface de la plaque, même si une seule rayure avait changé. Le démarrage prenait environ 25 secondes, surtout parce que les mêmes fichiers étaient décodés plusieurs fois.
 
-## Sources et tests
+Le correctif a consisté à en faire moins. La surface est maintenant divisée en tuiles et seules celles qui ont changé sont mélangées de nouveau, avec un test qui vérifie que le résultat est identique à une reconstruction complète. Les fichiers sont décodés une fois et partagés. La même scène est passée à 0,50 seconde par image, et le démarrage à environ 6 secondes.
 
-Le paquet documente des tests pytest pour les transformations, le mélange des matériaux, les lecteurs OBJ et MTL, ainsi que le schéma et le générateur de manifestes. Aucun pourcentage mesuré de couverture n’est fourni ici.
+Ce que cela change pour une vidéo de 240 images, soit dix secondes à 24 images par seconde :
 
-[Documentation du module de rendu](https://github.com/ETSim/MistubaVideo/tree/main/packages/mitsuba_video).
+| | Avant | Après |
+| --- | ---: | ---: |
+| Démarrage | environ 25 s | environ 6 s |
+| Une image | 1,3 s | 0,50 s |
+| 240 images, démarrage compris | environ 5 min 40 s | environ 2 min |
 
-Implémentation : [interface de source](https://github.com/ETSim/MistubaVideo/blob/main/packages/mitsuba_video/src/mitsuba_video/source.py), [mélange des matériaux](https://github.com/ETSim/MistubaVideo/blob/main/packages/mitsuba_video/src/mitsuba_video/blend.py).
+La dernière ligne est un calcul à partir des deux autres. Je ne l'ai pas chronométrée à part.
 
-La [documentation du projet](https://antoineboucher.info/CV/blog/fr/projects/notes/mistubavideo/) regroupe le lien source et la terminologie.
+## Me détacher de mon propre format
 
-- [MistubaVideo sur GitHub](https://github.com/ETSim/MistubaVideo)
+Le dernier grand changement, en novembre 2026, a été de retirer mon simulateur du moteur de rendu. Le code qui lit mes enregistrements est passé dans un module d'extension. Le cœur accepte maintenant un manifeste documenté, que n'importe quel programme peut écrire en Python, et des scènes OpenUSD. L'usure y est une grandeur parmi d'autres : la température ou les dommages fonctionnent de la même façon.
+
+L'outil est plus facile à tester et a une chance de servir à quelqu'un qui n'a jamais entendu parler de mon mémoire. La [page du projet](https://antoineboucher.info/CV/blog/fr/projects/notes/mistubavideo/) en donne la vue d'ensemble, et le [dépôt](https://github.com/ETSim/MistubaVideo) contient un carnet qui part du cube.
+

@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script b81a342991a38aa7
+
+00:00:00.500 --> 00:00:02.428
+How bet size changes the result
+
+00:00:03.698 --> 00:00:08.409
+You can have the odds on your side and still lose your money, simply by staking too much.
+
+00:00:08.729 --> 00:00:15.723
+Kelly RM, a research project from the AlgoÉTS club, studies the formula that links the odds to the size of the bet.
+
+00:00:16.993 --> 00:00:23.205
+One notebook takes a price history and backtests a strategy based on the RSI, a momentum indicator.
+
+00:00:23.525 --> 00:00:29.898
+The simulated trades give estimated odds per stock, and the formula turns them into a Kelly fraction.
+
+00:00:31.168 --> 00:00:35.319
+Watch four betting styles face the same coin, in a pure simulation.
+
+00:00:35.639 --> 00:00:39.928
+See typical growth drop to zero when the stake is twice the Kelly amount.
+
+00:00:40.248 --> 00:00:44.059
+Check whether the odds hold up on prices the strategy never saw.
+
+00:00:45.329 --> 00:00:50.265
+The formula is exact, but the odds you feed it are estimates. Keep this one for learning.

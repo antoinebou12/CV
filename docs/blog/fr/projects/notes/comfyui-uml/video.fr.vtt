@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 9a569e367426904f
+
+00:00:00.500 --> 00:00:02.292
+Des diagrammes dans vos flux ComfyUI
+
+00:00:03.562 --> 00:00:08.748
+Un modèle d'image vous peint un château sans broncher, mais demandez-lui un organigramme et les mots tournent en bouillie.
+
+00:00:09.068 --> 00:00:14.006
+Ces nœuds ComfyUI tracent de vrais diagrammes à partir de texte, sur le même canevas que le reste.
+
+00:00:15.276 --> 00:00:20.012
+Vous décrivez le diagramme et un modèle de langage en écrit la source, ou vous l'écrivez vous-même.
+
+00:00:20.332 --> 00:00:25.918
+Le nœud de rendu l'envoie au service Kroki ou la dessine en local, puis un visualiseur affiche le résultat.
+
+00:00:27.188 --> 00:00:31.770
+Combinez un modèle Ollama local et le rendu Mermaid local, et oubliez les services en ligne.
+
+00:00:32.090 --> 00:00:37.382
+Collez le texte Mermaid, PlantUML ou Graphviz que vous avez déjà, et recevez une image.
+
+00:00:37.702 --> 00:00:42.480
+Dans le visualiseur, zoomez, copiez un lien ou enregistrez le diagramme dans ComfyUI.
+
+00:00:43.750 --> 00:00:48.975
+Les mots dans les boîtes sont de vrais mots. En génération d'images, ça mérite d'être dit.

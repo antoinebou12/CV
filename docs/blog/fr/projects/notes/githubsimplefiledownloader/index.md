@@ -1,86 +1,113 @@
-# GithubSimpleFileDownloader : Une extension liée à la structure des pages
+# GithubSimpleFileDownloader : un seul fichier d'un dépôt
 
-> Cette extension archivée tentait d’ajouter des boutons de téléchargement aux explorateurs de dépôts. Son implémentation GitHub montre la fragilité d’une…
+> Une extension de navigateur de 2019 qui ajoutait un bouton de téléchargement et la taille des fichiers aux listes de GitHub, GitLab et Bitbucket.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/githubsimplefiledownloader/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/githubsimplefiledownloader/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/GithubSimpleFileDownloader
-- Révision inspectée: dfdd7966db41841e272eddfeefe80332feab161d
+- Créé: 2019-04-21. Dernière activité: 2022-09-29 (archivé)
+- Commits : 7. Étoiles : 3. Licence : -
+- Langages : JavaScript 98%, CSS 2%
 
-## Résumé
 
-Cette extension archivée tentait d’ajouter des boutons de téléchargement aux explorateurs de dépôts. Son implémentation GitHub montre la fragilité d’une intégration fondée sur le DOM d’un autre site plutôt que sur une interface stable.
 
-**Pourquoi il existe:** Extension de navigateur injectant un bouton de téléchargement direct de fichier unique dans GitHub et GitLab.
+## Le problème réglé
 
-**Cas d’usage:** Téléchargement immédiat d'un fichier isolé sans cloner le dépôt entier.
+On veut un seul fichier d'un projet, et le site propose tout le dépôt en ZIP, ou quelques clics jusqu'à la vue brute. Cette extension Chrome plaçait une petite icône à côté de chaque nom dans la liste des fichiers. Sur un fichier, un clic le télécharge ; sur un dossier, il l'ouvre.
 
-## Cas d’utilisation
+Elle ne fonctionne plus. Le README le dit, et le dépôt est archivé. Elle reste ici comme une courte leçon sur ce qu'une extension de navigateur peut faire, et pourquoi elle peut cesser de le faire.
 
-Une extension Chrome qui ajoute un lien de téléchargement et la taille de chaque fichier dans GitHub, GitLab et Bitbucket.
+![Une liste de fichiers GitHub avec une icône de téléchargement et la taille à côté de chaque fichier](https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/dfdd7966db41841e272eddfeefe80332feab161d/images/githubviewsmall.png)
 
-- **Ajouter des icônes aux listes** (Visiteur de dépôt, Site d’hébergement Git): manifest.json injecte inject_github.js, inject_gitlab.js ou inject_bitbucket.js selon le site ; chaque script ajoute une icône-lien à chaque ligne (td.content, td.tree-item-file-name ou tr.iterable-item).
-- **Télécharger un seul fichier** (Visiteur de dépôt, Site d’hébergement Git): Le script réécrit le lien blob en URL brute (raw.githubusercontent.com sur GitHub, /raw/ sur GitLab), récupère le texte et pose une URL d’objet Blob avec l’attribut download.
-- **Afficher la taille du fichier** (Visiteur de dépôt, Site d’hébergement Git): Sur GitHub, getFileURLDocument() charge la page du fichier avec XMLHttpRequest et changeFileSize() copie la ligne Bytes/KB/MB dans un span près de l’icône.
-- **Ouvrir un dossier par l’icône** (Visiteur de dépôt, Site d’hébergement Git): Les chemins sans extension sont traités comme des dossiers : l’icône renvoie alors à la page du dossier au lieu de télécharger.
+## Ce qui se passe sur une page
 
-### Scénario : Récupérer un seul fichier de config sur GitHub
+Un **script de contenu** est du JavaScript que le navigateur exécute dans une page Web que vous visitez. Il peut lire et changer ce que vous voyez, un peu comme des notes dans la marge du livre de quelqu'un d'autre.
 
-1. Charger l’extension dans Chrome (Manifest V2, scripts de contenu pour github.com, gitlab.com et bitbucket.org).
-2. Ouvrir la liste de fichiers d’un dépôt sur github.com ; inject_github.js attend que document.readyState soit complete.
-3. Une petite icône GitHub et une taille s’affichent à côté de chaque fichier.
-4. Cliquer sur l’icône du fichier : le contenu brut est enregistré sous le nom du fichier.
-5. Si les icônes n’apparaissent pas, actualiser la page comme le conseille le README ; son titre signale aussi que l’extension ne fonctionne plus.
+**Ajouter les icônes de téléchargement**
 
-## Langages (octets GitHub Linguist)
-
-| Langage | % |
-| --- | ---: |
-| JavaScript | 97.74 |
-| CSS | 2.26 |
-
-## Fonctions et composants
-
-- **Injection dans la page** — Le script GitHub attend que le document soit prêt, trouve les cellules td.content et insère icônes, liens et tailles. Des scripts distincts visent GitLab et Bitbucket. Chaque adaptateur dépend du balisage du site.
-- **Téléchargement du fichier brut** — Le script transforme un lien de fichier en lien brut, récupère le texte et crée un téléchargement Blob. Ce parcours textuel ne doit pas être supposé préserver tous les fichiers binaires.
-
-## Architecture
-
-Composants et connexions vérifiés dans le dépôt.
-
-- Page du dépôt → Script injecté
-- Script injecté → Extraction des liens du DOM
-- Extraction des liens du DOM → Requête du fichier brut
-- Requête du fichier brut → Lien de téléchargement Blob
-
-```mermaid
-flowchart LR
-  n0["Page du dépôt"]
-  n1["Script injecté"]
-  n2["Extraction des liens du DOM"]
-  n3["Requête du fichier brut"]
-  n4["Lien de téléchargement Blob"]
-  n0 --> n1
-  n1 --> n2
-  n2 --> n3
-  n3 --> n4
+```text
+actors: Vous | Extension | Page GitHub | Hôte brut
+Vous -> Page GitHub: Ouvrez un dépôt
+Extension -> Page GitHub: Attend que la page soit prête
+Extension -> Page GitHub: Ajoute une icône et une case de taille
+Extension -> Hôte brut: Va chercher chaque fichier de la liste
+Hôte brut --> Extension: Le texte du fichier
+Extension -> Page GitHub: Change l'icône en lien de téléchargement
+Extension -> Page GitHub: Lit la taille sur la page du fichier
+Vous -> Page GitHub: Cliquez sur l'icône
 ```
 
-**Un parcours dans le code:** Partez de querySelectorAll('td.content') et examinez les positions des nœuds utilisés pour trouver le lien. Une modification du tableau peut casser ce parcours avant toute requête réseau.
+*Schéma : Un script par site, parce que chaque site dessine sa liste autrement.*
 
-## Limites et points à vérifier
+## Faire d'un lien un téléchargement
 
-Le README indique explicitement que l’extension ne fonctionne pas. Il s’agit d’une implémentation historique, sans recommandation d’usage actuelle.
+[src/inject/inject_github.js](https://github.com/antoinebou12/GithubSimpleFileDownloader/blob/dfdd7966db41841e272eddfeefe80332feab161d/src/inject/inject_github.js#L65-L92)
 
-## Fichiers à lire
+```javascript
+  async function fetchDownloadLink(id){
+	return await fetch(getRawLink(id)[0])
+		.then(function(response) {
+			response.text().then(function(text) {
+				// get link element
+				tdContainer_linkId = document.querySelectorAll('td.content')[id]
+				newLinkElement = tdContainer_linkId.childNodes[3]
 
-- [manifest.json](https://github.com/antoinebou12/GithubSimpleFileDownloader/blob/master/manifest.json)
-- [src/inject/inject_github.js](https://github.com/antoinebou12/GithubSimpleFileDownloader/blob/master/src/inject/inject_github.js)
-- [src/inject/inject_gitlab.js](https://github.com/antoinebou12/GithubSimpleFileDownloader/blob/master/src/inject/inject_gitlab.js)
+				if(getRawLink(id)[1] == false){
+					let dataFile = new Blob([text], {type: 'text/plain'});
+					newDownloadUrl = window.URL.createObjectURL(dataFile);
+
+					newLinkElement.setAttribute("href", newDownloadUrl)
+					newLinkElement.setAttribute("download", /[^/]*$/.exec(getRawLink(id)[0])[0])
+					getFileURLDocument(id).then(function(result) {
+						changeFileSize(id, result);
+					});
+				}else{
+
+					newLinkElement.setAttribute("href", getRawLink(id)[0])
+				}
+
+			})
+		.catch(function(error){
+			console.error(id, error)
+		})
+	}) 
+  }
+```
+
+- Lignes 1-2 : Demande la version brute du fichier de la rangée `id` : la même adresse sur l'hôte brut, sans `blob/`.
+- Lignes 3-6 : Lit la réponse comme du texte et trouve le lien de l'icône dans la rangée.
+- Lignes 9-12 : Un **Blob** est un fichier gardé dans la mémoire du navigateur. `createObjectURL` lui donne une adresse temporaire, et l'attribut `download` fait qu'un clic l'enregistre sous son nom.
+- Lignes 13-15 : Puis va chercher la page normale du fichier pour lire sa taille.
+- Lignes 16-19 : Un dossier garde un lien ordinaire.
+
+Deux choix sont à remarquer. Chaque fichier de la liste est téléchargé dès le chargement de la page, même sans aucun clic, ce qui gaspille sur un gros dossier. Et le fichier est lu comme du texte : une image ou un programme en ressortirait probablement abîmé.
+
+## Pourquoi elle a cessé
+
+Les scripts trouvent les rangées grâce aux noms de classes internes de la page, comme `td.content`. Les sites refont leur apparence, ces noms changent, et le script ne trouve plus rien. La leçon probable : plus on dépend de la mise en page des autres, plus vite on casse. Chrome a aussi depuis abandonné la version 2 du format d'extension, celle que ce fichier déclare.
+
+Un dossier est reconnu à son absence d'extension : des fichiers comme `LICENSE` étaient donc traités comme des dossiers.
+
+## La regarder aujourd'hui
+
+Pour lire le code ou le réparer, chargez le dossier comme extension non empaquetée. Le README ne donne pas ces étapes ; ce sont les étapes habituelles de Chrome pour les développeurs, et un Chrome actuel refusera l'ancien format tant que `manifest.json` n'est pas porté à la version 3.
+
+```bash
+git clone https://github.com/antoinebou12/GithubSimpleFileDownloader.git
+# then: chrome://extensions, Developer mode, "Load unpacked"
+```
+
+## Les accès nécessaires
+
+| Elle demande | Pour | À savoir |
+| --- | --- | --- |
+| Les pages de github.com, gitlab.com et bitbucket.org | Ajouter les icônes | Elle s'exécute sur toutes les pages de ces sites |
+| La permission `contentSettings` | Déclarée dans le manifeste | Je n'ai trouvé aucun code qui l'utilise |
+| Le réseau | Aller chercher les fichiers et leurs pages | Avec votre session ouverte sur le même site |
 
 

@@ -1,0 +1,18 @@
+left to right direction
+actor "Editor" as e
+actor "Reviewer" as r
+actor "Coding agent" as a
+rectangle "SDD Studio" {
+  usecase "Answer the guided\ninterview" as u1
+  usecase "Ask AI for a proposal" as u2
+  usecase "Accept or reject\nproposals" as u3
+  usecase "Freeze a baseline" as u4
+  usecase "Read the specification\nand propose changes" as u5
+  usecase "Move board cards" as u6
+}
+e --> u1
+e --> u2
+r --> u3
+r --> u4
+a --> u5
+a --> u6

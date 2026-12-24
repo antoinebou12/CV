@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Turns simulation results into a proper film"
+  goal:
+    - "A simulation can run for hours and leave you with a folder of numbered files that nobody wants to look at."
+    - "MistubaVideo takes that folder and renders it as a video with realistic light and materials."
+  parts: ["Simulation recording", "Scene for each frame", "Mitsuba 3 renderer", "FFmpeg video"]
+  how:
+    - "It reads the recorded shapes and positions, and prepares a scene for each frame."
+    - "Mitsuba 3 follows the light through every scene, and FFmpeg joins the images into a video."
+  uses:
+    - { label: "Change the camera", say: "Show the same result from the front or from above without running the simulation again." }
+    - { label: "Show the wear", say: "Let a worn material appear where the surface was touched, with a heatmap if you want one." }
+    - { label: "Preview first", say: "Check the framing on a quick version before you launch the high-quality one." }
+  close: "And yes, two letters of Mitsuba traded places in the project's name. The videos come out fine anyway."
+fr:
+  tagline: "Vos simulations deviennent un vrai film"
+  goal:
+    - "Une simulation peut tourner pendant des heures et vous laisser un dossier de fichiers numérotés que personne n'a envie de regarder."
+    - "MistubaVideo prend ce dossier et en tire une vidéo, avec une lumière et des matériaux réalistes."
+  parts: ["Enregistrement de simulation", "Scène par image", "Rendu Mitsuba 3", "Vidéo FFmpeg"]
+  how:
+    - "L'outil lit les formes et les positions enregistrées, puis prépare une scène pour chaque image."
+    - "Mitsuba 3 suit la lumière dans chaque scène, et FFmpeg assemble les images en vidéo."
+  uses:
+    - { label: "Changer de caméra", say: "Montrez le même résultat de face ou de haut, sans relancer la simulation." }
+    - { label: "Montrer l'usure", say: "Faites apparaître un matériau usé là où la surface a été touchée, avec une carte de chaleur au besoin." }
+    - { label: "Prévisualiser d'abord", say: "Vérifiez le cadrage sur une version rapide avant de lancer celle de haute qualité." }
+  close: "Et oui, deux lettres de Mitsuba ont changé de place dans le nom du projet. Les vidéos sortent bien quand même."

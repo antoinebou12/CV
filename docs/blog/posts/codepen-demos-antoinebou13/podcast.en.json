@@ -1,64 +1,60 @@
 {
-  "title": "A public lab notebook, nine pens deep",
+  "title": "Six pens, zero libraries",
   "lines": [
     {
       "speaker": "A",
-      "text": "Before this blog existed, where did Antoine try out his front-end ideas? On CodePen, where a pen previews instantly and anyone can fork it."
+      "text": "In 2017 Antoine made a wave out of green cubes. It needed Three.js. This month he made it again with no library at all."
     },
     {
       "speaker": "B",
-      "text": "So it's like a public sketchbook for code."
+      "text": "Why redo something that already worked?"
     },
     {
       "speaker": "A",
-      "text": "That's how he describes it. This page collects nine pens from around 2016 and 2017, the jQuery and plain JavaScript years, each shown as a live embed you can play with."
+      "text": "He wanted his old CodePen experiments on his own site. So he rebuilt six of them, and checked how much of the old code was still needed."
     },
     {
       "speaker": "B",
-      "text": "What kind of things are in there?"
+      "text": "And how much was?"
     },
     {
       "speaker": "A",
-      "text": "Small UI experiments first. A sign-up form, a fake terminal where what you type shows up in the prompt, and a sticky header with jump links. Then widgets: a four-step progress bar, a date range picker with departure and return fields, and a countdown timer that plays a sound at zero."
+      "text": "Very little. jQuery, the timer plugin, the drawing helpers: the browser does all of that now."
     },
     {
       "speaker": "B",
-      "text": "A countdown that beeps, nice. Anything more ambitious?"
+      "text": "Give me an example."
     },
     {
       "speaker": "A",
-      "text": "One uses the screen capture feature built into the browser. You start a capture, see a live preview with a red recording border, and a log panel shows the track settings."
+      "text": "The countdown. The old one removed a second at every tick. But browsers slow down timers when a tab is in the background, so it ran late. The new one remembers when it should end, and works out what's left."
     },
     {
       "speaker": "B",
-      "text": "I like that it shows what's happening underneath."
+      "text": "That's a nice small lesson. What else can I play with?"
     },
     {
       "speaker": "A",
-      "text": "Then two bigger demos. The first is a full-screen blackboard on an HTML5 canvas. You pick pen color and size, drag in images, save a P N G, or wipe everything."
+      "text": "A blackboard. Draw with a mouse, a finger or a stylus, drop a photo on it, save it. There is also a tiny terminal that answers you, a form with steps, and a screen preview that never leaves your computer."
     },
     {
       "speaker": "B",
-      "text": "And the second?"
+      "text": "And the cubes?"
     },
     {
       "speaker": "A",
-      "text": "A Three dot J S wave. A grid of green cubes moves in a sine wave, and you control the camera with mouse, keyboard, scroll zoom or even a gamepad."
+      "text": "Still the star. It turns every corner by hand, sorts the cubes from back to front and paints them in that order. Fine for a few hundred cubes. For a real scene, he says he'd go back to Three.js."
     },
     {
       "speaker": "B",
-      "text": "That one's mesmerizing. Why keep them all?"
+      "text": "So libraries aren't bad."
     },
     {
       "speaker": "A",
-      "text": "CodePen taught Antoine to get feedback in under 400 lines. The blackboard and the wave are the ones he reopens when someone asks whether he can prototype a UI fast."
-    },
-    {
-      "speaker": "B",
-      "text": "The full page has every embed to try live."
+      "text": "Not at all. They were ahead of the browser, and the browser caught up. What he misses is the rhythm. An idea after supper, something moving on the screen ten minutes later."
     }
   ],
-  "source_hash": "06908588f7428aa5",
-  "audio_hash": "589dd07999ec39be",
-  "duration_seconds": 103
+  "audio_hash": "83431e59e44331b1",
+  "duration_seconds": 89,
+  "source_hash": "1ae681514cdeda6b"
 }

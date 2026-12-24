@@ -1,98 +1,120 @@
-# LLM2SVG : Analyser les données avant de parler de modèle
+# LLM2SVG : des outils pour étudier des dessins écrits par des modèles
 
-> Ce fork LLM2SVG contient des outils de données SVG et une structure d’évaluation. L’implémentation permet d’examiner exemples et contraintes, sans…
+> Des utilitaires Python qui chargent des descriptions et des dessins SVG, les vérifient selon des règles strictes et les analysent avant l'entraînement.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/llm2svg/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/llm2svg/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-10-23
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/LLM2SVG
-- Révision inspectée: a8337761b49bbdcbac24f58c6adc5f17d1ac2a07
+- Créé: 2025-03-07. Dernière activité: 2025-03-08. Fork de pranavAL/LLM2SVG
+- Commits : 5. Étoiles : 0. Licence : -
+- Langages : Python 100%
 
-## Résumé
 
-Ce fork LLM2SVG contient des outils de données SVG et une structure d’évaluation. L’implémentation permet d’examiner exemples et contraintes, sans démontrer un modèle texte-vers-SVG terminé ou entraîné.
 
-**Pourquoi il existe:** Générateur et validateur Python d'illustrations vectorielles SVG à partir de descriptions en langage naturel.
+## Le problème
 
-**Cas d’usage:** Génération automatisée d'icônes et d'illustrations vectorielles pour systèmes de design.
+Le SVG est une image écrite en texte : `<circle cx="50" cy="50" r="40"/>` dessine un cercle. Un modèle de langage écrit du texte, il peut donc dessiner. Bien le faire est plus difficile : le fichier peut être invalide, trop gros, ou ne ressembler en rien à la demande.
 
-## Cas d’utilisation
+La tâche ici est de transformer une courte description, comme « a starlit night over snow-covered peaks », en SVG. Elle vient avec des règles de concours : au plus 10 000 octets, seulement les éléments autorisés, aucune image intégrée ou externe, et une note selon la proximité entre l'image rendue et le texte.
 
-Outils Python et données pour un défi texte vers SVG : charger les consignes, valider les SVG, créer et rendre des formes.
+La description de la tâche vient de [pranavAL/LLM2SVG](https://github.com/pranavAL/LLM2SVG). Mon fork ajoute le dossier de données et les utilitaires Python. Il ne contient pas de modèle.
 
-- **Charger consignes et SVG** (Chercheur en ML): SVGDataLoader (utils/data_loader.py) lit data/train/train.csv et data/test/test.csv et rassemble les SVG rangés sous data/train/svg/<id>/ ; SVGDataset (utils/svg_dataset.py) les expose comme Dataset PyTorch.
-- **Valider les contraintes SVG** (Chercheur en ML): SVGConstraints.validate_svg (utils/svg_constraints.py) refuse les fichiers de plus de 10 000 octets et tout élément ou attribut hors de la liste permise, avec une analyse defusedxml.
-- **Repérer les termes clés** (Chercheur en ML): TextParser (utils/text_parser.py) repère couleurs, formes, motifs, matières, vêtements, paysages et architecture dans une description et en déduit une catégorie principale.
-- **Composer un SVG de formes** (Chercheur en ML): utils/svg_utils.py fournit des fonctions pour rect, circle, ellipse, path, polygon, line et group, un générateur de palette, generate_shapes et optimize_svg qui raccourcit les nombres.
-- **Convertir un SVG en PNG** (Chercheur en ML, Moteur cairosvg): svg_to_png (utils/svg_utils.py) appelle cairosvg.svg2png et écrit un fichier ou renvoie les octets PNG.
-- **Analyser le jeu de SVG** (Chercheur en ML): SVGAnalyzer (utils/svg_analyzer.py) compte les SVG, mesure leur taille, recense les éléments, valide chaque fichier et trace un histogramme des tailles face à la limite de 10 Ko.
+## Ce qu'il contient
 
-### Scénario : Vérifier des SVG candidats avant soumission
+| Partie | Rôle |
+| --- | --- |
+| `data/train` | 15 descriptions avec 52 dessins d'exemple faits avec plusieurs modèles |
+| `svg_constraints.py` | Refuse un fichier qui enfreint les règles |
+| `data_loader.py`, `svg_dataset.py` | Associent chaque description à ses dessins, prêts pour PyTorch |
+| `svg_analyzer.py` | Compte les tailles et les éléments, et fait un rapport par modèle source |
+| `text_parser.py` | Repère les couleurs, les formes et les matières d'une description |
+| `svg_utils.py` | Construit des formes simples et rend le SVG en PNG avec cairosvg |
 
-1. Pointer SVGDataLoader vers le dossier data/ local (le chemin par défaut vise le disque Windows de l’auteur).
-2. Lire les consignes de data/train/train.csv, par exemple « a starlit night over snow-covered peaks ».
-3. Lancer SVGAnalyzer.validate_all_svgs("train") pour tester chaque SVG de data/train/svg/ avec SVGConstraints.
-4. Appeler generate_summary_report pour obtenir un tableau des tailles et des sources déduites, puis plot_svg_size_distribution.
-5. Rendre un SVG valide avec svg_to_png pour le comparer à la consigne.
+*Schéma : Les boîtes pleines existent dans le dépôt. Les pointillées, le modèle et la notation, restent à écrire.*
 
-## Langages (octets GitHub Linguist)
+## Le gardien à l'entrée
 
-| Langage | % |
-| --- | ---: |
-| Python | 100 |
+On ne peut pas se fier à un fichier généré. Il pourrait contenir un script, appeler une adresse web ou cacher une image. Le validateur vérifie d'abord la taille, analyse le XML avec `defusedxml`, qui refuse les attaques XML connues, puis examine chaque élément selon une liste d'autorisations : tout ce qui n'est pas nommé est refusé.
 
-## Démarrage (commandes du dépôt, non exécutées ici)
+[utils/svg_constraints.py](https://github.com/antoinebou12/LLM2SVG/blob/a8337761b49bbdcbac24f58c6adc5f17d1ac2a07/utils/svg_constraints.py#L193-L221)
 
-### README.md · Dependencies
+```python
+# Check elements and attributes
+for element in tree.iter():
+    # Check for disallowed elements
+    tag_name = element.tag.split('}')[-1]
+    if tag_name not in elements:
+        raise ValueError(f'Disallowed element: {tag_name}')
 
-```bash
-pip install cairosvg torch torchvision
+    # Check attributes
+    for attr, attr_value in element.attrib.items():
+        # Check for disallowed attributes
+        attr_name = attr.split('}')[-1]
+        if (
+            attr_name not in self.allowed_elements[tag_name]
+            and attr_name not in self.allowed_elements['common']
+        ):
+            raise ValueError(f'Disallowed attribute: {attr_name}')
+
+        # Check for embedded data
+        if 'data:' in attr_value.lower():
+            raise ValueError('Embedded data not allowed')
+        if ';base64' in attr_value:
+            raise ValueError('Base64 encoded content not allowed')
+
+        # Check that href attributes are internal references
+        if attr_name == 'href':
+            if not attr_value.startswith('#'):
+                raise ValueError(
+                    f'Invalid href attribute in <{tag_name}>. Only internal references (starting with "#") are allowed. Found: "{attr_value}"'
+                )
 ```
 
+- Lignes 2 : On parcourt chaque élément du dessin.
+- Lignes 4-6 : On enlève l'espace de noms XML, puis on refuse toute balise absente de la liste.
+- Lignes 9-16 : Chaque attribut doit être permis pour cette balise ou pour toutes.
+- Lignes 18-22 : Aucune donnée cachée dans une valeur.
+- Lignes 24-29 : Un lien ne peut viser que l'intérieur du même fichier.
 
-## Fonctions et composants
+## Charger un exemple
 
-- **Chargement et contraintes** — SVGAnalyzer utilise SVGDataLoader et SVGConstraints. Il énumère les exemples, relève les tailles et vérifie les contraintes. Le chargement et la validation constituent des responsabilités distinctes.
-- **Rapports sur les données** — L’analyseur compte les noms d’éléments et conserve des résultats de validation par exemple. Sa méthode de résumé retourne un DataFrame pandas. Le comptage utilise une expression régulière pour tolérer du SVG mal formé.
+**Lire un élément d'entraînement**
 
-## Architecture
-
-Composants et connexions vérifiés dans le dépôt.
-
-- Fichiers du jeu de données → SVGDataLoader
-- SVGDataLoader → Analyse des éléments et tailles
-- SVGDataLoader → Vérifications des contraintes
-- Analyse des éléments et tailles → Rapport de données
-- Vérifications des contraintes → Rapport de données
-
-```mermaid
-flowchart LR
-  n0["Fichiers du jeu de données"]
-  n1["SVGDataLoader"]
-  n2["Analyse des éléments et tailles"]
-  n3["Vérifications des contraintes"]
-  n4["Rapport de données"]
-  n0 --> n1
-  n1 --> n2
-  n1 --> n3
-  n2 --> n4
-  n3 --> n4
+```text
+actors: Votre code | SVGDataset | Chargeur | Validateur
+Votre code -> SVGDataset: Donne-moi l'élément 0
+SVGDataset -> Chargeur: Description et chemin du dessin
+Chargeur --> SVGDataset: Les deux
+SVGDataset -> Validateur: Ce SVG respecte-t-il les règles ?
+Validateur --> SVGDataset: Oui, ou une erreur
+SVGDataset --> Votre code: Description et SVG
 ```
 
-**Un parcours dans le code:** Suivez validate_all_svgs et comparez-le à analyze_elements. Respecter les contraintes et posséder des noms d’éléments plausibles sont deux vérifications différentes; aucune ne prouve la ressemblance visuelle avec une consigne.
+Quand un dessin échoue, le jeu de données affiche pourquoi et rend un `<svg></svg>` vide. Attention : un exemple vide peut se glisser dans l'entraînement sans qu'on le remarque.
 
-## Limites et points à vérifier
+## Le faire tourner
 
-L’analyseur possède un chemin de données par défaut propre à une machine. Ces utilitaires ne permettent pas de déduire qualité du modèle, résultats d’entraînement ou scores.
+Il n'y a pas de fichier de dépendances. Le code importe PyTorch, pandas, matplotlib, `defusedxml` et `cairosvg`. Le chemin de données par défaut des classes de chargement désigne l'ordinateur de l'auteur : passez le vôtre.
 
-## Fichiers à lire
+```python
+from utils.svg_dataset import SVGDataset
 
-- [utils/svg_analyzer.py](https://github.com/antoinebou12/LLM2SVG/blob/main/utils/svg_analyzer.py)
-- [utils/data_loader.py](https://github.com/antoinebou12/LLM2SVG/blob/main/utils/data_loader.py)
-- [utils/svg_constraints.py](https://github.com/antoinebou12/LLM2SVG/blob/main/utils/svg_constraints.py)
+dataset = SVGDataset(split="train", data_dir="data")
+print(len(dataset), dataset[0]["description"])
+```
+
+J'ai écrit ceci à partir des signatures des classes, sans le lancer. Tout se passe sur des fichiers locaux, sans compte, clé ni réseau.
+
+## Les limites
+
+- Le README montre `from model import Model`, mais il n'y a pas de `model.py`.
+- La note de similarité qu'il décrit, avec un modèle SigLIP, n'est pas programmée.
+- Le test intégré d'un fichier trop gros utilise 6 000 caractères, sous la limite de 10 000 octets : cet exemple n'échoue pas comme annoncé.
+- Le dépôt n'a pas de fichier de licence.
 
 

@@ -1,0 +1,14 @@
+component "Web page" as w
+rectangle "The app" {
+  component "By ratings\npeople like you" as a
+  component "By meaning\ntitles like this one" as b
+}
+component "Language model\ntext to 384 numbers" as l
+database "Vector database\npeople and films" as q
+database "Accounts and\nfilm lists" as m
+w -down-> a
+w -down-> b
+w -right-> m
+b -down-> l
+l -down-> q
+a -down-> q

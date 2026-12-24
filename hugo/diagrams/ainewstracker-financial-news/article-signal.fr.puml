@@ -1,0 +1,10 @@
+start
+:Toutes les cinq barres de prix,\nlire les articles récents;
+if (Assez d'articles\nnettement positifs ?) then (oui)
+  :Acheter;
+elseif (Assez d'articles\nnettement négatifs ?) then (oui)
+  :Vendre;
+else (non)
+  :Ne rien faire;
+endif
+stop

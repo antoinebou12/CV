@@ -1,54 +1,160 @@
-# BatchBacktesting : comparer des simulations de stratégie
+# BatchBacktesting : une règle de trading, des centaines de titres
 
-> BatchBacktesting exécute des backtests Python sur plusieurs instruments en conservant les hypothèses et les résultats visibles.
+> Du code Python d’AlgoÉTS qui rejoue une règle de trading sur de nombreux titres et cryptomonnaies et réunit les résultats dans un tableau.
 
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/batchbacktesting/
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/batchbacktesting/index.md
 - Publié: 2026-10-24
-- Mis à jour: 2026-11-06
+- Mis à jour: 2026-12-23
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/AlgoETS/BatchBacktesting
-- Révision inspectée: 6aae4af0733c248ae4c4dec1b25affa942f8037d
+- Créé: 2023-03-29. Dernière activité: 2026-11-26
+- Commits : 41. Étoiles : 3. Licence : MIT
+- Langages : HTML 100%
 
 
-## Cas d’utilisation
 
-Carnets d'AlgoÉTS qui testent en parallèle des stratégies d'indicateurs sur le S&P 500 et des cryptos, avec CSV et graphiques.
+## Pourquoi ce projet
 
-- **Constituer l'univers de titres** (Chercheur en stratégie, Liste S&P 500 (Wiki)): get_SP500() lit la table des symboles du S&P 500 sur Wikipédia avec pandas.read_html, et get_all_crypto() renvoie une liste fixe de paires crypto comme BTCUSD et ETHUSD.
-- **Télécharger les cours** (Chercheur en stratégie, API de cours FMP): process_instrument appelle le point historical-price-full de FMP pour les actions, ou sa variante crypto, avec la clé FMP_API_KEY lue dans l'environnement par src/config.py.
-- **Tester une stratégie en lot** (Chercheur en stratégie, API de cours FMP): run_backtests(tickers, strategy=EMA, num_threads=12, generate_plots=True) lance backtesting.py sur chaque titre dans un pool de fils et écrit output/raw/<Stratégie>/<titre>-<début>-<fin>.csv.
-- **Toutes stratégies, un titre** (Chercheur en stratégie): run_backtests_strategies(["BMO"], STRATEGIES_STR) soumet chaque stratégie définie dans src/strategies.py (EMA, RSI, MACD, bandes de Bollinger, ADX, TRIX…) pour les instruments donnés.
-- **Comparer au buy & hold** (Chercheur en stratégie): analyse.ipynb charge output/raw/<Stratégie>/*.csv, classe les instruments selon Return [%] et trace les cinq meilleurs face au Buy & Hold Return [%] avec matplotlib.
-- **Ouvrir les graphiques HTML** (Chercheur en stratégie): Avec generate_plots=True, plot_results enregistre chaque graphique backtesting.py dans output/charts/<Stratégie>/<titre>-<début>-<fin>.html ; le dépôt contient déjà ceux de 23 stratégies.
+Un backtest rejoue une règle de trading sur des prix passés : « si j’avais suivi cette règle, que se serait-il passé ? » Un essai sur un seul titre prouve très peu, car n’importe quelle règle paraît brillante sur un certain graphique. La même règle appliquée à des centaines de titres montre à quelle fréquence elle marche et à quel point elle peut échouer.
 
-### Scénario : Tester l'EMA sur le S&P 500
+C’est ce que fait ce projet. Il vient d’AlgoÉTS, le club étudiant de trading algorithmique de l’ÉTS que j’ai dirigé, et s’adresse à qui apprend à tester une idée avant d’y croire. C’est un outil d’étude, pas un conseil de placement, et aucun résultat ne dit ce qu’une règle fera ensuite.
 
-1. Installer les dépendances avec pip install -r requirements.txt et définir FMP_API_KEY dans l'environnement (voir .env.exemple).
-2. Lancer jupyter notebook et ouvrir batch.ipynb.
-3. Exécuter la cellule tickers = get_SP500() puis run_backtests(tickers, strategy=EMA, num_threads=12, generate_plots=True).
-4. Consulter output/EMA-<début>-<fin>.csv pour les résultats combinés et output/charts/EMA/ pour un graphique HTML par titre.
-5. Ouvrir analyse.ipynb et exécuter la section EMA pour voir les meilleurs rendements et les comparer au buy and hold.
+## Un backtest assez petit pour le faire à la main
 
-## Langages (octets GitHub Linguist)
+Supposons qu’une règle ouvre 10 transactions. Chacune a un seuil de perte 10 % sous l’entrée et un objectif 25 % au-dessus. Trois atteignent l’objectif et sept touchent le seuil : 3 × 25 donne 75 points, 7 × 10 donne 70, il reste donc 5 points d’avance. Ajoutons 0,4 point de frais par transaction, 4 points au total : il ne reste qu’un point.
 
-| Langage | % |
-| --- | ---: |
-| HTML | 99.98 |
-| Jupyter Notebook | 0.02 |
-| Python | 0 |
+La part de gagnantes nécessaire pour ne rien perdre est 10 / (10 + 25), environ 29 %. Une règle peut donc perdre la plupart de ses transactions et finir en avance, et un taux de réussite élevé ne dit rien à lui seul. Une transaction réelle peut aussi se fermer avant l’un ou l’autre niveau, et les gains se composent : le vrai chiffre vient de la simulation.
 
-## Démarrage (commandes du dépôt, non exécutées ici)
+## Ce qui arrive à chaque titre
 
-### README.md · Installation
+*Schéma : Chaque titre est traité à part : un échec n’arrête pas les autres.*
 
-```bash
-git clone https://github.com/username/BatchBacktesting.git
-cd BatchBacktesting
-pip install -r requirements.txt
+**Une stratégie appliquée au S&P 500**
+
+```text
+actors: Carnet | Wikipédia | Lanceur | API de prix | Backtest
+Carnet -> Wikipédia: Quelles entreprises sont dans le S&P 500 ?
+Wikipédia --> Carnet: Liste des symboles
+Carnet -> Lanceur: `run_backtests(tickers, EMA)`
+== pour chaque titre, en parallèle
+Lanceur -> API de prix: Historique quotidien, avec votre clé
+API de prix --> Lanceur: JSON, jour le plus récent d’abord
+Lanceur -> Lanceur: Nettoie et inverse l’ordre
+Lanceur -> Backtest: Prix et classe de stratégie
+Backtest --> Lanceur: Statistiques et transactions
+== après le dernier titre
+Lanceur --> Carnet: Un tableau, aussi écrit en CSV
 ```
 
+[src/BatchBacktesting.py](https://github.com/AlgoETS/BatchBacktesting/blob/6aae4af0733c248ae4c4dec1b25affa942f8037d/src/BatchBacktesting.py#L85-L102)
+
+```python
+try:
+
+    if check_crypto(instrument):
+        data = get_historical_price_full_crypto(instrument)
+    else:
+        data = get_historical_price_full_stock(instrument)
+
+    data = clean_data(data)
+
+    bt = Backtest(
+        data, strategy=strategy, cash=100000, commission=0.002, exclusive_orders=True
+    )
+    output = bt.run()
+    output = process_output(output, instrument, strategy)
+    return output, bt
+except Exception as e:
+    print(f"Error processing {instrument}: {str(e)}")
+    return None
+```
+
+- Lignes 1 : Un mauvais titre ne doit pas couler une série de plusieurs centaines : tout est dans un `try`.
+- Lignes 3-8 : Les symboles crypto viennent d’une liste fixe et utilisent une autre adresse. Les deux réponses sont ensuite ramenées aux mêmes colonnes, jour le plus ancien d’abord.
+- Lignes 10-12 : Les hypothèses : 100 000 au départ, 0,2 % de commission et une seule position à la fois. Elles sont les mêmes pour chaque titre, ce qui rend les lignes comparables.
+- Lignes 13-15 : Lance la relecture et étiquette le résultat avec le titre et la stratégie.
+- Lignes 16-18 : Un échec est affiché et renvoie `None`. Le lanceur passe au suivant.
+
+## Lire une stratégie
+
+Une stratégie est une petite classe pour la bibliothèque [backtesting.py](https://kernc.github.io/backtesting.py/) : `init` prépare les indicateurs une fois, `next` est appelée chaque jour. Celle par défaut compare deux moyennes mobiles exponentielles. Une moyenne exponentielle donne à la dernière clôture un poids de 2 / (n + 1) : environ 0,095 pour 20 jours et 0,025 pour 80. La courte réagit donc environ quatre fois plus vite.
+
+[src/strategies.py](https://github.com/AlgoETS/BatchBacktesting/blob/6aae4af0733c248ae4c4dec1b25affa942f8037d/src/strategies.py#L25-L44)
+
+```python
+class EMA(Strategy):
+    n1 = 20
+    n2 = 80
+    n3 = 150
+
+    def init(self):
+        close = self.data.Close
+        self.ema20 = self.I(taPanda.ema, close.s, self.n1)
+        self.ema80 = self.I(taPanda.ema, close.s, self.n2)
+        self.ema150 = self.I(taPanda.ema, close.s, self.n3)
+
+    def next(self):
+        price = self.data.Close
+        if crossover(self.ema20, self.ema80):
+            self.position.close()
+            self.buy(sl=0.90 * price, tp=1.25 * price)
+
+        elif crossover(self.ema80, self.ema20):
+            self.position.close()
+            self.sell(sl=1.10 * price, tp=0.75 * price)
+```
+
+- Lignes 2-4 : Trois périodes. La moyenne à 150 jours est calculée et jamais utilisée.
+- Lignes 6-10 : `self.I` inscrit un indicateur pour que la bibliothèque le dévoile un jour à la fois. Sans cela, une règle pourrait regarder l’avenir.
+- Lignes 13-16 : La moyenne courte passe au-dessus de la longue : on ferme ce qui est ouvert et on achète.
+- Lignes 18-20 : Le croisement inverse vend à découvert, avec le seuil au-dessus et l’objectif au-dessous.
+- Lignes 16 : `price` est toute la série des clôtures. Le tableau de la bibliothèque vaut sa dernière valeur quand un seul nombre est attendu.
+
+*Schéma : Seuil et objectif sont fixés à l’entrée. Un nouveau croisement ferme la transaction avant qu’ils soient atteints.*
+
+Le fichier contient 23 stratégies sur le même patron, avec des indicateurs de [pandas-ta](https://pypi.org/project/pandas-ta/) : RSI, MACD, bandes de Bollinger, ADX, OBV et d’autres.
+
+## Vérifier qu’une règle teste ce que son nom annonce
+
+Lire le code apprend plus que les fichiers de résultats.
+
+- `RSI` construit trois RSI sur 14, 30 et 70 jours. Il compare ces courbes, et non le RSI aux niveaux 30 et 70.
+- `StandardDeviation` et `EBSW` comparent le prix à un nombre d’une tout autre échelle : un croisement a peu de chances de se produire.
+- `BollingerBands` n’utilise que la bande basse.
+
+## Comparer les résultats
+
+Le dossier `output` contient les fichiers CSV et des milliers de graphiques HTML issus d’exécutions passées ; l’un d’eux est publié, le [graphique de la règle EMA sur AAPL](https://algoets.github.io/BatchBacktesting/output/charts/EMA/AAPL-2018-04-04-2023-04-03.html). Chaque ligne donne le rendement, le repli maximal, le nombre de transactions et le rendement **acheter et conserver** : ce qu’aurait donné le simple fait de garder le titre. Regardez cette colonne en premier. Une règle qui gagne pendant que le titre gagne bien davantage n’a pas aidé.
+
+`src/analyse.py` aide à les classer, avec un piège : `groupby("Instrument").max()` prend le maximum de chaque colonne séparément, si bien que la « meilleure » ligne peut mêler des nombres d’exécutions différentes.
+
+Un backtest n’est pas une promesse. Ces simulations ignorent le glissement des prix ainsi que le coût et la disponibilité de la vente à découvert. La liste d’entreprises est le S&P 500 d’aujourd’hui : celles qui en sont sorties manquent, ce qui embellit tout résultat. Essayer 23 règles et garder la meilleure ramasse aussi de la chance.
+
+## Installer et lancer
+
+Il faut Python, une clé d’API [Financial Modeling Prep](https://site.financialmodelingprep.com/) et les bibliothèques. Le README dit d’ouvrir `batch.ipynb` et d’exécuter ses cellules.
+
+```bash
+git clone https://github.com/AlgoETS/BatchBacktesting.git
+cd BatchBacktesting
+pip install -r requirements.txt
+jupyter notebook
+```
+
+Je ne l’ai pas lancé. À la lecture du code, prévoyez un peu de mise en place :
+
+- `strategies.py` importe TA-Lib, et d’autres fichiers importent `rich`, `typer` et Jupyter. Aucun n’est dans `requirements.txt`.
+- `src/config.py` importe `python_dotenv`, alors que le paquet s’importe sous le nom `dotenv`.
+- Le fichier en ligne de commande `src/main.py` donne à ses commandes les mêmes noms que les fonctions qu’elles doivent appeler : passez par le carnet.
+- Le dépôt est lourd à cause des résultats versionnés.
+
+Le seul secret est la clé d’API : gardez-la dans un fichier `.env` non versionné. Le code lit des prix et écrit des fichiers sous `output/`. Il ne passe aucun ordre.
+
+## La suite
+
+La liste ouverte du README demande plus de stratégies, d’actions et de cryptomonnaies, des exécutions planifiées avec GitHub Actions et plus de documentation. Il annonce aussi Ichimoku et un oscillateur stochastique, mis en commentaire dans le code. L’[article associé](https://antoineboucher.info/CV/blog/fr/posts/batchbacktesting-engine/) parcourt le moteur, et les [carnets Workshop1](https://antoineboucher.info/CV/blog/fr/projects/notes/workshop1/) offrent un premier pas plus doux.
 
 

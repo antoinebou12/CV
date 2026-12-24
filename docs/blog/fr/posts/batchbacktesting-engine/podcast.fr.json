@@ -1,68 +1,68 @@
 {
-  "title": "Dans le moteur BatchBacktesting",
+  "title": "Cinq cents titres, une seule règle",
   "lines": [
     {
       "speaker": "A",
-      "text": "Vous avez une idée de stratégie et cinquante actions pour la tester. Les passer une par une serait long. Comment tout tester et comparer les résultats proprement ?"
+      "text": "Imagine un palmarès. Tout en haut, une règle de trading qui a presque quadruplé sa mise. Juste en dessous, quatre autres résultats autour de deux cents pour cent. On aurait envie de l'encadrer."
     },
     {
       "speaker": "B",
-      "text": "Je suppose que c'est le travail de BatchBacktesting ?"
+      "text": "Moi, je demanderais surtout sur quoi elle misait."
     },
     {
       "speaker": "A",
-      "text": "Tout à fait. Antoine a lu le moteur Python du groupe AlgoETS et en a fait un article. Son angle me plaît : un backtest par lots, c'est un petit pipeline de données. On choisit les instruments, on récupère les prix, on les nettoie, on lance une stratégie et on garde des résultats comparables."
+      "text": "C'est ce moment-là qu'Antoine Boucher raconte. Il a mené l'expérience à AlgoÉTS, le club de trading algorithmique de l'ÉTS, à Montréal. La règle est toute petite : on suit deux moyennes d'un prix, une rapide sur vingt jours, une lente sur quatre-vingts, et on achète quand la rapide passe au-dessus."
     },
     {
       "speaker": "B",
-      "text": "Par où ça commence ?"
+      "text": "En gros, on embarque quand la tendance récente a l'air meilleure que l'ancienne."
     },
     {
       "speaker": "A",
-      "text": "Par un seul instrument. Une fonction, process_instrument, choisit la source de prix pour une action ou une crypto, nettoie les données et construit un backtest. Elle ajoute ensuite le nom de l'instrument et de la stratégie au résultat, pour qu'on sache toujours de quelle ligne il s'agit."
+      "text": "Voilà. Et sur un graphique bien choisi, ça peut paraître génial. Il a donc construit un outil, BatchBacktesting, qui rejoue la même règle sur une longue liste d'entreprises, avec le même argent au départ et les mêmes frais."
     },
     {
       "speaker": "B",
-      "text": "Et le côté par lots, c'est la même chose en boucle ?"
+      "text": "Longue comment, la liste ?"
     },
     {
       "speaker": "A",
-      "text": "En parallèle, plutôt. Un pool de threads traite plusieurs instruments à la fois, et le runner à une stratégie utilise quatre workers par défaut. C'est comme quatre caisses ouvertes au lieu d'une seule."
+      "text": "Tout le S&P 500, plus des cryptomonnaies, sur cinq ans de prix quotidiens, de 2018 à 2023. C'est comme tester une recette dans cinq cents cuisines plutôt que juste dans la tienne."
     },
     {
       "speaker": "B",
-      "text": "Et côté argent, quelles hypothèses ?"
+      "text": "Et le fameux palmarès sort de là. Il est où, le piège ?"
     },
     {
       "speaker": "A",
-      "text": "Cent mille de capital de départ, une commission de zéro virgule deux pour cent, et des ordres exclusifs. Ces paramètres sont dans le constructeur, donc juste à côté de tout rendement qu'on compare."
+      "text": "Dans tous ceux qui n'y sont pas. Quand on aligne les cinq cent deux titres, celui du milieu a perdu dix-sept pour cent avec la règle. Les gagnants forment une petite queue toute mince, à droite du graphique."
     },
     {
       "speaker": "B",
-      "text": "Un exemple de stratégie ?"
+      "text": "Et l'entreprise du milieu, si on l'avait juste achetée et gardée ?"
     },
     {
       "speaker": "A",
-      "text": "La stratégie EMA calcule trois moyennes mobiles, sur vingt, quatre-vingts et cent cinquante périodes. Les entrées comparent les courbes vingt et quatre-vingts. À l'achat, elle ferme la position précédente, puis place un stop à quatre-vingt-dix pour cent du prix et une cible à cent vingt-cinq pour cent."
+      "text": "Quarante et un pour cent de gain. Et du côté des cryptos, avec exactement le même code, c'est l'inverse : le résultat du milieu est positif. Un lot comme ça montre ce qu'un graphique seul ne montrera jamais, où la règle tient et où elle lâche."
     },
     {
       "speaker": "B",
-      "text": "Et qu'est-ce qui sort à la fin ?"
+      "text": "Ça vaut pour n'importe quel top cinq, finalement. Les fonds, les applis, les restos."
     },
     {
       "speaker": "A",
-      "text": "Un CSV par instrument, un CSV agrégé par stratégie, et des graphiques HTML facultatifs. Le README renvoie à un exemple publié sur l'action Apple, d'avril 2018 à avril 2023. Pour l'agrégat, Antoine conseille de choisir une vraie ligne selon son rendement, pour que le drawdown et la durée viennent de la même simulation."
+      "text": "Lui, ça a changé sa façon de lire. Il regarde d'abord le milieu, puis combien de titres battent la simple patience, puis combien de transactions se cachent derrière chaque résultat. Les gagnants passent en dernier."
     },
     {
       "speaker": "B",
-      "text": "Donc on retient un moteur qui garde ses hypothèses visibles et ses résultats comparables."
+      "text": "On commence par le cas ordinaire, on garde les trophées pour le dessert."
     },
     {
       "speaker": "A",
-      "text": "Voilà. L'article complet a le schéma du flux et les liens vers le code source."
+      "text": "C'est bien résumé. Et c'est une histoire de méthode, personne ici ne te dit quoi acheter. L'article complet montre les deux graphiques côte à côte, la répartition des cinq cents titres et les résultats d'origine."
     }
   ],
-  "source_hash": "8945fd2b6fcccd08",
-  "audio_hash": "db40a539ec1afeec",
-  "duration_seconds": 139
+  "audio_hash": "90d3638b5bd0f413",
+  "duration_seconds": 145,
+  "source_hash": "575c1df4e75bf8e1"
 }

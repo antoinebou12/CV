@@ -1,0 +1,14 @@
+start
+:Read a row with\nits column headers;
+if (Are the headers entry,\nmid and senior?) then (no)
+  :Keep the real header:\nrevenue or years;
+endif
+if (Is it paid by the hour?) then (yes)
+  :Put it in the\nhourly group;
+endif
+if (Is the top over 3 times\nthe bottom?) then (yes)
+  :Warn, a person checks;
+else (no)
+  :Keep the row;
+endif
+stop

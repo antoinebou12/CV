@@ -1,0 +1,12 @@
+start
+repeat
+  :Lire la direction du glissement
+dans l'état précédent;
+  :Calculer le coefficient
+et le figer;
+  repeat
+    :La force et ses dérivées utilisent
+la valeur figée;
+  repeat while (Le solveur a convergé ?) is (non) not (oui)
+repeat while (D'autres pas ?) is (oui, on rafraîchit) not (non)
+stop

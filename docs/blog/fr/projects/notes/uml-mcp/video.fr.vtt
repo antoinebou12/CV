@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 8831261291e5f57a
+
+00:00:00.500 --> 00:00:03.263
+Demandez un diagramme, il arrive dans la conversation
+
+00:00:04.533 --> 00:00:10.636
+Vous demandez à votre assistant IA d'expliquer une connexion, et il répond par six paragraphes là où un dessin aurait suffi.
+
+00:00:10.956 --> 00:00:15.609
+Avec uml-mcp branché, il peut tracer le diagramme et l'afficher dans la conversation.
+
+00:00:16.879 --> 00:00:21.962
+L'assistant écrit le diagramme sous forme de texte, et le serveur vérifie ce texte avant de dessiner.
+
+00:00:22.282 --> 00:00:28.514
+Kroki ou une extension intégrée en fait ensuite une image, qui revient dans la conversation avec un lien pour la modifier.
+
+00:00:29.784 --> 00:00:34.122
+Décrivez une suite d'appels dans vos mots, et le diagramme arrive là où vous l'avez demandé.
+
+00:00:34.442 --> 00:00:40.460
+Si votre application prend en charge le visualiseur, changez la source ou le thème, puis exportez en PDF.
+
+00:00:40.780 --> 00:00:44.044
+Faites tourner le serveur et son moteur de dessin sur votre machine.
+
+00:00:45.314 --> 00:00:50.945
+L'assistant peut encore se tromper sur votre architecture. Au moins, maintenant, ça se voit.

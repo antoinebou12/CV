@@ -1,0 +1,36 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Contact and friction for physics simulators"
+  goal:
+    - "Drop a cloth on a ball in a simulation, take a slightly long time step, and the cloth ends up inside the ball."
+    - "This library keeps surfaces from crossing, and it plugs into the simulator you already have."
+  parts: ["Your simulator", "Collision mesh", "Nearby contacts", "Barrier and safe step"]
+  how:
+    - "Your simulator hands over its surfaces as a mesh, and the library finds the spots that are getting close."
+    - "It gives back a barrier that pushes them apart, and a step size that lets nothing pass through."
+  uses:
+    - { label: "Add contact", say: "Give your solver contact handling without writing the collision geometry." }
+    - { label: "Friction by direction", say: "Make a surface grip more one way than the other, like a material with a grain." }
+    - { label: "Test in Python", say: "Install the Python version and try an idea before writing any C++." }
+  close: "This is a fork, and the library belongs to the original project. Five pull requests have made it back there."
+  image: images/projects/ipc-toolkit.webp
+  image_alt: "Curve showing a friction coefficient that changes with sliding direction"
+  number: { value: "5", unit: "pull requests merged upstream" }
+fr:
+  tagline: "Contact et frottement pour simulateurs physiques"
+  goal:
+    - "Dans une simulation, un tissu tombe sur une balle, le pas de temps est un peu trop long, et le tissu se retrouve dedans."
+    - "Cette bibliothèque empêche les surfaces de se traverser, et elle se branche à votre simulateur."
+  parts: ["Votre simulateur", "Maillage de collision", "Contacts proches", "Barrière et pas sûr"]
+  how:
+    - "Votre simulateur lui confie ses surfaces sous forme de maillage, et elle repère les endroits qui se rapprochent."
+    - "Elle renvoie une barrière qui les repousse, et une taille de pas qui ne laisse rien passer."
+  uses:
+    - { label: "Ajouter le contact", say: "Donnez le contact à votre solveur sans écrire la géométrie des collisions." }
+    - { label: "Frottement selon l'axe", say: "Faites accrocher une surface plus dans un sens que dans l'autre, comme le grain du bois." }
+    - { label: "Essayer en Python", say: "Installez la version Python et testez une idée avant d'écrire du C++." }
+  close: "C'est un fork, et la bibliothèque appartient au projet d'origine. Cinq contributions y ont été fusionnées."
+  image: images/projects/ipc-toolkit.webp
+  image_alt: "Courbe d'un coefficient de frottement qui change selon la direction du glissement"
+  number: { value: "5", unit: "contributions fusionnées en amont" }

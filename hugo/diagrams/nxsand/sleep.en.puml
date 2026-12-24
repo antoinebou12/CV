@@ -1,0 +1,5 @@
+[*] --> Awake
+state "Awake\nrules run" as Awake
+state "Asleep\nrules skipped" as Asleep
+Awake --> Asleep : 30 quiet frames
+Asleep --> Awake : paint or load

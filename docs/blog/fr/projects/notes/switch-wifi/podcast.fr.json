@@ -1,40 +1,64 @@
 {
-  "title": "Un tableau de bord réseau pour la Switch",
+  "title": "Trois petites barres, ce n’est pas une mesure",
   "lines": [
     {
-      "speaker": "A",
-      "text": "Comment va le Wi-Fi de votre Nintendo Switch ? Il y a un tableau de bord pour ça."
-    },
-    {
       "speaker": "B",
-      "text": "C'est switch-wifi, un tableau de bord réseau avec une interface Borealis."
+      "text": "Mon jeu télécharge depuis hier soir. C’est la faute de qui ?"
     },
     {
       "speaker": "A",
-      "text": "Qu'est-ce qui est malin dans sa conception ?"
+      "text": "Du routeur, du fournisseur, du serveur, de l’étagère en métal. Et ta Switch ne t’aide pas beaucoup, avec ses petites barres de signal."
     },
     {
       "speaker": "B",
-      "text": "Les calculs de mesures sont du code portable, séparé de l'application console."
+      "text": "J’ai pourtant déjà déménagé le routeur."
     },
     {
       "speaker": "A",
-      "text": "Ça change quoi ?"
+      "text": "C’est là que switch-wifi est utile. C’est une application homebrew d’Antoine qui donne à la console un petit tableau de bord : la connexion, les réseaux enregistrés, et une mesure du débit."
     },
     {
       "speaker": "B",
-      "text": "On peut tester le cœur sur un ordinateur ordinaire, sans toute la chaîne de compilation Switch. Des vérifications rapides, la même logique."
+      "text": "Elle mesure quoi, au juste ?"
     },
     {
       "speaker": "A",
-      "text": "Et côté console ?"
+      "text": "Elle envoie huit petites requêtes, une à la fois, et chronomètre chaque réponse. Ensuite, elle télécharge des données et envoie un bloc de zéros."
     },
     {
       "speaker": "B",
-      "text": "C'est du C plus plus natif, construit avec CMake, qui dialogue avec les services wlan de la Switch. L'article complet montre l'organisation."
+      "text": "Huit, c’est précis comme chiffre."
+    },
+    {
+      "speaker": "A",
+      "text": "C’est pour ne pas se faire avoir par une seule. Imagine sept réponses autour de 22 millisecondes et une à 60. La moyenne grimpe à 26. La médiane reste à 22, et c’est ce que tu vis d’habitude."
+    },
+    {
+      "speaker": "B",
+      "text": "Et la réponse à 60, on l’oublie ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Non, elle ressort ailleurs. L’application montre aussi jusqu’où va le côté lent, et la gigue, c’est-à-dire les sauts d’une réponse à l’autre."
+    },
+    {
+      "speaker": "B",
+      "text": "Et quand la console ne sait pas ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Elle le dit. Le bruit radio, par exemple, est affiché comme non disponible, parce que rien de vérifié ne le fournit."
+    },
+    {
+      "speaker": "B",
+      "text": "Je connais des gens qui devraient essayer."
+    },
+    {
+      "speaker": "A",
+      "text": "Retiens une chose : le débit couvre tout le trajet jusqu’au serveur, pas seulement ton Wi-Fi. Et les mots de passe ne sont jamais affichés. La page dit d’où vient chaque chiffre."
     }
   ],
-  "audio_hash": "075ad203a1820ca5",
-  "duration_seconds": 44,
-  "source_hash": "735815cc4f8e9525"
+  "audio_hash": "91a6a949ce765209",
+  "duration_seconds": 97,
+  "source_hash": "fe2b5f2a87da2ded"
 }

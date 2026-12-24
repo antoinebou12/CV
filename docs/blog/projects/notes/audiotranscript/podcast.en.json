@@ -1,44 +1,60 @@
 {
-  "title": "AudioTranscript: cutting audio at the silences",
+  "title": "Cut where nobody is talking",
   "lines": [
     {
       "speaker": "A",
-      "text": "How do you turn a long recording into text when a recognition service only wants small pieces?"
+      "text": "Cut a recording every thirty seconds and sooner or later you'll slice a word in half."
     },
     {
       "speaker": "B",
-      "text": "Cut it up, I guess?"
+      "text": "So where should I cut?"
     },
     {
       "speaker": "A",
-      "text": "Yes, but where you cut matters. AudioTranscript takes a WAV file and finds the silences. It breaks the recording into chunks around those quiet moments, so it doesn't slice through the middle of a word."
+      "text": "Where nobody is talking. That's the idea behind AudioTranscript, a small Python experiment by Antoine. It splits a recording at the pauses, sends each piece to a speech recognition service and joins the answers."
     },
     {
       "speaker": "B",
-      "text": "Then what?"
+      "text": "Why split it at all?"
     },
     {
       "speaker": "A",
-      "text": "Each chunk goes to a speech recognition service, and the pieces of text come back and are joined into one transcript. The current version uses Amazon's recognition service."
+      "text": "Those services usually do better with short pieces than with a full hour of audio."
     },
     {
       "speaker": "B",
-      "text": "How big is the project?"
+      "text": "Okay, but how does a program know what silence is? My kitchen is never silent."
     },
     {
       "speaker": "A",
-      "text": "Small and focused. It's pure Python, MIT licensed, and Antoine's note describes it as an audio ingestion and transcription pipeline with timestamp alignment."
+      "text": "Good point, and it doesn't use a fixed level. It measures the average loudness of the file, then calls silence anything well below that. About one fifth of the average, by default."
     },
     {
       "speaker": "B",
-      "text": "So the idea is one clean pipeline."
+      "text": "So a whispered interview and a loud one get treated the same way?"
     },
     {
       "speaker": "A",
-      "text": "Right: split at silence, recognize, stitch back together. The written page has the details."
+      "text": "They do. The threshold follows the recording. A pause also has to last at least half a second to count, and a little quiet is kept around each piece so the words aren't clipped."
+    },
+    {
+      "speaker": "B",
+      "text": "And at the end I get a transcript?"
+    },
+    {
+      "speaker": "A",
+      "text": "That's the intention. From reading the code, Antoine expects the version in the repository to stop at the first piece, because the speech library answers \"come back later\" and the script doesn't wait. The splitting part is there."
+    },
+    {
+      "speaker": "B",
+      "text": "So it's something to learn from."
+    },
+    {
+      "speaker": "A",
+      "text": "Yes, for anyone curious about how transcription is put together. One more thing to remember: with an online service, your recording leaves your machine. So ask the people in it first."
     }
   ],
-  "audio_hash": "f56db9f3ef4a80d5",
-  "duration_seconds": 55,
-  "source_hash": "885c0fa729145382"
+  "audio_hash": "5f137c914f3a8362",
+  "duration_seconds": 91,
+  "source_hash": "0a1e80404e13064f"
 }

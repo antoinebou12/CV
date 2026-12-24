@@ -1,0 +1,34 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: "Parts to build a small wear bench"
+  goal:
+    - "Rub ten samples by hand and you get ten different results, because no arm pushes the same way twice."
+    - "This bench drags them over sandpaper with a motor, under a weight you choose, and the files to build it are here."
+  parts: ["Arduino", "Motor and rail", "Sliding sample", "Surface scanner"]
+  how:
+    - "You type a distance, and the Arduino makes the motor pull the sample back and forth."
+    - "Then the sample goes under a surface scanner, and you start again to see how the wear grows."
+  uses:
+    - { label: "Print the parts", say: "Send the ready-made files to a 3D printer." }
+    - { label: "Adapt the bench", say: "Open the solid models in your CAD software and change a dimension for your own samples." }
+    - { label: "Choose the load", say: "Test with 10 grams, 1 kilogram, or one of the five weights in between." }
+  close: "The scanner itself is a commercial product, so it isn't in the files. The sandpaper is easier to find."
+  image: images/assembly-iso.png
+  image_alt: "Line drawing of the bench frame, with two rails and a crossbar holding five sample holes"
+fr:
+  tagline: "Les pièces d'un petit banc d'usure"
+  goal:
+    - "Frottez dix échantillons à la main et vous aurez dix résultats, parce que le bras ne pousse jamais deux fois pareil."
+    - "Ce banc les traîne sur du papier sablé avec un moteur, sous un poids que vous choisissez, et les fichiers pour le construire sont ici."
+  parts: ["Arduino", "Moteur et rail", "Échantillon qui glisse", "Numériseur de surface"]
+  how:
+    - "Vous tapez une distance, et l'Arduino fait tirer l'échantillon par le moteur, en allers-retours."
+    - "L'échantillon passe ensuite sous un numériseur de surface, et on recommence pour voir l'usure grandir."
+  uses:
+    - { label: "Imprimer les pièces", say: "Envoyez les fichiers déjà prêts à une imprimante 3D." }
+    - { label: "Adapter le banc", say: "Changez une cote dans votre logiciel de CAO, selon vos échantillons." }
+    - { label: "Choisir la charge", say: "Faites vos essais avec 10 grammes, 1 kilogramme, ou un des cinq poids entre les deux." }
+  close: "Le numériseur est un produit du commerce, et il n'est donc pas dans les fichiers. Le papier sablé se trouve plus facilement."
+  image: images/assembly-iso.png
+  image_alt: "Dessin au trait du cadre du banc, avec deux rails et une traverse à cinq trous d'échantillons"

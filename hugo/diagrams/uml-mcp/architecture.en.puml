@@ -1,0 +1,18 @@
+left to right direction
+actor "Assistant\n(MCP client)" as ai
+rectangle "uml-mcp" {
+  component "Tools\nFastMCP" as tools
+  component "Diagram service\nchecks and cache" as service
+  component "Render pipeline" as pipe
+  component "Plugins\nlocal renderers" as plugins
+  component "Viewer\nMCP App" as viewer
+}
+cloud "Kroki" as kroki
+cloud "PlantUML server\nmermaid.ink" as spare
+ai --> tools : stdio, HTTP
+tools --> service
+service --> pipe
+pipe --> plugins
+pipe --> kroki
+pipe ..> spare
+tools ..> viewer

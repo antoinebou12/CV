@@ -1,0 +1,60 @@
+{
+  "title": "Une entrevue avant d’écrire le code",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Deux lignes de consigne, un agent de code, et peu après, un logiciel qui répond à une question que personne n’a posée."
+    },
+    {
+      "speaker": "B",
+      "text": "Ça sent le vécu."
+    },
+    {
+      "speaker": "A",
+      "text": "L’agent comble les vides en devinant. Pour éviter ça, on écrit d’abord un document de conception : qui utilise le système, ce qu’il doit faire, ce qu’on a décidé, comment on le teste."
+    },
+    {
+      "speaker": "B",
+      "text": "Oui, le fameux document que tout le monde remet à lundi."
+    },
+    {
+      "speaker": "A",
+      "text": "Parce qu’une page blanche, c’est difficile. Le projet d’Antoine en fait une entrevue. L’application s’appelle SDD Studio. Elle a 14 modules, en français ou en anglais, et les questions changent selon le type de projet."
+    },
+    {
+      "speaker": "B",
+      "text": "Et une fois rempli, l’agent s’en sert ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Il peut le lire, et même suggérer des changements. Mais il ne les applique pas lui-même. Sa proposition attend qu’une personne l’ouvre, la compare et l’accepte. Là seulement, une nouvelle version est créée."
+    },
+    {
+      "speaker": "B",
+      "text": "J’aime bien que l’humain garde le crayon."
+    },
+    {
+      "speaker": "A",
+      "text": "C’est la règle principale du projet."
+    },
+    {
+      "speaker": "B",
+      "text": "Et si deux personnes modifient le même passage ?"
+    },
+    {
+      "speaker": "A",
+      "text": "L’application compare les deux versions avec celle du départ, champ par champ. Si elles se contredisent, elle garde le texte en place et signale un conflit."
+    },
+    {
+      "speaker": "B",
+      "text": "Mes documents restent chez moi ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Tu l’héberges toi-même. Et un projet marqué local seulement bloque les services d’IA infonuagiques. C’est tout jeune, version 0.1. Sur la page, on suit une proposition de l’agent jusqu’à la personne qui l’accepte."
+    }
+  ],
+  "audio_hash": "9c8d6446d60c2a65",
+  "duration_seconds": 94,
+  "source_hash": "02f0adafe7126208"
+}

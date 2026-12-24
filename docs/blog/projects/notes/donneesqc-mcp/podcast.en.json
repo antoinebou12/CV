@@ -1,40 +1,68 @@
 {
-  "title": "donneesqc-mcp: open data for AI assistants",
+  "title": "A librarian for Québec's open data",
   "lines": [
     {
       "speaker": "A",
-      "text": "What if you could ask an AI assistant about Québec or Montréal public data and get real answers from the source?"
+      "text": "Imagine asking Montréal a question in plain words, and getting back a table with its source at the bottom."
     },
     {
       "speaker": "B",
-      "text": "That sounds like it needs a bridge between the assistant and the data portals."
+      "text": "Usually I get a file with column names nobody can read."
     },
     {
       "speaker": "A",
-      "text": "That's this project. donneesqc-mcp is a fork that exposes open-data operations from Québec and Montréal as M C P tools, so an assistant can call them directly."
+      "text": "That's the trouble with open data. It's public, but you have to find the right dataset, open it and learn its vocabulary. This project hands that chore to an AI assistant."
     },
     {
       "speaker": "B",
-      "text": "How is it organized?"
+      "text": "So the assistant knows the data by heart?"
     },
     {
       "speaker": "A",
-      "text": "The entry point registers the whole collection of tools and starts an HTTP transport. Then dataset access and geographic helpers live in their own separate modules, which keeps things tidy."
+      "text": "No, it works more like a reference librarian. It knows the catalogue and goes to fetch the pages. The server gives it tools to search, read maps, check BIXI stations or look up Hydro-Québec outages."
     },
     {
       "speaker": "B",
-      "text": "And it's built to be reliable, I assume?"
+      "text": "And if I ask something precise, like how many records per borough?"
     },
     {
       "speaker": "A",
-      "text": "The page describes it as a production server with strict schema validation. It's almost entirely Python, tested with pytest, there's a Docker setup, and it's MIT licensed with the upstream credited."
+      "text": "Then the assistant writes a small database query."
     },
     {
       "speaker": "B",
-      "text": "The written page has the module layout."
+      "text": "Hold on. We let an AI write database queries?"
+    },
+    {
+      "speaker": "A",
+      "text": "Under supervision. Before sending anything, the server reads the query the way a clerk reads a form. It accepts one single request, and only if it reads data. Anything that would change or delete is refused."
+    },
+    {
+      "speaker": "B",
+      "text": "And the portal has its own locks too?"
+    },
+    {
+      "speaker": "A",
+      "text": "Yes, and those remain the real barrier."
+    },
+    {
+      "speaker": "B",
+      "text": "Where does the project come from?"
+    },
+    {
+      "speaker": "A",
+      "text": "It's a fork. The original server is by Stefen-Taime. Antoine's version adds a Montréal dashboard and many Montréal sources. It's a community project, not a government service."
+    },
+    {
+      "speaker": "B",
+      "text": "Is the data always fresh?"
+    },
+    {
+      "speaker": "A",
+      "text": "No. The dashboard may show the latest month published rather than this one, so it labels the dates. And for parking, the sign on the street still wins."
     }
   ],
-  "audio_hash": "a1e97489e5bb6d3e",
-  "duration_seconds": 53,
-  "source_hash": "b3e492912ee25960"
+  "audio_hash": "dfb205908dfc004c",
+  "duration_seconds": 95,
+  "source_hash": "46cfc2eef94dd2ef"
 }
