@@ -8,6 +8,8 @@
 
 Each entry links the HTML page and its Markdown view (append `index.md` to the URL).
 
+- [The night my LG TV erased its own home screen](https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/) — [Markdown](https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/index.md) · 2026-12-24
+  A rooted LG TV deleted my custom launcher overnight. How I found the timer behind it, made the setup survive a reboot, and tuned a Chromecast too.
 - [Six shaders, and the bugs that made two of them](https://antoineboucher.info/CV/blog/posts/shadertoy-six-shaders/) — [Markdown](https://antoineboucher.info/CV/blog/posts/shadertoy-six-shaders/index.md) · 2026-11-06
   In 2024 I published six shaders on Shadertoy. Reading them again two years later, I found a spiral with no spiral in it and sun rays born from a unit mistake. Play them and edit them here.
 - [What a Canadian salary guide says once its tables are read right](https://antoineboucher.info/CV/blog/posts/salary-guide-2023-results/) — [Markdown](https://antoineboucher.info/CV/blog/posts/salary-guide-2023-results/index.md) · 2026-11-05

@@ -1,0 +1,75 @@
+{
+  "title": "La télé qui avait tout oublié",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Vous vous installez pour la soirée, vous allumez la télé, et vous ne la reconnaissez plus. L'écran d'accueil que vous aviez monté a disparu. À la place, celui du fabricant."
+    },
+    {
+      "speaker": "B",
+      "text": "Elle s'est réinitialisée toute seule ?"
+    },
+    {
+      "speaker": "A",
+      "text": "On aurait dit. Antoine a une télé LG qu'il a rootée, c'est-à-dire qu'il s'est donné les droits d'administrateur. Il y avait mis son propre accueil : cinq grandes tuiles pour ses applications, une rangée de titres à continuer, et les entrées."
+    },
+    {
+      "speaker": "B",
+      "text": "Et un soir, plus rien."
+    },
+    {
+      "speaker": "A",
+      "text": "Plus rien. Et la redémarrer n'aidait pas. Avec Claude Code, il a cherché la cause, et il est tombé sur une minuterie."
+    },
+    {
+      "speaker": "B",
+      "text": "Une minuterie ? Dans une télé ?"
+    },
+    {
+      "speaker": "A",
+      "text": "LG offre une application pour les gens qui testent leurs propres logiciels, le mode développeur. Ça marche par sessions. Quand une session se termine, la télé supprime tout le dossier qui va avec. Et son écran d'accueil était dans ce dossier-là."
+    },
+    {
+      "speaker": "B",
+      "text": "Mais il n'y avait pas moyen de tout remettre au démarrage ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Oui, il y avait un outil pour ça. Rangé dans le même dossier."
+    },
+    {
+      "speaker": "B",
+      "text": "Ouch. C'est comme laisser le double de ses clés dans la maison."
+    },
+    {
+      "speaker": "A",
+      "text": "Exactement ça. La réparation s'est faite en trois étapes. Rooter la télé de nouveau, ce qui demandait surtout d'accepter une demande à l'écran. Déplacer cet accès sur quelque chose de permanent, sans compte à rebours. Et désinstaller le mode développeur, pour qu'aucune session ne puisse expirer."
+    },
+    {
+      "speaker": "B",
+      "text": "Et comment on sait que ça tient ?"
+    },
+    {
+      "speaker": "A",
+      "text": "On redémarre, et on regarde. Il a relancé la télé au complet sans toucher à rien. L'accueil est revenu tout seul, avec les rangées, les icônes et le blocage de la pub."
+    },
+    {
+      "speaker": "B",
+      "text": "Il y a aussi un Chromecast dans l'histoire, non ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Oui, en plus tranquille. Il garde les cinq mêmes applications, et deux autres pour diffuser des jeux depuis son PC. Celles qui démarraient en arrière-plan sans raison ont été arrêtées. Il a mesuré avant et après : plus de mémoire libre, et des applications qui s'ouvrent plus vite."
+    },
+    {
+      "speaker": "B",
+      "text": "Et moi, qui ne vais jamais rooter une télé, je retiens quoi ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Qu'installé et permanent, ce n'est pas la même chose, et qu'un redémarrage fait vite la différence. Et qu'une copie ailleurs, ça sauve une soirée. L'article complet a les captures d'écran et le schéma de ce fameux dossier."
+    }
+  ],
+  "audio_hash": "0d31af5b9ceac3fa",
+  "duration_seconds": 147
+}

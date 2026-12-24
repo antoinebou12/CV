@@ -1,0 +1,75 @@
+{
+  "title": "The TV that forgot everything",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Picture this. You sit down for the evening, turn on the TV, and it's a stranger. The home screen you built is gone, and the maker's own page is back."
+    },
+    {
+      "speaker": "B",
+      "text": "So it reset itself?"
+    },
+    {
+      "speaker": "A",
+      "text": "That's what it looked like. Antoine has an LG TV that he rooted, which means he gave himself administrator rights on it. He'd put his own home screen on there: five big tiles for the apps he uses, a row of things to keep watching, and the inputs."
+    },
+    {
+      "speaker": "B",
+      "text": "And one evening, nothing."
+    },
+    {
+      "speaker": "A",
+      "text": "Nothing. And restarting didn't help. So he and Claude Code went looking for the cause, and it turned out to be a timer."
+    },
+    {
+      "speaker": "B",
+      "text": "A timer? On a television?"
+    },
+    {
+      "speaker": "A",
+      "text": "LG has a Developer Mode app, for people testing their own software. It works in sessions, and when a session runs out, the TV deletes the whole folder that goes with it. His home screen lived in that folder."
+    },
+    {
+      "speaker": "B",
+      "text": "Okay, but can't you just reinstall it when the TV starts?"
+    },
+    {
+      "speaker": "A",
+      "text": "There was a tool for exactly that. It was in the same folder."
+    },
+    {
+      "speaker": "B",
+      "text": "Oh no. That's like keeping your spare key inside the house."
+    },
+    {
+      "speaker": "A",
+      "text": "Pretty much. So the repair had three steps. Root the TV again, which mostly meant accepting a request on the screen. Move that access onto something permanent, with no countdown. And uninstall the Developer Mode app, so there's no session left to expire."
+    },
+    {
+      "speaker": "B",
+      "text": "How do you know it worked?"
+    },
+    {
+      "speaker": "A",
+      "text": "You unplug your hopes and you reboot. He restarted the TV completely and touched nothing. The home screen came back by itself, with the rows, the icons and the ad blocking."
+    },
+    {
+      "speaker": "B",
+      "text": "I read there's a Chromecast in this story too."
+    },
+    {
+      "speaker": "A",
+      "text": "A calmer one. It keeps the same five apps, plus two for streaming games from his PC. Apps that started in the background for no reason were stopped. He measured before and after: more free memory, and quicker launches."
+    },
+    {
+      "speaker": "B",
+      "text": "So what do I take away, if I never plan to root a television?"
+    },
+    {
+      "speaker": "A",
+      "text": "That installed and permanent are two different things, and a reboot is how you tell them apart. Also, keep a copy somewhere else. The full article has the screenshots and a diagram of that unlucky folder."
+    }
+  ],
+  "audio_hash": "b98e7df73701dbc5",
+  "duration_seconds": 125
+}

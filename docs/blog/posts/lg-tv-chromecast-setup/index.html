@@ -1,0 +1,485 @@
+<!doctype html><html class="not-ready lg:text-base" style=--bg:#faf8f1;--page-bg:#faf8f1 lang=en dir=ltr><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no"><title>The night my LG TV erased its own home screen - Antoine Boucher</title><meta name=theme-color><meta name=description content="A rooted LG TV deleted my custom launcher overnight. How I found the timer behind it, made the setup survive a reboot, and tuned a Chromecast too."><meta name=author content="Antoine Boucher"><link rel=preload as=font type=font/woff2 crossorigin href=/CV/blog/fonts/fraunces-latin.woff2><link rel=preload as=font type=font/woff2 crossorigin href=/CV/blog/fonts/open-sans-latin.woff2><link rel=preload as=style href=/CV/blog/main.min.660ffebe199b371c3df0bddcc61832e9739fe71b8d093bef69e1ac9b2f28926c.css integrity="sha256-Zg/+vhmbNxw98L3cxhgy6XOf5xuNCTvvaeGsmy8okmw="><link rel=stylesheet href=/CV/blog/main.min.660ffebe199b371c3df0bddcc61832e9739fe71b8d093bef69e1ac9b2f28926c.css integrity="sha256-Zg/+vhmbNxw98L3cxhgy6XOf5xuNCTvvaeGsmy8okmw="><link rel=stylesheet href=/CV/blog/repository-notes.min.141778834d8e61e4daf431d86abb69f26c1fd7386ca0b9477b67c76991b5ee14.css integrity="sha256-FBd4g02OYeTa9DHYartp8mwf1zhsoLlHe2fHaZG17hQ="><link rel=stylesheet href=/CV/blog/desktop-layout.min.6054d56d930c78e7e8dbc5869f6de5e330dc0a0d9c92f30d75411c00b81f6512.css><script>(function(e){e.classList.add("js");function t(){e.classList.add("page-loaded")}document.readyState==="complete"?t():addEventListener("load",t,{once:!0}),document.addEventListener("DOMContentLoaded",function(){e.classList.add("page-parsed")},{once:!0})})(document.documentElement)</script><script defer src=/CV/blog/motion.min.df7a35296d9cb7305ad3980b6124d06d025a7b281cfd5197c3801477ad67d8dd.js integrity="sha256-33o1KW2ctzBa05gLYSTQbQJaeygc/VGXw4AUd61n2N0="></script><link rel=stylesheet href=/CV/blog/dynamic-tables.min.8bcfbfa88cc6115e96af3582b30420a66ee50ea8308aa3180d9d61c65a454b4b.css><script defer src=/CV/blog/dynamic-tables.min.d3ce8240c77ef7b789b9c2fd74318941d5e5592ae09ac00bf0ff7057735a6dab.js integrity="sha256-086CQMd+97eJucL9dDGJQdXlWSrgmsAL8P9wV3Nabas="></script><script defer src=/CV/blog/site-webmcp.min.028878ee259bc889c7e272c6e4ebfca1bf1e62746fcefc932d571b3cb5e9f0c7.js integrity="sha256-Aoh47iWbyInH4nLG5Ov8ob8eYnRvzvyTLVcbPLXp8Mc="></script><link rel=preload as=image href=/CV/blog/theme.svg><link rel=preload as=image href=/CV/blog/github.svg><link rel=preload as=image href=/CV/blog/linkedin.svg><link rel=preload as=image href=/CV/blog/rss.svg><script defer src=/CV/blog/highlight.min.js onload=hljs.initHighlightingOnLoad()></script><link rel=icon type=image/x-icon href=/CV/favicon.ico><link rel=apple-touch-icon href=/CV/favicon.ico><meta name=generator content="Hugo 0.160.1"><meta itemprop=name content="The night my LG TV erased its own home screen"><meta itemprop=description content="A rooted LG TV deleted my custom launcher overnight. How I found the timer behind it, made the setup survive a reboot, and tuned a Chromecast too."><meta itemprop=datePublished content="2026-12-24T12:30:00-05:00"><meta itemprop=dateModified content="2026-12-24T12:30:00-05:00"><meta itemprop=wordCount content="1585"><meta itemprop=image content="https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/images/lg-tv-launcher.png"><meta itemprop=keywords content="LG WebOS,Chromecast,Homebrew,Claude Code"><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://antoineboucher.info/CV/blog/","name":"Antoine Boucher","position":1},{"@type":"ListItem","item":"https://antoineboucher.info/CV/blog/posts/","name":"Articles","position":2},{"@type":"ListItem","item":"https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/","name":"The night my LG TV erased its own home screen","position":3}]}</script><script type=application/ld+json>{"@context":"https://schema.org","@id":"https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/#article","@type":"BlogPosting","author":{"@id":"https://antoineboucher.info/CV/#person","@type":"Person","name":"Antoine Boucher","sameAs":["https://github.com/antoinebou12","https://www.linkedin.com/in/antoineboucher12"],"url":"https://antoineboucher.info/CV/"},"dateModified":"2026-12-24T12:30:00-05:00","datePublished":"2026-12-24T12:30:00-05:00","description":"A rooted LG TV deleted my custom launcher overnight. How I found the timer behind it, made the setup survive a reboot, and tuned a Chromecast too.","headline":"The night my LG TV erased its own home screen","image":["https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/images/lg-tv-launcher.png"],"inLanguage":"en","isAccessibleForFree":true,"keywords":"LG WebOS, Chromecast, Homebrew, Claude Code","mainEntityOfPage":{"@id":"https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/","@type":"WebPage"},"publisher":{"@id":"https://antoineboucher.info/CV/#person","@type":"Person","name":"Antoine Boucher","sameAs":["https://github.com/antoinebou12","https://www.linkedin.com/in/antoineboucher12"],"url":"https://antoineboucher.info/CV/"},"url":"https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/","wordCount":1585,"workTranslation":[{"@id":"https://antoineboucher.info/CV/blog/fr/posts/lg-tv-chromecast-setup/#article","@type":"BlogPosting","inLanguage":"fr","url":"https://antoineboucher.info/CV/blog/fr/posts/lg-tv-chromecast-setup/"}]}</script><meta property="og:url" content="https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/"><meta property="og:site_name" content="Antoine Boucher"><meta property="og:title" content="The night my LG TV erased its own home screen"><meta property="og:description" content="A rooted LG TV deleted my custom launcher overnight. How I found the timer behind it, made the setup survive a reboot, and tuned a Chromecast too."><meta property="og:locale" content="en"><meta property="og:type" content="article"><meta property="article:section" content="posts"><meta property="article:published_time" content="2026-12-24T12:30:00-05:00"><meta property="article:modified_time" content="2026-12-24T12:30:00-05:00"><meta property="article:tag" content="LG WebOS"><meta property="article:tag" content="Chromecast"><meta property="article:tag" content="Homebrew"><meta property="article:tag" content="Claude Code"><meta property="og:image" content="https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/images/lg-tv-launcher.png"><meta name=twitter:card content="summary_large_image"><meta name=twitter:image content="https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/images/lg-tv-launcher.png"><meta name=twitter:title content="The night my LG TV erased its own home screen"><meta name=twitter:description content="A rooted LG TV deleted my custom launcher overnight. How I found the timer behind it, made the setup survive a reboot, and tuned a Chromecast too."><link rel=alternate type=text/markdown href=https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/index.md title="Antoine Boucher"><link rel=canonical href=https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/><link rel=alternate hreflang=en href=https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/><link rel=alternate hreflang=fr href=https://antoineboucher.info/CV/blog/fr/posts/lg-tv-chromecast-setup/><link rel=alternate hreflang=x-default href=https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/></head><body class="blog-site bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"><div class=page-load aria-hidden=true><span></span></div><a class=site-skip-link href=#main-content>Skip to content</a><header class=site-header data-site-header><div class=site-bar><a class=site-brand href=https://antoineboucher.info/CV/blog/>Antoine Boucher</a><div id=site-nav-panel class=nav-wrapper><nav class=site-nav-main aria-label="Site sections"><a href=/CV/blog/posts/ aria-current=true>Posts</a><a href=/CV/blog/projects/>Projects</a><a href=/CV/blog/tags/conference/>Conference</a><a href=/CV/blog/recipes/>Recipes</a><a href=/CV/blog/search/>Search</a><a class=site-cv href=https://antoineboucher.info/CV/index-en.html>CV</a></nav><nav class=site-lang-switch aria-label=Language><span aria-current=true lang=en>EN</span><a href=https://antoineboucher.info/CV/blog/fr/posts/lg-tv-chromecast-setup/ lang=fr hreflang=fr>FR</a></nav></div><div class=site-header-tools><button type=button class=btn-dark aria-pressed=false data-theme-switch aria-label="Dark theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"/></svg></button>
+<button type=button class=btn-menu aria-label="Open menu" aria-expanded=false aria-controls=site-nav-panel data-menu-open="Open menu" data-menu-close="Close menu"><span class=site-menu-bars aria-hidden=true><i></i><i></i></span></button></div></div><script>const htmlClass=document.documentElement.classList;setTimeout(()=>{htmlClass.remove("not-ready")},10);const btnMenu=document.querySelector(".btn-menu"),navPanel=document.getElementById("site-nav-panel");if(btnMenu){const s=btnMenu.dataset.menuOpen,o=btnMenu.dataset.menuClose,e=e=>{e?htmlClass.add("open"):htmlClass.remove("open"),btnMenu.setAttribute("aria-expanded",e?"true":"false"),btnMenu.setAttribute("aria-label",e?o:s),navPanel&&(navPanel.inert=!e&&!window.matchMedia("(min-width: 1024px)").matches),document.querySelector("main")?.toggleAttribute("inert",e),document.querySelector("footer")?.toggleAttribute("inert",e)};btnMenu.addEventListener("click",()=>{e(!htmlClass.contains("open"))}),document.addEventListener("keydown",t=>{if(t.key==="Escape"&&htmlClass.contains("open")&&(e(!1),btnMenu.focus()),t.key==="Tab"&&htmlClass.contains("open")){const e=[...document.querySelectorAll(".site-header a[href], .site-header button:not([disabled])")].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden"&&!e.closest("[inert]")),n=e[0],s=e[e.length-1];t.shiftKey&&document.activeElement===n?(t.preventDefault(),s?.focus()):!t.shiftKey&&document.activeElement===s&&(t.preventDefault(),n?.focus())}}),navPanel&&navPanel.addEventListener("click",t=>{if(t.target===navPanel){e(!1),btnMenu.focus();return}t.target.closest("a")&&e(!1)});const t=window.matchMedia("(min-width: 1024px)"),n=()=>{e(!1)};n(t),typeof t.addEventListener=="function"?t.addEventListener("change",n):typeof t.addListener=="function"&&t.addListener(n)}const metaTheme=document.querySelector('meta[name="theme-color"]'),lightBg="#faf8f1".replace(/"/g,""),themeSwitches=document.querySelectorAll("[data-theme-switch]"),setDark=e=>{metaTheme.setAttribute("content",e?"rgb(0 0 0 / 85%)":lightBg),htmlClass[e?"add":"remove"]("dark"),localStorage.setItem("dark",e),themeSwitches.forEach(t=>t.setAttribute("aria-pressed",String(e)))},darkScheme=window.matchMedia("(prefers-color-scheme: dark)");if(htmlClass.contains("dark"))setDark(!0);else{const e=localStorage.getItem("dark");setDark(e?e==="true":darkScheme.matches)}darkScheme.addEventListener("change",e=>{setDark(e.matches)}),themeSwitches.forEach(e=>{e.addEventListener("click",()=>{setDark(localStorage.getItem("dark")!=="true")})})</script></header><main id=main-content tabindex=-1 class="site-main prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) pt-14 pb-16"><link rel=stylesheet href=/CV/blog/article-figures.min.8ee9160580459117526df9ae6a9be24ddcfc3885ccda676cc7abc687304474ed.css integrity="sha256-jukWBYBFkRdSbfmuapviTdz8OIXM2mdsx6vGhzBEdO0="><article class="journal-article has-toc-rail"><header class="article-heading mb-14"><a class=article-back href=/CV/blog/posts/>← All articles</a><h1 id=single-post-title class="my-0! pb-2.5">The night my LG TV erased its own home screen</h1><div class=article-meta><time datetime=2026-12-24>Dec 24, 2026</time>
+<span class=article-reading-time>8 min read</span></div><nav class=article-topic-badges id=article-tags aria-label=Topics><a href=/CV/blog/tags/lg-webos/>LG WebOS</a><a href=/CV/blog/tags/chromecast/>Chromecast</a><a href=/CV/blog/tags/homebrew/>Homebrew</a><a href=/CV/blog/tags/claude-code/>Claude Code</a></nav></header><details class="podcast-player not-prose"><summary>Listen <span>2 min 05, synthetic voices</span></summary><p class=podcast-player__title>The TV that forgot everything</p><audio class=podcast-player__audio controls preload=none src=/CV/blog/posts/lg-tv-chromecast-setup/podcast.en.mp3><a href=/CV/blog/posts/lg-tv-chromecast-setup/podcast.en.mp3>Download the audio</a></audio><div class=podcast-player__tools><button type=button class=podcast-player__speed data-podcast-speed aria-label="Playback speed" hidden>1×</button>
+<a class=podcast-player__download href=/CV/blog/posts/lg-tv-chromecast-setup/podcast.en.mp3 download>Download MP3</a>
+<span class=podcast-player__meta>Script written with AI.</span></div><details class=podcast-player__transcript><summary>Transcript</summary><p><strong>Ava:</strong> Picture this. You sit down for the evening, turn on the TV, and it's a stranger. The home screen you built is gone, and the maker's own page is back.</p><p><strong>Andrew:</strong> So it reset itself?</p><p><strong>Ava:</strong> That's what it looked like. Antoine has an LG TV that he rooted, which means he gave himself administrator rights on it. He'd put his own home screen on there: five big tiles for the apps he uses, a row of things to keep watching, and the inputs.</p><p><strong>Andrew:</strong> And one evening, nothing.</p><p><strong>Ava:</strong> Nothing. And restarting didn't help. So he and Claude Code went looking for the cause, and it turned out to be a timer.</p><p><strong>Andrew:</strong> A timer? On a television?</p><p><strong>Ava:</strong> LG has a Developer Mode app, for people testing their own software. It works in sessions, and when a session runs out, the TV deletes the whole folder that goes with it. His home screen lived in that folder.</p><p><strong>Andrew:</strong> Okay, but can't you just reinstall it when the TV starts?</p><p><strong>Ava:</strong> There was a tool for exactly that. It was in the same folder.</p><p><strong>Andrew:</strong> Oh no. That's like keeping your spare key inside the house.</p><p><strong>Ava:</strong> Pretty much. So the repair had three steps. Root the TV again, which mostly meant accepting a request on the screen. Move that access onto something permanent, with no countdown. And uninstall the Developer Mode app, so there's no session left to expire.</p><p><strong>Andrew:</strong> How do you know it worked?</p><p><strong>Ava:</strong> You unplug your hopes and you reboot. He restarted the TV completely and touched nothing. The home screen came back by itself, with the rows, the icons and the ad blocking.</p><p><strong>Andrew:</strong> I read there's a Chromecast in this story too.</p><p><strong>Ava:</strong> A calmer one. It keeps the same five apps, plus two for streaming games from his PC. Apps that started in the background for no reason were stopped. He measured before and after: more free memory, and quicker launches.</p><p><strong>Andrew:</strong> So what do I take away, if I never plan to root a television?</p><p><strong>Ava:</strong> That installed and permanent are two different things, and a reboot is how you tell them apart. Also, keep a copy somewhere else. The full article has the screenshots and a diagram of that unlucky folder.</p></details></details><script defer src=/CV/blog/podcast-player.min.886e59367e54ba2feaa721707dc124c6b753cf425c516bb481f1b3ba0d3c3bc8.js integrity="sha256-iG5ZNn5Uui/qpyFwfcEkxrdTz0JcUWu0gfGzug08O8g="></script><div class="single-post-surface single-post-body not-prose mb-10 min-w-0"><div class="single-post-prose prose prose-neutral max-w-none min-w-0 dark:prose-invert"><details class=article-contents data-article-toc><summary>Table of contents</summary><nav id=TableOfContents aria-label="On this page"><ol><li><a href=#the-home-screen-i-wanted>The home screen I wanted</a></li><li><a href=#back-to-stock>Back to stock</a></li><li><a href=#getting-it-back-for-good-this-time>Getting it back, for good this time</a></li><li><a href=#a-tune-up-for-the-chromecast>A tune-up for the Chromecast</a></li><li><a href=#doing-it-yourself-with-claude-code>Doing it yourself, with Claude Code</a><ol><li><a href=#the-lg-tv-step-by-step>The LG TV, step by step</a></li><li><a href=#the-chromecast-step-by-step>The Chromecast, step by step</a></li></ol></li><li><a href=#what-i-would-tell-someone-with-a-rooted-lg>What I would tell someone with a rooted LG</a></li></ol></nav></details><section class=single-post-content aria-labelledby=single-post-title><p>I like my TVs plain: a clean home screen, the five apps I actually use, no ads. I had that on my LG, until I turned it on one evening and everything I had set up was gone. This is how I found out what had deleted it, how I made sure a reboot brings it back, and what I changed on my Chromecast while I was at it. I did all of it with Claude Code.</p><h2 id=the-home-screen-i-wanted>The home screen I wanted</h2><p>The TV is an LG 50UN7000, and it is rooted. Rooting means getting administrator rights on a device you own, so that you can install software its maker did not plan for. Mine starts on a launcher built on <a href=https://github.com/lasharor/cleanyourtv-WebOS>CleanYourTV</a><sup class=article-citation><a href=#source-1 aria-label="Reference 1">[1]</a></sup> instead of LG&rsquo;s own home page.</p><p><figure class=article-figure><img src=/CV/blog/posts/lg-tv-chromecast-setup/images/lg-tv-launcher_hu_b07afdedba3d6451.webp srcset="/CV/blog/posts/lg-tv-chromecast-setup/images/lg-tv-launcher_hu_d9c322e7fda34f5b.webp 480w, /CV/blog/posts/lg-tv-chromecast-setup/images/lg-tv-launcher_hu_f24f48a6c467c433.webp 800w, /CV/blog/posts/lg-tv-chromecast-setup/images/lg-tv-launcher_hu_b07afdedba3d6451.webp 1200w, /CV/blog/posts/lg-tv-chromecast-setup/images/lg-tv-launcher_hu_b07afdedba3d6451.webp 1200w" sizes="(max-width: 840px) calc(100vw - 48px), 800px" width=1200 height=675 alt="TV home screen on a dark background. The time, date and picture settings are at the top, followed by Netflix, YouTube, Disney+, Prime Video and Spotify, two shows to continue, and three HDMI inputs, one of them named Game console" loading=lazy decoding=async data-full=/CV/blog/posts/lg-tv-chromecast-setup/images/lg-tv-launcher.png><figcaption>The LG home screen after a full reboot. It came back like this by itself.</figcaption></figure></p><p>Netflix, YouTube, Disney+, Prime Video and Spotify get the big tiles. Above them, small icons show the Wi-Fi, the volume, the brightness, and the picture and sound modes. They are only there to be glanced at.</p><p>The other two rows fill themselves in. Continue Watching follows what is being watched, for each profile. The inputs row detects what is plugged into each HDMI port and names it, which is how my console became &ldquo;Game console&rdquo; without my typing anything. All of it is read from the TV, so there is no list for me to maintain.</p><p>AirPlay and casting still work. Ads and tracking are blocked in the background, and the streaming apps themselves are untouched.</p><h2 id=back-to-stock>Back to stock</h2><p>Then came the evening when the TV started on LG&rsquo;s home page. The launcher was gone, and so were the app rows, as if I had never installed anything. Restarting it changed nothing.</p><p>The cause is a trap that other people with a rooted LG TV could fall into. Homebrew, the software made by hobbyists for these TVs, is installed in a folder called <code>/media/developer</code>. That folder belongs to LG&rsquo;s Developer Mode app, which is meant for people testing their own apps, and Developer Mode runs on a timer. When the session expires, webOS does more than turn the developer features off. It deletes the whole folder.</p><p>My launcher was in there. So was the <a href=https://github.com/webosbrew/webos-homebrew-channel>Homebrew Channel</a><sup class=article-citation><a href=#source-2 aria-label="Reference 2">[2]</a></sup>, the program that restores root each time the TV starts.</p><figure class=uml style=--w:366px><div class=uml-view tabindex=0 role=img aria-label="Before the repair. The tool that could have brought the launcher back was in the folder that got deleted."><svg width="366" height="384" aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 366 384"><g lengthAdjust="spacing"><g class="cluster"><rect x="7" y="138.13" width="259" height="232.4" fill="none" style="stroke:#b0c2d3;stroke-width:1" rx="5" ry="5"/><text x="72.636" y="152.197" fill="#000" font-size="13" textLength="127.728" font-weight="700">/media/developer</text></g><g class="entity"><rect x="31.07" y="180.13" width="191.861" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="202.931" y="185.13" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="200.931" y="187.13" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="200.931" y="191.13" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="46.07" y="212.197" fill="#000" font-size="13" textLength="128.121">Homebrew Channel</text><text x="46.07" y="227.33" fill="#000" font-size="13" textLength="151.861">restores root at startup</text></g><g class="entity"><rect x="67.09" y="301.4" width="119.828" height="45.133" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="166.918" y="306.4" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="164.918" y="308.4" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="164.918" y="312.4" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="82.09" y="333.467" fill="#000" font-size="13" textLength="79.828">My launcher</text></g><g class="entity"><rect x="165.37" y="7" width="185.26" height="45.133" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="330.63" y="12" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="328.63" y="14" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="328.63" y="18" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="180.37" y="39.067" fill="#000" font-size="13" textLength="145.26">Developer Mode timer</text></g><g class="link"><path d="M258 52.48c0 11.742.0 27.201.0 43.835.0 8.316.0 16.927.0 25.515C258 126.123 258 130.411 258 134.653c0 1.06100000000001.0-2.881.0-1.827" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="258,137.826,262,128.826,258,132.826,254,128.826,258,137.826" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><text x="278.636" y="95.197" fill="#3D4F5F" font-size="13" textLength="51.803">expires,</text><text x="259" y="110.33" fill="#3D4F5F" font-size="13" textLength="91.076">folder deleted</text></g></g></svg></div><figcaption>Before the repair. The tool that could have brought the launcher back was in the folder that got deleted.</figcaption></figure><p>That explains why restarting did not help. The repair tool had been erased along with the thing it was supposed to repair.</p><h2 id=getting-it-back-for-good-this-time>Getting it back, for good this time</h2><p>The repair took three steps:</p><ol><li><strong>Root the TV again.</strong> I used <a href=https://github.com/switchboy/pwnLG>pwnLG</a><sup class=article-citation><a href=#source-3 aria-label="Reference 3">[3]</a></sup>, which relies on an exploit called SlopBro and reinstalls the Homebrew Channel. My only manual step was to accept a connection request on the TV.</li><li><strong>Take root off the timer.</strong> The TV keeps a small marker that says Developer Mode is on. That marker is now a permanent item owned by the administrator account, so there is no countdown behind it.</li><li><strong>Uninstall the Developer Mode app.</strong> Without the app there is no session left to expire, and so nothing to trigger the deletion.</li></ol><p>I also closed a few doors. Remote access works only with an SSH key, telnet is off, and LG&rsquo;s automatic firmware updates are blocked, because an update could quietly remove root.</p><p>Then I did the test that mattered: a full reboot, with nothing plugged in and nobody touching the remote. The launcher came back as the home page. So did Continue Watching, the inputs, the status icons, root access and the ad blocking.</p><h2 id=a-tune-up-for-the-chromecast>A tune-up for the Chromecast</h2><p>The Chromecast with Google TV had not lost anything. It only carried things I did not use, like YouTube Music and a web browser, and it had no shortcuts at the top. Claude Code worked on it through the debugging connection that Android devices offer.</p><p><figure class=article-figure><img src=/CV/blog/posts/lg-tv-chromecast-setup/images/chromecast-before_hu_e8354e3748cfac21.webp srcset="/CV/blog/posts/lg-tv-chromecast-setup/images/chromecast-before_hu_40d75a27092a3ab0.webp 480w, /CV/blog/posts/lg-tv-chromecast-setup/images/chromecast-before_hu_ddd10ea7c8ca053c.webp 800w, /CV/blog/posts/lg-tv-chromecast-setup/images/chromecast-before_hu_e8354e3748cfac21.webp 1200w, /CV/blog/posts/lg-tv-chromecast-setup/images/chromecast-before_hu_e8354e3748cfac21.webp 1200w" sizes="(max-width: 840px) calc(100vw - 48px), 800px" width=1200 height=675 alt="Chromecast home screen in French with a very large clock, six apps including YouTube Music and a browser called BrowseHere, and buttons for the Play Store, the settings and adding an app" loading=lazy decoding=async data-full=/CV/blog/posts/lg-tv-chromecast-setup/images/chromecast-before.png><figcaption>Before: a huge clock, two apps I do not use and no shortcuts.</figcaption></figure></p><p><figure class=article-figure><img src=/CV/blog/posts/lg-tv-chromecast-setup/images/chromecast-after_hu_9ebc07b285f8ade3.webp srcset="/CV/blog/posts/lg-tv-chromecast-setup/images/chromecast-after_hu_78d45f3ee5cbc9b6.webp 480w, /CV/blog/posts/lg-tv-chromecast-setup/images/chromecast-after_hu_79c032bd0cbe4056.webp 800w, /CV/blog/posts/lg-tv-chromecast-setup/images/chromecast-after_hu_9ebc07b285f8ade3.webp 1200w, /CV/blog/posts/lg-tv-chromecast-setup/images/chromecast-after_hu_9ebc07b285f8ade3.webp 1200w" sizes="(max-width: 840px) calc(100vw - 48px), 800px" width=1200 height=675 alt="Chromecast home screen in French. YouTube, Prime Video, Disney+, Netflix and Spotify are in the first row, five titles to continue in the second, and shortcuts to Gemini, the account and the settings at the top right" loading=lazy decoding=async data-full=/CV/blog/posts/lg-tv-chromecast-setup/images/chromecast-after.png><figcaption>After: my five apps, what I was watching, and the shortcuts at the top right.</figcaption></figure></p><p>It now has the same five apps as the LG. Everything else I could do without was uninstalled, except Moonlight and Steam Link, which I use to stream games from my PC. (I also <a href=https://antoineboucher.info/CV/blog/posts/artemis-switch-frame-pacing/>worked on a Moonlight client for the Switch</a>.) The top row gained small icons for Gemini, my account and the settings.</p><p>The less visible part was the background. Many apps were allowed to start with the device and stay in memory, so I stopped the ones that had no reason to run. We measured how long apps took to open from cold, the free memory and the processor load, before and after. Afterwards there was more memory free at rest, and apps opened faster. Once finished, I turned the debugging access off again.</p><h2 id=doing-it-yourself-with-claude-code>Doing it yourself, with Claude Code</h2><p>Everything here is homebrew for devices you own, and all of it is public. If you want to try the same thing, here is the shape of what I did. Read each tool&rsquo;s own code and instructions first, only touch hardware you own, and never let anything write to the TV&rsquo;s system partitions, because that can break it for good.</p><p>Before anything, put all three on the same Wi-Fi: the LG TV, the Chromecast, and the computer running Claude Code. If they are on different networks, the computer cannot reach the devices.</p><p>My first prompt was always the same, so I never had to read an address off the TV:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-text data-lang=text><span style=display:flex><span>Find my LG TV on the local network and tell me its IP address.
+</span></span><span style=display:flex><span>Don&#39;t change anything on it yet.
+</span></span></code></pre></div><h3 id=the-lg-tv-step-by-step>The LG TV, step by step</h3><p>A few things have to be done on the TV, because they are not Claude&rsquo;s to do. LG&rsquo;s own <a href=https://www.webosbrew.org/devmode>Developer Mode guide</a><sup class=article-citation><a href=#source-4 aria-label="Reference 4">[4]</a></sup> has the screenshots; the short version is:</p><ol><li>Open the <strong>LG Content Store</strong>, search for <strong>Developer Mode</strong>, and install the <strong>Developer Mode</strong> app.</li><li>Launch it, sign in with a free LG developer account, turn <strong>Dev Mode Status</strong> on, and let the TV restart.</li><li>Open the app again, confirm <strong>Dev Mode Status</strong> is on, and enable <strong>Key Server</strong>. Note the IP address and the passphrase it shows.</li></ol><p>Back at the computer, I had Claude Code do the rooting and, in the same prompt, make it last. The &ldquo;so it survives a reboot&rdquo; part is the whole point: that is exactly what was missing the night the TV erased itself.</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-text data-lang=text><span style=display:flex><span>Root this LG webOS TV with pwnLG, using the IP and passphrase I gave you.
+</span></span><span style=display:flex><span>Make root permanent so it still works after a reboot, then walk me through
+</span></span><span style=display:flex><span>uninstalling the Developer Mode app before the first restart.
+</span></span><span style=display:flex><span>I&#39;ll accept the pairing prompt on the TV.
+</span></span></code></pre></div><p>The one manual moment is a pairing request that appears on the screen. I accepted it with the remote, and the rest ran from the computer.</p><h3 id=the-chromecast-step-by-step>The Chromecast, step by step</h3><p>The Chromecast is easier, because Google TV has a built-in debugging connection. Menu names move a little between versions, but it is close to this (Android&rsquo;s <a href=https://developer.android.com/studio/debug/dev-options>developer-options guide</a><sup class=article-citation><a href=#source-5 aria-label="Reference 5">[5]</a></sup> is the reference):</p><ol><li><strong>Settings > System > About</strong>, then tap <strong>Android TV OS build</strong> seven times, until it says you are a developer.</li><li><strong>Settings > System > Developer options</strong>, and turn on <strong>USB debugging</strong>.</li><li>The IP address is under <strong>Settings > Network & Internet</strong>, next to your Wi-Fi.</li></ol><p>After that I just said what I wanted, one prompt at a time, and asked for a screenshot each time so I could see the result on the computer without getting up:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-text data-lang=text><span style=display:flex><span>Connect to my Chromecast over ADB at its IP. List the installed apps, then
+</span></span><span style=display:flex><span>remove everything except YouTube, Netflix, Disney+, Prime Video, Spotify,
+</span></span><span style=display:flex><span>Moonlight and Steam Link. Stop the apps that launch themselves on boot.
+</span></span></code></pre></div><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-text data-lang=text><span style=display:flex><span>Add shortcuts for Gemini, my account and Settings to the top row,
+</span></span><span style=display:flex><span>then take a screenshot of the home screen so I can check it.
+</span></span></code></pre></div><p>The first connection pops an <strong>Allow USB debugging?</strong> box on the TV; I accepted it, the same way as the LG pairing prompt. Asking for a screenshot after each change turned the whole thing into a loop: see it, change the next prompt, see it again. The before-and-after pictures above came straight out of that.</p><h2 id=what-i-would-tell-someone-with-a-rooted-lg>What I would tell someone with a rooted LG</h2><p><strong>Do not put the Developer Mode app back.</strong> Its timer is what erased my setup, and root no longer needs it. The pwnLG instructions do use the app while rooting, then have you remove it before the first reboot. Do not skip that step.</p><p><strong>Installed does not mean permanent.</strong> Anything in <code>/media/developer</code> lasts only as long as whatever is in charge of that folder allows.</p><p><strong>Reboot before you call it done.</strong> &ldquo;It should come back&rdquo; is a guess. I only believed it after watching it happen.</p><p><strong>Keep a copy somewhere else.</strong> The home page, the icons and the Continue Watching add-on are also saved on my computer. If the TV loses everything again, I run the root tool, accept the request on the screen and send the files back.</p><p>The names to know, if you go looking: <a href=https://www.webosbrew.org/>webosbrew.org</a><sup class=article-citation><a href=#source-6 aria-label="Reference 6">[6]</a></sup> is the community hub for LG homebrew, and <a href=https://cani.rootmy.tv/>Can I RootMyTV</a><sup class=article-citation><a href=#source-7 aria-label="Reference 7">[7]</a></sup> tells you which methods work on your model. The best-known primer is <a href=https://github.com/RootMyTV/RootMyTV.github.io>RootMyTV</a><sup class=article-citation><a href=#source-8 aria-label="Reference 8">[8]</a></sup>; it explains the subject well, but LG has patched the flaws it used, so it is unlikely to work on firmware newer than mid-2022.</p></section></div></div><details class=article-sources><summary>Sources and links (8)</summary><ul><li id=source-1><a href=https://github.com/lasharor/cleanyourtv-WebOS>cleanyourtv-WebOS</a> <span>github.com</span></li><li id=source-2><a href=https://github.com/webosbrew/webos-homebrew-channel>webos-homebrew-channel</a> <span>github.com</span></li><li id=source-3><a href=https://github.com/switchboy/pwnLG>pwnLG</a> <span>github.com</span></li><li id=source-4><a href=https://www.webosbrew.org/devmode>Developer Mode guide</a> <span>www.webosbrew.org</span></li><li id=source-5><a href=https://developer.android.com/studio/debug/dev-options>developer-options guide</a> <span>developer.android.com</span></li><li id=source-6><a href=https://www.webosbrew.org/>webosbrew.org</a> <span>www.webosbrew.org</span></li><li id=source-7><a href=https://cani.rootmy.tv/>Can I RootMyTV</a> <span>cani.rootmy.tv</span></li><li id=source-8><a href=https://github.com/RootMyTV/RootMyTV.github.io>RootMyTV.github.io</a> <span>github.com</span></li></ul></details><nav aria-label="Nearby articles" class="single-post-nav mt-24 flex overflow-hidden rounded-xl bg-black/[3%] text-lg leading-[1.2]! *:flex *:w-1/2 *:items-center *:p-5 *:font-medium *:no-underline dark:bg-white/[8%] [&>*:hover]:bg-black/[2%] dark:[&>*:hover]:bg-white/[3%]"><a class="justify-end pl-3 ltr:ml-auto rtl:mr-auto" href=https://antoineboucher.info/CV/blog/posts/shadertoy-six-shaders/><span>Six shaders, and the bugs that made two of them</span><span class="ltr:ml-1.5 rtl:mr-1.5">→</span></a></nav><script defer src=/CV/blog/project.min.fce9b21083fa1e25365b5a0d872372b28f82eace325dbe4de1f59e7f345564a5.js integrity="sha256-/OmyEIP6HiU2W1oNhyNyso+C6s4yXb5N4fWefzRVZKU="></script><script type=module>
+  const frPage = document.documentElement.lang.startsWith('fr');
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const block = button.closest('.terminal')?.querySelector('pre, code');
+      const text = block?.innerText || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = frPage ? 'Copié' : 'Copied';
+        setTimeout(() => { button.textContent = frPage ? 'Copier' : 'Copy'; }, 1600);
+      } catch {
+        button.textContent = frPage ? 'Sélectionnez' : 'Select text';
+      }
+    });
+  });
+  document.querySelectorAll('[data-terminal]').forEach((term) => {
+    const panel = term.querySelector('[data-terminal-panel]');
+    const closed = term.querySelector('[data-terminal-closed]');
+    const toggle = term.querySelector('[data-terminal-toggle]');
+    const closeBtn = term.querySelector('[data-terminal-close]');
+    const expandBtn = term.querySelector('[data-terminal-expand]');
+    const restore = term.querySelector('[data-terminal-restore]');
+    const setCollapsed = (collapsed) => {
+      term.classList.toggle('is-collapsed', collapsed);
+      if (panel) panel.hidden = collapsed;
+      if (toggle) toggle.setAttribute('aria-expanded', String(!collapsed));
+    };
+    const setClosed = (isClosed) => {
+      term.classList.toggle('is-closed', isClosed);
+      if (panel) panel.hidden = isClosed || term.classList.contains('is-collapsed');
+      if (closed) closed.hidden = !isClosed;
+      if (toggle) toggle.disabled = isClosed;
+      if (expandBtn) expandBtn.disabled = isClosed;
+    };
+    closeBtn?.addEventListener('click', () => setClosed(true));
+    restore?.addEventListener('click', () => { setClosed(false); setCollapsed(false); });
+    toggle?.addEventListener('click', () => setCollapsed(!term.classList.contains('is-collapsed')));
+    expandBtn?.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement === term) await document.exitFullscreen();
+        else await term.requestFullscreen();
+      } catch { term.classList.toggle('is-expanded'); }
+    });
+  });
+  const shell = document.querySelector('[data-repo-shell]');
+  const pageNavigation = shell?.querySelector('.repo-sidenav-disclosure');
+  if (pageNavigation) {
+    const compact = matchMedia('(max-width: 1099px)');
+    
+    
+    const adaptNavigation = () => { pageNavigation.open = !compact.matches; pageNavigation.dataset.navAdapted = 'true'; };
+    adaptNavigation();
+    compact.addEventListener('change', adaptNavigation);
+    pageNavigation.addEventListener('click', event => {
+      if (compact.matches && event.target.closest('a')) pageNavigation.open = false;
+    });
+  }
+  if (shell) {
+    const installTabs = shell.querySelectorAll('[data-install-tabs] [data-tab]');
+    if (installTabs.length) {
+      const showInstall = (name) => {
+        installTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.tab === name)));
+        shell.querySelectorAll('[data-tab-panel]').forEach((panel) => {
+          panel.hidden = panel.dataset.tabPanel !== name;
+        });
+      };
+      showInstall('native');
+      installTabs.forEach((tab) => tab.addEventListener('click', () => showInstall(tab.dataset.tab)));
+    }
+    const archTabs = shell.querySelectorAll('[data-arch-tabs] [data-arch]');
+    if (archTabs.length) {
+      const showArch = (name) => {
+        archTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.arch === name)));
+        const titles = {
+          context: frPage ? 'Contexte système' : 'System context',
+          deployment: frPage ? 'Déploiement' : 'Deployment',
+        };
+        const title = shell.querySelector('[data-arch-title]');
+        if (title) title.textContent = titles[name] || titles.context;
+        shell.querySelectorAll('[data-arch-panel]').forEach((panel) => {
+          panel.hidden = panel.dataset.archPanel !== name;
+        });
+      };
+      showArch('context');
+      archTabs.forEach((tab) => tab.addEventListener('click', () => showArch(tab.dataset.arch)));
+    }
+    const workflow = shell.querySelector('[data-workflow]');
+    if (workflow) {
+      const raw = workflow.querySelector('[data-workflow-steps]')?.textContent || '[]';
+      let steps = [];
+      try {
+        steps = JSON.parse(raw);
+        if (typeof steps === 'string') steps = JSON.parse(steps);
+        if (!Array.isArray(steps)) steps = [];
+      } catch { steps = []; }
+      const langIndex = frPage ? 1 : 0;
+      let pos = 0;
+      const number = workflow.querySelector('[data-step-number]');
+      const title = workflow.querySelector('[data-step-title]');
+      const body = workflow.querySelector('[data-step-body]');
+      const dots = workflow.querySelector('[data-step-dots]');
+      const prev = workflow.querySelector('[data-step-prev]');
+      const next = workflow.querySelector('[data-step-next]');
+      const reset = workflow.querySelector('[data-step-reset]');
+      const paint = () => {
+        if (!steps.length) return;
+        const step = steps[pos];
+        number.textContent = (frPage ? 'ÉTAPE ' : 'STEP ') + (pos + 1) + (frPage ? ' SUR ' : ' OF ') + steps.length;
+        title.textContent = (step.title && step.title[langIndex]) || step.title?.[0] || '';
+        body.textContent = (step.body && step.body[langIndex]) || step.body?.[0] || '';
+        prev.disabled = pos === 0;
+        next.disabled = pos === steps.length - 1;
+        dots.innerHTML = steps.map((_, index) => `<span class="dot${index <= pos ? ' on' : ''}"></span>`).join('');
+      };
+      prev?.addEventListener('click', () => { if (pos > 0) { pos -= 1; paint(); } });
+      next?.addEventListener('click', () => { if (pos < steps.length - 1) { pos += 1; paint(); } });
+      reset?.addEventListener('click', () => { pos = 0; paint(); });
+      paint();
+    }
+    const navLinks = [...shell.querySelectorAll('.repo-sidenav a')];
+    const sections = navLinks
+      .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+      .filter(Boolean);
+    if (navLinks.length && sections.length && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        const current = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!current) return;
+        navLinks.forEach((link) => link.classList.toggle('active', decodeURIComponent(link.hash) === `#${current.target.id}`));
+      }, { rootMargin: '-80px 0px -55% 0px', threshold: [0, 0.15, 0.5] });
+      sections.forEach((section) => observer.observe(section));
+    }
+  }
+  for (const pre of document.querySelectorAll('.repo-note pre:not(.repo-mermaid-source), .repo-auto-docs pre:not(.repo-mermaid-source), .journal-article pre, .proj .highlight pre')) {
+    if (pre.dataset.copyReady || pre.querySelector('code.language-mermaid') || pre.closest('.terminal')) continue;
+    pre.dataset.copyReady = '1';
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'repo-copy';
+    control.textContent = frPage ? 'Copier' : 'Copy';
+    control.addEventListener('click', async () => {
+      const text = pre.querySelector('code')?.innerText || pre.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        control.textContent = frPage ? 'Copié' : 'Copied';
+      } catch {
+        control.textContent = frPage ? 'Sélectionnez le texte' : 'Select the text';
+      }
+    });
+    
+    (pre.closest('.proj .highlight') || pre).append(control);
+  }
+  const blocks = [...document.querySelectorAll('pre > code.language-mermaid')].map(block => {
+    const original = block.parentElement;
+    const sourceDisclosure = document.createElement('details');
+    sourceDisclosure.className = 'article-diagram-loading';
+    const summary = document.createElement('summary');
+    summary.textContent = frPage ? 'Chargement du diagramme · Voir la source' : 'Loading diagram · View source';
+    original.replaceWith(sourceDisclosure);
+    sourceDisclosure.append(summary, original);
+    return {
+      source: block.textContent,
+      original: sourceDisclosure,
+      lazyHost: original.closest('[data-mermaid-lazy]'),
+      imageFallback: original.closest('[data-mermaid-fallback]')?.querySelector('[data-mermaid-image-fallback]') || null,
+      figure: null,
+      container: null,
+      zoom: null,
+      painted: false,
+    };
+  });
+  
+  function makeInteractive(block, figure, downloadName) {
+    figure.className = 'post-diagram';
+    figure.tabIndex = 0;
+    figure.setAttribute('aria-label', document.documentElement.lang.startsWith('fr') ? 'Diagramme du projet' : 'Project diagram');
+    const fr = document.documentElement.lang.startsWith('fr');
+    const container = document.createElement('div');
+    container.className = 'diagram-interactive';
+    const toolbar = document.createElement('div');
+    toolbar.className = 'diagram-tools';
+    toolbar.setAttribute('role', 'group');
+    toolbar.setAttribute('aria-label', fr ? 'Commandes du diagramme' : 'Diagram controls');
+    const status = document.createElement('output');
+    status.setAttribute('aria-live', 'polite');
+    const svgElement = figure.querySelector('svg');
+    const natural = svgElement?.viewBox?.baseVal?.width || 800;
+    function resize(width, minimum = Math.min(160, natural)) {
+      block.zoom = Math.max(minimum, Math.min(Math.max(12000, natural), width));
+      svgElement.style.width = block.zoom + 'px';
+      svgElement.style.minWidth = '0';
+      svgElement.style.maxWidth = 'none';
+      svgElement.style.maxHeight = 'none';
+      status.textContent = Math.round(block.zoom / natural * 100) + '%';
+    }
+    function fit() {
+      const style = getComputedStyle(figure);
+      const available = figure.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      if (available <= 0) return;
+      resize(Math.min(natural, available), 1);
+      figure.scrollLeft = 0;
+      figure.scrollTop = 0;
+    }
+    function button(label, action, handler) {
+      const control = document.createElement('button');
+      control.type = 'button';
+      control.textContent = label;
+      control.dataset.diagramAction = action;
+      control.addEventListener('click', handler);
+      toolbar.append(control);
+      return control;
+    }
+    button(fr ? 'Réduire' : 'Zoom out', 'out', () => resize((block.zoom || natural) / 1.25));
+    button(fr ? 'Agrandir' : 'Zoom in', 'in', () => resize((block.zoom || natural) * 1.25));
+    button(fr ? 'Ajuster' : 'Fit', 'fit', fit);
+    button(fr ? '100 %' : '100%', 'actual', () => resize(natural));
+    button(fr ? 'Plein écran' : 'Fullscreen', 'full', async () => {
+      try {
+        if (document.fullscreenElement === container) await document.exitFullscreen();
+        else await container.requestFullscreen();
+      } catch {
+        status.textContent = fr ? 'Plein écran indisponible' : 'Fullscreen unavailable';
+      }
+    });
+    button(fr ? 'Exporter SVG' : 'Export SVG', 'export', () => {
+      const copy = svgElement.cloneNode(true);
+      copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      copy.setAttribute('width', String(natural));
+      copy.removeAttribute('style');
+      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], { type: 'image/svg+xml' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = downloadName;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    toolbar.append(status);
+    container.append(toolbar, figure);
+    let drag = null;
+    let suppressClick = false;
+    figure.addEventListener('pointerdown', event => {
+      suppressClick = false;
+      if (!event.isPrimary) { stopPan(); return; }
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+          !event.target.closest('svg') || event.target.closest('a, button, input, select, textarea, [role="button"], [contenteditable]')) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: figure.scrollLeft, top: figure.scrollTop, active: false };
+    });
+    figure.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!drag.active) {
+        if (Math.hypot(dx, dy) < 6) return;
+        
+        if (event.pointerType === 'touch' && Math.abs(dy) >= Math.abs(dx)) { stopPan(); return; }
+        if (figure.scrollWidth <= figure.clientWidth &&
+            (event.pointerType === 'touch' || figure.scrollHeight <= figure.clientHeight)) { stopPan(); return; }
+        drag.active = true;
+        figure.setPointerCapture(event.pointerId);
+        figure.classList.add('is-panning');
+        figure.focus({ preventScroll: true });
+      }
+      event.preventDefault();
+      figure.scrollLeft = drag.left - dx;
+      if (event.pointerType !== 'touch') figure.scrollTop = drag.top - dy;
+    });
+    function stopPan(event) {
+      if (!drag || (event && event.pointerId !== drag.id)) return;
+      const previous = drag;
+      drag = null;
+      suppressClick = previous.active && (!event || event.type === 'pointerup');
+      figure.classList.remove('is-panning');
+      if (figure.hasPointerCapture(previous.id)) figure.releasePointerCapture(previous.id);
+    }
+    figure.addEventListener('pointerup', stopPan);
+    figure.addEventListener('pointercancel', stopPan);
+    figure.addEventListener('lostpointercapture', event => {
+      
+      
+      if (event.target === figure) stopPan(event);
+    });
+    figure.addEventListener('pointerleave', event => { if (!drag?.active) stopPan(event); });
+    figure.addEventListener('click', event => {
+      if (!suppressClick || event.detail === 0) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+    figure.addEventListener('keydown', event => {
+      if (event.target !== figure || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === '+' || event.key === '=') resize((block.zoom || natural) * 1.25);
+      else if (event.key === '-' || event.key === '_') resize((block.zoom || natural) / 1.25);
+      else if (event.key === '0') resize(natural);
+      else if (event.key === 'f' || event.key === 'F') fit();
+      else if (event.key.startsWith('Arrow')) {
+        const delta = 80;
+        if (event.key === 'ArrowLeft') figure.scrollLeft -= delta;
+        if (event.key === 'ArrowRight') figure.scrollLeft += delta;
+        if (event.key === 'ArrowUp') figure.scrollTop -= delta;
+        if (event.key === 'ArrowDown') figure.scrollTop += delta;
+      }
+      else return;
+      event.preventDefault();
+    });
+    const focusedAction = block.container?.contains(document.activeElement) ? document.activeElement.dataset.diagramAction : null;
+    (block.container || block.original).replaceWith(container);
+    block.container = container;
+    block.figure = figure;
+    block.painted = true;
+    if (block.imageFallback) block.imageFallback.hidden = true;
+    
+    requestAnimationFrame(() => fit());
+    if (focusedAction) toolbar.querySelector(`[data-diagram-action="${focusedAction}"]`)?.focus({ preventScroll: true });
+  }
+  
+  
+  const nearViewport = new WeakSet();
+  const proximity = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    let due = false;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      nearViewport.add(entry.target);
+      proximity.unobserve(entry.target);
+      due = true;
+    }
+    if (due) void paintDiagrams();
+  }, { rootMargin: '150% 0px' }) : null;
+  function blockReady(block) {
+    if (block.lazyHost && block.lazyHost.open !== true) return false;
+    if (!proximity) return true;
+    
+    if (block.container) return true;
+    if (nearViewport.has(block.original)) return true;
+    proximity.observe(block.original);
+    return false;
+  }
+  
+  
+  const umlBlocks = [...document.querySelectorAll('[data-uml-svg]')].map(host => ({
+    original: host, src: host.dataset.umlSvg, name: host.dataset.umlName || 'uml.svg',
+    lazyHost: host.closest('details'), container: null, zoom: null, painted: false, loading: false,
+  }));
+  let umlCount = 0;
+  async function paintUml() {
+    for (const block of umlBlocks) {
+      if (block.painted || block.loading || (block.lazyHost && !block.lazyHost.open)) continue;
+      block.loading = true;
+      try {
+        const response = await fetch(block.src);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const parsed = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+        const svg = parsed.documentElement;
+        if (svg.nodeName !== 'svg') throw new Error('Not an SVG document');
+        svg.querySelectorAll('script, foreignObject').forEach(node => node.remove());
+        const prefix = `uml${++umlCount}-`;
+        for (const element of [svg, ...svg.querySelectorAll('*')]) {
+          for (const attribute of [...element.attributes]) {
+            if (/^on/i.test(attribute.name)) element.removeAttribute(attribute.name);
+            else if (attribute.name === 'id') element.id = prefix + attribute.value;
+            else if (/href$/i.test(attribute.name) && attribute.value.startsWith('#')) element.setAttribute(attribute.name, '#' + prefix + attribute.value.slice(1));
+            else if (attribute.value.includes('url(#')) element.setAttribute(attribute.name, attribute.value.replaceAll('url(#', `url(#${prefix}`));
+          }
+        }
+        
+        const natural = svg.viewBox?.baseVal?.width || parseFloat(svg.getAttribute('width')) || 800;
+        for (const name of ['style', 'width', 'height']) svg.removeAttribute(name);
+        svg.style.width = '100%';
+        
+        svg.style.setProperty('max-width', natural + 'px', 'important');
+        svg.style.height = 'auto';
+        const figure = document.createElement('figure');
+        figure.append(document.importNode(svg, true));
+        makeInteractive(block, figure, block.name);
+        figure.classList.add('uml-diagram');
+      } catch (error) {
+        console.warn('UML image remains available:', error);
+      } finally {
+        block.loading = false;
+      }
+    }
+  }
+  umlBlocks.forEach(block => block.lazyHost?.addEventListener('toggle', () => { if (block.lazyHost.open) void paintUml(); }));
+  void paintUml();
+  let paintDiagrams = async () => {};
+  try {
+    let mermaidMod = null;
+    let rendering = false;
+    let pending = false;
+    let revision = 0;
+    async function ensureMermaid() {
+      if (mermaidMod) return mermaidMod;
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.esm.min.mjs');
+      mermaidMod = mermaid;
+      return mermaid;
+    }
+    paintDiagrams = async function paintDiagramsNow() {
+      const due = blocks.filter(blockReady);
+      if (!due.length) return;
+      pending = true;
+      if (rendering) return;
+      rendering = true;
+      try {
+        const mermaid = await ensureMermaid();
+        while (pending) {
+          pending = false;
+          const dark = document.documentElement.classList.contains('dark');
+          mermaid.initialize({
+            startOnLoad: false,
+            securityLevel: 'strict',
+            theme: 'base',
+            htmlLabels: false,
+            themeVariables: {
+              darkMode: dark,
+              fontFamily: 'system-ui, Segoe UI, sans-serif',
+              fontSize: '14px',
+              primaryColor: dark ? '#172637' : '#e9f3f4',
+              primaryTextColor: dark ? '#edf4fb' : '#192a3c',
+              primaryBorderColor: dark ? '#6fdbd0' : '#006a62',
+              lineColor: dark ? '#b5c4d2' : '#4e6070',
+              secondaryColor: dark ? '#111c2a' : '#f0f5fa',
+              tertiaryColor: dark ? '#1b3040' : '#eef5f8',
+              background: dark ? '#111c2a' : '#ffffff',
+              clusterBkg: dark ? '#0f1a26' : '#f4f8fb',
+              clusterBorder: dark ? '#3a4d63' : '#b0c2d3',
+              edgeLabelBackground: dark ? '#111c2a' : '#ffffff',
+              textColor: dark ? '#edf4fb' : '#192a3c',
+            },
+          });
+          revision += 1;
+          for (const [index, block] of blocks.entries()) {
+            if (!blockReady(block)) continue;
+            try {
+              const { svg } = await mermaid.render(`post-diagram-${revision}-${index}`, block.source);
+              const figure = document.createElement('figure');
+              figure.innerHTML = svg;
+              makeInteractive(block, figure, `diagram-${index + 1}.svg`);
+            } catch (error) { console.warn('Diagram source remains available:', error); }
+          }
+        }
+      } catch (error) {
+        document.querySelectorAll('.article-diagram-loading > summary').forEach(summary => {
+          summary.parentElement.classList.add('is-unavailable');
+          summary.textContent = frPage ? 'Diagramme indisponible · Voir la source' : 'Diagram unavailable · View source';
+        });
+        console.warn('Diagram renderer unavailable:', error);
+      } finally { rendering = false; }
+    };
+    document.querySelectorAll('[data-mermaid-lazy]').forEach((host) => {
+      host.addEventListener('toggle', () => { if (host.open) void paintDiagrams(); });
+    });
+    await paintDiagrams();
+    let dark = document.documentElement.classList.contains('dark');
+    new MutationObserver(() => {
+      const next = document.documentElement.classList.contains('dark');
+      if (next !== dark) {
+        dark = next;
+        for (const block of blocks) block.painted = false;
+        void paintDiagrams();
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  } catch (error) { console.warn('Diagram renderer unavailable; showing source.', error); }
+</script><script src=/CV/blog/article-media.min.280ccddc3d66a34f5d6956038d275be46c42541bae810ad73e692f9f3b6d2b98.js integrity="sha256-KAzN3D1mo09daVYDjSdb5GxCVBuugQrXPmkvnzttK5g=" defer></script><script src=/CV/blog/article-toc.min.70d84cc30c94fd1ff54e584cd95e2a683717767f79d6f9ad51ac4c8580662ded.js integrity="sha256-cNhMwwyU/R/1TlhM2V4qaDcXdn951vmtUaxMhYBmLe0=" defer></script></article></main><footer class=site-footer aria-label="Site footer"><div class=site-footer-grid><div class=site-footer-brand><a class=site-footer-name href=https://antoineboucher.info/CV/blog/>Antoine Boucher</a><p>Software engineer, full stack, DevOps and graphics. Projects, research and engineering notes.</p><p class=site-footer-copy>&copy; 2026 Antoine Boucher · Montréal</p></div><nav class=site-footer-col aria-label=Sections><p class=site-footer-label>Explore</p><a href=/CV/blog/posts/>Posts</a>
+<a href=/CV/blog/projects/>Projects</a>
+<a href=/CV/blog/tags/conference/>Conference</a>
+<a href=/CV/blog/recipes/>Recipes</a>
+<a href=/CV/blog/search/>Search</a>
+<a href=https://antoineboucher.info/CV/index-en.html>CV</a></nav><nav class=site-footer-col aria-label=Profiles><p class=site-footer-label>Profiles</p><a href=https://github.com/antoinebou12 rel="me noopener" target=_blank>GitHub</a><a href=https://linkedin.com/in/antoineboucher12 rel="me noopener" target=_blank>LinkedIn</a>
+<a href=https://antoineboucher.info/CV/blog/index.xml rel=alternate type=application/rss+xml>RSS</a>
+<a href=https://cal.com/antoine-boucher-dev/30min rel=noopener target=_blank>Book a call</a></nav><nav class=site-footer-col aria-label="For agents"><p class=site-footer-label>Raw reading</p><a href=https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/index.md type=text/markdown>This page as Markdown</a>
+<a href=/CV/blog/llms.txt>llms.txt</a>
+<a href=/CV/blog/sitemap.xml>Sitemap</a></nav></div></footer></body></html>
