@@ -133,6 +133,14 @@ FS.mount(BFS, { root: "/home" }, "/home");
 
 Un navigateur ne peut pas lister un dossier web. C'est pourquoi `entrypoint.sh` lance un petit indexeur à chaque démarrage : il écrit la table des matières que le lecteur consulte.
 
+Cette table est un seul fichier JSON. Un dossier est une paire d'accolades, un fichier est le mot `null`. Pour un dossier inventé qui contiendrait un jeu à vous, on lirait :
+
+```json
+{ "cores": { "mon-propre-jeu.gb": null } }
+```
+
+Voilà qui explique la panne la plus déroutante. Un fichier ajouté à un conteneur en marche est bien là, et nginx le servirait, mais le lecteur ne le montre pas, parce qu'il n'est pas dans la table. Redémarrer le conteneur relance l'indexeur. Une construction qui s'arrête sur « Failed to download archive », c'est autre chose : libretro n'a pas de fichier à la date d'hier.
+
 ## Le lancer
 
 Il faut Docker. D'abord, modifiez le `Dockerfile` : retirez la ligne qui lance `InternetArchive.py` et les lignes qui lancent `sort_mkdir.sh` sur les dossiers qu'il aurait créés. Ensuite :

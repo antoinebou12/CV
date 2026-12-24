@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/artemis-n3ds/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/Artemis-N3DS
@@ -92,7 +92,14 @@ case PresentationMode::Magnify: {
 - Lignes 16-19 : Le déplacement va de -1 à 1. La fenêtre ne peut bouger que dans les limites de la partie cachée.
 - Lignes 20-23 : Les quatre bords de la fenêtre, prêts pour la puce graphique.
 
-Par exemple, une diffusion 16:9 sur l'écran du haut en 5:3 perd environ 3 pour cent de chaque côté en mode Fill.
+Avec des nombres, le choix devient concret. L'écran du haut fait 400 pixels sur 240, un format 5:3. Un PC envoie d'habitude du 16:9, un peu plus large :
+
+| Vue | Ce qu'on voit sur l'écran du haut |
+| --- | --- |
+| Fit | L'image entière, 400 sur 225, avec deux bandes de 7 ou 8 pixels |
+| Fill | Aucune bande, mais environ 3 pour cent de l'image coupés de chaque côté |
+| Stretch | Tout, sans bande, et les gens paraissent environ 7 pour cent plus grands |
+| Magnify au zoom 2 | Un quart de l'image, assez gros pour lire du petit texte, et on glisse pour se déplacer |
 
 ## Une image peut être plusieurs messages
 

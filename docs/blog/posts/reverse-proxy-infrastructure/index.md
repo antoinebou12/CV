@@ -104,6 +104,26 @@ It is a common setting while you introduce a linter to an old project and do not
 
 The health checks had the same optimism. They were written to report and never to stop a deployment, and they treated almost any HTTP response as good news. An error page from the proxy proves that the proxy is up. It does not tell you that the application behind it works. A useful check asks one page that matters for a status and a sentence I know should be there, and stops everything when the answer is wrong.
 
+In its smallest form, with an example address, it is one command:
+
+```bash
+curl --fail --silent --max-time 10 \
+  https://example.com/ \
+  | grep --quiet "Latest articles" \
+  || exit 1
+```
+
+`--fail` turns an error status into an empty answer, `grep` looks for the sentence, and `exit 1` is what stops the deployment.
+
+| What the visitor gets | "Any response is good" | One page, one sentence |
+| --- | --- | --- |
+| The right page | Passes | Passes |
+| The proxy's error page, status 502 | Passes | Stops |
+| Status 200 with an empty page | Passes | Stops |
+| The right page, but the sentence was reworded | Passes | Stops, wrongly |
+
+The last row is the cost: when the text changes, the check has to change with it. I prefer that false alarm to the two silences above it.
+
 ## The order I would build it in
 
 The two generations failed in the same way. In 2024 a dashboard showed numbers that nobody had tested, and in 2026 a pipeline showed a green light that nobody had tested either. Both times I had built the thing that reports before making sure it could report something bad.

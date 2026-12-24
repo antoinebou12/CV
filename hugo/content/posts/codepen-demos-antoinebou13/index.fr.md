@@ -3,7 +3,7 @@ image_alt: "Grille de cubes verts en forme de vague, à côté d'un éditeur de 
 post_kind: article
 title: "Refaire mes CodePen de 2017 sans jQuery"
 date: 2017-01-10T10:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Vers 2017, j'ai appris le frontal en faisant de petits essais : un tableau noir, une vague de cubes, un compte à rebours. J'en ai refait six pour cette page, et la plupart des bibliothèques ne servaient plus à rien."
 translationKey: codepen-demos-antoinebou13
 aliases:
@@ -42,6 +42,17 @@ Un canevas 2D ignore tout de la profondeur. C'est une feuille de papier, et ce q
 
 Choisissez une craie, dessinez, déposez une image, enregistrez le résultat. Souris, doigt et stylet demandaient autrefois trois séries d'événements. Les événements de pointeur couvrent maintenant les trois, et un stylet envoie aussi sa pression.
 
+Une ligne du code fait un travail qu'on remarque seulement quand elle manque. À l'intérieur, le tableau a toujours 1600 points de large, peu importe sa taille à l'écran. Il faut donc convertir la position du pointeur :
+
+```javascript
+const at = e => {
+  const r = c.getBoundingClientRect();
+  return [(e.clientX - r.left) / r.width * 1600, (e.clientY - r.top) / r.height * 900];
+};
+```
+
+Sur un téléphone où le tableau fait 400 pixels de large, un doigt posé à 100 pixels du bord gauche est au quart du chemin : la craie va donc au point 400. Sans la conversion, elle apparaîtrait au point 100, bien à gauche du doigt. L'image enregistrée garde aussi ses 1600 points sur 900, même dessinée sur un petit écran.
+
 ## Un compte à rebours
 
 {{< pen name="countdown" id="xMXNyy" >}}
@@ -63,6 +74,14 @@ Le premier a maintenant 40 secondes de retard et ne les rattrapera jamais. Le se
 {{< pen name="terminal" id="JxrqQx" >}}
 
 L'ancien ne faisait que recopier votre texte dans une fausse invite. Maintenant, il répond un peu. Tapez `aide`.
+
+Les réponses se trouvent dans un objet ordinaire, et le mot tapé sert de clé. C'est suffisant pour un terminal aussi petit, à un piège près :
+
+```javascript
+const r = Object.hasOwn(cmds, k) ? cmds[k] : null;
+```
+
+En JavaScript, chaque objet hérite de quelques noms qu'il n'a pas demandés, comme `constructor`. Un simple `cmds[k]` trouverait celui-là et le lancerait comme une commande. `Object.hasOwn` n'accepte que les mots que j'y ai mis. Tapez `constructor` : le terminal répond qu'il ne connaît pas, et c'est la bonne réponse.
 
 ## Les étapes d'un formulaire
 

@@ -1,7 +1,7 @@
 ---
 title: "A Python client for a stock game, until the captcha arrived"
 date: 2023-03-27T12:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "How I published marketwatch, a Python client for a virtual stock game with no public API, and what happened when its login closed."
 translationKey: marketwatch-python-trading
 topic: ai-data
@@ -58,6 +58,17 @@ A client is only interesting if something uses it. In the repository I added a G
 A moving average is the average of the latest prices, recalculated each time a new one arrives. Here a period is one price reading. The average over 20 readings turns quickly, the one over 80 turns slowly, and the rule takes the moment they cross as a sign that the direction has changed.
 
 {{< diagram "article-bot" "What the bot asks about each of the nine stocks. Most of the time the answer is to do nothing." >}}
+
+The same two numbers mean something else here, because the clock changed:
+
+| | S&P 500 test | Game bot |
+| --- | --- | --- |
+| One period | One trading day | One reading, a minute apart |
+| The 20 average covers | About a month | 20 minutes |
+| The 80 average covers | About four months | 80 minutes |
+| Memory | Five years of prices | None, each run starts empty |
+
+The last line is the serious one. A run lasts 160 readings, about two hours and forty minutes, and cannot decide anything before the 80th. Meanwhile the scheduler asks for a new run every five minutes. If GitHub started them all, some thirty copies of the bot would be watching the same nine stocks at once, each with its own memory, and each free to place the same order. A lock, or one saved file of prices, would prevent that.
 
 The version still in the repository is a sketch. It switched to another price source and forgets to import it, so it would stop at the first quote. The idea still holds: a free scheduler, a free game and a hundred lines are enough to watch a strategy fail in real time.
 

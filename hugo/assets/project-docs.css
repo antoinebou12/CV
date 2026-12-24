@@ -42,11 +42,12 @@
 .uml-view svg { display: block; max-width: 100%; height: auto; margin: 0 auto; }
 .uml-view text { font-family: var(--type-body); fill: var(--text-strong); }
 .uml-view :is([style*="#006A62"], [style*="#006a62"]) { stroke: var(--brand-accent) !important; }
-.uml-view :is([style*="#4E6070"], [style*="#B0C2D3"]) { stroke: var(--text-muted) !important; }
-.uml-view :is([fill="#E9F3F4"], [fill="#F4F8FB"], [fill="#F0F5FA"]) { fill: color-mix(in srgb, var(--brand-accent) 13%, var(--surface-1)); }
+.uml-view :is([style*="#4E6070"], [style*="#B0C2D3"], [style*="stroke:#181818"]) { stroke: var(--text-muted) !important; }
+.uml-view :is([fill="#E9F3F4"], [fill="#F4F8FB"], [fill="#F0F5FA"], [fill="#F1F1F1"]) { fill: color-mix(in srgb, var(--brand-accent) 13%, var(--surface-1)); }
 .uml-view :is([fill="#FFF"], [fill="#FFFFFF"]) { fill: var(--surface-1); }
-.uml-view [fill="#222"] { fill: var(--text-strong); }
-.uml-view [style*="stroke:#222;"] { stroke: var(--text-strong) !important; }
+.uml-view :is([fill="#222"], path[fill="#000"]) { fill: var(--text-strong); }
+.uml-view :is([style*="stroke:#222;"], [style*="stroke:#000"]) { stroke: var(--text-strong) !important; }
+.uml-view [fill="#A9DCDF"] { fill: var(--surface-1); }
 .uml-view polygon[fill="#4E6070"] { fill: var(--text-muted); }
 .uml-uses .uc-link { stroke: var(--text-muted); }
 .uml-uses .uc-boundary { fill: none; stroke: var(--surface-border); }

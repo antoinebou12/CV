@@ -54,6 +54,21 @@ You can [download the workflow](https://antoineboucher.info/CV/blog/posts/ai-fig
 
 The first setting is how fine that grid is, 512 in my file. A lower number needs much less memory and loses small details. The second is how many points are computed at a time, so a lower number is gentler on the graphics card and slower.
 
+The numbers explain why the first one matters so much. A grid of 512 points on each side holds about 134 million points. At 256 it holds about 17 million, an eighth, because all three directions shrink at once.
+
+If you open the file, these are the settings worth knowing:
+
+| Setting | In my file | What it changes |
+| --- | --- | --- |
+| Prompt | Full-body chibi figurine, smooth plastic, white background | The look of the toy. Start here |
+| `megapixels` | 1 | The photo is scaled to about one million pixels first |
+| `steps` | 45 for the picture, 40 for the shape | More steps take longer |
+| `octree_resolution` | 512 | Fineness of the grid, and memory |
+| `num_chunks` | 8000 | Points computed at a time |
+| `threshold` | 0.7 and 0.6 | How sure the model must be before a point counts as solid |
+
+The two files also differ in how they draw the skin. The 0.7 one uses a method called *surface net*, which smooths the steps of the grid. The 0.6 one uses the basic method, which follows the little cubes exactly, so its surface looks blocky up close.
+
 ## Islands, and other ways to waste resin
 
 A resin printer builds the figurine upside down, one thin layer at a time. The model is tilted so that no layer changes size too suddenly, and thin supports hold everything that would otherwise hang in the air.

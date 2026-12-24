@@ -48,6 +48,16 @@ Ensuite, il faut le dire à voix haute, en environ quatre-vingt-dix secondes, sa
 
 La structure qui revenait sans cesse tient en trois mots : intéresser, croire, rejoindre. Commencer par le problème et par ceux qui le vivent, avant de parler d'un produit. Donner ensuite une raison d'y croire : ce qu'on offre, ce qui le distingue, ce qu'on a déjà fait. Finir par une demande précise, comme une mise en contact, l'accès à un laboratoire ou de l'argent pour un but nommé.
 
+Revoici l'idée des laveuses, dans cet ordre. Tous les détails sont inventés :
+
+> **Intéresser.** Dans mon immeuble, quarante logements se partagent quatre laveuses. Le dimanche, les gens descendent trois étages avec leur panier, trouvent tout occupé et remontent.
+>
+> **Croire.** Nous posons un petit capteur sur chaque machine, et une page dit lesquelles sont libres. Nous l'avons essayé un mois dans une buanderie.
+>
+> **Rejoindre.** Nous cherchons deux gestionnaires d'immeuble prêts à l'essayer dans le leur cet automne.
+
+Le produit arrive dans la deuxième partie, et la demande est assez petite pour que quelqu'un dans la salle puisse dire oui.
+
 Les commentaires suivaient aussi une règle. Nommer une chose qui a marché, puis une chose qui rendrait le tout plus fort. C'est une petite contrainte, et la critique devient beaucoup plus facile à entendre.
 
 ## Le plus petit test utile

@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/simulateur/index.md
 - Publié: 2026-11-05
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/AlgoETS/Simulateur
@@ -59,6 +59,10 @@ Ce que chaque modèle donne en pratique :
 - **Monte-Carlo.** La classe simule 100 trajectoires de mouvement brownien géométrique sans dérive, `S(t) = S(t−1) · exp(−σ²/2 · dt + σ · √dt · Z)`, et les résume en une chandelle. C’est le seul modèle multiplicatif, donc le seul qui ne peut pas passer sous zéro. Avec l’horizon par défaut `time_horizon=1`, toutefois, la boucle `for t in range(1, 1)` ne s’exécute jamais : toutes les trajectoires restent à `P` et la chandelle est plate.
 
 Comme les cinq premiers modèles ajoutent un pas absolu au prix, rien n’empêche un cours de devenir négatif. La capture du tableau de jeu ci-dessous le montre : l’action Cambridge City Football Club s’échange autour de −146.
+
+Les données de départ s’y prêtent. Cette action commence à 4,83, et la première simulation utilise le mouvement brownien avec un taux de 0,6. Un pas de 0,6 n’est rien pour une action qui vaut 100, et le huitième d’une action qui vaut 5. Essayez les deux prix ci-dessous, puis comparez les modèles.
+
+Une vraie action ne peut pas valoir moins que rien. La correction habituelle consiste à multiplier au lieu d’additionner : un pas de plus ou moins 2 % rapetisse avec le cours, qui n’atteint donc jamais zéro. La classe Monte-Carlo contient déjà cette formule.
 
 ### Un pas, dans le code
 
@@ -125,7 +129,7 @@ Serveur --> Joueur: Succès et numéro d’ordre
 
 Le consommateur (`simulation/channels/consumers.py`) rejoint un groupe par salle et répartit les messages entrants selon leur `type` : `stock`, `news`, `trigger`, `event` et `transaction`. Chaque gestionnaire rediffuse au groupe, et la méthode `*_update` correspondante renvoie le contenu à chaque navigateur connecté. Le tableau de jeu (`templates/dashboard/game_dashboard.html`) lit l’identifiant de simulation dans le paramètre `simulation_manager_id` de l’URL (`1` par défaut), se reconnecte jusqu’à dix fois toutes les cinq secondes et envoie au tampon du graphique les messages qui portent un `ticker` et un `timestamp`.
 
-## Acheter une action, et une leçon sur la confiance
+## Acheter une action, et une leçon sur la confiance {#trust}
 
 [simulateur/simulation/api/portfolio.py](https://github.com/AlgoETS/Simulateur/blob/77f9e70c9982784327ac522c6dc6fcd050ad2ffc/simulateur/simulation/api/portfolio.py#L40-L58)
 
@@ -154,10 +158,10 @@ if user_portfolio.balance < total_cost:
 - Lignes 1-5 : Le serveur cherche la dernière chandelle. Sans historique de prix, pas de transaction.
 - Lignes 8 : Le prix vient de la requête quand elle en contient un. La clôture enregistrée ne sert que de repli.
 - Lignes 9-10 : Un prix qui n’est pas un nombre est refusé.
-- Lignes 12-13 : La quantité doit être positive. Le prix n’est comparé ni à zéro ni au marché.
+- Lignes 12-13 : La quantité doit être positive.
 - Lignes 15-19 : Le coût est comparé au solde du portefeuille avant toute écriture.
 
-La ligne 8 est à corriger avant une vraie partie : un joueur qui modifie la requête choisit son prix. Un serveur devrait tirer les prix de ses propres données et ne prendre du client que l’action et la quantité.
+La ligne 8 est à corriger avant une vraie partie. Le navigateur appartient au joueur : rien de ce qu’il envoie n’est une preuve. Un serveur devrait tirer les prix de ses propres données et n’accepter du client que l’action et la quantité.
 
 ## Écrans {#screens}
 
@@ -194,7 +198,7 @@ python3 run.py --install
 python3 run.py --start-simulation 1
 ```
 
-`--install` crée un superadmin de développement local avec l’identifiant d’exemple du README (`admin`/`admin`) et remplit la base ; changez-le avant d’exposer l’application. Pour créer un autre superadmin avec vos propres valeurs :
+`--install` crée un superadmin de développement local avec l’identifiant d’exemple du README et remplit la base ; changez-le avant d’exposer l’application. Pour créer un autre superadmin avec vos propres valeurs :
 
 ```shell
 python3 manage.py createsuperadmin --username=<nom> --password=<mot-de-passe> --email=<courriel>
@@ -253,10 +257,10 @@ Le dépôt fournit aussi un certificat et sa clé privée pour `localhost` dans 
 - Le modèle `monte_carlo` renvoie des chandelles plates avec son horizon par défaut d’un pas, et les modèles additifs permettent des cours négatifs (voir [Comment bougent les cours](#price-engine)).
 - Le consommateur envoie les actualités sous la forme `{"type": "news", "message": …}`, mais le tableau de jeu lit `messageData.news_items` et `messageData.transactions` : sur cette page, actualités et transactions reçues par WebSocket valent `undefined`.
 - Le réglage `interval` est enregistré et réappliqué, mais la boucle ne dort que `timer_step`.
-- La vue d’achat et de vente accepte un champ `price` venant de la requête et ne revient à la dernière clôture que s’il est absent.
+- La vue d’achat et de vente doit encore tirer son prix du serveur seulement (voir [la leçon sur la confiance](#trust)).
 - `backtesting/batchbacktesting.py` importe des modules `src.data` et `strategies` absents du dépôt.
 - Les points d’accès IA exigent un serveur Ollama joignable ; `entrypoint.sh` en démarre un et télécharge un modèle, mais ni le Dockerfile ni le fichier Compose ne l’utilisent.
-- Les valeurs par défaut reposent sur des identifiants de démonstration faibles (`admin`/`admin`, `minioadmin`, `postgres`), et `scripts/` contient un certificat et une clé pour localhost.
+- Les identifiants d’exemple ne conviennent qu’à une démonstration locale, et `scripts/` contient un certificat et une clé pour localhost.
 - Les règles d'accès doivent être revues avant d'héberger le jeu publiquement.
 - `env-default` pointe Celery vers `localhost`, qui dans un conteneur n’est pas le service Redis.
 

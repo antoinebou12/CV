@@ -1,0 +1,8 @@
+[*] --> Idle
+Idle --> Printing : a file is sent
+Printing --> Idle : next waiting file\nstarts by itself
+Printing --> Paused : pause
+Paused --> Printing : resume
+Paused --> Idle : stop\nthe queue waits
+Printing --> Stopped : stop, if the printer\nreports this state
+Stopped --> Idle : the queue waits

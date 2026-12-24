@@ -1,7 +1,7 @@
 ---
 title: "uml-mcp: diagrams for AI assistants"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "An MCP server that lets an AI assistant turn diagram source into a picture inside the chat, for developers who explain systems with drawings."
 translationKey: repository-note-uml-mcp
 repository_note: "uml-mcp"
@@ -53,6 +53,8 @@ The README counts 106 diagram types in December 2026, from three sources:
 - 15 are interactive types from bundled plugins: cloud diagrams with real logos, database schemas, dependency graphs, state machines, timelines, maps of the layers of a language model.
 - 54 are `design_*` types taken from [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn Lavery (MIT). The assistant draws the SVG itself, and uml-mcp checks it (no scripts, no remote files) before showing it.
 
+![Nine diagrams in three rows: a sequence diagram, a bar chart and a decision tree, then a database schema, the timeline of an assistant's tool calls and the layers of a language model in 3D, then stacked layers, a Sankey flow and a swimlane process](images/nine-types.webp "Nine outputs from the repository, one row per source: Kroki, the bundled plugins, then the design types.")
+
 The server also offers resources, prompts and skill files that teach the assistant each notation.
 
 ## One tool call, step by step {#pipeline}
@@ -71,6 +73,21 @@ uml-mcp --> Assistant: Image, link, editor link
 == Same request again within five minutes
 uml-mcp --> Assistant: The stored answer
 {{< /sequence >}}
+
+On December 24, 2026, I sent the hosted server a diagram of two boxes: `graph TD`, then `Phone --> Server`. This is part of what came back:
+
+```json
+{
+  "url": "https://kroki.io/mermaid/svg/eNpLL0osyFAIceFSUAjIyM9LVdDVtVMITi0qSy0CAHNDCF4=",
+  "playground": "https://mermaid.live/edit#pako:eNpFjUEKwkAMRa8S…",
+  "source": "kroki",
+  "render_ms": 1117.42,
+  "cache_hit": false,
+  "fallback_used": false
+}
+```
+
+The assistant shows the first link as an image and offers the second one for editing. The other fields tell it who drew the picture, how long it took (about one second here) and whether the spare had to step in. The [uml-skill page]({{< ref "/projects/notes/uml-skill/index.md" >}}#link) lets you watch such a link being made.
 
 A few details matter. An unknown type is not a dead end: the server suggests the closest names, and in clients that can show a form it asks you to pick one. If you ask for PNG and the type only draws SVG, the server converts the SVG afterwards. The cache key is a SHA-256 of the type, source, format, theme, scale and renderer settings, so changing any of them draws again. The cache lives in memory, for 300 seconds and 128 entries by default, and calls that write a file skip it.
 

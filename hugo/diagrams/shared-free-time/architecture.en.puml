@@ -2,12 +2,14 @@ component "Desktop window" as d
 component "Web page" as w
 component "Command" as c
 rectangle "Shared code" {
-  component "Reads ICS and CSV" as r
+  component "Reads calendar files" as r
   component "Weekly grid\n7 days x 48 half hours" as g
-  component "Free for both" as m
 }
+component "Older comparison\nsame state in both weeks" as s
+component "Strict comparison\nfree in both weeks" as m
 d -down-> r
 w -down-> r
 c -down-> r
 r -right-> g
-g -right-> m
+g -down-> s : for the window
+g -down-> m : for the page\nand the command

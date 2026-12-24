@@ -49,6 +49,10 @@ for (size_t i = 0; i < tangential_collisions.size(); ++i) {
 
 The first pair of numbers is static friction, which holds things still. The second is kinetic friction, which slows them once they move. Press two surfaces together with 10 N and, before anything slides, they resist with up to 8 N along the first direction, 4 N along the second and about 6.3 N at 45 degrees.
 
+Drag the arrow to see the other angles. The loss is not even: from 0 to 30 degrees friction barely moves, and from 45 to 75 it falls from 6.3 N to 4.4 N.
+
+The recipe has two steps. The ellipse gives a length: how strong friction is in this direction. The library then lays that length straight against the motion. Friction can hold the object back more or less, but it never steers it sideways. The next section leans on that detail.
+
 ## A PDF in the review
 
 I opened it in February 2026 and the welcome was warm. Then the review got to the mathematics. My extra terms made the gradient stop matching the friction force.

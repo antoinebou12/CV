@@ -32,6 +32,25 @@ C’est Docker qui a rendu ces deux ordinateurs utiles. J’ai dressé la liste 
 
 Un conteneur est un programme emballé avec tout ce qu’il lui faut et tenu à l’écart des autres sur la même machine. On peut le supprimer et en repartir une copie en quelques instants, à condition que ses données vivent ailleurs, dans un dossier sur le disque. Un fichier compose est la liste des conteneurs à démarrer, avec les dossiers que chacun a le droit de voir.
 
+Voici deux services de ce fichier, réduits aux lignes qui comptent :
+
+```yaml
+jellyfin:
+    volumes:
+        - '${ROOT}/complete/movies:/data/movies'
+filebrowser:
+    volumes:
+        - '${ROOT}:/srv'
+```
+
+À gauche du deux-points se trouve un vrai dossier du disque. À droite, le nom que voit le programme. Un film a donc trois noms et prend la place d’un seul :
+
+| Qui regarde | Où est le film |
+| --- | --- |
+| Le disque | `${ROOT}/complete/movies/film.mkv` |
+| Jellyfin, le lecteur multimédia | `/data/movies/film.mkv` |
+| File Browser | `/srv/complete/movies/film.mkv` |
+
 Ce dossier partagé est la décision qui a duré. Un lecteur multimédia et un gestionnaire de fichiers doivent voir les mêmes fichiers, et avec une seule racine, c’est le cas, sans rien copier. Quand un service faisait des siennes, je recréais son conteneur et je laissais le reste de la machine tranquille. C’était aussi la façon la plus rapide de découvrir ce qui avait vraiment été enregistré sur le disque.
 
 Autour de la bibliothèque multimédia, je faisais tourner de petits outils : Netdata pour savoir si le disque était encore plein, FreshRSS pour les flux, BookStack pour les notes sur le lab, Gitea pour les essais pas encore prêts pour GitHub, Firefly III pour mon budget. Ma liste de choses à essayer a atteint 86 images Docker, et beaucoup n’ont jamais quitté la liste. Démarrer un conteneur une fois, c’est facile. Le garder en marche est un autre travail.

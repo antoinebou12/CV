@@ -6,18 +6,21 @@
 {{- end -}}
 {{- /* A table that fits a phone stays a table there: short cells and narrow columns, or two columns without headings.
        The others become one block per row, labelled with their headings. */ -}}
-{{- $cols := len $heads -}}{{- $widths := dict -}}{{- $longest := 0 -}}
+{{- $cols := len $heads -}}{{- $widths := dict -}}{{- $lines := dict -}}{{- $longest := 0 -}}
 {{- $cells := slice -}}
 {{- range $i, $text := $heads -}}{{- $cells = $cells | append (dict "column" $i "text" (string $text)) -}}{{- end -}}
 {{- range .TBody -}}{{- range $i, $cell := . -}}{{- $cells = $cells | append (dict "column" $i "text" (string (plainify $cell.Text))) -}}{{- end -}}{{- end -}}
 {{- range $cell := $cells -}}
   {{- $longest = math.Max $longest (strings.RuneCount $cell.text) -}}
   {{- $key := string $cell.column -}}
+  {{- $lines = merge $lines (dict $key (math.Max (strings.RuneCount $cell.text) (index $lines $key | default 0))) -}}
   {{- range split $cell.text " " -}}{{- $widths = merge $widths (dict $key (math.Max (strings.RuneCount .) (index $widths $key | default 0))) -}}{{- end -}}
 {{- end -}}
 {{- $total := mul 3 $cols -}}{{- range $widths -}}{{- $total = add $total . -}}{{- end -}}
 {{- $short := and (le $total (cond (eq .Page.Section "projects") 46 28)) (or (le $longest 24) (and (eq $cols 2) (eq (delimit $heads "") ""))) -}}
-<div class="post-table-scroll{{ if $short }} is-short{{ end }}">
+{{- /* Every column but the last stays on one line, unless that would push the table past the page. */ -}}
+{{- $fixed := 0 -}}{{- range $key, $n := $lines -}}{{- if lt (int $key) (sub $cols 1) -}}{{- $fixed = add $fixed $n -}}{{- end -}}{{- end -}}
+<div class="post-table-scroll{{ if $short }} is-short{{ else if gt $fixed 60 }} is-wide{{ end }}">
 <table>
   <thead>
     {{- range .THead }}

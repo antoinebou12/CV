@@ -1,0 +1,9 @@
+[data-lab="greenscreen"] .gs-views { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
+[data-lab="greenscreen"] figure { margin: 0; }
+[data-lab="greenscreen"] canvas { display: block; width: 100%; height: auto; border-radius: 6px; }
+[data-lab="greenscreen"] [data-result] { background: repeating-conic-gradient(#8f8f8f 0 25%, #c9c9c9 0 50%) 0 0/24px 24px; }
+[data-lab="greenscreen"] figcaption { margin-top: .35rem; color: var(--text-muted); font-size: .9375rem; }
+@media (max-width: 40rem) {
+  [data-lab="greenscreen"] .gs-views { grid-template-columns: 1fr 1fr; }
+  [data-lab="greenscreen"] .gs-result { grid-column: 1/-1; order: -1; }
+}

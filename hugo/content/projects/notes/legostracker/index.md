@@ -1,7 +1,7 @@
 ---
 title: "LegosTracker: track LEGO set prices over time"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A scraper, a catalog export and notebooks that record how LEGO set prices move over the years, for collectors and data learners."
 translationKey: repository-note-legostracker
 repository_note: "LegosTracker"
@@ -27,7 +27,7 @@ The history file of set 001-1, released in 1965, holds 67.50 Canadian dollars on
 - Those dates are about 1.73 years apart. The steady yearly rate that gives the same result is 1.60 to the power 1 / 1.73, about 1.31, or 31% a year.
 - The *log return* is ln(1.60), about 0.47. Data work often uses it because log returns add up: two steps in a row are just their sum.
 
-Two points make a rate, not a trend. That is why the project keeps every point it can find.
+Two points make a rate, not a trend. The choice of points also changes the answer. The same file holds other values for the same period, always dated June 1 or December 1: 266.51 in June 2016 and 370.14 in June 2018. With those, the change is 39% and not 60%. The regular dates look like the site's estimates, the odd ones like sales. The project keeps every point it can find, and the reader has to ask what each one is.
 
 ## What works today
 
@@ -111,7 +111,11 @@ If the page has a second block, the scraper saves it too, with four price lines.
 - A **gradient boosting** model adds many small decision trees. It follows the past closely, but beyond the last date a tree can only repeat a value it already saw.
 - A **Monte Carlo** run draws random future steps from the average and spread of past log returns. It runs five paths over three days here.
 
-These are exercises in how each method behaves, not forecasts. One set and a few dozen points cannot support more. Two details to know: the notebook renames the `C$` values to "USD Value" without converting them, and it treats unevenly spaced points as if they were regular daily steps.
+![Notebook chart of set 001-1: a blue history line that jumps back from 2023 to 1974, and at the far right a red and grey spike up to 5,800](images/monte-carlo.webp "Output saved in the notebook. The blue line goes back in time, which is the clue.")
+
+This chart hides a mistake that a table would not show. The file lists the odd dates first and the regular ones after, so it is not in date order. The simulation measures the step from each row to the next, and one of those steps goes from 597.24 in December 2023 back to 8.31 in December 1974. Its log return is ln(8.31 / 597.24), about -4.27, as if the set had lost 99% of its value overnight. Sorting the rows by date first brings the spread of the steps from 0.65 down to 0.41. The notebook does sort them, two cells later.
+
+These are exercises in how each method behaves, not forecasts. One set and 79 points of two different kinds cannot support more. Two details to know: the notebook renames the `C$` values to "USD Value" without converting them, and it treats unevenly spaced points as if they were regular daily steps.
 
 ## Run it
 

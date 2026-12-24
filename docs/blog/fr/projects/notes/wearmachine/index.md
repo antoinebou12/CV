@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/wearmachine/index.md
 - Publié: 2026-11-05
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/ETSim/WearMachine
@@ -21,6 +21,8 @@
 Frottez dix échantillons à la main sur du papier abrasif et vous obtiendrez dix résultats différents. Le bras n'appuie et ne bouge jamais deux fois de la même façon. Pour mesurer l'usure, il faut la même pression, la même vitesse et la même distance à chaque fois.
 
 Ce banc s'en charge. Un moteur pas à pas traîne un chariot lesté en va-et-vient sur du papier abrasif. À des distances fixées, on retire l'échantillon et on numérise sa surface avec un capteur GelSight, qui en enregistre le relief. On obtient une suite de cartes de hauteur et de normales de la même zone à mesure qu'elle s'use. Ces mesures appuient ma recherche de maîtrise sur l'usure.
+
+![Le banc : une masse cylindrique brillante sur un support vert, dans un chariot étroit posé sur deux rails de bois au-dessus d'une feuille de papier abrasif brun](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/images/rig-photo.webp "Le banc assemblé. La masse presse le chariot sur le papier abrasif, les rails le gardent droit.")
 
 Il s'adresse à qui veut reconstruire ou adapter le banc : pour étudier l'usure ou le frottement, ou pour comparer une simulation à quelque chose de réel.
 
@@ -46,7 +48,7 @@ Comment une surface change-t-elle quand quelque chose glisse dessus ? Je l'abord
 | `firmware/` | le programme Arduino et le premier croquis d'essai |
 | `docs/` | un guide de montage en français (LaTeX et PDF), un schéma de câblage et des photos |
 
-Le dépôt contient une [photo du banc assemblé](https://github.com/ETSim/WearMachine/blob/48a70c97abe50d7ba0ca7b3af2b32a137de8df81/docs/figures/rig-photo.jpg). La station GelSight est un produit commercial : ces fichiers ne servent pas à la construire.
+La station GelSight est un produit commercial : ces fichiers ne servent pas à la construire.
 
 ## Un essai du début à la fin
 
@@ -66,6 +68,16 @@ Vous -> Vous: Note la distance totale et recommence
 ```
 
 À la fin, toutes les numérisations d'un échantillon sont alignées sur la première : un pixel désigne alors le même point de la surface du début à la fin. Le jeu de données va jusqu'à 8000 mm de glissement.
+
+## À quoi ressemble l'usure
+
+![Un échantillon carré gris avec de longues rayures pâles horizontales, serrées le long des bords du haut et du bas, et un coin ébréché](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/images/worn-sample.webp "Un échantillon après glissement. Toutes les rayures suivent le mouvement du chariot, et les bords en ont reçu plus que le milieu.")
+
+![Quatre cartes de relief colorées de la même zone : la première montre une texture fine et désordonnée, les trois suivantes des crêtes horizontales qui apparaissent au milieu](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/images/normals-scans.webp "La même zone à la 1re, 3e, 5e et 8e numérisation, de gauche à droite puis de haut en bas.")
+
+Ces quatre images sont des cartes de normales. Chaque couleur dit vers où regarde ce petit bout de surface : une zone plate est uniforme, et une rayure se voit comme une ligne claire et une ligne sombre côte à côte. Sur la première numérisation, on ne voit que la texture d'origine. À la troisième, des lignes traversent le milieu dans le sens du glissement. À la huitième, elles forment une large bande, alors que le relief autour est encore celui du départ. C'est pour cela que les numérisations doivent être alignées : sinon, on ne distinguerait pas une nouvelle rayure d'une ancienne qui s'est déplacée.
+
+L'appui est plus doux que les marques le laissent croire. Une masse de 100 g pèse environ 1 N, et les échantillons du jeu de données font 50 sur 40 mm. Répartie sur cette surface, elle exerce à peu près 490 Pa, la pression au fond d'un verre qui contient 5 cm d'eau. C'est la distance qui fait le travail : 8000 mm, ce sont 40 allers-retours d'une course de 100 mm.
 
 ## Comment le mouvement est câblé
 

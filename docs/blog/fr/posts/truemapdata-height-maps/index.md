@@ -38,6 +38,8 @@ Le même mois, j'ai aussi contribué un lecteur `.tmd` à [Surfalize](https://gi
 
 L'habitude la plus utile que j'ai prise dans ce projet est de regarder d'abord les hauteurs brutes. Un profil, c'est-à-dire une seule coupe de la surface, révèle en une seconde une inclinaison, un pic ou une mauvaise unité.
 
+Un des fichiers d'exemple le montre mieux que moi. `Euro coin.tmd` contient 416 016 points. Si on demande leur moyenne à NumPy, il répond environ moins 2,9 milliards de millimètres. La pièce va bien. À 120 436 endroits, soit 29 % de la grille, le fichier inscrit -10 000 000 000, bien plus bas que tout ce que l'instrument peut atteindre, ce qui se lit comme sa façon de dire *je n'ai rien vu ici*. Une fois ces points mis de côté, les hauteurs vont de -0,10 à 0,16 mm, comme on s'y attend pour une pièce de monnaie. Le lecteur donne les nombres tels quels : c'est à vous de faire cette vérification.
+
 ![Courbe de hauteur sur 10 millimètres : un creux léger vers 3 mm et un sommet vers 6 mm](https://antoineboucher.info/CV/blog/posts/truemapdata-height-maps/images/height-profile.webp "Une ligne de la surface d'exemple. L'axe horizontal est en millimètres parce que le fichier connaît sa propre échelle.")
 
 À partir de là, une numérisation peut devenir plusieurs choses. Une carte normale indique au moteur de rendu dans quelle direction chaque point de la surface est tourné. Une carte de déplacement garde la hauteur elle-même. Un maillage, en STL, OBJ, PLY, glTF ou USD, peut être imprimé ou ouvert dans Blender. Quand on applique une texture sur un modèle, la bibliothèque utilise la taille physique de la numérisation pour décider combien de fois elle se répète, ce qui évite d'étaler un échantillon de deux centimètres sur une table entière.

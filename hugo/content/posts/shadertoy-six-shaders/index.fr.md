@@ -2,7 +2,7 @@
 post_kind: article
 title: "Six shaders, et les bogues qui en ont fait deux"
 date: 2026-11-06T00:00:00-05:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "En 2024, j'ai publié six shaders sur Shadertoy. En les relisant deux ans plus tard, j'ai trouvé une spirale sans spirale et des rayons de soleil nés d'une erreur d'unité. Jouez avec eux et modifiez-les ici."
 translationKey: shadertoy-six-shaders
 image_alt: "Mer de nuit avec trois sphères lumineuses qui flottent sous un ciel étoilé, dessinée par un shader"
@@ -98,6 +98,19 @@ Leur code a ses propres licences, alors la version ci-dessus est nouvelle, plus 
 [Warping Mouse](https://www.shadertoy.com/view/McjSz1) partait d'un shader de Quilez. J'avais perdu un seul mot, `out`, devant un paramètre. Sans lui, la fonction ne pouvait pas renvoyer ses valeurs de déformation, et la moitié de la palette n'apparaissait jamais.
 
 La version d'ici est nouvelle aussi. Le pointeur attire le motif vers lui, et la lumière vient du bruit traité comme un relief : on compare chaque point à ses deux voisins et on sait de quel côté la surface penche.
+
+## Changer un nombre
+
+La façon la plus rapide de comprendre un shader est de le casser un peu. Ouvrez le code sous une image, changez la ligne ci-dessous, appuyez sur « Exécuter », et devinez le résultat avant de regarder.
+
+| Shader | Cherchez | Mettez | Ce qui arrive |
+| --- | --- | --- | --- |
+| Déformation de domaine | `fbm(st + r)` | `fbm(st)` | La dernière lecture n'est plus déplacée. La forme redevient de simples nuages, et seules les couleurs tournoient encore |
+| Déformation de domaine | `* 3.0;` à la première ligne de `mainImage` | `* 10.0;` | On recule et on voit une plus grande étendue du même bruit |
+| Spirale dorée, version corrigée | `radians(137.508)` | `radians(120.0)` | 120°, c'est un tiers de tour : chaque point tombe derrière un autre et le tournesol devient trois bras droits |
+| Rayons de soleil, version corrigée | `theta * 12.0` | `theta * 5.0` | Cinq rayons, un par cycle du cosinus |
+
+La troisième montre à quoi sert l'angle d'or. Un seul nombre sépare un disque plein de trois lignes.
 
 ## Ce que j'ai gardé
 

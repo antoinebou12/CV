@@ -1,7 +1,7 @@
 ---
 title: "Artemis-Switch : jouer à ses jeux PC sur une Nintendo Switch"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un client de diffusion de jeux pour Switch : le PC exécute le jeu, la console l'affiche et renvoie vos commandes, avec mise à l'échelle et télémétrie."
 translationKey: repository-note-artemis-switch
 repository_note: "Artemis-Switch"
@@ -70,7 +70,15 @@ Artemis -> Écran: Redimensionne, affûte et affiche
 
 La console n'a pas de puissance à perdre, donc le travail est réparti entre les puces. Le décodeur vidéo transforme le H.264, le H.265 ou l'AV1 (quand l'hôte et la console le permettent) en images. La puce graphique les remet en forme et les filtre. Le processeur déplace surtout les données et fait tourner l'interface.
 
-Une diffusion est en direct : une image en retard vaut moins qu'une image fraîche. On voit ce choix dans la file d'images.
+## Pourquoi une image doit attendre
+
+Le PC envoie des images à un rythme régulier. Le Wi-Fi les livre de travers, parfois deux d'un coup, parfois aucune pendant un moment. L'écran, lui, en demande une toutes les 16,7 millisecondes, peu importe ce qui s'est passé en route. Si rien n'est prêt, vous revoyez l'ancienne image. Si deux sont prêtes, il y en a une de trop.
+
+Le remède est de retenir chaque image un court moment prévu d'avance, pour qu'une retardataire arrive quand même avant son tour. Le prix : tout ce que vous voyez est plus vieux. Essayez : augmentez l'attente voulue jusqu'à ce que les marques orange disparaissent, et surveillez l'âge de l'image.
+
+{{< try "pacing" >}}
+
+Par défaut, Artemis montre les images dans l'ordre et tente de garder une petite réserve, jusqu'à deux images. L'option à faible latence fait l'autre choix. Comme la diffusion est en direct, elle considère qu'une image en retard vaut moins qu'une image fraîche.
 
 {{< diagram "pacing" "Avec la cadence à faible latence, l'écran garde l'image précédente tant que la plus vieille image en attente n'est pas due, puis saute à la plus récente." >}}
 

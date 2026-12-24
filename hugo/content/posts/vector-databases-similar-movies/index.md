@@ -1,7 +1,7 @@
 ---
 title: "Finding similar movies, and what a similarity score hides"
 date: 2024-05-14T16:55:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Five text encoders, 631 films, PostgreSQL and Qdrant: why a 0.8 similarity can mean nothing, and what MovieLens vectors really contain."
 translationKey: vector-databases-similar-movies
 post_kind: article
@@ -28,6 +28,10 @@ Search for films like *The Matrix* and my notebook answers with its two sequels 
 The [notebooks](https://github.com/AlgoETS/SimilityVectorEmbedding) start from a catalog of 631 films. For each one I join the title, year, genres, cast, director and summary into a single text, and an encoder turns that text into a vector. Two films are similar when their vectors point in nearly the same direction, which is what cosine similarity measures.
 
 A vector is a list of numbers, and you can picture it as an arrow. Cosine similarity looks only at the angle between two arrows. It is 1 when they point the same way and 0 when they are at a right angle. So 75% is not a probability, and it does not mean that three quarters of the two films match. It says how small the angle is between two texts, as one particular encoder reads them.
+
+Here are three invented films with two numbers each. Change their lengths first, then turn one of them.
+
+{{< try "cosine" >}}
 
 I stored the vectors in PostgreSQL with pgvector, beside the ordinary columns, so that finding neighbours stayed plain SQL (simplified here):
 
@@ -99,6 +103,8 @@ Take one film that you gave a single star. The stored ratings run from -1 (hated
 | Centred first: -1 | -1 × 1 = -1, further away | -1 × -1 = 1, closer to you |
 
 The first row is what my form did. It sent you toward the wrong crowd.
+
+How wrong? Take the same search, replayed in a small script on the 100K ratings, with five stars for *Fargo* and one for *Independence Day*. Sent as they are, the ratings lead to 20 neighbours who all liked *Independence Day*, and *Star Wars* comes out on top. Centred first, they lead to 20 people who all disliked it, and the first suggestion becomes *The Shawshank Redemption*.
 
 ## A local model on top of the same rows
 

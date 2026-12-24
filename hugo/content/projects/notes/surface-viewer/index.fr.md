@@ -13,7 +13,7 @@ docs: true
 
 Une carte de hauteur n’est qu’une grille de nombres, une hauteur par point. Transformez-la en paysage qu’on peut tourner, et l’œil trouve aussitôt les rayures, les bosses et les pentes. En mars 2025, j’ai passé une dizaine de jours à voir jusqu’où un navigateur pouvait aller : peut-il ressembler à un vrai logiciel, sans rien installer ?
 
-C’était un prototype, et ses meilleures idées vivent maintenant dans la démo de la [page TrueMapData]({{< ref "/projects/notes/truemapdata/index.md" >}}), où l’on peut tourner de vraies surfaces mesurées.
+C’était un prototype, et ses meilleures idées vivent maintenant dans la démo de la [page TrueMapData]({{< ref "/projects/notes/truemapdata/index.fr.md" >}}), où l’on peut tourner de vraies surfaces mesurées.
 
 ## Ce qu’elle fait
 
@@ -31,6 +31,8 @@ C’était un prototype, et ses meilleures idées vivent maintenant dans la dém
 La page part d’une feuille plate faite de petits triangles. Chaque coin de la feuille lit un nombre de la grille et monte d’autant. Chaque coin reçoit ensuite une couleur choisie selon sa hauteur.
 
 Les hauteurs sont d’abord ramenées entre 0 et 1. Une surface qui va de 200 à 700 donne alors 0 pour son point le plus bas, 1 pour le plus haut, et 0,5 pour 450. La même palette convient ainsi à une montagne ou à une pièce de monnaie. Un autre curseur exagère le relief, car une vraie rayure est bien trop peu profonde pour se voir à sa vraie échelle.
+
+Un calcul le montre. Prenons une rayure de 5 micromètres sur un échantillon large de 10 mm, et dessinons l’échantillon sur 20 cm d’écran. Tout grandit 20 fois : la rayure a maintenant 0,1 mm de profondeur, moins d’un pixel sur un moniteur d’ordinateur ordinaire. Pour lui donner 1 cm, il faut étirer les hauteurs 100 fois plus que la largeur. L’image devient lisible, mais ses pentes ne sont plus vraies. C’est un bon échange pour regarder, pas pour mesurer.
 
 {{< sequence title="Changer le terrain" >}}
 actors: Vous | Panneau | Terrain | Carte graphique

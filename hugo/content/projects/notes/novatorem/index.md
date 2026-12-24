@@ -1,7 +1,7 @@
 ---
 title: "novatorem: the song I am playing, as a picture"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A small web service that draws your current Spotify or Last.fm track as an animated card you can put in a GitHub profile."
 translationKey: repository-note-novatorem
 repository_note: "novatorem"
@@ -40,6 +40,26 @@ Flask app --> Profile page: An SVG card, cached one second
 {{< /sequence >}}
 
 **SVG** is an image written as text: shapes, letters and CSS. That is why a server can build one with a template, and why the bars can move with no video. Each bar is a rectangle whose animation starts at a slightly different moment, so the row looks alive. The colours come from the album cover.
+
+## Inside one real answer {#inside}
+
+I asked my own copy for a card on December 24, 2026 and read what came back.
+
+![A wide dark card: a square cover on the left, a song title and an artist on the right, and a row of coloured bars under them](images/card.webp "The card my server sent, with an invented song, artist and cover put in place of mine.")
+
+The bars are 80 small shapes, and each one gets its own line of CSS. Here are the first three:
+
+```css
+.bar:nth-child(1) { animation-duration: 559ms, 45000ms; animation-delay: -3ms, -0ms; }
+.bar:nth-child(2) { animation-duration: 548ms, 45000ms; animation-delay: -6ms, -562ms; }
+.bar:nth-child(3) { animation-duration: 558ms, 45000ms; animation-delay: -9ms, -1125ms; }
+```
+
+The first pair of numbers is the bounce. The server varies its length at random by up to 10%, so neighbours drift apart. The second pair is a slow walk through the four cover colours, 45 seconds long, and each bar starts a little further along the walk. A negative delay means "as if it had already started", so nothing waits when the image appears.
+
+The code would follow the tempo of the song if Spotify gave it one. In this answer the beat was 500 milliseconds and the energy 0.6, exactly the values the code falls back on when it has none.
+
+The whole answer is 155,273 characters long, and 76% of that is the album cover, written inside the image twice: once sharp, once for a blurred background that this version of the card hides. The cover has to travel inside, because a browser does not let an SVG used as a picture fetch other files.
 
 A **refresh token** is a long-lived key that lets the server ask for short-lived access without you signing in again. According to the repository's notes, Spotify now ends it after six months.
 

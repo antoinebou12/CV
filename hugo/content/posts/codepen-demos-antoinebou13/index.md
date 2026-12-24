@@ -3,7 +3,7 @@ image_alt: "Grid of green cubes shaped into a wave, next to code editor panes"
 post_kind: article
 title: "Rebuilding my 2017 CodePens without jQuery"
 date: 2017-01-10T10:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Around 2017 I learned front-end by making small pens: a blackboard, a wave of cubes, a countdown. I rebuilt six of them for this page, and most of the libraries turned out to be unnecessary."
 translationKey: codepen-demos-antoinebou13
 aliases:
@@ -42,6 +42,17 @@ A 2D canvas knows nothing about depth. It is a sheet of paper, and whatever is p
 
 Pick a chalk, draw, drop a picture on it, save the result. Mouse, finger and stylus used to need three sets of events. Pointer events now cover all three, and a stylus also sends its pressure.
 
+One line of the code does something you only notice when it is missing. The board is always 1600 points wide inside, whatever its size on your screen, so the position of the pointer has to be converted:
+
+```javascript
+const at = e => {
+  const r = c.getBoundingClientRect();
+  return [(e.clientX - r.left) / r.width * 1600, (e.clientY - r.top) / r.height * 900];
+};
+```
+
+On a phone where the board is 400 pixels wide, a finger 100 pixels from its left edge is a quarter of the way across, so the chalk goes to point 400. Without the conversion it would appear at point 100, far to the left of the finger. The saved picture also stays 1600 by 900, even when it was drawn on a small screen.
+
 ## A countdown
 
 {{< pen name="countdown" id="xMXNyy" >}}
@@ -63,6 +74,14 @@ The first timer is now 40 seconds late and will never catch up. The second one c
 {{< pen name="terminal" id="JxrqQx" >}}
 
 The old pen only copied your typing into a fake prompt. Now it answers a little. Type `help`.
+
+The answers live in an ordinary object, and the word you type is the key. That is enough for a terminal this small, with one trap:
+
+```javascript
+const r = Object.hasOwn(cmds, k) ? cmds[k] : null;
+```
+
+Every JavaScript object inherits a few names it never asked for, such as `constructor`. A plain `cmds[k]` would find that one and run it as if it were a command. `Object.hasOwn` only accepts the words I put there. Type `constructor` and the terminal says it does not know it, which is the right answer.
 
 ## Steps in a form
 

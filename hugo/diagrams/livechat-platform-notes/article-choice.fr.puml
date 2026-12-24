@@ -1,0 +1,22 @@
+start
+if (Les mêmes personnes répondent-elles\ndéjà au téléphone avec 3CX ?) then (oui)
+  :Son clavardage web : 3CX;
+  stop
+else (non)
+endif
+if (Les conversations sont-elles surtout\ndes campagnes sur les réseaux ?) then (oui)
+  :Un outil de marketing : ManyChat;
+  stop
+else (non)
+endif
+if (Les mêmes questions\nreviennent-elles sans cesse ?) then (oui)
+  :Un robot d'abord : Kommunicate;
+  stop
+else (non)
+endif
+if (Quelqu'un peut-il s'occuper\nd'un serveur ?) then (oui)
+  :Une boîte partagée sur votre\npropre serveur : Chatwoot;
+else (non)
+  :La version hébergée\nde Chatwoot;
+endif
+stop

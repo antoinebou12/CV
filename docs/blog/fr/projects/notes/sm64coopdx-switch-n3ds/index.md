@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/sm64coopdx-switch-n3ds/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/sm64coopdx-switch-N3DS
@@ -102,6 +102,15 @@ def replace_exact_count(text: str, old: str, new: str, expected: int, label: str
 
 C'est comme une épingle de couturier qui refuse d'entrer si le tissu a bougé.
 
+Voici une des vraies modifications. Le code des manettes est écrit pour la version 3 de SDL, la bibliothèque qui lit claviers et manettes, alors que cette construction utilise la version 2. Entre les deux, une constante a changé de nom :
+
+| Dans le fichier d'origine | Dans la copie Switch | À trouver |
+| --- | --- | --- |
+| `#include <SDL3/SDL.h>` | `#include <SDL2/SDL.h>` | une fois |
+| `SDL_SCANCODE_COUNT` | `SDL_NUM_SCANCODES` | 6 fois |
+
+Si l'équipe d'origine ajoute demain un septième usage de cette constante, la construction s'arrête et nomme la modification qui ne correspond plus. Sans ce compte, le septième passerait inaperçu et casserait quelque chose de moins évident.
+
 ## Laisser au jeu la place de se tenir
 
 Un programme garde ses données de travail temporaires dans une pile, de taille fixe. Le jeu en demande plus que ce qu'offre le fil principal de la Switch, donc le portage le démarre sur un nouveau fil avec une pile de 8 Mio.
@@ -170,6 +179,15 @@ docker run --rm -v "$PWD:/src" -w /src devkitpro/devkita64:latest bash -lc \
 ```
 
 L'intégration continue compile aussi les couches de console sans aucune ROM, ce qui fait ressortir tôt un changement qui casse.
+
+## S'il ne démarre pas
+
+| Ce que vous voyez | Ce que le guide d'installation dit de vérifier |
+| --- | --- |
+| Un message de ROM absente ou invalide | Le nom du fichier, la région (Amérique du Nord) et l'empreinte |
+| Un blocage, ou un manque de mémoire | Lancer le Homebrew Menu en mode application complète, pas depuis l'album |
+| Le salon d'un ami absent de la liste | Il est peut-être dans la liste des ordinateurs. La Switch montre celle d'Android |
+| Un plantage | Le dossier `switch/sm64coopdx/logs/`, en commençant par `startup.log` |
 
 ## Les accès demandés
 

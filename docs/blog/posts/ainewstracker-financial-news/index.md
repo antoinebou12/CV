@@ -58,7 +58,15 @@ The story enters the database as bad news, with a score of 0.91 to back it up. T
 
 Nothing crashed. Every article received a label, a confident score and a place in the database. The mistake stayed there from 2023 until October 2026, when a contributor sent this fix, a few days before adding a feed for another service.
 
-I know how it should have been caught. One test would have been enough: feed the function a sentence such as "profits doubled this quarter" and check that it comes back positive. The tests in the repository covered the database, the routes and the data models, and none of them asked the sentiment model a question with a known answer.
+I know how it should have been caught. One test would have been enough: feed the function a sentence such as "profits doubled this quarter" and check that it comes back positive. The tests in the repository covered the database, the routes and the data models, and none of them asked the sentiment model a question with a known answer. It could look like this, a sketch that is not in the repository:
+
+```python
+def test_good_news_is_positive():
+    scores = TextMetrics().analyze_sentiment("Profits doubled this quarter.")
+    assert max(scores, key=scores.get) == "positive"
+```
+
+Two lines of work, and it needs no knowledge of the order of the labels. That is the point: it checks the answer and not the plumbing.
 
 ## From a label to a trade
 
@@ -66,7 +74,7 @@ The project's original ambition was larger. I wanted to replay past news against
 
 *Diagram: The rule in the unfinished strategy class. With the first two labels swapped, a run of good news would have led to Sell.*
 
-That part was never finished. Its route is not connected to the application, and the class expects one signed number per article while the pipeline stores a label and a probability. So I have no return to show, and with the labels swapped it would have meant nothing anyway. My [batch backtests](https://antoineboucher.info/CV/blog/posts/batchbacktesting-engine/) had already shown me how convincing a wrong result can look.
+That part was never finished. Its route is not connected to the application, and the class expects one signed number per article while the pipeline stores a label and a probability. A simple bridge would be the positive probability minus the negative one: 0.91 − 0.03 = +0.88 for the story above. With the names swapped, the same story scores −0.88, as far as possible from the truth and just as sure of itself. So I have no return to show, and with the labels swapped it would have meant nothing anyway. My [batch backtests](https://antoineboucher.info/CV/blog/posts/batchbacktesting-engine/) had already shown me how convincing a wrong result can look.
 
 What took its place is more modest and more useful. Since October 2026 the service has a feed that other programs can query by ticker and period, and each article in it carries the three probabilities and the name of the model behind them. A service called TickerTools is meant to read it to compute a daily mood for the S&P 500.
 

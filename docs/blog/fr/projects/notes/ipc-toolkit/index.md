@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/ipc-toolkit/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/ipc-toolkit
@@ -92,13 +92,17 @@ IPC_TOOLKIT_HOST_DEVICE T barrier_first_derivative(const T d, const T dhat)
 
 Le frottement est limité par la force avec laquelle deux objets sont pressés. Avec un coefficient `mu = 0,5` et une force de contact de 10 N, le glissement rencontre au plus 5 N de résistance.
 
-Le bois ne résiste pas de la même façon dans le sens du grain et en travers. Le modèle que j'ai ajouté donne à chaque contact deux coefficients, un par direction sur la surface, et les combine en ellipse. Prenons des coefficients statiques de 0,8 et 0,4, comme dans l'exemple de la bibliothèque, et une force de contact de 10 N.
+Le bois ne résiste pas de la même façon dans le sens du grain et en travers. Le modèle que j'ai ajouté donne à chaque contact deux coefficients, un par direction sur la surface, et les combine à l'aide d'une ellipse : on sépare la direction du glissement en ses deux parts, on multiplie chaque part par son propre coefficient, puis on mesure la longueur du résultat. Prenons des coefficients statiques de 0,8 et 0,4, comme dans l'exemple de la bibliothèque, et une force de contact de 10 N.
 
 | Direction du glissement | Coefficient effectif | Résistance maximale |
 | --- | --- | --- |
 | Selon le premier axe | 0,8 | 8 N |
 | Selon le deuxième axe | 0,4 | 4 N |
 | Entre les deux, à 45 degrés | √(0,57² + 0,28²) = 0,63 | 6,3 N |
+
+Tournez la flèche pour essayer les autres directions, puis donnez le même coefficient aux deux axes.
+
+Le point suit l'ellipse, mais le frottement n'a pas à pointer vers lui. La bibliothèque garde la longueur et la place exactement contre le mouvement. Voilà pourquoi le frottement tracé pour toutes les directions dessine une arachide et non une ellipse.
 
 [src/ipc/friction/smooth_mu.cpp](https://github.com/ipc-sim/ipc-toolkit/blob/8641738931feb11bf4d73cb7483637802429bc56/src/ipc/friction/smooth_mu.cpp#L39-L69)
 
@@ -208,6 +212,7 @@ Il n'y a rien à héberger. La bibliothèque tourne dans votre propre programme,
 
 - Le résultat dépend de votre choix de `dhat`, de la raideur, des tolérances et du pas de temps. La bibliothèque ne choisit pas la physique d'une scène à votre place.
 - Le frottement utilise des valeurs de l'itération précédente. Oublier de les rafraîchir donne une réponse plausible mais fausse.
+- Réglez `mu_s_aniso`, même si seul le frottement pendant le glissement vous intéresse. Quand seul `mu_k_aniso` est fourni, le rafraîchissement saute ce contact, qui garde ses coefficients uniques habituels.
 - La documentation d'origine marque les coefficients statique et cinétique distincts comme expérimentaux.
 - Les sommets sont passés dans une matrice Eigen, une ligne par point.
 

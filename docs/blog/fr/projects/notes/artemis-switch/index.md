@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/artemis-switch/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/Artemis-Switch
@@ -75,7 +75,13 @@ Artemis -> Écran: Redimensionne, affûte et affiche
 
 La console n'a pas de puissance à perdre, donc le travail est réparti entre les puces. Le décodeur vidéo transforme le H.264, le H.265 ou l'AV1 (quand l'hôte et la console le permettent) en images. La puce graphique les remet en forme et les filtre. Le processeur déplace surtout les données et fait tourner l'interface.
 
-Une diffusion est en direct : une image en retard vaut moins qu'une image fraîche. On voit ce choix dans la file d'images.
+## Pourquoi une image doit attendre
+
+Le PC envoie des images à un rythme régulier. Le Wi-Fi les livre de travers, parfois deux d'un coup, parfois aucune pendant un moment. L'écran, lui, en demande une toutes les 16,7 millisecondes, peu importe ce qui s'est passé en route. Si rien n'est prêt, vous revoyez l'ancienne image. Si deux sont prêtes, il y en a une de trop.
+
+Le remède est de retenir chaque image un court moment prévu d'avance, pour qu'une retardataire arrive quand même avant son tour. Le prix : tout ce que vous voyez est plus vieux. Essayez : augmentez l'attente voulue jusqu'à ce que les marques orange disparaissent, et surveillez l'âge de l'image.
+
+Par défaut, Artemis montre les images dans l'ordre et tente de garder une petite réserve, jusqu'à deux images. L'option à faible latence fait l'autre choix. Comme la diffusion est en direct, elle considère qu'une image en retard vaut moins qu'une image fraîche.
 
 *Schéma : Avec la cadence à faible latence, l'écran garde l'image précédente tant que la plus vieille image en attente n'est pas due, puis saute à la plus récente.*
 

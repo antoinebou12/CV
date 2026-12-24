@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/esp32-7seg/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/ESP32-7SEG
@@ -47,7 +47,7 @@ Vous -> Téléphone ou navigateur: Choisit 5 minutes, démarre
 Téléphone ou navigateur -> ESP32: `POST /timer-action`
 ESP32 -> ESP32: Crée la tâche de minuterie
 ESP32 --> Téléphone ou navigateur: « Timer started » par WebSocket
-ESP32 -> Afficheur: Montre 05:00
+ESP32 -> Afficheur: Montre 5:00
 ESP32 -> Afficheur: Une mise à jour par seconde
 ESP32 --> Téléphone ou navigateur: Temps restant à chaque tic
 ```
@@ -57,6 +57,22 @@ ESP32 --> Téléphone ou navigateur: Temps restant à chaque tic
 *Schéma : La page web et l'application Android utilisent les mêmes adresses HTTP : la carte n'a qu'une interface à entretenir.*
 
 *Schéma : La vie prévue de la minuterie. L'arrêt la ramène toujours au départ.*
+
+## De cinq minutes à cinq octets
+
+L'afficheur ne sait rien du temps. Le micrologiciel transforme 5 minutes 0 seconde en un simple nombre, 500 (les minutes fois 100, plus les secondes), puis la bibliothèque Adafruit transforme chaque chiffre en un octet. Chaque bit de cet octet est une barre lumineuse. Choisissez un chiffre, ou composez votre propre forme :
+
+Pour un décompte de cinq minutes, le premier envoi contient ces cinq valeurs :
+
+| Position | Montre | Octet |
+| --- | --- | --- |
+| 0 | rien | `0x00` |
+| 1 | 5 | `0x6D` |
+| 2 | le deux-points | `0x02` |
+| 3 | 0 | `0x3F` |
+| 4 | 0 | `0x3F` |
+
+Le premier chiffre reste éteint parce que 500 n'a que trois chiffres et que `print` n'ajoute pas de zéro devant. À 45 secondes de la fin, on lit `:45`, et à la toute fin un seul `0` après le deux-points. Pour obtenir `05:00`, le code devrait écrire les quatre chiffres un par un.
 
 ## Compter sans dériver
 
@@ -89,7 +105,7 @@ switch (currentMode)
 - Lignes 11 : Écrit les chiffres et avertit les abonnés.
 - Lignes 12-15 : À zéro, la tâche s'arrête elle-même.
 
-Il y a une subtilité. S'arrêter « soi-même » supprime sur-le-champ la tâche en cours : les lignes qui effacent l'afficheur et remettent le mode à l'arrêt ne sont pas atteintes à la fin d'un décompte. Les chiffres restent à zéro.
+Il y a une subtilité. S'arrêter « soi-même » supprime sur-le-champ la tâche en cours : les lignes qui effacent l'afficheur et remettent le mode à l'arrêt ne sont pas atteintes à la fin d'un décompte. Le dernier `0` reste allumé, et le programme croit encore qu'un décompte est en cours.
 
 ## Trouver le réseau
 

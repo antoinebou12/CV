@@ -1,7 +1,7 @@
 ---
 title: "From a photo to a resin figurine with AI tools"
 date: 2026-05-22T10:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "How I turn a photo into a small printed toy: a toy-style image first, then an AI mesh, then a resin print that costs about a dollar."
 translationKey: ai-figurines-3d-printing
 topic: maker
@@ -60,6 +60,21 @@ The threshold needs a word of explanation. Before drawing any triangle, the tool
 You can [download the workflow](./workflows/image_omnigen2_image_edit.json) and load it in ComfyUI. Put your picture in the `input` folder as `reference-photo.jpg`. With 8 to 12 GB of video memory, lower `octree_resolution` or `num_chunks`.
 
 The first setting is how fine that grid is, 512 in my file. A lower number needs much less memory and loses small details. The second is how many points are computed at a time, so a lower number is gentler on the graphics card and slower.
+
+The numbers explain why the first one matters so much. A grid of 512 points on each side holds about 134 million points. At 256 it holds about 17 million, an eighth, because all three directions shrink at once.
+
+If you open the file, these are the settings worth knowing:
+
+| Setting | In my file | What it changes |
+| --- | --- | --- |
+| Prompt | Full-body chibi figurine, smooth plastic, white background | The look of the toy. Start here |
+| `megapixels` | 1 | The photo is scaled to about one million pixels first |
+| `steps` | 45 for the picture, 40 for the shape | More steps take longer |
+| `octree_resolution` | 512 | Fineness of the grid, and memory |
+| `num_chunks` | 8000 | Points computed at a time |
+| `threshold` | 0.7 and 0.6 | How sure the model must be before a point counts as solid |
+
+The two files also differ in how they draw the skin. The 0.7 one uses a method called *surface net*, which smooths the steps of the grid. The 0.6 one uses the basic method, which follows the little cubes exactly, so its surface looks blocky up close.
 
 ## Islands, and other ways to waste resin
 

@@ -2,7 +2,7 @@
 post_kind: article
 title: "Scanning my apartment with an iPhone and Rhino"
 date: 2024-01-02T10:00:00-05:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "One evening, an iPhone with LiDAR and the iRhino app turned our apartment into a dimensioned 3D model, good enough to talk about furniture."
 translationKey: rhino-lidar-apartment-scan
 topic: maker
@@ -47,6 +47,16 @@ The app is candid about its precision. Every length has an "approximately" sign 
 That is plenty to know whether a table leaves room to walk around it, or which wall can take the long shelf. It is not enough to order a countertop or a door, and for those I would still take out a tape measure.
 
 Take the ≈2.4 from the scan. The real length can be anything from 2.35 to 2.45 m. Say I want to centre a table 0.9 m wide in that space. On paper it leaves 75 cm on each side. With the rounding it is somewhere between 72.5 and 77.5 cm, and nobody walking past would notice. A countertop cut at exactly 2.4 m is another story: it could be 5 cm too long and never go in. And that counts only the rounding, not any error of the sensor itself.
+
+The same reasoning says when to stand up and find the tape. Suppose a doorway reads ≈0.8. It is really between 0.75 and 0.85 m wide. Now try to bring three things through it:
+
+| Width of the piece | Narrowest possible door, 0.75 m | Widest possible door, 0.85 m | What to do |
+| --- | --- | --- | --- |
+| 0.70 m | Passes | Passes | Trust the scan |
+| 0.80 m | Stuck | Passes | Measure the door |
+| 0.90 m | Stuck | Stuck | Trust the scan, and look for another piece |
+
+Only the middle row needs a tape. The scan does its job by telling you which measurement is worth taking.
 
 ## Checking it against a drawn plan
 

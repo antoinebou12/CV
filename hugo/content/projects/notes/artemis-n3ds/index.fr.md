@@ -1,7 +1,7 @@
 ---
 title: "Artemis-N3DS : diffuser ses jeux PC sur une Nintendo 3DS"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un client de diffusion de jeux pour la famille 3DS : la vidéo en haut, les commandes tactiles, les réglages et les mesures sur l'écran du bas."
 translationKey: repository-note-artemis-n3ds
 repository_note: "Artemis-N3DS"
@@ -85,7 +85,14 @@ case PresentationMode::Magnify: {
 20-23 | Les quatre bords de la fenêtre, prêts pour la puce graphique.
 {{< /walk >}}
 
-Par exemple, une diffusion 16:9 sur l'écran du haut en 5:3 perd environ 3 pour cent de chaque côté en mode Fill.
+Avec des nombres, le choix devient concret. L'écran du haut fait 400 pixels sur 240, un format 5:3. Un PC envoie d'habitude du 16:9, un peu plus large :
+
+| Vue | Ce qu'on voit sur l'écran du haut |
+| --- | --- |
+| Fit | L'image entière, 400 sur 225, avec deux bandes de 7 ou 8 pixels |
+| Fill | Aucune bande, mais environ 3 pour cent de l'image coupés de chaque côté |
+| Stretch | Tout, sans bande, et les gens paraissent environ 7 pour cent plus grands |
+| Magnify au zoom 2 | Un quart de l'image, assez gros pour lire du petit texte, et on glisse pour se déplacer |
 
 ## Une image peut être plusieurs messages
 

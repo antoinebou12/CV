@@ -1,7 +1,7 @@
 ---
 title: "uml-mcp : des diagrammes pour les assistants IA"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un serveur MCP qui permet à un assistant IA de transformer une source de diagramme en image dans la conversation, pour qui explique avec des dessins."
 translationKey: repository-note-uml-mcp
 repository_note: "uml-mcp"
@@ -53,6 +53,8 @@ Le README compte 106 types de diagrammes en décembre 2026, venus de trois sourc
 - 15 sont des types interactifs fournis par des extensions incluses : schémas infonuagiques avec de vrais logos, schémas de bases de données, graphes de dépendances, machines à états, chronologies, cartes des couches d'un modèle de langage.
 - 54 sont des types `design_*` tirés de [diagram-design](https://github.com/cathrynlavery/diagram-design) de Cathryn Lavery (MIT). L'assistant dessine lui-même le SVG, et uml-mcp le vérifie (aucun script, aucun fichier distant) avant de l'afficher.
 
+![Neuf diagrammes sur trois rangées : un diagramme de séquence, un graphique à barres et un arbre de décision, puis un schéma de base de données, la chronologie des appels d'outils d'un assistant et les couches d'un modèle de langage en 3D, puis des couches empilées, un diagramme de Sankey et un processus en couloirs](images/nine-types.webp "Neuf résultats tirés du dépôt, une rangée par source : Kroki, les extensions incluses, puis les types design.")
+
 Le serveur offre aussi des ressources, des invites et des fichiers de compétences qui enseignent chaque notation à l'assistant.
 
 ## Un appel d'outil, étape par étape {#pipeline}
@@ -71,6 +73,21 @@ uml-mcp --> Assistant: Image, lien, lien d'édition
 == Même demande dans les cinq minutes
 uml-mcp --> Assistant: La réponse gardée
 {{< /sequence >}}
+
+Le 24 décembre 2026, j'ai envoyé au serveur hébergé un diagramme de deux boîtes : `graph TD`, puis `Phone --> Server`. Voici une partie de sa réponse :
+
+```json
+{
+  "url": "https://kroki.io/mermaid/svg/eNpLL0osyFAIceFSUAjIyM9LVdDVtVMITi0qSy0CAHNDCF4=",
+  "playground": "https://mermaid.live/edit#pako:eNpFjUEKwkAMRa8S…",
+  "source": "kroki",
+  "render_ms": 1117.42,
+  "cache_hit": false,
+  "fallback_used": false
+}
+```
+
+L'assistant affiche le premier lien comme une image et propose le second pour modifier le dessin. Les autres champs lui disent qui a dessiné, en combien de temps (environ une seconde ici) et si la roue de secours a servi. La [page de uml-skill]({{< ref "/projects/notes/uml-skill/index.md" >}}#link) permet de voir un tel lien se fabriquer.
 
 Quelques détails comptent. Un type inconnu n'est pas un cul-de-sac : le serveur propose les noms les plus proches, et dans les clients capables d'afficher un formulaire, il vous demande d'en choisir un. Si vous demandez du PNG pour un type qui ne dessine que du SVG, le serveur convertit le SVG ensuite. La clé du cache est un SHA-256 du type, de la source, du format, du thème, de l'échelle et des réglages du moteur : changer l'un d'eux relance le dessin. Le cache vit en mémoire, 300 secondes et 128 entrées par défaut, et les appels qui écrivent un fichier le contournent.
 

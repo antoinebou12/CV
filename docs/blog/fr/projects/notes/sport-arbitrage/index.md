@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/sport-arbitrage/index.md
 - Publié: 2026-11-05
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/AlgoETS/Sport-Arbitrage
@@ -39,16 +39,29 @@ Une seule somme `S` est sous 1. Pour obtenir le même montant dans les deux cas,
 
 L'écart ne tient que sur papier, à ces nombres exacts. Remplacez 2,05 par 1,95 et la somme vaut 0,989. Remplacez-le par 1,90 et elle vaut 1,0025 : l'écart disparaît.
 
-Avec un match nul, la même règle prend trois cotes. 2,60, 3,40 et 3,50 donnent S = 0,3846 + 0,2941 + 0,2857 = 0,9644, des mises de 398,79, 304,96 et 296,25, et 1 036,86 quel que soit le résultat.
+Essayez d'autres cotes, ou appuyez sur le bouton pour que deux sites inventés cotent 100 matchs inventés. Une barre qui s'arrête avant la ligne du 1 est un écart, et il y en a très peu.
+
+## Quand le match peut finir nul
+
+La même règle prend alors trois cotes. 2,60, 3,40 et 3,50 donnent S = 0,3846 + 0,2941 + 0,2857 = 0,9644, des mises de 398,79, 304,96 et 296,25, et 1 036,86 quel que soit le résultat.
 
 ## Ce qui marche, et ce qui ne marche pas
 
 La page traite deux ou trois issues, teste deux combinaisons entre les sites et affiche les mises, le montant rendu par chacune et la différence avec le total.
 
-- Seules deux combinaisons fixes sont essayées. En mode trois issues, le nul du site 1 accompagne toujours la première, et le nul du site 2 la seconde.
+- Seules deux combinaisons fixes sont essayées. Avec deux issues, ce sont toutes les façons de mélanger les sites. Avec trois, il y en a six, et le nul du site 1 accompagne toujours la première, celui du site 2 la seconde. La page peut donc manquer un écart, comme le montre l'exemple plus bas.
 - Le « pourcentage d'arbitrage » affiché vaut `(1 − S) × 100`, ici 3,60 %. Le montant rendu par rapport au total vaut `1/S − 1`, ici 3,73 %. C'est proche, mais différent.
 - Rien ne valide les champs. Un champ vide mène à `NaN`, « pas un nombre ».
 - Les mises ne sont pas arrondies, et les frais, les plafonds et les changements de cotes sont ignorés. L'étiquette « Guaranteed Profit » de l'interface suppose que chaque saisie est acceptée à la cote tapée, ce que les vrais sites ne promettent pas.
+
+### Un écart que la page ne voit pas
+
+| Site | Victoire | Défaite | Nul | Somme à ce site |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | **2,60** | 3,00 | 3,20 | 1,030 |
+| 2 | 2,45 | **3,20** | **3,55** | 1,002 |
+
+La page essaie victoire 1, défaite 2, nul 1 (1,010), puis défaite 1, victoire 2, nul 2 (1,023), et annonce qu'elle n'a rien trouvé. Les meilleures cotes de chaque issue, en gras, donnent 0,979. Prendre le `Math.max` des deux sites pour chaque issue suffirait, car la cote la plus haute donne toujours la somme la plus basse. Cochez la case du match nul dans la démo pour voir les cinq barres.
 
 ## Du formulaire au résultat
 

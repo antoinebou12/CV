@@ -1,7 +1,7 @@
 ---
 title: "GreenScreenVideotoAlphaPNGs: cut a green screen out of a video"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A Python command line that turns green screen footage into transparent PNG frames, then into a GIF or a video, for AR lenses and editing."
 translationKey: repository-note-greenscreenvideotoalphapngs
 repository_note: "GreenScreenVideotoAlphaPNGs"
@@ -37,7 +37,7 @@ The frames stay on disk between steps. You can open them, delete a bad one or re
 
 ## How a pixel is judged green
 
-The program converts each frame to YCbCr. This splits a colour into brightness (Y) and two colour values (Cb and Cr). Ignoring Y means a shadow on the green sheet, darker but still green, is judged like the rest.
+The program converts each frame to YCbCr. This splits a colour into brightness (Y) and two colour values (Cb and Cr). Ignoring Y means a shadow on the green sheet, darker but still green, is judged almost like the rest.
 
 It takes the pixel near the top left corner as the reference green, then measures how far each pixel's colour is from it. Below 50 the pixel is fully removed, from 130 up it is fully kept, and in between it is partly transparent. A pixel at distance 90 is halfway, so half opaque. That band is what keeps edges such as hair from looking cut with scissors.
 
@@ -86,6 +86,24 @@ cleaned.save(out_path, "PNG")
 10-11 | Save the frame as a PNG with transparency.
 {{< /walk >}}
 
+## Why a white shirt can turn into a ghost
+
+The rule only knows how far a colour is from the green. White, grey and black have no hue of their own, so they all sit at the same distance from it. If the sheet is not a very vivid green, that distance falls inside the soft band.
+
+Here are five pixels filmed on a common studio green, (0, 177, 64), with the program's limits of 50 and 130:
+
+| Pixel | Distance from the green | Opacity |
+| --- | --- | --- |
+| The sheet | 0 | 0%, removed |
+| The sheet in shadow, half as bright | 42 | 0%, removed |
+| White shirt, or a grey or black one | 84 | 43%, a ghost |
+| Skin, (224, 172, 140) | 108 | 72% |
+| Red tie | 139 | 100%, kept |
+
+On a pure green, (0, 255, 0), white is at 137 and stays solid. The shadow becomes the problem there: at half brightness it is at 68, so it keeps 22% of its opacity. Lower the second slider below to bring the shirt back, then raise it again and change the sheet.
+
+{{< try "greenscreen" >}}
+
 ## Install and run
 
 You need Python 3.12 or newer, and `ffmpeg` is strongly advised. From the README, with [uv](https://docs.astral.sh/uv/):
@@ -108,9 +126,13 @@ It reads your video and writes folders in the current directory; `convert` also 
 ## Limits
 
 - The top left corner must show the green background.
-- The two distances are fixed in the command line.
+- The command line has no option for the two distances. From Python, `green_screen_rgba` accepts a `tolerance` pair, such as `(50, 80)` for the shirt above.
 - Green clothing disappears with the sheet, and uneven lighting can leave patches.
 - With a link, the sound is saved beside the frames as an MP3; the video output has no audio track.
 - A GIF knows only fully transparent or fully opaque pixels, so soft edges are lost there.
 
-The repository also keeps a Lens Studio project template for placing the result in a lens.
+## Into Lens Studio
+
+In Lens Studio, the frames come in through **Add New**, then **2D Animation From Files**. The repository also keeps a project template for placing the result in a lens.
+
+![Add New menu of Lens Studio, with 2D Animation From Files as the last entry](images/lens-studio-animation.webp "The entry to choose is the last one of the list.")

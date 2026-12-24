@@ -31,6 +31,28 @@ playable:
   - { slug: dimension, img: images/projects/play-dimension.webp, anchor: [try-it-here, essayez-le-ici], title: ["Robot arms, jellies and a mountain route", "Bras robotisés, gelées et chemin de montagne"], text: ["Four small demos running Dimension's own Rust code.", "Quatre petites démos qui exécutent le code Rust de Dimension."] }
   - { slug: truemapdata, img: images/projects/play-truemapdata.webp, anchor: [turn-a-real-surface-in-your-browser, tournez-une-vraie-surface-dans-votre-navigateur], title: ["Turn a measured coin", "Tournez une pièce mesurée"], text: ["Real scanned surfaces to turn and cut open, with their roughness.", "De vraies surfaces numérisées à tourner et à couper, avec leur rugosité."] }
   - { slug: retroarch-web-games, img: images/projects/play-retroarch.webp, anchor: [play-it-here, jouez-ici], title: ["A Game Boy puzzle in RetroArch", "Un casse-tête Game Boy dans RetroArch"], text: ["The real emulator, running a free game. Works with a keyboard or by touch.", "Le vrai émulateur, avec un jeu libre. Au clavier ou au doigt."] }
+# Small demos, placed in a page with the `try` shortcode. The projects page finds them by itself and needs a name for each.
+tries:
+  - [sand, "Pour sand, water and lava", "Versez du sable, de l’eau et de la lave"]
+  - [wordgame, "Guess the word of the day", "Devinez le mot du jour"]
+  - [friction, "Push a block that slides more easily one way", "Poussez un bloc qui glisse mieux dans un sens"]
+  - [wear, "Drag a block and watch the floor wear down", "Traînez un bloc et regardez le sol s’user"]
+  - [greenscreen, "Cut out a green background", "Découpez un fond vert"]
+  - [trailer, "Find the liveliest moment of a film trailer", "Trouvez le moment le plus vivant d’une bande-annonce"]
+  - [silence, "Cut a recording at its silences", "Découpez un enregistrement à ses silences"]
+  - [banding, "See the steps hidden in a smooth gradient", "Voyez les marches cachées dans un dégradé"]
+  - [cosine, "Find a film close to the one you like", "Trouvez un film proche de celui que vous aimez"]
+  - [kroki, "Turn a few words into a diagram link", "Transformez quelques mots en lien de diagramme"]
+  - [svgtext, "Check whether text is a safe drawing", "Vérifiez si un texte est un dessin sans danger"]
+  - [logevent, "Follow one error from the code to Sentry", "Suivez une erreur du code jusqu’à Sentry"]
+  - [sevenseg, "Light up a clock digit, bit by bit", "Allumez un chiffre d’horloge, bit par bit"]
+  - [pacing, "See why a video stream stutters", "Voyez pourquoi une vidéo en direct saccade"]
+  - [freetime, "Find an hour when two people are free", "Trouvez une heure où deux personnes sont libres"]
+  - [kelly, "Choose how much to bet on a loaded coin", "Choisissez combien miser sur une pièce truquée"]
+  - [markov, "Let a share wander for a year", "Laissez une action errer pendant un an"]
+  - [simulateur, "Compare ways to imitate a share price", "Comparez des façons d’imiter le cours d’une action"]
+  - [crossing, "Test a trading rule, then test it again", "Testez une règle de bourse, puis retestez-la"]
+  - [arbitrage, "Look for a gap between two betting sites", "Cherchez un écart entre deux sites de paris"]
 groups:
   - id: tools
     label: ["Developer tools", "Outils de développement"]

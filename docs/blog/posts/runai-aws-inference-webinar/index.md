@@ -32,6 +32,17 @@ The demo made it concrete. On an EKS cluster, each inference server asked for 0.
 
 This one screen holds three different numbers. There are 2 cards in the cluster. Of those, 1.2 are reserved, or 60%. And the compute gauge reads 46.5%. The first number is what you pay for, the second is what has been promised to somebody, and the third is what is working at that moment.
 
+The slice size decides how much of the bill is lost in the gaps. With slices of 0.4, two fit on a card:
+
+| Servers running | Cards needed | Reserved | Share of the cards reserved |
+| --- | --- | --- | --- |
+| 1 | 1 | 0.4 | 40% |
+| 2 | 1 | 0.8 | 80% |
+| 3 | 2 | 1.2 | 60% |
+| 4 | 2 | 1.6 | 80% |
+
+It never goes above 80%, because the last 0.2 of each card is too small for anybody. With slices of 0.5, two servers would fill a card completely.
+
 I never deployed Run:ai, but I kept that gap between what is allocated and what is used. If I cannot say who holds a GPU and how busy it is, I have a shared server and no platform. I would also agree on a latency target before choosing what triggers scaling.
 
 Latency is the time between a request and its answer. The order matters, because a card can be busy and still answer fast, or look calm while people wait. If the target is an answer within a set time, that waiting is the signal to add a machine.

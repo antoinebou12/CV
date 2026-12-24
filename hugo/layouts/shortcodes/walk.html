@@ -4,8 +4,11 @@
 {{- $parts := split (replace .Inner "\r" "") "\n===\n" -}}
 {{- if ne (len $parts) 2 -}}{{- errorf "%s: walk needs the code, a line ===, then the notes" .Position -}}{{- end -}}
 {{- $code := trim (index $parts 0) "\n" -}}{{- $count := len (split $code "\n") -}}
+{{- /* The name says which lines, so two parts of one file stay apart for a screen reader. */ -}}
+{{- $name := .Get "file" -}}
+{{- with findRESubmatch `#L([0-9]+)-L([0-9]+)$` (.Get "url" | default "") -}}{{- $name = printf (cond $fr "%s, lignes %s à %s" "%s, lines %s to %s") $name (index . 0 1) (index . 0 2) -}}{{- else -}}{{- $name = printf "%s (%d)" $name (add $.Ordinal 1) -}}{{- end }}
 <div class="walk" data-walk>
-  <div class="walk-code" tabindex="0" role="region" aria-label="{{ .Get "file" }}">
+  <div class="walk-code" tabindex="0" role="region" aria-label="{{ $name }}">
     <p class="walk-file">{{ with .Get "url" }}<a href="{{ . }}">{{ $.Get "file" }}</a>{{ else }}{{ .Get "file" }}{{ end }}</p>
     {{ transform.Highlight $code (.Get "lang") }}
   </div>

@@ -1,7 +1,7 @@
 ---
 title: "another-install-script : monter un serveur à partir d'un menu"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un menu Bash qui installe outils de base, Docker et services auto-hébergés sur un serveur Linux personnel, pour ne plus refaire la même installation."
 translationKey: repository-note-another-install-script
 repository_note: "another-install-script"
@@ -75,6 +75,19 @@ manage_firewall_ports_allow_list
 10 | Colle le préfixe au nom et exécute le résultat : `create_docker_sonarr`, par exemple.
 14-16 | Copie la liste dans le dossier de l'usager Docker, puis ouvre le pare-feu.
 {{< /walk >}}
+
+### Ajouter votre propre service
+
+Disons que vous voulez `whoami`, un minuscule serveur web qui répond avec les détails de la requête reçue. Il n'est pas dans le projet. Sur le modèle des services existants, il demande quatre petits morceaux :
+
+| Où | Quoi écrire | Qui le lit |
+| --- | --- | --- |
+| `containers/whoami/docker-compose.yml` | L'image `traefik/whoami` et le port `8085:80` | Docker Compose |
+| `containers/whoami/whoami.sh` | `create_docker_whoami` et `remove_docker_whoami` | La boucle ci-dessus |
+| `containers/containers.txt` | `whoami,Montre la requête reçue` | Le menu, pour le nom et la description |
+| `config.yml`, sous `containers` | `name`, `ports: [8085]` et `implemented: yes` | Le menu et le pare-feu |
+
+Le script peut être une copie de `containers/sonarr/sonarr.sh` avec le nom et le port changés. Oubliez la dernière rangée et rien ne proteste : le service manque simplement au menu, qui saute tout ce qui n'est pas marqué `implemented: yes`. Cette recette vient de la lecture du code. Je ne l'ai pas exécutée.
 
 ## N'être root qu'au besoin
 

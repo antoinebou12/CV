@@ -27,7 +27,7 @@ Une lecture, c'est quelqu'un qui ouvre la lentille. Une vue, c'est quelqu'un qui
 | Partages | 616 400 | 712 900 |
 | Favoris | 6 893 | 10 250 |
 
-Quelques lentilles font l'essentiel du total. En 2023, [Go Crazy Facetime](https://lens.snap.com/experience/5f5c0865-026f-4453-af59-b7cd592ebece) comptait à elle seule environ 2,93 millions de lectures, Face Ghosting 1,24 million et [BIG SMILE](https://lens.snap.com/experience/fa538826-5448-4420-9390-b775b823eb5c) 520 000.
+Quelques lentilles font l'essentiel du total. En 2023, [Go Crazy Facetime](https://lens.snap.com/experience/5f5c0865-026f-4453-af59-b7cd592ebece) comptait à elle seule environ 2,93 millions de lectures, Face Ghosting 1,24 million et [BIG SMILE](https://lens.snap.com/experience/fa538826-5448-4420-9390-b775b823eb5c) 520 000. À elles trois, elles font 4,69 millions, environ les trois quarts du total, et les 39 autres se partagent le reste.
 
 Je ne m'explique pas tout à fait la croissance qui a suivi. Le graphique de la capture montre environ deux cents lectures par jour ordinaire, ce qui ne donne pas près de huit millions en moins de quatre ans. Certaines lentilles sont peut-être revenues par vagues, ou Snapchat compte peut-être autrement aujourd'hui.
 
@@ -54,6 +54,8 @@ Dans Lens Studio, les effets animés se font avec une séquence d'images PNG à 
 En février 2019, j'ai écrit un script Python pour le faire : on lui donne une vidéo, il enlève le vert et produit un PNG transparent par image. Je l'ai mis sur GitHub sous le nom de [GreenScreenVideotoAlphaPNGs](https://antoineboucher.info/CV/blog/fr/projects/notes/greenscreenvideotoalphapngs/), et d'autres créateurs de lentilles se sont mis à l'utiliser.
 
 Un extrait de trois secondes à 30 images par seconde, c'est 90 images, donc 90 découpages soignés autour du sujet. Chaque PNG produit garde aussi le degré de transparence de chaque pixel. Là où il y avait du vert, on voit la caméra, et un chien qui danse, filmé devant un drap, se retrouve à danser sur votre tête.
+
+Voici le même calcul sur un dessin. La chemise est blanche et, sur ce vert, les réglages habituels la changent en fantôme. Essayez de la réparer avec le deuxième curseur.
 
 ## Un appel de Snapchat
 

@@ -38,6 +38,8 @@ That same month I also contributed a `.tmd` reader to [Surfalize](https://github
 
 The most useful habit I took from this project is to look at the raw heights first. A profile, which is a single slice through the surface, shows a tilt, a spike or a wrong unit in a second.
 
+One of the sample files makes the case better than I can. `Euro coin.tmd` holds 416,016 points. Ask NumPy for their average and it answers about minus 2.9 billion millimetres. The coin is fine. In 120,436 places, 29% of the grid, the file stores -10,000,000,000, far below anything the instrument could reach, which reads as its way of saying *I could not see anything here*. Set those points aside and the remaining heights run from -0.10 to 0.16 mm, as you would expect from a coin. The loader gives you the numbers as they are, so this check is yours to make.
+
 ![Line chart of height along 10 millimetres: a shallow valley near 3 mm and a peak near 6 mm](https://antoineboucher.info/CV/blog/posts/truemapdata-height-maps/images/height-profile.webp "One row of the example surface. The horizontal axis is in millimetres because the file knows its own scale.")
 
 From there, one scan can become several things. A normal map tells a renderer which way each point of the surface faces. A displacement map keeps the height itself. A mesh, in STL, OBJ, PLY, glTF or USD, can be printed or opened in Blender. When a texture is applied to a model, the library uses the physical size of the scan to decide how often it repeats, so a two-centimetre sample is not smeared across a table.

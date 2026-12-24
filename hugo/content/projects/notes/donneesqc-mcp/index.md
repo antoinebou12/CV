@@ -1,7 +1,7 @@
 ---
 title: "donneesqc-mcp: ask Québec's open data questions"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "An MCP server that lets an AI agent search, query and map Québec and Montréal open data, with a Montréal neighbourhood dashboard."
 translationKey: repository-note-donneesqc-mcp
 repository_note: "donneesqc-mcp"
@@ -49,6 +49,28 @@ Agent --> You: A table and the link
 {{< /sequence >}}
 
 The agent writes the SQL. The server checks it, and the portal runs it.
+
+### One question with its real answer {#example}
+
+"Which trees are the most common in Montréal?" Searching the catalogue for *arbres* finds the inventory of public trees. Its table has a long identifier for a name, and a column `Essence_fr` for the species. The query is short:
+
+```sql
+SELECT "Essence_fr", COUNT(*) AS n
+FROM "64e28fe6-ef37-437a-972d-d1d3f1f7d891"
+GROUP BY "Essence_fr" ORDER BY n DESC LIMIT 5
+```
+
+I sent it to the city's portal on December 24, 2026. The file held 340,056 trees that day:
+
+| Species | Trees |
+| --- | --- |
+| Silver maple | 29,548 |
+| Norway maple | 22,408 |
+| Green ash | 13,794 |
+| Littleleaf linden | 13,259 |
+| Kentucky coffeetree | 10,441 |
+
+The hard part was never the counting. It was knowing that the file exists, that `Essence_fr` is the right column, and that a table can be called `64e28fe6-...`. That is the work the tools take over. Data: Ville de Montréal, CC BY 4.0.
 
 ## How it is put together
 
@@ -163,6 +185,7 @@ The default listening address is `0.0.0.0`, which accepts other machines. Set `M
 
 ## Limits
 
+- On December 24, 2026, the Montréal portal accepted the query above when sent as a POST body, but answered that the `sql` value was missing when the same query came in the address. The server uses the second way, so `mtl_query_sql` may fail there until one side changes. `mtl_query_data`, which filters without SQL, uses another route of the portal that answered normally.
 - Open data can be old. The dashboard's 311 card may show the latest published month rather than this one, and labels the dates.
 - Some sources are web pages read by the server, which can break when a site changes.
 - Parking answers do not replace the signs on the street.

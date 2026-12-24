@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/donneesqc-mcp/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/donneesqc-mcp
@@ -54,6 +54,28 @@ Agent --> Vous: Un tableau et le lien
 ```
 
 L'agent écrit le SQL. Le serveur le vérifie, et le portail l'exécute.
+
+### Une question et sa vraie réponse {#example}
+
+« Quels arbres sont les plus nombreux à Montréal ? » En cherchant *arbres* dans le catalogue, on trouve l'inventaire des arbres publics. Sa table a un long identifiant en guise de nom, et une colonne `Essence_fr` pour l'espèce. La requête est courte :
+
+```sql
+SELECT "Essence_fr", COUNT(*) AS n
+FROM "64e28fe6-ef37-437a-972d-d1d3f1f7d891"
+GROUP BY "Essence_fr" ORDER BY n DESC LIMIT 5
+```
+
+Je l'ai envoyée au portail de la Ville le 24 décembre 2026. Le fichier contenait 340 056 arbres ce jour-là :
+
+| Essence | Arbres |
+| --- | --- |
+| Érable argenté | 29 548 |
+| Érable de Norvège | 22 408 |
+| Frêne de Pennsylvanie | 13 794 |
+| Tilleul à petites feuilles | 13 259 |
+| Chicot du Canada | 10 441 |
+
+Le plus dur n'a jamais été de compter. Il fallait savoir que le fichier existe, que `Essence_fr` est la bonne colonne et qu'une table peut s'appeler `64e28fe6-...`. C'est ce travail que les outils prennent en charge. Données : Ville de Montréal, CC BY 4.0.
 
 ## Comment c'est construit
 
@@ -172,6 +194,7 @@ L'adresse d'écoute par défaut est `0.0.0.0`, qui accepte les autres machines. 
 
 ## Limites
 
+- Le 24 décembre 2026, le portail de Montréal acceptait la requête ci-dessus dans le corps d'un POST, mais répondait que la valeur `sql` manquait quand la même requête arrivait dans l'adresse. Le serveur utilise la deuxième façon : `mtl_query_sql` peut donc échouer tant qu'un des deux côtés ne change pas. `mtl_query_data`, qui filtre sans SQL, passe par une autre route du portail qui répondait normalement.
 - Les données ouvertes peuvent être anciennes. La carte 311 du tableau de bord peut montrer le dernier mois publié plutôt que celui-ci, et affiche les dates.
 - Certaines sources sont des pages web lues par le serveur, qui peuvent casser quand un site change.
 - Les réponses sur le stationnement ne remplacent pas les panneaux dans la rue.

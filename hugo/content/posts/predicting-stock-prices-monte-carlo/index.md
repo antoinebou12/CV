@@ -1,7 +1,7 @@
 ---
 title: "Simulating Apple and Microsoft with Monte Carlo, then checking"
 date: 2024-05-14T09:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "I trained a Monte Carlo model on prices before 2023, let 2023 judge it, and found the 7% miss was hiding a calendar mistake."
 translationKey: predicting-stock-prices-monte-carlo
 topic: ai-data
@@ -40,6 +40,10 @@ Volatility is how much the daily moves vary: a calm stock has a low one, a jumpy
 
 Other draws would have given another path. The moves are log returns, which is why the first day ends at $102.10 and not $102.08.
 
+Here are 400 invented years drawn that way. Slide the days from 250 to 364 and watch how much the fan gains: that difference comes back later in this article.
+
+{{< try "markov" >}}
+
 ```python
 # Simplified from the notebook
 log_returns = np.log(prices[1:] / prices[:-1])
@@ -54,7 +58,7 @@ for t in range(days):
     future[t] = price
 ```
 
-The `drift` line has a small mistake in it. An average of log returns already includes a penalty for volatility, and this code takes it off a second time, which pulls every path down a little. I left it as it was, because the results below come from it.
+The `drift` line has a small mistake in it. An average of log returns already includes a penalty for volatility, and this code takes it off a second time, which pulls every path down a little. I left it as it was, because the results below come from it. In the demo above, the checkbox turns that second subtraction on and off.
 
 ![Two charts of Apple's price with fans of grey simulated paths, one starting in January 2023 and one in January 2024](images/aapl-monte-carlo-fans.png "Left: trained on prices before 2023, with the real 2023 in orange. Right: trained only on prices since January 2023 and projected to January 2025.")
 

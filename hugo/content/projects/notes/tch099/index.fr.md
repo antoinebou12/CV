@@ -1,7 +1,7 @@
 ---
 title: "TCH099 : une petite application web pour comprendre un projet d'équipe"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Matériel pour le cours TCH099 : une application PHP avec son routeur, une API de connexion, un client Android, Docker et un guide de déploiement Azure."
 translationKey: repository-note-tch099
 repository_note: "TCH099"
@@ -81,6 +81,16 @@ Un cadriciel cache normalement ceci. Ici, on le voit : on coupe l'adresse à cha
 20-21 | Sinon on inclut le fichier et on s'arrête. La première correspondance gagne.
 {{< /walk >}}
 
+Suivons une adresse. Le navigateur demande `/api/hello-world/es`, soit trois morceaux : `api`, `hello-world`, `es`. Les routes sont essayées de haut en bas :
+
+| Route dans `routes.php` | Comparaison | Résultat |
+| --- | --- | --- |
+| `/home` | 1 morceau contre 3 | Route suivante |
+| `/api/clients` | 2 morceaux contre 3 | Route suivante |
+| `/api/hello-world/$langue` | `api` = `api`, `hello-world` = `hello-world`, `$langue` prend `es` | Exécute `api/hello-world.php` |
+
+Il y a un petit piège à la fin, parfait pour une première séance de débogage. Quand la page demande avec `GET`, le script redéfinit `$langue` à partir de `?langue=` dans l'adresse, et se rabat sur `fr` s'il est absent. `/api/hello-world/es` répond donc « Bonjour le monde ». Le routeur a fait son travail, et le fichier suivant l'a défait.
+
 ## Vérifier un mot de passe sans le conserver
 
 {{< walk lang="php" file="api/utils/utils.php" url="https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/api/utils/utils.php#L4-L23" >}}
@@ -148,10 +158,10 @@ La lecture du code révèle de vraies erreurs, utiles à discuter en classe :
 
 - `config.php` affiche « Database connection successful. » à chaque requête, avant le JSON. Les pages appellent `response.json()`, qui ne peut pas lire cela.
 - `config.php` a les réglages locaux de la base écrits en dur et ignore les variables d'environnement.
-- L'API d'inscription accepte un `role` envoyé par le client. C'est au serveur de décider des rôles.
-- La liste des clients renvoie des lignes entières, empreintes de mots de passe comprises. Ne sélectionner que ce que la page affiche.
-- `router.php` affiche les erreurs PHP et accepte toute origine (`Access-Control-Allow-Origin: *`).
-- Les aides CSRF, qui bloquent les formulaires forgés, existent mais aucun script de l'API ne les appelle.
+- C'est au serveur de décider des rôles, sans jamais les lire dans un formulaire.
+- Une liste devrait sélectionner seulement les colonnes que sa page affiche, jamais des lignes entières.
+- Les erreurs PHP vont dans un journal, pas dans la page, et une API devrait nommer les sites qui peuvent l'appeler.
+- Les aides CSRF, qui bloquent les formulaires forgés, existent, mais il reste à les appeler.
 - L'exemple « ajouter une route » du README utilise un format en tableau que le routeur ne possède pas.
 
 J'ai repéré ces points à la lecture ; je ne les ai pas testés sur un serveur en marche.

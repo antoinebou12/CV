@@ -1,7 +1,7 @@
 ---
 title: "WearMachine: a bench that wears samples in a measured way"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "CAD files, Arduino code and a wiring guide for a small rig that rubs samples on sandpaper so their wear can be scanned and measured."
 translationKey: repository-note-wearmachine
 repository_note: "WearMachine"
@@ -14,6 +14,8 @@ mermaid: true
 Rub ten samples on sandpaper by hand and you get ten different results. Your arm never presses or moves the same way twice. To measure wear, the pressure, the speed and the distance have to be the same each time.
 
 This bench does that. A stepper motor drags a weighted carriage back and forth over sandpaper. At set distances you take the sample out and scan its surface with a GelSight sensor, which records the relief. The result is a sequence of height and normal maps of the same patch as it wears down. These measurements support my master's research on wear.
+
+![The rig: a shiny cylindrical mass on a green holder, in a narrow carriage that spans two wooden rails over a sheet of brown sandpaper](images/rig-photo.webp "The assembled rig. The mass presses the carriage on the sandpaper, the rails keep it straight.")
 
 It is for anyone who wants to rebuild or adapt the rig: to study wear or friction, or to check a simulation against something real.
 
@@ -41,7 +43,7 @@ How does a surface change when something slides on it? I look at it from four si
 | `firmware/` | the Arduino program, and the first test sketch |
 | `docs/` | a setup guide in French (LaTeX and PDF), a wiring diagram and photos |
 
-There is a [photo of the assembled rig](https://github.com/ETSim/WearMachine/blob/48a70c97abe50d7ba0ca7b3af2b32a137de8df81/docs/figures/rig-photo.jpg) in the repository. The GelSight station itself is a commercial product and is not something you build from these files.
+The GelSight station itself is a commercial product and is not something you build from these files.
 
 ## A test from start to finish
 
@@ -59,6 +61,16 @@ You -> You: Notes the total distance, repeats
 {{< /sequence >}}
 
 At the end, all the scans of one sample are aligned to the first one, so a given pixel is the same spot on the surface from start to finish. The dataset goes up to 8000 mm of sliding.
+
+## What the wear looks like
+
+![A grey square sample with long pale horizontal scratches, dense along the top and bottom edges, and a chipped corner](images/worn-sample.webp "A sample after sliding. The scratches all run the way the carriage moved, and the edges took more of them than the middle.")
+
+![Four coloured relief maps of the same patch: the first shows fine random texture, the next three show horizontal ridges appearing across the middle](images/normals-scans.webp "The same patch at the 1st, 3rd, 5th and 8th scan, left to right and top to bottom.")
+
+These four pictures are normal maps. Each colour says which way that tiny bit of surface faces, so a flat area is even and a scratch shows as a bright and a dark line side by side. In the first scan you see only the original texture. By the third, lines cross the middle in the sliding direction. By the eighth they form a wide band, while the relief outside it is still the one from the first scan. That is why the scans must line up: without it, you could not tell a new scratch from a shifted old one.
+
+The push is gentler than the marks suggest. A 100 g mass weighs about 1 N, and the dataset samples are 50 by 40 mm. Spread over that area, it is roughly 490 Pa, the pressure at the bottom of a glass with 5 cm of water in it. The distance does the work: 8000 mm is 40 round trips of a 100 mm stroke.
 
 ## How the motion is wired
 

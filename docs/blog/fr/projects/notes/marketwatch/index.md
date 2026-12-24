@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/marketwatch/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/marketwatch
@@ -103,6 +103,22 @@ return self._submit(
 - Lignes 15-18 : L'ordre lui-même. Des énumérations comme `OrderType.BUY` évitent les fautes de frappe dans les valeurs.
 - Lignes 21-22 : Seuls les ordres à cours limité et stop portent un prix. Un ordre au marché ne doit pas en envoyer.
 - Lignes 24-27 : Envoie l'ordre terminé à l'adresse d'échange et renvoie l'état reçu.
+
+## Ce qui revient
+
+Une page faite pour des humains rend du texte fait pour des humains, et la bibliothèque le transmet presque tel quel. `get_price("AAPL")` renvoie la phrase `AAPL : $137.00`, et non le nombre 137. Les deux carnets de stratégie du dépôt ont besoin d'une expression régulière pour en ressortir le nombre.
+
+Une ligne du portefeuille ressemble à ceci, avec l'exemple écrit dans le code :
+
+| Clé | Valeur |
+| --- | --- |
+| `ticker`, `quantity` | `AAPL`, `200 Shares` |
+| `price`, `price_gain` | `$160.25`, `1.32` |
+| `value` | `$32,050.00` |
+
+Le calcul se vérifie à la main : 200 × 160,25 = 32 050. Un script doit d'abord enlever le mot, le signe de dollar et la virgule. Un client destiné aux scripts leur rend un meilleur service en renvoyant un nombre.
+
+Deux erreurs se rencontrent vite. La liste `portfolio_allocation` revient toujours vide, parce que le code efface la variable juste avant de la lire. Et les carnets appellent `short_sell` et `cover_short`, alors que la bibliothèque les nomme `short` et `cover`.
 
 ## Installer et lancer
 

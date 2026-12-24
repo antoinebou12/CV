@@ -1,7 +1,7 @@
 ---
 title: "GithubSimpleFileDownloader : un seul fichier d'un dépôt"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Une extension de navigateur de 2019 qui ajoutait un bouton de téléchargement et la taille des fichiers aux listes de GitHub, GitLab et Bitbucket."
 translationKey: repository-note-githubsimplefiledownloader
 repository_note: "GithubSimpleFileDownloader"
@@ -17,7 +17,7 @@ Elle ne fonctionne plus. Le README le dit, et le dépôt est archivé. Elle rest
 
 {{< usecases >}}
 
-![Une liste de fichiers GitHub avec une icône de téléchargement et la taille à côté de chaque fichier](https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/dfdd7966db41841e272eddfeefe80332feab161d/images/githubviewsmall.png)
+![Deux listes de fichiers avec une petite icône à côté de chaque nom et une taille à côté de chaque fichier : GitLab derrière, GitHub devant](images/both-sites.webp "L'extension en 2019, sur GitLab et sur GitHub. Les dossiers ont l'icône, mais pas de taille.")
 
 ## Ce qui se passe sur une page
 
@@ -75,6 +75,14 @@ Vous -> Page GitHub: Cliquez sur l'icône
 13-15 | Puis va chercher la page normale du fichier pour lire sa taille.
 16-19 | Un dossier garde un lien ordinaire.
 {{< /walk >}}
+
+Prenons la rangée `manifest.json`, 1.03 KB sur l'image. Son lien dans la page est `/antoinebou12/GithubSimpleFileDownloader/blob/master/manifest.json`. Le script enlève `blob/` et place l'hôte brut devant :
+
+```text
+https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/master/manifest.json
+```
+
+Cette adresse renvoie le fichier lui-même, sans la page de GitHub autour. On peut encore le faire à la main, et cela marche pour tout fichier public.
 
 Deux choix sont à remarquer. Chaque fichier de la liste est téléchargé dès le chargement de la page, même sans aucun clic, ce qui gaspille sur un gros dossier. Et le fichier est lu comme du texte : une image ou un programme en ressortirait probablement abîmé.
 

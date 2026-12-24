@@ -23,6 +23,10 @@ Avec un radian par pas, les points forment 44 bras courbés. Les nombres premier
 
 Quarante-quatre radians font presque exactement sept tours (44 ÷ 2π = 7,003). Donc *n* et *n* + 44 tombent presque dans la même direction, et chaque bras contient les nombres qui ont le même reste quand on les divise par 44.
 
+Ce « presque » explique pourquoi les bras se courbent. Quarante-quatre radians dépassent sept tours d'environ un degré. Chaque pas vers l'extérieur ajoute ce degré : le bras dérive lentement, et il lui faut environ 355 pas pour faire le tour complet.
+
+Le 44 vient d'un vieux raccourci pour π, la fraction 22/7. Un tour vaut 2π, donc sept tours font à peu près 2 × 22 = 44. La fraction 355/113, plus précise, marche de la même façon : 710 radians font 113 tours, presque sans reste.
+
 Le motif s'explique tout seul. Tous les nombres d'un bras pair sont pairs, donc un seul au plus peut être premier, le nombre 2. Tous ceux des bras 11 et 33 sont des multiples de 11, donc seul 11 est premier. Les bras 10, 11 et 12 sont côte à côte : pair, multiple de 11, pair. Voilà les trois lignes vides de l'article, et les bras 32, 33 et 34 font la même chose de l'autre côté.
 
 {{< diagram "arms" "Deux questions sur le reste suffisent pour savoir si un bras peut contenir beaucoup de nombres premiers." >}}

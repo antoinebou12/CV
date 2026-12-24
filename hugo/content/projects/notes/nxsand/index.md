@@ -1,7 +1,7 @@
 ---
 title: "nxsand: a falling-sand toy that runs on the graphics chip"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A falling-sand sandbox for Nintendo Switch homebrew and desktop: paint sand, water, fire and lava, and watch thousands of grains react."
 translationKey: repository-note-nxsand
 repository_note: "nxsand"
@@ -18,6 +18,8 @@ nxsand is that toy for a Switch that runs homebrew, with a desktop build for fas
 {{< usecases >}}
 
 ![NXSAND banner: the title in falling sand, water and lava](images/banner.webp "The project's banner.")
+
+![The desktop version: strips of ice, wood, glass and plant above a dune of sand covered in lava](images/world.webp "A frame from the project's showcase video. The thin pale line between the lava and the sand is glass, made where the two touched.")
 
 ## Why the graphics chip does the work
 
@@ -73,6 +75,10 @@ uint simulateBlockCell(ivec2 c) {
 
 Blocks alone would trap a grain in its square forever. So each step runs four passes, and the block borders shift every time: (0,0), (1,0), (0,1), then (1,1). A grain that hits the edge of one block is in the middle of another on the next pass.
 
+Here is a small version to play with. Pour lava into the water first. Then untick the box about the edges of the squares, and see what the shifting was for.
+
+{{< try "sand" >}}
+
 ## One rule of thumb for falling
 
 The movement rules are short. This one makes a heavy material sink below a lighter one, and hot gas rise into empty space.
@@ -101,7 +107,18 @@ void verticalSwap(inout uint bottom, inout uint top, ivec2 bottomPos, uint salt)
 10-17 | Fire, smoke, steam and embers go the other way, into empty cells only.
 {{< /walk >}}
 
-Because rules are written as swaps, grains are never created or lost by moving. Only reactions change what a grain is.
+Because rules are written as swaps, grains are never created or lost by moving. Only reactions change what a grain is. Here are a few of them, from the project's `docs/PHYSICS.md`, which lists them all:
+
+| This grain | Touches | And becomes |
+| --- | --- | --- |
+| Water | Lava | Stone, or smoke 12% of the time |
+| Lava | Water or ice | Smoke |
+| Lava | Sand | Glass |
+| Salt | Water | Nothing: it dissolves, a little at a time |
+| Wood | Smoke, without fire | Coal, slowly |
+| Smoke | Ice | Water |
+
+Nobody wrote a rule that says "a crust forms on hot sand". It appears because the glass stays put and keeps the rest of the lava away from the rest of the sand.
 
 ## A stroke of the thumb, on screen
 
@@ -117,6 +134,8 @@ Screen --> Player: Sand falls
 {{< /sequence >}}
 
 The grid exists twice. Each pass reads one copy and writes the other, then they swap. This is called ping-pong, and it keeps a pixel from reading a half-updated world.
+
+![A round menu open over the game, with one coloured dot per material and the name of the selected one in the middle](images/ring.webp "The material menu, from the same video. It opens with X on the console, or H on a computer. The video shows 16 materials, and the current version has 19.")
 
 {{< diagram "architecture" "The player changes the grid on one side, the renderer only reads it on the other." >}}
 

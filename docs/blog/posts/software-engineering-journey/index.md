@@ -53,6 +53,18 @@ I have met the same problem in software ever since. During the bachelor's degree
 
 The supplier feeds are a good example of what joining means. One supplier sends a price in an Excel column, another in an XML tag, a third in a JSON field. The parser reads each format in its own way and hands the rest of the program one kind of product. After that, nobody downstream needs to know where it came from.
 
+With an invented bicycle pump, the same fact can arrive in three shapes and leave in one:
+
+```text
+Supplier A, CSV    PUMP-7;Floor pump;24,95
+Supplier B, XML    <item sku="PUMP-7"><price>24.95</price></item>
+Supplier C, JSON   {"code": "PUMP-7", "priceCents": 2495}
+
+After the parser   code PUMP-7, price 24.95
+```
+
+A comma for the decimals, a different name for the code, a price in cents: each one is trivial, and each one is a wrong price if nobody notices.
+
 In the summer of 2023 I joined IONODES as a cloud developer on a video and IoT platform. I designed its three-tier subscription model with Auth0 and connected its C# logs to Sentry, a combination I still work on as an [open-source .NET package](https://antoineboucher.info/CV/blog/posts/serilog-sentrysdk-structured-errors/).
 
 Meanwhile I was running a student club. I was president of AlgoÉTS, the algorithmic trading club, from January 2023 to January 2025. We gave Python workshops, ran our own infrastructure and held a [paper-trading competition](https://antoineboucher.info/CV/blog/posts/algoets-markets-first-competition/) that brought in more than 170 participants and 4,154 orders.

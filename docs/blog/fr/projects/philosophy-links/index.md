@@ -25,6 +25,15 @@ L'article donnait une moyenne de 13,7 clics pour les sujets violents et de 15,3 
 
 Dans Wikipédia en anglais, les articles pacifiques sont un peu plus loin. Le français montre un écart semblable, 10,3 clics contre 11,4, et trois articles qui n'arrivent jamais. Essayez ensuite le mélange : des étiquettes tirées au hasard donnent un écart aussi grand environ quatre fois sur dix, donc 40 articles ne suffisent pas pour dire que la violence est plus proche de la philosophie.
 
+Les quatre nombres de chaque groupe le laissent déjà deviner. Voici les clics dans Wikipédia en anglais :
+
+| Groupe | Moyenne | Valeur du milieu | Le plus proche | Le plus loin |
+| --- | --- | --- | --- | --- |
+| 20 articles violents | 13,7 | 13 | 4 | 25 |
+| 20 articles pacifiques | 15,1 | 15,5 | 5 | 24 |
+
+Les moyennes sont à 1,4 clic l'une de l'autre, alors que dans chaque groupe les articles s'étalent sur une vingtaine de clics. Les deux groupes couvrent à peu près le même terrain.
+
 Voici ce que fait le mélange. Imaginez les 40 nombres écrits sur des cartes, chacune avec un autocollant « pacifique » ou « violent ». Décollez tous les autocollants, mélangez-les et recollez-les au hasard. Les nouveaux groupes ne veulent rien dire, et pourtant leurs moyennes diffèrent encore un peu, par simple chance. Recommencez mille fois et vous saurez quel écart la chance peut produire à elle seule. Ici, elle fait aussi bien que nos étiquettes environ 40 % du temps. En recherche, on demande d'habitude moins de 5 % avant de prendre un écart au sérieux.
 
 C'est la partie que j'ajouterais si j'écrivais l'article aujourd'hui. Un écart entre deux moyennes, c'est là que la question commence.

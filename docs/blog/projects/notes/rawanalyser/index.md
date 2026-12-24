@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/rawanalyser/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/RawAnalyser
@@ -25,6 +25,10 @@ RawAnalyser, started in 2017, reads that raw grid and asks the questions someone
 ## How the sensor sees colour
 
 Each pixel sits under a tiny red, green or blue filter, arranged in repeating squares of four called a Bayer pattern. There are two greens for one red and one blue, because our eyes are most sensitive to green. So the first job is to sort the numbers by colour.
+
+![Three views of the same patch: a gray checkerboard of pixels, the same pixels tinted red, green and blue, and the colours of the chart](https://antoineboucher.info/CV/blog/projects/notes/rawanalyser/images/bayer-to-colour.webp "48 by 36 pixels of a colour chart from the repository, where four squares meet. Left, what the sensor stores. Centre, the filter over each pixel. Right, one colour made from each group of four.")
+
+On the left, the pink square at the top looks like a chequered cloth: its red pixels are bright and its blue ones dark. That pattern is the colour.
 
 [RawAnalyser.py](https://github.com/antoinebou12/RawAnalyser/blob/ff745802fe293ebba44bf54389509dbb95d0fe5f/RawAnalyser.py#L127-L145)
 
@@ -107,6 +111,22 @@ else:
 - Lines 17: The red warning on screen.
 
 That line is worth fixing before trusting a "not clipping white" answer. The printed maxima for blue and green still show the truth.
+
+### The bug, on a real capture
+
+The repository holds a frame that falls right into that hole. Here are the same limits applied to three of its captures, over the whole frame, with a separate script:
+
+| Capture | Blue | Green | Red | The test says |
+| --- | --- | --- | --- | --- |
+| `grid_15` | 1023 (12%) | 1023 (37%) | 978 | Not clipping |
+| `test_0100` | 584 | 1023 (0.1%) | 799 | Not clipping |
+| `test_58` | 1009 | 1023 (3%) | 1023 (0.04%) | Warning |
+
+Each number is the brightest value of that colour. In brackets is the share of its pixels stuck at the ceiling.
+
+![A photographed grid with a blown-out centre, next to the same frame where the saturated area is a large orange disc](https://antoineboucher.info/CV/blog/projects/notes/rawanalyser/images/clipped-green.webp "grid_15.raw. Left, the frame. Right, in orange, every group of four pixels where green or blue has reached 1023. The program stays silent.")
+
+The black check leans the other way: one pixel at level 1 is enough to raise it. In `grid_15.raw`, 7 pixels out of about two million do. Pixels at exactly 0 are skipped, because the script also uses 0 for "outside the selected area".
 
 ## The other tools
 

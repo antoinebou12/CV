@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/truemapdata/index.md
 - Publié: 2026-10-24
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/ETSim/TrueMapData
@@ -31,6 +31,19 @@ Ce sont des surfaces mesurées du dépôt. Tournez-en une, glissez une coupe en 
 La structure est courte. Viennent d'abord un en-tête texte et un commentaire, puis la largeur et la hauteur de la grille, puis la longueur réelle du bout de surface en millimètres et deux décalages, et enfin un nombre de 32 bits par point, rangée après rangée. Une capture de 400 sur 400 fait donc 160 000 hauteurs, soit 640 000 octets.
 
 L'ancienne version 1 n'a pas de décalages. Les fichiers de version 2 ne placent pas tous les dimensions au même octet : le lecteur essaie les positions probables.
+
+Voici `examples/v2/Dime.tmd`, une pièce de dix cents mesurée, ouverte octet par octet.
+
+| Octets | Contenu | Valeur dans ce fichier |
+| --- | --- | --- |
+| 0 à 31 | Texte d'en-tête | `Binary TrueMap Data File v2.0` |
+| 32 à 55 | Commentaire | `Created by TrueMap v6` |
+| 56 à 63 | Largeur et hauteur, deux entiers | 300 et 300 |
+| 64 à 71 | Longueurs réelles, deux nombres à virgule | 18,957 et 18,957 mm |
+| 72 à 79 | Décalages, deux nombres à virgule | 0 et 0 |
+| 80 à la fin | Hauteurs | 0,2235, 0,2231 et 89 998 autres |
+
+On peut vérifier à la calculatrice : 80 + 300 × 300 × 4 = 360 080, exactement la taille du fichier. Les échantillons GelSight du même dépôt laissent le commentaire vide, un seul octet nul au lieu de 24, si bien que leurs dimensions commencent à l'octet 33. Lu avec le tableau ci-dessus, un tel fichier donnerait une taille absurde. C'est pour cela que le lecteur sonde plusieurs positions.
 
 [tmd/utils/utils.py](https://github.com/ETSim/TrueMapData/blob/9ccfd7015c5b260d03df2795314c56ed629ac741/tmd/utils/utils.py#L570-L601)
 
@@ -85,7 +98,17 @@ Prenez quatre hauteurs en micromètres : 2, 2, 2 et 6. Leur moyenne est 3 : elle
 | Sq | Moyenne quadratique de ces écarts | 1,73 µm |
 | Sz | Du point le plus bas au plus haut | 4 µm |
 
-Sq dépasse Sa parce qu'un point haut pèse davantage. Les valeurs surfaciques normalisées (ISO 25178) viennent du paquet facultatif Surfalize.
+Sq dépasse Sa parce qu'un point haut pèse davantage.
+
+Voici les mêmes formules sur de vraies données : les trois échantillons GelSight du dépôt, calculés pour cette page avec quelques lignes de NumPy.
+
+| Distance de glissement | Sa | Sq |
+| --- | --- | --- |
+| 0 mm | 5,1 µm | 8,1 µm |
+| 150 mm | 5,2 µm | 7,6 µm |
+| 300 mm | 5,1 µm | 7,3 µm |
+
+Sa bouge à peine après 300 mm de glissement sur un abrasif. C'est une seule moyenne sur 24 millions de points : elle ne peut pas dire où quelque chose a changé. Pour l'usure, il faut la carte des différences décrite [plus bas](#wear). Les valeurs surfaciques normalisées (ISO 25178) viennent du paquet facultatif Surfalize.
 
 ## Du fichier à l'image
 
@@ -113,7 +136,7 @@ En plus de lire, le paquet dessine des cartes de chaleur, des profils et des sur
 
 ![Profil de hauteur le long de la rangée 100, de 0 à 10 mm](https://antoineboucher.info/CV/blog/projects/notes/truemapdata/images/readme-x-profile.png "Exemple du README : la coupe à la rangée 100, avec l'axe horizontal en millimètres.")
 
-## Mesurer l'usure
+## Mesurer l'usure {#wear}
 
 On numérise un échantillon, on le frotte, on le numérise de nouveau. Là où la deuxième surface est plus basse, de la matière est partie. Disons que trois points ont perdu 2, 1 et 0 µm et que chacun représente un carré de 10 sur 10 µm. Le volume enlevé est de (2 + 1 + 0) × 10 × 10 = 300 µm³.
 
@@ -198,6 +221,7 @@ La bibliothèque est sous licence MIT. L'option de rugosité installe Surfalize,
 
 - Si un fichier ne peut pas être lu, le lecteur de bas niveau consigne une erreur et rend une grille de zéros. Vérifiez les valeurs avant de vous fier à une mesure.
 - `TMD.dimensions` multiplie la taille de la grille par `resolution_x` et `resolution_y`, qu'un fichier chargé ne définit pas. Pour la taille réelle d'une capture, lisez `x_length` et `y_length` dans ses métadonnées.
+- Un point que l'instrument n'a pas pu mesurer peut être enregistré comme -10 000 000 000. C'est le cas de 29 % de `Euro coin.tmd`, et le chargement ne les enlève pas. Masquez-les avant tout calcul.
 - Les volumes exigent l'espacement des points dans les deux directions et des hauteurs en unités cohérentes.
 - Les images de cette page sont des exemples du dépôt, pas des résultats de recherche.
 

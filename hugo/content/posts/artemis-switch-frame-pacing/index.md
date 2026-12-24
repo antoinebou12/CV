@@ -2,7 +2,7 @@
 post_kind: article
 title: "Where a streamed frame waits on a Nintendo Switch"
 date: 2026-10-20T10:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Following a video frame from my PC to a Nintendo Switch, the pacing bug I wrote myself, and what a 400x240 New 3DS screen makes you give up."
 translationKey: artemis-switch-frame-pacing
 topic: maker
@@ -43,6 +43,10 @@ My first contribution was a small one to that project. In March 2026 it no longe
 A decoded frame does not go straight to the screen. It enters a short queue, and the renderer picks one when it is ready to draw. The panel measured both sides of that queue and nothing inside it.
 
 Why have a queue at all? Wi-Fi delivers frames unevenly, while the screen wants one at a steady beat. A short wait hides the difference, and it is also a delay between your thumb and the picture. Deciding how long to hold each frame is called frame pacing.
+
+You can feel the trade below. Raise the planned wait until the orange marks are gone, then look at how old the picture has become. Raise it slowly: for a while nothing changes, because a wait only counts once it reaches the next beat of the screen.
+
+{{< try "pacing" >}}
 
 Two days after that screenshot I merged a telemetry change that marks each frame four times: when its data has arrived, when it is decoded, when it is picked, and when it is drawn. The time between decoded and picked is the wait I could not see before. The panel now shows it next to the others, with the total from arrival to drawing. That total covers the Switch only. The PC's encoding, the trip over Wi-Fi and the screen itself come on top.
 

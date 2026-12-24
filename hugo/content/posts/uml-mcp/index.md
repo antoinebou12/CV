@@ -1,7 +1,7 @@
 ---
 title: "Three years of getting an assistant to draw a correct diagram"
 date: 2026-09-02T14:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "From prompt templates to a ChatGPT plugin, a Custom GPT with 25k conversations and uml-mcp, an open-source MCP server for diagrams."
 translationKey: uml-mcp-post
 post_kind: article
@@ -90,6 +90,24 @@ The assistant gets five tools: render a diagram, render it as an inline image, v
 
 The design choice I care about most is what the server returns. A rendered picture is hard to fix, so the answer carries the image, a link to the file and a link to a playground where the source can be edited. `validate_uml` exists for a similar reason: it gives the model an error it can act on before anything is drawn.
 
+Here is one I provoked in December 2026. The last arrow points at nobody, and the strict check says so:
+
+```text
+sequenceDiagram
+Browser->>Server: Can I see this page?
+Server-->>
+```
+
+```json
+{
+  "message": "Mermaid (strict): sequence message on line 3 has an arrow but no target actor.",
+  "code": "MERMAID_DANGLING_ARROW",
+  "line": 3
+}
+```
+
+A line number and a reason are enough for a model to repair its own text and try again. Without the strict option, the same text passes, so an assistant that wants this help has to ask for it.
+
 Running it for other people brought new problems. Kroki's Mermaid engine can stall, so the server gives it eight seconds and, when fallback is on, tries another renderer. Local clients talk to the server over standard output, where a stray print breaks the connection; a contributor fixed that one before the first tagged release in April 2026. As of December 2026 the project has 112 stars and 29 forks. The [project page]({{< ref "/projects/notes/uml-mcp/index.md" >}}) follows a tool call step by step and has a video of the viewer that opens inside the chat.
 
 | Version | What you give | What you get | What was still missing |
@@ -109,7 +127,7 @@ It can also take the output of a language model. The node picks the diagram bloc
 
 ## What a renderer cannot check
 
-The loop closed in November 2026, when I changed the old plugin's API to send its rendering to uml-mcp by default. I would still like someone to take over the Custom GPT, and I am glad to pass on what I learned from it.
+The loop closed in November 2026, when I changed the old plugin's API to send its rendering to uml-mcp by default. That is true of the code. The public copy of the plugin was still running an older version when I checked on December 24. I would still like someone to take over the Custom GPT, and I am glad to pass on what I learned from it.
 
 {{< diagram "article-loop" "The assistant can go around the first loop alone. The last question needs someone who knows the system." >}}
 

@@ -1,7 +1,7 @@
 ---
 title: "nova-backtest : rejouer une règle de trading sur des bougies passées"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un fork archivé d'une bibliothèque Python qui rejoue une règle de trading sur d'anciens cours crypto, pour comprendre les backtests."
 translationKey: repository-note-nova-backtest
 repository_note: "nova-backtest"
@@ -98,6 +98,17 @@ df['closest_tp'] = df[lead_tp].min(axis=1)
 14-18 | Un signal de sortie opposé ferme la transaction à l'ouverture de la bougie suivante.
 24-25 | L'heure la plus ancienne de toutes les colonnes l'emporte.
 {{< /walk >}}
+
+Voici ce décalage sur deux achats inventés. Les bougies qui suivent *t* ont pour plus bas 98, 96, 94 et 97.
+
+| Signal à | Stop | `sl_lead_1` | `sl_lead_2` | `sl_lead_3` | `closest_sl` |
+| --- | ---: | --- | --- | --- | --- |
+| t | 95 | 98 : vide | 96 : vide | 94 : **t + 3** | t + 3 |
+| t + 1 | 97 | 96 : **t + 2** | 94 : t + 3 | 97 : t + 4 | t + 2 |
+
+Chaque colonne regarde une bougie plus loin. Dans la seconde ligne, les trois trouvent un contact, et la plus petite heure, le premier contact, est celle qui a eu lieu. Personne n'a eu à demander « cette transaction est-elle encore ouverte ? ».
+
+Le prix à payer est la mémoire. Avec des bougies d'une heure et des transactions gardées jusqu'à trois jours, la boucle fait 71 passages et ajoute 142 colonnes au tableau, 213 avec les signaux de sortie, avant de toutes les retirer.
 
 ## Une transaction détaillée
 

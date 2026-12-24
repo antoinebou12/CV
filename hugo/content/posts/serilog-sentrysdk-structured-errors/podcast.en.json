@@ -43,7 +43,7 @@
     },
     {
       "speaker": "A",
-      "text": "There's also an add-on for web applications. It attaches the request that caused the error, so you can see what the person was trying to do."
+      "text": "There's also an add-on for web applications. When a page fails and nobody catches the error, it writes that error to the log, so it reaches Sentry too."
     },
     {
       "speaker": "B",
@@ -70,7 +70,7 @@
       "text": "Not bad at all. The written article shows the setup and explains what a download count can and can't tell you."
     }
   ],
-  "audio_hash": "07cddbeb53cb061d",
-  "duration_seconds": 119,
+  "audio_hash": "b91bb760042b42a7",
+  "duration_seconds": 120,
   "source_hash": "7ee83aeece395d08"
 }

@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/switch-wifi/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/switch-wifi
@@ -97,6 +97,26 @@ inline LatencyStats summarizeLatencySamples(const std::vector<double>& samples) 
 - Lines 21-25: Jitter walks the samples in the order they arrived, not sorted, and averages the jumps.
 
 This file needs nothing from the console, so it is tested on an ordinary computer, including a run with memory and undefined-behaviour checkers.
+
+## Did moving the router help?
+
+This is the question the app is for, and one run cannot answer it. The project's benchmark notes suggest a small protocol:
+
+1. Leave the console in one spot, and note whether it is docked.
+2. Run the benchmark three times. Keep the median of each figure.
+3. Change one thing only: the router's place, the channel, or 2.4 against 5 GHz.
+4. Run it three more times and compare medians with medians.
+
+If your firmware gives a signal in dBm, the app also puts a word on it. The scale is negative, so closer to zero is stronger:
+
+| Signal | The app says |
+| --- | --- |
+| -50 dBm or better | Excellent |
+| -51 to -60 | Good |
+| -61 to -70 | Fair |
+| Below -70 | Poor |
+
+A stronger signal with the same speed is a useful answer too: the Wi-Fi was not what was slowing you down.
 
 ## The layers
 

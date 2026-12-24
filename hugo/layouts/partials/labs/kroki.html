@@ -1,0 +1,19 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="kroki" hidden>
+  <p class="demo-ask">{{ if $fr }}Quelle longueur aura le lien qui contient votre diagramme ?{{ else }}How long is the link that holds your diagram?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Exemple{{ else }}Example{{ end }}
+      <select data-pick>
+        <option value="login">{{ if $fr }}PlantUML : une connexion, huit messages{{ else }}PlantUML: a login, eight messages{{ end }}</option>
+        <option value="hello">{{ if $fr }}PlantUML : un seul message{{ else }}PlantUML: a single message{{ end }}</option>
+        <option value="mermaid">{{ if $fr }}Mermaid : une décision{{ else }}Mermaid: a decision{{ end }}</option>
+        <option value="graphviz">{{ if $fr }}Graphviz : trois boîtes{{ else }}Graphviz: three boxes{{ end }}</option>
+      </select></label>
+    <label class="wide">{{ if $fr }}Source du diagramme (modifiez-la){{ else }}Diagram source (edit it){{ end }}<textarea data-in="code" rows="10" spellcheck="false" autocomplete="off" maxlength="4000"></textarea></label>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="kroki-url" data-url></p>
+  <p class="demo-row"><a data-open target="_blank" rel="noopener noreferrer">{{ if $fr }}Ouvrir l’image sur kroki.io (nouvel onglet){{ else }}Open the picture on kroki.io (new tab){{ end }}</a></p>
+  <p class="demo-note">{{ if $fr }}Tout se passe dans votre navigateur : cette page n’envoie rien. Si vous ouvrez le lien, kroki.io reçoit la source.{{ else }}Everything happens in your browser: this page sends nothing. If you open the link, kroki.io receives the source.{{ end }}</p>
+</div>

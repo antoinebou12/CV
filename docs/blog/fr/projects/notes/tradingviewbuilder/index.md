@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/tradingviewbuilder/index.md
 - Publié: 2026-11-05
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/AlgoETS/TradingViewBuilder
@@ -70,6 +70,23 @@ if (shortCondition)
 
 La plupart ont un jumeau `.indicator` qui trace les mêmes lignes sans passer d'ordre. Les fichiers MACD lissent la ligne de signal avec une moyenne simple, alors que la version habituelle des manuels en utilise une exponentielle : les valeurs peuvent différer d'autres graphiques.
 
+## Deux familles qui se contredisent
+
+Les moyennes suivent un mouvement : elles achètent une fois la hausse commencée. Les bandes et le RSI parient sur un retour : ils achètent après une baisse. Sur un même graphique, elles peuvent tenir des positions opposées.
+
+Pour le voir, j'ai inventé un titre qui reste près de 100 pendant 40 barres, perd 2 par barre pendant 15 barres, puis gagne 1 par barre, avec un léger zigzag. Le creux est à 69,5, à la barre 54. Voici ce qu'en fait chaque règle, avec ses périodes par défaut :
+
+| Fichier | Première réaction | Achète à | Par rapport au creux |
+| --- | --- | ---: | --- |
+| `bollingerbands` | Attend | 76,5 | 3 barres trop tôt, le prix perd encore 7 |
+| `rsi` | Attend | 76,5 | 6 barres après |
+| `mac` | Signal de vente à 97,5, au début de la baisse | 82,5 | 12 barres après |
+| `ema` | Vend à 97,5, au début de la baisse | 84,5 | 15 barres après |
+
+Aucune ligne ne gagne en général. Si la baisse avait continué, les deux premières règles auraient acheté en pleine chute. Si elle s'était arrêtée après trois barres, les deux dernières auraient vendu pour rien. Choisir un indicateur, c'est choisir laquelle de ces erreurs on préfère.
+
+Une version du croisement se règle avec des curseurs, sur des prix simulés, dans la [page de BatchBacktesting](https://antoineboucher.info/CV/blog/fr/projects/notes/batchbacktesting/#lire-une-stratégie).
+
 ## Coller un script dans TradingView
 
 Les étapes viennent du README. Il faut un compte TradingView, et rien à installer.
@@ -127,6 +144,16 @@ if (shortCondition)
 - Lignes 4-6 : Les deux bandes entourent la clôture du moment, pas une moyenne.
 - Lignes 11-14 : Un achat exige que la clôture passe au-dessus d'elle-même augmentée de cet écart. Elle ne peut jamais être au-dessus : cela n'arrive pas.
 - Lignes 16-18 : Même problème du côté vente. Le fichier trace des lignes et ne passe aucun ordre. Des bandes autour d'une moyenne mobile, comme dans le fichier Bollinger, donneraient à la règle quelque chose à croiser.
+
+Pour la réparer, il faut un centre qui ne soit pas la clôture elle-même :
+
+```text
+basis = sma(close, n1)
+longCondition = crossover(close, basis + std)
+shortCondition = crossunder(close, basis - std)
+```
+
+Les directions du fichier d'origine sont conservées : la règle achète la force, à l'inverse du fichier Bollinger. C'est une proposition, non compilée.
 
 ## Avant de se fier à un script
 

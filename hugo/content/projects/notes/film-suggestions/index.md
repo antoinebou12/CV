@@ -21,7 +21,7 @@ A **vector** is a list of numbers that places something on a map. Two things tha
 
 You say which films you liked and which you did not. Each person becomes one point on the map, placed by their ratings. The app finds the 20 people closest to you, then adds up what they thought of the films you have not rated. The five best totals become your suggestions.
 
-Ratings from 1 to 5 are first moved to a scale from -1 to 1. A 5 becomes 1, a 3 becomes 0 and a 1 becomes -1. A bad rating now counts against a film, and a lukewarm one counts for nothing.
+The stored ratings, from 1 to 5, are first moved to a scale from -1 to 1. A 5 becomes 1, a 3 becomes 0 and a 1 becomes -1. A bad rating now counts against a film, and a lukewarm one counts for nothing.
 
 Here is a tiny made-up example. You liked film A and disliked film B:
 
@@ -32,6 +32,21 @@ Here is a tiny made-up example. You liked film A and disliked film B:
 | Person 2 | -1 | 1 | -1 | No, the opposite |
 
 Person 1 agrees with you and loved film C, so film C is suggested. Nobody had to describe what the films are about.
+
+### The mistake that still gave good-looking answers
+
+The ratings in the database are moved to the new scale. Yours are not: the page sends them as you typed them. A 1 is still a positive number, so hating a film brought you closer to the people who loved it.
+
+Here is that search replayed on the public MovieLens file of 100,000 ratings, with a small script instead of the app. You give *Fargo* 5 stars and *Independence Day* 1 star:
+
+| | Your 1 to 5, sent as it is | Your ratings moved to the new scale |
+| --- | --- | --- |
+| The 20 people found | All 20 liked *Independence Day* | All 20 disliked it |
+| Suggestion 1 | *Star Wars* | *The Shawshank Redemption* |
+| Suggestion 2 | *Return of the Jedi* | *Pulp Fiction* |
+| Suggestion 3 | *Contact* | *The Godfather* |
+
+Both columns look like sensible films, so nothing on the screen gives the mistake away. You see it only by checking who the 20 people are. The fix is to move your ratings to the same scale before the search.
 
 ## Second way: titles with the same meaning
 
@@ -57,6 +72,7 @@ Visitors create an account and can keep a list of films. The recommendations nee
 ## Its limits
 
 - The meaning search on MovieLens only knows the title and the release date, not the plot. It finds similar titles more than similar stories. Adding plot summaries would be the first improvement.
+- The first way adds up ratings, so a film that many people have seen starts with an advantage. *Star Wars* and *Pulp Fiction* come back for very different tastes.
 - A film that nobody rated can never come from the first way. This is the classic **cold start** problem.
 - It was a learning project of a few days, not a service. It is not online, and I have not measured how good its suggestions are.
 

@@ -1,7 +1,7 @@
 ---
 title: "AudioTranscript : découper un enregistrement et le mettre en texte"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Une petite commande Python qui découpe un fichier WAV aux silences et envoie chaque morceau à un service vocal, pour comprendre la transcription."
 translationKey: repository-note-audiotranscript
 repository_note: "AudioTranscript"
@@ -27,6 +27,18 @@ Le programme n'utilise pas un niveau fixe pour le silence. Il prend la moyenne d
 - un plus faible, de moyenne −32 dBFS, utilise −46 dBFS.
 
 Un décalage de −14 dB correspond à environ un cinquième de l'amplitude moyenne (10 à la puissance −14/20 vaut 0,20). Un enregistrement faible et un fort sont donc coupés aux mêmes endroits. Un silence doit aussi durer au moins 500 ms, et jusqu'à 500 ms restent autour de chaque morceau pour ne pas rogner les mots.
+
+Poussez le premier curseur vers −30 : la respiration à 12 secondes cesse d'être un silence, puis aucune pause n'est assez calme et l'enregistrement reste entier. Le troisième curseur baisse le volume de tout, et les coupures ne bougent pas.
+
+{{< try "silence" >}}
+
+Quand une coupure tombe mal, voici donc quoi régler :
+
+| Ce que vous voyez | Ce qu'on peut essayer |
+| --- | --- |
+| Des morceaux trop longs | Un décalage plus haut, comme `-s -10`, ou un silence plus court, comme `-m 300` |
+| Des phrases coupées au milieu | Un silence plus long, comme `-m 900` |
+| Une pièce bruyante qui ne passe jamais pour silencieuse | Un décalage plus haut, plus près de 0 |
 
 ## Ce qui marche, et ce qui ne marche pas
 

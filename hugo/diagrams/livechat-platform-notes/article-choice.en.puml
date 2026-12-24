@@ -1,0 +1,22 @@
+start
+if (Do the same people already\nanswer the phone on 3CX?) then (yes)
+  :Its web chat: 3CX;
+  stop
+else (no)
+endif
+if (Are the conversations mostly\nsocial media campaigns?) then (yes)
+  :A marketing tool: ManyChat;
+  stop
+else (no)
+endif
+if (Do the same few questions\ncome back all the time?) then (yes)
+  :A bot first: Kommunicate;
+  stop
+else (no)
+endif
+if (Can someone look after\na server?) then (yes)
+  :A shared inbox on your\nown server: Chatwoot;
+else (no)
+  :The hosted version\nof Chatwoot;
+endif
+stop

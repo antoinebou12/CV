@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/nova-backtest/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/nova-backtest
@@ -107,6 +107,17 @@ df['closest_tp'] = df[lead_tp].min(axis=1)
 - Lines 8-12: Stores the time of the touch, or "no time" (`NaT`).
 - Lines 14-18: An opposite exit signal closes the trade at the open of the following candle.
 - Lines 24-25: The earliest time among all the columns wins.
+
+Here is that shift on two invented buys. The candles after *t* have lows of 98, 96, 94 and 97.
+
+| Signal on | Stop | `sl_lead_1` | `sl_lead_2` | `sl_lead_3` | `closest_sl` |
+| --- | ---: | --- | --- | --- | --- |
+| t | 95 | 98: empty | 96: empty | 94: **t + 3** | t + 3 |
+| t + 1 | 97 | 96: **t + 2** | 94: t + 3 | 97: t + 4 | t + 2 |
+
+Each column looks one candle further. In the second row all three find a touch, and the smallest time, the first touch, is the one that happened. Nobody had to ask "is this trade still open?".
+
+The price is memory. With one-hour candles and trades held for up to three days, the loop makes 71 passes and adds 142 columns to the table, 213 with exit signals, before dropping them all.
 
 ## A worked trade
 

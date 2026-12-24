@@ -2,7 +2,7 @@
 post_kind: article
 title: "Un support à planches, du modèle CAO au contreplaqué"
 date: 2021-12-21T10:00:00-05:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Des planches dans tous les coins et un logement loué où je ne voulais pas percer : j'ai dessiné un support autoportant, puis je l'ai taillé."
 translationKey: skate-rack-cad-to-object
 topic: maker
@@ -28,6 +28,17 @@ En décembre 2021, j'avais des planches à roulettes appuyées dans tous les coi
 L'idée : deux panneaux verticaux reliés par des traverses, avec des fentes taillées en angle dans le bord avant. La planche glisse dedans, bascule un peu vers l'arrière, et son propre poids la retient. Pas de sangles, pas d'ancrages au mur.
 
 C'est la gravité qui fait office de verrou. Chaque fente descend en entrant dans le panneau : son fond est donc plus bas que son ouverture. Pour tomber, une planche devrait d'abord remonter. Plus la fente est inclinée, plus la montée est haute.
+
+Un croquis suffit pour voir à quel point l'angle compte. Prenons une fente de 20 cm de long, un chiffre rond pour l'exemple et non une mesure de mon support :
+
+| Pente de la fente | Hauteur à remonter pour sortir | Profondeur de la fente dans le panneau |
+| --- | --- | --- |
+| 10° | 3,5 cm | 19,7 cm |
+| 20° | 6,8 cm | 18,8 cm |
+| 30° | 10 cm | 17,3 cm |
+| 45° | 14,1 cm | 14,1 cm |
+
+Passer de 10 à 30 degrés triple presque la montée et ne coûte que 2,4 cm de profondeur. Au-delà, l'échange devient moins bon : chaque degré de plus ajoute un peu moins de montée et enlève plus de profondeur.
 
 Je l'ai modélisé en CAO avant d'acheter quoi que ce soit. Le modèle a six fentes courtes de chaque côté et trois traverses. C'était une façon rapide de voir si les planches se dégageraient les unes des autres, et si l'ensemble avait l'air de tenir debout.
 

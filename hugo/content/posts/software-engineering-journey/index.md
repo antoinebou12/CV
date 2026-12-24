@@ -2,7 +2,7 @@
 post_kind: article
 title: "From Flash games to cloud platforms and graphics research"
 date: 2023-12-30T10:00:00-05:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "How I went from Flash games and a school makerspace to cloud platforms, teaching DevSecOps and a master's thesis in computer graphics."
 translationKey: software-engineering-journey
 topic: career
@@ -63,6 +63,18 @@ I came to École de technologie supérieure (ÉTS) through its technological pat
 I have met the same problem in software ever since. During the bachelor's degree (2018 to 2023), my co-ops were mostly about joining systems that had not been designed for each other. At Wandrian it was payments and a new booking interface for Italian train tickets, plus the Selenium tests that caught regressions in it. At Power Go it was a parser for supplier feeds arriving as XML, JSON, CSV or Excel. At Intact, in 2022, it was a six-step signup flow and login services in Kotlin, on microservices with more than 10,000 active users.
 
 The supplier feeds are a good example of what joining means. One supplier sends a price in an Excel column, another in an XML tag, a third in a JSON field. The parser reads each format in its own way and hands the rest of the program one kind of product. After that, nobody downstream needs to know where it came from.
+
+With an invented bicycle pump, the same fact can arrive in three shapes and leave in one:
+
+```text
+Supplier A, CSV    PUMP-7;Floor pump;24,95
+Supplier B, XML    <item sku="PUMP-7"><price>24.95</price></item>
+Supplier C, JSON   {"code": "PUMP-7", "priceCents": 2495}
+
+After the parser   code PUMP-7, price 24.95
+```
+
+A comma for the decimals, a different name for the code, a price in cents: each one is trivial, and each one is a wrong price if nobody notices.
 
 In the summer of 2023 I joined IONODES as a cloud developer on a video and IoT platform. I designed its three-tier subscription model with Auth0 and connected its C# logs to Sentry, a combination I still work on as an [open-source .NET package]({{< ref "/posts/serilog-sentrysdk-structured-errors/index.md" >}}).
 

@@ -22,6 +22,17 @@ L'idée : deux panneaux verticaux reliés par des traverses, avec des fentes tai
 
 C'est la gravité qui fait office de verrou. Chaque fente descend en entrant dans le panneau : son fond est donc plus bas que son ouverture. Pour tomber, une planche devrait d'abord remonter. Plus la fente est inclinée, plus la montée est haute.
 
+Un croquis suffit pour voir à quel point l'angle compte. Prenons une fente de 20 cm de long, un chiffre rond pour l'exemple et non une mesure de mon support :
+
+| Pente de la fente | Hauteur à remonter pour sortir | Profondeur de la fente dans le panneau |
+| --- | --- | --- |
+| 10° | 3,5 cm | 19,7 cm |
+| 20° | 6,8 cm | 18,8 cm |
+| 30° | 10 cm | 17,3 cm |
+| 45° | 14,1 cm | 14,1 cm |
+
+Passer de 10 à 30 degrés triple presque la montée et ne coûte que 2,4 cm de profondeur. Au-delà, l'échange devient moins bon : chaque degré de plus ajoute un peu moins de montée et enlève plus de profondeur.
+
 Je l'ai modélisé en CAO avant d'acheter quoi que ce soit. Le modèle a six fentes courtes de chaque côté et trois traverses. C'était une façon rapide de voir si les planches se dégageraient les unes des autres, et si l'ensemble avait l'air de tenir debout.
 
 La CAO, ou conception assistée par ordinateur, consiste à dessiner les pièces en 3D à l'écran, avec leurs vraies proportions. On peut faire tourner l'objet, déplacer un morceau et repérer un conflit pendant qu'une erreur ne coûte encore rien.

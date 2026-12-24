@@ -22,6 +22,15 @@ After two days the total was $300. It will not finance a career change, but it w
 
 ## The neighbours
 
+Four names come up in the rest of this page. For readers outside Québec, here is who they are.
+
+| Name | What it makes |
+| --- | --- |
+| Mate Libre | Sparkling drinks made from yerba maté, from Montréal |
+| Gen V | Lettuce and other greenhouse vegetables. The brand name was [two weeks old](https://canadiangrocer.com/produce-brands-mirabel-and-vog-unite-under-new-name-gen-v) at the time of the show |
+| BKind | Vegan skin and body care, also from Montréal |
+| Wise | Freeze-dried fruit mixes for smoothies, made in Québec |
+
 Mate Libre had the kiosk next to ours, a stroke of luck for somebody who already drinks maté. Their matéina was my favourite discovery of the show.
 
 If maté is new to you, it is an infusion like tea, made from the leaves of a South American plant called yerba maté. It has caffeine of its own, which explains why a booth full of it is a good neighbour on the second day.
@@ -31,15 +40,6 @@ I also tasted my way through a lot of fruit and vegetables. The Gen V lettuces w
 ## A new breakfast
 
 The discovery I meant to keep was the Wise smoothie mix, in green and in red. On a busy morning, something quick and nutritious is all I ask of a breakfast.
-
-For readers outside Québec, here is who these names are.
-
-| Name | What it makes |
-| --- | --- |
-| Mate Libre | Sparkling drinks made from yerba maté, from Montréal |
-| Gen V | Lettuce and other greenhouse vegetables. The brand name was [two weeks old](https://canadiangrocer.com/produce-brands-mirabel-and-vog-unite-under-new-name-gen-v) at the time of the show |
-| BKind | Vegan skin and body care, also from Montréal |
-| Wise | Freeze-dried fruit mixes for smoothies, made in Québec |
 
 I would gladly do another edition, on either side of the table.
 

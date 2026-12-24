@@ -1,7 +1,7 @@
 ---
 title: "linkshare : un petit réseau social de liens"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Une application Ruby on Rails de 2015 où les membres partagent des liens et des fichiers, les prévisualisent, votent et commentent."
 translationKey: repository-note-linkshare
 repository_note: "linkshare"
@@ -17,7 +17,7 @@ L'historique montre une construction en juillet 2015, étape par étape : compte
 
 {{< usecases >}}
 
-![Le fil de linkshare, avec une carte d'aperçu ouverte sur un lien](https://raw.githubusercontent.com/antoinebou12/linkshare/master/linkshare-feed.png)
+![Le fil de linkshare, avec une carte d'aperçu ouverte sur un lien](images/feed.webp)
 
 ## Publier et lire un lien
 
@@ -73,6 +73,17 @@ class LinksController < ApplicationController
 5 | Compte une vue une seule fois par session de visiteur.
 18-20 | L'idée clé : chercher seulement parmi les liens du membre courant. Le lien d'une autre personne est introuvable, donc la demande est refusée.
 {{< /walk >}}
+
+Voici la différence avec quatre liens, deux membres et la même demande, « modifier le lien 3 » :
+
+| Qui demande | Ses propres liens | Chercher le numéro 3 parmi eux | Réponse |
+| --- | --- | --- | --- |
+| Alice | 1 et 3 | Trouvé | Le formulaire de modification |
+| Bob | 2 et 4 | Rien | Retour à la liste, avec un refus |
+
+Le code ne compare jamais deux noms : il n'y a donc pas de comparaison à oublier. Sur son propre lien, la page montre les boutons pour modifier et supprimer :
+
+![La page d'un lien vue par son auteur, avec une carte d'aperçu, les boutons modifier et supprimer, les votes et un champ de commentaire](images/link-page.webp "Un lien d'essai tiré des captures du dépôt. La carte d'aperçu au centre est dessinée par Embedly.")
 
 L'ordre des lignes 3 et 4 compte. La vérification de propriété passe en premier : un visiteur non connecté qui ouvre une adresse de modification reçoit une page d'erreur au lieu du formulaire de connexion. Le contrôleur des commentaires, lui, ne vérifie aucune propriété : tout membre connecté peut supprimer n'importe quel commentaire.
 

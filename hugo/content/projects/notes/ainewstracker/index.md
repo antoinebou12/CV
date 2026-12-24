@@ -1,7 +1,7 @@
 ---
 title: "AINewsTracker: score the mood of financial news"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A FastAPI service from AlgoÉTS that collects stock news, labels each article positive, negative or neutral, and serves it to other programs."
 translationKey: repository-note-ainewstracker
 repository_note: "AINewsTracker"
@@ -128,6 +128,27 @@ return [Article(**article) for article in articles]
 13-24 | The bookmark: later date, or same date and a larger id. The id breaks ties between articles published at the same second.
 26-28 | Same order as the bookmark, and one extra row. That extra row tells the route whether a next page exists.
 {{< /walk >}}
+
+### One article, as another program receives it
+
+The project's contract for this feed gives an example, shortened here:
+
+```json
+{
+  "publishedAt": "2026-10-02T20:00:00Z",
+  "ingestedAt": "2026-10-02T20:02:15Z",
+  "tickers": ["AAPL"],
+  "sentimentLabel": "positive",
+  "sentimentProbabilities": { "positive": 0.78, "negative": 0.04, "neutral": 0.18 },
+  "modelName": "ProsusAI/finbert"
+}
+```
+
+The two dates look redundant and are not. The article came out at 20:00:00, and the service knew about it 135 seconds later. A backtest that lets a rule react at 20:00:00 gives it news it did not have. `ingestedAt` is the honest clock, with one catch: seeding again updates the record, and the date moves to the latest run.
+
+### Three years of swapped labels
+
+Until 2 October 2026, the code gave FinBERT's first probability the name "negative" and the second one "positive". Every score was right and those two names were wrong. The feed came three days after the fix, and it hides records that lack the three probabilities, a field added with the feed. Records labelled the old way therefore never leave through it. [The article]({{< ref "/posts/ainewstracker-financial-news/index.md" >}}) tells that story and shows the fix.
 
 ## What works and what does not
 

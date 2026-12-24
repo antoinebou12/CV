@@ -1,7 +1,7 @@
 ---
 title: "switch-wifi : vérifier et mesurer la connexion d'une Switch"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Une application homebrew qui affiche l'état du Wi-Fi d'une Switch, mesure latence et débit en HTTPS et dit quand un chiffre n'est pas disponible."
 translationKey: repository-note-switch-wifi
 repository_note: "switch-wifi"
@@ -88,6 +88,26 @@ inline LatencyStats summarizeLatencySamples(const std::vector<double>& samples) 
 {{< /walk >}}
 
 Ce fichier ne dépend en rien de la console. Il est donc testé sur un ordinateur ordinaire, y compris avec des détecteurs d'erreurs mémoire et de comportement indéfini.
+
+## Déplacer le routeur a-t-il aidé ?
+
+L'application existe pour cette question, et un seul essai ne peut pas y répondre. Les notes de mesure du projet proposent un petit protocole :
+
+1. Laisser la console au même endroit, et noter si elle est sur son socle.
+2. Lancer la mesure trois fois. Garder la médiane de chaque chiffre.
+3. Changer une seule chose : la place du routeur, le canal, ou 2,4 contre 5 GHz.
+4. Refaire trois mesures et comparer les médianes entre elles.
+
+Si votre micrologiciel donne un signal en dBm, l'application y met aussi un mot. L'échelle est négative : plus on approche de zéro, plus c'est fort.
+
+| Signal | L'application dit |
+| --- | --- |
+| -50 dBm ou mieux | Excellent |
+| -51 à -60 | Good (bon) |
+| -61 à -70 | Fair (moyen) |
+| Sous -70 | Poor (faible) |
+
+Un signal plus fort avec le même débit est aussi une réponse utile : ce n'était pas le Wi-Fi qui vous ralentissait.
 
 ## Les couches
 

@@ -1,7 +1,7 @@
 ---
 title: "Simuler Apple et Microsoft avec Monte Carlo, puis vérifier"
 date: 2024-05-14T09:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Un modèle Monte Carlo entraîné sur les prix d'avant 2023, jugé par 2023, et un écart de 7 % qui cachait une erreur de calendrier."
 translationKey: predicting-stock-prices-monte-carlo
 topic: ai-data
@@ -40,6 +40,10 @@ La volatilité dit à quel point les mouvements quotidiens varient : un titre ca
 
 D'autres tirages auraient donné une autre trajectoire. Les mouvements sont des rendements logarithmiques : c'est pourquoi la première journée finit à 102,10 $ et non à 102,08 $.
 
+Voici 400 années inventées, tirées de cette façon. Faites passer les jours de 250 à 364 et regardez de combien l'éventail s'élargit : cette différence reviendra plus loin dans l'article.
+
+{{< try "markov" >}}
+
 ```python
 # Simplifié à partir du notebook
 log_returns = np.log(prices[1:] / prices[:-1])
@@ -54,7 +58,7 @@ for t in range(days):
     future[t] = price
 ```
 
-La ligne `drift` contient une petite erreur. Une moyenne de rendements logarithmiques tient déjà compte de la volatilité, et ce code la retire une deuxième fois, ce qui tire toutes les trajectoires un peu vers le bas. Je l'ai laissée telle quelle, parce que les résultats plus bas viennent d'elle.
+La ligne `drift` contient une petite erreur. Une moyenne de rendements logarithmiques tient déjà compte de la volatilité, et ce code la retire une deuxième fois, ce qui tire toutes les trajectoires un peu vers le bas. Je l'ai laissée telle quelle, parce que les résultats plus bas viennent d'elle. Dans la démo ci-dessus, la case à cocher active ou retire cette deuxième soustraction.
 
 ![Deux graphiques du cours d'Apple avec des éventails gris de trajectoires simulées, l'un à partir de janvier 2023 et l'autre de janvier 2024](images/aapl-monte-carlo-fans.png "À gauche : entraînement sur les prix d'avant 2023, avec le vrai 2023 en orange. À droite : entraînement sur les seuls prix depuis janvier 2023, projetés jusqu'en janvier 2025.")
 

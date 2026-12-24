@@ -1,7 +1,7 @@
 ---
 title: "architecture: a home lab drawn as text"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "An archived snapshot of my home lab as diagrams: a text version in C4 PlantUML and a drawn version in draw.io, for anyone who documents servers."
 translationKey: repository-note-architecture
 repository_note: "architecture"
@@ -73,7 +73,20 @@ System_Boundary(ovh, "OVH", $tags="cloud") {
 13-15 | The three services on it: remote access, uptime checks and a reverse proxy, the program that sends each web request to the right place.
 {{< /walk >}}
 
-It is a good reason to look at the rendered picture and not only at the source.
+The rendered picture shows it at once. Azure has no figure at all, and the small rented server claims ten gigabytes of storage on top of its own twenty:
+
+![Two parts of the rendered diagram: an Azure box without any property, and an OVH VPS box whose table starts with Storage Capacity 10GB](images/misplaced-property.webp "Two pieces cut from the rendered picture. The first line of the server's table belongs to the box on the left.")
+
+The repair is to swap two lines, so that the property comes before the box it describes:
+
+```plantuml
+Deployment_Node(azure, "Azure", $tags="azure") {
+    AddProperty("Storage Capacity", "10GB")
+    Container(blob, "Blob Storage", "Stores CVs & papers", $tags="storage")
+}
+```
+
+The text looked right and no error was raised. Only the picture tells, so read both.
 
 ## Draw it yourself
 

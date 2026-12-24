@@ -29,17 +29,21 @@ Calendars rarely follow half hours, so an event fills every box it touches. A co
 | Your friend | busy | busy | free | free | free |
 | **Both free** | no | no | no | no | **yes** |
 
-Rounding this way can hide ten free minutes. It never promises a moment that is already taken, which is the mistake that matters.
+Rounding this way can hide ten free minutes. It never offers half an hour that an event touches, which is the mistake that matters.
+
+Neighbouring free boxes are then joined, so you read "13:00 to 17:00" and not eight half hours. Try it: mark an hour as busy and watch the longest shared moment move.
 
 *Diagram: What happens to each event before the two weeks are compared.*
 
 ## Three ways to use it
 
-*Diagram: The window, the web page and the command all use the same grid, so they give the same answer.*
+*Diagram: Everything reads calendars and fills the grid the same way. Only the last step differs.*
 
 - **On the desktop**, two weeks sit side by side. You click a box to mark it busy, add a title, undo, and highlight what overlaps.
 - **In a browser**, you choose two calendar files and a time zone. The page lists the free moments, day by day.
 - **In a terminal**, one command compares two files, which is handy in a script.
+
+The web page and the command run the same strict test, so they always agree. The window still uses its comparison from 2018, which asks whether two boxes are in the same state. Two busy boxes are also "the same", so it can highlight an hour when nobody is free. To choose a meeting time, trust the web page or the command.
 
 **Comparing two calendars in the browser**
 
@@ -56,12 +60,13 @@ Web page --> You: The list of shared free time
 
 ## What it reads and keeps
 
-It reads ICS files, the format that Google Calendar and most calendars export, and simple CSV tables. The desktop program also saves its own weeks. It never asks for access to your calendar account: you choose the file you share. The web version reads the two files to answer, and its code does not save them.
+It reads ICS files, the format that Google Calendar and most calendars export. The desktop program also opens simple CSV tables and saves its own weeks. It never asks for access to your calendar account: you choose the file you share. The web version reads the two files to answer, and its code does not save them.
 
 ## Its limits
 
 - The comparison is between two people. For a group, you would compare the result with a third week, and so on.
 - Every event lands on one typical week. A dentist visit from last spring still blocks its Tuesday box, so export a recent period.
+- A repeating event only counts on the day it first happens. A course every Tuesday is fine. One course every Monday and Wednesday, written as a single event, blocks Monday only.
 - An event marked as "free" in your calendar is ignored, and an all-day event fills the whole day.
 
 ## In short

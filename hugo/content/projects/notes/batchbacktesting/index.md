@@ -1,7 +1,7 @@
 ---
 title: "BatchBacktesting: one trading rule, hundreds of tickers"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Python code from AlgoÉTS that replays a trading rule over many stocks and cryptocurrencies and saves one comparable table of results."
 translationKey: repository-note-batchbacktesting
 repository_note: "BatchBacktesting"
@@ -73,6 +73,12 @@ except Exception as e:
 
 A strategy is a small class for the [backtesting.py](https://kernc.github.io/backtesting.py/) library: `init` prepares indicators once, `next` is called for each day. The default one compares two exponential moving averages. An exponential average gives the newest close a weight of 2 / (n + 1): about 0.095 for 20 days and 0.025 for 80, so the short one reacts about four times faster.
 
+Try it on prices drawn at random. Press "Use the best pair", then "New prices", and see whether the winning averages keep winning.
+
+{{< try "crossing" >}}
+
+Random prices have no pattern to find, so no pair is really better than another. Yet some pair always comes first. Over 3,000 draws of this demo, the best pair gained 40 % on average on the prices that picked it. Kept for the next prices, the same pair lost 2 %. That is overfitting: the settings describe the past they were picked on. The class has an `optimize_func` that keeps the lengths with the highest final equity, exactly this search, with no second period to check the answer.
+
 {{< walk lang="python" file="src/strategies.py" url="https://github.com/AlgoETS/BatchBacktesting/blob/6aae4af0733c248ae4c4dec1b25affa942f8037d/src/strategies.py#L25-L44" >}}
 class EMA(Strategy):
     n1 = 20
@@ -95,7 +101,7 @@ class EMA(Strategy):
             self.position.close()
             self.sell(sl=1.10 * price, tp=0.75 * price)
 ===
-2-4 | Three lengths. The 150-day average is computed and never used.
+2-4 | Three lengths. No decision uses the 150-day average, but it still has an effect, explained below.
 6-10 | `self.I` registers an indicator so the library can reveal it one day at a time. Without that, a rule could peek at the future.
 13-16 | The short average crosses above the long one: close whatever is open and buy.
 18-20 | The opposite cross sells short, with the stop above and the target below.
@@ -103,6 +109,10 @@ class EMA(Strategy):
 {{< /walk >}}
 
 {{< diagram "bar" "Stops and targets are set once, at the entry. A new cross closes the trade before either is reached." >}}
+
+### The average nobody reads
+
+The library waits until every registered indicator has a value before it calls `next`. The 150-day average has none for its first 149 days, so the rule sits still for them too, although it only needs 80. The published results show it: over the 493 stocks whose file starts on 4 April 2018 and that have trades, no first trade opens before bar 151. Deleting the unused line would change the results.
 
 The file holds 23 strategies built on the same pattern, with indicators from [pandas-ta](https://pypi.org/project/pandas-ta/): RSI, MACD, Bollinger Bands, ADX, OBV and others.
 
@@ -115,6 +125,14 @@ Reading the code teaches more than the result files here.
 - `BollingerBands` uses only the lower band.
 
 ## Comparing the results
+
+Here is one row, Apple with the EMA rule, from April 2018 to April 2023:
+
+| Return | Buy and hold | Trades | Winners | Worst fall from a peak |
+| ---: | ---: | ---: | ---: | ---: |
+| +37.8 % | +287.3 % | 16 | 31.25 % | −30.5 % |
+
+Its first trade follows the rule to the letter. On 13 November 2018 it sold 2,091 shares short at $47.81, fee included. On 3 January 2019 the price reached the target, $36.00, a quarter lower, and the trade closed with $24,709 on a stake of 100,000. Five trades in 16 won, just above the 29 % needed in the example at the top, and the rule still finished far behind an investor who did nothing.
 
 The `output` folder holds the CSV files and thousands of HTML charts committed by earlier runs; one is published as a [chart of the EMA rule on AAPL](https://algoets.github.io/BatchBacktesting/output/charts/EMA/AAPL-2018-04-04-2023-04-03.html). Each CSV row has return, drawdown, number of trades and also **buy and hold return**: what doing nothing but holding would have given. Look at that column first. A rule that gains while the stock gains far more has not helped.
 

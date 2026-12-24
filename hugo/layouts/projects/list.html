@@ -11,6 +11,15 @@
   {{- $s := path.Base .File.Dir -}}
   {{- if not (in $listed $s) }}{{ errorf "project %s is missing from data/project_catalog.yaml" $s }}{{ end -}}
 {{- end -}}
+{{- /* Pages with a demo inside: the small ones are read from the text of the pages. */ -}}
+{{- $tries := dict -}}{{- $demos := apply $cat.playable "index" "." "slug" -}}{{- $named := apply $cat.tries "index" "." 0 -}}
+{{- range where site.RegularPages "Section" "projects" -}}
+  {{- $page := . -}}
+  {{- range findRESubmatch `\{\{< try "([a-z0-9]+)"` .RawContent -}}
+    {{- $tries = merge $tries (dict (index . 1) $page) -}}{{- $demos = $demos | append (path.Base $page.File.Dir) -}}
+    {{- if not (in $named (index . 1)) }}{{ errorf "demo %s has no name under tries in data/project_catalog.yaml" (index . 1) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
 {{- $labs := where (where site.RegularPages "Section" "projects") "Params.lab" "!=" nil -}}
 {{- $star := `<svg class="star" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="m8 1.2 2 4.2 4.6.6-3.4 3.2.9 4.6L8 11.5l-4.1 2.3.9-4.6L1.4 6 6 5.4Z"/></svg>` | safeHTML -}}
 <article class="catalog not-prose" data-catalog>
@@ -56,6 +65,12 @@
       </li>
       {{ end }}
     </ul>
+    <h3 class="catalog-more">{{ if $fr }}Petites démos{{ else }}Small demos{{ end }}</h3>
+    <ul class="catalog-tries">
+      {{- range $try := $cat.tries }}{{ with index $tries (index $try 0) }}
+      <li><a href="{{ .RelPermalink }}#try-{{ index $try 0 }}">{{ index $try (add $i 1) }}</a></li>
+      {{- end }}{{ end }}
+    </ul>
   </section>
   {{ end }}
 
@@ -68,6 +83,7 @@
           <select data-kind>
             <option value="">{{ if $fr }}Tout{{ else }}Everything{{ end }}</option>
             <option value="mine">{{ if $fr }}Mes dépôts{{ else }}My repositories{{ end }}</option>
+            <option value="demo">{{ if $fr }}Avec une démo{{ else }}With a demo{{ end }}</option>
             <option value="fork">Forks</option>
             <option value="active">{{ if $fr }}Actifs cette année{{ else }}Active this year{{ end }}</option>
             <option value="archived">{{ if $fr }}Archivés{{ else }}Archived{{ end }}</option>
@@ -95,7 +111,7 @@
         {{- if or (not $r) (not $p) }}{{ errorf "unknown project %s in project_catalog.yaml" . }}{{ end }}
         {{- $tech := index hugo.Data.repository_styles.technology_badges $r.name | default slice }}
         {{- $lang := "" }}{{ with $r.languages }}{{ $lang = index . 0 0 }}{{ end }}
-        {{- $kinds := slice (cond (not $r.fork_of) "mine" "fork") }}{{ if $r.archived }}{{ $kinds = $kinds | append "archived" }}{{ end }}{{ if ge $r.pushed (printf "%s-01-01" (substr $facts.checked 0 4)) }}{{ $kinds = $kinds | append "active" }}{{ end }}
+        {{- $kinds := slice (cond (not $r.fork_of) "mine" "fork") }}{{ if in $demos $slug }}{{ $kinds = $kinds | append "demo" }}{{ end }}{{ if $r.archived }}{{ $kinds = $kinds | append "archived" }}{{ end }}{{ if ge $r.pushed (printf "%s-01-01" (substr $facts.checked 0 4)) }}{{ $kinds = $kinds | append "active" }}{{ end }}
         <li data-find="{{ lower (printf "%s %s %s %s" $r.name (delimit (apply $r.languages "index" "." 0) " ") $p.Description (delimit $tech " ")) }}" data-stars="{{ $r.stars }}" data-pushed="{{ $r.pushed }}" data-kinds="{{ delimit $kinds " " }}">
           {{ partial "project-picture.html" (dict "slug" $slug "page" $p "pics" $cat.pictures "lang" $.Lang) }}
           <span class="catalog-icon" aria-hidden="true">{{ with resources.Get (printf "project-icons/%s.svg" $slug) }}{{ .Content | safeHTML }}{{ end }}</span>

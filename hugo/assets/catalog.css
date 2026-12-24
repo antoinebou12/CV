@@ -17,6 +17,9 @@
 .catalog-labs img { display: block; width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; margin: 0 0 1rem; border-radius: 6px; }
 .catalog a:hover h3, .catalog-group a:hover { text-decoration: underline; }
 .catalog .catalog-labs p { margin-top: .25rem; }
+.catalog .catalog-more { margin: 2.75rem 0 .5rem; font: 600 1.35rem/1.3 var(--type-display); }
+.catalog-tries { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 0 2rem; }
+.catalog-tries a { display: flex; align-items: center; min-height: 44px; padding: .35rem 0; line-height: 1.4; }
 
 .catalog-find label { display: block; margin-bottom: .4rem; font-weight: 600; }
 .catalog-find input { width: min(100%, 30rem); min-height: 48px; padding: 0 1rem; border: 1px solid var(--text-muted); border-radius: 6px; background: var(--surface-1); color: var(--text-strong); font: inherit; }

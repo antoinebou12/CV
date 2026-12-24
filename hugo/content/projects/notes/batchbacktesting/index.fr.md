@@ -1,7 +1,7 @@
 ---
 title: "BatchBacktesting : une règle de trading, des centaines de titres"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Du code Python d’AlgoÉTS qui rejoue une règle de trading sur de nombreux titres et cryptomonnaies et réunit les résultats dans un tableau."
 translationKey: repository-note-batchbacktesting
 repository_note: "BatchBacktesting"
@@ -73,6 +73,12 @@ except Exception as e:
 
 Une stratégie est une petite classe pour la bibliothèque [backtesting.py](https://kernc.github.io/backtesting.py/) : `init` prépare les indicateurs une fois, `next` est appelée chaque jour. Celle par défaut compare deux moyennes mobiles exponentielles. Une moyenne exponentielle donne à la dernière clôture un poids de 2 / (n + 1) : environ 0,095 pour 20 jours et 0,025 pour 80. La courte réagit donc environ quatre fois plus vite.
 
+Essayez-la sur des prix tirés au hasard. Appuyez sur « Prendre la meilleure paire », puis sur « Nouveaux prix », et regardez si les moyennes gagnantes continuent de gagner.
+
+{{< try "crossing" >}}
+
+Des prix aléatoires ne cachent aucun motif : aucune paire n’est vraiment meilleure qu’une autre. Pourtant, il y en a toujours une qui arrive première. Sur 3 000 tirages de cette démo, la meilleure paire a gagné 40 % en moyenne sur les prix qui l’avaient choisie. Gardée pour les prix suivants, la même paire a perdu 2 %. C’est le surajustement : les réglages décrivent le passé sur lequel on les a choisis. La classe a une fonction `optimize_func` qui garde les périodes donnant le plus gros montant final, exactement cette recherche, sans seconde période pour vérifier la réponse.
+
 {{< walk lang="python" file="src/strategies.py" url="https://github.com/AlgoETS/BatchBacktesting/blob/6aae4af0733c248ae4c4dec1b25affa942f8037d/src/strategies.py#L25-L44" >}}
 class EMA(Strategy):
     n1 = 20
@@ -95,7 +101,7 @@ class EMA(Strategy):
             self.position.close()
             self.sell(sl=1.10 * price, tp=0.75 * price)
 ===
-2-4 | Trois périodes. La moyenne à 150 jours est calculée et jamais utilisée.
+2-4 | Trois périodes. Aucune décision n’utilise la moyenne à 150 jours, mais elle a quand même un effet, expliqué plus bas.
 6-10 | `self.I` inscrit un indicateur pour que la bibliothèque le dévoile un jour à la fois. Sans cela, une règle pourrait regarder l’avenir.
 13-16 | La moyenne courte passe au-dessus de la longue : on ferme ce qui est ouvert et on achète.
 18-20 | Le croisement inverse vend à découvert, avec le seuil au-dessus et l’objectif au-dessous.
@@ -103,6 +109,10 @@ class EMA(Strategy):
 {{< /walk >}}
 
 {{< diagram "bar" "Seuil et objectif sont fixés à l’entrée. Un nouveau croisement ferme la transaction avant qu’ils soient atteints." >}}
+
+### La moyenne que personne ne lit
+
+La bibliothèque attend que chaque indicateur inscrit ait une valeur avant d’appeler `next`. La moyenne à 150 jours n’en a pas pendant ses 149 premiers jours : la règle reste donc immobile elle aussi, alors qu’il ne lui en faut que 80. Les résultats publiés le montrent. Parmi les 493 titres dont le fichier commence le 4 avril 2018 et qui ont des transactions, aucune première transaction ne s’ouvre avant la barre 151. Supprimer cette ligne inutilisée changerait les résultats.
 
 Le fichier contient 23 stratégies sur le même patron, avec des indicateurs de [pandas-ta](https://pypi.org/project/pandas-ta/) : RSI, MACD, bandes de Bollinger, ADX, OBV et d’autres.
 
@@ -115,6 +125,14 @@ Lire le code apprend plus que les fichiers de résultats.
 - `BollingerBands` n’utilise que la bande basse.
 
 ## Comparer les résultats
+
+Voici une ligne, celle d’Apple avec la règle EMA, d’avril 2018 à avril 2023 :
+
+| Rendement | Acheter et conserver | Transactions | Gagnantes | Pire recul depuis un sommet |
+| ---: | ---: | ---: | ---: | ---: |
+| +37,8 % | +287,3 % | 16 | 31,25 % | −30,5 % |
+
+Sa première transaction suit la règle à la lettre. Le 13 novembre 2018, elle vend à découvert 2 091 actions à 47,81 $, frais compris. Le 3 janvier 2019, le prix atteint l’objectif de 36,00 $, un quart plus bas, et la transaction rapporte 24 709 $ sur 100 000. Cinq transactions sur 16 ont gagné, juste au-dessus des 29 % nécessaires dans l’exemple du début, et la règle finit quand même loin derrière un investisseur qui n’aurait rien fait.
 
 Le dossier `output` contient les fichiers CSV et des milliers de graphiques HTML issus d’exécutions passées ; l’un d’eux est publié, le [graphique de la règle EMA sur AAPL](https://algoets.github.io/BatchBacktesting/output/charts/EMA/AAPL-2018-04-04-2023-04-03.html). Chaque ligne donne le rendement, le repli maximal, le nombre de transactions et le rendement **acheter et conserver** : ce qu’aurait donné le simple fait de garder le titre. Regardez cette colonne en premier. Une règle qui gagne pendant que le titre gagne bien davantage n’a pas aidé.
 

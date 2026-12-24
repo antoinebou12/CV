@@ -1,7 +1,7 @@
 ---
 title: "ComfyUI-UML : dessiner des diagrammes dans ComfyUI"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Des nœuds ComfyUI qui changent du Mermaid, du PlantUML et d'autres textes en images dans un flux, avec un modèle de langage optionnel pour les écrire."
 translationKey: repository-note-comfyui-uml
 repository_note: "ComfyUI-UML"
@@ -16,6 +16,8 @@ aliases:
 ComfyUI construit des chaînes de traitement d'images en reliant des boîtes : l'une charge un modèle, une autre écrit une invite, une autre montre l'image. Aucune boîte ne dessinait un diagramme à partir de texte.
 
 Ces cinq nœuds en ajoutent une. Vous tapez `graph LR; A --> B`, ou vous le demandez à un modèle de langage, et le diagramme sort comme une image ComfyUI ordinaire que les autres nœuds peuvent utiliser. Il enregistre aussi le fichier et donne un lien.
+
+![Un graphe ComfyUI : un nœud UML Render qui contient du Mermaid, relié à un nœud Diagram Viewer qui montre le diagramme de séquence terminé](images/workflow.webp "La source à gauche, l'image qu'elle donne à droite. Changez le texte, relancez le graphe, et l'image suit.")
 
 {{< usecases >}}
 
@@ -85,6 +87,22 @@ return raw
 13-16 | Toujours rien : on prend le premier bloc balisé, quelle que soit son étiquette.
 18 | Aucune balise : le texte est déjà la source.
 {{< /walk >}}
+
+Prenons une réponse inventée avec deux blocs, envoyée à un nœud réglé sur `mermaid` :
+
+````text
+Sure! Here is the code, then the diagram.
+```python
+login(user)
+```
+```mermaid
+sequenceDiagram
+  User->>App: Signs in
+```
+Let me know if you want more detail.
+````
+
+La première règle trouve le bloc `mermaid` et ne renvoie que `sequenceDiagram` et la ligne qui le suit. Une règle plus simple, « prendre le premier bloc », aurait envoyé du Python au service de dessin. C'est pourquoi l'étiquette passe avant la position. Le flux d'exemple pour Ollama demande bien au modèle de répondre sans balises ni explication. La fonction est là pour les fois où il n'écoute pas.
 
 ## Installer et lancer
 

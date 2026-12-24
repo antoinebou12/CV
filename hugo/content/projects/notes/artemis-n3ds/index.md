@@ -1,7 +1,7 @@
 ---
 title: "Artemis-N3DS: stream PC games to a Nintendo 3DS"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A game streaming client for the Nintendo 3DS family: video on the top screen, touch controls, settings and performance figures on the bottom one."
 translationKey: repository-note-artemis-n3ds
 repository_note: "Artemis-N3DS"
@@ -85,7 +85,14 @@ case PresentationMode::Magnify: {
 20-23 | The four edges of the window, ready for the graphics chip.
 {{< /walk >}}
 
-For example, a 16:9 stream on the 5:3 top screen loses about 3 percent on each side in Fill mode.
+Put numbers in and the choice becomes concrete. The top screen is 400 by 240 pixels, a 5:3 shape. A PC usually sends 16:9, which is a little wider:
+
+| View | What you get on the top screen |
+| --- | --- |
+| Fit | The whole picture, 400 by 225, with two bands of 7 or 8 pixels |
+| Fill | No bands, but about 3 percent of the picture is cut on each side |
+| Stretch | Everything, with no bands, and people look about 7 percent taller |
+| Magnify at zoom 2 | A quarter of the picture, large enough to read small text, and you drag to move around |
 
 ## One frame can be several messages
 

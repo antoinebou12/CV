@@ -1,0 +1,15 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="markov" hidden>
+  <p class="demo-ask">{{ if $fr }}Partie de 100, où peut finir une action après une année au hasard ?{{ else }}A share starts at 100. Where can a random year take it?{{ end }}</p>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="a">{{ if $fr }}Trajectoire du milieu{{ else }}Middle path{{ end }}</li><li class="b">{{ if $fr }}Neuf sur dix restent entre ces lignes{{ else }}Nine in ten stay between these lines{{ end }}</li><li class="c">{{ if $fr }}60 des 400 trajectoires, et leurs arrivées à droite{{ else }}60 of the 400 paths, with where all 400 end on the right{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Volatilité quotidienne :{{ else }}Daily volatility:{{ end }} <span class="val" data-vout></span><input type="range" data-in="vol" min="0.2" max="3" step="0.1" value="2"></label>
+    <label>{{ if $fr }}Mouvement moyen par jour :{{ else }}Average move per day:{{ end }} <span class="val" data-mout></span><input type="range" data-in="mean" min="-0.1" max="0.2" step="0.01" value="0.1"></label>
+    <label>{{ if $fr }}Jours simulés :{{ else }}Days simulated:{{ end }} <span class="val" data-dout></span><input type="range" data-in="days" min="20" max="364" step="1" value="250"></label>
+    <label class="demo-check"><input type="checkbox" data-in="twice" checked> {{ if $fr }}Retirer la correction une deuxième fois, comme le carnet{{ else }}Take the correction off a second time, like the notebook{{ end }}</label>
+    <p class="demo-row"><button type="button" class="demo-go" data-again>{{ if $fr }}Relancer les dés{{ else }}Roll the dice again{{ end }}</button></p>
+  </div>
+  <p class="demo-note">{{ if $fr }}Prix entièrement simulés, sans lien avec une vraie action. Sur l’échelle, une même hauteur multiplie toujours le prix par le même nombre.{{ else }}Every price here is simulated and belongs to no real share. On the scale, equal heights always multiply the price by the same number.{{ end }}</p>
+</div>

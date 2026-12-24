@@ -1,0 +1,18 @@
+/* Shared by the small demos (assets/labs/kit.js). */
+.demo.mini { padding-block: 1.25rem; border-block: 1px solid var(--surface-border); }
+.demo .demo-ask { max-width: 60ch; font: 600 1.35rem/1.3 var(--type-display); }
+.demo-plot .line { fill: none; stroke: var(--lab-c); stroke-width: 2.25; stroke-linejoin: round; }
+.demo-plot .line.a { stroke: var(--lab-a); }
+.demo-plot .line.b { stroke: var(--lab-b); stroke-width: 3; }
+.demo-plot .fa { fill: var(--lab-a); }
+.demo-plot .fb { fill: var(--lab-b); }
+.demo-plot .fc { fill: var(--lab-c); }
+.demo .demo-key { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: .75rem 0 0 !important; padding: 0 !important; list-style: none !important; }
+.demo .demo-key li { margin: 0; padding: 0; }
+.demo .demo-key li::before { content: ""; display: inline-block; width: 1.4rem; height: 4px; margin-right: .5rem; border-radius: 2px; background: var(--lab-c); vertical-align: .22em; }
+.demo .demo-key .a::before { background: var(--lab-a); }
+.demo .demo-key .b::before { background: var(--lab-b); }
+.demo .demo-note { margin-top: 1rem !important; color: var(--text-muted); font-size: .9375rem; }
+.try-at { scroll-margin-top: 6rem; }
+.demo .val { font-variant-numeric: tabular-nums; }
+.demo-controls :is(input[type="text"], input[type="number"], textarea) { display: block; width: 100%; min-height: 44px; margin: 0; padding: .5rem .75rem; border: 1px solid var(--text-muted); border-radius: 6px; background: var(--surface-1); color: inherit; font: inherit; }
