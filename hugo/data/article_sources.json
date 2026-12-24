@@ -857,6 +857,164 @@
       "publisher": "github.com"
     }
   ],
+  "posts/home-wifi-audit-with-claude/index.fr.md": [
+    {
+      "title": "Le guide de TP-Link",
+      "url": "https://www.tp-link.com/us/support/faq/1446/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "www.tp-link.com"
+    },
+    {
+      "title": "Selon l’échelle de NetSpot",
+      "url": "https://www.netspotapp.com/help/what-is-the-signal-to-noise/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "www.netspotapp.com"
+    },
+    {
+      "title": "Diagnostics sans fil",
+      "url": "https://support.apple.com/guide/mac-help/use-wireless-diagnostics-mchlf4de377f/mac",
+      "author": "",
+      "type": "Web page",
+      "publisher": "support.apple.com"
+    },
+    {
+      "title": "Nmap",
+      "url": "https://nmap.org/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "nmap.org"
+    },
+    {
+      "title": "NetSpot",
+      "url": "https://www.netspotapp.com/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "www.netspotapp.com"
+    },
+    {
+      "title": "une page avec tous les événements Wi-Fi des trois derniers jours",
+      "url": "https://support.microsoft.com/fr-ca/help/4000462",
+      "author": "",
+      "type": "Web page",
+      "publisher": "support.microsoft.com"
+    },
+    {
+      "title": "Claude Code",
+      "url": "https://code.claude.com/docs",
+      "author": "",
+      "type": "Web page",
+      "publisher": "code.claude.com"
+    },
+    {
+      "title": "Le guide d’OpenWrt",
+      "url": "https://openwrt.org/docs/guide-user/network/traffic-shaping/sqm",
+      "author": "",
+      "type": "Web page",
+      "publisher": "openwrt.org"
+    },
+    {
+      "title": "TP-Link suggère de le désactiver",
+      "url": "https://www.tp-link.com/us/support/faq/4420/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "www.tp-link.com"
+    },
+    {
+      "title": "Apple le recommande aussi",
+      "url": "https://support.apple.com/fr-ca/102766",
+      "author": "",
+      "type": "Web page",
+      "publisher": "support.apple.com"
+    },
+    {
+      "title": "Le mien en a deux",
+      "url": "https://www.tp-link.com/us/home-networking/deco/deco-x10/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "www.tp-link.com"
+    }
+  ],
+  "posts/home-wifi-audit-with-claude/index.md": [
+    {
+      "title": "TP-Link's placement guide",
+      "url": "https://www.tp-link.com/us/support/faq/1446/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "www.tp-link.com"
+    },
+    {
+      "title": "NetSpot's scale",
+      "url": "https://www.netspotapp.com/help/what-is-the-signal-to-noise/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "www.netspotapp.com"
+    },
+    {
+      "title": "Wireless Diagnostics",
+      "url": "https://support.apple.com/guide/mac-help/use-wireless-diagnostics-mchlf4de377f/mac",
+      "author": "",
+      "type": "Web page",
+      "publisher": "support.apple.com"
+    },
+    {
+      "title": "Nmap",
+      "url": "https://nmap.org/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "nmap.org"
+    },
+    {
+      "title": "NetSpot",
+      "url": "https://www.netspotapp.com/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "www.netspotapp.com"
+    },
+    {
+      "title": "a page with every Wi-Fi event of the last three days",
+      "url": "https://support.microsoft.com/en-us/help/4000462",
+      "author": "",
+      "type": "Web page",
+      "publisher": "support.microsoft.com"
+    },
+    {
+      "title": "Claude Code",
+      "url": "https://code.claude.com/docs",
+      "author": "",
+      "type": "Web page",
+      "publisher": "code.claude.com"
+    },
+    {
+      "title": "OpenWrt's guide",
+      "url": "https://openwrt.org/docs/guide-user/network/traffic-shaping/sqm",
+      "author": "",
+      "type": "Web page",
+      "publisher": "openwrt.org"
+    },
+    {
+      "title": "TP-Link suggests turning it off",
+      "url": "https://www.tp-link.com/us/support/faq/4420/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "www.tp-link.com"
+    },
+    {
+      "title": "Apple also recommends",
+      "url": "https://support.apple.com/en-us/102766",
+      "author": "",
+      "type": "Web page",
+      "publisher": "support.apple.com"
+    },
+    {
+      "title": "Mine has two",
+      "url": "https://www.tp-link.com/us/home-networking/deco/deco-x10/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "www.tp-link.com"
+    }
+  ],
   "posts/infrastructure-as-code-guide/index.fr.md": [
     {
       "title": "Docker",

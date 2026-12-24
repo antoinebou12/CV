@@ -1,0 +1,3 @@
+[data-lab="wifidrops"] .col { fill: var(--lab-c); }
+[data-lab="wifidrops"] .night { fill: var(--lab-a); }
+[data-lab="wifidrops"] .guess { fill: var(--lab-b); }
