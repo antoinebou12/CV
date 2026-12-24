@@ -1,0 +1,11 @@
+cloud "Your provider" as isp
+node "Modem\nbrings the line in" as modem
+node "Router\nshares the connection" as router
+node "Access point\nmakes the Wi-Fi" as ap
+component "Phone, laptop, TV" as wifi
+component "Computer on a cable" as wired
+isp --> modem
+modem --> router
+router --> ap
+router --> wired : cable
+ap --> wifi : Wi-Fi

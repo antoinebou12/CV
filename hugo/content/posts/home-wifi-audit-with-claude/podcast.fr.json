@@ -1,0 +1,67 @@
+{
+  "title": "Quel boîtier s’est tu ?",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Le Wi-Fi coupe. Les téléphones, la télé, tout en même temps. Tu fais quoi en premier ?"
+    },
+    {
+      "speaker": "B",
+      "text": "Je débranche, je rebranche, puis je magasine un nouveau routeur."
+    },
+    {
+      "speaker": "A",
+      "text": "Antoine a essayé autre chose. Il a passé une journée à mesurer son réseau, avec Claude Code qui lançait les tests sur son PC. Et il en a fait un guide."
+    },
+    {
+      "speaker": "B",
+      "text": "Ça commence par quoi ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Par trois mots qu'on mélange tout le temps. Le modem amène la ligne du fournisseur dans la maison. Le routeur la partage entre les appareils. Le point d'accès en fait du Wi-Fi. Et souvent, deux ou trois de ces rôles sont dans le même boîtier."
+    },
+    {
+      "speaker": "B",
+      "text": "Et un réseau maillé, c'est juste plus de points d'accès ?"
+    },
+    {
+      "speaker": "A",
+      "text": "C'est ça, avec un seul nom de réseau. Le truc, c'est l'emplacement du deuxième boîtier. Il répète ce qu'il entend. On le met donc à peu près à mi-chemin de la mauvaise pièce, pas dedans."
+    },
+    {
+      "speaker": "B",
+      "text": "D'accord, mais comment on sait quel boîtier cause le problème ?"
+    },
+    {
+      "speaker": "A",
+      "text": "On demande à chacun s'il est encore là. Le routeur, le deuxième boîtier, le modem, internet, toutes les quelques secondes. Quand ça coupe, le premier qui se tait devient le suspect. Il y a un petit script pour ça dans le guide."
+    },
+    {
+      "speaker": "B",
+      "text": "Et Claude, là-dedans ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Il fait la partie qui demande de la patience. Il a lu presque quatre mois de journaux de Windows et refait les tests de vitesse. Le guide contient une consigne à copier. Elle dit de regarder d'abord, de changer une seule chose à la fois, et de ne jamais demander les mots de passe."
+    },
+    {
+      "speaker": "B",
+      "text": "Est-ce que ça a donné quelque chose ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Oui, une limite de téléversement réglée à vingt, sur un forfait qui en donne cinquante. Une fois la limite enlevée, ses téléversements sont devenus presque trois fois plus rapides."
+    },
+    {
+      "speaker": "B",
+      "text": "Donc, avant de sortir la carte de crédit..."
+    },
+    {
+      "speaker": "A",
+      "text": "On mesure. Des fois, la solution, c'est un réglage, un câble, ou un boîtier qu'on change de place. L'article complet a la consigne, les schémas, et un petit outil où on coche ce qui répond encore."
+    }
+  ],
+  "audio_hash": "4db4b859d2bc5320",
+  "duration_seconds": 129
+}

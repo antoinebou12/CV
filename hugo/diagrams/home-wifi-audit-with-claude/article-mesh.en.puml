@@ -1,0 +1,6 @@
+node "Main box\nnext to the modem" as main
+node "Second box\nabout halfway" as second
+component "Your phone\nin the bad room" as phone
+main --> second : strong link,\nor a cable
+second --> phone : good signal
+main ..> phone : too far

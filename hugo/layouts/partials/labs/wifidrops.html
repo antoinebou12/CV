@@ -1,0 +1,11 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="wifidrops" hidden>
+  <p class="demo-ask">{{ if $fr }}Coupures du Wi-Fi selon l’heure{{ else }}Wi-Fi drops by hour{{ end }}</p>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="a">{{ if $fr }}Redémarrage de 3 h{{ else }}3 AM restart{{ end }}</li><li class="b">{{ if $fr }}Mon hypothèse : 4 h et 11 h, matin et soir{{ else }}My guess: 4 and 11, morning and evening{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label class="demo-check"><input type="checkbox" data-in="hide"> {{ if $fr }}Retirer les coupures de 3 h{{ else }}Leave out the 3 AM drops{{ end }}</label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Du 2 septembre au 23 décembre 2026. Une coupure ne compte que si le PC était allumé, alors les heures calmes l’étaient peut-être moins qu’elles n’en ont l’air.{{ else }}September 2 to December 23, 2026. A drop only counts if the PC was on, so quiet hours may look quieter than they were.{{ end }}</p>
+</div>

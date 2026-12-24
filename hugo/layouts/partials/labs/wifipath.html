@@ -1,0 +1,13 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="wifipath" hidden>
+  <p class="demo-ask">{{ if $fr }}Qu’est-ce qui répond encore ?{{ else }}What still answers?{{ end }}</p>
+  <div class="demo-plot" data-plot></div>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label class="demo-check"><input type="checkbox" data-in="main"> {{ if $fr }}Boîtier principal{{ else }}Main box{{ end }}</label>
+    <label class="demo-check"><input type="checkbox" data-in="second"> {{ if $fr }}Deuxième boîtier{{ else }}Second box{{ end }}</label>
+    <label class="demo-check"><input type="checkbox" data-in="modem"> Modem</label>
+    <label class="demo-check"><input type="checkbox" data-in="net"> Internet</label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Au départ, tout est muet, comme quand mon boîtier principal plante. L’ordinateur est relié au boîtier principal.{{ else }}It starts with everything silent, as when my main box crashes. The computer is connected to the main box.{{ end }}</p>
+</div>
