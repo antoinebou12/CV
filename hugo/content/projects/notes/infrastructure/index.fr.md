@@ -1,5 +1,5 @@
 ---
-title: "Infrastructure du site : un serveur décrit dans des fichiers"
+title: "Infrastructure du site, décrite dans des fichiers"
 linkTitle: "Infrastructure du site"
 date: 2026-12-24T12:30:00-05:00
 lastmod: 2026-12-24

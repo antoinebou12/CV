@@ -1,5 +1,5 @@
 ---
-title: "Comment fonctionne l’infrastructure de mon site, et comment l’essayer"
+title: "Comment fonctionne l’infrastructure de mon site"
 date: 2026-12-24T12:30:00-05:00
 lastmod: 2026-12-24T12:30:00-05:00
 description: "Le trajet d’une visite, les trois outils qui créent le serveur, ce que GitHub automatise, et une petite version à lancer chez vous."

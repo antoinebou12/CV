@@ -8,6 +8,8 @@
 
 Chaque entrée renvoie à la page HTML et à sa vue Markdown (`index.md` ajouté à l’URL).
 
+- [Infrastructure du site, décrite dans des fichiers](https://antoineboucher.info/CV/blog/fr/projects/notes/infrastructure/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/infrastructure/index.md) · 2026-12-24
+  Des fichiers Terraform, Ansible et Caddy qui créent, configurent et testent le serveur devant mes sites, avec une seule commande.
 - [Visionneuse de surfaces : la 3D dans le navigateur](https://antoineboucher.info/CV/blog/fr/projects/notes/surface-viewer/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/surface-viewer/index.md) · 2026-12-24
   Un espace de travail web de 2025 pour créer des terrains, les colorer selon la hauteur et inspecter des modèles 3D.
 - [Temps libre en commun : comparer deux horaires](https://antoineboucher.info/CV/blog/fr/projects/notes/shared-free-time/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/shared-free-time/index.md) · 2026-12-24

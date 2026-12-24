@@ -1,5 +1,5 @@
 ---
-title: "How my website's infrastructure works, and how to try it yourself"
+title: "How my website's infrastructure works"
 date: 2026-12-24T12:30:00-05:00
 lastmod: 2026-12-24T12:30:00-05:00
 description: "The path of a visit, the three tools that build the server, what GitHub automates, and a small version to run on your own computer."

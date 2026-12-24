@@ -8,6 +8,8 @@
 
 Each entry links the HTML page and its Markdown view (append `index.md` to the URL).
 
+- [How my website's infrastructure works](https://antoineboucher.info/CV/blog/posts/infrastructure-as-code-guide/) — [Markdown](https://antoineboucher.info/CV/blog/posts/infrastructure-as-code-guide/index.md) · 2026-12-24
+  The path of a visit, the three tools that build the server, what GitHub automates, and a small version to run on your own computer.
 - [Six shaders, and the bugs that made two of them](https://antoineboucher.info/CV/blog/posts/shadertoy-six-shaders/) — [Markdown](https://antoineboucher.info/CV/blog/posts/shadertoy-six-shaders/index.md) · 2026-11-06
   In 2024 I published six shaders on Shadertoy. Reading them again two years later, I found a spiral with no spiral in it and sun rays born from a unit mistake. Play them and edit them here.
 - [What a Canadian salary guide says once its tables are read right](https://antoineboucher.info/CV/blog/posts/salary-guide-2023-results/) — [Markdown](https://antoineboucher.info/CV/blog/posts/salary-guide-2023-results/index.md) · 2026-11-05

@@ -67,6 +67,8 @@ A DNS record is the line in the internet's phone book that ties a name to a serv
 
 Splitting the work between two tools raises a question that is easy to skip: when both can edit the same DNS record, which one owns it? If neither knows about the other, each deployment can undo the previous one. In my setup Terraform publishes a flag saying that it manages the main records, and Ansible reads it and leaves them alone. It is a tiny piece of code, and it settles the question: every record has one owner, written down.
 
+For the whole system explained from the beginning, with a small version to run at home, see [how my website's infrastructure works](https://antoineboucher.info/CV/blog/posts/infrastructure-as-code-guide/).
+
 I also gave up the nightly pipeline. A command downloads the logs when I am curious, and a Python script turns them into a PDF report with status codes, response times and traffic by hour. For a personal server, that is enough.
 
 ## Checking the file after it was live
