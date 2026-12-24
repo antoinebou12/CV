@@ -10,6 +10,8 @@ Each entry links the HTML page and its Markdown view (append `index.md` to the U
 
 - [How I copied my GTA 6 saves from Xbox to my PC](https://antoineboucher.info/CV/blog/posts/xbox-gta-6-saves-to-pc/) — [Markdown](https://antoineboucher.info/CV/blog/posts/xbox-gta-6-saves-to-pc/index.md) · 2026-12-24
   A read-only copy of my GTA 6 saves, from the Xbox cloud to my PC, with no USB stick or console hacking, and how I checked that nothing changed.
+- [The night my LG TV erased its own home screen](https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/) — [Markdown](https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/index.md) · 2026-12-24
+  A rooted LG TV deleted my custom launcher overnight. How I found the timer behind it, made the setup survive a reboot, and tuned a Chromecast too.
 - [How my website's infrastructure works](https://antoineboucher.info/CV/blog/posts/infrastructure-as-code-guide/) — [Markdown](https://antoineboucher.info/CV/blog/posts/infrastructure-as-code-guide/index.md) · 2026-12-24
   The path of a visit, the three tools that build the server, what GitHub automates, and a small version to run on your own computer.
 - [Six shaders, and the bugs that made two of them](https://antoineboucher.info/CV/blog/posts/shadertoy-six-shaders/) — [Markdown](https://antoineboucher.info/CV/blog/posts/shadertoy-six-shaders/index.md) · 2026-11-06

@@ -1,0 +1,7 @@
+component "Developer Mode timer" as timer
+rectangle "/media/developer" as folder {
+  component "Homebrew Channel\nrestores root at startup" as hbc
+  component "My launcher" as launcher
+}
+timer --> folder : expires,\nfolder deleted
+hbc -[hidden]down- launcher
