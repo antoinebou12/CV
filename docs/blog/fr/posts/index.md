@@ -8,6 +8,8 @@
 
 Chaque entrée renvoie à la page HTML et à sa vue Markdown (`index.md` ajouté à l’URL).
 
+- [Comment j’ai copié mes sauvegardes de GTA 6 de la Xbox à mon PC](https://antoineboucher.info/CV/blog/fr/posts/xbox-gta-6-saves-to-pc/) — [Markdown](https://antoineboucher.info/CV/blog/fr/posts/xbox-gta-6-saves-to-pc/index.md) · 2026-12-24
+  Une copie en lecture seule de mes sauvegardes de GTA 6, du nuage Xbox à mon PC, sans clé USB ni console modifiée, et comment je l’ai vérifiée.
 - [Six shaders, et les bogues qui en ont fait deux](https://antoineboucher.info/CV/blog/fr/posts/shadertoy-six-shaders/) — [Markdown](https://antoineboucher.info/CV/blog/fr/posts/shadertoy-six-shaders/index.md) · 2026-11-06
   En 2024, j'ai publié six shaders sur Shadertoy. En les relisant deux ans plus tard, j'ai trouvé une spirale sans spirale et des rayons de soleil nés d'une erreur d'unité. Jouez avec eux et modifiez-les ici.
 - [Ce que dit un guide salarial canadien quand on lit bien ses tableaux](https://antoineboucher.info/CV/blog/fr/posts/salary-guide-2023-results/) — [Markdown](https://antoineboucher.info/CV/blog/fr/posts/salary-guide-2023-results/index.md) · 2026-11-05

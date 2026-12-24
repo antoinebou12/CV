@@ -1,0 +1,72 @@
+{
+  "title": "Sortir ses sauvegardes de GTA 6 du nuage Xbox",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Vous êtes rendu à soixante-quatorze pour cent de Grand Theft Auto 6, sur une Xbox. Vous aimeriez avoir une copie de cette partie sur votre PC. Et surtout, vous ne voulez rien briser."
+    },
+    {
+      "speaker": "B",
+      "text": "Moi, je sortirais une clé USB. Ou alors je tomberais sur un tutoriel louche pour modifier la console."
+    },
+    {
+      "speaker": "A",
+      "text": "Ni l'un ni l'autre. La Xbox envoie déjà vos sauvegardes dans le nuage de Microsoft, pour que vous puissiez continuer sur une autre console. Antoine a simplement demandé cette copie-là."
+    },
+    {
+      "speaker": "B",
+      "text": "Demandé à qui ? Je n'ai jamais vu de bouton pour ça."
+    },
+    {
+      "speaker": "A",
+      "text": "Il est passé par Save Garage, un outil gratuit à code ouvert, et il a confié le travail à Claude Code. Le script s'exécute dans l'application Xbox du PC. Antoine y était déjà connecté, alors c'est l'application qui signe chaque requête. Aucun mot de passe à donner."
+    },
+    {
+      "speaker": "B",
+      "text": "C'est comme demander à un client de l'hôtel d'ouvrir la porte, au lieu de lui emprunter sa clé."
+    },
+    {
+      "speaker": "A",
+      "text": "Voilà. Le nuage répond avec sa liste : quatre sauvegardes de l'histoire, les réglages et le profil de joueur. Douze fichiers, environ deux mégaoctets et demi."
+    },
+    {
+      "speaker": "B",
+      "text": "Sauf que cet outil sait aussi renvoyer des sauvegardes vers la Xbox. C'est ce sens-là qui m'inquiéterait."
+    },
+    {
+      "speaker": "A",
+      "text": "Lui aussi. Ils ont donc pris une copie à part du code et changé une seule ligne. Celle d'origine accepte de lire, d'écrire et de supprimer. La nouvelle accepte de lire, et tout le reste s'arrête sur une erreur."
+    },
+    {
+      "speaker": "B",
+      "text": "Donc on ne promet pas de ne rien écrire. On ne peut pas, tout simplement."
+    },
+    {
+      "speaker": "A",
+      "text": "Et une deuxième vérification fait le même travail, au cas où. Ensuite, on compte : vingt-huit requêtes, vingt-huit lectures."
+    },
+    {
+      "speaker": "B",
+      "text": "Et du côté du nuage, comment savoir que rien n'a bougé ?"
+    },
+    {
+      "speaker": "A",
+      "text": "On redemande la liste. Microsoft met une marque de version sur chaque fichier, et elle change dès que quelqu'un y écrit. Mêmes marques, mêmes tailles, mêmes dates. Et les copies sur le PC sont identiques au téléchargement, octet par octet."
+    },
+    {
+      "speaker": "B",
+      "text": "Est-ce que je peux le faire sans toucher au code ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Oui, Save Garage a son propre bouton de téléchargement, sous Windows. On télécharge, on enregistre une copie, et on s'arrête là, avant le bouton qui renvoie tout vers la Xbox."
+    },
+    {
+      "speaker": "B",
+      "text": "C'est une bonne habitude à garder. Avant de copier quelque chose qui compte, on s'enlève le moyen de le modifier. L'article donne les étapes, et la fameuse ligne de code."
+    }
+  ],
+  "audio_hash": "66613360717d2c25",
+  "duration_seconds": 155,
+  "source_hash": "ee7283a896bcd626"
+}
