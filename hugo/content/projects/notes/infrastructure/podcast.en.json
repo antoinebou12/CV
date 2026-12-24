@@ -1,0 +1,64 @@
+{
+  "title": "One command, two paths",
+  "lines": [
+    {
+      "speaker": "B",
+      "text": "Antoine has a folder that can create a server. What's in it?"
+    },
+    {
+      "speaker": "A",
+      "text": "A description. Which machine to rent, which names lead to it, what to install, and which site answers to which name."
+    },
+    {
+      "speaker": "B",
+      "text": "And one command that reads all of it."
+    },
+    {
+      "speaker": "A",
+      "text": "One command, two paths. It knocks on the server's door. If somebody answers, it only updates what's different. If nobody does, it asks before spending money, then builds a new one."
+    },
+    {
+      "speaker": "B",
+      "text": "I like that it asks."
+    },
+    {
+      "speaker": "A",
+      "text": "There's another command that doesn't ask. It wipes the old server and starts from zero. He's careful with that one."
+    },
+    {
+      "speaker": "B",
+      "text": "What's running once it's built?"
+    },
+    {
+      "speaker": "A",
+      "text": "Caddy, which receives every visit and sends it to the right place. CrowdSec, which reads the logs and looks for attacks. And a visitor counter, if he wants one."
+    },
+    {
+      "speaker": "B",
+      "text": "Two tools can edit the site's names, right? Don't they fight?"
+    },
+    {
+      "speaker": "A",
+      "text": "They could. So Terraform leaves a little flag that says, these names are mine. Ansible sees it, checks they exist, and keeps its hands off."
+    },
+    {
+      "speaker": "B",
+      "text": "What doesn't work yet?"
+    },
+    {
+      "speaker": "A",
+      "text": "The page is honest about it. GitHub doesn't deploy it. The file of sites gets checked after it's already in use. And every deployment restarts Caddy, even when nothing changed."
+    },
+    {
+      "speaker": "B",
+      "text": "So there's a to-do list."
+    },
+    {
+      "speaker": "A",
+      "text": "There is, and you can try the better order in the small demo. Make a mistake in the file, check it first, and watch the sites stay online."
+    }
+  ],
+  "audio_hash": "80f920d63757b964",
+  "duration_seconds": 85,
+  "source_hash": "66bb2f24f6c81f20"
+}

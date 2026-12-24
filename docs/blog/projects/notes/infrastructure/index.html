@@ -1,0 +1,490 @@
+<!doctype html><html class="not-ready lg:text-base" style=--bg:#faf8f1;--page-bg:#faf8f1 lang=en dir=ltr><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no"><title>Website infrastructure: a server described in files - Antoine Boucher</title><meta name=theme-color><meta name=description content="Terraform, Ansible and Caddy files that create, configure and test the server in front of my sites, started with one command."><meta name=author content="Antoine Boucher"><link rel=preload as=font type=font/woff2 crossorigin href=/CV/blog/fonts/fraunces-latin.woff2><link rel=preload as=font type=font/woff2 crossorigin href=/CV/blog/fonts/open-sans-latin.woff2><link rel=preload as=style href=/CV/blog/main-notes-bundle.min.c481706712142c963d53a74e29fa7e25e4ba716955b59fcd33d8a9e8915824e8.css integrity="sha256-xIFwZxIULJY9U6dOKfp+JeS6cWlVtZ/NM9ip6JFYJOg="><link rel=stylesheet href=/CV/blog/main-notes-bundle.min.c481706712142c963d53a74e29fa7e25e4ba716955b59fcd33d8a9e8915824e8.css integrity="sha256-xIFwZxIULJY9U6dOKfp+JeS6cWlVtZ/NM9ip6JFYJOg="><link rel=stylesheet href=/CV/blog/repository-notes.min.141778834d8e61e4daf431d86abb69f26c1fd7386ca0b9477b67c76991b5ee14.css integrity="sha256-FBd4g02OYeTa9DHYartp8mwf1zhsoLlHe2fHaZG17hQ="><link rel=stylesheet href=/CV/blog/project-bundle.min.dba42954ad0b2d7d16094827bbece6abe33d643a5564d99e857f05cf4b17e5ef.css integrity="sha256-26QpVK0LLX0WCUgnu+zmq+M9ZDpVZNmehX8Fz0sX5e8="><link rel=stylesheet href=/CV/blog/desktop-layout.min.6054d56d930c78e7e8dbc5869f6de5e330dc0a0d9c92f30d75411c00b81f6512.css><script>(function(e){e.classList.add("js");function t(){e.classList.add("page-loaded")}document.readyState==="complete"?t():addEventListener("load",t,{once:!0}),document.addEventListener("DOMContentLoaded",function(){e.classList.add("page-parsed")},{once:!0})})(document.documentElement)</script><script defer src=/CV/blog/motion.min.df7a35296d9cb7305ad3980b6124d06d025a7b281cfd5197c3801477ad67d8dd.js integrity="sha256-33o1KW2ctzBa05gLYSTQbQJaeygc/VGXw4AUd61n2N0="></script><script defer src=/CV/blog/site-webmcp.min.028878ee259bc889c7e272c6e4ebfca1bf1e62746fcefc932d571b3cb5e9f0c7.js integrity="sha256-Aoh47iWbyInH4nLG5Ov8ob8eYnRvzvyTLVcbPLXp8Mc="></script><link rel=preload as=image href=/CV/blog/theme.svg><link rel=preload as=image href=/CV/blog/github.svg><link rel=preload as=image href=/CV/blog/linkedin.svg><link rel=preload as=image href=/CV/blog/rss.svg><script defer src=/CV/blog/highlight.min.js onload=hljs.initHighlightingOnLoad()></script><link rel=icon type=image/x-icon href=/CV/favicon.ico><link rel=apple-touch-icon href=/CV/favicon.ico><meta name=generator content="Hugo 0.160.1"><meta itemprop=name content="Website infrastructure: a server described in files"><meta itemprop=description content="Terraform, Ansible and Caddy files that create, configure and test the server in front of my sites, started with one command."><meta itemprop=datePublished content="2026-12-24T12:30:00-05:00"><meta itemprop=dateModified content="2026-12-24T00:00:00-05:00"><meta itemprop=wordCount content="1022"><meta itemprop=image content="https://antoineboucher.info/CV/images/og-card.jpg"><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://antoineboucher.info/CV/blog/","name":"Antoine Boucher","position":1},{"@type":"ListItem","item":"https://antoineboucher.info/CV/blog/projects/","name":"Projects","position":2},{"@type":"ListItem","item":"https://antoineboucher.info/CV/blog/projects/notes/infrastructure/","name":"Website infrastructure: a server described in files","position":3}]}</script><script type=application/ld+json>{"@context":"https://schema.org","@id":"https://antoineboucher.info/CV/blog/projects/notes/infrastructure/#article","@type":"Article","author":{"@id":"https://antoineboucher.info/CV/#person","@type":"Person","name":"Antoine Boucher","sameAs":["https://github.com/antoinebou12","https://www.linkedin.com/in/antoineboucher12"],"url":"https://antoineboucher.info/CV/"},"dateModified":"2026-12-24T00:00:00-05:00","datePublished":"2026-12-24T12:30:00-05:00","description":"Terraform, Ansible and Caddy files that create, configure and test the server in front of my sites, started with one command.","headline":"Website infrastructure: a server described in files","image":["https://antoineboucher.info/CV/blog/projects/notes/infrastructure/video.en.webp"],"inLanguage":"en","isAccessibleForFree":true,"mainEntityOfPage":{"@id":"https://antoineboucher.info/CV/blog/projects/notes/infrastructure/","@type":"WebPage"},"publisher":{"@id":"https://antoineboucher.info/CV/#person","@type":"Person","name":"Antoine Boucher","sameAs":["https://github.com/antoinebou12","https://www.linkedin.com/in/antoineboucher12"],"url":"https://antoineboucher.info/CV/"},"url":"https://antoineboucher.info/CV/blog/projects/notes/infrastructure/","video":{"@type":"VideoObject","contentUrl":"https://antoineboucher.info/CV/blog/projects/notes/infrastructure/video.en.mp4","description":"Terraform, Ansible and Caddy files that create, configure and test the server in front of my sites, started with one command.","duration":"PT0M40S","inLanguage":"en","name":"Website infrastructure: a server described in files","thumbnailUrl":"https://antoineboucher.info/CV/blog/projects/notes/infrastructure/video.en.webp","transcript":"A server you can throw away and get back with one command. A server set up by hand works until the day it dies, and then nobody remembers how it was made. This project describes the whole server in text files, so the real machine is only a copy. Terraform creates what should exist, one server and the names that lead to it. Ansible installs what is missing, and Caddy sends each visitor to the right site. Write one block, deploy, and the new site is online. Lost the server? The same files build another one. Ask for the plan and see what would change before paying. The files are the original. The server is just a copy.","uploadDate":"2026-12-24T00:00:00-05:00"},"wordCount":1022,"workTranslation":[{"@id":"https://antoineboucher.info/CV/blog/fr/projects/notes/infrastructure/#article","@type":"Article","inLanguage":"fr","url":"https://antoineboucher.info/CV/blog/fr/projects/notes/infrastructure/"}]}</script><meta property="og:url" content="https://antoineboucher.info/CV/blog/projects/notes/infrastructure/"><meta property="og:site_name" content="Antoine Boucher"><meta property="og:title" content="Website infrastructure: a server described in files"><meta property="og:description" content="Terraform, Ansible and Caddy files that create, configure and test the server in front of my sites, started with one command."><meta property="og:locale" content="en"><meta property="og:type" content="article"><meta property="article:section" content="projects"><meta property="article:published_time" content="2026-12-24T12:30:00-05:00"><meta property="article:modified_time" content="2026-12-24T00:00:00-05:00"><meta property="og:image" content="https://antoineboucher.info/CV/blog/projects/notes/infrastructure/video.en.webp"><meta name=twitter:card content="summary_large_image"><meta name=twitter:image content="https://antoineboucher.info/CV/blog/projects/notes/infrastructure/video.en.webp"><meta name=twitter:title content="Website infrastructure: a server described in files"><meta name=twitter:description content="Terraform, Ansible and Caddy files that create, configure and test the server in front of my sites, started with one command."><link rel=alternate type=text/markdown href=https://antoineboucher.info/CV/blog/projects/notes/infrastructure/index.md title="Antoine Boucher"><link rel=canonical href=https://antoineboucher.info/CV/blog/projects/notes/infrastructure/><link rel=alternate hreflang=en href=https://antoineboucher.info/CV/blog/projects/notes/infrastructure/><link rel=alternate hreflang=fr href=https://antoineboucher.info/CV/blog/fr/projects/notes/infrastructure/><link rel=alternate hreflang=x-default href=https://antoineboucher.info/CV/blog/projects/notes/infrastructure/></head><body class="blog-site bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"><div class=page-load aria-hidden=true><span></span></div><a class=site-skip-link href=#main-content>Skip to content</a><header class=site-header data-site-header><div class=site-bar><a class=site-brand href=https://antoineboucher.info/CV/blog/>Antoine Boucher</a><div id=site-nav-panel class=nav-wrapper><nav class=site-nav-main aria-label="Site sections"><a href=/CV/blog/posts/>Posts</a><a href=/CV/blog/projects/ aria-current=true>Projects</a><a href=/CV/blog/tags/conference/>Conference</a><a href=/CV/blog/recipes/>Recipes</a><a href=/CV/blog/search/>Search</a><a class=site-cv href=https://antoineboucher.info/CV/index-en.html>CV</a></nav><nav class=site-lang-switch aria-label=Language><span aria-current=true lang=en>EN</span><a href=https://antoineboucher.info/CV/blog/fr/projects/notes/infrastructure/ lang=fr hreflang=fr>FR</a></nav></div><div class=site-header-tools><button type=button class=btn-dark aria-pressed=false data-theme-switch aria-label="Dark theme"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"/></svg></button>
+<button type=button class=btn-menu aria-label="Open menu" aria-expanded=false aria-controls=site-nav-panel data-menu-open="Open menu" data-menu-close="Close menu"><span class=site-menu-bars aria-hidden=true><i></i><i></i></span></button></div></div><script>const htmlClass=document.documentElement.classList;setTimeout(()=>{htmlClass.remove("not-ready")},10);const btnMenu=document.querySelector(".btn-menu"),navPanel=document.getElementById("site-nav-panel");if(btnMenu){const s=btnMenu.dataset.menuOpen,o=btnMenu.dataset.menuClose,e=e=>{e?htmlClass.add("open"):htmlClass.remove("open"),btnMenu.setAttribute("aria-expanded",e?"true":"false"),btnMenu.setAttribute("aria-label",e?o:s),navPanel&&(navPanel.inert=!e&&!window.matchMedia("(min-width: 1024px)").matches),document.querySelector("main")?.toggleAttribute("inert",e),document.querySelector("footer")?.toggleAttribute("inert",e)};btnMenu.addEventListener("click",()=>{e(!htmlClass.contains("open"))}),document.addEventListener("keydown",t=>{if(t.key==="Escape"&&htmlClass.contains("open")&&(e(!1),btnMenu.focus()),t.key==="Tab"&&htmlClass.contains("open")){const e=[...document.querySelectorAll(".site-header a[href], .site-header button:not([disabled])")].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden"&&!e.closest("[inert]")),n=e[0],s=e[e.length-1];t.shiftKey&&document.activeElement===n?(t.preventDefault(),s?.focus()):!t.shiftKey&&document.activeElement===s&&(t.preventDefault(),n?.focus())}}),navPanel&&navPanel.addEventListener("click",t=>{if(t.target===navPanel){e(!1),btnMenu.focus();return}t.target.closest("a")&&e(!1)});const t=window.matchMedia("(min-width: 1024px)"),n=()=>{e(!1)};n(t),typeof t.addEventListener=="function"?t.addEventListener("change",n):typeof t.addListener=="function"&&t.addListener(n)}const metaTheme=document.querySelector('meta[name="theme-color"]'),lightBg="#faf8f1".replace(/"/g,""),themeSwitches=document.querySelectorAll("[data-theme-switch]"),setDark=e=>{metaTheme.setAttribute("content",e?"rgb(0 0 0 / 85%)":lightBg),htmlClass[e?"add":"remove"]("dark"),localStorage.setItem("dark",e),themeSwitches.forEach(t=>t.setAttribute("aria-pressed",String(e)))},darkScheme=window.matchMedia("(prefers-color-scheme: dark)");if(htmlClass.contains("dark"))setDark(!0);else{const e=localStorage.getItem("dark");setDark(e?e==="true":darkScheme.matches)}darkScheme.addEventListener("change",e=>{setDark(e.matches)}),themeSwitches.forEach(e=>{e.addEventListener("click",()=>{setDark(localStorage.getItem("dark")!=="true")})})</script></header><main id=main-content tabindex=-1 class="site-main prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) pt-14 pb-16"><article class="proj proj--docs" data-repo-shell><nav class=proj-back aria-label=Breadcrumb><a href=/CV/blog/projects/>All projects</a></nav><header class=proj-head><div class=proj-title><span class=proj-icon aria-hidden=true><svg viewBox="0 0 64 64"><path d="M12 30h40v11H12zm0 15h40v11H12z"/><path d="M44 35.5h3m-3 15h3m-29-15h12m-12 15h12"/><path class="a" d="M32 26V9"/><path class="a" d="M24.5 16 32 8.5l7.5 7.5"/></svg></span><h1 id=single-post-title>Website infrastructure</h1></div><p class=proj-lede>Terraform, Ansible and Caddy files that create, configure and test the server in front of my sites, started with one command.</p><p class=proj-actions></p><p class=proj-quiet>Private project: the code is not public. This page explains the idea and how it works.</p></header><figure class=proj-video><video controls playsinline preload=none width=1280 height=720 poster=/CV/blog/projects/notes/infrastructure/video.en.webp aria-label="Project video">
+<source src=/CV/blog/projects/notes/infrastructure/video.en.mp4 type=video/mp4><track kind=captions src=/CV/blog/projects/notes/infrastructure/video.en.vtt srclang=en label=English></video></figure><details class="podcast-player not-prose"><summary>Listen <span>1 min 25, synthetic voices</span></summary><p class=podcast-player__title>One command, two paths</p><audio class=podcast-player__audio controls preload=none src=/CV/blog/projects/notes/infrastructure/podcast.en.mp3><a href=/CV/blog/projects/notes/infrastructure/podcast.en.mp3>Download the audio</a></audio><div class=podcast-player__tools><button type=button class=podcast-player__speed data-podcast-speed aria-label="Playback speed" hidden>1×</button>
+<a class=podcast-player__download href=/CV/blog/projects/notes/infrastructure/podcast.en.mp3 download>Download MP3</a>
+<span class=podcast-player__meta>Script written with AI.</span></div><details class=podcast-player__transcript><summary>Transcript</summary><p><strong>Andrew:</strong> Antoine has a folder that can create a server. What's in it?</p><p><strong>Ava:</strong> A description. Which machine to rent, which names lead to it, what to install, and which site answers to which name.</p><p><strong>Andrew:</strong> And one command that reads all of it.</p><p><strong>Ava:</strong> One command, two paths. It knocks on the server's door. If somebody answers, it only updates what's different. If nobody does, it asks before spending money, then builds a new one.</p><p><strong>Andrew:</strong> I like that it asks.</p><p><strong>Ava:</strong> There's another command that doesn't ask. It wipes the old server and starts from zero. He's careful with that one.</p><p><strong>Andrew:</strong> What's running once it's built?</p><p><strong>Ava:</strong> Caddy, which receives every visit and sends it to the right place. CrowdSec, which reads the logs and looks for attacks. And a visitor counter, if he wants one.</p><p><strong>Andrew:</strong> Two tools can edit the site's names, right? Don't they fight?</p><p><strong>Ava:</strong> They could. So Terraform leaves a little flag that says, these names are mine. Ansible sees it, checks they exist, and keeps its hands off.</p><p><strong>Andrew:</strong> What doesn't work yet?</p><p><strong>Ava:</strong> The page is honest about it. GitHub doesn't deploy it. The file of sites gets checked after it's already in use. And every deployment restarts Caddy, even when nothing changed.</p><p><strong>Andrew:</strong> So there's a to-do list.</p><p><strong>Ava:</strong> There is, and you can try the better order in the small demo. Make a mistake in the file, check it first, and watch the sites stay online.</p></details></details><script defer src=/CV/blog/podcast-player.min.886e59367e54ba2feaa721707dc124c6b753cf425c516bb481f1b3ba0d3c3bc8.js integrity="sha256-iG5ZNn5Uui/qpyFwfcEkxrdTz0JcUWu0gfGzug08O8g="></script><nav class=proj-toc aria-label="On this page"><ul><li><a href=#why-i-built-it>Why I built it</a></li><li><a href=#what-i-use-it-for>What I use it for</a></li><li><a href=#what-runs-on-the-server>What runs on the server</a></li><li><a href=#one-command-two-paths>One command, two paths</a></li><li><a href=#the-commands>The commands</a></li><li><a href=#who-owns-what>Who owns what</a></li><li><a href=#the-permissions-it-needs>The permissions it needs</a></li><li><a href=#its-limits>Its limits</a></li><li><a href=#in-short>In short</a></li></ul></nav><div class=proj-prose><h2 id=why-i-built-it>Why I built it</h2><p>My first server was set up by hand. It worked, and I could not have told you exactly why. If it had died, I would have spent a weekend rebuilding it from memory.</p><p>This project replaces my memory with files. They say which machine to rent, which names lead to it, what to install and which site answers to which name. One command reads them and makes the real server match.</p><p>New to the subject? The article <a href=https://antoineboucher.info/CV/blog/posts/infrastructure-as-code-guide/>How my website&rsquo;s infrastructure works</a> starts from zero and ends with a version you can run at home. This page is the reference: what is inside, and what it can and cannot do.</p><h2 id=what-i-use-it-for>What I use it for</h2><div class=post-table-scroll><table><thead><tr><th>I want to</th><th>What I do</th></tr></thead><tbody><tr><td data-label="I want to">Put a new site online</td><td data-label="What I do">Add one block to the list of sites, then deploy</td></tr><tr><td data-label="I want to">Start again on a clean server</td><td data-label="What I do">Run the full setup, which deletes the old one and creates another</td></tr><tr><td data-label="I want to">See what would change before paying</td><td data-label="What I do">Ask Terraform for its plan</td></tr><tr><td data-label="I want to">Know what happened on my sites</td><td data-label="What I do">Download the logs and turn them into a PDF report</td></tr><tr><td data-label="I want to">Stop paying</td><td data-label="What I do">Destroy everything, after a confirmation</td></tr></tbody></table></div><h2 id=what-runs-on-the-server>What runs on the server</h2><p>One small machine, and containers that can be thrown away. Everything worth keeping is in the files.</p><figure class=uml style=--w:686px><div class=uml-view tabindex=0 role=img aria-label="Inside the server. Visitors come through Cloudflare, and Caddy decides where each one goes."><svg width="686" height="600" aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 686 600"><g lengthAdjust="spacing"><g class="cluster"><polygon points="16,110.374,26,100.374,661,100.374,661,463.904,651,473.904,16,473.904,16,110.374" fill="#F4F8FB" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><line x1="651" y1="110.374" x2="661" y2="100.374" style="stroke:#4e6070;stroke-width:1"/><line x1="16" y1="110.374" x2="651" y2="110.374" style="stroke:#4e6070;stroke-width:1"/><line x1="651" y1="110.374" x2="651" y2="473.904" style="stroke:#4e6070;stroke-width:1"/><text x="251.041" y="125.441" fill="#000" font-size="13" textLength="166.918" font-weight="700">Rented server, Ubuntu</text></g><g class="cluster"><rect x="40" y="231.514" width="597" height="110.26" fill="none" style="stroke:#b0c2d3;stroke-width:1" rx="5" ry="5"/><text x="312.849" y="245.581" fill="#000" font-size="13" textLength="51.302" font-weight="700">Docker</text></g><g class="entity"><rect x="233.67" y="139.374" width="170.66" height="45.133" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="384.33" y="144.374" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="382.33" y="146.374" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="382.33" y="150.374" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="248.67" y="171.441" fill="#000" font-size="13" textLength="130.66">Firewall and ban list</text></g><g class="entity"><path d="M346.27 404.774h36a7.5 7.5.0 015 5l7 16h47.455a5 5 0 015 5v22.133a5 5 0 01-5 5H346.27a5 5 0 01-5-5V409.774a5 5 0 015-5" style="stroke:#181818;stroke-width:.5" fill="#F1F1F1"/><line x1="341.27" y1="425.774" x2="394.27" y2="425.774" style="stroke:#181818;stroke-width:.5"/><text x="351.27" y="444.841" fill="#000" font-size="13" textLength="75.455">Access logs</text></g><g class="entity"><rect x="257.01" y="265.514" width="123.973" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="360.983" y="270.514" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="358.983" y="272.514" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="358.983" y="276.514" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="272.01" y="297.581" fill="#000" font-size="13" textLength="41.241">Caddy</text><text x="272.01" y="312.713" fill="#000" font-size="13" textLength="83.973">custom build</text></g><g class="entity"><rect x="474.79" y="265.514" width="146.425" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="601.215" y="270.514" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="599.215" y="272.514" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="599.215" y="276.514" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="489.79" y="297.581" fill="#000" font-size="13" textLength="64.657">CrowdSec</text><text x="489.79" y="312.713" fill="#000" font-size="13" textLength="106.425">shared block list</text></g><g class="entity"><rect x="55.72" y="265.514" width="166.553" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="202.273" y="270.514" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="200.273" y="272.514" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="200.273" y="276.514" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="70.72" y="297.581" fill="#000" font-size="13" textLength="107.371">Umami, optional</text><text x="70.72" y="312.713" fill="#000" font-size="13" textLength="126.553">visits and database</text></g><g class="entity"><path d="M279.563 17.437C281.845 9.642 288.627 9.193 293.166 15.215 297.122 9.448 301.962 9.068 306.68 14.278 310.156 6 316.15 6.828 321.044 12.854 325.736 7.892 331.602 8.456 334.484 14.974c5.721-6.55 10.008-5.808 13.302 2.216C350.521 12.171 356.071 11.439 359.415 16.487 369.897 16.583 373.834 21.326 368.889 31.293 373.568 41.569 370.337 46.21 359.364 46.988 355.917 53.349 351.176 52.488 347.151 47.616 343.835 54.474 339.49 55.104 333.827 50.295 330.53 58.486 324.172 58.485 319.07 52.126 313.856 56.081 309.799 55.07 307.035 49.143 301.789 55.92 296.291 55.426 292.3 47.855 288.781 54.264 283.199 53.977 280.015 47.535 272.535 44.239 271.407 39.249 276.06 32.714 269.948 26.558 270.786 20.179 279.563 17.437" style="stroke:#4e6070;stroke-width:.5" fill="#F0F5FA"/><text x="285.68" y="35.311" fill="#000" font-size="13" textLength="66.631">Cloudflare</text></g><g class="entity"><path d="M253.966 529.889C256.952 523.68 260.391 523.362 265.197 528.005 268.212 521.679 273.654 521.04 277.649 527.013 281.11 520.786 287.609 519.977 291.72 526.283 294.716 520.527 299.055 519.913 303.477 524.69 308.222 518.592 313.436 520.145 316.524 526.434 321.158 521.869 325.392 521.972 328.615 528.039 332.912 521.781 339.372 521.419 343.055 528.693 348.214 523.142 352.117 524.259 355.086 530.861 361.276 534.2 360.989 537.656 356.252 542.126 361.245 544.372 360.412 548.507 356.751 551.229 361.706 554.679 361.568 560.084 356.388 563.227 362.211 567.611 362.171 571.52 355.748 575.253 352.457 582.398 346.647 581.143 342.588 576.081 339.191 583.403 332.797 582.457 328.927 576.569 327.157 582.375 321.853 584.199 317.354 579.606 314.138 585.461 308.411 585.1 305.108 579.699 300.549 585.547 294.446 585.217 290.794 578.652 286.791 585.23 280.507 584.389 277.814 577.398 272.832 582.815 269.071 580.582 266.243 575.11 263.013 581.212 257.108 581.981 253.731 575.253 247.314 573.331 246.467 567.302 251.48 563.239 246.197 560.39 246.716 555.32 251.774 552.761 246.075 549.631 246.501 545.715 251.268 542.089 246.807 537.742 247.7 531.863 253.966 529.889" style="stroke:#4e6070;stroke-width:.5" fill="#F0F5FA"/><text x="258.99" y="547.971" fill="#000" font-size="13" textLength="88.01">GitHub Pages</text><text x="258.99" y="563.103" fill="#000" font-size="13" textLength="82.488">public pages</text></g><g class="entity"><rect x="425.54" y="528.474" width="120.926" height="45.133" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="526.466" y="533.474" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="524.466" y="535.474" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="524.466" y="539.474" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="440.54" y="560.541" fill="#000" font-size="13" textLength="80.926">Private apps</text></g><g class="link"><path d="M319 53.714c0 23.75.0 56.43.0 80.22" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="319,138.934,323,129.934,319,133.934,315,129.934,319,138.934" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M319 184.984c0 21.97.0 50.84.0 75.13" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="319,265.114,323,256.114,319,260.114,315,256.114,319,265.114" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M381.27 295.644c28.74.0 58.07.0 88.09.0" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="474.36,295.644,465.36,291.644,469.36,295.644,465.36,299.644,474.36,295.644" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><text x="399.39" y="288.711" fill="#3D4F5F" font-size="13" textLength="57.643">blocked?</text></g><g class="link"><path d="M227.67 295.644c11.29.0 17.58.0 28.87.0" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="222.67,295.644,231.67,299.644,227.67,295.644,231.67,291.644,222.67,295.644" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M329.42 326.034c5.81 15.01 13.67 33.31 22.58 48.74C357.86 384.934 362.251 391.419 369.251 400.469" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="372.31,404.424,369.968,394.857,369.251,400.469,363.64,399.752,372.31,404.424" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><text x="353" y="370.841" fill="#3D4F5F" font-size="13" textLength="39.457">writes</text></g><g class="link"><path d="M514.2 325.984C487.2 349.424 453.486 399.696 427.586 422.176" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="423.81,425.454,433.229,422.575,427.586,422.176,427.985,416.534,423.81,425.454" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><text x="476.62" y="370.841" fill="#3D4F5F" font-size="13" textLength="36.334">reads</text></g><g class="link"><path d="M313.99 326.104C312.47 336.124 310.95 347.414 310 357.774 304.73 415.324 303.432 477.894 303.112 515.664" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="303.07,520.664,307.146,511.698,303.112,515.664,299.146,511.63,303.07,520.664" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M381.15 320.624C404.88 329.764 432.19 340.274 457 349.774 466.33 353.344 472.16 349.674 478 357.774c37 51.37 24.805 127.185 15.345 165.635" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="492.15,528.264,498.184,520.48,493.345,523.409,490.416,518.569,492.15,528.264" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g></g></svg></div><figcaption>Inside the server. Visitors come through Cloudflare, and Caddy decides where each one goes.</figcaption></figure><ul><li><strong>Caddy</strong> receives every visit, obtains the HTTPS certificates and passes each request to the right place. It is a custom build, with three additions: Cloudflare for certificates, CrowdSec and a filter by country.</li><li><strong>CrowdSec</strong> reads the access logs, looks for attacks and shares a block list with other servers. Caddy asks it about each visitor.</li><li><strong>Umami</strong> counts visits, with its own database. It is optional.</li><li><strong>A private tunnel</strong> (WireGuard) can link the server to another network. It is optional too.</li><li><strong>The base</strong> is Ubuntu, Docker, a firewall, a program that bans repeated failed logins, and a clock kept on time.</li></ul><h2 id=one-command-two-paths>One command, two paths</h2><p>The script begins by asking whether the server answers. The rest follows from there.</p><figure class=uml style=--w:378px><div class=uml-view tabindex=0 role=img aria-label="The same command creates a server or updates it, depending on the answer."><svg width="378" height="677" aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 378 677"><g lengthAdjust="spacing"><ellipse cx="151.543" cy="25" rx="10" ry="10" fill="#222" style="stroke:#222;stroke-width:1"/><rect x="84.969" y="55" width="133.147" height="50.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><text x="94.969" y="77.067" fill="#000" font-size="13" textLength="112.855">Load the settings</text><text x="94.969" y="92.2" fill="#000" font-size="13" textLength="113.147">and test the keys</text><polygon points="70.807,125.266,232.279,125.266,244.279,137.266,232.279,149.266,70.807,149.266,58.807,137.266,70.807,125.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5;stroke-linejoin:miter;stroke-miterlimit:10"/><text x="70.807" y="141.766" fill="#000" font-size="13" textLength="161.472">Does the server answer?</text><text x="36.343" y="134.2" fill="#3D4F5F" font-size="13" textLength="22.464">yes</text><text x="244.279" y="134.2" fill="#3D4F5F" font-size="13" textLength="16.193">no</text><rect x="16" y="159.266" width="65.614" height="35.133" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><text x="26" y="181.333" fill="#000" font-size="13" textLength="45.614">Keep it</text><rect x="153.339" y="159.266" width="201.879" height="35.133" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><text x="163.339" y="181.333" fill="#000" font-size="13" textLength="181.879">Ask before spending money</text><rect x="150.108" y="214.398" width="208.341" height="50.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><text x="160.108" y="236.465" fill="#000" font-size="13" textLength="188.341">Terraform creates the server</text><text x="160.108" y="251.598" fill="#000" font-size="13" textLength="171.793">and points the names at it</text><rect x="171.655" y="284.664" width="165.247" height="50.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><text x="181.655" y="306.731" fill="#000" font-size="13" textLength="137.293">Wait until it answers,</text><text x="181.655" y="321.864" fill="#000" font-size="13" textLength="145.247">three minutes at most</text><polygon points="151.543,340.93,163.543,352.93,151.543,364.93,139.543,352.93,151.543,340.93" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5;stroke-linejoin:miter;stroke-miterlimit:10"/><rect x="48.363" y="384.93" width="206.361" height="50.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><text x="58.363" y="406.997" fill="#000" font-size="13" textLength="186.361">Ansible compares the server</text><text x="58.363" y="422.129" fill="#000" font-size="13" textLength="129.46">with the description</text><rect x="87.128" y="455.195" width="128.831" height="50.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><text x="97.128" y="477.262" fill="#000" font-size="13" textLength="108.539">Install or change</text><text x="97.128" y="492.395" fill="#000" font-size="13" textLength="108.831">only what differs</text><rect x="62.429" y="525.461" width="178.228" height="35.133" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><text x="72.429" y="547.528" fill="#000" font-size="13" textLength="158.228">Load the Caddy settings</text><rect x="52.593" y="580.594" width="197.899" height="35.133" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><text x="62.593" y="602.661" fill="#000" font-size="13" textLength="177.899">Test, then print a summary</text><ellipse cx="151.543" cy="646.727" rx="11" ry="11" fill="none" style="stroke:#222;stroke-width:1"/><ellipse cx="151.543" cy="646.727" rx="6" ry="6" fill="#222" style="stroke:#222;stroke-width:1"/><line x1="151.543" y1="35" x2="151.543" y2="55" style="stroke:#4e6070;stroke-width:1"/><polygon points="147.543,45,151.543,55,155.543,45,151.543,49" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><line x1="254.279" y1="194.398" x2="254.279" y2="214.398" style="stroke:#4e6070;stroke-width:1"/><polygon points="250.279,204.398,254.279,214.398,258.279,204.398,254.279,208.398" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><line x1="254.279" y1="264.664" x2="254.279" y2="284.664" style="stroke:#4e6070;stroke-width:1"/><polygon points="250.279,274.664,254.279,284.664,258.279,274.664,254.279,278.664" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><line x1="58.807" y1="137.266" x2="48.807" y2="137.266" style="stroke:#4e6070;stroke-width:1"/><line x1="48.807" y1="137.266" x2="48.807" y2="159.266" style="stroke:#4e6070;stroke-width:1"/><polygon points="44.807,149.266,48.807,159.266,52.807,149.266,48.807,153.266" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><line x1="244.279" y1="137.266" x2="254.279" y2="137.266" style="stroke:#4e6070;stroke-width:1"/><line x1="254.279" y1="137.266" x2="254.279" y2="159.266" style="stroke:#4e6070;stroke-width:1"/><polygon points="250.279,149.266,254.279,159.266,258.279,149.266,254.279,153.266" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><line x1="48.807" y1="194.398" x2="48.807" y2="352.93" style="stroke:#4e6070;stroke-width:1"/><line x1="48.807" y1="352.93" x2="139.543" y2="352.93" style="stroke:#4e6070;stroke-width:1"/><polygon points="129.543,348.93,139.543,352.93,129.543,356.93,133.543,352.93" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><line x1="254.279" y1="334.93" x2="254.279" y2="352.93" style="stroke:#4e6070;stroke-width:1"/><line x1="254.279" y1="352.93" x2="163.543" y2="352.93" style="stroke:#4e6070;stroke-width:1"/><polygon points="173.543,348.93,163.543,352.93,173.543,356.93,169.543,352.93" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><line x1="151.543" y1="105.266" x2="151.543" y2="125.266" style="stroke:#4e6070;stroke-width:1"/><polygon points="147.543,115.266,151.543,125.266,155.543,115.266,151.543,119.266" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><line x1="151.543" y1="364.93" x2="151.543" y2="384.93" style="stroke:#4e6070;stroke-width:1"/><polygon points="147.543,374.93,151.543,384.93,155.543,374.93,151.543,378.93" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><line x1="151.543" y1="435.195" x2="151.543" y2="455.195" style="stroke:#4e6070;stroke-width:1"/><polygon points="147.543,445.195,151.543,455.195,155.543,445.195,151.543,449.195" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><line x1="151.543" y1="505.461" x2="151.543" y2="525.461" style="stroke:#4e6070;stroke-width:1"/><polygon points="147.543,515.461,151.543,525.461,155.543,515.461,151.543,519.461" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><line x1="151.543" y1="560.594" x2="151.543" y2="580.594" style="stroke:#4e6070;stroke-width:1"/><polygon points="147.543,570.594,151.543,580.594,155.543,570.594,151.543,574.594" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><line x1="151.543" y1="615.727" x2="151.543" y2="635.727" style="stroke:#4e6070;stroke-width:1"/><polygon points="147.543,625.727,151.543,635.727,155.543,625.727,151.543,629.727" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g></svg></div><figcaption>The same command creates a server or updates it, depending on the answer.</figcaption></figure><p>Try it, with a mistake in the file or without:</p><div class=try-at id=try-deploy></div><div class="demo mini" data-lab=deploy hidden><p class=demo-ask>One command: what does it really do?</p><div class=demo-controls><fieldset><legend>The situation</legend><div class=deploy-pick><label><input type=radio name=deploy-case data-in=now value=first checked> Nothing exists yet</label>
+<label><input type=radio name=deploy-case data-in=now value=same> Nothing changed</label>
+<label><input type=radio name=deploy-case data-in=now value=route> I add a site</label>
+<label><input type=radio name=deploy-case data-in=now value=lost> The server is gone</label></div></fieldset><div class=deploy-pick><label><input type=checkbox data-in=typo> Make a mistake in the file of sites</label>
+<label><input type=checkbox data-in=check checked> Check that file before using it</label></div><p class=demo-row><button type=button class=demo-go data-run>Deploy</button></p></div><ol class=deploy-steps data-steps></ol><p class=demo-say data-out role=status></p><p class=demo-note>Simplified: no server is touched. The real script asks the same first question and skips the same steps. Checking before using is the order I recommend. My own code still checks afterwards, and restarts Caddy every time.</p></div><p>Here is a first deployment, from the command to the first page.</p><figure class=seq style=--n:5 data-seq><figcaption>Creating everything from nothing</figcaption><div class=seq-actors aria-hidden=true><span>Me</span><span>Script</span><span>Terraform</span><span>Ansible</span><span>Server</span></div><ol class=seq-steps><li class=right style=--at:1;--span:2><span class=seq-who>Me to Script</span>
+<span class=seq-text>Deploy</span></li><li class=self style=--at:2;--span:1><span class=seq-who>Script</span>
+<span class=seq-text>Loads the keys and tests them</span></li><li class=right style=--at:2;--span:4><span class=seq-who>Script to Server</span>
+<span class=seq-text>Do you answer?</span></li><li class=left style=--at:1;--span:2><span class=seq-who>Script to Me</span>
+<span class=seq-text>No server. Create one?</span></li><li class="right reply" style=--at:1;--span:2><span class=seq-who>Me to Script</span>
+<span class=seq-text>Yes</span></li><li class=right style=--at:2;--span:2><span class=seq-who>Script to Terraform</span>
+<span class=seq-text>Create what is missing</span></li><li class=right style=--at:3;--span:3><span class=seq-who>Terraform to Server</span>
+<span class=seq-text>Rents it, then points the names at it</span></li><li class="left reply" style=--at:2;--span:2><span class=seq-who>Terraform to Script</span>
+<span class=seq-text>Here is its address</span></li><li class=right style=--at:2;--span:3><span class=seq-who>Script to Ansible</span>
+<span class=seq-text>Configure this address</span></li><li class=right style=--at:4;--span:2><span class=seq-who>Ansible to Server</span>
+<span class=seq-text>Docker, firewall, CrowdSec, Caddy</span></li><li class=right style=--at:4;--span:2><span class=seq-who>Ansible to Server</span>
+<span class=seq-text>Is Caddy running and answering?</span></li><li class="left reply" style=--at:1;--span:4><span class=seq-who>Ansible to Me</span>
+<span class=seq-text>A summary, line by line</span></li></ol></figure><h2 id=the-commands>The commands</h2><p>They are written in a <code>justfile</code>, a menu of short names for long commands.</p><div class=post-table-scroll><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody><tr><td data-label=Command><code>just infra</code></td><td data-label="What it does">Everything from zero: server, names, programs, sites</td></tr><tr><td data-label=Command><code>just deploy</code></td><td data-label="What it does">Updates the server, or offers to create it</td></tr><tr><td data-label=Command><code>just caddy</code></td><td data-label="What it does">Skips Terraform and the questions, for a server that already runs</td></tr><tr><td data-label=Command><code>just terraform-plan</code></td><td data-label="What it does">Shows what would change, and changes nothing</td></tr><tr><td data-label=Command><code>just validate</code></td><td data-label="What it does">Checks the files on my computer</td></tr><tr><td data-label=Command><code>just check-env</code></td><td data-label="What it does">Says which key or tool is missing</td></tr><tr><td data-label=Command><code>just download-logs</code>, then <code>just analyze-logs</code></td><td data-label="What it does">Brings the logs back and makes the PDF report</td></tr><tr><td data-label=Command><code>just terraform-destroy</code></td><td data-label="What it does">Deletes the server and its names, after asking</td></tr></tbody></table></div><p><code>just infra</code> deserves respect: it deletes the old server first. <code>just deploy</code> is the one for every day.</p><h2 id=who-owns-what>Who owns what</h2><p>Terraform and Ansible can both edit the site&rsquo;s names. To avoid a tug of war, Terraform leaves a small flag that says &ldquo;I manage the main names&rdquo;. Ansible reads it, checks that they exist and does not touch them.</p><p>The same idea holds elsewhere. The server&rsquo;s address is written nowhere by hand: Terraform learns it, and Ansible reads it from there.</p><h2 id=the-permissions-it-needs>The permissions it needs</h2><div class=post-table-scroll><table><thead><tr><th>Key</th><th>What it allows</th><th>Good habit</th></tr></thead><tbody><tr><td data-label=Key>DigitalOcean</td><td data-label="What it allows">Create and delete servers</td><td data-label="Good habit">Use one key for this project only</td></tr><tr><td data-label=Key>Cloudflare</td><td data-label="What it allows">Edit the names of one domain</td><td data-label="Good habit">Limit it to that domain, and to names</td></tr><tr><td data-label=Key>SSH key</td><td data-label="What it allows">Connect to the server</td><td data-label="Good habit">One key per server, created by the script if it is missing</td></tr></tbody></table></div><p>The keys live in a file that Git ignores, or in GitHub&rsquo;s secrets. They never belong in the files that describe the server.</p><h2 id=its-limits>Its limits</h2><ul><li><strong>GitHub does not deploy it yet.</strong> Three workflows are written: check, deploy, and create or delete. GitHub shows no run of them so far. Terraform&rsquo;s record of what exists is on my computer, and it must first move to a shared place.</li><li><strong>Checks come too late.</strong> The file of sites is validated after Caddy has started with it. <a href=https://antoineboucher.info/CV/blog/posts/reverse-proxy-infrastructure/>An earlier review</a> explains the problem and the order I want.</li><li><strong>Each deployment restarts Caddy.</strong> The custom build is made again and the container is replaced, so there is a short interruption even when nothing changed.</li><li><strong>There is one server.</strong> If it stops, the sites behind it are unreachable until it returns or is created again. For personal sites, I accept that.</li></ul><h2 id=in-short>In short</h2><div class="post-table-scroll is-short"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td data-label>Started</td><td data-label>January 2026, by me alone</td></tr><tr><td data-label>Status</td><td data-label>In use, with seven commits so far</td></tr><tr><td data-label>Languages</td><td data-label>Shell, Python for the log report, templates, Terraform, Ansible</td></tr><tr><td data-label>Runs on</td><td data-label>DigitalOcean, with Cloudflare in front</td></tr><tr><td data-label>Daily command</td><td data-label><code>just deploy</code></td></tr></tbody></table></div></div><section class=proj-section aria-labelledby=read-more><h2 id=read-more class=sr-only>Read more</h2><ul class=proj-links><li><a href=/CV/blog/projects/notes/infrastructure/index.md type=text/markdown>This page as Markdown</a></li></ul><p class=proj-quiet>Updated <time datetime=2026-12-24>December 24, 2026</time></p></section><script type=module>
+  const frPage = document.documentElement.lang.startsWith('fr');
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const block = button.closest('.terminal')?.querySelector('pre, code');
+      const text = block?.innerText || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = frPage ? 'Copié' : 'Copied';
+        setTimeout(() => { button.textContent = frPage ? 'Copier' : 'Copy'; }, 1600);
+      } catch {
+        button.textContent = frPage ? 'Sélectionnez' : 'Select text';
+      }
+    });
+  });
+  document.querySelectorAll('[data-terminal]').forEach((term) => {
+    const panel = term.querySelector('[data-terminal-panel]');
+    const closed = term.querySelector('[data-terminal-closed]');
+    const toggle = term.querySelector('[data-terminal-toggle]');
+    const closeBtn = term.querySelector('[data-terminal-close]');
+    const expandBtn = term.querySelector('[data-terminal-expand]');
+    const restore = term.querySelector('[data-terminal-restore]');
+    const setCollapsed = (collapsed) => {
+      term.classList.toggle('is-collapsed', collapsed);
+      if (panel) panel.hidden = collapsed;
+      if (toggle) toggle.setAttribute('aria-expanded', String(!collapsed));
+    };
+    const setClosed = (isClosed) => {
+      term.classList.toggle('is-closed', isClosed);
+      if (panel) panel.hidden = isClosed || term.classList.contains('is-collapsed');
+      if (closed) closed.hidden = !isClosed;
+      if (toggle) toggle.disabled = isClosed;
+      if (expandBtn) expandBtn.disabled = isClosed;
+    };
+    closeBtn?.addEventListener('click', () => setClosed(true));
+    restore?.addEventListener('click', () => { setClosed(false); setCollapsed(false); });
+    toggle?.addEventListener('click', () => setCollapsed(!term.classList.contains('is-collapsed')));
+    expandBtn?.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement === term) await document.exitFullscreen();
+        else await term.requestFullscreen();
+      } catch { term.classList.toggle('is-expanded'); }
+    });
+  });
+  const shell = document.querySelector('[data-repo-shell]');
+  const pageNavigation = shell?.querySelector('.repo-sidenav-disclosure');
+  if (pageNavigation) {
+    const compact = matchMedia('(max-width: 1099px)');
+    
+    
+    const adaptNavigation = () => { pageNavigation.open = !compact.matches; pageNavigation.dataset.navAdapted = 'true'; };
+    adaptNavigation();
+    compact.addEventListener('change', adaptNavigation);
+    pageNavigation.addEventListener('click', event => {
+      if (compact.matches && event.target.closest('a')) pageNavigation.open = false;
+    });
+  }
+  if (shell) {
+    const installTabs = shell.querySelectorAll('[data-install-tabs] [data-tab]');
+    if (installTabs.length) {
+      const showInstall = (name) => {
+        installTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.tab === name)));
+        shell.querySelectorAll('[data-tab-panel]').forEach((panel) => {
+          panel.hidden = panel.dataset.tabPanel !== name;
+        });
+      };
+      showInstall('native');
+      installTabs.forEach((tab) => tab.addEventListener('click', () => showInstall(tab.dataset.tab)));
+    }
+    const archTabs = shell.querySelectorAll('[data-arch-tabs] [data-arch]');
+    if (archTabs.length) {
+      const showArch = (name) => {
+        archTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.arch === name)));
+        const titles = {
+          context: frPage ? 'Contexte système' : 'System context',
+          deployment: frPage ? 'Déploiement' : 'Deployment',
+        };
+        const title = shell.querySelector('[data-arch-title]');
+        if (title) title.textContent = titles[name] || titles.context;
+        shell.querySelectorAll('[data-arch-panel]').forEach((panel) => {
+          panel.hidden = panel.dataset.archPanel !== name;
+        });
+      };
+      showArch('context');
+      archTabs.forEach((tab) => tab.addEventListener('click', () => showArch(tab.dataset.arch)));
+    }
+    const workflow = shell.querySelector('[data-workflow]');
+    if (workflow) {
+      const raw = workflow.querySelector('[data-workflow-steps]')?.textContent || '[]';
+      let steps = [];
+      try {
+        steps = JSON.parse(raw);
+        if (typeof steps === 'string') steps = JSON.parse(steps);
+        if (!Array.isArray(steps)) steps = [];
+      } catch { steps = []; }
+      const langIndex = frPage ? 1 : 0;
+      let pos = 0;
+      const number = workflow.querySelector('[data-step-number]');
+      const title = workflow.querySelector('[data-step-title]');
+      const body = workflow.querySelector('[data-step-body]');
+      const dots = workflow.querySelector('[data-step-dots]');
+      const prev = workflow.querySelector('[data-step-prev]');
+      const next = workflow.querySelector('[data-step-next]');
+      const reset = workflow.querySelector('[data-step-reset]');
+      const paint = () => {
+        if (!steps.length) return;
+        const step = steps[pos];
+        number.textContent = (frPage ? 'ÉTAPE ' : 'STEP ') + (pos + 1) + (frPage ? ' SUR ' : ' OF ') + steps.length;
+        title.textContent = (step.title && step.title[langIndex]) || step.title?.[0] || '';
+        body.textContent = (step.body && step.body[langIndex]) || step.body?.[0] || '';
+        prev.disabled = pos === 0;
+        next.disabled = pos === steps.length - 1;
+        dots.innerHTML = steps.map((_, index) => `<span class="dot${index <= pos ? ' on' : ''}"></span>`).join('');
+      };
+      prev?.addEventListener('click', () => { if (pos > 0) { pos -= 1; paint(); } });
+      next?.addEventListener('click', () => { if (pos < steps.length - 1) { pos += 1; paint(); } });
+      reset?.addEventListener('click', () => { pos = 0; paint(); });
+      paint();
+    }
+    const navLinks = [...shell.querySelectorAll('.repo-sidenav a')];
+    const sections = navLinks
+      .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+      .filter(Boolean);
+    if (navLinks.length && sections.length && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        const current = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!current) return;
+        navLinks.forEach((link) => link.classList.toggle('active', decodeURIComponent(link.hash) === `#${current.target.id}`));
+      }, { rootMargin: '-80px 0px -55% 0px', threshold: [0, 0.15, 0.5] });
+      sections.forEach((section) => observer.observe(section));
+    }
+  }
+  for (const pre of document.querySelectorAll('.repo-note pre:not(.repo-mermaid-source), .repo-auto-docs pre:not(.repo-mermaid-source), .journal-article pre, .proj .highlight pre')) {
+    if (pre.dataset.copyReady || pre.querySelector('code.language-mermaid') || pre.closest('.terminal')) continue;
+    pre.dataset.copyReady = '1';
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'repo-copy';
+    control.textContent = frPage ? 'Copier' : 'Copy';
+    control.addEventListener('click', async () => {
+      const text = pre.querySelector('code')?.innerText || pre.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        control.textContent = frPage ? 'Copié' : 'Copied';
+      } catch {
+        control.textContent = frPage ? 'Sélectionnez le texte' : 'Select the text';
+      }
+    });
+    
+    (pre.closest('.proj .highlight') || pre).append(control);
+  }
+  const blocks = [...document.querySelectorAll('pre > code.language-mermaid')].map(block => {
+    const original = block.parentElement;
+    const sourceDisclosure = document.createElement('details');
+    sourceDisclosure.className = 'article-diagram-loading';
+    const summary = document.createElement('summary');
+    summary.textContent = frPage ? 'Chargement du diagramme · Voir la source' : 'Loading diagram · View source';
+    original.replaceWith(sourceDisclosure);
+    sourceDisclosure.append(summary, original);
+    return {
+      source: block.textContent,
+      original: sourceDisclosure,
+      lazyHost: original.closest('[data-mermaid-lazy]'),
+      imageFallback: original.closest('[data-mermaid-fallback]')?.querySelector('[data-mermaid-image-fallback]') || null,
+      figure: null,
+      container: null,
+      zoom: null,
+      painted: false,
+    };
+  });
+  
+  function makeInteractive(block, figure, downloadName) {
+    figure.className = 'post-diagram';
+    figure.tabIndex = 0;
+    figure.setAttribute('aria-label', document.documentElement.lang.startsWith('fr') ? 'Diagramme du projet' : 'Project diagram');
+    const fr = document.documentElement.lang.startsWith('fr');
+    const container = document.createElement('div');
+    container.className = 'diagram-interactive';
+    const toolbar = document.createElement('div');
+    toolbar.className = 'diagram-tools';
+    toolbar.setAttribute('role', 'group');
+    toolbar.setAttribute('aria-label', fr ? 'Commandes du diagramme' : 'Diagram controls');
+    const status = document.createElement('output');
+    status.setAttribute('aria-live', 'polite');
+    const svgElement = figure.querySelector('svg');
+    const natural = svgElement?.viewBox?.baseVal?.width || 800;
+    function resize(width, minimum = Math.min(160, natural)) {
+      block.zoom = Math.max(minimum, Math.min(Math.max(12000, natural), width));
+      svgElement.style.width = block.zoom + 'px';
+      svgElement.style.minWidth = '0';
+      svgElement.style.maxWidth = 'none';
+      svgElement.style.maxHeight = 'none';
+      status.textContent = Math.round(block.zoom / natural * 100) + '%';
+    }
+    function fit() {
+      const style = getComputedStyle(figure);
+      const available = figure.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      if (available <= 0) return;
+      resize(Math.min(natural, available), 1);
+      figure.scrollLeft = 0;
+      figure.scrollTop = 0;
+    }
+    function button(label, action, handler) {
+      const control = document.createElement('button');
+      control.type = 'button';
+      control.textContent = label;
+      control.dataset.diagramAction = action;
+      control.addEventListener('click', handler);
+      toolbar.append(control);
+      return control;
+    }
+    button(fr ? 'Réduire' : 'Zoom out', 'out', () => resize((block.zoom || natural) / 1.25));
+    button(fr ? 'Agrandir' : 'Zoom in', 'in', () => resize((block.zoom || natural) * 1.25));
+    button(fr ? 'Ajuster' : 'Fit', 'fit', fit);
+    button(fr ? '100 %' : '100%', 'actual', () => resize(natural));
+    button(fr ? 'Plein écran' : 'Fullscreen', 'full', async () => {
+      try {
+        if (document.fullscreenElement === container) await document.exitFullscreen();
+        else await container.requestFullscreen();
+      } catch {
+        status.textContent = fr ? 'Plein écran indisponible' : 'Fullscreen unavailable';
+      }
+    });
+    button(fr ? 'Exporter SVG' : 'Export SVG', 'export', () => {
+      const copy = svgElement.cloneNode(true);
+      copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      copy.setAttribute('width', String(natural));
+      copy.removeAttribute('style');
+      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], { type: 'image/svg+xml' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = downloadName;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    toolbar.append(status);
+    container.append(toolbar, figure);
+    let drag = null;
+    let suppressClick = false;
+    figure.addEventListener('pointerdown', event => {
+      suppressClick = false;
+      if (!event.isPrimary) { stopPan(); return; }
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+          !event.target.closest('svg') || event.target.closest('a, button, input, select, textarea, [role="button"], [contenteditable]')) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: figure.scrollLeft, top: figure.scrollTop, active: false };
+    });
+    figure.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!drag.active) {
+        if (Math.hypot(dx, dy) < 6) return;
+        
+        if (event.pointerType === 'touch' && Math.abs(dy) >= Math.abs(dx)) { stopPan(); return; }
+        if (figure.scrollWidth <= figure.clientWidth &&
+            (event.pointerType === 'touch' || figure.scrollHeight <= figure.clientHeight)) { stopPan(); return; }
+        drag.active = true;
+        figure.setPointerCapture(event.pointerId);
+        figure.classList.add('is-panning');
+        figure.focus({ preventScroll: true });
+      }
+      event.preventDefault();
+      figure.scrollLeft = drag.left - dx;
+      if (event.pointerType !== 'touch') figure.scrollTop = drag.top - dy;
+    });
+    function stopPan(event) {
+      if (!drag || (event && event.pointerId !== drag.id)) return;
+      const previous = drag;
+      drag = null;
+      suppressClick = previous.active && (!event || event.type === 'pointerup');
+      figure.classList.remove('is-panning');
+      if (figure.hasPointerCapture(previous.id)) figure.releasePointerCapture(previous.id);
+    }
+    figure.addEventListener('pointerup', stopPan);
+    figure.addEventListener('pointercancel', stopPan);
+    figure.addEventListener('lostpointercapture', event => {
+      
+      
+      if (event.target === figure) stopPan(event);
+    });
+    figure.addEventListener('pointerleave', event => { if (!drag?.active) stopPan(event); });
+    figure.addEventListener('click', event => {
+      if (!suppressClick || event.detail === 0) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+    figure.addEventListener('keydown', event => {
+      if (event.target !== figure || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === '+' || event.key === '=') resize((block.zoom || natural) * 1.25);
+      else if (event.key === '-' || event.key === '_') resize((block.zoom || natural) / 1.25);
+      else if (event.key === '0') resize(natural);
+      else if (event.key === 'f' || event.key === 'F') fit();
+      else if (event.key.startsWith('Arrow')) {
+        const delta = 80;
+        if (event.key === 'ArrowLeft') figure.scrollLeft -= delta;
+        if (event.key === 'ArrowRight') figure.scrollLeft += delta;
+        if (event.key === 'ArrowUp') figure.scrollTop -= delta;
+        if (event.key === 'ArrowDown') figure.scrollTop += delta;
+      }
+      else return;
+      event.preventDefault();
+    });
+    const focusedAction = block.container?.contains(document.activeElement) ? document.activeElement.dataset.diagramAction : null;
+    (block.container || block.original).replaceWith(container);
+    block.container = container;
+    block.figure = figure;
+    block.painted = true;
+    if (block.imageFallback) block.imageFallback.hidden = true;
+    
+    requestAnimationFrame(() => fit());
+    if (focusedAction) toolbar.querySelector(`[data-diagram-action="${focusedAction}"]`)?.focus({ preventScroll: true });
+  }
+  
+  
+  const nearViewport = new WeakSet();
+  const proximity = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    let due = false;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      nearViewport.add(entry.target);
+      proximity.unobserve(entry.target);
+      due = true;
+    }
+    if (due) void paintDiagrams();
+  }, { rootMargin: '150% 0px' }) : null;
+  function blockReady(block) {
+    if (block.lazyHost && block.lazyHost.open !== true) return false;
+    if (!proximity) return true;
+    
+    if (block.container) return true;
+    if (nearViewport.has(block.original)) return true;
+    proximity.observe(block.original);
+    return false;
+  }
+  
+  
+  const umlBlocks = [...document.querySelectorAll('[data-uml-svg]')].map(host => ({
+    original: host, src: host.dataset.umlSvg, name: host.dataset.umlName || 'uml.svg',
+    lazyHost: host.closest('details'), container: null, zoom: null, painted: false, loading: false,
+  }));
+  let umlCount = 0;
+  async function paintUml() {
+    for (const block of umlBlocks) {
+      if (block.painted || block.loading || (block.lazyHost && !block.lazyHost.open)) continue;
+      block.loading = true;
+      try {
+        const response = await fetch(block.src);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const parsed = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+        const svg = parsed.documentElement;
+        if (svg.nodeName !== 'svg') throw new Error('Not an SVG document');
+        svg.querySelectorAll('script, foreignObject').forEach(node => node.remove());
+        const prefix = `uml${++umlCount}-`;
+        for (const element of [svg, ...svg.querySelectorAll('*')]) {
+          for (const attribute of [...element.attributes]) {
+            if (/^on/i.test(attribute.name)) element.removeAttribute(attribute.name);
+            else if (attribute.name === 'id') element.id = prefix + attribute.value;
+            else if (/href$/i.test(attribute.name) && attribute.value.startsWith('#')) element.setAttribute(attribute.name, '#' + prefix + attribute.value.slice(1));
+            else if (attribute.value.includes('url(#')) element.setAttribute(attribute.name, attribute.value.replaceAll('url(#', `url(#${prefix}`));
+          }
+        }
+        
+        const natural = svg.viewBox?.baseVal?.width || parseFloat(svg.getAttribute('width')) || 800;
+        for (const name of ['style', 'width', 'height']) svg.removeAttribute(name);
+        svg.style.width = '100%';
+        
+        svg.style.setProperty('max-width', natural + 'px', 'important');
+        svg.style.height = 'auto';
+        const figure = document.createElement('figure');
+        figure.append(document.importNode(svg, true));
+        makeInteractive(block, figure, block.name);
+        figure.classList.add('uml-diagram');
+      } catch (error) {
+        console.warn('UML image remains available:', error);
+      } finally {
+        block.loading = false;
+      }
+    }
+  }
+  umlBlocks.forEach(block => block.lazyHost?.addEventListener('toggle', () => { if (block.lazyHost.open) void paintUml(); }));
+  void paintUml();
+  let paintDiagrams = async () => {};
+  try {
+    let mermaidMod = null;
+    let rendering = false;
+    let pending = false;
+    let revision = 0;
+    async function ensureMermaid() {
+      if (mermaidMod) return mermaidMod;
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.esm.min.mjs');
+      mermaidMod = mermaid;
+      return mermaid;
+    }
+    paintDiagrams = async function paintDiagramsNow() {
+      const due = blocks.filter(blockReady);
+      if (!due.length) return;
+      pending = true;
+      if (rendering) return;
+      rendering = true;
+      try {
+        const mermaid = await ensureMermaid();
+        while (pending) {
+          pending = false;
+          const dark = document.documentElement.classList.contains('dark');
+          mermaid.initialize({
+            startOnLoad: false,
+            securityLevel: 'strict',
+            theme: 'base',
+            htmlLabels: false,
+            themeVariables: {
+              darkMode: dark,
+              fontFamily: 'system-ui, Segoe UI, sans-serif',
+              fontSize: '14px',
+              primaryColor: dark ? '#172637' : '#e9f3f4',
+              primaryTextColor: dark ? '#edf4fb' : '#192a3c',
+              primaryBorderColor: dark ? '#6fdbd0' : '#006a62',
+              lineColor: dark ? '#b5c4d2' : '#4e6070',
+              secondaryColor: dark ? '#111c2a' : '#f0f5fa',
+              tertiaryColor: dark ? '#1b3040' : '#eef5f8',
+              background: dark ? '#111c2a' : '#ffffff',
+              clusterBkg: dark ? '#0f1a26' : '#f4f8fb',
+              clusterBorder: dark ? '#3a4d63' : '#b0c2d3',
+              edgeLabelBackground: dark ? '#111c2a' : '#ffffff',
+              textColor: dark ? '#edf4fb' : '#192a3c',
+            },
+          });
+          revision += 1;
+          for (const [index, block] of blocks.entries()) {
+            if (!blockReady(block)) continue;
+            try {
+              const { svg } = await mermaid.render(`post-diagram-${revision}-${index}`, block.source);
+              const figure = document.createElement('figure');
+              figure.innerHTML = svg;
+              makeInteractive(block, figure, `diagram-${index + 1}.svg`);
+            } catch (error) { console.warn('Diagram source remains available:', error); }
+          }
+        }
+      } catch (error) {
+        document.querySelectorAll('.article-diagram-loading > summary').forEach(summary => {
+          summary.parentElement.classList.add('is-unavailable');
+          summary.textContent = frPage ? 'Diagramme indisponible · Voir la source' : 'Diagram unavailable · View source';
+        });
+        console.warn('Diagram renderer unavailable:', error);
+      } finally { rendering = false; }
+    };
+    document.querySelectorAll('[data-mermaid-lazy]').forEach((host) => {
+      host.addEventListener('toggle', () => { if (host.open) void paintDiagrams(); });
+    });
+    await paintDiagrams();
+    let dark = document.documentElement.classList.contains('dark');
+    new MutationObserver(() => {
+      const next = document.documentElement.classList.contains('dark');
+      if (next !== dark) {
+        dark = next;
+        for (const block of blocks) block.painted = false;
+        void paintDiagrams();
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  } catch (error) { console.warn('Diagram renderer unavailable; showing source.', error); }
+</script><link rel=stylesheet href=/CV/blog/labs/kit.min.aa3b531324f56d7f9422c21ad98c85da599a5d9325aa2ad134d4e66213cf16c6.css integrity="sha256-qjtTEyT1bX+UIsIa2YyF2lmaXZMlqirRNNTmYhPPFsY="><script defer src=/CV/blog/labs/kit.min.5c67e6e0dd842ef05a603b1b94ef8c2f81687cd981458bf3453424e8cc7808ab.js integrity="sha256-XGfm4N2ELvBaYDsblO+ML4FofNmBRYvzRTQk6Mx4CKs="></script><link rel=stylesheet href=/CV/blog/labs/deploy.min.e8fe0c43abe2d7bfff04fee204e82201023ee338c7003219a19d6e919d9c7b7a.css integrity="sha256-6P4MQ6vi17//BP7iBOgiAQI+4zjHADIZoZ1ukZ2ce3o="><script defer src=/CV/blog/labs/deploy.min.aae3eba138966e9147f66e7f99c1d4ebe524fdbb9f7bfdf40b5cb7a4d0e78524.js integrity="sha256-quProTiWbpFH9m5/mcHU6+Uk/bufe/30C1y3pNDnhSQ="></script><script defer src=/CV/blog/project.min.fce9b21083fa1e25365b5a0d872372b28f82eace325dbe4de1f59e7f345564a5.js integrity="sha256-/OmyEIP6HiU2W1oNhyNyso+C6s4yXb5N4fWefzRVZKU="></script></article></main><footer class=site-footer aria-label="Site footer"><div class=site-footer-grid><div class=site-footer-brand><a class=site-footer-name href=https://antoineboucher.info/CV/blog/>Antoine Boucher</a><p>Software engineer, full stack, DevOps and graphics. Projects, research and engineering notes.</p><p class=site-footer-copy>&copy; 2026 Antoine Boucher · Montréal</p></div><nav class=site-footer-col aria-label=Sections><p class=site-footer-label>Explore</p><a href=/CV/blog/posts/>Posts</a>
+<a href=/CV/blog/projects/>Projects</a>
+<a href=/CV/blog/tags/conference/>Conference</a>
+<a href=/CV/blog/recipes/>Recipes</a>
+<a href=/CV/blog/search/>Search</a>
+<a href=https://antoineboucher.info/CV/index-en.html>CV</a></nav><nav class=site-footer-col aria-label=Profiles><p class=site-footer-label>Profiles</p><a href=https://github.com/antoinebou12 rel="me noopener" target=_blank>GitHub</a><a href=https://linkedin.com/in/antoineboucher12 rel="me noopener" target=_blank>LinkedIn</a>
+<a href=https://antoineboucher.info/CV/blog/index.xml rel=alternate type=application/rss+xml>RSS</a>
+<a href=https://cal.com/antoine-boucher-dev/30min rel=noopener target=_blank>Book a call</a></nav><nav class=site-footer-col aria-label="For agents"><p class=site-footer-label>Raw reading</p><a href=https://antoineboucher.info/CV/blog/projects/notes/infrastructure/index.md type=text/markdown>This page as Markdown</a>
+<a href=/CV/blog/llms.txt>llms.txt</a>
+<a href=/CV/blog/sitemap.xml>Sitemap</a></nav></div></footer></body></html>

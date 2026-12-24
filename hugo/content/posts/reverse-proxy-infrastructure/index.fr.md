@@ -77,6 +77,8 @@ Un enregistrement DNS est la ligne de l’annuaire d’Internet qui relie un nom
 
 Partager le travail entre deux outils soulève une question qu’on oublie facilement : quand les deux peuvent modifier le même enregistrement DNS, à qui appartient-il ? Si aucun ne connaît l’existence de l’autre, chaque déploiement peut défaire le précédent. Chez moi, Terraform publie un indicateur disant qu’il gère les enregistrements principaux ; Ansible le lit et n’y touche pas. C’est un tout petit bout de code, et il règle la question : chaque enregistrement a un seul propriétaire, et c’est écrit.
 
+Pour le système entier expliqué depuis le début, avec une petite version à lancer chez vous, voyez [comment fonctionne l’infrastructure de mon site]({{< ref "/posts/infrastructure-as-code-guide/index.fr.md" >}}).
+
 J’ai aussi abandonné la chaîne nocturne. Une commande télécharge les journaux quand je suis curieux, et un script Python en fait un rapport PDF avec les codes de réponse, les temps de réponse et le trafic par heure. Pour un serveur personnel, ça suffit.
 
 ## Vérifier le fichier une fois en ligne

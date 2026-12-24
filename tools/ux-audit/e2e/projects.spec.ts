@@ -83,6 +83,8 @@ for (const lang of LANGS) test.describe(`projects ${lang}`, () => {
   for (const slug of ['uml-mcp', 'ipc-toolkit', 'hass-renpho', 'flashgames']) test(`project page ${slug}`, async ({ page, request }) => {
     test.setTimeout(60_000);
     await page.goto(blog(lang, `projects/notes/${slug}/`));
+    // Steps are uncovered while scrolling, never faded: half-faded text cannot be read.
+    expect(await page.locator('.seq-steps li').evaluateAll(all => all.filter(s => getComputedStyle(s).opacity !== '1').length)).toBe(0);
     await checkPage(page);
     await checkLanguages(page);
     await checkAxe(page);
@@ -111,7 +113,7 @@ for (const lang of LANGS) test.describe(`projects ${lang}`, () => {
     await page.goto(blog(lang, 'projects/'));
     const links = page.locator('section[aria-labelledby="private"] a');
     const paths = await links.evaluateAll(all => all.map(a => (a as HTMLAnchorElement).pathname));
-    expect(paths).toHaveLength(4);
+    expect(paths).toHaveLength(5);
     for (const path of paths) {
       await page.goto(path);
       await checkPage(page);

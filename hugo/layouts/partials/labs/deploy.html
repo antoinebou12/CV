@@ -1,0 +1,23 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="deploy" hidden>
+  <p class="demo-ask">{{ if $fr }}Une seule commande : que fait-elle vraiment ?{{ else }}One command: what does it really do?{{ end }}</p>
+  <div class="demo-controls">
+    <fieldset>
+      <legend>{{ if $fr }}La situation{{ else }}The situation{{ end }}</legend>
+      <div class="deploy-pick">
+        <label><input type="radio" name="deploy-case" data-in="now" value="first" checked> {{ if $fr }}Rien n’existe encore{{ else }}Nothing exists yet{{ end }}</label>
+        <label><input type="radio" name="deploy-case" data-in="now" value="same"> {{ if $fr }}Rien n’a changé{{ else }}Nothing changed{{ end }}</label>
+        <label><input type="radio" name="deploy-case" data-in="now" value="route"> {{ if $fr }}J’ajoute un site{{ else }}I add a site{{ end }}</label>
+        <label><input type="radio" name="deploy-case" data-in="now" value="lost"> {{ if $fr }}Le serveur a disparu{{ else }}The server is gone{{ end }}</label>
+      </div>
+    </fieldset>
+    <div class="deploy-pick">
+      <label><input type="checkbox" data-in="typo"> {{ if $fr }}Faire une faute dans le fichier des sites{{ else }}Make a mistake in the file of sites{{ end }}</label>
+      <label><input type="checkbox" data-in="check" checked> {{ if $fr }}Vérifier ce fichier avant de l’utiliser{{ else }}Check that file before using it{{ end }}</label>
+    </div>
+    <p class="demo-row"><button type="button" class="demo-go" data-run>{{ if $fr }}Déployer{{ else }}Deploy{{ end }}</button></p>
+  </div>
+  <ol class="deploy-steps" data-steps></ol>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Version simplifiée : aucun serveur n’est touché. Le vrai script pose la même première question et saute les mêmes étapes. La vérification avant l’utilisation est l’ordre que je recommande. Mon code, lui, vérifie encore après, et redémarre Caddy à chaque fois.{{ else }}Simplified: no server is touched. The real script asks the same first question and skips the same steps. Checking before using is the order I recommend. My own code still checks afterwards, and restarts Caddy every time.{{ end }}</p>
+</div>

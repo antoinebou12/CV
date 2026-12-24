@@ -1,0 +1,22 @@
+cloud "Cloudflare" as cf
+node "Rented server, Ubuntu" as vps {
+  component "Firewall and ban list" as fw
+  rectangle "Docker" {
+    component "Caddy\ncustom build" as caddy
+    component "CrowdSec\nshared block list" as cs
+    component "Umami, optional\nvisits and database" as um
+  }
+  folder "Access logs" as logs
+}
+cloud "GitHub Pages\npublic pages" as pages
+component "Private apps" as apps
+cf --> fw
+fw --> caddy
+caddy -right-> cs : blocked?
+caddy -left-> um
+caddy --> logs : writes
+cs --> logs : reads
+caddy --> pages
+caddy --> apps
+logs -[hidden]down-> pages
+logs -[hidden]down-> apps

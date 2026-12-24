@@ -8,6 +8,8 @@
 
 Each entry links the HTML page and its Markdown view (append `index.md` to the URL).
 
+- [Website infrastructure: a server described in files](https://antoineboucher.info/CV/blog/projects/notes/infrastructure/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/infrastructure/index.md) · 2026-12-24
+  Terraform, Ansible and Caddy files that create, configure and test the server in front of my sites, started with one command.
 - [Trailer highlights: the liveliest ten seconds](https://antoineboucher.info/CV/blog/projects/notes/trailer-highlights/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/trailer-highlights/index.md) · 2026-12-24
   A Python tool that measures how fast the picture moves in a film trailer, then cuts out its busiest ten seconds.
 - [Surface viewer: terrains and 3D models in the browser](https://antoineboucher.info/CV/blog/projects/notes/surface-viewer/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/surface-viewer/index.md) · 2026-12-24

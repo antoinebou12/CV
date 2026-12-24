@@ -1,0 +1,24 @@
+node "Mon ordinateur" as pc {
+  artifact "Les fichiers\ndans Git" as files
+  component "Une commande" as just
+  component "Terraform" as tf
+  component "Ansible" as an
+  database "État\nce qui existe" as st
+}
+cloud "GitHub Actions\nvérifie, puis même commande\n(prêt, pas encore activé)" as gh
+cloud "DigitalOcean\nloue le serveur" as do
+cloud "Cloudflare\ngarde les noms" as cf
+node "Le serveur" as vps {
+  component "Docker" as dk
+  component "Caddy" as caddy
+}
+files -right-> just
+files ..> gh : à chaque envoi
+just --> tf : 1
+just --> an : 4
+tf -right-> st : retient
+tf --> do : 2. crée
+tf --> cf : 3. dirige\nles noms
+do --> vps
+an --> dk : 5. installe
+dk -right-> caddy : 6. démarre

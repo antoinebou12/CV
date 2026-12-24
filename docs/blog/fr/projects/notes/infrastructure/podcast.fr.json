@@ -1,0 +1,64 @@
+{
+  "title": "Une commande, deux chemins",
+  "lines": [
+    {
+      "speaker": "B",
+      "text": "Antoine a un dossier capable de créer un serveur. Qu’est-ce qu’il y a dedans ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Une description. Quelle machine louer, quels noms y mènent, quoi installer, et quel site répond à quel nom."
+    },
+    {
+      "speaker": "B",
+      "text": "Et une commande qui lit tout ça."
+    },
+    {
+      "speaker": "A",
+      "text": "Une commande, deux chemins. Elle cogne à la porte du serveur. Si quelqu’un répond, elle change seulement ce qui diffère. Si personne ne répond, elle demande avant de dépenser, puis elle en construit un neuf."
+    },
+    {
+      "speaker": "B",
+      "text": "J’aime bien qu’elle demande."
+    },
+    {
+      "speaker": "A",
+      "text": "Il y a une autre commande qui ne demande pas. Elle efface l’ancien serveur et repart de zéro. Il fait attention avec celle-là."
+    },
+    {
+      "speaker": "B",
+      "text": "Qu’est-ce qui tourne, une fois que c’est construit ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Caddy, qui reçoit chaque visite et l’envoie au bon endroit. CrowdSec, qui lit les journaux et cherche les attaques. Et un compteur de visites, s’il en veut un."
+    },
+    {
+      "speaker": "B",
+      "text": "Deux outils peuvent modifier les noms du site, non ? Ils ne se chicanent pas ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Ils pourraient. Alors Terraform laisse un petit drapeau qui dit : ces noms sont à moi. Ansible le voit, vérifie qu’ils existent, et n’y touche pas."
+    },
+    {
+      "speaker": "B",
+      "text": "Qu’est-ce qui ne marche pas encore ?"
+    },
+    {
+      "speaker": "A",
+      "text": "La page le dit franchement. GitHub ne fait pas le déploiement. Le fichier des sites est vérifié alors qu’il sert déjà. Et chaque déploiement redémarre Caddy, même quand rien n’a changé."
+    },
+    {
+      "speaker": "B",
+      "text": "Donc il reste du travail."
+    },
+    {
+      "speaker": "A",
+      "text": "Il en reste, et tu peux essayer le meilleur ordre dans la petite démo. Fais une faute dans le fichier, vérifie-le d’abord, et regarde les sites rester en ligne."
+    }
+  ],
+  "audio_hash": "2f9aea5c2d650521",
+  "duration_seconds": 100,
+  "source_hash": "328ce9e738f6238f"
+}

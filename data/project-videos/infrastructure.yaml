@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: A server you can throw away and get back with one command.
+  goal:
+    - A server set up by hand works until the day it dies, and then nobody remembers how it was made.
+    - This project describes the whole server in text files, so the real machine is only a copy.
+  parts: [Text files, Terraform, Ansible, Caddy]
+  how:
+    - Terraform creates what should exist, one server and the names that lead to it.
+    - Ansible installs what is missing, and Caddy sends each visitor to the right site.
+  uses:
+    - { label: Add a site, say: "Write one block, deploy, and the new site is online." }
+    - { label: Start again, say: "Lost the server? The same files build another one." }
+    - { label: Look first, say: "Ask for the plan and see what would change before paying." }
+  close: The files are the original. The server is just a copy.
+fr:
+  tagline: Un serveur qu'on peut jeter et retrouver avec une commande.
+  goal:
+    - Un serveur configuré à la main marche jusqu'au jour où il meurt, et personne ne se rappelle comment il était fait.
+    - Ce projet décrit tout le serveur dans des fichiers texte, et la vraie machine n'est qu'une copie.
+  parts: [Fichiers texte, Terraform, Ansible, Caddy]
+  how:
+    - Terraform crée ce qui doit exister, un serveur et les noms qui y mènent.
+    - Ansible installe ce qui manque, et Caddy envoie chaque visiteur vers le bon site.
+  uses:
+    - { label: Ajouter un site, say: "Écrivez un bloc, déployez, et le nouveau site est en ligne." }
+    - { label: Recommencer, say: "Le serveur est perdu ? Les mêmes fichiers en construisent un autre." }
+    - { label: Regarder d'abord, say: "Demandez le plan et voyez ce qui changerait avant de payer." }
+  close: L'original, ce sont les fichiers. Le serveur n'est qu'une copie.
