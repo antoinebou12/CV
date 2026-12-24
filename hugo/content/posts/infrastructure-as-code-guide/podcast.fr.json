@@ -1,0 +1,92 @@
+{
+  "title": "Le serveur qu’on peut jeter",
+  "lines": [
+    {
+      "speaker": "B",
+      "text": "Imagine que quelqu’un supprime le serveur devant le site d’Antoine. Sa soirée est gâchée ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Pas vraiment. Il tape une commande, il répond oui, et il va se faire un thé. Le même serveur se reconstruit à partir de quelques fichiers texte."
+    },
+    {
+      "speaker": "B",
+      "text": "Donc l’original, ce sont les fichiers, et le serveur est une copie."
+    },
+    {
+      "speaker": "A",
+      "text": "C’est toute l’idée de l’infrastructure en tant que code. Suivons d’abord une visite. Tu ouvres sa page. La demande passe par Cloudflare, puis par un petit serveur loué, puis par GitHub, qui garde les vraies pages."
+    },
+    {
+      "speaker": "B",
+      "text": "À quoi sert le petit serveur, si GitHub a les pages ?"
+    },
+    {
+      "speaker": "A",
+      "text": "C’est la réception. Le programme s’appelle Caddy. Il lit le nom que tu as demandé et t’envoie à la bonne porte. Le blogue est une porte. Ses applications privées en sont d’autres."
+    },
+    {
+      "speaker": "B",
+      "text": "Et qui construit la réception ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Deux outils. Terraform s’occupe de ce qui doit exister : un serveur, et les noms qui y mènent. Ansible s’occupe de ce qu’il y a dedans : Docker, un pare-feu, Caddy."
+    },
+    {
+      "speaker": "B",
+      "text": "Pourquoi pas un seul outil pour les deux ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Ils ne sont pas bons aux mêmes choses. Terraform loue l’appartement vide. Ansible y met les meubles, et si le divan est déjà là, il le laisse tranquille."
+    },
+    {
+      "speaker": "B",
+      "text": "C’est pour ça qu’il peut recommencer autant qu’il veut."
+    },
+    {
+      "speaker": "A",
+      "text": "Exactement. Un court script les met dans l’ordre. Il pose d’abord une question : est-ce que le serveur répond ? Si oui, Terraform n’est même pas appelé."
+    },
+    {
+      "speaker": "B",
+      "text": "Je pensais que GitHub faisait tout ça tout seul."
+    },
+    {
+      "speaker": "A",
+      "text": "Les étapes sont écrites, mais il ne les a pas encore activées. Terraform tient un carnet de ce qu’il a créé, et ce carnet est sur son ordinateur. Une machine chez GitHub commence avec une page blanche. Elle croirait qu’il n’y a pas de serveur, et elle en commanderait un autre."
+    },
+    {
+      "speaker": "B",
+      "text": "Alors le carnet doit déménager en premier."
+    },
+    {
+      "speaker": "A",
+      "text": "Vers un endroit partagé, avec un verrou, pour qu’un seul y écrive à la fois. C’est sa prochaine étape."
+    },
+    {
+      "speaker": "B",
+      "text": "Est-ce que je peux essayer sans carte de crédit ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Oui, et c’est la meilleure partie de l’article. Deux petits fichiers, Docker, et tu as une réception avec deux petits sites sur ton propre ordinateur. Ajoutes-en un troisième. Ensuite, enlève une accolade et demande à Caddy de vérifier le fichier."
+    },
+    {
+      "speaker": "B",
+      "text": "Et il se plaint."
+    },
+    {
+      "speaker": "A",
+      "text": "Il se plaint, et tes sites restent en ligne, parce qu’il a vérifié avant de s’en servir. Après, supprime tout et redémarre. Tout revient, parce que tu n’as jamais supprimé l’original."
+    },
+    {
+      "speaker": "B",
+      "text": "Deux fichiers. Je pense que je peux gérer deux fichiers."
+    }
+  ],
+  "audio_hash": "b7a0f0b408d93dc0",
+  "duration_seconds": 167,
+  "source_hash": "87432cd06b8f2df8"
+}

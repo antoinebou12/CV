@@ -111,7 +111,7 @@ for (const lang of LANGS) test.describe(`projects ${lang}`, () => {
     await page.goto(blog(lang, 'projects/'));
     const links = page.locator('section[aria-labelledby="private"] a');
     const paths = await links.evaluateAll(all => all.map(a => (a as HTMLAnchorElement).pathname));
-    expect(paths).toHaveLength(4);
+    expect(paths).toHaveLength(5);
     for (const path of paths) {
       await page.goto(path);
       await checkPage(page);

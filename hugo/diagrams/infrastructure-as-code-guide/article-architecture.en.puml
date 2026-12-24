@@ -1,0 +1,12 @@
+left to right direction
+actor "Visitor" as v
+cloud "Cloudflare\nknows the address,\nhides the server" as cf
+node "Small rented server" as s {
+  component "Caddy\nreads the name,\nchooses the door" as caddy
+}
+cloud "GitHub Pages\nthis site and blog" as pages
+component "My own apps\nin private" as apps
+v --> cf : 1. asks for\nthe site
+cf --> caddy : 2. passes\nit on
+caddy --> pages : 3a. public pages
+caddy --> apps : 3b. private apps

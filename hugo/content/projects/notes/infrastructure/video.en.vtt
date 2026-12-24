@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 346d6cb211eb8e61
+
+00:00:00.500 --> 00:00:03.323
+A server you can throw away and get back with one command.
+
+00:00:04.593 --> 00:00:09.403
+A server set up by hand works until the day it dies, and then nobody remembers how it was made.
+
+00:00:09.723 --> 00:00:15.199
+This project describes the whole server in text files, so the real machine is only a copy.
+
+00:00:16.469 --> 00:00:20.823
+Terraform creates what should exist, one server and the names that lead to it.
+
+00:00:21.143 --> 00:00:25.826
+Ansible installs what is missing, and Caddy sends each visitor to the right site.
+
+00:00:27.096 --> 00:00:30.304
+Write one block, deploy, and the new site is online.
+
+00:00:30.624 --> 00:00:33.233
+Lost the server? The same files build another one.
+
+00:00:33.553 --> 00:00:36.228
+Ask for the plan and see what would change before paying.
+
+00:00:37.498 --> 00:00:40.243
+The files are the original. The server is just a copy.

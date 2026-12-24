@@ -33,6 +33,7 @@ playable:
   - { slug: retroarch-web-games, img: images/projects/play-retroarch.webp, anchor: [play-it-here, jouez-ici], title: ["A Game Boy puzzle in RetroArch", "Un casse-tête Game Boy dans RetroArch"], text: ["The real emulator, running a free game. Works with a keyboard or by touch.", "Le vrai émulateur, avec un jeu libre. Au clavier ou au doigt."] }
 # Small demos, placed in a page with the `try` shortcode. The projects page finds them by itself and needs a name for each.
 tries:
+  - [deploy, "Deploy a website, or break it safely", "Déployez un site, ou cassez-le sans risque"]
   - [sand, "Pour sand, water and lava", "Versez du sable, de l’eau et de la lave"]
   - [wordgame, "Guess the word of the day", "Devinez le mot du jour"]
   - [friction, "Push a block that slides more easily one way", "Poussez un bloc qui glisse mieux dans un sens"]
@@ -86,6 +87,7 @@ upstream:
   - { repo: surfalize, url: "https://github.com/fredericjs/surfalize", prs: [20], what: ["Reads TrueMap height maps", "Lecture des cartes de hauteur TrueMap"] }
 # These repositories are not public. Their pages explain the idea and how it works, without names, links or code.
 private:
+  - { page: infrastructure, name: ["Website infrastructure", "Infrastructure du site"], text: ["The files that build and configure the server in front of this site, with one command.", "Les fichiers qui créent et configurent le serveur placé devant ce site, avec une seule commande."] }
   - { page: trailer-highlights, name: ["Trailer highlights", "Moments forts d’une bande-annonce"], text: ["Finds the liveliest ten seconds of a film trailer by measuring how fast the picture moves and changes.", "Trouve les dix secondes les plus vivantes d’une bande-annonce en mesurant la vitesse à laquelle l’image bouge et change."] }
   - { page: shared-free-time, name: ["Shared free time", "Temps libre en commun"], text: ["Compares two weekly calendars and shows when both people are free.", "Compare deux calendriers de la semaine et montre quand les deux personnes sont libres."] }
   - { page: film-suggestions, name: ["Film suggestions", "Suggestions de films"], text: ["Suggests films from people who rated like you, or from titles close in meaning.", "Propose des films selon les gens qui notent comme vous, ou selon le sens d’un titre."] }

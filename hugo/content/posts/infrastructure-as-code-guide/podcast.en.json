@@ -1,0 +1,92 @@
+{
+  "title": "The server you can throw away",
+  "lines": [
+    {
+      "speaker": "B",
+      "text": "Suppose somebody deletes the server in front of Antoine's website. How bad is his evening?"
+    },
+    {
+      "speaker": "A",
+      "text": "Not very. He types one command, says yes, and goes to make tea. The same server gets built again from a few text files."
+    },
+    {
+      "speaker": "B",
+      "text": "So the files are the real thing, and the server is a copy."
+    },
+    {
+      "speaker": "A",
+      "text": "That's the whole idea of infrastructure as code. Let's follow one visit first. You open his page. The request reaches Cloudflare, then a small rented server, then GitHub, which keeps the actual pages."
+    },
+    {
+      "speaker": "B",
+      "text": "What does the small server do, if GitHub has the pages?"
+    },
+    {
+      "speaker": "A",
+      "text": "It's the front desk. The program is called Caddy. It reads the name you asked for and sends you to the right door. The blog is one door. His private apps are others."
+    },
+    {
+      "speaker": "B",
+      "text": "And who builds the front desk?"
+    },
+    {
+      "speaker": "A",
+      "text": "Two tools. Terraform looks after what should exist: one server, and the names that lead to it. Ansible looks after what should be on it: Docker, a firewall, Caddy."
+    },
+    {
+      "speaker": "B",
+      "text": "Why not one tool for both?"
+    },
+    {
+      "speaker": "A",
+      "text": "They're good at different things. Terraform orders the empty apartment. Ansible moves the furniture in, and if the sofa is already there, it leaves it alone."
+    },
+    {
+      "speaker": "B",
+      "text": "That's why he can run it again and again."
+    },
+    {
+      "speaker": "A",
+      "text": "Right. A short script puts them in order. It asks one question first: does the server answer? If it does, Terraform isn't even called."
+    },
+    {
+      "speaker": "B",
+      "text": "I expected GitHub to do all of this by itself."
+    },
+    {
+      "speaker": "A",
+      "text": "The workflows are written, but he hasn't switched them on. Terraform keeps a notebook of what it created, and that notebook is on his computer. A machine at GitHub starts with a blank page. It would think there's no server, and order another one."
+    },
+    {
+      "speaker": "B",
+      "text": "So the notebook has to move first."
+    },
+    {
+      "speaker": "A",
+      "text": "To a shared place, with a lock, so only one of them writes at a time. That's his next step."
+    },
+    {
+      "speaker": "B",
+      "text": "Can I try any of this without a credit card?"
+    },
+    {
+      "speaker": "A",
+      "text": "Yes, and it's the best part of the article. Two small files, Docker, and you have a front desk with two tiny sites on your own computer. Add a third one. Then remove a brace and ask Caddy to check the file."
+    },
+    {
+      "speaker": "B",
+      "text": "And it complains."
+    },
+    {
+      "speaker": "A",
+      "text": "It complains, and your sites stay up, because it checked before using the file. Then delete everything and start it again. It comes back, because you never deleted the original."
+    },
+    {
+      "speaker": "B",
+      "text": "Two files. I think I can manage two files."
+    }
+  ],
+  "audio_hash": "e09f12c0639c91b8",
+  "duration_seconds": 143,
+  "source_hash": "012204fbd83f0955"
+}

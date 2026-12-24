@@ -241,6 +241,13 @@
   ],
   "posts/aws-certified-cloud-practitioner/index.fr.md": [
     {
+      "title": "guide officiel",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.aws.amazon.com"
+    },
+    {
       "title": "AWS Skill Builder",
       "url": "https://skillbuilder.aws/",
       "author": "",
@@ -277,6 +284,13 @@
     }
   ],
   "posts/aws-certified-cloud-practitioner/index.md": [
+    {
+      "title": "official guide",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/cloud-practitioner-02/cloud-practitioner-02.html",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.aws.amazon.com"
+    },
     {
       "title": "AWS Skill Builder",
       "url": "https://skillbuilder.aws/",
@@ -721,23 +735,30 @@
   ],
   "posts/expo-manger-sante-2023/index.fr.md": [
     {
-      "title": "Article manuscript and bundled media",
-      "author": "antoinebou12",
-      "type": "Article source",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/CV/tree/main/hugo/content/posts/expo-manger-sante-2023"
+      "title": "deux semaines",
+      "url": "https://canadiangrocer.com/produce-brands-mirabel-and-vog-unite-under-new-name-gen-v",
+      "author": "",
+      "type": "Web page",
+      "publisher": "canadiangrocer.com"
     }
   ],
   "posts/expo-manger-sante-2023/index.md": [
     {
-      "title": "Article manuscript and bundled media",
-      "author": "antoinebou12",
-      "type": "Article source",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/CV/tree/main/hugo/content/posts/expo-manger-sante-2023"
+      "title": "two weeks old",
+      "url": "https://canadiangrocer.com/produce-brands-mirabel-and-vog-unite-under-new-name-gen-v",
+      "author": "",
+      "type": "Web page",
+      "publisher": "canadiangrocer.com"
     }
   ],
   "posts/graphquon-2025-university-of-toronto/index.fr.md": [
+    {
+      "title": "le fichier",
+      "url": "https://github.com/GRAPHQUON/graphquon.github.io/blob/main/2024/schedule.json",
+      "author": "GRAPHQUON",
+      "type": "Source file or documentation",
+      "publisher": "github.com"
+    },
     {
       "title": "le dépôt du site",
       "url": "https://github.com/GRAPHQUON/graphquon.github.io/pulls?q=is%3Apr+author%3Aantoinebou12+is%3Amerged",
@@ -768,6 +789,13 @@
     }
   ],
   "posts/graphquon-2025-university-of-toronto/index.md": [
+    {
+      "title": "the file",
+      "url": "https://github.com/GRAPHQUON/graphquon.github.io/blob/main/2024/schedule.json",
+      "author": "GRAPHQUON",
+      "type": "Source file or documentation",
+      "publisher": "github.com"
+    },
     {
       "title": "the site's repository",
       "url": "https://github.com/GRAPHQUON/graphquon.github.io/pulls?q=is%3Apr+author%3Aantoinebou12+is%3Amerged",
@@ -827,6 +855,24 @@
       "author": "community-scripts",
       "type": "Software repository",
       "publisher": "github.com"
+    }
+  ],
+  "posts/infrastructure-as-code-guide/index.fr.md": [
+    {
+      "title": "Docker",
+      "url": "https://docs.docker.com/get-started/get-docker/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.docker.com"
+    }
+  ],
+  "posts/infrastructure-as-code-guide/index.md": [
+    {
+      "title": "Docker",
+      "url": "https://docs.docker.com/get-started/get-docker/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.docker.com"
     }
   ],
   "posts/ipc-toolkit-contact-library/index.fr.md": [
@@ -1661,6 +1707,13 @@
       "author": "",
       "type": "Web page",
       "publisher": "pypi.org"
+    },
+    {
+      "title": "TrueMapData",
+      "url": "https://github.com/ETSim/TrueMapData",
+      "author": "ETSim",
+      "type": "Software repository",
+      "publisher": "github.com"
     }
   ],
   "posts/truemapdata-height-maps/index.md": [
@@ -1691,6 +1744,13 @@
       "author": "",
       "type": "Web page",
       "publisher": "pypi.org"
+    },
+    {
+      "title": "TrueMapData",
+      "url": "https://github.com/ETSim/TrueMapData",
+      "author": "ETSim",
+      "type": "Software repository",
+      "publisher": "github.com"
     }
   ],
   "posts/uml-mcp/index.fr.md": [

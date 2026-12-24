@@ -1,0 +1,19 @@
+start
+:Charger les réglages
+et tester les clés;
+if (Le serveur répond-il ?) then (oui)
+  :Le garder;
+else (non)
+  :Demander avant de dépenser;
+  :Terraform crée le serveur
+et dirige les noms vers lui;
+  :Attendre sa réponse,
+trois minutes au plus;
+endif
+:Ansible compare le serveur
+à la description;
+:Installer ou changer
+seulement ce qui diffère;
+:Charger les réglages de Caddy;
+:Tester, puis afficher un résumé;
+stop

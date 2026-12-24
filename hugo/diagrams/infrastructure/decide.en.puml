@@ -1,0 +1,19 @@
+start
+:Load the settings
+and test the keys;
+if (Does the server answer?) then (yes)
+  :Keep it;
+else (no)
+  :Ask before spending money;
+  :Terraform creates the server
+and points the names at it;
+  :Wait until it answers,
+three minutes at most;
+endif
+:Ansible compares the server
+with the description;
+:Install or change
+only what differs;
+:Load the Caddy settings;
+:Test, then print a summary;
+stop

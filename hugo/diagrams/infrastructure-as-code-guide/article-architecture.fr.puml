@@ -1,0 +1,12 @@
+left to right direction
+actor "Visiteur" as v
+cloud "Cloudflare\nconnaît l'adresse,\ncache le serveur" as cf
+node "Petit serveur loué" as s {
+  component "Caddy\nlit le nom,\nchoisit la porte" as caddy
+}
+cloud "GitHub Pages\nce site et ce blogue" as pages
+component "Mes propres applis\nen privé" as apps
+v --> cf : 1. demande\nle site
+cf --> caddy : 2. transmet
+caddy --> pages : 3a. pages publiques
+caddy --> apps : 3b. applis privées
