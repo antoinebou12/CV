@@ -1,7 +1,7 @@
 ---
 title: "Field notes from three tech events in 2023"
 date: 2023-09-28T20:47:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "What a Run:ai webinar, a Snowflake breakfast and a GitHub Copilot evening changed in how I think about GPUs, data and AI pair programming."
 translationKey: runai-aws-inference-webinar
 post_kind: conference
@@ -40,6 +40,17 @@ The demo made it concrete. On an EKS cluster, each inference server asked for 0.
 ![Run:ai dashboard showing two GPU nodes, 1.2 GPUs allocated, two running inference workloads and 46.5 percent GPU compute utilization](images/runai-dashboard-two-gpus.jpeg "Two GPUs in the cluster, 1.2 allocated, 46.5% of the compute in use.")
 
 This one screen holds three different numbers. There are 2 cards in the cluster. Of those, 1.2 are reserved, or 60%. And the compute gauge reads 46.5%. The first number is what you pay for, the second is what has been promised to somebody, and the third is what is working at that moment.
+
+The slice size decides how much of the bill is lost in the gaps. With slices of 0.4, two fit on a card:
+
+| Servers running | Cards needed | Reserved | Share of the cards reserved |
+| --- | --- | --- | --- |
+| 1 | 1 | 0.4 | 40% |
+| 2 | 1 | 0.8 | 80% |
+| 3 | 2 | 1.2 | 60% |
+| 4 | 2 | 1.6 | 80% |
+
+It never goes above 80%, because the last 0.2 of each card is too small for anybody. With slices of 0.5, two servers would fill a card completely.
 
 I never deployed Run:ai, but I kept that gap between what is allocated and what is used. If I cannot say who holds a GPU and how busy it is, I have a shared server and no platform. I would also agree on a latency target before choosing what triggers scaling.
 

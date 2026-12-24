@@ -1,7 +1,7 @@
 ---
 title: "LegosTracker : suivre le prix des ensembles LEGO dans le temps"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un collecteur, un export de catalogue et des carnets qui suivent le prix des ensembles LEGO au fil des ans, pour collectionneurs et curieux."
 translationKey: repository-note-legostracker
 repository_note: "LegosTracker"
@@ -27,7 +27,7 @@ L'historique de l'ensemble 001-1, sorti en 1965, indique 67,50 dollars canadiens
 - Ces dates sont séparées d'environ 1,73 an. Le taux annuel constant qui donne le même résultat vaut 1,60 à la puissance 1 / 1,73, environ 1,31, soit 31 % par an.
 - Le *rendement logarithmique* vaut ln(1,60), environ 0,47. On s'en sert souvent parce que ces rendements s'additionnent : deux étapes de suite, c'est leur somme.
 
-Deux points donnent un taux, pas une tendance. C'est pourquoi le projet garde tous les points qu'il trouve.
+Deux points donnent un taux, pas une tendance. Le choix des points change aussi la réponse. Le même fichier contient d'autres valeurs pour la même période, toujours datées du 1er juin ou du 1er décembre : 266,51 en juin 2016 et 370,14 en juin 2018. Avec elles, la variation est de 39 % et non de 60 %. Les dates régulières ressemblent aux estimations du site, les autres à des ventes. Le projet garde tous les points qu'il trouve, et c'est au lecteur de se demander ce que chacun représente.
 
 ## Ce qui marche aujourd'hui
 
@@ -111,7 +111,11 @@ Si la page a un second bloc, le collecteur l'enregistre aussi, avec quatre courb
 - Un modèle de **gradient boosting** additionne de nombreux petits arbres de décision. Il colle au passé, mais au-delà de la dernière date un arbre ne peut que répéter une valeur déjà vue.
 - Une simulation **Monte Carlo** tire des pas futurs au hasard selon la moyenne et la dispersion des rendements passés. Ici, cinq trajectoires sur trois jours.
 
-Ce sont des exercices sur le comportement de chaque méthode, pas des prévisions. Un seul ensemble et quelques dizaines de points ne permettent pas davantage. Deux détails à connaître : le carnet renomme les valeurs en `C$` « USD Value » sans les convertir, et il traite des points irrégulièrement espacés comme des pas quotidiens.
+![Graphique du carnet pour l'ensemble 001-1 : une ligne bleue qui revient de 2023 à 1974 et, tout à droite, un pic rouge et gris jusqu'à 5 800](images/monte-carlo.webp "Résultat enregistré dans le carnet. La ligne bleue remonte le temps : voilà l'indice.")
+
+Ce graphique cache une erreur qu'un tableau ne montrerait pas. Le fichier donne d'abord les dates irrégulières, puis les régulières : il n'est donc pas en ordre chronologique. La simulation mesure le pas d'une ligne à la suivante, et l'un de ces pas revient de 597,24 en décembre 2023 à 8,31 en décembre 1974. Son rendement logarithmique vaut ln(8,31 / 597,24), environ -4,27, comme si l'ensemble avait perdu 99 % de sa valeur en une nuit. Trier d'abord les lignes par date ramène la dispersion des pas de 0,65 à 0,41. Le carnet les trie bien, deux cellules plus loin.
+
+Ce sont des exercices sur le comportement de chaque méthode, pas des prévisions. Un seul ensemble et 79 points de deux sortes ne permettent pas davantage. Deux détails à connaître : le carnet renomme les valeurs en `C$` « USD Value » sans les convertir, et il traite des points irrégulièrement espacés comme des pas quotidiens.
 
 ## Le lancer
 

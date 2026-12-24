@@ -2,7 +2,7 @@
 post_kind: article
 title: "Reconnaître un clap et une main levée avec une Kinect et p5.js"
 date: 2024-03-15T10:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Un sketch qui lit le squelette d'une Kinect v2 dans le navigateur, réagit à six gestes, et s'est trompé sur deux d'entre eux."
 translationKey: kinectron-p5-sketch-gif
 topic: maker
@@ -30,6 +30,16 @@ Pour un cours de programmation créative, je voulais un sketch qu'on contrôle e
 Chaque articulation a une position entre 0 et 1 dans l'image. Dessiner le squelette revient donc à placer un point par articulation, multiplié par la taille du canevas. Toutes les distances du code sont aussi des fractions de l'image. Un clap à 0,05, c'est 5 % du cadre, qu'on soit proche ou loin, ce qui annonce déjà un problème : du fond de la salle, vos mains paraissent plus proches l'une de l'autre qu'elles ne le sont.
 
 Des mains à 20 cm l'une de l'autre, à quatre mètres, occupent la même part de l'image que des mains à 10 cm, à deux mètres. Une solution serait de comparer cet écart à quelque chose qui rapetisse au même rythme, comme la largeur de vos propres épaules.
+
+Prenons une personne aux épaules larges de 40 cm, avec les mains à 10 cm l'une de l'autre. Supposons que l'image couvre 2,8 m à deux mètres du capteur, et le double à quatre mètres :
+
+| Distance du capteur | Écart des mains, en part de l'image | Épaules | Mains ÷ épaules |
+| --- | --- | --- | --- |
+| 2 m | 0,036, un clap selon ma règle | 0,143 | 0,25 |
+| 4 m | 0,018, un clap | 0,071 | 0,25 |
+| 1 m | 0,071, pas un clap | 0,286 | 0,25 |
+
+Le même geste passe ou échoue selon l'endroit où l'on se tient. La dernière colonne, elle, ne bouge pas : une règle comme « moins du tiers des épaules » voudrait dire la même chose partout dans la pièce.
 
 ## Six gestes, retrouvés par leur nom
 
@@ -73,6 +83,19 @@ Voici cinq images de suite avec les mains jointes. « Levé » veut dire que le 
 | 5 | Baissé | Feux d'artifice, drapeau levé | Rien |
 
 La colonne « drapeau avant » vaut pour mon code. Avec la correction, le drapeau reste levé de l'image 1 jusqu'à la fin de la minuterie. Des mains jointes pendant trois secondes compteraient quand même environ une fois par seconde. Pour ne les compter qu'une fois, le drapeau devrait aussi attendre que les mains se séparent.
+
+Cette version-là n'a plus besoin de minuterie. Elle n'a pas été essayée avec un capteur :
+
+```javascript
+if (distance < 0.05 && !isClapped) {
+  isClapped = true;
+  triggerFireworks(x, y);
+} else if (distance > 0.08) {
+  isClapped = false;
+}
+```
+
+Les deux seuils sont différents exprès. Un capteur tremble, et des mains tenues à exactement 0,05 donneraient 0,049, 0,051, 0,049. Avec un seul seuil, chaque tremblement compterait comme un nouveau clap. Ici, il faut vraiment ouvrir les mains avant que le suivant compte. Un thermostat fait pareil, pour que le chauffage ne s'allume pas et ne s'éteigne pas toutes les quelques secondes.
 
 J'avais aussi relié le clap à quelque chose de réel. Le sketch envoyait une requête à un petit serveur Node, qui se servait de la bibliothèque [tuyapi](https://github.com/codetheweb/tuyapi) pour allumer ou éteindre un appareil connecté. Cette partie se comportait bien, parce que chaque nouveau clap annulait la minuterie précédente et que seule la dernière envoyait la requête.
 

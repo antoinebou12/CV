@@ -1,7 +1,7 @@
 ---
 title: "Trouver des films similaires, et ce que cache un score"
 date: 2024-05-14T16:55:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Cinq encodeurs de texte, 631 films, PostgreSQL et Qdrant : pourquoi un score de 0,8 peut ne rien dire, et ce que MovieLens encode vraiment."
 translationKey: vector-databases-similar-movies
 post_kind: article
@@ -28,6 +28,10 @@ Quand je cherche des films proches de *La Matrice*, mon notebook répond avec se
 Les [notebooks](https://github.com/AlgoETS/SimilityVectorEmbedding) partent d’un catalogue de 631 films. Pour chacun, je réunis le titre, l’année, les genres, la distribution, la réalisation et le résumé en un seul texte, qu’un encodeur transforme en vecteur. Deux films se ressemblent quand leurs vecteurs pointent presque dans la même direction : c’est ce que mesure la similarité cosinus.
 
 Un vecteur est une liste de nombres, qu’on peut imaginer comme une flèche. La similarité cosinus ne regarde que l’angle entre deux flèches. Elle vaut 1 quand elles pointent du même côté et 0 quand elles sont à angle droit. Un score de 75 % n’est donc pas une probabilité, et il ne veut pas dire que les trois quarts des deux films se ressemblent. Il dit à quel point l’angle est petit entre deux textes, tels qu’un encodeur précis les lit.
+
+Voici trois films inventés, avec deux nombres chacun. Changez d’abord leur longueur, puis tournez-en un.
+
+{{< try "cosine" >}}
 
 J’ai rangé les vecteurs dans PostgreSQL avec pgvector, à côté des colonnes ordinaires. Chercher des voisins restait ainsi du simple SQL (version allégée) :
 
@@ -99,6 +103,8 @@ Prenons un film auquel vous avez donné une seule étoile. Les notes stockées v
 | Centrée d’abord : -1 | -1 × 1 = -1, plus loin | -1 × -1 = 1, plus proche de vous |
 
 La première ligne est ce que faisait mon formulaire. Il vous envoyait vers les mauvaises personnes.
+
+À quel point ? Prenons la même recherche, refaite dans un petit script sur les notes de la version 100K, avec cinq étoiles pour *Fargo* et une pour *Independence Day*. Envoyées telles quelles, les notes mènent à 20 voisins qui ont tous aimé *Independence Day*, et *Star Wars* arrive en tête. Centrées d’abord, elles mènent à 20 personnes qui l’ont toutes mal noté, et la première suggestion devient *The Shawshank Redemption*.
 
 ## Un modèle local sur les mêmes lignes
 

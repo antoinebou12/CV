@@ -1,0 +1,13 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="wordgame" hidden>
+  <p class="demo-ask">{{ if $fr }}Quel est le mot caché de cinq lettres ?{{ else }}What is the hidden five-letter word?{{ end }}</p>
+  <div class="wg-grid" data-board aria-hidden="true"></div>
+  <ul class="demo-key"><li class="ok">{{ if $fr }}Bonne place{{ else }}Right place{{ end }}</li><li class="near">{{ if $fr }}Ailleurs dans le mot{{ else }}Elsewhere in the word{{ end }}</li><li class="no">{{ if $fr }}Pas dans le mot{{ else }}Not in the word{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <form class="demo-controls" data-form>
+    <label>{{ if $fr }}Votre essai{{ else }}Your guess{{ end }}<input type="text" data-in="word" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
+    <label class="demo-check"><input type="checkbox" data-in="fix"> {{ if $fr }}Compter chaque lettre de la réponse une seule fois{{ else }}Count each letter of the answer only once{{ end }}</label>
+    <p class="demo-row"><button class="demo-go" data-play>{{ if $fr }}Jouer ce mot{{ else }}Play this word{{ end }}</button><button type="button" data-next>{{ if $fr }}Autre mot caché{{ else }}Another hidden word{{ end }}</button></p>
+  </form>
+  <p class="demo-note">{{ if $fr }}Une petite partie écrite pour cette page, avec un premier essai déjà joué. Elle accepte n’importe quelles cinq lettres. Le vrai jeu refuse un mot absent de sa liste.{{ else }}A small round written for this page, with a first guess already played. It accepts any five letters. The real game is in French and refuses a word that is not in its list.{{ end }}</p>
+</div>

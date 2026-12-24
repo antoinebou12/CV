@@ -32,6 +32,17 @@ La démonstration a rendu l’idée concrète. Sur un cluster EKS, chaque serveu
 
 Cet écran contient trois nombres différents. Il y a 2 cartes dans le cluster. De ces cartes, 1,2 est réservé, soit 60 %. Et la jauge de calcul indique 46,5 %. Le premier nombre est ce qu’on paie, le deuxième ce qu’on a promis à quelqu’un, et le troisième ce qui travaille à ce moment-là.
 
+La taille des tranches décide de la part de la facture qui se perd dans les trous. Avec des tranches de 0,4, il en entre deux par carte :
+
+| Serveurs en marche | Cartes nécessaires | Réservé | Part des cartes réservée |
+| --- | --- | --- | --- |
+| 1 | 1 | 0,4 | 40 % |
+| 2 | 1 | 0,8 | 80 % |
+| 3 | 2 | 1,2 | 60 % |
+| 4 | 2 | 1,6 | 80 % |
+
+On ne dépasse jamais 80 %, parce que le dernier 0,2 de chaque carte est trop petit pour qui que ce soit. Avec des tranches de 0,5, deux serveurs rempliraient une carte au complet.
+
 Je n’ai jamais déployé Run:ai, mais j’ai retenu cet écart entre ce qui est alloué et ce qui sert. Si je ne peux pas dire qui occupe un GPU et à quel point il travaille, j’ai un serveur partagé, pas une plateforme. Je m’entendrais aussi sur une cible de latence avant de choisir ce qui déclenche la mise à l’échelle.
 
 La latence est le temps qui passe entre une demande et sa réponse. L’ordre compte, parce qu’une carte peut être très occupée et répondre vite, ou sembler calme pendant que des gens attendent. Si la cible est une réponse dans un délai fixé, c’est cette attente qui indique quand ajouter une machine.

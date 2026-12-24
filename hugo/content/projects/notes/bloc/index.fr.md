@@ -1,7 +1,7 @@
 ---
 title: "bloc : le stockage infonuagique dans la barre latérale de Blender"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Une extension Blender pour lister, envoyer, télécharger et importer des fichiers d'Amazon S3 ou d'un serveur MinIO sans quitter la vue 3D."
 translationKey: repository-note-bloc
 repository_note: "bloc"
@@ -135,12 +135,20 @@ Il faut Blender 4.3 ou plus récent. Téléchargez `addon.py` depuis [mon fork](
 
 Donnez à la clé l'accès à un seul compartiment, et sans droit de suppression si vous ne faites que lire. Prenez une adresse `https` dès que vous sortez de votre ordinateur.
 
+## Si quelque chose ne marche pas
+
+Ces cas viennent d'une lecture du code, pas d'un essai. Aucun ne demande de modifier l'extension.
+
+| Ce que vous voyez | Pourquoi | Quoi faire |
+| --- | --- | --- |
+| L'envoi ou la suppression échoue juste après l'ouverture de Blender | Les deux utilisent un client que seuls la liste, le téléchargement et le chargement créent | Cliquez d'abord sur Refresh File List |
+| Vous avez changé de connexion et voyez encore l'ancien serveur | La liste garde le client qu'elle a déjà | Téléchargez un fichier une fois, ou redémarrez Blender |
+| Sous Windows, Download échoue pour un fichier rangé dans un dossier | L'arbre recolle le nom avec `\`, alors que le compartiment le connaît avec `/` | Tapez une partie du nom dans Search : ces boutons utilisent le nom d'origine |
+| Un gros compartiment S3 s'arrête à 1 000 noms | S3 répond une page à la fois, et le code ne demande pas la suivante | Gardez un plus petit compartiment pour Blender. Les connexions MinIO listent tout |
+
 ## Les limites
 
 - Le README annonce encore l'envoi d'un fichier avec ses textures. Le `addon.py` actuel n'envoie que le fichier `.blend`.
 - Les fichiers `.blend` se téléchargent mais ne se chargent pas dans la scène.
-- L'envoi et la suppression comptent sur un client déjà créé : rafraîchissez la liste d'abord.
-- Après un changement de connexion, la liste peut garder l'ancien client jusqu'à ce qu'un téléchargement le reconstruise.
-- Une liste S3 retourne au plus 1 000 noms, et le code ne demande pas la suite.
 - Une classe de recherche approximative existe dans le fichier, mais le panneau compare simplement le texte.
 - Le fichier de licence est GPL-3.0, alors que `pyproject.toml` dit MIT.

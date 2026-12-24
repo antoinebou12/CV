@@ -133,6 +133,14 @@ FS.mount(BFS, { root: "/home" }, "/home");
 
 A browser cannot list a web folder. That is why `entrypoint.sh` runs a small indexer at each start: it writes the table of contents the player reads.
 
+That table is one JSON file. A folder is a pair of braces, a file is the word `null`. For a made-up folder holding one game of your own, it would read:
+
+```json
+{ "cores": { "my-own-game.gb": null } }
+```
+
+This also explains the most puzzling way it can fail. A file you add to a running container is really there, and nginx would serve it, yet the player does not show it, because it is not in the table. Restarting the container runs the indexer again. A build that stops with "Failed to download archive" is another matter: libretro has no file for yesterday's date.
+
 ## Run it
 
 You need Docker. First, edit the `Dockerfile`: remove the line that runs `InternetArchive.py` and the lines that run `sort_mkdir.sh` on the folders it would have created. Then:

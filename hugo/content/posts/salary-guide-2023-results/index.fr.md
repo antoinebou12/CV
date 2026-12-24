@@ -1,7 +1,7 @@
 ---
 title: "Ce que dit un guide salarial canadien quand on lit bien ses tableaux"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Mon script prenait la taille d'une entreprise pour de l'ancienneté. Ce que disent les 14 305 lignes propres du guide salarial 2023."
 translationKey: salary-guide-2023-results
 topic: ai-data
@@ -67,5 +67,15 @@ Ce sont les fourchettes qu'annonce une firme de recrutement, et les paies réell
 La réparation ne coûte presque rien : enregistrer l'en-tête de colonne avec chaque valeur, et ne la traduire en « senior » que si l'en-tête le dit. On ajoute une unité par famille d'emplois et un avertissement quand le haut d'une fourchette dépasse trois fois le bas, et la réceptionniste comme la direction financière se font attraper dès la première exécution.
 
 {{< diagram "article-checks" "La direction financière se fait attraper à la première question. La réceptionniste, à la dernière : le haut de sa fourchette vaut plus de onze fois le bas." >}}
+
+Pourquoi trois fois ? J'ai compté. Le fichier 2023 enregistré contient 18 592 rangées, donc 55 776 fourchettes. Dans celle du milieu, le haut vaut 1,32 fois le bas. Les plus larges ressemblent à ceci :
+
+| Fourchette | Imprimée, en milliers | Haut divisé par bas |
+| --- | --- | --- |
+| Réceptionniste bilingue, comté de Simcoe, senior | 63,1 à 713,0 | 11,3 |
+| Surintendant, Montréal, senior | 80,0 à 180,0 | 2,25 |
+| Direction financière, Estrie, première colonne | 140,0 à 263,8 | 1,88 |
+
+Une limite de trois laisse beaucoup de place au-dessus des fourchettes honnêtes et signale une seule ligne sur 55 776. Deux autres tests, aussi courts que celui-là, trouvent deux autres anomalies : une fourchette qui commence à 0,0 et une autre à l'envers, de 37,5 à 37,2.
 
 J'ai laissé le guide 2024 de côté pour l'instant. Ses fourchettes de niveau débutant ne sont pas fiables dans les données enregistrées, et il est en français alors que l'édition 2023 est en anglais. Il faudra donc apparier les titres d'emploi avant de pouvoir dire comment la paie a bougé en un an.

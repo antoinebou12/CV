@@ -73,6 +73,8 @@ La seconde est l'espacement. De 1974 à 2006, il y a exactement une valeur par a
 
 En juin 2016, la valeur du calendrier était environ quatre fois plus élevée que l'autre, à moins d'un mois d'écart. La différence diminue ensuite. Deux autres jours ordinaires, à la fin de 2023, répètent simplement les 597 $ CA que le site m'affichait en février. Même cette colonne mérite donc un deuxième regard. Le fichier ne dit pas dans quel état était chaque boîte, alors je ne peux pas dire quelle colonne est la plus proche de la vérité. Je peux dire qu'une seule droite à travers les deux fait la moyenne de deux choses différentes.
 
+Ce mélange a tendu un autre piège, plus loin dans le carnet. Le fichier donne d'abord les jours ordinaires, puis le calendrier : ses lignes ne sont donc pas en ordre de date. Une droite de régression s'en moque, parce qu'elle regarde chaque point séparément. Une simulation des prix futurs, non : la mienne mesurait le pas d'une ligne à la suivante, et l'un de ces pas revenait de 597,24 $ CA en 2023 à 8,31 $ CA en 1974. La [page du projet](https://antoineboucher.info/CV/blog/fr/projects/notes/legostracker/) montre ce que ça donnait sur le graphique.
+
 La valeur actuelle est tout aussi fragile. Mon fichier de février dit 597 $ CA. Sur la page que j'ai capturée pour l'article, la même boîte scellée vaut 265 $ CA. La boîte n'avait pas changé. L'estimation, oui.
 
 ## Si je recommençais

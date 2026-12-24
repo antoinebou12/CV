@@ -1,7 +1,7 @@
 ---
 title: "ReviewHelper : voir une demande de fusion en un seul graphe"
 date: 2026-12-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un visualiseur auto-hébergé qui change une demande de fusion en graphe de fichiers, pour le navigateur et pour les agents par MCP."
 translationKey: repository-note-reviewhelper
 repository_note: "ReviewHelper"
@@ -57,6 +57,21 @@ Agent --> Vous: Constats avec fichier et ligne
 {{< /sequence >}}
 
 La première réponse ne contient aucun correctif. L'attention d'un modèle est limitée : il demande une section à la fois, comme on sort un seul dossier d'une boîte.
+
+## Ce que les noms suffisent à dire {#grouping}
+
+Avant l'aide d'un modèle, le serveur fait un premier regroupement avec les mots des chemins. Il écarte ceux qui ne disent rien du sujet (`api`, `web`, `routes`, `test`), coupe `SaveButton` en *save* et *button*, enlève un *s* final, puis range chaque chemin sous son mot le plus fréquent. Sur les 13 fichiers de l'exemple inclus, en suivant ce code à la main, on obtient :
+
+| Groupe | Fichiers |
+| --- | --- |
+| collection | 7, de la page `web/pages/Collections.tsx` à la table de `014_collections.sql` |
+| save | 3, le nouveau bouton, l'ancien et leur test |
+| bookmark | 2, la route d'API et son service |
+| supporting | 1, `api/app.py`, qui n'a aucun mot utile |
+
+Une page se retrouve déjà à côté de sa table. Mais les noms ne disent pas que le bouton appelle la route des signets, ni que `api/app.py` contient deux modifications sans rapport. Une personne ou un modèle peut le voir. Dans le plan fait à la main pour l'exemple, ce fichier est partagé entre deux sections :
+
+![Diff côte à côte de api/app.py dans le visualiseur. Une note dit que cette section révise 1 bloc sur 2 et que le reste est révisé dans Retire the local save button](images/hunk-split.webp "Un fichier, deux raisons de changer. Chaque bloc de lignes, ou « hunk », appartient à une section.")
 
 ## Comment c'est construit
 

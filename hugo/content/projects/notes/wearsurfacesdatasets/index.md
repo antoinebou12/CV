@@ -1,7 +1,7 @@
 ---
 title: "WearSurfacesDatasets: measured surfaces as they wear"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Scanned surface maps of materials worn under known grit, load and distance, with alignment tools and a browser viewer, for graphics and wear researchers."
 translationKey: repository-note-wearsurfacesdatasets
 repository_note: "WearSurfacesDatasets"
@@ -36,6 +36,20 @@ So `Cartboard/Raw/Normal/S60/200g/800mm` is cardboard, grit 60, a 200 g mass, af
 | MDF | a circular path and a straight one |
 | PLA (3D printed) | several grits, linear and non-linear motion |
 | Unworn sandpaper | references from grit 40 to 240 |
+
+This is one of them: cardboard rubbed on grit 60 under a 200 g mass.
+
+![Four coloured relief maps of the same cardboard: random fibres at first, then one horizontal groove, then a band of ridges](images/cardboard-scans.webp "Normal maps after 0, 400, 1200 and 2400 mm of sliding, left to right and top to bottom. From the example slides in the repository.")
+
+At 0 mm there are only paper fibres. By 400 mm a few grains have dug one thin groove. By 1200 mm it is a band, and at 2400 mm fainter lines have appeared below it. Look also at the short diagonal mark at the lower right: it appears at 400 mm and stays in place afterwards. Marks like that one are what makes it possible to line the scans up.
+
+A good comparison changes one thing at a time. These sets of sequences allow it:
+
+| Question | Sequences to compare | Distances they share |
+| --- | --- | --- |
+| What does the load change? | Cardboard, 10, 20, 50, 100 and 200 g | 0, 200, 400, 800, 1200, 2000 and 2400 mm |
+| What does the grit change? | PLA, linear, grits 60, 120 and 240 | 0, 200, 400, 600 and 800 mm |
+| What happens over a long distance? | Foam alone, grit 40, 200 g | 0, then steps up to 8000 mm |
 
 The same records are also packed as WebDataset archives, `shard-0000.tar` to `shard-0839.tar`, which suit training code that reads files in a stream.
 
@@ -161,7 +175,7 @@ Python, pandas and pyarrow handle the tables, OpenCV the image work. Parquet kee
 
 - The README and `metadata.json` name Alu and Resin, but no data or sequence for them is in the repository.
 - The source PNG tree used to build the dataset is not included.
-- Sequences have very different lengths. Some have only two steps, and one foam step is named `4000000mm`, which does not match the rest of the set (8000 mm at most).
+- Sequences have very different lengths. Some have only two steps, and two steps have doubtful names: `4000000mm` for foam and `200000mm` for PLA. The rest of the set stops at 8000 mm, so leave those two out until they are checked.
 - `docs/README.md` and `metadata.json` give different capture settings, so read them as descriptions, not calibration.
 - There are no automated tests.
 

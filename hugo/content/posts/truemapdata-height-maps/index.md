@@ -2,7 +2,7 @@
 project_docs: truemapdata
 title: "TrueMapData, a Python reader for measured surfaces"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "How a small reader for .tmd scans became a Python package that inspects surfaces, compares wear and exports textures at true scale."
 translationKey: truemapdata-height-maps
 topic: graphics
@@ -40,6 +40,8 @@ That same month I also contributed a `.tmd` reader to [Surfalize](https://github
 ## Look before you export
 
 The most useful habit I took from this project is to look at the raw heights first. A profile, which is a single slice through the surface, shows a tilt, a spike or a wrong unit in a second.
+
+One of the sample files makes the case better than I can. `Euro coin.tmd` holds 416,016 points. Ask NumPy for their average and it answers about minus 2.9 billion millimetres. The coin is fine. In 120,436 places, 29% of the grid, the file stores -10,000,000,000, far below anything the instrument could reach, which reads as its way of saying *I could not see anything here*. Set those points aside and the remaining heights run from -0.10 to 0.16 mm, as you would expect from a coin. The loader gives you the numbers as they are, so this check is yours to make.
 
 ![Line chart of height along 10 millimetres: a shallow valley near 3 mm and a peak near 6 mm](images/height-profile.webp "One row of the example surface. The horizontal axis is in millimetres because the file knows its own scale.")
 

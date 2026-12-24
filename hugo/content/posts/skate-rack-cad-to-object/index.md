@@ -2,7 +2,7 @@
 post_kind: article
 title: "A skate rack, from a CAD model to plywood"
 date: 2021-12-21T10:00:00-05:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "I had boards leaning in every corner and a rental I could not drill into, so I drew a freestanding skate rack and cut it out of plywood."
 translationKey: skate-rack-cad-to-object
 topic: maker
@@ -28,6 +28,17 @@ In December 2021 I had skateboards leaning in every corner, a snowboard with now
 The idea is two upright panels joined by cross pieces, with slots cut at an angle in the front edge. A board slides in, tips back slightly, and its own weight keeps it there. No straps and no wall anchors.
 
 Gravity does the locking. Each slot slopes down as it goes into the panel, so its closed end sits lower than its opening. To fall out, a board would first have to climb. The steeper the slot, the higher the climb.
+
+A sketch is enough to see how much the angle matters. Take a slot 20 cm long, a round number for the example and not a measurement of my rack:
+
+| Slope of the slot | How far a board must climb to get out | How far the slot reaches into the panel |
+| --- | --- | --- |
+| 10° | 3.5 cm | 19.7 cm |
+| 20° | 6.8 cm | 18.8 cm |
+| 30° | 10 cm | 17.3 cm |
+| 45° | 14.1 cm | 14.1 cm |
+
+Going from 10 to 30 degrees almost triples the climb and costs only 2.4 cm of depth. Past that, the trade gets worse: each extra degree adds a little less climb and takes away more depth.
 
 I modelled it in CAD before buying anything. The model has six short slots on each side and three cross pieces. It was a quick way to see whether the boards would clear each other, and whether the thing looked like it would stay up.
 

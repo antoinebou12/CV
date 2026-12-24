@@ -1,7 +1,7 @@
 ---
 title: "Maestro : d'une page de partition à un fichier MIDI"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Une application web d'équipe qui lit une partition numérisée avec Audiveris et rend un fichier MIDI, avec mon travail sur les conteneurs, la CI et le serveur."
 translationKey: repository-note-maestro
 repository_note: "Maestro"
@@ -101,6 +101,23 @@ def apply_custom_tempos(score, custom_tempos):
 7-12 | La page envoie une liste JSON ; une liste brisée arrête le script.
 14-21 | Chaque entrée est une mesure et une vitesse en battements par minute, appliquée à toutes les parties.
 {{< /walk >}}
+
+## Ce que le lecteur comprend d'une vraie ligne
+
+L'équipe a dessiné dix petites partitions pour mettre le lecteur à l'épreuve. Voici la première ligne de la cinquième, qui porte sur la vitesse.
+
+![Quatre mesures de musique sur deux portées, marquées dans l'ordre : croche pointée égale 200, croche pointée égale noire, Swing, Allegretto](images/test-score.webp "La première ligne de la partition d'essai 05 de l'équipe.")
+
+Le dépôt garde aussi ce qu'Audiveris y a lu. Le script cherche ensuite une vitesse dans ce texte : un nombre après un signe égal, ou un mot italien qu'il connaît.
+
+| Imprimé | Ce qu'Audiveris a noté | Vitesse retenue par le script |
+| --- | --- | --- |
+| Croche pointée = 200 | `= 200` | 200 |
+| Croche pointée = noire | `= J` | Aucune, `J` n'est pas un nombre |
+| Swing | `Swing` | Aucune, ce n'est pas une vitesse |
+| Allegretto | `Allegretto` | 120, tiré de sa table |
+
+La première rangée cache une erreur facile à manquer. La petite note devant le signe égal est perdue. Le script compte donc 200 noires par minute, alors que la partition demande 200 croches pointées, soit 150 noires. Cette mesure jouerait un tiers trop vite, et aucun message d'erreur ne le dirait. Ce tableau vient de la lecture du fichier et du script, pas d'une exécution.
 
 ## Où en est le fork {#limits}
 

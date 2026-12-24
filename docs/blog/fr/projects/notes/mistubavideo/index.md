@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/mistubavideo/index.md
 - Publié: 2026-10-24
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/ETSim/MistubaVideo
@@ -35,6 +35,18 @@ Le dépôt garde aussi un ancien programme par lots, `main.py`, pour des dossier
 | Greffon de source | Un lecteur que vous écrivez pour votre propre simulateur |
 
 Un *champ scalaire* est un nombre gardé pour chaque point d'une surface, comme une température ou une quantité de dommage. Pensez à une carte météo peinte sur l'objet. L'outil peut l'afficher en couleurs (`--look heatmap`) ou s'en servir pour passer d'un matériau à un autre (`--look material`), par exemple d'un métal propre à un métal rayé. Un rendu simple n'a besoin d'aucun champ.
+
+## Un enregistrement en trois lignes
+
+La scène d'essai montre à quel point un enregistrement a peu de choses à dire. Un programme écrit une seule fois la forme du cube et son matériau bleu, puis une ligne par image : le temps, la position du cube et sa rotation. Voici trois de ces valeurs, calculées avec la formule de `cube_throw.py`.
+
+| Temps | De côté | Hauteur | Rotation |
+| --- | --- | --- | --- |
+| 0 s | -1,2 m | 0,55 m | 0° |
+| 0,3 s | 0 m | 0,99 m | 69° |
+| 0,6 s | 1,2 m | 0,55 m | 138° |
+
+C'est une balle lancée à un ami : régulière de côté, montante puis descendante en hauteur. La commande donnée plus bas écrit 24 lignes comme celles-là. On n'y trouve ni lumière, ni caméra, ni qualité d'image, et c'est voulu. Ces choix appartiennent au rendu : on peut les changer aussi souvent qu'on veut.
 
 ## D'un dossier à une vidéo
 
@@ -106,6 +118,8 @@ class Source(Protocol):
 ## Ne refaire que ce qui a changé
 
 Une texture de surface peut compter des millions de pixels, et d'une image à l'autre seules quelques rayures apparaissent. Le code découpe le champ en tuiles de 128 pixels et reconstruit celles qui ont changé.
+
+Prenons une texture de 4096 sur 4096 pixels. Elle compte presque 17 millions de pixels, en 1 024 tuiles. Si une nouvelle rayure en traverse cinq, le programme reconstruit ces cinq-là, avec une marge autour de chacune, et laisse les 1 019 autres comme elles étaient.
 
 [packages/mitsuba_video/src/mitsuba_video/pipeline.py](https://github.com/ETSim/MistubaVideo/blob/bffb103b43426f680c2ba71170939723a233fe87/packages/mitsuba_video/src/mitsuba_video/pipeline.py#L284-L298)
 

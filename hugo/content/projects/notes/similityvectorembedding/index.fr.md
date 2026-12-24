@@ -1,7 +1,7 @@
 ---
 title: "SimilityVectorEmbedding : trouver des films proches avec des vecteurs"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Des carnets Jupyter qui transforment un catalogue de films en vecteurs et comparent des façons de trouver des films proches, pour apprendre."
 translationKey: repository-note-similityvectorembedding
 repository_note: "SimilityVectorEmbedding"
@@ -28,6 +28,12 @@ Un modèle de texte lit une description et renvoie un vecteur, une liste de nomb
 | Un dessin animé | (0, 1, 3) |
 
 La *similarité cosinus* mesure l'angle entre deux vecteurs : on multiplie terme à terme, on additionne, puis on divise par les deux longueurs. Pour les deux premiers films, la somme vaut 3×4 + 1×1 + 0×1 = 13, les longueurs √10 et √18, et 13 / (√10 × √18) donne environ 0,97. Face au dessin animé, la somme n'est que de 1, les deux longueurs valent √10, et le score est de 0,10. La première paire pointe presque dans la même direction. La seconde est presque à angle droit.
+
+Deux nombres par film suffisent pour le dessiner. Ci-dessous, le film A est une flèche courte, et le film B une longue qui finit tout près de la vôtre. Changez la longueur de l'une ou de l'autre : le classement ne bouge pas. Puis tournez-en une.
+
+{{< try "cosine" >}}
+
+Cela convient au texte : un long résumé et un court sur la même histoire doivent compter comme proches, même si l'une des flèches est plus longue.
 
 ## Ce qui marche, et ce qui ne marche pas
 

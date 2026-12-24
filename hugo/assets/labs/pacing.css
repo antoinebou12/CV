@@ -1,0 +1,3 @@
+[data-lab="pacing"] .wait { stroke: var(--lab-a); stroke-width: 1.5; opacity: .6; }
+[data-lab="pacing"] .again { fill: var(--surface-1); stroke: var(--lab-b); stroke-width: 2.5; }
+[data-lab="pacing"] .cross { fill: none; stroke: var(--lab-c); stroke-width: 2.5; }

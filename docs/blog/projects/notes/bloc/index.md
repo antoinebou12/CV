@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/bloc/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/bloc
@@ -146,13 +146,21 @@ You need Blender 4.3 or later. Download `addon.py` from [my fork](https://github
 
 Give the key access to one bucket only, and without delete rights if you just read from it. Use an `https` address for anything beyond your own computer.
 
+## If something does not work
+
+These come from reading the code, not from a test. None of them needs a change in the add-on.
+
+| What you see | Why | What to do |
+| --- | --- | --- |
+| Upload or Delete fails right after Blender starts | Both use a client that only listing, downloading or loading creates | Press Refresh File List first |
+| You switched connection and still see the old bucket's server | Listing keeps the client it already has | Download any file once, or restart Blender |
+| On Windows, Download fails on a file inside a folder | The tree joins the name with `\`, and the bucket knows it with `/` | Type part of the name in Search: those buttons use the original name |
+| A big S3 bucket stops at 1,000 names | S3 answers one page at a time, and the code does not ask for the next | Keep a smaller bucket for Blender. MinIO connections list everything |
+
 ## Limits
 
 - The README still lists uploading a file with its textures. The current `addon.py` sends only the `.blend` file.
 - `.blend` files can be downloaded but not loaded into the scene.
-- Upload and Delete rely on a client created earlier, so refresh the list first.
-- After switching connections, listing can keep using the earlier client until a download rebuilds it.
-- An S3 listing returns at most 1,000 names, and the code does not ask for the rest.
 - A fuzzy search class exists in the file, but the panel uses plain text matching.
 - The licence file is GPL-3.0, while `pyproject.toml` says MIT.
 

@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/similityvectorembedding/index.md
 - Published: 2026-11-05
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/AlgoETS/SimilityVectorEmbedding
@@ -33,6 +33,10 @@ A text model reads a description and returns a vector, a list of numbers. Films 
 | A cartoon | (0, 1, 3) |
 
 *Cosine similarity* measures the angle between two vectors: multiply them term by term, add, then divide by both lengths. For the first two films the sum is 3×4 + 1×1 + 0×1 = 13, the lengths are √10 and √18, and 13 / (√10 × √18) is about 0.97. Against the cartoon the sum is only 1, both lengths are √10, and the score is 0.10. The first pair points almost the same way. The second is nearly at a right angle.
+
+Two numbers per film are enough to draw it. Below, Film A is a short arrow and Film B a long one that ends right beside yours. Change the length of either and watch the ranking stay put, then turn one of them.
+
+This suits text: a long summary and a short one about the same story should count as close, even if one arrow is longer.
 
 ## What works, and what does not
 

@@ -1,4 +1,4 @@
-file "Données du CV\nun fichier, deux langues" as data
+file "Données du CV\ndeux langues côte à côte" as data
 file "Articles et\npages de projets" as text
 component "Scripts du CV" as scripts
 component "Hugo" as hugo

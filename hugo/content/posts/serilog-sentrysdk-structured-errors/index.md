@@ -1,7 +1,7 @@
 ---
 title: "A small .NET package that passed 300,000 downloads"
 date: 2026-10-20T10:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Serilog.Sinks.SentrySDK sends .NET logs to Sentry with their context. What it does, the choices inside it, and what 302,931 downloads really mean."
 translationKey: serilog-sentrysdk-structured-errors
 project_docs: serilog-sinks-sentrysdk
@@ -26,6 +26,10 @@ Here is the same failure, kept both ways:
 | Message | `order 512 failed` | `Order {OrderId} failed` |
 | Order number | Buried in the text | A field, `OrderId = 512` |
 | Finding every failure of order 512 | Search the wording, which may have changed | Filter on the field |
+
+You can try it here. Replace 512 with another order number: the sentence changes, but the message that Sentry receives does not, and the number stays in its own field.
+
+{{< try "logevent" >}}
 
 Used separately, they each hold half of the story. The log knows what the application was doing, and Sentry knows what blew up. Serilog has a name for a component that sends logs somewhere, a *sink*, so the missing piece was a sink that delivers to Sentry.
 

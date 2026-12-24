@@ -2,7 +2,7 @@
 project_docs: ipc-toolkit
 title: "From a broken GPU build to anisotropic friction in IPC Toolkit"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Five merged pull requests to a C++ contact library, from a two-line build fix in 2024 to direction-dependent friction in 2026."
 translationKey: ipc-toolkit-contact-library
 topic: graphics
@@ -51,6 +51,12 @@ for (size_t i = 0; i < tangential_collisions.size(); ++i) {
 ```
 
 The first pair of numbers is static friction, which holds things still. The second is kinetic friction, which slows them once they move. Press two surfaces together with 10 N and, before anything slides, they resist with up to 8 N along the first direction, 4 N along the second and about 6.3 N at 45 degrees.
+
+Drag the arrow to see the other angles. The loss is not even: from 0 to 30 degrees friction barely moves, and from 45 to 75 it falls from 6.3 N to 4.4 N.
+
+{{< try "friction" >}}
+
+The recipe has two steps. The ellipse gives a length: how strong friction is in this direction. The library then lays that length straight against the motion. Friction can hold the object back more or less, but it never steers it sideways. The next section leans on that detail.
 
 ## A PDF in the review
 

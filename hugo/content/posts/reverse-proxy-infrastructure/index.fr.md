@@ -1,7 +1,7 @@
 ---
 title: "Deux générations de mon proxy inverse, relues de près"
 date: 2026-10-22T00:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "De Caddy sur une instance EC2 à dix cents par jour à un VPS géré avec Terraform et Ansible, et ce que j’ai appris en relisant mon propre déploiement."
 translationKey: reverse-proxy-infrastructure
 post_kind: article
@@ -113,6 +113,26 @@ continue-on-error: true
 C’est un réglage courant quand on ajoute un analyseur à un vieux projet et qu’on ne veut pas être bloqué par cent avertissements le premier jour. L’erreur, c’est d’oublier de l’enlever. À partir de là, le badge vert dit que les étapes ont été exécutées, et rien de ce qu’elles ont trouvé.
 
 Les contrôles de santé avaient le même optimisme. Ils étaient écrits pour informer, jamais pour arrêter un déploiement, et presque n’importe quelle réponse HTTP leur convenait. Une page d’erreur du proxy prouve que le proxy est debout. Elle ne dit pas si l’application derrière fonctionne. Un contrôle utile demande à une page importante un code et une phrase que je sais devoir y trouver, et arrête tout quand la réponse est mauvaise.
+
+Dans sa plus petite forme, avec une adresse d’exemple, c’est une seule commande :
+
+```bash
+curl --fail --silent --max-time 10 \
+  https://example.com/ \
+  | grep --quiet "Derniers articles" \
+  || exit 1
+```
+
+`--fail` transforme un code d’erreur en réponse vide, `grep` cherche la phrase, et `exit 1` est ce qui arrête le déploiement.
+
+| Ce que reçoit le visiteur | « Toute réponse est bonne » | Une page, une phrase |
+| --- | --- | --- |
+| La bonne page | Passe | Passe |
+| La page d’erreur du proxy, code 502 | Passe | Arrête |
+| Un code 200 avec une page vide | Passe | Arrête |
+| La bonne page, mais la phrase a été reformulée | Passe | Arrête, à tort |
+
+La dernière rangée est le prix à payer : quand le texte change, le contrôle doit changer aussi. Je préfère cette fausse alerte aux deux silences au-dessus.
 
 ## L’ordre dans lequel je le construirais
 

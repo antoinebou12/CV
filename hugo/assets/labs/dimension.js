@@ -274,7 +274,7 @@ void main(){ float sh=lit(); if(catcher>0.){ o=vec4(0,0,0,(1.-sh)*catcher*smooth
   let name = 'arm', toy = null, running = false, visible = true, queued = false, alive = true, t0 = 0, debt = 0, said = '', ticket = 0, tries = 0; // a browser remembers a failed import, so a new try needs a new address
   const loaded = {}, sets = {};
   const read = i => (i.type === 'checkbox' ? i.checked : i.tagName === 'SELECT' && isNaN(i.value) ? i.value : Number(i.value));
-  $$('[data-for]').forEach(box => { const s = sets[box.dataset.for] = {}; box.querySelectorAll('[data-set]').forEach(i => { s[i.dataset.set] = read(i); i.addEventListener('input', () => { s[i.dataset.set] = read(i); const o = i.parentElement.querySelector('output'); if (o) o.textContent = num(Number(i.value), (i.step.split('.')[1] || '').length); if (toy) { toy.change(i.dataset.set); wake(); } }); }); });
+  $$('[data-for]').forEach(box => { const s = sets[box.dataset.for] = {}; box.querySelectorAll('[data-set]').forEach(i => { s[i.dataset.set] = read(i); i.addEventListener('input', () => { s[i.dataset.set] = read(i); const o = i.parentElement.querySelector('.val'); if (o) o.textContent = num(Number(i.value), (i.step.split('.')[1] || '').length); if (toy) { toy.change(i.dataset.set); wake(); } }); }); });
   const say = t => { if (t !== said) { said = t; out.textContent = t; } };
   function wake() { alive = true; if (!queued && toy) { queued = true; requestAnimationFrame(frame); } }
   function frame(now) {

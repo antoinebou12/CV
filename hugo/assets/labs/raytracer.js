@@ -371,7 +371,7 @@ void main(){ vec4 a=texelFetch(full,ivec2(gl_FragCoord.xy),0); vec2 p=gl_FragCoo
   function change(rebuild) { if (!scene) return; if (rebuild) load(); restart(); if (!running) play(true); }
   const fields = {}; $$('[data-set]').forEach(i => { fields[i.dataset.set] = i; });
   function sync() {
-    for (const k in fields) { fields[k].value = st[k]; const o = fields[k].parentElement.querySelector('output'); if (o) o.textContent = num(st[k]); }
+    for (const k in fields) { fields[k].value = st[k]; const o = fields[k].parentElement.querySelector('.val'); if (o) o.textContent = num(st[k]); }
     $$('[data-for]').forEach(e => { const [k, v] = (e.dataset.when || '').split('='); e.hidden = !e.dataset.for.split(' ').includes(name) || (name === 'box' && k && !v.split('|').includes(st[k])); });
     $$('[data-scene]').forEach(b => b.setAttribute('aria-pressed', b.dataset.scene === name));
   }

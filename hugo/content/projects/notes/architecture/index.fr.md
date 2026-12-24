@@ -1,7 +1,7 @@
 ---
 title: "architecture : un laboratoire maison dessiné en texte"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un instantané archivé de mon labo maison en schémas : une version texte en C4 PlantUML et une version dessinée dans draw.io, pour qui documente des serveurs."
 translationKey: repository-note-architecture
 repository_note: "architecture"
@@ -73,7 +73,20 @@ System_Boundary(ovh, "OVH", $tags="cloud") {
 13-15 | Ses trois services : accès à distance, surveillance de disponibilité et mandataire inverse, le programme qui envoie chaque requête web au bon endroit.
 {{< /walk >}}
 
-Une bonne raison de regarder l'image rendue et pas seulement la source.
+L'image rendue le montre tout de suite. Azure n'affiche aucun chiffre, et le petit serveur loué annonce dix gigaoctets de stockage en plus de ses vingt :
+
+![Deux morceaux du schéma rendu : une boîte Azure sans propriété et une boîte OVH VPS dont le tableau commence par Storage Capacity 10GB](images/misplaced-property.webp "Deux morceaux découpés dans l'image rendue. La première ligne du tableau du serveur appartient à la boîte de gauche.")
+
+La correction consiste à inverser deux lignes, pour que la propriété vienne avant la boîte qu'elle décrit :
+
+```plantuml
+Deployment_Node(azure, "Azure", $tags="azure") {
+    AddProperty("Storage Capacity", "10GB")
+    Container(blob, "Blob Storage", "Stores CVs & papers", $tags="storage")
+}
+```
+
+Le texte avait l'air juste et aucune erreur n'est apparue. Seule l'image le dit : il faut lire les deux.
 
 ## Le dessiner soi-même
 

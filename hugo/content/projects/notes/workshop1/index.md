@@ -1,7 +1,7 @@
 ---
 title: "Workshop1: from first Python line to a price chart"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Nine French Jupyter notebooks for AlgoÉTS that take a beginner from Python basics through APIs and pandas to stock price charts."
 translationKey: repository-note-workshop1
 repository_note: "Workshop1"
@@ -51,6 +51,18 @@ The saved CSV file is what makes the lesson survive: no key, an expired key or a
 An exponential moving average (EMA) is a running average that trusts recent days more. With a span of 20, each new price gets a weight of 2 / 21, about 0.095, and the previous average keeps the rest. If the average was 100 and today closes at 110, the new average is about 100.95. It moves toward the price, slowly. A span of 200 moves even more slowly.
 
 The project plots 9, 12, 20, 26, 50, 100 and 200 day averages so you can see that lag. A crossing of two lines does not prove that a trade would make money.
+
+## The same share, once backwards
+
+Two notebooks draw Apple's price with a 20-day average, from the same data. Their saved charts tell opposite stories.
+
+![Black price line that starts near 180 and falls to about 55, with red and green 20-day averages beside it and an axis numbered from 0 to 1200](images/newest-first.webp "Chapter 4. The horizontal axis is a row number.")
+
+![Blue price line that climbs from about 55 in 2018 to about 180 in 2023, with a red 20-day average behind it](images/oldest-first.webp "Chapter 5. The horizontal axis is a date.")
+
+Apple did not fall. The price service sends the newest day first, and chapter 4 draws the rows as they arrive, so time runs from right to left. The averages are wrong too: the one for a given day is built from the days that came after it. Chapter 5 adds the missing line, `df.sort_values('date', inplace=True)`.
+
+The pair makes a good exercise. Before you trust an indicator, look at the axis.
 
 ## Indicators in a few lines
 
@@ -122,6 +134,7 @@ Replace the placeholder keys in your own copy and never commit a real one. A Bin
 ## Known rough edges {#limits}
 
 - The project notebook looks for its backup file at `./5.0-project/apple_stock_data.csv`. Jupyter usually starts a notebook in its own folder, where that path does not exist. Shorten it to the file name.
+- The next cell of that notebook builds its table again from `historical_data`, a name that only exists inside the download function. In a fresh session it stops with a `NameError`. Delete that line, because `df` already holds the prices.
 - Some examples use addresses such as `api.exemple.com` that are placeholders and will not answer.
 - Versions in `requirements.txt` are not fixed, and market services change. Older cells may need updating.
 - The final cell of the Markdown copy of the indicator example has a missing parenthesis.

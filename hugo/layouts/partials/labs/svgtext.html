@@ -1,0 +1,18 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="svgtext" hidden>
+  <p class="demo-ask">{{ if $fr }}Ce dessin écrit en texte passerait-il le contrôle ?{{ else }}Would this drawing, written as text, be let in?{{ end }}</p>
+  <div class="svgtext-pair">
+    <div class="demo-controls">
+      <label>{{ if $fr }}Exemple{{ else }}Example{{ end }}
+        <select data-pick>
+          <option value="good">{{ if $fr }}Nuit étoilée sur les sommets{{ else }}A starlit night over the peaks{{ end }}</option>
+          <option value="style">{{ if $fr }}Le même dessin, avec un attribut style{{ else }}The same drawing, with a style attribute{{ end }}</option>
+          <option value="broken">{{ if $fr }}Une balise jamais fermée{{ else }}A tag that is never closed{{ end }}</option>
+        </select></label>
+      <label>{{ if $fr }}Texte du dessin (modifiez-le){{ else }}Text of the drawing (edit it){{ end }}<textarea data-in="code" rows="13" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="20000"></textarea></label>
+    </div>
+    <div class="demo-plot"><img data-img width="400" height="400" alt="{{ if $fr }}L’image que donne le texte{{ else }}The picture the text makes{{ end }}"><p data-none hidden>{{ if $fr }}Pas d’image : le navigateur ne peut pas lire ce texte.{{ else }}No picture: the browser cannot read this text.{{ end }}</p></div>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Les règles sont celles de <code>svg_constraints.py</code>, réécrites pour le navigateur. Rien n’est envoyé.{{ else }}The rules are those of <code>svg_constraints.py</code>, rewritten for the browser. Nothing is sent.{{ end }}</p>
+</div>

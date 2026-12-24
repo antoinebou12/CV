@@ -1,0 +1,10 @@
+[data-lab="wordgame"] .wg-grid { display: grid; grid-template-columns: repeat(5, 44px); gap: 5px; margin-top: 1rem; }
+[data-lab="wordgame"] .wg-grid span { display: grid; place-items: center; height: 44px; border: 1px solid var(--surface-border); border-radius: 4px; font: 700 1.25rem/1 var(--type-body); color: var(--text-strong); }
+[data-lab="wordgame"] .wg-grid .ok { background: var(--lab-a); border-color: var(--lab-a); color: var(--surface-1); }
+[data-lab="wordgame"] .wg-grid .near { background: var(--lab-b); border-color: var(--lab-b); border-radius: 50%; color: var(--surface-1); }
+[data-lab="wordgame"] .wg-grid .no { border-color: var(--lab-c); border-style: dashed; color: var(--text-muted); }
+[data-lab="wordgame"] .demo-key li::before { width: 14px; height: 14px; vertical-align: -.1em; }
+[data-lab="wordgame"] .demo-key .ok::before { background: var(--lab-a); }
+[data-lab="wordgame"] .demo-key .near::before { background: var(--lab-b); border-radius: 50%; }
+[data-lab="wordgame"] .demo-key .no::before { box-sizing: border-box; border: 1px dashed var(--lab-c); background: none; }
+[data-lab="wordgame"] input[data-in="word"] { max-width: 14rem; text-transform: uppercase; letter-spacing: .15em; }

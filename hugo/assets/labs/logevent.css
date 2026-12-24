@@ -1,0 +1,9 @@
+[data-lab="logevent"] .logevent-pair { display: grid; gap: 1.5rem 2.5rem; margin-top: 1.5rem; align-items: start; }
+[data-lab="logevent"] .logevent-pair > div { min-width: 0; }
+[data-lab="logevent"] .logevent-head { margin: 0 0 .5rem !important; font-weight: 600; }
+[data-lab="logevent"] :is(.logevent-line, td) { font: 400 .9375rem/1.55 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+[data-lab="logevent"] .logevent-line { margin: 0 !important; padding: .6rem 0; border-block: 1px solid var(--surface-border); }
+[data-lab="logevent"] table { display: table; width: 100%; margin: 0; }
+[data-lab="logevent"] th { width: 8rem; font-weight: 600; vertical-align: top; }
+[data-lab="logevent"] td b { color: var(--lab-a); font-weight: 600; }
+@media (min-width: 60rem) { [data-lab="logevent"] .logevent-pair { grid-template-columns: 1fr 1.3fr; } }

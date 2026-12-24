@@ -1,0 +1,20 @@
+{{- $fr := eq .Lang "fr" -}}
+{{- $c := cond $fr " :" ":" -}}
+<div class="demo mini" data-lab="arbitrage" hidden>
+  <p class="demo-ask">{{ if $fr }}Une de ces sommes passe-t-elle sous 1 ?{{ else }}Does any of these sums fall below 1?{{ end }}</p>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="a">{{ if $fr }}1 / cote de la victoire{{ else }}1 / odds of a win{{ end }}</li><li class="c">{{ if $fr }}1 / cote de la défaite{{ else }}1 / odds of a loss{{ end }}</li><li class="b" data-draw>{{ if $fr }}1 / cote du nul{{ else }}1 / odds of a draw{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls odds">
+    <label>{{ if $fr }}Victoire, site 1{{ else }}Win, site 1{{ end }}{{ $c }}<input type="number" inputmode="decimal" data-in="w1" min="1.01" max="50" step="0.01" value="2.10"></label>
+    <label>{{ if $fr }}Victoire, site 2{{ else }}Win, site 2{{ end }}{{ $c }}<input type="number" inputmode="decimal" data-in="w2" min="1.01" max="50" step="0.01" value="1.75"></label>
+    <label>{{ if $fr }}Défaite, site 1{{ else }}Loss, site 1{{ end }}{{ $c }}<input type="number" inputmode="decimal" data-in="l1" min="1.01" max="50" step="0.01" value="1.80"></label>
+    <label>{{ if $fr }}Défaite, site 2{{ else }}Loss, site 2{{ end }}{{ $c }}<input type="number" inputmode="decimal" data-in="l2" min="1.01" max="50" step="0.01" value="2.05"></label>
+    <label data-draw>{{ if $fr }}Nul, site 1{{ else }}Draw, site 1{{ end }}{{ $c }}<input type="number" inputmode="decimal" data-in="d1" min="1.01" max="50" step="0.01" value="3.20"></label>
+    <label data-draw>{{ if $fr }}Nul, site 2{{ else }}Draw, site 2{{ end }}{{ $c }}<input type="number" inputmode="decimal" data-in="d2" min="1.01" max="50" step="0.01" value="3.55"></label>
+    <label class="demo-check"><input type="checkbox" data-in="three"> {{ if $fr }}Le match peut finir nul{{ else }}The match can end in a draw{{ end }}</label>
+    <p class="demo-row"><button type="button" class="demo-go" data-many>{{ if $fr }}Inventer 100 matchs{{ else }}Make up 100 matches{{ end }}</button></p>
+  </div>
+  <p class="demo-tally" data-tally role="status"></p>
+  <p class="demo-note">{{ if $fr }}Pour les matchs inventés, chaque site se trompe un peu sur chaque chance, d’environ 4 % de sa valeur, puis ajoute une marge de 5 %. Ces deux réglages sont des hypothèses, pas des mesures. C’est de l’arithmétique, pas un conseil de pari.{{ else }}For the made-up matches, each site misjudges each chance a little, by about 4% of its value, then adds a 5% margin. Both settings are assumptions, not measurements. This is arithmetic, not betting advice.{{ end }}</p>
+</div>

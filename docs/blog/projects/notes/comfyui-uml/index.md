@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/comfyui-uml/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/ComfyUI-UML
@@ -21,6 +21,8 @@
 ComfyUI builds image pipelines by wiring boxes together: a box loads a model, another writes a prompt, another shows the picture. It has no box that draws a diagram from text.
 
 These five nodes add one. You type `graph LR; A --> B`, or ask a language model for it, and the diagram comes out as a normal ComfyUI image that other nodes can use. It also saves the file and gives you a link.
+
+![A ComfyUI graph: a UML Render node holding Mermaid source, wired to a Diagram Viewer node that shows the finished sequence diagram](https://antoineboucher.info/CV/blog/projects/notes/comfyui-uml/images/workflow.webp "The source on the left, the picture it makes on the right. Change the text, run the graph, and the picture follows.")
 
 ## What the nodes do
 
@@ -92,6 +94,22 @@ return raw
 - Lines 9-11: Otherwise take the first block labelled with any of the 28 types.
 - Lines 13-16: Still nothing: take the first fenced block, whatever its label.
 - Lines 18: No fence at all means the text is already the source.
+
+Take an invented answer with two blocks, sent to a node set to `mermaid`:
+
+````text
+Sure! Here is the code, then the diagram.
+```python
+login(user)
+```
+```mermaid
+sequenceDiagram
+  User->>App: Signs in
+```
+Let me know if you want more detail.
+````
+
+The first rule finds the `mermaid` block and returns only `sequenceDiagram` and the line under it. A simpler rule, "take the first block", would have sent Python to the drawing service. That is why the label is checked before the position. The example workflow for Ollama does ask the model for no fences and no explanation. The function is there for the times it does not listen.
 
 ## Install and run
 

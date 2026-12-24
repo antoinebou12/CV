@@ -1,7 +1,7 @@
 ---
 title: "CV: one repository for a bilingual résumé and a project blog"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "The source of this website: a bilingual résumé as web pages, PDFs and JSON, plus a Hugo blog that documents my public repositories."
 translationKey: repository-note-cv
 repository_note: "CV"
@@ -21,15 +21,37 @@ This repository keeps them together, next to a blog with articles and one page f
 
 | What you see | Where it comes from |
 | --- | --- |
-| Résumé web pages, English and French | `data/cv-page.yaml`, turned into `index-en.html` and `index-fr.html` |
-| Résumé PDFs | LaTeX files in `cv-en/` and `cv-fr/`, built with XeLaTeX |
+| Résumé web pages, English and French | `data/cv-page.yaml` and `data/cv-page-jobs.yaml`, turned into `index-en.html` and `index-fr.html` |
+| Résumé PDFs | LaTeX files in `cv-en/` and `cv-fr/`, mostly written by scripts from the same data, then built with XeLaTeX |
 | `resume.json` and `resume.md` | `data/cv-page.yaml`, through `data/resume.en.json` and `data/resume.fr.json` |
 | Blog, recipes and project pages | `hugo/`, built with Hugo |
+| Podcasts and short project films | Scripts I run by hand; the finished files sit beside each page |
 | `llms.txt`, a Markdown copy of each blog page, sitemap | Generated during the build |
 
 The last row is for programs that read websites, such as AI assistants: they get plain text without the layout.
 
-Jobs and projects are written once, in the `data/cv-page*.yaml` files, and scripts turn them into the web pages, the JSON and the LaTeX. Scripts check that English and French stay aligned and that generated files are up to date. Spelling and link checks only warn.
+One template draws both languages, so the English and French pages cannot end up with different sections. On GitHub, a check fails when a generated file no longer matches its source. Spelling and link checks only warn.
+
+## Follow one line
+
+Here is a real line from the job I had at IMC2, a cybersecurity research institute. It is stored once, with the two languages side by side:
+
+```yaml
+- { text: ["Split a monolith into one repository per service and ran 5 GitLab CI/CD
+      pipelines on dedicated runners across two GKE clusters.",
+    "Découpage d'un monolithe en un dépôt par service et exploitation de 5 pipelines
+      GitLab CI/CD sur des runners dédiés, sur deux clusters GKE."] }
+```
+
+From there it travels by script:
+
+1. `build_resume.py` copies the English half into `data/resume.en.json` and the French half into `data/resume.fr.json`.
+2. The same script writes each half in a LaTeX file, as one `\item`. It puts a backslash before characters such as `%` and `&`, which LaTeX would otherwise read as commands.
+3. `render_resume_md.py` turns the JSON into `resume.md`.
+
+![The same job shown twice: a list of five long points on the web page, and four one-line points in the PDF](images/one-job.en.webp "The same job on the web page, at the top, and in the PDF, below.")
+
+The web page says more than the PDF, because it has the room. Its longer text for each job lives in `data/cv-page-jobs.yaml`. So I still write each job twice, a short version and a long one, and no script can tell me if the two disagree. The list of skills has the same weakness: the PDF reads its own, in `data/cv.yaml`.
 
 ## How the pieces fit
 

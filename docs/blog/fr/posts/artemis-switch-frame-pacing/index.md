@@ -32,6 +32,8 @@ Une image décodée ne va pas directement à l'écran. Elle entre dans une court
 
 Pourquoi une file ? Le Wi-Fi livre les images de façon irrégulière, alors que l'écran en veut une à un rythme constant. Une courte attente cache la différence, et c'est aussi un délai entre le pouce et l'image. Décider combien de temps retenir chaque image, c'est ce qu'on appelle la cadence.
 
+Le compromis se sent bien ci-dessous. Augmentez l'attente voulue jusqu'à ce que les marques orange disparaissent, puis regardez l'âge que l'image a pris. Allez-y lentement : pendant un moment rien ne change, parce qu'une attente ne compte que lorsqu'elle atteint le prochain battement de l'écran.
+
 Deux jours après cette capture, j'ai fusionné une télémétrie qui marque chaque image quatre fois : quand ses données sont arrivées, quand elle est décodée, quand elle est choisie et quand elle est dessinée. Le temps entre « décodée » et « choisie » est l'attente que je ne voyais pas. Le panneau l'affiche maintenant à côté des autres, avec le total de l'arrivée au dessin. Ce total ne couvre que la Switch. L'encodage sur le PC, le trajet en Wi-Fi et l'écran lui-même s'ajoutent.
 
 *Schéma : Les quatre repères et le temps qui les sépare. L'attente dans la file est la partie que personne ne voyait avant.*

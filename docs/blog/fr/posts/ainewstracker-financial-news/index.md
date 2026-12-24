@@ -58,7 +58,15 @@ La nouvelle entre dans la base comme une mauvaise nouvelle, avec un score de 0,9
 
 Rien n'a planté. Chaque article recevait une étiquette, un score assuré et une place dans la base. L'erreur est restée de 2023 jusqu'en octobre 2026, quand une personne a envoyé ce correctif, quelques jours avant d'ajouter un flux destiné à un autre service.
 
-Je sais comment l'attraper. Un seul test aurait suffi : donner à la fonction une phrase comme « les profits ont doublé ce trimestre » et vérifier que la réponse est positive. Les tests du dépôt couvraient la base, les routes et les modèles de données, et aucun ne posait au modèle de sentiment une question dont on connaissait la réponse.
+Je sais comment l'attraper. Un seul test aurait suffi : donner à la fonction une phrase comme « les profits ont doublé ce trimestre » et vérifier que la réponse est positive. Les tests du dépôt couvraient la base, les routes et les modèles de données, et aucun ne posait au modèle de sentiment une question dont on connaissait la réponse. Il pourrait ressembler à ceci, une ébauche qui n'est pas dans le dépôt :
+
+```python
+def test_good_news_is_positive():
+    scores = TextMetrics().analyze_sentiment("Profits doubled this quarter.")
+    assert max(scores, key=scores.get) == "positive"
+```
+
+Deux lignes de travail, sans avoir à connaître l'ordre des étiquettes. C'est tout l'intérêt : le test vérifie la réponse et non la tuyauterie.
 
 ## De l'étiquette à la transaction
 
@@ -66,7 +74,7 @@ L'ambition de départ était plus grande. Je voulais rejouer les nouvelles pass�
 
 *Schéma : La règle de la classe de stratégie inachevée. Avec les deux premières étiquettes inversées, une série de bonnes nouvelles aurait mené à Vendre.*
 
-Cette partie n'a jamais été terminée. Sa route n'est pas branchée à l'application, et la classe attend un seul nombre signé par article alors que la chaîne enregistre une étiquette et une probabilité. Je n'ai donc aucun rendement à montrer et, avec les étiquettes inversées, il n'aurait rien voulu dire. Mes [backtests par lots](https://antoineboucher.info/CV/blog/fr/posts/batchbacktesting-engine/) m'avaient déjà montré à quel point un mauvais résultat peut convaincre.
+Cette partie n'a jamais été terminée. Sa route n'est pas branchée à l'application, et la classe attend un seul nombre signé par article alors que la chaîne enregistre une étiquette et une probabilité. Un pont simple serait la probabilité positive moins la négative : 0,91 − 0,03 = +0,88 pour la nouvelle de tout à l'heure. Avec les noms inversés, la même nouvelle obtient −0,88, aussi loin que possible de la vérité et tout aussi sûre d'elle. Je n'ai donc aucun rendement à montrer et, avec les étiquettes inversées, il n'aurait rien voulu dire. Mes [backtests par lots](https://antoineboucher.info/CV/blog/fr/posts/batchbacktesting-engine/) m'avaient déjà montré à quel point un mauvais résultat peut convaincre.
 
 Ce qui a pris sa place est plus modeste et plus utile. Depuis octobre 2026, le service offre un flux que d'autres programmes peuvent interroger par symbole et par période, et chaque article y porte les trois probabilités et le nom du modèle qui les a produites. Un service nommé TickerTools doit s'en servir pour calculer une humeur quotidienne du S&P 500.
 

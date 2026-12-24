@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/pan-tilt-controller/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/Pan-Tilt-Controller
@@ -39,7 +39,7 @@ Typing those by hand gets old quickly. This 2017 project wraps them in a small w
 ```text
 actors: You | Window | Serial port | Pan-tilt unit
 Window -> Serial port: Opens COM3 and sends setup commands
-Serial port -> Pan-tilt unit: Reset, speeds, limits, home
+Serial port -> Pan-tilt unit: Speeds, go to centre, limits
 You -> Window: Press the right arrow
 Window -> Window: Adds 5 to the pan target
 Window -> Serial port: `pp5`
@@ -47,6 +47,19 @@ Serial port -> Pan-tilt unit: Turns to position 5
 ```
 
 The program remembers the position it asked for. It does not read back where the unit really is.
+
+## How far is "100"?
+
+The unit counts in motor steps, not in degrees. This model turns by about 0.051 degrees per step, so the numbers in the code can be turned into angles:
+
+| Sent by the program | In degrees, about |
+| --- | --- |
+| One arrow press, 5 steps | 0.26 |
+| `pp100` | 5 |
+| `pxu1500` and `pnu-1000`, the pan limits | 77 one way, 51 the other |
+| `txu585` and `tnu-850`, the tilt limits | 30 one way, 44 the other |
+
+This explains the two ways of driving it. The arrows are for fine aim: turning 45 degrees with them takes about 175 presses. For anything bigger, you type the position.
 
 ## The arrow keys
 
@@ -125,7 +138,7 @@ These are the README's commands. I did not run them, and the packaged download i
 
 ## Before you plug in motors
 
-- The window moves the hardware as soon as it starts: it resets the unit and sends it home before you click anything. Clear the space around it first.
+- The window moves the hardware as soon as it starts: it sends the unit to position 0 on both axes before you click anything. (The `rd` it also sends is not a reset. In the maker's command list, it turns off the automatic reset at power-up.) Clear the space around it first.
 - Soft limits are sent at startup, but the two programs disagree: tilt from -850 to 585 in the window, -900 to 900 in the prompt, with slightly different command names.
 - The README's example labels the pan limits the other way round from the code. Check the unit's manual before typing limit commands.
 - There is no stop button. Keep the power switch within reach.

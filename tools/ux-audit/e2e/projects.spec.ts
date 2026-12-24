@@ -31,6 +31,16 @@ for (const lang of LANGS) test.describe(`projects ${lang}`, () => {
     expect(await rows.count()).toBeLessThan(all);
   });
 
+  test('list: every small demo is named and its link lands on it', async ({ page, request }) => {
+    await page.goto(blog(lang, 'projects/'));
+    const links = await page.locator('.catalog-tries a').evaluateAll(els => els.map(e => (e as HTMLAnchorElement).href));
+    expect(links.length).toBeGreaterThan(15);
+    expect(new Set(links).size).toBe(links.length);
+    for (const link of links) expect.soft(await (await request.get(link)).text(), link).toMatch(new RegExp(`id="?${link.split('#')[1]}["\\s>]`));
+    await page.locator('[data-kind]').selectOption('demo');
+    expect(await page.locator('[data-find]:visible').count()).toBeGreaterThan(15);
+  });
+
   test('list: sorting, showing one kind and the row layout', async ({ page }) => {
     await page.goto(blog(lang, 'projects/'));
     const rows = page.locator('[data-find]:visible'), all = await rows.count();

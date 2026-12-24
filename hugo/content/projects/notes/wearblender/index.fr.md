@@ -1,7 +1,7 @@
 ---
 title: "WearBlender : des scènes Blender qui imitent l'usure"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "De petits fichiers Blender qui montrent aux artistes et aux étudiants comment construire arêtes usées, rayures et normales tournées avec des nœuds."
 translationKey: repository-note-wearblender
 repository_note: "WearBlender"
@@ -40,6 +40,12 @@ Une arête, c'est là où la surface tourne vite. Le nœud Bevel calcule vers o�
 {{< diagram "edgewear" "Le masque vient de la comparaison de deux directions de surface. Personne ne peint les arêtes." >}}
 
 La comparaison est un produit scalaire, un seul nombre qui vaut 1 quand deux directions concordent et diminue quand elles s'écartent. Une rampe de couleurs transforme ensuite ce nombre en couleur.
+
+Prenons l'arête d'une boîte. Juste dessus, la direction arrondie se trouve à mi-chemin entre deux faces, à 45 degrés de chacune. Le produit scalaire vaut 0,71, donc l'écart avec 1 est de 0,29. La rampe du fichier commence à 0,05 et devient toute blanche à 0,318, ce qui rend l'arête blanche à environ 90 %.
+
+![Trois blocs noirs aux arêtes blanches : des arêtes inégales, puis minces et égales, puis larges et égales](images/edge-mask.webp "À gauche, le matériau tel que le fichier le câble. Au centre, le simple écart avec 1. À droite, la même chose avec le repère blanc déplacé de 0,318 à 0,1.")
+
+Ces blocs ont été rendus pour cette page dans Blender 5.0.1, avec un rayon de biseau fixe de 0,18. Regardez celui de gauche : ses arêtes n'ont pas toutes la même clarté. Dans le fichier, le nombre ne va pas directement à la rampe. Il passe par un nœud Mix en même temps que la direction du biseau, si bien qu'une arête pâlit ou fonce aussi selon le côté vers lequel elle regarde. Pour que toutes les arêtes s'usent pareil, calculez 1 moins le produit scalaire avec un nœud Math et branchez le résultat dans la rampe.
 
 ## De l'ouverture du fichier à l'effet
 
@@ -106,7 +112,8 @@ Un fichier `.blend` peut contenir des scripts Python. Laissez désactivée l'ex�
 ## Limites {#limits}
 
 - Ce sont des apparences, pas des modèles physiques d'usure. Rien ne s'use parce que quelque chose l'a touché.
-- Aucun aperçu rendu ni guide écrit pour chaque graphe de nœuds.
+- Le dépôt n'offre ni aperçu rendu ni guide écrit pour chaque graphe de nœuds.
+- L'image de rugosité qui fait varier le biseau dans `Edge wear.blend` n'est pas dans le dépôt. Prenez une image grise à vous, ou débranchez-la et tapez un rayon.
 - Le README ne dit pas quel fichier couvre quel thème.
 - Les fichiers sont binaires : un changement entre deux versions ne se lit pas ligne par ligne sur GitHub.
 

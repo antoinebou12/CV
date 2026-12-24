@@ -82,6 +82,8 @@ The club said it wanted to continue with other kinds of tokens and more advanced
 
 Later in 2024 I joined the Byzantium team at [ZK Hack Montréal](https://zkhack.dev/), a hackathon about zero-knowledge proofs. The idea behind them is to prove that something is true without showing the data that makes it true.
 
+A classic example needs two balls, one red and one green. A friend who cannot tell those colours apart thinks they are identical, and you want to prove they are not. Your friend hides them behind their back, swaps them or not, and shows them again. You say whether they were swapped. A liar would guess right half of the time, so once proves little. Twenty right answers in a row would happen by luck about once in a million tries. Your friend is now convinced that the balls differ, and still doesn't know which one is red.
+
 We built zkAds. It finds the right audience for an ad without telling the platform who those people are. NovaNet, one of the sponsors, gave it their grand prize.
 
 ![Slide listing the NovaNet winners, with zkAds by Byzantium ETS under Grand Prize](https://antoineboucher.info/CV/blog/posts/byzantium-solidity-ethereum-workshop/images/zk-hack-winners.webp "The NovaNet winners on the big screen, with zkAds under the grand prize.")

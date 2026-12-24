@@ -1,7 +1,7 @@
 ---
 title: "Install Python packages for a Blender add-on without freezing it"
 date: 2025-02-08T12:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "A short script that installs pip packages into Blender's own Python, keeps the interface responsive, and when to ship wheels instead."
 translationKey: blender-python-packages
 topic: graphics
@@ -121,6 +121,27 @@ This version was checked in Blender 5.0.1 on Windows, without the interface, by 
 With `--target`, pip ignores what Blender already has. `meshio` depends on NumPy, so pip downloads another NumPy next to the one Blender ships. If the versions differ, other add-ons can break in confusing ways.
 
 Check Blender's version in its Python console with `import numpy; numpy.__version__`, and pin that same version in `REQUIRED`, or install with `--no-deps` and list what you need yourself. Pin everything else too. Each Blender release can move to a newer Python, and a compiled package built for one will not load in the other.
+
+## If the import still fails
+
+Two lines typed in Blender's Python console answer most questions:
+
+```python
+import importlib.util
+import sys
+
+print(sys.executable)
+print(importlib.util.find_spec("meshio"))
+```
+
+The first shows which Python is running. On my Windows computer it is `C:\Program Files\Blender Foundation\Blender 5.0\5.0\python\bin\python.exe`. If you see a path outside Blender's folder, you typed it in the wrong console. The second shows where the package was found, or `None` if Blender cannot see it.
+
+| What you see | Likely cause | What to do |
+| --- | --- | --- |
+| `None`, but pip said it succeeded | The terminal's pip installed it for the other Python | Run the script inside Blender |
+| `None`, and the popup said pip failed | No network, or a version that does not exist | Read pip's message in the system console |
+| The package is found, but the add-on will not load | An import at the top of the file runs too early | Move it inside the operator |
+| Another add-on broke at the same time | A second NumPy came along | Compare the versions, as in the section above |
 
 ## If you plan to publish it
 

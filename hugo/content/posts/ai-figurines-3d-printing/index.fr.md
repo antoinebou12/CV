@@ -1,7 +1,7 @@
 ---
 title: "D'une photo à une figurine en résine avec des outils d'IA"
 date: 2026-05-22T10:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Comment je transforme une photo en petit jouet imprimé : une image de style jouet, un maillage généré par IA, puis une impression à environ un dollar."
 translationKey: ai-figurines-3d-printing
 topic: maker
@@ -60,6 +60,21 @@ Le seuil mérite une explication. Avant de tracer le moindre triangle, l'outil p
 Vous pouvez [télécharger le graphe](./workflows/image_omnigen2_image_edit.json) et l'ouvrir dans ComfyUI. Placez votre image dans le dossier `input` sous le nom `reference-photo.jpg`. Avec 8 à 12 Go de mémoire vidéo, il faut réduire `octree_resolution` ou `num_chunks`.
 
 Le premier réglage est la finesse de cette grille, 512 dans mon fichier. Un nombre plus bas demande beaucoup moins de mémoire et perd les petits détails. Le second est le nombre de points calculés à la fois : plus bas, il ménage la carte graphique et prend plus de temps.
+
+Un petit calcul montre pourquoi le premier compte autant. Une grille de 512 points de côté en contient environ 134 millions. À 256, il en reste environ 17 millions, huit fois moins, parce que les trois directions rétrécissent en même temps.
+
+Si vous ouvrez le fichier, voici les réglages à connaître :
+
+| Réglage | Dans mon fichier | Ce qu'il change |
+| --- | --- | --- |
+| La consigne | Figurine chibi en pied, plastique lisse, fond blanc | L'allure du jouet. Commencez par là |
+| `megapixels` | 1 | La photo est d'abord ramenée à environ un million de pixels |
+| `steps` | 45 pour l'image, 40 pour la forme | Plus il y en a, plus c'est long |
+| `octree_resolution` | 512 | La finesse de la grille, et la mémoire |
+| `num_chunks` | 8000 | Le nombre de points calculés à la fois |
+| `threshold` | 0,7 et 0,6 | La certitude demandée avant qu'un point compte comme plein |
+
+Les deux fichiers ne dessinent pas non plus la peau de la même façon. Celui à 0,7 emploie une méthode appelée *surface net*, qui adoucit les marches de la grille. Celui à 0,6 emploie la méthode de base, qui suit exactement les petits cubes : de près, sa surface a l'air faite de blocs.
 
 ## Les îlots, et d'autres façons de gaspiller de la résine
 

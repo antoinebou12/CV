@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/weartrailsexperiments/index.md
 - Publié: 2026-11-05
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/ETSim/WearTrailsExperiments
@@ -140,6 +140,10 @@ this.wearAccumulation[canvasIdx] += finalWearRate;
 - Lignes 30-32 : Ajoute le résultat, partagé entre pixels voisins selon `weight`.
 
 Ce multiplicateur est un choix visuel du code, pas une loi mesurée de la tribologie, l'étude du frottement et de l'usure.
+
+Il a une conséquence facile à manquer : un retour compte comme une nouvelle direction. Si on frotte en va-et-vient, l'habitude s'efface à chaque demi-tour. Les deux traces ci-dessous couvrent la même distance avec le même bloc. Glissez le bloc pour faire la vôtre, ou changez d'abord sa masse et sa taille.
+
+Réduisez de moitié le côté du bloc et la coupe se creuse, parce que la même masse appuie sur quatre fois moins de surface. Il manque un curseur pour le matériau, et c'est normal. La règle ne connaît pas la dureté : la constante `K` vaut 0,15 pour tous les sols, bois ou acier.
 
 ## Lancer le projet
 

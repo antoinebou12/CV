@@ -1,7 +1,7 @@
 ---
 title: "ESP32-7SEG : un décompte Wi-Fi sur quatre chiffres"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un micrologiciel et une application Android qui font d'une carte ESP32 et d'un afficheur à quatre chiffres une minuterie commandée par Wi-Fi."
 translationKey: repository-note-esp32-7seg
 repository_note: "ESP32-7SEG"
@@ -42,7 +42,7 @@ Vous -> Téléphone ou navigateur: Choisit 5 minutes, démarre
 Téléphone ou navigateur -> ESP32: `POST /timer-action`
 ESP32 -> ESP32: Crée la tâche de minuterie
 ESP32 --> Téléphone ou navigateur: « Timer started » par WebSocket
-ESP32 -> Afficheur: Montre 05:00
+ESP32 -> Afficheur: Montre 5:00
 ESP32 -> Afficheur: Une mise à jour par seconde
 ESP32 --> Téléphone ou navigateur: Temps restant à chaque tic
 {{< /sequence >}}
@@ -52,6 +52,24 @@ ESP32 --> Téléphone ou navigateur: Temps restant à chaque tic
 {{< diagram "architecture" "La page web et l'application Android utilisent les mêmes adresses HTTP : la carte n'a qu'une interface à entretenir." >}}
 
 {{< diagram "states" "La vie prévue de la minuterie. L'arrêt la ramène toujours au départ." >}}
+
+## De cinq minutes à cinq octets
+
+L'afficheur ne sait rien du temps. Le micrologiciel transforme 5 minutes 0 seconde en un simple nombre, 500 (les minutes fois 100, plus les secondes), puis la bibliothèque Adafruit transforme chaque chiffre en un octet. Chaque bit de cet octet est une barre lumineuse. Choisissez un chiffre, ou composez votre propre forme :
+
+{{< try "sevenseg" >}}
+
+Pour un décompte de cinq minutes, le premier envoi contient ces cinq valeurs :
+
+| Position | Montre | Octet |
+| --- | --- | --- |
+| 0 | rien | `0x00` |
+| 1 | 5 | `0x6D` |
+| 2 | le deux-points | `0x02` |
+| 3 | 0 | `0x3F` |
+| 4 | 0 | `0x3F` |
+
+Le premier chiffre reste éteint parce que 500 n'a que trois chiffres et que `print` n'ajoute pas de zéro devant. À 45 secondes de la fin, on lit `:45`, et à la toute fin un seul `0` après le deux-points. Pour obtenir `05:00`, le code devrait écrire les quatre chiffres un par un.
 
 ## Compter sans dériver
 
@@ -82,7 +100,7 @@ switch (currentMode)
 12-15 | À zéro, la tâche s'arrête elle-même.
 {{< /walk >}}
 
-Il y a une subtilité. S'arrêter « soi-même » supprime sur-le-champ la tâche en cours : les lignes qui effacent l'afficheur et remettent le mode à l'arrêt ne sont pas atteintes à la fin d'un décompte. Les chiffres restent à zéro.
+Il y a une subtilité. S'arrêter « soi-même » supprime sur-le-champ la tâche en cours : les lignes qui effacent l'afficheur et remettent le mode à l'arrêt ne sont pas atteintes à la fin d'un décompte. Le dernier `0` reste allumé, et le programme croit encore qu'un décompte est en cours.
 
 ## Trouver le réseau
 

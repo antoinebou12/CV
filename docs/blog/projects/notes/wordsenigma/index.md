@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/wordsenigma/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/WordsEnigma
@@ -18,7 +18,7 @@
 
 ## A word of five letters, six tries
 
-The goal in the README is one line: Wordle in several languages. You type a five-letter word. Green means right letter, right place. Yellow means the letter is in the answer, elsewhere. Grey means it is not there.
+WordsEnigma is a browser game where you find a hidden French word in six tries, after the famous Wordle. Its README states the goal in one line: the same game in several languages. You type a five-letter word. Green means right letter, right place. Yellow means the letter is in the answer, elsewhere. Grey means it is not there.
 
 This repository is a fork of `UFOKEK/WordsEnigma`. The commits in this copy, and those I looked at in the original, carry my name. The organisation's repository went further afterwards (a finished React rewrite, Spanish, a reset and a timer); that later work is not described here.
 
@@ -103,14 +103,28 @@ for (let i = 0; i < attempt.length; i++) {
 - Lines 22-24: Found somewhere else: yellow.
 - Lines 28-31: Still uncoloured: grey.
 
-One case still slips through. A yellow letter does not mark the answer's letter as taken. If you guess two A's and the answer has only one, in another place, both can turn yellow. The fix is one line: set the found mark in the yellow branch too.
+One case still slips through. Say the answer is LIVRE and you type LEVER:
+
+| Your letter | L | E | V | E | R |
+| --- | --- | --- | --- | --- | --- |
+| After the first pass | green | | green | | |
+| After the second pass | green | yellow | green | **yellow** | yellow |
+| What it should say | green | yellow | green | grey | yellow |
+
+The answer has a single E, yet both turn yellow, because a yellow letter never marks the answer's letter as taken. The fix is two marks in the yellow branch: this letter of the answer is taken, and this letter of the guess is used. With the first mark alone, one letter of your guess could take two places in the answer and leave none for its twin.
+
+Below, a first guess is already played, coloured by the same rules. Tick the box to apply the fix, then find the word.
+
+## The French word list
+
+The page carries its own dictionary, a file of 4,629 five-letter entries without accents. Removing the accents merges words such as "abîme" and "abîmé", so the file holds 3,668 different spellings. Two things follow for the player: you never type an accent, and a word missing from the file is refused before it costs a try.
 
 ## Run it
 
-You need Node 14.19 to 16, Yarn and a PostgreSQL database. These commands follow the README and the project files; I did not run them.
+You need Node 14.19 to 16, Yarn and a PostgreSQL database. These commands follow the README and the project files, with a password to choose. I did not run them.
 
 ```bash
-docker run --name=db -e POSTGRES_USER=admin -e POSTGRES_PASSWORD=admin -p 5432:5432 -d postgres
+docker run --name=db -e POSTGRES_USER=admin -e POSTGRES_PASSWORD=choose-one -p 5432:5432 -d postgres
 cd WordsEnigma
 yarn install
 yarn rw prisma migrate dev
@@ -125,7 +139,7 @@ Put your own `DATABASE_URL` and a long random `SESSION_SECRET` in `.env` first. 
 | It uses | For | What to know |
 | --- | --- | --- |
 | Ports 8910 and 8911 | Web and API | Redwood's defaults |
-| PostgreSQL, port 5432 | Accounts and words | The sample password is for a local test only |
+| PostgreSQL, port 5432 | Accounts and words | Choose your own password, even for a local test |
 | Internet, during the seed | Definitions from Wiktionary and le-dictionnaire.com | Many requests; be gentle with those sites |
 
 ## Before putting it online

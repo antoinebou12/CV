@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/reviewhelper/index.md
 - Published: 2026-12-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/ReviewHelper
@@ -64,6 +64,21 @@ Agent --> You: Findings with file and line
 ```
 
 The first answer holds no patches. A model has limited attention, so it asks for one section at a time, the way you would take one folder out of a box.
+
+## What the names alone can tell {#grouping}
+
+Before any model helps, the server makes a first grouping from the words in the file paths. It drops words that say nothing about the subject (`api`, `web`, `routes`, `test`), splits `SaveButton` into *save* and *button*, removes a final *s*, and files each path under its most common word. On the 13 files of the built-in sample, following that code by hand gives:
+
+| Group | Files |
+| --- | --- |
+| collection | 7, from the page `web/pages/Collections.tsx` down to the table in `014_collections.sql` |
+| save | 3, the new button, the old one and their test |
+| bookmark | 2, the API route and its service |
+| supporting | 1, `api/app.py`, which has no useful word |
+
+This already puts a page next to its table. It cannot know that the save button calls the bookmark route, or that `api/app.py` holds two unrelated edits. A person or a model can. In the sample's hand-made plan, that one file is split between two sections:
+
+![Side-by-side diff of api/app.py in the viewer. A note says that this section reviews 1 of 2 hunks and that the rest is reviewed in Retire the local save button](https://antoineboucher.info/CV/blog/projects/notes/reviewhelper/images/hunk-split.webp "One file, two reasons to change. Each block of lines, or hunk, belongs to one section.")
 
 ## How it is put together
 

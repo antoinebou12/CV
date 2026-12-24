@@ -1,7 +1,7 @@
 ---
 title: "Serilog.Sinks.SentrySDK : envoyer les journaux .NET à Sentry"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un puits Serilog qui envoie vos journaux et vos exceptions .NET à Sentry, pour les développeurs qui journalisent déjà avec Serilog."
 translationKey: repository-note-serilog-sinks-sentrysdk
 repository_note: "Serilog.Sinks.SentrySDK"
@@ -95,6 +95,14 @@ Voici la fin de la méthode utilisée quand le traçage est désactivé. Elle mo
 24-25 | Avec une exception, la pile d'appels compte. L'étiquette `exception_type` est ajoutée après la capture : elle n'atteint pas cet événement.
 {{< /walk >}}
 
+### Essayer la traduction {#try}
+
+Remplacez 512 par un autre nombre et comparez les deux côtés. Réglez ensuite le niveau sur Debug, ou retirez la deuxième valeur.
+
+{{< try "logevent" >}}
+
+Le message de droite garde ses accolades. C'est voulu : Sentry regroupe les événements qui ont le même message. Mille commandes refusées deviennent un seul problème avec mille occurrences, et le numéro de commande reste un champ à filtrer.
+
 ## Installer et lancer
 
 ```bash
@@ -135,4 +143,5 @@ Elles viennent de la lecture du code, pas d'un essai avec Sentry.
 - Avec le traçage actif, chaque événement reçoit une empreinte faite du gabarit et de l'identifiant de la nouvelle étendue. Cet identifiant change à chaque fois : Sentry verrait les répétitions d'une même erreur comme des problèmes distincts. Désactiver le traçage évite cela.
 - Une transaction par ligne de journal épuise vite le quota de performance d'un service occupé.
 - L'intergiciel ASP.NET joint la requête comme une propriété nommée `SinkHttpContext`. Le puits n'a pas de code qui la relit vers les champs de requête et d'utilisateur de Sentry, même si des classes fabriques existent pour cela.
+- Chaque nom du gabarit a besoin d'exactement une valeur. S'il en manque une, ou si le même nom revient deux fois sans être une étiquette, le code qui bâtit les extras lève une exception, et cet événement n'est pas capturé. Les autres puits de Serilog écrivent quand même la ligne.
 - Sans la `HttpContextDestructingPolicy`, Serilog copierait les propriétés publiques de la requête, en-têtes et témoins compris, dans cette propriété. Vérifiez ce qui parvient à Sentry avant de vous en servir avec de vraies personnes.

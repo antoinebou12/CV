@@ -1,7 +1,7 @@
 ---
 title: "D2COpenAIPlugin: diagram links for ChatGPT"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A small web service that turns PlantUML, Mermaid, D2 or Kroki source into diagram links for a Custom GPT or a ChatGPT app."
 translationKey: repository-note-d2copenaiplugin
 repository_note: "D2COpenAIPlugin"
@@ -48,11 +48,37 @@ Diagram2Code --> ChatGPT: `url`, `content`, `playground`
 ChatGPT --> You: The picture and a link to edit it
 {{< /sequence >}}
 
+### One real request {#example}
+
+I sent this to the public copy on December 24, 2026:
+
+```json
+{
+  "lang": "mermaidjs",
+  "type": "flowchart",
+  "code": "flowchart LR\n  Shop --> Payment --> Delivery"
+}
+```
+
+It answered with three fields. The two links are cut short here:
+
+```json
+{
+  "url": "https://mermaid.ink/svg/pako:eNpFjLEOwjAMRH_F8kx…",
+  "content": "flowchart LR\n  Shop --> Payment --> Delivery",
+  "playground": "https://mermaid.live/edit#pako:eNpFjLEOwjAMRH_F8kx…"
+}
+```
+
+A picture for the chat, the text to keep, and an editor to go on: that is the whole contract. When I left out `code`, the answer was a 422 that names the missing field, so the model knows what to send next time.
+
+The first link points to mermaid.ink, which gives something away. The public copy still runs version 1.1.2, from before uml-mcp was wired in. The rest of this page describes version 2.0, the code in the repository.
+
 ## One function behind two doors
 
 {{< diagram "architecture" "Both entry points end in the same function, so they cannot drift apart." >}}
 
-Think of a shop with a front door and a side door that lead to the same counter. The HTTP route and the MCP tool both call `render_diagram`. Since the 2.0 version, that function hands the work to [uml-mcp](https://github.com/antoinebou12/uml-mcp), Antoine's diagram server, unless you set `UML_MCP_URL` to an empty string. Then it uses the older adapters: the public PlantUML server, mermaid.ink or Kroki.
+Think of a shop with a front door and a side door that lead to the same counter. The HTTP route and the MCP tool both call `render_diagram`. Since the 2.0 version, that function hands the work to [uml-mcp](https://github.com/antoinebou12/uml-mcp), my diagram server, unless you set `UML_MCP_URL` to an empty string. Then it uses the older adapters: the public PlantUML server, mermaid.ink or Kroki.
 
 {{< diagram "errors" "A bad request gets a 422, a failed renderer a 502." >}}
 
@@ -106,7 +132,7 @@ uv pip install -r requirements-dev.txt
 uvicorn app:app --host 127.0.0.1 --port 5003
 ```
 
-The API documentation is served at the root, and `/health` says which backend is in use. A production copy runs on Vercel at [openai-uml-plugin.vercel.app](https://openai-uml-plugin.vercel.app); `vercel.json` sends every path to `app.py`. On another domain, set `PUBLIC_BASE_URL` to your HTTPS address: it fills the schema's server address and the list of host names the MCP endpoint accepts.
+The API documentation is served at the root, and `/health` says which backend is in use. A public copy runs on Vercel at [openai-uml-plugin.vercel.app](https://openai-uml-plugin.vercel.app). On December 24, 2026 it was still version 1.1.2: `/generate_diagram` worked, but `/health` and `/mcp/` answered 404. For the MCP door, run the code yourself. `vercel.json` sends every path to `app.py`. On another domain, set `PUBLIC_BASE_URL` to your HTTPS address: it fills the schema's server address and the list of host names the MCP endpoint accepts.
 
 For a Custom GPT, import `/openapi.json` in the Actions settings and choose no authentication. The schema is generated from the running code, so it matches the request model.
 

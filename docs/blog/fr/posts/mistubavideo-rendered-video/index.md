@@ -50,13 +50,15 @@ mitsuba-video encode output/demo/render_plain --fps 40 --hold 0
 
 La première ligne génère un petit exemple, un cube lancé dans les airs, pour essayer l'outil sans aucun simulateur. Si un long rendu est interrompu, `--resume` reprend les images terminées et refuse de les mélanger avec d'autres réglages.
 
+![Quatre images rendues d'un cube bleu qui tournoie dans les airs au-dessus d'un sol gris](https://antoineboucher.info/CV/blog/posts/mistubavideo-rendered-video/images/cube-throw.webp "Quatre images de cet exemple, tirées du README du dépôt. L'enregistrement derrière n'est qu'une liste de positions et de rotations.")
+
 ![Une boîte blanche et une plus petite boîte grise dans une pièce sombre, entre un mur vert et un mur rouge](https://antoineboucher.info/CV/blog/posts/mistubavideo-rendered-video/images/spotlight.png "Un essai d'éclairage. Les lumières et les caméras appartiennent au moteur de rendu : on peut les changer sans toucher à l'enregistrement.")
 
 ## Le calcul de la lumière était innocent
 
 Quand un traceur de chemins est lent, on soupçonne d'abord le calcul de la lumière. Le profilage d'un enregistrement de vingt cubes sur une plaque a dit autre chose. Une image prenait 1,3 seconde, dont seulement 0,19 pour la lumière. Le reste servait à préparer les textures : chaque image reconstruisait toute la surface de la plaque, même si une seule rayure avait changé. Le démarrage prenait environ 25 secondes, surtout parce que les mêmes fichiers étaient décodés plusieurs fois.
 
-Le correctif a consisté à en faire moins. La surface est maintenant divisée en tuiles et seules celles qui ont changé sont mélangées de nouveau, avec un test qui vérifie que le résultat est identique à une reconstruction complète. Les fichiers sont décodés une fois et partagés. La même scène est passée à 0,50 seconde par image, et le démarrage à environ 6 secondes.
+Le correctif a consisté à en faire moins. La surface est maintenant divisée en tuiles et seules celles qui ont changé sont mélangées de nouveau, avec un test qui vérifie que le résultat est identique à une reconstruction complète. Une tuile fait 128 pixels de côté : une texture de 4096 sur 4096 pixels en compte donc 1 024. Une rayure qui en traverse cinq coûte ces cinq-là, avec une mince marge autour de chacune, au lieu des 17 millions de pixels. Les fichiers sont décodés une fois et partagés. La même scène est passée à 0,50 seconde par image, et le démarrage à environ 6 secondes.
 
 Ce que cela change pour une vidéo de 240 images, soit dix secondes à 24 images par seconde :
 

@@ -1,7 +1,7 @@
 ---
 title: "Serilog.Sinks.SentrySDK: send .NET logs to Sentry"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A Serilog sink that sends your .NET logs and exceptions to Sentry, for developers who already write logs with Serilog."
 translationKey: repository-note-serilog-sinks-sentrysdk
 repository_note: "Serilog.Sinks.SentrySDK"
@@ -95,6 +95,14 @@ This is the end of the method used when tracing is off. It shows the whole idea 
 24-25 | With an exception, the stack trace is what matters. The `exception_type` tag is added after the capture, so it does not reach this event.
 {{< /walk >}}
 
+### Try the translation {#try}
+
+Change 512 to another number and compare the two sides. Then set the level to Debug, or remove the second value.
+
+{{< try "logevent" >}}
+
+The message on the right keeps its braces. That is on purpose: Sentry groups events that share a message, so a thousand failed orders become one problem with a thousand occurrences, and the order number stays a field you can filter.
+
 ## Install and run
 
 ```bash
@@ -135,4 +143,5 @@ These come from reading the code, not from a run against Sentry.
 - With tracing on, each event gets a fingerprint made of the template and the new span's id. The id is different every time, so Sentry would treat repeats of one error as separate issues. Turning tracing off avoids it.
 - A transaction per log line uses up performance quota quickly on a busy service.
 - The ASP.NET middleware attaches the request as a property named `SinkHttpContext`. The sink has no code that reads it back into Sentry's request and user fields, although factory classes for that exist.
+- A name in the template needs exactly one value. If a value is missing, or the same name appears twice and is not a tag, the code that builds the extras throws, and that event is not captured. Serilog's other sinks still write the line.
 - Without the `HttpContextDestructingPolicy`, Serilog would copy the request's public properties, headers and cookies included, into that property. Check what reaches Sentry before you use it with real users.

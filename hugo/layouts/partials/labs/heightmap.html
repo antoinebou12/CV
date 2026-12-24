@@ -30,10 +30,10 @@
   <div data-live hidden>
     <div class="hm-scale" data-scale><span>0</span><span class="hm-ramp" data-ramp></span><span data-hi></span></div>
     <div class="demo-controls">
-      <label>{{ if $fr }}Relief{{ else }}Height factor{{ end }}{{ $colon }} <output data-exout></output><input type="range" data-ex min="0" max="100" step="0.5" value="0"></label>
+      <label>{{ if $fr }}Relief{{ else }}Height factor{{ end }}{{ $colon }} <span class="val" data-exout></span><input type="range" data-ex min="0" max="100" step="0.5" value="0"></label>
       <label>{{ if $fr }}Couleur{{ else }}Colour{{ end }}<select data-map><option value="metal">{{ if $fr }}Métal{{ else }}Plain metal{{ end }}</option><option value="viridis">{{ if $fr }}Par hauteur, viridis{{ else }}By height, viridis{{ end }}</option><option value="terrain">{{ if $fr }}Par hauteur, terrain{{ else }}By height, terrain{{ end }}</option><option value="coolwarm">{{ if $fr }}Par hauteur, bleu à rouge{{ else }}By height, blue to red{{ end }}</option></select></label>
-      <label>{{ if $fr }}Direction de la lumière{{ else }}Light direction{{ end }}{{ $colon }} <output data-azout></output><input type="range" data-az min="0" max="359" step="1" value="315"></label>
-      <label>{{ if $fr }}Angle de la lumière{{ else }}Light angle{{ end }}{{ $colon }} <output data-altout></output><input type="range" data-alt min="5" max="90" step="1" value="30"></label>
+      <label>{{ if $fr }}Direction de la lumière{{ else }}Light direction{{ end }}{{ $colon }} <span class="val" data-azout></span><input type="range" data-az min="0" max="359" step="1" value="315"></label>
+      <label>{{ if $fr }}Angle de la lumière{{ else }}Light angle{{ end }}{{ $colon }} <span class="val" data-altout></span><input type="range" data-alt min="5" max="90" step="1" value="30"></label>
       <label class="demo-check hm-mouse"><input type="checkbox" data-follow> {{ if $fr }}La lumière suit la souris{{ else }}Light follows the mouse{{ end }}</label>
       <label class="demo-check"><input type="checkbox" data-cut> {{ if $fr }}Ouvrir le long de la ligne{{ else }}Cut open along the line{{ end }}</label>
       <label class="demo-check"><input type="checkbox" data-level> {{ if $fr }}Retirer l’inclinaison{{ else }}Remove the tilt{{ end }}</label>

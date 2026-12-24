@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/nxsand/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/nxsand
@@ -23,6 +23,8 @@ Peignez du sable et il s'entasse. Versez de l'eau dessus et elle trouve son nive
 nxsand est ce jouet pour une Switch qui exécute du homebrew, avec une version pour ordinateur qui accélère le développement. On peint avec l'écran tactile ou une Joy-Con, on choisit un matériau dans une roue et on sauvegarde jusqu'à trois mondes.
 
 ![Bannière NXSAND : le titre en sable, en eau et en lave](https://antoineboucher.info/CV/blog/projects/notes/nxsand/images/banner.webp "La bannière du projet.")
+
+![La version pour ordinateur : des bandes de glace, de bois, de verre et de plante au-dessus d'une dune de sable couverte de lave](https://antoineboucher.info/CV/blog/projects/notes/nxsand/images/world.webp "Une image tirée de la vidéo de présentation du projet. La fine ligne pâle entre la lave et le sable est du verre, né là où les deux se touchent.")
 
 ## Pourquoi la puce graphique fait le travail
 
@@ -80,6 +82,8 @@ uint simulateBlockCell(ivec2 c) {
 
 Avec des blocs fixes, un grain resterait prisonnier de son carré. Chaque pas fait donc quatre passes, et les frontières des blocs se décalent à chaque fois : (0,0), (1,0), (0,1), puis (1,1). Un grain au bord d'un bloc se retrouve au milieu d'un autre à la passe suivante.
 
+En voici une petite version pour jouer. Versez d'abord de la lave dans l'eau. Décochez ensuite la case sur les bords des carrés, et voyez à quoi servait le décalage.
+
 ## Une règle simple pour la chute
 
 Les règles de mouvement sont courtes. Celle-ci fait couler un matériau lourd sous un plus léger, et monter les gaz chauds dans le vide.
@@ -110,7 +114,18 @@ void verticalSwap(inout uint bottom, inout uint top, ivec2 bottomPos, uint salt)
 - Lignes 2-9 : Si la cellule du haut peut bouger et qu'elle est plus dense, on échange les deux, avec une probabilité propre au matériau. C'est pourquoi certaines choses tombent plus lentement.
 - Lignes 10-17 : Le feu, la fumée, la vapeur et les braises vont dans l'autre sens, vers des cases vides seulement.
 
-Comme les règles sont des échanges, un déplacement ne crée ni ne détruit de grain. Seules les réactions changent sa nature.
+Comme les règles sont des échanges, un déplacement ne crée ni ne détruit de grain. Seules les réactions changent sa nature. En voici quelques-unes, tirées du fichier `docs/PHYSICS.md` du projet, qui les donne toutes :
+
+| Ce grain | Touche | Et devient |
+| --- | --- | --- |
+| Eau | Lave | Pierre, ou fumée 12 % du temps |
+| Lave | Eau ou glace | Fumée |
+| Lave | Sable | Verre |
+| Sel | Eau | Rien : il se dissout, peu à peu |
+| Bois | Fumée, sans feu | Charbon, lentement |
+| Fumée | Glace | Eau |
+
+Personne n'a écrit de règle disant « une croûte se forme sur le sable chaud ». Elle apparaît parce que le verre ne bouge pas et sépare le reste de la lave du reste du sable.
 
 ## Un geste du pouce, à l'écran
 
@@ -128,6 +143,8 @@ Boucle du jeu -> Écran: Colore chaque cellule avec une palette
 ```
 
 La grille existe en deux exemplaires. Chaque passe lit l'un et écrit l'autre, puis on les échange. C'est le principe du ping-pong : aucun pixel ne lit un monde à moitié mis à jour.
+
+![Un menu rond ouvert par-dessus le jeu, avec un point de couleur par matière et le nom de celle qui est choisie au centre](https://antoineboucher.info/CV/blog/projects/notes/nxsand/images/ring.webp "Le menu des matières, tiré de la même vidéo. Il s'ouvre avec X sur la console, ou H sur un ordinateur. La vidéo montre 16 matières, et la version actuelle en a 19.")
 
 *Schéma : Le joueur modifie la grille d'un côté, le rendu ne fait que la lire de l'autre.*
 

@@ -1,0 +1,3 @@
+[data-lab="silence"] .piece { fill: var(--lab-a); fill-opacity: .18; stroke: var(--lab-a); }
+[data-lab="silence"] .limit { stroke: var(--lab-b); stroke-width: 2.5; }
+[data-lab="silence"] .demo-plot .line { stroke: var(--text-strong); stroke-width: 1.5; }

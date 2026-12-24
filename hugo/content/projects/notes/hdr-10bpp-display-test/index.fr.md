@@ -1,7 +1,7 @@
 ---
 title: "HDR-10bpp-Display-Test : vérifier que l'écran affiche dix bits"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Des scripts Python qui dessinent un dégradé gris de dix bits sur un serveur X sous Linux, pour voir si un écran HDR reçoit vraiment plus de 256 niveaux."
 translationKey: repository-note-hdr-10bpp-display-test
 repository_note: "HDR-10bpp-Display-Test"
@@ -19,6 +19,10 @@ Acheter un écran HDR ne veut pas dire que l'ordinateur lui envoie ces niveaux. 
 
 Le dépôt fournit deux dégradés de 1280 pixels de large : un fichier à 8 bits par canal et un à 16 bits dont les valeurs vont de 0 à 1022. Dans le premier, un niveau dure environ cinq pixels. Dans le second, il change presque à chaque pixel.
 
+C'est dans les zones sombres, quand un film fond au noir, que les marches se remarquent le mieux. Bougez le curseur pour regarder de plus près le bout sombre, puis ramenez-le à 1.
+
+{{< try "banding" >}}
+
 ## Faire entrer trois couleurs dans un nombre
 
 À 10 bits, le rouge, le vert et le bleu demandent 30 bits ensemble. Cairo, la bibliothèque de dessin, offre un format de pixel pour cela, `RGB30` : un nombre de 32 bits par pixel, dont 2 bits inutilisés.
@@ -28,6 +32,17 @@ Le dépôt fournit deux dégradés de 1280 pixels de large : un fichier à 8 bit
 | Contenu | inutilisés | rouge | vert | bleu |
 
 Imaginez trois nombres de trois chiffres écrits côte à côte pour n'en former qu'un de neuf chiffres. Pour placer le rouge à gauche, on le monte de 20 positions, le vert de 10, et le bleu reste en place.
+
+Prenons un gris moyen, le niveau 512 dans les trois couleurs :
+
+| Couleur | Décalage | Ajoute |
+| --- | --- | --- |
+| Rouge, 512 | 20 positions | 536 870 912 |
+| Vert, 512 | 10 positions | 524 288 |
+| Bleu, 512 | 0 | 512 |
+| Le pixel | | 537 395 712 |
+
+En 8 bits, ce gris est le niveau 128, tout comme ses trois voisins 513, 514 et 515 une fois leurs deux derniers bits retirés. Ce sont ces voisins perdus que le test cherche.
 
 {{< walk lang="python" file="Viewer.py" url="https://github.com/antoinebou12/HDR-10bpp-Display-Test/blob/9c72e072cdcae0c7d922f502049b6a155fa2daed/Viewer.py#L85-L102" >}}
 def _draw_on(self, widget, ctx):

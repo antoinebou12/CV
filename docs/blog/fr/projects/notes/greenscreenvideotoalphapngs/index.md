@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/greenscreenvideotoalphapngs/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/GreenScreenVideotoAlphaPNGs
@@ -44,7 +44,7 @@ Les images restent sur le disque entre les étapes. On peut les ouvrir, en suppr
 
 ## Comment un pixel est jugé vert
 
-Le programme convertit chaque image en YCbCr. Cela sépare une couleur en luminosité (Y) et en deux valeurs de teinte (Cb et Cr). En ignorant Y, une ombre sur le drap, plus foncée mais toujours verte, est jugée comme le reste.
+Le programme convertit chaque image en YCbCr. Cela sépare une couleur en luminosité (Y) et en deux valeurs de teinte (Cb et Cr). En ignorant Y, une ombre sur le drap, plus foncée mais toujours verte, est jugée presque comme le reste.
 
 Il prend le pixel près du coin supérieur gauche comme vert de référence, puis mesure l'écart de couleur de chaque pixel avec lui. Sous 50, le pixel est retiré ; à partir de 130, il est gardé ; entre les deux, il est partiellement transparent. Un pixel à 90 est à mi-chemin, donc à moitié opaque. C'est cette zone qui évite que les cheveux aient l'air découpés aux ciseaux.
 
@@ -97,6 +97,22 @@ cleaned.save(out_path, "PNG")
 - Lignes 8-9 : La soustraire enlève la teinte verte et baisse l'alpha selon le même masque.
 - Lignes 10-11 : On enregistre l'image en PNG avec transparence.
 
+## Pourquoi une chemise blanche devient un fantôme
+
+La règle ne connaît que l'écart entre une couleur et le vert. Le blanc, le gris et le noir n'ont pas de teinte propre : ils sont donc tous à la même distance du vert. Si le drap n'est pas d'un vert très vif, cette distance tombe dans la zone douce.
+
+Voici cinq pixels filmés devant un vert de studio courant, (0, 177, 64), avec les limites du programme, 50 et 130 :
+
+| Pixel | Distance du vert | Opacité |
+| --- | --- | --- |
+| Le drap | 0 | 0 %, retiré |
+| Le drap à l'ombre, deux fois moins lumineux | 42 | 0 %, retiré |
+| Une chemise blanche, grise ou noire | 84 | 43 %, un fantôme |
+| La peau, (224, 172, 140) | 108 | 72 % |
+| Une cravate rouge | 139 | 100 %, gardée |
+
+Devant un vert pur, (0, 255, 0), le blanc est à 137 et reste plein. C'est l'ombre qui pose alors problème : deux fois moins lumineuse, elle est à 68 et garde 22 % de son opacité. Baissez le deuxième curseur ci-dessous pour ravoir la chemise, puis remontez-le et changez de drap.
+
 ## Installer et lancer
 
 Il faut Python 3.12 ou plus récent, et `ffmpeg` est fortement conseillé. D'après le README, avec [uv](https://docs.astral.sh/uv/) :
@@ -119,11 +135,15 @@ Il lit votre vidéo et écrit des dossiers dans le répertoire courant ; `conver
 ## Les limites
 
 - Le coin supérieur gauche doit montrer le fond vert.
-- Les deux distances sont fixes dans la ligne de commande.
+- La ligne de commande n'a pas d'option pour les deux distances. En Python, `green_screen_rgba` accepte une paire `tolerance`, comme `(50, 80)` pour la chemise ci-dessus.
 - Un vêtement vert disparaît avec le drap, et un éclairage inégal peut laisser des taches.
 - Avec un lien, le son est enregistré à côté en MP3 ; la vidéo produite n'a pas de piste audio.
 - Un GIF ne connaît que des pixels tout à fait transparents ou opaques : les bords doux s'y perdent.
 
-Le dépôt garde aussi un gabarit de projet Lens Studio pour placer le résultat dans un filtre.
+## Dans Lens Studio
+
+Dans Lens Studio, les images entrent par **Add New**, puis **2D Animation From Files**. Le dépôt garde aussi un gabarit de projet pour placer le résultat dans un filtre.
+
+![Menu Add New de Lens Studio, avec 2D Animation From Files en dernière position](https://antoineboucher.info/CV/blog/projects/notes/greenscreenvideotoalphapngs/images/lens-studio-animation.webp "L'entrée à choisir est la dernière de la liste.")
 
 

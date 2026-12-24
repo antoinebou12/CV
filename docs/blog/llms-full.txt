@@ -102,7 +102,14 @@ The `exec_root` helper it calls adds `sudo` only when you are not already the ad
 
 ## Traps worth knowing
 
-These are real and easy to learn from.
+These are real and easy to learn from. The third one in the list is the hardest to see, so here it is in slow motion. A here-document is the block of text between `&lt;&lt; EOF` and `EOF` that a script writes into a file. The installer writes the colours of the prompt that way:
+
+| In `install.sh` | In the file it writes |
+| --- | --- |
+| `%{$fg_bold[green]%}%n@%m` | `%{[green]%}%n@%m` |
+| `RPS1=&#34;${return_code}&#34;` | `RPS1=&#34;&#34;` |
+
+The written version is what bash really prints when those lines run on their own. The names `$fg_bold` and `$return_code` mean something to zsh later, but nothing to bash while it installs, so bash replaces them with nothing. The prompt then shows the word `[green]` instead of turning green. Two quotes, `&lt;&lt; &#39;EOF&#39;`, tell bash to copy the text as it is.
 
 - **Sourcing is not running.** The README says to `source` the scripts. Sourcing `install.sh` without an option shows the help and exits your shell. Sourcing `uninstall.sh` runs every removal at once.
 - **The uninstaller is drastic.** Running `uninstall.sh` removes Java, Go, Rust, cloud tools and Node, besides the editor settings. Only the Vim and tmux files are backed up.
@@ -262,6 +269,27 @@ return [Article(**article) for article in articles]
 - Lines 13-24: The bookmark: later date, or same date and a larger id. The id breaks ties between articles published at the same second.
 - Lines 26-28: Same order as the bookmark, and one extra row. That extra row tells the route whether a next page exists.
 
+### One article, as another program receives it
+
+The project&#39;s contract for this feed gives an example, shortened here:
+
+```json
+{
+  &#34;publishedAt&#34;: &#34;2026-10-02T20:00:00Z&#34;,
+  &#34;ingestedAt&#34;: &#34;2026-10-02T20:02:15Z&#34;,
+  &#34;tickers&#34;: [&#34;AAPL&#34;],
+  &#34;sentimentLabel&#34;: &#34;positive&#34;,
+  &#34;sentimentProbabilities&#34;: { &#34;positive&#34;: 0.78, &#34;negative&#34;: 0.04, &#34;neutral&#34;: 0.18 },
+  &#34;modelName&#34;: &#34;ProsusAI/finbert&#34;
+}
+```
+
+The two dates look redundant and are not. The article came out at 20:00:00, and the service knew about it 135 seconds later. A backtest that lets a rule react at 20:00:00 gives it news it did not have. `ingestedAt` is the honest clock, with one catch: seeding again updates the record, and the date moves to the latest run.
+
+### Three years of swapped labels
+
+Until 2 October 2026, the code gave FinBERT&#39;s first probability the name &#34;negative&#34; and the second one &#34;positive&#34;. Every score was right and those two names were wrong. The feed came three days after the fix, and it hides records that lack the three probabilities, a field added with the feed. Records labelled the old way therefore never leave through it. [The article](https://antoineboucher.info/CV/blog/posts/ainewstracker-financial-news/) tells that story and shows the fix.
+
 ## What works and what does not
 
 I read the code for this table; I did not run it.
@@ -396,6 +424,19 @@ manage_firewall_ports_allow_list
 - Lines 9: Loads `containers/name/name.sh`, so its functions exist.
 - Lines 10: Glues the prefix to the name and runs the result: `create_docker_sonarr`, for example.
 - Lines 14-16: Copies the list into the Docker user&#39;s folder, then opens the firewall.
+
+### Add your own service
+
+Say you want `whoami`, a tiny web server that answers with details about the request it received. It is not in the project. Following the existing services, it takes four small pieces:
+
+| Where | What to write | Who reads it |
+| --- | --- | --- |
+| `containers/whoami/docker-compose.yml` | The image `traefik/whoami` and the port `8085:80` | Docker Compose |
+| `containers/whoami/whoami.sh` | `create_docker_whoami` and `remove_docker_whoami` | The loop above |
+| `containers/containers.txt` | `whoami,Shows the request it received` | The menu, for its name and description |
+| `config.yml`, under `containers` | `name`, `ports: [8085]` and `implemented: yes` | The menu and the firewall |
+
+The script can be a copy of `containers/sonarr/sonarr.sh` with the name and the port changed. Forget the last row and nothing complains: the service is simply missing from the menu, because the menu skips anything not marked `implemented: yes`. This recipe comes from reading the code. I did not run it.
 
 ## Running as root only when needed
 
@@ -540,7 +581,20 @@ System_Boundary(ovh, &#34;OVH&#34;, $tags=&#34;cloud&#34;) {
 - Lines 12: The rented server. In the rendered picture it also shows the storage capacity meant for Azure.
 - Lines 13-15: The three services on it: remote access, uptime checks and a reverse proxy, the program that sends each web request to the right place.
 
-It is a good reason to look at the rendered picture and not only at the source.
+The rendered picture shows it at once. Azure has no figure at all, and the small rented server claims ten gigabytes of storage on top of its own twenty:
+
+![Two parts of the rendered diagram: an Azure box without any property, and an OVH VPS box whose table starts with Storage Capacity 10GB](https://antoineboucher.info/CV/blog/projects/notes/architecture/images/misplaced-property.webp &#34;Two pieces cut from the rendered picture. The first line of the server&#39;s table belongs to the box on the left.&#34;)
+
+The repair is to swap two lines, so that the property comes before the box it describes:
+
+```plantuml
+Deployment_Node(azure, &#34;Azure&#34;, $tags=&#34;azure&#34;) {
+    AddProperty(&#34;Storage Capacity&#34;, &#34;10GB&#34;)
+    Container(blob, &#34;Blob Storage&#34;, &#34;Stores CVs &amp; papers&#34;, $tags=&#34;storage&#34;)
+}
+```
+
+The text looked right and no error was raised. Only the picture tells, so read both.
 
 ## Draw it yourself
 
@@ -660,7 +714,14 @@ case PresentationMode::Magnify: {
 - Lines 16-19: Pan runs from -1 to 1. It can only move the window as far as the hidden part allows.
 - Lines 20-23: The four edges of the window, ready for the graphics chip.
 
-For example, a 16:9 stream on the 5:3 top screen loses about 3 percent on each side in Fill mode.
+Put numbers in and the choice becomes concrete. The top screen is 400 by 240 pixels, a 5:3 shape. A PC usually sends 16:9, which is a little wider:
+
+| View | What you get on the top screen |
+| --- | --- |
+| Fit | The whole picture, 400 by 225, with two bands of 7 or 8 pixels |
+| Fill | No bands, but about 3 percent of the picture is cut on each side |
+| Stretch | Everything, with no bands, and people look about 7 percent taller |
+| Magnify at zoom 2 | A quarter of the picture, large enough to read small text, and you drag to move around |
 
 ## One frame can be several messages
 
@@ -808,7 +869,13 @@ Artemis -&gt; Screen: Scales, sharpens and shows it
 
 The console has no spare power, so work is split across chips. The video decoder turns H.264, H.265 or AV1 (when the host and console allow it) into images. The graphics chip then reshapes and filters them. The processor mostly moves data and runs the interface.
 
-Because a stream is live, a late frame is worth less than a fresh one. That choice shows up in the frame queue.
+## Why a frame has to wait at all
+
+The PC sends pictures at an even beat. Wi-Fi delivers them unevenly, sometimes two at once, sometimes none for a while. The screen asks for one every 16.7 milliseconds, whatever happened on the way. If nothing is ready, you see the old picture again. If two are ready, one is wasted.
+
+The cure is to hold each picture for a short, planned time, so a late one still arrives before its turn. The cost is that everything you see is older. Try it: raise the planned wait until the orange marks disappear, and watch the age of the picture.
+
+By default, Artemis shows frames in order and tries to keep a small reserve, up to two frames. The low-latency option makes the other choice. Because a stream is live, it treats a late frame as worth less than a fresh one.
 
 *Diagram: With low-latency pacing on, the screen keeps the previous picture until the oldest waiting frame is due, then jumps to the newest.*
 
@@ -961,6 +1028,16 @@ The program does not use a fixed level for silence. It takes the file&#39;s aver
 - a quieter one averaging −32 dBFS uses −46 dBFS.
 
 An offset of −14 dB means about one fifth of the average amplitude (10 to the power −14/20 is 0.20). So a quiet recording and a loud one are cut in the same places. A silence must also last at least 500 ms, and up to 500 ms of it stays around each piece so words are not clipped.
+
+Move the first slider toward −30: the breath at 12 seconds stops being a silence, then no pause is quiet enough and the recording stays whole. The third slider lowers the volume of everything, and the cuts do not move.
+
+So when a cut looks wrong, these are the settings to touch:
+
+| What you see | What to try |
+| --- | --- |
+| Pieces that are too long | A higher offset, such as `-s -10`, or a shorter silence, such as `-m 300` |
+| Sentences cut in the middle | A longer silence, such as `-m 900` |
+| A noisy room that never counts as silent | A higher offset, closer to 0 |
 
 ## What works, and what does not
 
@@ -1190,6 +1267,17 @@ public function ensureIsNotRateLimited(): void
 - Lines 21: Announces a lockout, so other code could send an alert.
 - Lines 23-30: Refuses with the number of seconds left to wait.
 
+Here is what someone sees who mistypes the password again and again, from one computer:
+
+| Try | Failures already counted | Answer |
+| --- | --- | --- |
+| 1 to 5 | 0 to 4 | Wrong password, and the counter goes up by one |
+| 6, even with the right password | 5 | Refused before the password is checked: &#34;wait 40 seconds&#34; |
+| 60 seconds after the first failure | 0 | The counter is empty, five new tries |
+| Any success | back to 0 | Signed in |
+
+Five tries a minute is generous for a person with a bad memory. For a program it is a wall: a list of 10,000 common passwords, which a computer could try in moments, now takes about 33 hours for a single account. The limit slows guessing down and does not stop it, which is why it works together with good password rules and a second factor.
+
 One detail: the time is stored as `last_login` even when the password turns out to be wrong. It records the last attempt, which is a different thing. The lookup also uses the email only: a sign-in by username leaves no trace, and all usernames tried from one address share one counter.
 
 ## Run it
@@ -1304,6 +1392,10 @@ except Exception as e:
 
 A strategy is a small class for the [backtesting.py](https://kernc.github.io/backtesting.py/) library: `init` prepares indicators once, `next` is called for each day. The default one compares two exponential moving averages. An exponential average gives the newest close a weight of 2 / (n &#43; 1): about 0.095 for 20 days and 0.025 for 80, so the short one reacts about four times faster.
 
+Try it on prices drawn at random. Press &#34;Use the best pair&#34;, then &#34;New prices&#34;, and see whether the winning averages keep winning.
+
+Random prices have no pattern to find, so no pair is really better than another. Yet some pair always comes first. Over 3,000 draws of this demo, the best pair gained 40 % on average on the prices that picked it. Kept for the next prices, the same pair lost 2 %. That is overfitting: the settings describe the past they were picked on. The class has an `optimize_func` that keeps the lengths with the highest final equity, exactly this search, with no second period to check the answer.
+
 [src/strategies.py](https://github.com/AlgoETS/BatchBacktesting/blob/6aae4af0733c248ae4c4dec1b25affa942f8037d/src/strategies.py#L25-L44)
 
 ```python
@@ -1329,13 +1421,17 @@ class EMA(Strategy):
             self.sell(sl=1.10 * price, tp=0.75 * price)
 ```
 
-- Lines 2-4: Three lengths. The 150-day average is computed and never used.
+- Lines 2-4: Three lengths. No decision uses the 150-day average, but it still has an effect, explained below.
 - Lines 6-10: `self.I` registers an indicator so the library can reveal it one day at a time. Without that, a rule could peek at the future.
 - Lines 13-16: The short average crosses above the long one: close whatever is open and buy.
 - Lines 18-20: The opposite cross sells short, with the stop above and the target below.
 - Lines 16: `price` is the whole series of closes. The library&#39;s array stands for its latest value when a single number is needed.
 
 *Diagram: Stops and targets are set once, at the entry. A new cross closes the trade before either is reached.*
+
+### The average nobody reads
+
+The library waits until every registered indicator has a value before it calls `next`. The 150-day average has none for its first 149 days, so the rule sits still for them too, although it only needs 80. The published results show it: over the 493 stocks whose file starts on 4 April 2018 and that have trades, no first trade opens before bar 151. Deleting the unused line would change the results.
 
 The file holds 23 strategies built on the same pattern, with indicators from [pandas-ta](https://pypi.org/project/pandas-ta/): RSI, MACD, Bollinger Bands, ADX, OBV and others.
 
@@ -1348,6 +1444,14 @@ Reading the code teaches more than the result files here.
 - `BollingerBands` uses only the lower band.
 
 ## Comparing the results
+
+Here is one row, Apple with the EMA rule, from April 2018 to April 2023:
+
+| Return | Buy and hold | Trades | Winners | Worst fall from a peak |
+| ---: | ---: | ---: | ---: | ---: |
+| &#43;37.8 % | &#43;287.3 % | 16 | 31.25 % | −30.5 % |
+
+Its first trade follows the rule to the letter. On 13 November 2018 it sold 2,091 shares short at $47.81, fee included. On 3 January 2019 the price reached the target, $36.00, a quarter lower, and the trade closed with $24,709 on a stake of 100,000. Five trades in 16 won, just above the 29 % needed in the example at the top, and the rule still finished far behind an investor who did nothing.
 
 The `output` folder holds the CSV files and thousands of HTML charts committed by earlier runs; one is published as a [chart of the EMA rule on AAPL](https://algoets.github.io/BatchBacktesting/output/charts/EMA/AAPL-2018-04-04-2023-04-03.html). Each CSV row has return, drawdown, number of trades and also **buy and hold return**: what doing nothing but holding would have given. Look at that column first. A rule that gains while the stock gains far more has not helped.
 
@@ -1525,13 +1629,21 @@ You need Blender 4.3 or later. Download `addon.py` from [my fork](https://github
 
 Give the key access to one bucket only, and without delete rights if you just read from it. Use an `https` address for anything beyond your own computer.
 
+## If something does not work
+
+These come from reading the code, not from a test. None of them needs a change in the add-on.
+
+| What you see | Why | What to do |
+| --- | --- | --- |
+| Upload or Delete fails right after Blender starts | Both use a client that only listing, downloading or loading creates | Press Refresh File List first |
+| You switched connection and still see the old bucket&#39;s server | Listing keeps the client it already has | Download any file once, or restart Blender |
+| On Windows, Download fails on a file inside a folder | The tree joins the name with `\`, and the bucket knows it with `/` | Type part of the name in Search: those buttons use the original name |
+| A big S3 bucket stops at 1,000 names | S3 answers one page at a time, and the code does not ask for the next | Keep a smaller bucket for Blender. MinIO connections list everything |
+
 ## Limits
 
 - The README still lists uploading a file with its textures. The current `addon.py` sends only the `.blend` file.
 - `.blend` files can be downloaded but not loaded into the scene.
-- Upload and Delete rely on a client created earlier, so refresh the list first.
-- After switching connections, listing can keep using the earlier client until a download rebuilds it.
-- An S3 listing returns at most 1,000 names, and the code does not ask for the rest.
 - A fuzzy search class exists in the file, but the panel uses plain text matching.
 - The licence file is GPL-3.0, while `pyproject.toml` says MIT.
 
@@ -1599,6 +1711,27 @@ Printer --&gt; ChitUI: Status and layer number
 
 The camera follows the same rule. ChitUI fetches the video from the printer and forwards it.
 
+### What the start command looks like
+
+A press on print becomes one small JSON message. This is the shape both branches send, with invented identifiers:
+
+```json
+{
+  &#34;Id&#34;: &#34;a1b2c3&#34;,
+  &#34;Data&#34;: {
+    &#34;Cmd&#34;: 128,
+    &#34;Data&#34;: { &#34;Filename&#34;: &#34;vase.goo&#34;, &#34;StartLayer&#34;: 0 },
+    &#34;RequestID&#34;: &#34;4f0c9a7be2d1863c&#34;,
+    &#34;MainboardID&#34;: &#34;000000000001&#34;,
+    &#34;TimeStamp&#34;: 1767225600,
+    &#34;From&#34;: 0
+  },
+  &#34;Topic&#34;: &#34;sdcp/request/000000000001&#34;
+}
+```
+
+`Cmd` is the order: 128 starts a print, 129 pauses, 130 stops and 131 resumes. `StartLayer` 0 means from the bottom. The printer answers on `sdcp/response/`, and from then on it reports its progress on `sdcp/status/` without being asked again.
+
 ## Refusing strangers on the live channel
 
 Protecting web pages is not enough when buttons also send messages over Socket.IO, a live two-way connection. The branch checks the login there too.
@@ -1662,7 +1795,13 @@ def _start_next(pid: str):
 - Lines 13: Tells every open page what is waiting.
 - Lines 16-22: Called when the printer goes from printing to idle, it starts the oldest waiting file.
 
-The queue lives in memory, so restarting ChitUI empties it. A resin printer also needs a person between jobs, to remove the part and check the tank. As I read the code, a print you stop by hand also ends in idle, which would start the next file. I would not queue prints without standing next to the machine.
+The queue lives in memory, so restarting ChitUI empties it. A resin printer also needs a person between jobs, to remove the part and check the tank. I would not queue prints without standing next to the machine.
+
+The code decides that a print is finished with one test: the last report said &#34;printing&#34; and this one says &#34;idle&#34;.
+
+*Diagram: Only the direct step from printing to idle moves the queue.*
+
+That short test has two surprises, as I read it. If the printer goes straight from printing to idle when you stop a print by hand, the next file starts, which is probably not what you wanted. And if it reports any other state in between, or if you stop from a pause, the queue stays still until you act.
 
 ## Run it
 
@@ -1716,6 +1855,8 @@ The branch declares a licence in its README but includes no licence file, and th
 ComfyUI builds image pipelines by wiring boxes together: a box loads a model, another writes a prompt, another shows the picture. It has no box that draws a diagram from text.
 
 These five nodes add one. You type `graph LR; A --&gt; B`, or ask a language model for it, and the diagram comes out as a normal ComfyUI image that other nodes can use. It also saves the file and gives you a link.
+
+![A ComfyUI graph: a UML Render node holding Mermaid source, wired to a Diagram Viewer node that shows the finished sequence diagram](https://antoineboucher.info/CV/blog/projects/notes/comfyui-uml/images/workflow.webp &#34;The source on the left, the picture it makes on the right. Change the text, run the graph, and the picture follows.&#34;)
 
 ## What the nodes do
 
@@ -1788,6 +1929,22 @@ return raw
 - Lines 13-16: Still nothing: take the first fenced block, whatever its label.
 - Lines 18: No fence at all means the text is already the source.
 
+Take an invented answer with two blocks, sent to a node set to `mermaid`:
+
+````text
+Sure! Here is the code, then the diagram.
+```python
+login(user)
+```
+```mermaid
+sequenceDiagram
+  User-&gt;&gt;App: Signs in
+```
+Let me know if you want more detail.
+````
+
+The first rule finds the `mermaid` block and returns only `sequenceDiagram` and the line under it. A simpler rule, &#34;take the first block&#34;, would have sent Python to the drawing service. That is why the label is checked before the position. The example workflow for Ollama does ask the model for no fences and no explanation. The function is there for the times it does not listen.
+
 ## Install and run
 
 From the Comfy registry:
@@ -1844,15 +2001,37 @@ This repository keeps them together, next to a blog with articles and one page f
 
 | What you see | Where it comes from |
 | --- | --- |
-| Résumé web pages, English and French | `data/cv-page.yaml`, turned into `index-en.html` and `index-fr.html` |
-| Résumé PDFs | LaTeX files in `cv-en/` and `cv-fr/`, built with XeLaTeX |
+| Résumé web pages, English and French | `data/cv-page.yaml` and `data/cv-page-jobs.yaml`, turned into `index-en.html` and `index-fr.html` |
+| Résumé PDFs | LaTeX files in `cv-en/` and `cv-fr/`, mostly written by scripts from the same data, then built with XeLaTeX |
 | `resume.json` and `resume.md` | `data/cv-page.yaml`, through `data/resume.en.json` and `data/resume.fr.json` |
 | Blog, recipes and project pages | `hugo/`, built with Hugo |
+| Podcasts and short project films | Scripts I run by hand; the finished files sit beside each page |
 | `llms.txt`, a Markdown copy of each blog page, sitemap | Generated during the build |
 
 The last row is for programs that read websites, such as AI assistants: they get plain text without the layout.
 
-Jobs and projects are written once, in the `data/cv-page*.yaml` files, and scripts turn them into the web pages, the JSON and the LaTeX. Scripts check that English and French stay aligned and that generated files are up to date. Spelling and link checks only warn.
+One template draws both languages, so the English and French pages cannot end up with different sections. On GitHub, a check fails when a generated file no longer matches its source. Spelling and link checks only warn.
+
+## Follow one line
+
+Here is a real line from the job I had at IMC2, a cybersecurity research institute. It is stored once, with the two languages side by side:
+
+```yaml
+- { text: [&#34;Split a monolith into one repository per service and ran 5 GitLab CI/CD
+      pipelines on dedicated runners across two GKE clusters.&#34;,
+    &#34;Découpage d&#39;un monolithe en un dépôt par service et exploitation de 5 pipelines
+      GitLab CI/CD sur des runners dédiés, sur deux clusters GKE.&#34;] }
+```
+
+From there it travels by script:
+
+1. `build_resume.py` copies the English half into `data/resume.en.json` and the French half into `data/resume.fr.json`.
+2. The same script writes each half in a LaTeX file, as one `\item`. It puts a backslash before characters such as `%` and `&amp;`, which LaTeX would otherwise read as commands.
+3. `render_resume_md.py` turns the JSON into `resume.md`.
+
+![The same job shown twice: a list of five long points on the web page, and four one-line points in the PDF](https://antoineboucher.info/CV/blog/projects/notes/cv/images/one-job.en.webp &#34;The same job on the web page, at the top, and in the PDF, below.&#34;)
+
+The web page says more than the PDF, because it has the room. Its longer text for each job lives in `data/cv-page-jobs.yaml`. So I still write each job twice, a short version and a long one, and no script can tell me if the two disagree. The list of skills has the same weakness: the PDF reads its own, in `data/cv.yaml`.
 
 ## How the pieces fit
 
@@ -1995,11 +2174,37 @@ Diagram2Code --&gt; ChatGPT: `url`, `content`, `playground`
 ChatGPT --&gt; You: The picture and a link to edit it
 ```
 
+### One real request {#example}
+
+I sent this to the public copy on December 24, 2026:
+
+```json
+{
+  &#34;lang&#34;: &#34;mermaidjs&#34;,
+  &#34;type&#34;: &#34;flowchart&#34;,
+  &#34;code&#34;: &#34;flowchart LR\n  Shop --&gt; Payment --&gt; Delivery&#34;
+}
+```
+
+It answered with three fields. The two links are cut short here:
+
+```json
+{
+  &#34;url&#34;: &#34;https://mermaid.ink/svg/pako:eNpFjLEOwjAMRH_F8kx…&#34;,
+  &#34;content&#34;: &#34;flowchart LR\n  Shop --&gt; Payment --&gt; Delivery&#34;,
+  &#34;playground&#34;: &#34;https://mermaid.live/edit#pako:eNpFjLEOwjAMRH_F8kx…&#34;
+}
+```
+
+A picture for the chat, the text to keep, and an editor to go on: that is the whole contract. When I left out `code`, the answer was a 422 that names the missing field, so the model knows what to send next time.
+
+The first link points to mermaid.ink, which gives something away. The public copy still runs version 1.1.2, from before uml-mcp was wired in. The rest of this page describes version 2.0, the code in the repository.
+
 ## One function behind two doors
 
 *Diagram: Both entry points end in the same function, so they cannot drift apart.*
 
-Think of a shop with a front door and a side door that lead to the same counter. The HTTP route and the MCP tool both call `render_diagram`. Since the 2.0 version, that function hands the work to [uml-mcp](https://github.com/antoinebou12/uml-mcp), Antoine&#39;s diagram server, unless you set `UML_MCP_URL` to an empty string. Then it uses the older adapters: the public PlantUML server, mermaid.ink or Kroki.
+Think of a shop with a front door and a side door that lead to the same counter. The HTTP route and the MCP tool both call `render_diagram`. Since the 2.0 version, that function hands the work to [uml-mcp](https://github.com/antoinebou12/uml-mcp), my diagram server, unless you set `UML_MCP_URL` to an empty string. Then it uses the older adapters: the public PlantUML server, mermaid.ink or Kroki.
 
 *Diagram: A bad request gets a 422, a failed renderer a 502.*
 
@@ -2055,7 +2260,7 @@ uv pip install -r requirements-dev.txt
 uvicorn app:app --host 127.0.0.1 --port 5003
 ```
 
-The API documentation is served at the root, and `/health` says which backend is in use. A production copy runs on Vercel at [openai-uml-plugin.vercel.app](https://openai-uml-plugin.vercel.app); `vercel.json` sends every path to `app.py`. On another domain, set `PUBLIC_BASE_URL` to your HTTPS address: it fills the schema&#39;s server address and the list of host names the MCP endpoint accepts.
+The API documentation is served at the root, and `/health` says which backend is in use. A public copy runs on Vercel at [openai-uml-plugin.vercel.app](https://openai-uml-plugin.vercel.app). On December 24, 2026 it was still version 1.1.2: `/generate_diagram` worked, but `/health` and `/mcp/` answered 404. For the MCP door, run the code yourself. `vercel.json` sends every path to `app.py`. On another domain, set `PUBLIC_BASE_URL` to your HTTPS address: it fills the schema&#39;s server address and the list of host names the MCP endpoint accepts.
 
 For a Custom GPT, import `/openapi.json` in the Actions settings and choose no authentication. The schema is generated from the running code, so it matches the request model.
 
@@ -2099,7 +2304,7 @@ A home server collects web apps quickly: a media server, a download manager, a c
 
 DasherControl is a page made of tiles, a bit like the desktop gadgets of Windows Vista. Each tile, called an applet, can be moved and resized, and the whole arrangement is saved in a database under your account.
 
-![The DasherControl dashboard with tiles arranged on a grid](https://raw.githubusercontent.com/antoinebou12/DasherControl/main/images/DasherControl.png)
+![Four tiles side by side on the DasherControl grid: the game 2048, a text editor, a search tool and a download manager asking for its password](https://antoineboucher.info/CV/blog/projects/notes/dashercontrol/images/tiles.webp &#34;Part of the project&#39;s screenshot. Every tile but the text editor is another web app, shown in its own frame.&#34;)
 
 ## What the tiles can do
 
@@ -2140,6 +2345,17 @@ Rocket server --&gt; Vue app: Position, size and settings of each
 The browser side is Vue with a grid layout library. The server is Rust with the Rocket framework, Diesel to talk to PostgreSQL and Shiplift to talk to Docker.
 
 *Diagram: A tile is only a rectangle plus a text description, which is why a new applet type needs no new table.*
+
+Here is the text for one tile, as the page sends it when you save. The address is invented:
+
+```json
+{
+  &#34;name&#34;: &#34;0&#34;, &#34;position_x&#34;: 0, &#34;position_y&#34;: 0, &#34;width&#34;: 4, &#34;height&#34;: 10, &#34;editable&#34;: true,
+  &#34;applet_data&#34;: { &#34;appletName&#34;: &#34;IFrame&#34;, &#34;src&#34;: &#34;http://media.example&#34; }
+}
+```
+
+The grid has 12 columns, so a width of 4 is a third of the page. Rows are 24 pixels high with 1 pixel between them, so ten rows make 249 pixels.
 
 ## Checking who you are
 
@@ -2300,6 +2516,16 @@ Turning joint angles into the position of a hand is easy: multiply one transform
 FABRIK is one way to search. Picture a chain of rods. Grab the tip and drag it to the target; each rod follows and keeps its length. The base has now moved, so drag it back home and let the rods follow again. Repeat until the tip is close enough.
 
 The whole method rests on one small function. With the anchor at `(3, 0)`, a neighbour at `(0, 0)` and a rod of length 1, it moves the neighbour to `(2, 0)`: same direction, correct distance.
+
+Follow one full round with two rods of length 1. The shoulder is at `(0, 0)`, the arm lies flat, and the target is `(0, 1.5)`.
+
+| Step | Shoulder | Elbow | Hand |
+| --- | --- | --- | --- |
+| Start | (0, 0) | (1, 0) | (2, 0) |
+| Pull from the hand | (-0.08, -0.10) | (0.55, 0.67) | (0, 1.5) |
+| Pull from the shoulder | (0, 0) | (0.64, 0.77) | (-0.02, 1.52) |
+
+After the first pull the hand is perfect and the shoulder has drifted off. After the second the shoulder is home and the hand misses by 0.03. One more round brings that down to 0.001. No angle was ever computed.
 
 [kinematics/src/ik/fabrik.rs](https://github.com/antoinebou12/Dimension/blob/5281d0932aa99ea0d2c43e64c388b9256c75b126/kinematics/src/ik/fabrik.rs#L540-L563)
 
@@ -2470,6 +2696,28 @@ Agent --&gt; You: A table and the link
 
 The agent writes the SQL. The server checks it, and the portal runs it.
 
+### One question with its real answer {#example}
+
+&#34;Which trees are the most common in Montréal?&#34; Searching the catalogue for *arbres* finds the inventory of public trees. Its table has a long identifier for a name, and a column `Essence_fr` for the species. The query is short:
+
+```sql
+SELECT &#34;Essence_fr&#34;, COUNT(*) AS n
+FROM &#34;64e28fe6-ef37-437a-972d-d1d3f1f7d891&#34;
+GROUP BY &#34;Essence_fr&#34; ORDER BY n DESC LIMIT 5
+```
+
+I sent it to the city&#39;s portal on December 24, 2026. The file held 340,056 trees that day:
+
+| Species | Trees |
+| --- | --- |
+| Silver maple | 29,548 |
+| Norway maple | 22,408 |
+| Green ash | 13,794 |
+| Littleleaf linden | 13,259 |
+| Kentucky coffeetree | 10,441 |
+
+The hard part was never the counting. It was knowing that the file exists, that `Essence_fr` is the right column, and that a table can be called `64e28fe6-...`. That is the work the tools take over. Data: Ville de Montréal, CC BY 4.0.
+
 ## How it is put together
 
 *Diagram: One Python process. Agents come through /mcp, and a browser can open the Montréal page served by the same process.*
@@ -2587,6 +2835,7 @@ The default listening address is `0.0.0.0`, which accepts other machines. Set `M
 
 ## Limits
 
+- On December 24, 2026, the Montréal portal accepted the query above when sent as a POST body, but answered that the `sql` value was missing when the same query came in the address. The server uses the second way, so `mtl_query_sql` may fail there until one side changes. `mtl_query_data`, which filters without SQL, uses another route of the portal that answered normally.
 - Open data can be old. The dashboard&#39;s 311 card may show the latest published month rather than this one, and labels the dates.
 - Some sources are web pages read by the server, which can break when a site changes.
 - Parking answers do not replace the signs on the street.
@@ -2639,7 +2888,7 @@ You -&gt; Phone or browser: Pick 5 minutes, press start
 Phone or browser -&gt; ESP32: `POST /timer-action`
 ESP32 -&gt; ESP32: Creates the timer task
 ESP32 --&gt; Phone or browser: &#34;Timer started&#34; on the WebSocket
-ESP32 -&gt; Display: Shows 05:00
+ESP32 -&gt; Display: Shows 5:00
 ESP32 -&gt; Display: One update per second
 ESP32 --&gt; Phone or browser: Remaining time on each tick
 ```
@@ -2649,6 +2898,22 @@ ESP32 --&gt; Phone or browser: Remaining time on each tick
 *Diagram: The web page and the Android app use the same HTTP addresses, so the board has one interface to maintain.*
 
 *Diagram: The intended life of the timer. Stop always brings it home.*
+
+## From five minutes to five bytes
+
+The display knows nothing about time. The firmware turns 5 minutes 0 seconds into the plain number 500 (minutes times 100, plus seconds), and the Adafruit library turns each digit into one byte. Each bit of that byte is one bar of light. Press a digit, or build your own shape:
+
+For a five-minute countdown, the first update holds these five values:
+
+| Position | Shows | Byte |
+| --- | --- | --- |
+| 0 | nothing | `0x00` |
+| 1 | 5 | `0x6D` |
+| 2 | the colon | `0x02` |
+| 3 | 0 | `0x3F` |
+| 4 | 0 | `0x3F` |
+
+The first digit is dark because 500 has only three digits, and `print` does not add zeros in front. With 45 seconds left, the display reads `:45`, and at the end a single `0` after the colon. To get `05:00`, the code would have to write the four digits one by one.
 
 ## Counting without drifting
 
@@ -2681,7 +2946,7 @@ switch (currentMode)
 - Lines 11: Writes the digits and tells the listeners.
 - Lines 12-15: At zero the task stops itself.
 
-There is a subtlety here. Stopping &#34;itself&#34; deletes the running task immediately, so the lines that clear the display and set the mode back to stopped are not reached when a countdown ends. The digits stay at zero.
+There is a subtlety here. Stopping &#34;itself&#34; deletes the running task immediately, so the lines that clear the display and set the mode back to stopped are not reached when a countdown ends. The last `0` stays lit, and the program still believes a countdown is running.
 
 ## Finding the network
 
@@ -2758,6 +3023,8 @@ Then Flash Player was retired at the end of 2020, and browsers stopped running t
 
 ## Go play
 
+![Three title screens side by side: La Tags with round monsters on blue, Ricochet Kill with a grid of fifteen levels, and Detruit Les Ballons with red balloons and a table of best scores](https://antoineboucher.info/CV/blog/projects/notes/flashgames/images/titles.webp &#34;The title screens of Tag, Ricochet Kill and Ballon, opened with Ruffle in December 2026. The missing accent in the third is part of the original.&#34;)
+
 The [collection](https://antoinebou12.github.io/FlashGames/) has three games:
 
 | Game | What you do | Controls |
@@ -2766,7 +3033,18 @@ The [collection](https://antoinebou12.github.io/FlashGames/) has three games:
 | [Ricochet Kill](https://antoinebou12.github.io/FlashGames/#ricochet_kill) | Bounce shots off walls to reach targets | Mouse |
 | [Ballon](https://antoinebou12.github.io/FlashGames/#ballon) | React in time with the balloons | Arrow keys |
 
-Two of the files still carry their birth certificate: they say they were made with Adobe Flash Professional CS5 in November 2010.
+Two of the files still carry their birth certificate: they say they were made with Adobe Flash Professional CS5 in November 2010. The packages say a little more when you open them:
+
+| | Tag | Ricochet Kill | Ballon |
+| --- | --- | --- | --- |
+| Created | November 16, 2010 | Not written | November 9, 2010 |
+| Last saved | February 12, 2011 | Not written | December 13, 2010 |
+| File size | 238 KB | 4.6 MB | 44 KB |
+| Sounds | 2 | 6 | None |
+| Flash version it asks for | 10 | 21 | 10 |
+| Stage | 550 by 400 pixels, 24 images a second | Same | Same |
+
+The sizes tell a small story. Ricochet Kill weighs a hundred times more than Ballon, and it is not because of the drawings: about 96 percent of it, once unpacked, is sound. Shapes in Flash are stored as lines and curves, which take almost no room. Recorded sound does. The version numbers say something too: Flash 21 dates from 2016, so this copy of Ricochet Kill was exported years after the other two.
 
 ## How an old file runs today
 
@@ -2781,7 +3059,7 @@ Page -&gt; Ruffle: Creates a player
 Page -&gt; Ruffle: Give it the game&#39;s address
 Ruffle -&gt; Game file: Downloads the `.swf`
 Game file --&gt; Ruffle: Drawings, sounds, code
-Ruffle --&gt; You: The game, as in 2010
+Ruffle --&gt; You: The original game
 ```
 
 *Diagram: One web page, a borrowed player and three old files.*
@@ -2866,7 +3144,7 @@ You want one file from a project, and the site offers the whole repository as a 
 
 It no longer works. The README says so, and the repository is archived. It is kept here as a short lesson in what a browser extension can do, and why it can stop doing it.
 
-![A GitHub file list with a download icon and a size beside each file](https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/dfdd7966db41841e272eddfeefe80332feab161d/images/githubviewsmall.png)
+![Two file lists with a small icon beside each name and a size beside each file: GitLab behind, GitHub in front](https://antoineboucher.info/CV/blog/projects/notes/githubsimplefiledownloader/images/both-sites.webp &#34;The extension in 2019, on GitLab and on GitHub. Folders get the icon but no size.&#34;)
 
 ## What happens on a page
 
@@ -2928,6 +3206,14 @@ You -&gt; GitHub page: Click the icon
 - Lines 9-12: A **Blob** is a file held in the browser&#39;s memory. `createObjectURL` gives it a temporary address, and the `download` attribute makes a click save it under its own name.
 - Lines 13-15: Then fetch the file&#39;s normal page to read its size.
 - Lines 16-19: A folder keeps an ordinary link.
+
+Take the row `manifest.json`, 1.03 KB in the picture. Its link in the page is `/antoinebou12/GithubSimpleFileDownloader/blob/master/manifest.json`. The script removes `blob/` and puts the raw host in front:
+
+```text
+https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/master/manifest.json
+```
+
+That address returns the file itself, without GitHub&#39;s page around it. You can still do this by hand, and it works for any public file.
 
 Two choices are worth noticing. Every file in the list is fetched as soon as the page loads, even if you never click, which is wasteful on a big folder. And the file is read as text, so an image or a program would likely come out damaged.
 
@@ -2998,7 +3284,7 @@ The frames stay on disk between steps. You can open them, delete a bad one or re
 
 ## How a pixel is judged green
 
-The program converts each frame to YCbCr. This splits a colour into brightness (Y) and two colour values (Cb and Cr). Ignoring Y means a shadow on the green sheet, darker but still green, is judged like the rest.
+The program converts each frame to YCbCr. This splits a colour into brightness (Y) and two colour values (Cb and Cr). Ignoring Y means a shadow on the green sheet, darker but still green, is judged almost like the rest.
 
 It takes the pixel near the top left corner as the reference green, then measures how far each pixel&#39;s colour is from it. Below 50 the pixel is fully removed, from 130 up it is fully kept, and in between it is partly transparent. A pixel at distance 90 is halfway, so half opaque. That band is what keeps edges such as hair from looking cut with scissors.
 
@@ -3051,6 +3337,22 @@ cleaned.save(out_path, &#34;PNG&#34;)
 - Lines 8-9: Subtracting it removes the green tint, and lowers alpha by the same mask.
 - Lines 10-11: Save the frame as a PNG with transparency.
 
+## Why a white shirt can turn into a ghost
+
+The rule only knows how far a colour is from the green. White, grey and black have no hue of their own, so they all sit at the same distance from it. If the sheet is not a very vivid green, that distance falls inside the soft band.
+
+Here are five pixels filmed on a common studio green, (0, 177, 64), with the program&#39;s limits of 50 and 130:
+
+| Pixel | Distance from the green | Opacity |
+| --- | --- | --- |
+| The sheet | 0 | 0%, removed |
+| The sheet in shadow, half as bright | 42 | 0%, removed |
+| White shirt, or a grey or black one | 84 | 43%, a ghost |
+| Skin, (224, 172, 140) | 108 | 72% |
+| Red tie | 139 | 100%, kept |
+
+On a pure green, (0, 255, 0), white is at 137 and stays solid. The shadow becomes the problem there: at half brightness it is at 68, so it keeps 22% of its opacity. Lower the second slider below to bring the shirt back, then raise it again and change the sheet.
+
 ## Install and run
 
 You need Python 3.12 or newer, and `ffmpeg` is strongly advised. From the README, with [uv](https://docs.astral.sh/uv/):
@@ -3073,12 +3375,16 @@ It reads your video and writes folders in the current directory; `convert` also 
 ## Limits
 
 - The top left corner must show the green background.
-- The two distances are fixed in the command line.
+- The command line has no option for the two distances. From Python, `green_screen_rgba` accepts a `tolerance` pair, such as `(50, 80)` for the shirt above.
 - Green clothing disappears with the sheet, and uneven lighting can leave patches.
 - With a link, the sound is saved beside the frames as an MP3; the video output has no audio track.
 - A GIF knows only fully transparent or fully opaque pixels, so soft edges are lost there.
 
-The repository also keeps a Lens Studio project template for placing the result in a lens.
+## Into Lens Studio
+
+In Lens Studio, the frames come in through **Add New**, then **2D Animation From Files**. The repository also keeps a project template for placing the result in a lens.
+
+![Add New menu of Lens Studio, with 2D Animation From Files as the last entry](https://antoineboucher.info/CV/blog/projects/notes/greenscreenvideotoalphapngs/images/lens-studio-animation.webp &#34;The entry to choose is the last one of the list.&#34;)
 
 
 
@@ -3264,6 +3570,19 @@ The `api` folder is a FastAPI program that exposes the same Renpho calls with a 
 
 To host it you need `RSA_PRIVATE_KEY` and `RSA_PUBLIC_KEY` in the environment: it can issue an access key that holds your email and password, encrypted. That route takes the two as query parameters, which web servers tend to log, and the API accepts calls from any web origin. Keep your copy private. The Dockerfile in that folder does not look ready: it copies a path that is not in its build context and starts `unicorn` where `uvicorn` is meant.
 
+## When setup says it cannot connect
+
+The setup screen has one message, &#34;cannot connect&#34;, for several different problems. The Home Assistant log is more precise. Look there for one of these lines:
+
+| In the log | What it means | What to try |
+| --- | --- | --- |
+| `Email was not registered` | Renpho does not know this address | Use the address of the older Renpho app. An account in the newer Renpho Health app is a separate matter |
+| `Bad Password or Internal Server Error` | Renpho gives the same answer for both | Type the password again, then wait and retry |
+| `Proxy check failed` | The proxy did not answer, and Renpho was never asked | Test without the proxy, or fix its address |
+| `No users found` | Sign-in worked, but no profile came back | Open the phone app and check that the scale has a profile |
+
+If setup works and the sensors empty out later, start with the refresh delay. The README warns that asking too often can get you blocked.
+
 ## What is still open
 
 The README&#39;s roadmap lists two items: support more of the user profile, and find a way to stop Home Assistant from logging the phone out. The bigger open question is the move to Renpho Health, which this code does not support.
@@ -3292,6 +3611,8 @@ Buying an HDR monitor does not mean your computer sends it those levels. The app
 
 The repository ships two gradients, 1280 pixels wide: one file with 8 bits per channel and one with 16 bits holding values from 0 to 1022. On the first, a level stays for about five pixels. On the second, it changes almost at every pixel.
 
+The steps are easiest to catch in dark areas, where a film fades to black. Move the slider to look closer at the dark end, then bring it back to 1.
+
 ## Squeezing three colours into one number
 
 At 10 bits, red, green and blue need 30 bits together. Cairo, the drawing library, has a pixel format for that called `RGB30`: one 32-bit number per pixel, with 2 bits unused.
@@ -3301,6 +3622,17 @@ At 10 bits, red, green and blue need 30 bits together. Cairo, the drawing librar
 | Content | unused | red | green | blue |
 
 Think of three three-digit numbers written side by side as one nine-digit number. To put red on the left you move it up 20 places, green moves 10, and blue stays put.
+
+Take a middle gray, level 512 in all three colours:
+
+| Colour | Shifted by | Adds |
+| --- | --- | --- |
+| Red, 512 | 20 places | 536,870,912 |
+| Green, 512 | 10 places | 524,288 |
+| Blue, 512 | 0 | 512 |
+| The pixel | | 537,395,712 |
+
+In 8 bits, that gray is level 128, and so are its three neighbours 513, 514 and 515 once their last two bits are dropped. Those lost neighbours are what this test looks for.
 
 [Viewer.py](https://github.com/antoinebou12/HDR-10bpp-Display-Test/blob/9c72e072cdcae0c7d922f502049b6a155fa2daed/Viewer.py#L85-L102)
 
@@ -3474,13 +3806,17 @@ IPC_TOOLKIT_HOST_DEVICE T barrier_first_derivative(const T d, const T dhat)
 
 Friction is limited by how hard two things press together. With a coefficient `mu = 0.5` and a contact force of 10 N, sliding is resisted by up to 5 N.
 
-Wood does not resist the same way along the grain and across it. The model I added gives each contact two coefficients, one per direction on the surface, and blends them as an ellipse. Take static coefficients of 0.8 and 0.4, as in the library&#39;s example, and a contact force of 10 N.
+Wood does not resist the same way along the grain and across it. The model I added gives each contact two coefficients, one per direction on the surface, and blends them with an ellipse: split the direction of sliding into its two parts, multiply each part by its own coefficient, and measure the length of the result. Take static coefficients of 0.8 and 0.4, as in the library&#39;s example, and a contact force of 10 N.
 
 | Direction of sliding | Effective coefficient | Most resistance |
 | --- | --- | --- |
 | Along the first axis | 0.8 | 8 N |
 | Along the second axis | 0.4 | 4 N |
 | Halfway, at 45 degrees | √(0.57² &#43; 0.28²) = 0.63 | 6.3 N |
+
+Turn the arrow to try the other directions, then give both axes the same coefficient.
+
+The point runs along the ellipse, but the friction does not have to point at it. The library keeps the length and lays it exactly against the motion. That is why friction drawn for every direction makes a peanut and not an ellipse.
 
 [src/ipc/friction/smooth_mu.cpp](https://github.com/ipc-sim/ipc-toolkit/blob/8641738931feb11bf4d73cb7483637802429bc56/src/ipc/friction/smooth_mu.cpp#L39-L69)
 
@@ -3590,6 +3926,7 @@ There is nothing to host. The library runs inside your own program, on your mach
 
 - The result depends on your choices of `dhat`, stiffness, tolerances and time step. The library does not pick a scene&#39;s physics for you.
 - Friction uses values from the previous iteration. Forgetting to refresh them gives a plausible but wrong answer.
+- Set `mu_s_aniso`, even if you only care about friction during sliding. When only `mu_k_aniso` is given, the refresh skips the contact and it keeps its ordinary single coefficients.
 - The upstream documentation marks separate static and kinetic coefficients as experimental.
 - Vertices are passed as an Eigen matrix, one row per point.
 
@@ -3671,9 +4008,36 @@ if (resumeObject.work &amp;&amp; resumeObject.work.length) {
 
 - Lines 1-2: A flag says &#34;there is at least one job&#34;, so the template can print the section title once or not at all.
 - Lines 3: Every job is prepared the same way.
-- Lines 4-8: `2021-05-01` becomes `May ` and `2021`. The month comes from a lookup by the sixth and seventh characters.
+- Lines 4-8: `2021-05-01` becomes `May` and `2021`. The month comes from a lookup by the sixth and seventh characters.
 - Lines 9-14: No end date means the job is current, so the page says Present.
 - Lines 15-21: Bullet points are shown only if the first one is not empty.
+
+## A tiny résumé, followed through {#example}
+
+Take this invented file, with one job and one school:
+
+```json
+{
+  &#34;work&#34;: [
+    { &#34;name&#34;: &#34;Corner Bakery&#34;, &#34;position&#34;: &#34;Baker&#34;, &#34;startDate&#34;: &#34;2021-05-01&#34; }
+  ],
+  &#34;education&#34;: [
+    { &#34;institution&#34;: &#34;Example College&#34;, &#34;startDate&#34;: &#34;2018-09&#34;, &#34;endDate&#34;: &#34;2021-04&#34; }
+  ]
+}
+```
+
+I followed it through the code by hand, without running the theme:
+
+| In the file | What the code leaves for the template | What the page prints |
+| --- | --- | --- |
+| One job in `work` | `workBool` is true | The title &#34;Work Experience&#34; |
+| `startDate` is `2021-05-01` | `May` and `2021` | May 2021 |
+| No `endDate` | `Present` | May 2021 – Present |
+| Nothing in `awards` | No flag at all | No &#34;Awards&#34; title |
+| A school from 2018 to 2021 | `2021` and `2018` | 2021 2018, in my copy&#39;s order |
+
+A date with only a year, such as `2021`, still works: no month is found, so the page prints the year alone.
 
 The same idea repeats for volunteering, education, awards and publications. It costs some repeated code, and it keeps the template easy to read for someone who only wants to change the look.
 
@@ -3742,6 +4106,8 @@ In the notebook&#39;s game p = 0.5 and b = 1.5, so f* = 0.5 − 0.5 / 1.5 = 1/6.
 
 Every flip favours you on average, yet betting 40 % loses. The reason is that losses and gains multiply. After losing half you need to double to get back.
 
+Find the highest share that still earns something in the long run, then flip again a few times and watch how often the bigger bet still ends behind.
+
 ## Four players, one coin
 
 *Diagram: Each player is a subclass that answers one question: how much now?*
@@ -3802,6 +4168,10 @@ class KellyWithAnEstimate(BaseGame):
 - Lines 11-12: The guess is the share of heads, kept away from 0 and 1. A lucky start makes the guess too high and the bet too large, which is why many people bet only part of the Kelly share.
 - Lines 14: The same formula as before, with a guess in place of the truth.
 
+### The player who never plays
+
+The notebook&#39;s own charts hold a surprise. Its games last 10 flips, and this player watches 10 flips before betting. So he never bets: in the saved output, all 15 of his games are flat lines at 500, and his growth rate is 0. Raise `N_flips` above 10 in the second code cell to put him in the game. The more flips you allow, the better his guess becomes.
+
 `BetLikeADummy` bets big after three tails in a row, as if heads were overdue. A coin has no memory.
 
 ## From coin to trades
@@ -3829,7 +4199,9 @@ The rule buys when the RSI, a 0 to 100 gauge of recent rises against falls, drop
 
 For trades, b should be the average win divided by the average loss. The notebook puts a zero in the win column for each losing trade, a zero in the loss column for each winning one, then averages both over all trades.
 
-Say 60 % of trades win 5 % and the rest lose 4 %. The true b is 1.25 and f* is 0.28. The notebook&#39;s averages are 0.6 × 5 and 0.4 × 4, so it gets b = 1.875 and f* = 0.39. It bets about 38 % too much, in the dangerous direction. Averaging wins over winning trades only, and losses over losing ones, fixes it.
+Say 60 % of trades win 5 % and the rest lose 4 %. The true b is 1.25 and f* is 0.28. The notebook&#39;s averages are 0.6 × 5 and 0.4 × 4, so it gets b = 1.875 and f* = 0.39. That is about 38 % too high, in the dangerous direction. Averaging wins over winning trades only, and losses over losing ones, fixes it.
+
+There is a question of units as well. In the coin game a lost bet is gone whole. A trade that loses 4 % gives the rest back. A Kelly share of 0.28 is the part of your money you may *lose*, and with 4 % losses that would mean a position worth seven times what you own. Reading it as &#34;invest 28 % of the account&#34; gives a far smaller bet. The notebook does not settle the question: just before it draws its growth curves, it sets the fraction to 0.6 for every symbol.
 
 Also, the check on the later years takes its number of trades from the earlier table, and the filters meant to drop unstable symbols are set to -1, which keeps everything.
 
@@ -3870,6 +4242,8 @@ Set `FMP_API_KEY` in your environment or a local `.env` file. The notebooks read
 
 This playground is the missing front end: choose a diagram type, type on top, look below. The picture follows your typing, and the address bar keeps a copy of your work that you can send to someone.
 
+![The editor page: a diagram type menu set to PlantUML, a text box with a short login exchange, and the drawn sequence diagram below it](https://antoineboucher.info/CV/blog/projects/notes/kroki-playground/images/editor.webp &#34;The live page with a short PlantUML text. The address bar holds the same text, compressed.&#34;)
+
 ## What works, and what to expect
 
 - 27 diagram types in the picker, from PlantUML and Mermaid to Vega-Lite and WireViz.
@@ -3905,7 +4279,22 @@ Editor page -&gt; Editor page: Decompresses it into the editor
 
 ## Answers that arrive out of order
 
-Each keystroke starts a request, and a slow old one can finish after a newer one. Without care, the picture would jump back to an earlier version. This effect guards against that.
+Each keystroke starts a request, and a slow old one can finish after a newer one. Without care, the picture would jump back to an earlier version.
+
+**Two keystrokes, and the first answer is slow**
+
+```text
+actors: You | Editor page | Kroki
+You -&gt; Editor page: Type `a`
+Editor page -&gt; Kroki: Request 1
+You -&gt; Editor page: Type `b`
+Editor page -&gt; Editor page: Marks request 1 as cancelled
+Editor page -&gt; Kroki: Request 2
+Kroki --&gt; Editor page: Answer 2, shown
+Kroki --&gt; Editor page: Answer 1, late, thrown away
+```
+
+This effect does the marking.
 
 [components/DiagramGenerator.tsx](https://github.com/antoinebou12/kroki-playground/blob/8def712a64de0f9badb65f2e1a3bb855aeb25523/components/DiagramGenerator.tsx#L91-L124)
 
@@ -3952,7 +4341,9 @@ void (async () =&gt; {
 - Lines 11-20: A good answer updates the picture and the link together, so they always match.
 - Lines 24-33: A failure shows a message and clears the old picture, unless a newer request is already running.
 
-React runs the cleanup just after this excerpt: it sets the flag to `true` as soon as the text or type changes.
+React runs the cleanup just after this excerpt: it sets the flag to `true` as soon as the text or type changes. The old request still reaches Kroki, only its answer is ignored. A real cancellation, or a short pause before asking, would also spare the server.
+
+To see what `encodeDiagramPayload` does to a text, try the [link maker on the uml-skill page](https://antoineboucher.info/CV/blog/projects/notes/uml-skill/#link). It follows the same two steps.
 
 ## Checking what a program sends
 
@@ -4030,7 +4421,7 @@ The history file of set 001-1, released in 1965, holds 67.50 Canadian dollars on
 - Those dates are about 1.73 years apart. The steady yearly rate that gives the same result is 1.60 to the power 1 / 1.73, about 1.31, or 31% a year.
 - The *log return* is ln(1.60), about 0.47. Data work often uses it because log returns add up: two steps in a row are just their sum.
 
-Two points make a rate, not a trend. That is why the project keeps every point it can find.
+Two points make a rate, not a trend. The choice of points also changes the answer. The same file holds other values for the same period, always dated June 1 or December 1: 266.51 in June 2016 and 370.14 in June 2018. With those, the change is 39% and not 60%. The regular dates look like the site&#39;s estimates, the odd ones like sales. The project keeps every point it can find, and the reader has to ask what each one is.
 
 ## What works today
 
@@ -4118,7 +4509,11 @@ If the page has a second block, the scraper saves it too, with four price lines.
 - A **gradient boosting** model adds many small decision trees. It follows the past closely, but beyond the last date a tree can only repeat a value it already saw.
 - A **Monte Carlo** run draws random future steps from the average and spread of past log returns. It runs five paths over three days here.
 
-These are exercises in how each method behaves, not forecasts. One set and a few dozen points cannot support more. Two details to know: the notebook renames the `C$` values to &#34;USD Value&#34; without converting them, and it treats unevenly spaced points as if they were regular daily steps.
+![Notebook chart of set 001-1: a blue history line that jumps back from 2023 to 1974, and at the far right a red and grey spike up to 5,800](https://antoineboucher.info/CV/blog/projects/notes/legostracker/images/monte-carlo.webp &#34;Output saved in the notebook. The blue line goes back in time, which is the clue.&#34;)
+
+This chart hides a mistake that a table would not show. The file lists the odd dates first and the regular ones after, so it is not in date order. The simulation measures the step from each row to the next, and one of those steps goes from 597.24 in December 2023 back to 8.31 in December 1974. Its log return is ln(8.31 / 597.24), about -4.27, as if the set had lost 99% of its value overnight. Sorting the rows by date first brings the spread of the steps from 0.65 down to 0.41. The notebook does sort them, two cells later.
+
+These are exercises in how each method behaves, not forecasts. One set and 79 points of two different kinds cannot support more. Two details to know: the notebook renames the `C$` values to &#34;USD Value&#34; without converting them, and it treats unevenly spaced points as if they were regular daily steps.
 
 ## Run it
 
@@ -4176,7 +4571,7 @@ A group of people wants one place to drop interesting pages and see what the oth
 
 The history shows it was built in July 2015, step by step: accounts, comments, votes, search, a list of who is online, then file upload. The README says it was inspired by an online tutorial, with a link previewer, an admin page and more interaction added.
 
-![The linkshare feed, with a preview card open over one link](https://raw.githubusercontent.com/antoinebou12/linkshare/master/linkshare-feed.png)
+![The linkshare feed, with a preview card open over one link](https://antoineboucher.info/CV/blog/projects/notes/linkshare/images/feed.webp)
 
 ## Posting and reading a link
 
@@ -4236,6 +4631,17 @@ class LinksController &lt; ApplicationController
 - Lines 4: Everything except reading requires an account.
 - Lines 5: Counts a view once per visitor session.
 - Lines 18-20: The key idea: search only among the current member&#39;s own links. Someone else&#39;s link is simply not found, so the request is turned away.
+
+Here is the difference with four links, two members and the same request, &#34;edit link 3&#34;:
+
+| Who asks | Their own links | Search for number 3 among them | Answer |
+| --- | --- | --- | --- |
+| Alice | 1 and 3 | Found | The edit form |
+| Bob | 2 and 4 | Nothing | Back to the list, &#34;Not authorized to edit this link&#34; |
+
+The code never compares two names, so there is no comparison to forget. On your own link, the page shows the Edit and delete buttons:
+
+![A link page signed in as its author, with a preview card, Edit and delete buttons, votes and a comment box](https://antoineboucher.info/CV/blog/projects/notes/linkshare/images/link-page.webp &#34;A test link from the repository&#39;s screenshots. The preview card in the middle is drawn by Embedly.&#34;)
 
 The order of lines 3 and 4 matters. The ownership check runs first, so a visitor who is not signed in and opens an edit address gets an error page instead of the sign-in form. The comment controller has no ownership check at all: any signed-in member can delete any comment.
 
@@ -4302,6 +4708,10 @@ The task description comes from [pranavAL/LLM2SVG](https://github.com/pranavAL/L
 | `text_parser.py` | Picks out colours, shapes and materials from a description |
 | `svg_utils.py` | Builds simple shapes and renders SVG to PNG with cairosvg |
 
+Several models drew the same sentence, so the folder lets you compare them side by side:
+
+![Nine drawings of a starlit night over snow-covered peaks, in a grid labelled with the model names: some have layered mountains and a moon, others a few triangles and dots](https://antoineboucher.info/CV/blog/projects/notes/llm2svg/images/one-sentence.webp &#34;One description, a starlit night over snow-covered peaks, drawn by nine of the files in the repository. Labels are the file names.&#34;)
+
 *Diagram: Solid boxes exist in the repository. The dashed ones, the model and the scorer, are still to be written.*
 
 ## The gatekeeper
@@ -4348,6 +4758,21 @@ for element in tree.iter():
 - Lines 18-22: No data hidden in a value.
 - Lines 24-29: A link may only point inside the same file.
 
+### Try the gatekeeper {#try}
+
+Edit the drawing and watch both the picture and the verdict. Then pick the second example: the same picture, refused for one word.
+
+That second case is the most common one in the repository. I wrote the same checks separately and ran them over the 49 example drawings that the loader finds: 36 pass and 13 are refused.
+
+| Reason | Drawings |
+| --- | --- |
+| A `style` attribute on a gradient&#39;s `&lt;stop&gt;` | 8 |
+| An element that is not on the list (`feDropShadow`, `feDisplacementMap`, `style`) | 3 |
+| A `version` attribute on `&lt;svg&gt;` | 1 |
+| Larger than 10,000 bytes | 1 |
+
+Most of these are good drawings written in a slightly different style. A small cleaning step that rewrites `style=&#34;stop-color:...&#34;` as `stop-color=&#34;...&#34;` would bring eight of them back.
+
 ## Loading one example
 
 **Reading a training item**
@@ -4362,11 +4787,11 @@ Validator --&gt; SVGDataset: Yes, or an error
 SVGDataset --&gt; Your code: Description and SVG
 ```
 
-When a drawing fails, the dataset prints why and returns an empty `&lt;svg&gt;&lt;/svg&gt;`. Watch for this: an empty example can slip into training unnoticed.
+When a drawing fails, the dataset prints why and returns an empty `&lt;svg&gt;&lt;/svg&gt;`. With the counts above, about one example in four would be an empty picture paired with a real description, which teaches a model to draw nothing. Filter them out before training.
 
 ## Running it
 
-There is no requirements file. The code imports PyTorch, pandas, matplotlib, `defusedxml` and `cairosvg`. The default data path in the loader classes points to the author&#39;s own computer, so pass yours.
+There is no requirements file. The code imports PyTorch, pandas, matplotlib, `defusedxml` and `cairosvg`. The default data path in the loader classes points to my own computer, so pass yours.
 
 ```python
 from utils.svg_dataset import SVGDataset
@@ -4379,6 +4804,7 @@ I wrote this from the class signatures and did not run it. It works on local fil
 
 ## Limits
 
+- The loader looks for drawings in a folder named `svg` under each description. The three files of `f9edd5` sit in folders with other names, so they are never loaded.
 - The README shows `from model import Model`, but there is no `model.py`.
 - The similarity score it describes, with a SigLIP model, is not implemented.
 - The built-in check for an oversized file uses 6,000 characters, below the 10,000-byte limit, so that example does not fail as announced.
@@ -4498,6 +4924,23 @@ def apply_custom_tempos(score, custom_tempos):
 - Lines 1-5: Insert a tempo mark in one measure of one instrument, unless a mark is already there.
 - Lines 7-12: The page sends a JSON list; a broken list stops the script.
 - Lines 14-21: Each entry is a measure and a speed in beats per minute, applied to every part.
+
+## What the reader makes of a real line
+
+The team drew ten small scores to test the reader. This is the first line of the fifth, which is about speed.
+
+![Four measures of music on two staves, marked in order: dotted eighth note equals 200, dotted eighth equals quarter, Swing, Allegretto](https://antoineboucher.info/CV/blog/projects/notes/maestro/images/test-score.webp &#34;The first line of the team&#39;s test score 05.&#34;)
+
+The repository also keeps what Audiveris read from it. The script then looks for a speed in that text, either a number after an equals sign or an Italian word it knows:
+
+| Printed | What Audiveris wrote down | Speed the script keeps |
+| --- | --- | --- |
+| Dotted eighth = 200 | `= 200` | 200 |
+| Dotted eighth = quarter | `= J` | None, `J` is not a number |
+| Swing | `Swing` | None, not a speed |
+| Allegretto | `Allegretto` | 120, from its table |
+
+The first row hides a mistake that is easy to miss. The little note before the equals sign is lost. The script therefore counts 200 quarter notes a minute, where the composer asked for 200 dotted eighths, which is 150 quarters. That measure would play a third too fast, and no error message would say so. This table comes from reading the file and the script, not from running them.
 
 ## Where the fork stands {#limits}
 
@@ -4648,6 +5091,22 @@ return self._submit(
 - Lines 21-22: Only limit and stop orders carry a price. A market order must not send one.
 - Lines 24-27: Sends the finished order to the trading address and returns the status it gives back.
 
+## What comes back
+
+A page made for people gives back text made for people, and the library passes most of it on as it is. `get_price(&#34;AAPL&#34;)` returns the sentence `AAPL : $137.00`, not the number 137. The two strategy notebooks in the repository need a regular expression to dig the number out again.
+
+A line of the portfolio looks like this, with the example written in the code:
+
+| Key | Value |
+| --- | --- |
+| `ticker`, `quantity` | `AAPL`, `200 Shares` |
+| `price`, `price_gain` | `$160.25`, `1.32` |
+| `value` | `$32,050.00` |
+
+You can check it by hand: 200 × 160.25 = 32,050. A script has to remove the word, the dollar sign and the comma first. A client meant for scripts serves its callers better by returning a number.
+
+Two mistakes are easy to meet. The `portfolio_allocation` list always comes back empty, because the code clears the variable just before reading it. And the notebooks call `short_sell` and `cover_short`, while the library names them `short` and `cover`.
+
 ## Install and run
 
 You need Python and `pip`. Reading a price needs no account.
@@ -4716,6 +5175,8 @@ Each simulated day multiplies yesterday&#39;s price by a random factor. Two numb
 With made-up inputs of a mean of 0.0010 and a volatility of 0.02, the code&#39;s drift is 0.0010 − 0.02² / 2 = 0.0008. A draw of &#43;1 standard deviation turns 100 into 100 × e^0.0208 = 102.10. Repeat for 364 days and 1,000 paths and you get a fan of curves, wider the further you go.
 
 One subtlety: the mean of log returns already contains the − σ² / 2 correction, so subtracting it again counts it twice. With these inputs the middle path ends about 7 % lower after 364 days.
+
+Pull the volatility down to its minimum, then back up. The fan opens, and with the notebook&#39;s formula the middle path sinks a little too. Untick the box and it stays put.
 
 The companion article, [Predicting Stock Prices with Monte Carlo Simulations](https://antoineboucher.info/CV/blog/posts/predicting-stock-prices-monte-carlo/), goes through the forward simulation step by step. Despite the repository&#39;s name, the code has no Markov chain Monte Carlo sampler such as Metropolis-Hastings. It has a Monte Carlo simulation and, separately, a Markov chain.
 
@@ -4802,9 +5263,25 @@ Because 0 is not one of the price ranges, expect `init` to stop with a `KeyError
 
 The baseline, `BuyAndHoldStrategy`, buys once and waits. Any rule should be read against it.
 
-## Other experiments in the notebooks
+## Three versions, three answers
 
-`mcmc.ipynb` adds variants with a rolling volatility and rare large shocks, and ends with a straight line fitted to the price over time. It prints a &#34;model accuracy&#34; that compares the average simulated price with one real price picked by row position, not by the same date, so do not read it as accuracy. `proto.ipynb` is the first attempt on random prices, and `output/MCMCStrategy.html` is a saved chart.
+`mcmc.ipynb` keeps its printed results. It runs the simulation three times on the same prices, up to the end of 2022, and asks each version for 29 December 2023. The real close that day was $192.53.
+
+| Version | Average | What the code does |
+| --- | ---: | --- |
+| Simple | $206.63 | One drift and one volatility, measured on the whole period |
+| &#34;Dynamic roulette&#34; | $136.65 | From day 20, takes both from a 20-day window that slides back through the past |
+| &#34;Improved&#34; | $223.28 | Starts each day again from an old price, then adds the last known price |
+
+The names promise more than the code holds. The roulette, a rare large shock, is only a comment, and its two settings are never used. The third version is the most instructive, because its chart looks so convincing.
+
+![Apple&#39;s price from 2019 to early 2024. The green simulated average jumps to 260 at the start of 2023, drops to about 170, then climbs, dips and climbs again like the blue curve of 2019 and 2020](https://antoineboucher.info/CV/blog/projects/notes/markokchainmontecarlo/images/version-3-replay.webp &#34;The third version, as saved in the notebook. The green line copies the blue one from 2019 and 2020, moved up by the last price.&#34;)
+
+Look at the green dip near the end: it is the fall of early 2020, played again. The code sets `current_price = data[t]`, so a simulated day starts from a price of 2019 or 2020 and not from the simulated day before it. The narrow grey band is one day of chance, not a year of it. A chart that hugs the shape of reality may be reality copied by accident.
+
+After each run the notebook prints a &#34;model accuracy&#34;, 92.68 %, 70.98 % and 84.03 % here. It is 100 minus the error of the average on that single day, so it says nothing about the other days or about the width of the fan.
+
+The notebook ends with a straight line fitted to the price over time. `proto.ipynb` is the first attempt on random prices, and `output/MCMCStrategy.html` is a saved chart.
 
 A backtest describes one past. These models ignore news, fees beyond the flat rate, and slippage, and no seed is fixed in the main notebooks, so two runs differ.
 
@@ -4909,6 +5386,27 @@ radarr:
 
 Because `/movies` and `/downloads` are two separate mounts, Linux cannot hard-link a file from one to the other, so filing a movie means copying it. Mounting one common parent folder avoids that.
 
+### Change it yourself: one mount instead of two
+
+A hard link is a second name for the same file. With one, a 20 GB movie stays in the download folder and appears in the library, and the disk still holds 20 GB. With a copy it holds 40.
+
+In both Radarr and the download program, replace the separate mounts by the parent:
+
+```yaml
+    volumes:
+        - &#39;${ROOT}/config/radarr:/config&#39;
+        - &#39;${ROOT}:/data&#39;
+```
+
+Then correct the folders in the settings of each program, since the old names are gone:
+
+| Program | Folder | Before | After |
+| --- | --- | --- | --- |
+| Deluge | Finished downloads | `/downloads` | `/data/downloads` |
+| Radarr | Library | `/movies` | `/data/complete/movies` |
+
+Both must use the same name for the same folder, because Deluge tells Radarr where a file is and Radarr takes it at its word. The price is that each program can now see everything under `ROOT`, the other services&#39; settings included. I have not tested this change on this project. Try it with one small file first.
+
 ## Watching the machine
 
 Most services only need their folders. A monitoring tool needs to look at the host itself.
@@ -5009,6 +5507,18 @@ The repository also keeps an older batch program, `main.py`, for folders of OBJ 
 
 A *scalar field* is one number stored for each point of a surface, such as a temperature or an amount of damage. Think of a weather map painted on the object. The tool can show it as a colour overlay (`--look heatmap`) or use it to fade from one material to another (`--look material`), for instance from clean metal to scratched metal. A plain render needs no field at all.
 
+## A recording, in three rows
+
+The test scene shows how little a recording has to say. A program writes the cube&#39;s shape and blue material once, then one row per frame: the time, where the cube is and how it is turned. These are three of the values, worked out from the formula in `cube_throw.py`.
+
+| Time | Sideways | Height | Turned by |
+| --- | --- | --- | --- |
+| 0 s | -1.2 m | 0.55 m | 0° |
+| 0.3 s | 0 m | 0.99 m | 69° |
+| 0.6 s | 1.2 m | 0.55 m | 138° |
+
+That is a ball thrown to a friend: steady sideways, up and down in height. The command further down writes 24 such rows. No light, camera or image quality appears in them, and that is the point. Those choices belong to the render, so you can change them as often as you like.
+
 ## From a folder to a video
 
 **Rendering a recording**
@@ -5079,6 +5589,8 @@ class Source(Protocol):
 ## Redo only what changed
 
 A surface texture can hold millions of pixels, and between two frames only a few scratches may appear. The code cuts the field into tiles of 128 pixels and rebuilds the ones that changed.
+
+Take a texture of 4096 by 4096 pixels. It has almost 17 million pixels, in 1,024 tiles. If a new scratch crosses five of them, the program rebuilds those five and a margin around each, and leaves the other 1,019 as they were.
 
 [packages/mitsuba_video/src/mitsuba_video/pipeline.py](https://github.com/ETSim/MistubaVideo/blob/bffb103b43426f680c2ba71170939723a233fe87/packages/mitsuba_video/src/mitsuba_video/pipeline.py#L284-L298)
 
@@ -5253,6 +5765,17 @@ df[&#39;closest_tp&#39;] = df[lead_tp].min(axis=1)
 - Lines 14-18: An opposite exit signal closes the trade at the open of the following candle.
 - Lines 24-25: The earliest time among all the columns wins.
 
+Here is that shift on two invented buys. The candles after *t* have lows of 98, 96, 94 and 97.
+
+| Signal on | Stop | `sl_lead_1` | `sl_lead_2` | `sl_lead_3` | `closest_sl` |
+| --- | ---: | --- | --- | --- | --- |
+| t | 95 | 98: empty | 96: empty | 94: **t &#43; 3** | t &#43; 3 |
+| t &#43; 1 | 97 | 96: **t &#43; 2** | 94: t &#43; 3 | 97: t &#43; 4 | t &#43; 2 |
+
+Each column looks one candle further. In the second row all three find a touch, and the smallest time, the first touch, is the one that happened. Nobody had to ask &#34;is this trade still open?&#34;.
+
+The price is memory. With one-hour candles and trades held for up to three days, the loop makes 71 passes and adds 142 columns to the table, 213 with exit signals, before dropping them all.
+
 ## A worked trade
 
 Take an invented case. The rule says &#34;buy&#34;, with a target 5% above and a stop 5% below. The next candle opens at 100, so the target is 105 and the stop 95 (the signal candle also closed at 100).
@@ -5350,6 +5873,26 @@ Flask app --&gt; Profile page: An SVG card, cached one second
 
 **SVG** is an image written as text: shapes, letters and CSS. That is why a server can build one with a template, and why the bars can move with no video. Each bar is a rectangle whose animation starts at a slightly different moment, so the row looks alive. The colours come from the album cover.
 
+## Inside one real answer {#inside}
+
+I asked my own copy for a card on December 24, 2026 and read what came back.
+
+![A wide dark card: a square cover on the left, a song title and an artist on the right, and a row of coloured bars under them](https://antoineboucher.info/CV/blog/projects/notes/novatorem/images/card.webp &#34;The card my server sent, with an invented song, artist and cover put in place of mine.&#34;)
+
+The bars are 80 small shapes, and each one gets its own line of CSS. Here are the first three:
+
+```css
+.bar:nth-child(1) { animation-duration: 559ms, 45000ms; animation-delay: -3ms, -0ms; }
+.bar:nth-child(2) { animation-duration: 548ms, 45000ms; animation-delay: -6ms, -562ms; }
+.bar:nth-child(3) { animation-duration: 558ms, 45000ms; animation-delay: -9ms, -1125ms; }
+```
+
+The first pair of numbers is the bounce. The server varies its length at random by up to 10%, so neighbours drift apart. The second pair is a slow walk through the four cover colours, 45 seconds long, and each bar starts a little further along the walk. A negative delay means &#34;as if it had already started&#34;, so nothing waits when the image appears.
+
+The code would follow the tempo of the song if Spotify gave it one. In this answer the beat was 500 milliseconds and the energy 0.6, exactly the values the code falls back on when it has none.
+
+The whole answer is 155,273 characters long, and 76% of that is the album cover, written inside the image twice: once sharp, once for a blurred background that this version of the card hides. The cover has to travel inside, because a browser does not let an SVG used as a picture fetch other files.
+
 A **refresh token** is a long-lived key that lets the server ask for short-lived access without you signing in again. According to the repository&#39;s notes, Spotify now ends it after six months.
 
 ## How it is put together
@@ -5444,6 +5987,8 @@ nxsand is that toy for a Switch that runs homebrew, with a desktop build for fas
 
 ![NXSAND banner: the title in falling sand, water and lava](https://antoineboucher.info/CV/blog/projects/notes/nxsand/images/banner.webp &#34;The project&#39;s banner.&#34;)
 
+![The desktop version: strips of ice, wood, glass and plant above a dune of sand covered in lava](https://antoineboucher.info/CV/blog/projects/notes/nxsand/images/world.webp &#34;A frame from the project&#39;s showcase video. The thin pale line between the lava and the sand is glass, made where the two touched.&#34;)
+
 ## Why the graphics chip does the work
 
 A grid of even a few hundred cells on each side holds tens of thousands of grains, updated many times a second. A processor would visit them one after another. A graphics chip is built to run the same small program for many pixels at once. So the world lives in a texture, one integer per cell, and the rules are a shader written in GLSL for OpenGL ES 3.0.
@@ -5500,6 +6045,8 @@ uint simulateBlockCell(ivec2 c) {
 
 Blocks alone would trap a grain in its square forever. So each step runs four passes, and the block borders shift every time: (0,0), (1,0), (0,1), then (1,1). A grain that hits the edge of one block is in the middle of another on the next pass.
 
+Here is a small version to play with. Pour lava into the water first. Then untick the box about the edges of the squares, and see what the shifting was for.
+
 ## One rule of thumb for falling
 
 The movement rules are short. This one makes a heavy material sink below a lighter one, and hot gas rise into empty space.
@@ -5530,7 +6077,18 @@ void verticalSwap(inout uint bottom, inout uint top, ivec2 bottomPos, uint salt)
 - Lines 2-9: If the upper cell can move and is denser, swap the two, with a chance that depends on the material. That chance is why some things fall slower.
 - Lines 10-17: Fire, smoke, steam and embers go the other way, into empty cells only.
 
-Because rules are written as swaps, grains are never created or lost by moving. Only reactions change what a grain is.
+Because rules are written as swaps, grains are never created or lost by moving. Only reactions change what a grain is. Here are a few of them, from the project&#39;s `docs/PHYSICS.md`, which lists them all:
+
+| This grain | Touches | And becomes |
+| --- | --- | --- |
+| Water | Lava | Stone, or smoke 12% of the time |
+| Lava | Water or ice | Smoke |
+| Lava | Sand | Glass |
+| Salt | Water | Nothing: it dissolves, a little at a time |
+| Wood | Smoke, without fire | Coal, slowly |
+| Smoke | Ice | Water |
+
+Nobody wrote a rule that says &#34;a crust forms on hot sand&#34;. It appears because the glass stays put and keeps the rest of the lava away from the rest of the sand.
 
 ## A stroke of the thumb, on screen
 
@@ -5548,6 +6106,8 @@ Screen --&gt; Player: Sand falls
 ```
 
 The grid exists twice. Each pass reads one copy and writes the other, then they swap. This is called ping-pong, and it keeps a pixel from reading a half-updated world.
+
+![A round menu open over the game, with one coloured dot per material and the name of the selected one in the middle](https://antoineboucher.info/CV/blog/projects/notes/nxsand/images/ring.webp &#34;The material menu, from the same video. It opens with X on the console, or H on a computer. The video shows 16 materials, and the current version has 19.&#34;)
 
 *Diagram: The player changes the grid on one side, the renderer only reads it on the other.*
 
@@ -5618,7 +6178,7 @@ Typing those by hand gets old quickly. This 2017 project wraps them in a small w
 ```text
 actors: You | Window | Serial port | Pan-tilt unit
 Window -&gt; Serial port: Opens COM3 and sends setup commands
-Serial port -&gt; Pan-tilt unit: Reset, speeds, limits, home
+Serial port -&gt; Pan-tilt unit: Speeds, go to centre, limits
 You -&gt; Window: Press the right arrow
 Window -&gt; Window: Adds 5 to the pan target
 Window -&gt; Serial port: `pp5`
@@ -5626,6 +6186,19 @@ Serial port -&gt; Pan-tilt unit: Turns to position 5
 ```
 
 The program remembers the position it asked for. It does not read back where the unit really is.
+
+## How far is &#34;100&#34;?
+
+The unit counts in motor steps, not in degrees. This model turns by about 0.051 degrees per step, so the numbers in the code can be turned into angles:
+
+| Sent by the program | In degrees, about |
+| --- | --- |
+| One arrow press, 5 steps | 0.26 |
+| `pp100` | 5 |
+| `pxu1500` and `pnu-1000`, the pan limits | 77 one way, 51 the other |
+| `txu585` and `tnu-850`, the tilt limits | 30 one way, 44 the other |
+
+This explains the two ways of driving it. The arrows are for fine aim: turning 45 degrees with them takes about 175 presses. For anything bigger, you type the position.
 
 ## The arrow keys
 
@@ -5704,7 +6277,7 @@ These are the README&#39;s commands. I did not run them, and the packaged downlo
 
 ## Before you plug in motors
 
-- The window moves the hardware as soon as it starts: it resets the unit and sends it home before you click anything. Clear the space around it first.
+- The window moves the hardware as soon as it starts: it sends the unit to position 0 on both axes before you click anything. (The `rd` it also sends is not a reset. In the maker&#39;s command list, it turns off the automatic reset at power-up.) Clear the space around it first.
 - Soft limits are sent at startup, but the two programs disagree: tilt from -850 to 585 in the window, -900 to 900 in the prompt, with slightly different command names.
 - The README&#39;s example labels the pan limits the other way round from the code. Check the unit&#39;s manual before typing limit commands.
 - There is no stop button. Keep the power switch within reach.
@@ -5747,6 +6320,34 @@ The **PolyFem** panel sits in the Physics tab of Blender&#39;s Properties editor
 | Execution | Docker, or a PolyFEM program already installed |
 
 A tetrahedron is a pyramid with four triangular faces. A surface mesh is only the skin of an object, and elasticity needs the inside too: that is the job of TetWild. For contact, PolyFEM relies on the IPC method, described on the [ipc-toolkit page](https://antoineboucher.info/CV/blog/projects/notes/ipc-toolkit/).
+
+## The file it writes for you
+
+Say you drop a rubber cube on a steel floor. With the default settings, the interesting part of the JSON looks like this. I shortened it and rounded the numbers, following the code.
+
+```json
+{
+  &#34;contact&#34;: { &#34;enabled&#34;: true, &#34;dhat&#34;: 0.001, &#34;friction_coefficient&#34;: 0.0, &#34;epsv&#34;: 0.001 },
+  &#34;time&#34;: { &#34;integrator&#34;: &#34;ImplicitEuler&#34;, &#34;tend&#34;: 5.0, &#34;dt&#34;: 0.025 },
+  &#34;boundary_conditions&#34;: { &#34;rhs&#34;: [0.0, 9.81, 0.0] },
+  &#34;materials&#34;: [
+    { &#34;id&#34;: 1, &#34;type&#34;: &#34;NeoHookean&#34;, &#34;E&#34;: 10000000.0, &#34;nu&#34;: 0.47, &#34;rho&#34;: 1200.0 },
+    { &#34;id&#34;: 2, &#34;type&#34;: &#34;NeoHookean&#34;, &#34;E&#34;: 200000000000.0, &#34;nu&#34;: 0.3, &#34;rho&#34;: 8000.0 }
+  ],
+  &#34;geometry&#34;: [
+    { &#34;mesh&#34;: &#34;Cube.msh&#34;, &#34;volume_selection&#34;: 1, &#34;is_obstacle&#34;: false },
+    { &#34;mesh&#34;: &#34;Floor.msh&#34;, &#34;volume_selection&#34;: 2, &#34;is_obstacle&#34;: true }
+  ]
+}
+```
+
+The last list ties everything together: `volume_selection` gives each shape its material, and the floor is an obstacle, so it stays put. Five seconds in steps of 0.025 make 200 steps, and 200 keyframed shapes on the timeline.
+
+Three defaults deserve a look before you press Run:
+
+- **Stiffness.** The list opens on Steel, but the numbers under it start at E = 210,000 and a density of 1000. The real steel values (200 billion and 8000) arrive when you choose an entry in the list. In pascals, the starting value is about fifty times softer than the rubber above.
+- **Gravity.** The 9.81 is on the Y axis, while up is Z in Blender. Check that things fall the way you expect.
+- **Friction.** It starts at zero, so everything slides like ice.
 
 ## One run, start to finish
 
@@ -5878,6 +6479,8 @@ Then zip the `polyfem` folder and install it through **Edit &gt; Preferences &gt
 
 - The README lists crashes with complex geometry and mesh export edge cases as known issues.
 - FBX and glTF appear in the export menu, but the operator refuses them.
+- The OBJ export passes Blender an option that belongs to the STL exporter (`ascii_format`), so I expect it to fail. STL is the safer choice.
+- Creating the JSON exports every object twice, once beside the file and once in `exported_meshes`. TetWild also runs twice, which you will feel on a large mesh.
 - The Docker container has a fixed name, so two simulations cannot run at once.
 - The README describes a panel in the 3D viewport sidebar; the code puts it in the Physics tab.
 - The `LICENSE` file and the manifest say MIT, while the README still mentions GPL-3.0.
@@ -5910,6 +6513,10 @@ RawAnalyser, started in 2017, reads that raw grid and asks the questions someone
 ## How the sensor sees colour
 
 Each pixel sits under a tiny red, green or blue filter, arranged in repeating squares of four called a Bayer pattern. There are two greens for one red and one blue, because our eyes are most sensitive to green. So the first job is to sort the numbers by colour.
+
+![Three views of the same patch: a gray checkerboard of pixels, the same pixels tinted red, green and blue, and the colours of the chart](https://antoineboucher.info/CV/blog/projects/notes/rawanalyser/images/bayer-to-colour.webp &#34;48 by 36 pixels of a colour chart from the repository, where four squares meet. Left, what the sensor stores. Centre, the filter over each pixel. Right, one colour made from each group of four.&#34;)
+
+On the left, the pink square at the top looks like a chequered cloth: its red pixels are bright and its blue ones dark. That pattern is the colour.
 
 [RawAnalyser.py](https://github.com/antoinebou12/RawAnalyser/blob/ff745802fe293ebba44bf54389509dbb95d0fe5f/RawAnalyser.py#L127-L145)
 
@@ -5992,6 +6599,22 @@ else:
 - Lines 17: The red warning on screen.
 
 That line is worth fixing before trusting a &#34;not clipping white&#34; answer. The printed maxima for blue and green still show the truth.
+
+### The bug, on a real capture
+
+The repository holds a frame that falls right into that hole. Here are the same limits applied to three of its captures, over the whole frame, with a separate script:
+
+| Capture | Blue | Green | Red | The test says |
+| --- | --- | --- | --- | --- |
+| `grid_15` | 1023 (12%) | 1023 (37%) | 978 | Not clipping |
+| `test_0100` | 584 | 1023 (0.1%) | 799 | Not clipping |
+| `test_58` | 1009 | 1023 (3%) | 1023 (0.04%) | Warning |
+
+Each number is the brightest value of that colour. In brackets is the share of its pixels stuck at the ceiling.
+
+![A photographed grid with a blown-out centre, next to the same frame where the saturated area is a large orange disc](https://antoineboucher.info/CV/blog/projects/notes/rawanalyser/images/clipped-green.webp &#34;grid_15.raw. Left, the frame. Right, in orange, every group of four pixels where green or blue has reached 1023. The program stays silent.&#34;)
+
+The black check leans the other way: one pixel at level 1 is enough to raise it. In `grid_15.raw`, 7 pixels out of about two million do. Pixels at exactly 0 are skipped, because the script also uses 0 for &#34;outside the selected area&#34;.
 
 ## The other tools
 
@@ -6165,6 +6788,14 @@ FS.mount(BFS, { root: &#34;/home&#34; }, &#34;/home&#34;);
 
 A browser cannot list a web folder. That is why `entrypoint.sh` runs a small indexer at each start: it writes the table of contents the player reads.
 
+That table is one JSON file. A folder is a pair of braces, a file is the word `null`. For a made-up folder holding one game of your own, it would read:
+
+```json
+{ &#34;cores&#34;: { &#34;my-own-game.gb&#34;: null } }
+```
+
+This also explains the most puzzling way it can fail. A file you add to a running container is really there, and nginx would serve it, yet the player does not show it, because it is not in the table. Restarting the container runs the indexer again. A build that stops with &#34;Failed to download archive&#34; is another matter: libretro has no file for yesterday&#39;s date.
+
 ## Run it
 
 You need Docker. First, edit the `Dockerfile`: remove the line that runs `InternetArchive.py` and the lines that run `sort_mkdir.sh` on the folders it would have created. Then:
@@ -6252,6 +6883,21 @@ Agent --&gt; You: Findings with file and line
 ```
 
 The first answer holds no patches. A model has limited attention, so it asks for one section at a time, the way you would take one folder out of a box.
+
+## What the names alone can tell {#grouping}
+
+Before any model helps, the server makes a first grouping from the words in the file paths. It drops words that say nothing about the subject (`api`, `web`, `routes`, `test`), splits `SaveButton` into *save* and *button*, removes a final *s*, and files each path under its most common word. On the 13 files of the built-in sample, following that code by hand gives:
+
+| Group | Files |
+| --- | --- |
+| collection | 7, from the page `web/pages/Collections.tsx` down to the table in `014_collections.sql` |
+| save | 3, the new button, the old one and their test |
+| bookmark | 2, the API route and its service |
+| supporting | 1, `api/app.py`, which has no useful word |
+
+This already puts a page next to its table. It cannot know that the save button calls the bookmark route, or that `api/app.py` holds two unrelated edits. A person or a model can. In the sample&#39;s hand-made plan, that one file is split between two sections:
+
+![Side-by-side diff of api/app.py in the viewer. A note says that this section reviews 1 of 2 hunks and that the rest is reviewed in Retire the local save button](https://antoineboucher.info/CV/blog/projects/notes/reviewhelper/images/hunk-split.webp &#34;One file, two reasons to change. Each block of lines, or hunk, belongs to one section.&#34;)
 
 ## How it is put together
 
@@ -6403,7 +7049,7 @@ Senior divided by entry is 143.8 / 112.05, about 1.28: a senior midpoint about 2
 | `src/wages_in_time.py` | Combines the Job Bank wage files of 2012 to 2022 | Written for an older Polars version |
 | `src/stackoverflow_scraper.py` | Reads the 2022 Stack Overflow survey salary table | Small and separate |
 | Notebooks in `sandbox/` | Rank jobs, filter engineering and Québec, compare regions | Saved outputs |
-| `api/app.py` | Serves the 2023 and 2024 data as JSON | Two routes |
+| `api/app.py` | Meant to serve the 2023 and 2024 data as JSON | Two routes that answer with an error (below) |
 | Salary prediction model | The README&#39;s goal | Not written |
 
 ## From a PDF page to a table
@@ -6430,7 +7076,7 @@ There is no central program. Each script reads files from `data/`, writes a pick
 
 ## Splitting a line of text
 
-PDF text has no table cells. A row arrives as one string, such as `administrative assistant43.6 - 56.449.9 - 61.355.2 - 66.7`. This code cuts it back into a job and three ranges.
+PDF text has no table cells. A row arrives as one string, such as `administrative assistant 43.6 - 56.4 49.9 - 61.3 55.2 - 66.7`. This code cuts it back into a job and three ranges.
 
 [src/pdf_salary_scraper_2023_1.py](https://github.com/AlgoETS/Salary/blob/40b10f4d6a2a6670400b960c2476d9b7e494eaa1/src/pdf_salary_scraper_2023_1.py#L54-L81)
 
@@ -6474,7 +7120,16 @@ data[&#39;region&#39;].append(current_region)
 - Lines 20-21: Lines with four ranges are skipped.
 - Lines 23-28: Adds the row. With fewer than three ranges, the previous line&#39;s values are used again.
 
-Line 17 matters. On the Montréal cloud architect row, the entry range becomes 99.1 to 143.1. Its midpoint is 121.1 instead of 112.05, so every analysis of entry pay built on this file reads too high.
+Line 17 matters. On the Montréal cloud architect row, the entry range becomes 99.1 to 143.1. Its midpoint is 121.1 instead of 112.05, about 8% too high.
+
+The repository keeps a result of each kind, which makes the mistake easy to see:
+
+| Saved file | Entry range for that row | Who reads it |
+| --- | --- | --- |
+| `salary_guide.pkl` | 99.1 to 143.1, wrong | Nobody |
+| `salary_guide_2023.pkl` | 99.1 to 125.0, as printed | The notebooks and the API |
+
+All 18,605 rows of the first file have an entry range that ends where the mid range ends. The second script, `pdf_salary_scraper_2023_2.py`, takes the three ranges as they come and does not have the problem. Both scripts write to the same name, `salary_guide_2023.pkl`, so running the first one replaces the good file with a wrong one.
 
 ## What a second reading of the 2023 guide shows
 
@@ -6518,7 +7173,7 @@ These steps come from the repository. I did not run them again for this page. St
 
 ```bash
 pip install -r requirements.txt
-python src/pdf_salary_scraper_2023_1.py
+python src/pdf_salary_scraper_2023_2.py
 jupyter notebook
 ```
 
@@ -6529,7 +7184,7 @@ cd api
 uvicorn app:app --reload
 ```
 
-Start it from `api/`: it reads the pickles through `../data`. The Docker and Vercel files disagree with that layout (the Dockerfile calls `unicorn`, Compose maps another port), so expect to fix them before hosting.
+Start it from `api/`: it reads the pickles through `../data`. Both data routes then need one repair. The saved object is a plain Python dictionary, and the code asks it for `to_json`, which only a data frame has. Wrapping it in `pd.DataFrame(...)` first is enough. The Docker and Vercel files disagree with that layout (the Dockerfile calls `unicorn`, Compose maps another port), so expect to fix them before hosting.
 
 ## Access it needs
 
@@ -6653,6 +7308,12 @@ This is the end of the method used when tracing is off. It shows the whole idea 
 - Lines 18-21: Without an exception, Sentry receives the template, not the filled-in sentence. The values travel in the extras.
 - Lines 24-25: With an exception, the stack trace is what matters. The `exception_type` tag is added after the capture, so it does not reach this event.
 
+### Try the translation {#try}
+
+Change 512 to another number and compare the two sides. Then set the level to Debug, or remove the second value.
+
+The message on the right keeps its braces. That is on purpose: Sentry groups events that share a message, so a thousand failed orders become one problem with a thousand occurrences, and the order number stays a field you can filter.
+
 ## Install and run
 
 ```bash
@@ -6693,6 +7354,7 @@ These come from reading the code, not from a run against Sentry.
 - With tracing on, each event gets a fingerprint made of the template and the new span&#39;s id. The id is different every time, so Sentry would treat repeats of one error as separate issues. Turning tracing off avoids it.
 - A transaction per log line uses up performance quota quickly on a busy service.
 - The ASP.NET middleware attaches the request as a property named `SinkHttpContext`. The sink has no code that reads it back into Sentry&#39;s request and user fields, although factory classes for that exist.
+- A name in the template needs exactly one value. If a value is missing, or the same name appears twice and is not a tag, the code that builds the extras throws, and that event is not captured. Serilog&#39;s other sinks still write the line.
 - Without the `HttpContextDestructingPolicy`, Serilog would copy the request&#39;s public properties, headers and cookies included, into that property. Check what reaches Sentry before you use it with real users.
 
 
@@ -6728,6 +7390,10 @@ A text model reads a description and returns a vector, a list of numbers. Films 
 | A cartoon | (0, 1, 3) |
 
 *Cosine similarity* measures the angle between two vectors: multiply them term by term, add, then divide by both lengths. For the first two films the sum is 3×4 &#43; 1×1 &#43; 0×1 = 13, the lengths are √10 and √18, and 13 / (√10 × √18) is about 0.97. Against the cartoon the sum is only 1, both lengths are √10, and the score is 0.10. The first pair points almost the same way. The second is nearly at a right angle.
+
+Two numbers per film are enough to draw it. Below, Film A is a short arrow and Film B a long one that ends right beside yours. Change the length of either and watch the ranking stay put, then turn one of them.
+
+This suits text: a long summary and a short one about the same story should count as close, even if one arrow is longer.
 
 ## What works, and what does not
 
@@ -6943,6 +7609,10 @@ What each one means in practice:
 
 Because the first five models add an absolute step to the price, nothing stops a price from going below zero. The game-dashboard screenshot below shows exactly that: the Cambridge City Football Club stock trades around −146.
 
+The starting data makes it likely. That stock begins at 4.83, and the first simulation uses Brownian motion with a rate of 0.6. A step of 0.6 is nothing for a share worth 100, and an eighth of a share worth 5. Try both prices below, then compare the models.
+
+A real share cannot be worth less than nothing. The usual repair is to multiply instead of adding: a step of plus or minus 2% shrinks as the price shrinks, so it never reaches zero. The Monte Carlo class already has that formula.
+
 ### One tick, in code
 
 A tick reads the last close, asks the model for a candle and moves a counter on.
@@ -7008,7 +7678,7 @@ Server --&gt; Player: Success and an order id
 
 The consumer (`simulation/channels/consumers.py`) joins one group per room and dispatches incoming messages by their `type`: `stock`, `news`, `trigger`, `event` and `transaction`. Each handler re-broadcasts to the group, and the matching `*_update` method sends the payload back down to every connected browser. The game dashboard (`templates/dashboard/game_dashboard.html`) reads the simulation id from the `simulation_manager_id` query parameter (default `1`), reconnects up to ten times at five-second intervals, and routes messages that carry a `ticker` and a `timestamp` to the chart buffer.
 
-## Buying a share, and a lesson about trust
+## Buying a share, and a lesson about trust {#trust}
 
 [simulateur/simulation/api/portfolio.py](https://github.com/AlgoETS/Simulateur/blob/77f9e70c9982784327ac522c6dc6fcd050ad2ffc/simulateur/simulation/api/portfolio.py#L40-L58)
 
@@ -7037,10 +7707,10 @@ if user_portfolio.balance &lt; total_cost:
 - Lines 1-5: The server looks up the latest candle. No price history means no trade.
 - Lines 8: The price comes from the request when there is one. The stored close is only the fallback.
 - Lines 9-10: A price that is not a number is rejected.
-- Lines 12-13: The quantity must be positive. The price is not checked against zero or against the market.
+- Lines 12-13: The quantity must be positive.
 - Lines 15-19: The cost is compared with the portfolio balance before anything is written.
 
-Line 8 is the one to change before a real game: a player who edits the request chooses the price. A server should take prices from its own data and take only the stock and the quantity from the client.
+Line 8 is the one to change before a real game. The browser belongs to the player, so nothing it sends is proof of anything. A server should take prices from its own data and accept only the stock and the quantity from the client.
 
 ## Screens {#screens}
 
@@ -7077,7 +7747,7 @@ python3 run.py --install
 python3 run.py --start-simulation 1
 ```
 
-`--install` creates a local-development superadmin with the README&#39;s sample `admin`/`admin` login and seeds the database; change it before exposing the app. Another superadmin can be created with your own values:
+`--install` creates a local-development superadmin with the README&#39;s sample login and seeds the database; change it before exposing the app. Another superadmin can be created with your own values:
 
 ```shell
 python3 manage.py createsuperadmin --username=&lt;name&gt; --password=&lt;password&gt; --email=&lt;email&gt;
@@ -7136,10 +7806,10 @@ The repository also ships a certificate and its private key for `localhost` in `
 - The `monte_carlo` model returns flat candles with its default one-step horizon, and the additive models allow negative prices (see [How prices move](#price-engine)).
 - The consumer sends news as `{&#34;type&#34;: &#34;news&#34;, &#34;message&#34;: …}`, but the game dashboard reads `messageData.news_items` and `messageData.transactions`, so WebSocket news and transactions arrive as `undefined` on that page.
 - The `interval` setting is stored and re-applied but the loop only sleeps for `timer_step`.
-- The buy and sell view accepts a `price` field from the request and only falls back to the latest close when it is missing.
+- The buy and sell view still has to take its price from the server alone (see [the lesson about trust](#trust)).
 - `backtesting/batchbacktesting.py` imports `src.data` and `strategies` modules that are not in the repository.
 - The AI endpoints need a reachable Ollama server; `entrypoint.sh` starts one and pulls a model, but the Dockerfile and compose file do not use it.
-- Defaults use weak demo credentials (`admin`/`admin`, `minioadmin`, `postgres`), and `scripts/` contains a localhost certificate and key.
+- The sample credentials are for a local demo only, and `scripts/` contains a localhost certificate and key.
 - Access rules need a review before anyone hosts the game in public.
 - `env-default` points Celery at `localhost`, which inside a container is not the Redis service.
 
@@ -7258,6 +7928,15 @@ def replace_exact_count(text: str, old: str, new: str, expected: int, label: str
 
 It is like a tailor&#39;s pin that refuses to go in if the cloth has moved.
 
+Here is one of the real edits. The game&#39;s controller code is written for version 3 of SDL, the library that reads keyboards and gamepads, while this build uses version 2. Between the two, one constant changed its name:
+
+| In the original file | In the Switch copy | Must be found |
+| --- | --- | --- |
+| `#include &lt;SDL3/SDL.h&gt;` | `#include &lt;SDL2/SDL.h&gt;` | once |
+| `SDL_SCANCODE_COUNT` | `SDL_NUM_SCANCODES` | 6 times |
+
+If the upstream team adds a seventh use of that constant tomorrow, the build stops and names the edit that no longer fits. Without the count, the seventh would slip through and fail somewhere less obvious.
+
 ## Giving the game more room to stand
 
 Programs keep their temporary working data on a stack, which has a fixed size. The game needs more than the Switch&#39;s main thread offers, so the port starts it on a new thread with an 8 MiB stack.
@@ -7326,6 +8005,15 @@ docker run --rm -v &#34;$PWD:/src&#34; -w /src devkitpro/devkita64:latest bash -
 ```
 
 CI also compiles the console layers without any ROM, so a broken change shows up early.
+
+## If it does not start
+
+| What you see | What the install guide says to check |
+| --- | --- |
+| A message about a missing or invalid ROM | The file name, the region (North America) and the fingerprint |
+| A freeze, or not enough memory | Start the Homebrew Menu in full application mode, not from the album |
+| A friend&#39;s lobby is not in the list | It may be on the desktop list. The Switch shows the Android one |
+| A crash | The `switch/sm64coopdx/logs/` folder, starting with `startup.log` |
 
 ## Access it needs
 
@@ -7403,6 +8091,17 @@ The domain rules live in `packages/shared` and do no input or output, so the bro
 ## Merging two people&#39;s changes
 
 Suppose a file in Git was edited while someone else edited the same specification in the browser. A three-way merge compares both with the version they started from, field by field.
+
+Here are four fields of an invented specification, and what the code does with each:
+
+| Field | At the start | In the browser | In Git | After the merge |
+| --- | --- | --- | --- | --- |
+| `items.REQ-001` | Sign in by email | same | Sign in by email or Google | Git&#39;s version |
+| `sections.scope.markdown` | Web only | Web and mobile | same | The browser&#39;s version |
+| `sections.discovery.markdown` | For clinics | For small clinics | For hospitals | A conflict. The browser&#39;s text stays and both are shown |
+| An answer in a section | Yes | same | removed | The answer stays |
+
+Only the third row needs a person. A tool that compared the two files without the starting point would have to ask about all four.
 
 [packages/shared/src/domain.ts](https://github.com/antoinebou12/Spec-Driven-Helper/blob/abff462a7926e0ead1ddaa83ba40bdd62ade030d/packages/shared/src/domain.ts#L574-L600)
 
@@ -7542,16 +8241,29 @@ Only one sum `S` is below 1. To get the same payout for both results, each stake
 
 The gap holds only on paper, at exactly these numbers. Change 2.05 to 1.95 and the sum is 0.989. Change it to 1.90 and it is 1.0025: the gap is gone.
 
-With a draw, the same rule takes three odds. 2.60, 3.40 and 3.50 give S = 0.3846 &#43; 0.2941 &#43; 0.2857 = 0.9644, stakes of 398.79, 304.96 and 296.25, and 1,036.86 for any result.
+Type other odds, or press the button to have two invented sites price 100 invented matches. A bar that stops short of the 1 line is a gap, and very few do.
+
+## When the match can be a draw
+
+The same rule then takes three odds. 2.60, 3.40 and 3.50 give S = 0.3846 &#43; 0.2941 &#43; 0.2857 = 0.9644, stakes of 398.79, 304.96 and 296.25, and 1,036.86 for any result.
 
 ## What works, and what does not
 
 The page handles two or three outcomes, tests two cross-site combinations, and shows the stakes, the payout for each and the difference with the total.
 
-- Only two fixed combinations are tried. In three-outcome mode, the draw from site 1 always goes with the first, and the draw from site 2 with the second.
+- Only two fixed combinations are tried. With two outcomes, those are all the ways to mix the sites. With three there are six, and the draw from site 1 always goes with the first, the draw from site 2 with the second. So the page can miss a gap, as the example below shows.
 - The &#34;arbitrage percentage&#34; on screen is `(1 − S) × 100`, here 3.60%. The payout relative to the total is `1/S − 1`, here 3.73%. They are close but not the same.
 - Nothing validates the fields. An empty one leads to `NaN`, &#34;not a number&#34;.
 - Stakes are not rounded, and fees, limits and changing odds are ignored. The label &#34;Guaranteed Profit&#34; in the interface assumes every entry is accepted at the typed odds, which real sites do not promise.
+
+### A gap the page does not see
+
+| Site | Win | Loss | Draw | Sum at that site |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | **2.60** | 3.00 | 3.20 | 1.030 |
+| 2 | 2.45 | **3.20** | **3.55** | 1.002 |
+
+The page tries win 1, loss 2, draw 1 (1.010) and loss 1, win 2, draw 2 (1.023), then reports that nothing was found. The best odds of each outcome, in bold, add up to 0.979. Comparing `Math.max` of the two sites for each outcome would be enough, because the highest odds always give the lowest sum. Tick the draw box in the demo to see the five bars.
 
 ## From the form to the result
 
@@ -7747,6 +8459,16 @@ fun addDocument(
 
 If saving the ticket fails, the bytes stay in the store with nothing pointing to them. Writing to two systems has no shared undo, so real services plan a cleanup for this.
 
+Line 14 hides a second trap. Suppose the ledger holds 11 tickets and two people upload at the same moment:
+
+| Step | Upload A, `notes.pdf` | Upload B, `plan.pdf` |
+| --- | --- | --- |
+| Store the bytes | In its own random folder | In its own random folder |
+| Count the tickets | 11, so the new number is 12 | 11, so the new number is 12 |
+| Save the ticket | Number 12 | Number 12 |
+
+Both files are safe on the rack, but a later request for number 12 only ever returns one of them. The cure is already in the code: line 9 makes a random identifier that no other upload will have, and it could be the ticket number.
+
 ## A sign-up that trusts the request
 
 This part is a good lesson in why the server must decide roles, not the visitor.
@@ -7776,18 +8498,18 @@ user.roles = roles
 ```
 
 - Lines 1-2: The list of roles comes straight from the request body.
-- Lines 5-11: Asking for `&#34;mod&#34;` is enough to become a moderator, and `/signup` is public. So anyone can get upload rights.
+- Lines 5-11: The server grants a role because the request names it. It should give every new account the ordinary role, and let an admin raise it later.
 - Lines 12-17: Any other word gives the ordinary user role.
 - Lines 19: The admin role is not reachable here; it has its own endpoint that requires an admin.
 
 ## Run it
 
-You need Java 11, MongoDB and an S3-compatible store. The Compose file in the repository is empty, so start the two services yourself. I did not run these commands.
+You need Java 11, MongoDB and an S3-compatible store. The Compose file in the repository is empty, so start the two services yourself, then put the same name and password in the application&#39;s settings. I did not run these commands.
 
 ```bash
 docker run -d -p 27017:27017 mongo
-docker run -d -p 9000:9000 -e MINIO_ROOT_USER=minioadmin \
-  -e MINIO_ROOT_PASSWORD=minioadmin minio/minio server /data
+docker run -d -p 9000:9000 -e MINIO_ROOT_USER=choose-a-name \
+  -e MINIO_ROOT_PASSWORD=choose-a-password minio/minio server /data
 ./gradlew bootRun
 ```
 
@@ -7813,9 +8535,9 @@ Kotlin 1.6 on Spring Boot 2.6.3, with Spring Security and Spring Data MongoDB. T
 
 ## Limits
 
-- **Moderator by asking**, as shown above.
+- **Roles read from the sign-up request**, as shown above.
 - **Role names that never match.** The Docker controller checks for `MOD`, but the role is `MODERATOR`, so only admins get through.
-- **No file ownership.** Any signed-in user can download any file, and the ids are 1, 2, 3.
+- **No file ownership.** A ticket does not say whose file it is, so the service cannot check that before giving it back.
 - **Huge uploads held in memory.** The limit is 500,000 MB, the size check is commented out and the whole file is loaded before it is sent on.
 - **Only the extension is checked**, not what is inside the file.
 - **Default secrets in the configuration files**, including the token signing key. Replace them all.
@@ -7918,6 +8640,26 @@ inline LatencyStats summarizeLatencySamples(const std::vector&lt;double&gt;&amp;
 - Lines 21-25: Jitter walks the samples in the order they arrived, not sorted, and averages the jumps.
 
 This file needs nothing from the console, so it is tested on an ordinary computer, including a run with memory and undefined-behaviour checkers.
+
+## Did moving the router help?
+
+This is the question the app is for, and one run cannot answer it. The project&#39;s benchmark notes suggest a small protocol:
+
+1. Leave the console in one spot, and note whether it is docked.
+2. Run the benchmark three times. Keep the median of each figure.
+3. Change one thing only: the router&#39;s place, the channel, or 2.4 against 5 GHz.
+4. Run it three more times and compare medians with medians.
+
+If your firmware gives a signal in dBm, the app also puts a word on it. The scale is negative, so closer to zero is stronger:
+
+| Signal | The app says |
+| --- | --- |
+| -50 dBm or better | Excellent |
+| -51 to -60 | Good |
+| -61 to -70 | Fair |
+| Below -70 | Poor |
+
+A stronger signal with the same speed is a useful answer too: the Wi-Fi was not what was slowing you down.
 
 ## The layers
 
@@ -8045,6 +8787,16 @@ A framework normally hides this. Here you can see it: cut the address at each `/
 - Lines 16-19: The route can point to a function, used for the admin check.
 - Lines 20-21: Otherwise include the file and stop. The first match wins.
 
+Follow one address through it. The browser asks for `/api/hello-world/es`, which is three pieces: `api`, `hello-world`, `es`. The routes are tried from top to bottom:
+
+| Route in `routes.php` | Comparison | Result |
+| --- | --- | --- |
+| `/home` | 1 piece against 3 | Next route |
+| `/api/clients` | 2 pieces against 3 | Next route |
+| `/api/hello-world/$langue` | `api` = `api`, `hello-world` = `hello-world`, `$langue` takes `es` | Runs `api/hello-world.php` |
+
+There is a small trap at the end, good for a first debugging session. When the page asks with `GET`, the script sets `$langue` again from `?langue=` in the address, and falls back to `fr` when it is missing. So `/api/hello-world/es` answers &#34;Bonjour le monde&#34;. The router did its work, and the next file undid it.
+
 ## Checking a password without storing it
 
 [api/utils/utils.php](https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/api/utils/utils.php#L4-L23)
@@ -8114,10 +8866,10 @@ Reading the code turns up real mistakes, useful to discuss in class:
 
 - `config.php` prints &#34;Database connection successful.&#34; on every request, before the JSON. The pages call `response.json()`, which cannot read that.
 - `config.php` has the local database settings written in and ignores environment variables.
-- The sign-up API accepts a `role` sent by the client. A server should decide roles itself.
-- The client list returns whole rows, including password hashes. Select only what the page shows.
-- `router.php` shows PHP errors and allows any origin (`Access-Control-Allow-Origin: *`).
-- CSRF helpers, which block forged form submissions, exist but no API script calls them.
+- The server should decide roles by itself and never read them from a form.
+- A list should select only the columns its page shows, never whole rows.
+- PHP errors belong in a log, not on the page, and an API should name the sites that may call it.
+- CSRF helpers, which block forged form submissions, exist but still have to be called.
 - The README&#39;s &#34;add a route&#34; example uses an array format that the router does not have.
 
 I found these by reading; I did not test them on a running server.
@@ -8200,6 +8952,23 @@ if (shortCondition)
 
 Most have an `.indicator` twin that draws the same lines and places no orders. The MACD files smooth the signal line with a simple average, where the usual textbook version uses an exponential one, so numbers can differ from other charts.
 
+## Two families that disagree
+
+The averages follow a movement: they buy once a rise has begun. The bands and the RSI bet on a return: they buy after a fall. Put them on the same chart and they can hold opposite positions.
+
+To see it, I invented a share that stays near 100 for 40 bars, loses 2 a bar for 15 bars, then gains 1 a bar, with a small zigzag. The low is 69.5, on bar 54. Here is what each rule, with its default lengths, does with it:
+
+| File | First reaction | Buys at | Compared with the low |
+| --- | --- | ---: | --- |
+| `bollingerbands` | Waits | 76.5 | 3 bars too early, the price still loses 7 |
+| `rsi` | Waits | 76.5 | 6 bars after |
+| `mac` | Sell signal at 97.5, as the fall begins | 82.5 | 12 bars after |
+| `ema` | Sells at 97.5, as the fall begins | 84.5 | 15 bars after |
+
+No row wins in general. Had the fall gone on, the first two rules would have been buying into it. Had it stopped after three bars, the last two would have sold for nothing. Choosing an indicator is choosing which of these mistakes you prefer.
+
+The crossover has a version you can move with sliders, on simulated prices, on the [BatchBacktesting page](https://antoineboucher.info/CV/blog/projects/notes/batchbacktesting/#reading-a-strategy).
+
 ## Pasting a script into TradingView
 
 The steps are the README&#39;s. You need a TradingView account, and there is nothing to install.
@@ -8258,6 +9027,16 @@ if (shortCondition)
 - Lines 11-14: A buy needs the close to cross above the close plus that spread. It can never be above it, so this never happens.
 - Lines 16-18: The same problem for the sell side. The file draws lines and places no trades. Bands around a moving average, as in the Bollinger file, would give the rule something to cross.
 
+To repair it, give the bands a centre that is not the close itself:
+
+```text
+basis = sma(close, n1)
+longCondition = crossover(close, basis &#43; std)
+shortCondition = crossunder(close, basis - std)
+```
+
+This keeps the directions of the original file, so it buys strength, the opposite of the Bollinger file. It is a suggestion, not compiled.
+
 ## Before you trust a script
 
 I read these files; I did not compile them for this page.
@@ -8304,6 +9083,19 @@ These are measured surfaces from the repository. Turn one, drag a cross-section 
 The layout is short. A text header and a comment come first, then the width and height of the grid, then the physical length of the patch in millimetres and two offsets, and finally one 32-bit number per point, row after row. A 400 by 400 capture is therefore 160,000 heights, or 640,000 bytes.
 
 The older version 1 layout has no offsets. Version 2 files do not all put the dimensions at the same byte, so the reader tries the likely positions.
+
+Here is `examples/v2/Dime.tmd`, a measured ten-cent coin, opened byte by byte.
+
+| Bytes | Content | Value in this file |
+| --- | --- | --- |
+| 0 to 31 | Header text | `Binary TrueMap Data File v2.0` |
+| 32 to 55 | Comment | `Created by TrueMap v6` |
+| 56 to 63 | Width and height, two integers | 300 and 300 |
+| 64 to 71 | Physical lengths, two floats | 18.957 and 18.957 mm |
+| 72 to 79 | Offsets, two floats | 0 and 0 |
+| 80 to the end | Heights | 0.2235, 0.2231 and 89,998 more |
+
+You can check it with a calculator: 80 &#43; 300 × 300 × 4 = 360,080, exactly the size of the file. The GelSight samples in the same repository leave the comment empty, a single zero byte instead of 24, so their dimensions start at byte 33. Read that file with the table above and you would get a nonsense size. That is why the reader probes.
 
 [tmd/utils/utils.py](https://github.com/ETSim/TrueMapData/blob/9ccfd7015c5b260d03df2795314c56ed629ac741/tmd/utils/utils.py#L570-L601)
 
@@ -8358,7 +9150,17 @@ Take four heights in micrometres: 2, 2, 2 and 6. Their mean is 3, so they sit at
 | Sq | Root mean square of those distances | 1.73 µm |
 | Sz | Lowest point to highest point | 4 µm |
 
-Sq is larger than Sa because one tall point weighs more. The standard areal values (ISO 25178) come from the optional Surfalize package.
+Sq is larger than Sa because one tall point weighs more.
+
+Now the same formulas on real data: the three GelSight samples of the repository, computed for this page with a few lines of NumPy.
+
+| Sliding distance | Sa | Sq |
+| --- | --- | --- |
+| 0 mm | 5.1 µm | 8.1 µm |
+| 150 mm | 5.2 µm | 7.6 µm |
+| 300 mm | 5.1 µm | 7.3 µm |
+
+Sa hardly moves after 300 mm of sliding on an abrasive. It is one average over 24 million points, so it cannot say where something changed. For wear, you need the map of differences described [further down](#wear). The standard areal values (ISO 25178) come from the optional Surfalize package.
 
 ## From file to picture
 
@@ -8386,7 +9188,7 @@ Besides reading, the package draws heat maps, profiles and 3D surfaces; derives 
 
 ![Height profile along row 100, from 0 to 10 mm](https://antoineboucher.info/CV/blog/projects/notes/truemapdata/images/readme-x-profile.png &#34;README example: the cross-section at row 100, with the horizontal axis in millimetres.&#34;)
 
-## Measuring wear
+## Measuring wear {#wear}
 
 Scan a sample, rub it, scan it again. Where the second surface is lower, material is gone. Say three points lost 2, 1 and 0 µm and each point stands for a 10 by 10 µm square. The volume removed is (2 &#43; 1 &#43; 0) × 10 × 10 = 300 µm³.
 
@@ -8471,6 +9273,7 @@ The library is MIT. The roughness extra installs Surfalize, which is GPL-3.0, so
 
 - If a file cannot be parsed, the low-level reader logs an error and returns a grid of zeros. Check the values before trusting a measurement.
 - `TMD.dimensions` multiplies the grid size by `resolution_x` and `resolution_y`, which a loaded file does not set. For the physical size of a capture, read `x_length` and `y_length` in its metadata.
+- A point the instrument could not measure can be stored as -10,000,000,000. It is the case for 29% of `Euro coin.tmd`, and loading does not remove them. Mask them before you compute anything.
 - Volumes need the point spacing in both directions, and heights in consistent units.
 - The pictures on this page are repository examples, not research results.
 
@@ -8532,6 +9335,8 @@ The README counts 106 diagram types in December 2026, from three sources:
 - 15 are interactive types from bundled plugins: cloud diagrams with real logos, database schemas, dependency graphs, state machines, timelines, maps of the layers of a language model.
 - 54 are `design_*` types taken from [diagram-design](https://github.com/cathrynlavery/diagram-design) by Cathryn Lavery (MIT). The assistant draws the SVG itself, and uml-mcp checks it (no scripts, no remote files) before showing it.
 
+![Nine diagrams in three rows: a sequence diagram, a bar chart and a decision tree, then a database schema, the timeline of an assistant&#39;s tool calls and the layers of a language model in 3D, then stacked layers, a Sankey flow and a swimlane process](https://antoineboucher.info/CV/blog/projects/notes/uml-mcp/images/nine-types.webp &#34;Nine outputs from the repository, one row per source: Kroki, the bundled plugins, then the design types.&#34;)
+
 The server also offers resources, prompts and skill files that teach the assistant each notation.
 
 ## One tool call, step by step {#pipeline}
@@ -8552,6 +9357,21 @@ uml-mcp --&gt; Assistant: Image, link, editor link
 == Same request again within five minutes
 uml-mcp --&gt; Assistant: The stored answer
 ```
+
+On December 24, 2026, I sent the hosted server a diagram of two boxes: `graph TD`, then `Phone --&gt; Server`. This is part of what came back:
+
+```json
+{
+  &#34;url&#34;: &#34;https://kroki.io/mermaid/svg/eNpLL0osyFAIceFSUAjIyM9LVdDVtVMITi0qSy0CAHNDCF4=&#34;,
+  &#34;playground&#34;: &#34;https://mermaid.live/edit#pako:eNpFjUEKwkAMRa8S…&#34;,
+  &#34;source&#34;: &#34;kroki&#34;,
+  &#34;render_ms&#34;: 1117.42,
+  &#34;cache_hit&#34;: false,
+  &#34;fallback_used&#34;: false
+}
+```
+
+The assistant shows the first link as an image and offers the second one for editing. The other fields tell it who drew the picture, how long it took (about one second here) and whether the spare had to step in. The [uml-skill page](https://antoineboucher.info/CV/blog/projects/notes/uml-skill/#link) lets you watch such a link being made.
 
 A few details matter. An unknown type is not a dead end: the server suggests the closest names, and in clients that can show a form it asks you to pick one. If you ask for PNG and the type only draws SVG, the server converts the SVG afterwards. The cache key is a SHA-256 of the type, source, format, theme, scale and renderer settings, so changing any of them draws again. The cache lives in memory, for 300 seconds and 128 entries by default, and calls that write a file skip it.
 
@@ -8720,6 +9540,19 @@ The rules are concrete: stay near 25 nodes in Mermaid and 30 in PlantUML, label 
 
 ## From a request to a picture
 
+Before it writes a line, the agent is asked to fill in six blanks. For &#34;Draw our login flow&#34;, following the form in `SKILL.md`, that could give:
+
+| Blank | Filled in |
+| --- | --- |
+| Diagram type | Sequence |
+| Element type | Actors and messages |
+| Purpose | Documentation |
+| Diagramming tool | PlantUML |
+| Target language | English |
+| Prompt | A person signs in with an email and a password |
+
+The request was four words long. The blanks turn it into choices that you can see and correct before anything is drawn.
+
 *Diagram: What the skill asks the agent to do, depending on what it has at hand.*
 
 **With the server connected**
@@ -8734,9 +9567,9 @@ uml-mcp --&gt; Agent: Link, or an error to fix
 Agent --&gt; You: Link and the source
 ```
 
-## The fallback script
+## A diagram that fits in a link {#link}
 
-Kroki is a web service that draws text diagrams. Its links carry the whole source, compressed, so building one needs no server call at all.
+When uml-mcp is not connected, the skill falls back on a small script. [Kroki](https://kroki.io/) is a web service that draws text diagrams, and its links carry the whole source, compressed. Building one needs no server call at all.
 
 [scripts/kroki_url.py](https://github.com/antoinebou12/uml-skill/blob/05b27cdbe68ea3a9543b8ce8f66586b62194892a/scripts/kroki_url.py#L22-L39)
 
@@ -8765,6 +9598,10 @@ def kroki_url(
 - Lines 7: Base64 with the URL-safe alphabet.
 - Lines 8: This replacement changes nothing: line 7 already uses `-` and `_`.
 - Lines 11-18: Assembles server, diagram type, format and encoded source.
+
+Below, the same steps run in your browser. Pick the single message first, then the login, and see when compression starts to pay.
+
+The last step always costs a third: base64 writes three bytes as four letters. Compression has to win that back, which a short text cannot do. Your browser compresses at its usual level and the script at the strongest, so their links may differ by a few characters. Kroki opens both.
 
 ## Install and use
 
@@ -8835,6 +9672,12 @@ An edge is where the surface turns quickly. The Bevel node computes the directio
 
 The comparison is a dot product, a single number that is 1 when two directions agree and smaller as they separate. A colour ramp then turns that number into a colour.
 
+Take the edge of a box. Right on it, the rounded direction sits halfway between two faces, 45 degrees from each. The dot product is 0.71, so the difference from 1 is 0.29. The ramp in the file starts at 0.05 and is fully white at 0.318, which makes the edge about 90% white.
+
+![Three black blocks with white edges: uneven edges, then thin even edges, then wide even edges](https://antoineboucher.info/CV/blog/projects/notes/wearblender/images/edge-mask.webp &#34;Left, the material as the file wires it. Centre, the plain difference from 1. Right, the same with the white stop moved from 0.318 to 0.1.&#34;)
+
+These blocks were rendered for this page in Blender 5.0.1, with a fixed bevel radius of 0.18. Look at the left one: its edges are not equally bright. In the file, the number does not go straight to the ramp. It passes through a Mix node together with the bevelled direction, so an edge also gets lighter or darker depending on which way it faces. If you want every edge to wear the same, compute 1 minus the dot product with a Math node and plug that into the ramp.
+
 ## From opening a file to seeing the effect
 
 **Studying one scene**
@@ -8904,7 +9747,8 @@ A `.blend` file can contain Python scripts. Keep Blender&#39;s automatic script 
 ## Limits {#limits}
 
 - These are looks, not physical wear models. Nothing wears because something touched it.
-- There are no rendered previews and no written guide for each node graph.
+- The repository has no rendered previews and no written guide for each node graph.
+- The roughness image that varies the bevel in `Edge wear.blend` is not in the repository. Pick any grey image of your own, or unplug it and type a radius.
 - The README does not say which file covers which theme.
 - The files are binary, so a change between versions cannot be read line by line on GitHub.
 
@@ -8937,6 +9781,8 @@ Rub ten samples on sandpaper by hand and you get ten different results. Your arm
 
 This bench does that. A stepper motor drags a weighted carriage back and forth over sandpaper. At set distances you take the sample out and scan its surface with a GelSight sensor, which records the relief. The result is a sequence of height and normal maps of the same patch as it wears down. These measurements support my master&#39;s research on wear.
 
+![The rig: a shiny cylindrical mass on a green holder, in a narrow carriage that spans two wooden rails over a sheet of brown sandpaper](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/images/rig-photo.webp &#34;The assembled rig. The mass presses the carriage on the sandpaper, the rails keep it straight.&#34;)
+
 It is for anyone who wants to rebuild or adapt the rig: to study wear or friction, or to check a simulation against something real.
 
 ## Four repositories, one question
@@ -8961,7 +9807,7 @@ How does a surface change when something slides on it? I look at it from four si
 | `firmware/` | the Arduino program, and the first test sketch |
 | `docs/` | a setup guide in French (LaTeX and PDF), a wiring diagram and photos |
 
-There is a [photo of the assembled rig](https://github.com/ETSim/WearMachine/blob/48a70c97abe50d7ba0ca7b3af2b32a137de8df81/docs/figures/rig-photo.jpg) in the repository. The GelSight station itself is a commercial product and is not something you build from these files.
+The GelSight station itself is a commercial product and is not something you build from these files.
 
 ## A test from start to finish
 
@@ -8981,6 +9827,16 @@ You -&gt; You: Notes the total distance, repeats
 ```
 
 At the end, all the scans of one sample are aligned to the first one, so a given pixel is the same spot on the surface from start to finish. The dataset goes up to 8000 mm of sliding.
+
+## What the wear looks like
+
+![A grey square sample with long pale horizontal scratches, dense along the top and bottom edges, and a chipped corner](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/images/worn-sample.webp &#34;A sample after sliding. The scratches all run the way the carriage moved, and the edges took more of them than the middle.&#34;)
+
+![Four coloured relief maps of the same patch: the first shows fine random texture, the next three show horizontal ridges appearing across the middle](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/images/normals-scans.webp &#34;The same patch at the 1st, 3rd, 5th and 8th scan, left to right and top to bottom.&#34;)
+
+These four pictures are normal maps. Each colour says which way that tiny bit of surface faces, so a flat area is even and a scratch shows as a bright and a dark line side by side. In the first scan you see only the original texture. By the third, lines cross the middle in the sliding direction. By the eighth they form a wide band, while the relief outside it is still the one from the first scan. That is why the scans must line up: without it, you could not tell a new scratch from a shifted old one.
+
+The push is gentler than the marks suggest. A 100 g mass weighs about 1 N, and the dataset samples are 50 by 40 mm. Spread over that area, it is roughly 490 Pa, the pressure at the bottom of a glass with 5 cm of water in it. The distance does the work: 8000 mm is 40 round trips of a 100 mm stroke.
 
 ## How the motion is wired
 
@@ -9151,6 +10007,20 @@ So `Cartboard/Raw/Normal/S60/200g/800mm` is cardboard, grit 60, a 200 g mass, af
 | PLA (3D printed) | several grits, linear and non-linear motion |
 | Unworn sandpaper | references from grit 40 to 240 |
 
+This is one of them: cardboard rubbed on grit 60 under a 200 g mass.
+
+![Four coloured relief maps of the same cardboard: random fibres at first, then one horizontal groove, then a band of ridges](https://antoineboucher.info/CV/blog/projects/notes/wearsurfacesdatasets/images/cardboard-scans.webp &#34;Normal maps after 0, 400, 1200 and 2400 mm of sliding, left to right and top to bottom. From the example slides in the repository.&#34;)
+
+At 0 mm there are only paper fibres. By 400 mm a few grains have dug one thin groove. By 1200 mm it is a band, and at 2400 mm fainter lines have appeared below it. Look also at the short diagonal mark at the lower right: it appears at 400 mm and stays in place afterwards. Marks like that one are what makes it possible to line the scans up.
+
+A good comparison changes one thing at a time. These sets of sequences allow it:
+
+| Question | Sequences to compare | Distances they share |
+| --- | --- | --- |
+| What does the load change? | Cardboard, 10, 20, 50, 100 and 200 g | 0, 200, 400, 800, 1200, 2000 and 2400 mm |
+| What does the grit change? | PLA, linear, grits 60, 120 and 240 | 0, 200, 400, 600 and 800 mm |
+| What happens over a long distance? | Foam alone, grit 40, 200 g | 0, then steps up to 8000 mm |
+
 The same records are also packed as WebDataset archives, `shard-0000.tar` to `shard-0839.tar`, which suit training code that reads files in a stream.
 
 ## Why scans need aligning
@@ -9279,7 +10149,7 @@ Python, pandas and pyarrow handle the tables, OpenCV the image work. Parquet kee
 
 - The README and `metadata.json` name Alu and Resin, but no data or sequence for them is in the repository.
 - The source PNG tree used to build the dataset is not included.
-- Sequences have very different lengths. Some have only two steps, and one foam step is named `4000000mm`, which does not match the rest of the set (8000 mm at most).
+- Sequences have very different lengths. Some have only two steps, and two steps have doubtful names: `4000000mm` for foam and `200000mm` for PLA. The rest of the set stops at 8000 mm, so leave those two out until they are checked.
 - `docs/README.md` and `metadata.json` give different capture settings, so read them as descriptions, not calibration.
 - There are no automated tests.
 
@@ -9431,6 +10301,10 @@ this.wearAccumulation[canvasIdx] &#43;= finalWearRate;
 
 This multiplier is a visual choice in the code, not a measured law of tribology, the study of friction and wear.
 
+It has a consequence that is easy to miss: a return trip counts as a new direction. Rub back and forth and the habit is wiped at each turn. The two trails below cover the same distance with the same block. Drag the block to make your own, or change its mass and size first.
+
+Halve the side of the block and the cut gets deeper, because the same mass presses on a quarter of the area. What you will not find is a slider for the material. The rule has no hardness: the constant `K` is 0.15 for every floor, wood or steel.
+
 ## Run it
 
 The pages use ES modules, so a browser will not load them straight from disk. These commands come from the README in `docs/`; I did not run them for this page.
@@ -9496,7 +10370,7 @@ There is no account, no server code and no build step. To try a new ground, load
 
 ## A word of five letters, six tries
 
-The goal in the README is one line: Wordle in several languages. You type a five-letter word. Green means right letter, right place. Yellow means the letter is in the answer, elsewhere. Grey means it is not there.
+WordsEnigma is a browser game where you find a hidden French word in six tries, after the famous Wordle. Its README states the goal in one line: the same game in several languages. You type a five-letter word. Green means right letter, right place. Yellow means the letter is in the answer, elsewhere. Grey means it is not there.
 
 This repository is a fork of `UFOKEK/WordsEnigma`. The commits in this copy, and those I looked at in the original, carry my name. The organisation&#39;s repository went further afterwards (a finished React rewrite, Spanish, a reset and a timer); that later work is not described here.
 
@@ -9581,14 +10455,28 @@ for (let i = 0; i &lt; attempt.length; i&#43;&#43;) {
 - Lines 22-24: Found somewhere else: yellow.
 - Lines 28-31: Still uncoloured: grey.
 
-One case still slips through. A yellow letter does not mark the answer&#39;s letter as taken. If you guess two A&#39;s and the answer has only one, in another place, both can turn yellow. The fix is one line: set the found mark in the yellow branch too.
+One case still slips through. Say the answer is LIVRE and you type LEVER:
+
+| Your letter | L | E | V | E | R |
+| --- | --- | --- | --- | --- | --- |
+| After the first pass | green | | green | | |
+| After the second pass | green | yellow | green | **yellow** | yellow |
+| What it should say | green | yellow | green | grey | yellow |
+
+The answer has a single E, yet both turn yellow, because a yellow letter never marks the answer&#39;s letter as taken. The fix is two marks in the yellow branch: this letter of the answer is taken, and this letter of the guess is used. With the first mark alone, one letter of your guess could take two places in the answer and leave none for its twin.
+
+Below, a first guess is already played, coloured by the same rules. Tick the box to apply the fix, then find the word.
+
+## The French word list
+
+The page carries its own dictionary, a file of 4,629 five-letter entries without accents. Removing the accents merges words such as &#34;abîme&#34; and &#34;abîmé&#34;, so the file holds 3,668 different spellings. Two things follow for the player: you never type an accent, and a word missing from the file is refused before it costs a try.
 
 ## Run it
 
-You need Node 14.19 to 16, Yarn and a PostgreSQL database. These commands follow the README and the project files; I did not run them.
+You need Node 14.19 to 16, Yarn and a PostgreSQL database. These commands follow the README and the project files, with a password to choose. I did not run them.
 
 ```bash
-docker run --name=db -e POSTGRES_USER=admin -e POSTGRES_PASSWORD=admin -p 5432:5432 -d postgres
+docker run --name=db -e POSTGRES_USER=admin -e POSTGRES_PASSWORD=choose-one -p 5432:5432 -d postgres
 cd WordsEnigma
 yarn install
 yarn rw prisma migrate dev
@@ -9603,7 +10491,7 @@ Put your own `DATABASE_URL` and a long random `SESSION_SECRET` in `.env` first. 
 | It uses | For | What to know |
 | --- | --- | --- |
 | Ports 8910 and 8911 | Web and API | Redwood&#39;s defaults |
-| PostgreSQL, port 5432 | Accounts and words | The sample password is for a local test only |
+| PostgreSQL, port 5432 | Accounts and words | Choose your own password, even for a local test |
 | Internet, during the seed | Definitions from Wiktionary and le-dictionnaire.com | Many requests; be gentle with those sites |
 
 ## Before putting it online
@@ -9670,6 +10558,18 @@ The saved CSV file is what makes the lesson survive: no key, an expired key or a
 An exponential moving average (EMA) is a running average that trusts recent days more. With a span of 20, each new price gets a weight of 2 / 21, about 0.095, and the previous average keeps the rest. If the average was 100 and today closes at 110, the new average is about 100.95. It moves toward the price, slowly. A span of 200 moves even more slowly.
 
 The project plots 9, 12, 20, 26, 50, 100 and 200 day averages so you can see that lag. A crossing of two lines does not prove that a trade would make money.
+
+## The same share, once backwards
+
+Two notebooks draw Apple&#39;s price with a 20-day average, from the same data. Their saved charts tell opposite stories.
+
+![Black price line that starts near 180 and falls to about 55, with red and green 20-day averages beside it and an axis numbered from 0 to 1200](https://antoineboucher.info/CV/blog/projects/notes/workshop1/images/newest-first.webp &#34;Chapter 4. The horizontal axis is a row number.&#34;)
+
+![Blue price line that climbs from about 55 in 2018 to about 180 in 2023, with a red 20-day average behind it](https://antoineboucher.info/CV/blog/projects/notes/workshop1/images/oldest-first.webp &#34;Chapter 5. The horizontal axis is a date.&#34;)
+
+Apple did not fall. The price service sends the newest day first, and chapter 4 draws the rows as they arrive, so time runs from right to left. The averages are wrong too: the one for a given day is built from the days that came after it. Chapter 5 adds the missing line, `df.sort_values(&#39;date&#39;, inplace=True)`.
+
+The pair makes a good exercise. Before you trust an indicator, look at the axis.
 
 ## Indicators in a few lines
 
@@ -9743,6 +10643,7 @@ Replace the placeholder keys in your own copy and never commit a real one. A Bin
 ## Known rough edges {#limits}
 
 - The project notebook looks for its backup file at `./5.0-project/apple_stock_data.csv`. Jupyter usually starts a notebook in its own folder, where that path does not exist. Shorten it to the file name.
+- The next cell of that notebook builds its table again from `historical_data`, a name that only exists inside the download function. In a fresh session it stops with a `NameError`. Delete that line, because `df` already holds the prices.
 - Some examples use addresses such as `api.exemple.com` that are placeholders and will not answer.
 - Versions in `requirements.txt` are not fixed, and market services change. Older cells may need updating.
 - The final cell of the Markdown copy of the indicator example has a missing parenthesis.

@@ -2,7 +2,7 @@
 post_kind: article
 title: "Learning to ask before pitching, at QcES"
 date: 2024-06-15T12:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "In spring 2024 I joined QcES, a Québec program that introduces researchers to entrepreneurship. What stayed with me most were the interviews."
 translationKey: qces-lean-discovery-pitch
 topic: career
@@ -54,6 +54,16 @@ The people worth talking to go beyond the obvious customer: users of a substitut
 Then comes saying it out loud, in about ninety seconds, with nothing on the screen. Without slides there is nowhere to hide a vague sentence.
 
 The structure that kept coming back was Hook, Believe, Join. Begin with the problem and who it hurts, before mentioning any product. Then give people a reason to believe you: what you offer, what makes it different, what you have already done. Finish with a specific request, such as an introduction, access to a lab, or money for a stated purpose.
+
+Here is the washing machine idea again, in that order. Every detail is made up:
+
+> **Hook.** In my building, forty apartments share four washing machines. On Sundays people carry their basket down three floors, find everything taken, and carry it back up.
+>
+> **Believe.** We put a small sensor on each machine and a page that says which ones are free. We ran it for a month in one laundry room.
+>
+> **Join.** We are looking for two building managers who would let us try it in theirs this fall.
+
+The product arrives in the second part, and the request is small enough that someone in the room can say yes.
 
 Feedback followed a rule too. Name one thing that worked, then one thing that would make it stronger. It is a small constraint, and it makes criticism much easier to hear.
 

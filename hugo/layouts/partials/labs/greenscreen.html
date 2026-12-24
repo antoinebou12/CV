@@ -1,0 +1,16 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="greenscreen" hidden>
+  <p class="demo-ask">{{ if $fr }}Pouvez-vous ravoir la chemise blanche sans ramener le vert ?{{ else }}Can you get the white shirt back without bringing the green back?{{ end }}</p>
+  <div class="gs-views">
+    <figure><canvas data-src width="320" height="240" aria-hidden="true"></canvas><figcaption>{{ if $fr }}Image filmée{{ else }}Filmed frame{{ end }}</figcaption></figure>
+    <figure><canvas data-alpha width="320" height="240" aria-hidden="true"></canvas><figcaption>{{ if $fr }}Alpha seul : blanc = gardé, noir = retiré{{ else }}Alpha alone: white is kept, black is removed{{ end }}</figcaption></figure>
+    <figure class="gs-result"><canvas data-result width="320" height="240" aria-hidden="true"></canvas><figcaption>{{ if $fr }}Résultat sur un damier{{ else }}Result over a checkerboard{{ end }}</figcaption></figure>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Tout retirer sous une distance de :{{ else }}Remove everything closer than:{{ end }} <span class="val" data-aout></span><input type="range" data-in="a" min="0" max="140" value="50"></label>
+    <label>{{ if $fr }}Tout garder à partir de :{{ else }}Keep everything from:{{ end }} <span class="val" data-bout></span><input type="range" data-in="b" min="10" max="200" value="130"></label>
+    <label>{{ if $fr }}Vert du drap :{{ else }}Green of the sheet:{{ end }}<select data-in="green"><option value="0,177,64">{{ if $fr }}Vert de studio (0, 177, 64){{ else }}Studio green (0, 177, 64){{ end }}</option><option value="0,255,0">{{ if $fr }}Vert pur (0, 255, 0){{ else }}Pure green (0, 255, 0){{ end }}</option></select></label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Le dessin est fait par la page, avec un pli plus sombre dans le drap. Le calcul est celui du programme, où les deux limites sont fixées à 50 et 130.{{ else }}The page draws the picture itself, with a darker fold in the sheet. The calculation is the program's, where the two limits are fixed at 50 and 130.{{ end }}</p>
+</div>

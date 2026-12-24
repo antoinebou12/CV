@@ -1,0 +1,12 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="trailer" hidden>
+  <p class="demo-ask">{{ if $fr }}Trouvez-vous dix secondes plus animées que l’outil ?{{ else }}Can you find livelier seconds than the tool?{{ end }}</p>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="b">{{ if $fr }}Vos dix secondes{{ else }}Your ten seconds{{ end }}</li><li class="a">{{ if $fr }}Le choix de l’outil{{ else }}The tool's pick{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Début de votre fenêtre :{{ else }}Start of your window:{{ end }} <span class="val" data-startout></span><input type="range" data-in="start" min="0" max="110" step="0.5" value="17"></label>
+    <label>{{ if $fr }}Lecteurs qui se partagent la vidéo :{{ else }}Readers sharing the video:{{ end }}<select data-in="readers"><option value="1">1</option><option value="8">8</option><option value="24">{{ if $fr }}24, le réglage de départ{{ else }}24, the default setting{{ end }}</option></select></label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Les notes de cette bande-annonce de deux minutes sont inventées, à raison de deux par seconde. Le calcul suit celui de l’outil : trois parties, leurs poids, puis la fenêtre qui glisse. On peut aussi faire glisser la fenêtre sur le graphique.{{ else }}The scores of this two minute trailer are invented, two per second. The calculation follows the tool: three parts, their weights, then the sliding window. You can also drag the window on the chart.{{ end }}</p>
+</div>

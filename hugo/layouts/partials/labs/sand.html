@@ -1,0 +1,21 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="sand" hidden>
+  <p class="demo-ask">{{ if $fr }}Que se passe-t-il quand la lave touche l’eau ?{{ else }}What happens when lava meets water?{{ end }}</p>
+  <canvas class="demo-canvas" data-world width="96" height="54" aria-hidden="true"></canvas>
+  <ul class="demo-key"><li class="stone">{{ if $fr }}Pierre{{ else }}Stone{{ end }}</li><li class="glass">{{ if $fr }}Verre{{ else }}Glass{{ end }}</li><li class="smoke">{{ if $fr }}Fumée{{ else }}Smoke{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <fieldset>
+      <legend>{{ if $fr }}Matière à verser{{ else }}Material to pour{{ end }}</legend>
+      <div class="demo-choice">
+        <button type="button" data-mat="sand">{{ if $fr }}Sable{{ else }}Sand{{ end }}</button>
+        <button type="button" data-mat="water">{{ if $fr }}Eau{{ else }}Water{{ end }}</button>
+        <button type="button" data-mat="lava">{{ if $fr }}Lave{{ else }}Lava{{ end }}</button>
+      </div>
+    </fieldset>
+    <label>{{ if $fr }}Où la verser{{ else }}Where to pour it{{ end }}<input type="range" data-in="at" min="4" max="91" value="60"></label>
+    <label class="demo-check"><input type="checkbox" data-in="shift" checked> {{ if $fr }}Déplacer les bords des carrés à chaque passe{{ else }}Move the edges of the squares at each pass{{ end }}</label>
+    <p class="demo-row"><button type="button" class="demo-go" data-pour>{{ if $fr }}Verser{{ else }}Pour{{ end }}</button><button type="button" data-pause>Pause</button><button type="button" data-clear>{{ if $fr }}Tout effacer{{ else }}Clear{{ end }}</button></p>
+  </div>
+  <p class="demo-note">{{ if $fr }}Vous pouvez aussi dessiner dans l’image, au doigt ou à la souris. C’est une petite réécriture en JavaScript de trois des matières du jeu et de leurs principales réactions, pas le jeu lui-même.{{ else }}You can also draw in the picture with a finger or the mouse. This is a small rewrite in JavaScript of three of the game’s materials and their main reactions, not the game itself.{{ end }}</p>
+</div>

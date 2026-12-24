@@ -1,7 +1,7 @@
 ---
 title: "DasherControl : un tableau de bord maison en Rust et Vue"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un tableau de bord auto-hébergé où l'on dispose applications web, raccourcis et un petit panneau Docker sur une grille, pour un serveur à la maison."
 translationKey: repository-note-dashercontrol
 repository_note: "DasherControl"
@@ -17,7 +17,7 @@ Un serveur maison accumule vite les applications web : un serveur multimédia, u
 
 DasherControl est une page faite de tuiles, un peu comme les gadgets de bureau de Windows Vista. Chaque tuile, appelée applet, se déplace et se redimensionne, et la disposition est enregistrée en base de données sous votre compte.
 
-![Le tableau de bord DasherControl avec des tuiles disposées sur une grille](https://raw.githubusercontent.com/antoinebou12/DasherControl/main/images/DasherControl.png)
+![Quatre tuiles côte à côte sur la grille de DasherControl : le jeu 2048, un éditeur de texte, un outil de recherche et un gestionnaire de téléchargements qui demande son mot de passe](images/tiles.webp "Une partie de la capture du projet. Sauf l'éditeur de texte, chaque tuile est une autre application web, affichée dans son propre cadre.")
 
 ## Ce que font les tuiles
 
@@ -56,6 +56,17 @@ Serveur Rocket --> Application Vue: Position, taille et réglages
 Le navigateur fait tourner Vue avec une bibliothèque de grille. Le serveur est en Rust avec le cadriciel Rocket, Diesel pour parler à PostgreSQL et Shiplift pour parler à Docker.
 
 {{< diagram "data" "Une tuile n'est qu'un rectangle et un texte qui la décrit : un nouveau type d'applet ne demande aucune nouvelle table." >}}
+
+Voici le texte d'une tuile, tel que la page l'envoie quand on enregistre. L'adresse est inventée :
+
+```json
+{
+  "name": "0", "position_x": 0, "position_y": 0, "width": 4, "height": 10, "editable": true,
+  "applet_data": { "appletName": "IFrame", "src": "http://media.example" }
+}
+```
+
+La grille a 12 colonnes : une largeur de 4 prend donc le tiers de la page. Les rangées font 24 pixels de haut avec 1 pixel entre elles : dix rangées en font donc 249.
 
 ## Vérifier qui vous êtes
 

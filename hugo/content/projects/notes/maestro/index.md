@@ -1,7 +1,7 @@
 ---
 title: "Maestro: from a page of sheet music to a MIDI file"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A team web app that reads a scanned score with Audiveris and returns a MIDI file, with my fork's work on containers, CI and the backend."
 translationKey: repository-note-maestro
 repository_note: "Maestro"
@@ -101,6 +101,23 @@ def apply_custom_tempos(score, custom_tempos):
 7-12 | The page sends a JSON list; a broken list stops the script.
 14-21 | Each entry is a measure and a speed in beats per minute, applied to every part.
 {{< /walk >}}
+
+## What the reader makes of a real line
+
+The team drew ten small scores to test the reader. This is the first line of the fifth, which is about speed.
+
+![Four measures of music on two staves, marked in order: dotted eighth note equals 200, dotted eighth equals quarter, Swing, Allegretto](images/test-score.webp "The first line of the team's test score 05.")
+
+The repository also keeps what Audiveris read from it. The script then looks for a speed in that text, either a number after an equals sign or an Italian word it knows:
+
+| Printed | What Audiveris wrote down | Speed the script keeps |
+| --- | --- | --- |
+| Dotted eighth = 200 | `= 200` | 200 |
+| Dotted eighth = quarter | `= J` | None, `J` is not a number |
+| Swing | `Swing` | None, not a speed |
+| Allegretto | `Allegretto` | 120, from its table |
+
+The first row hides a mistake that is easy to miss. The little note before the equals sign is lost. The script therefore counts 200 quarter notes a minute, where the composer asked for 200 dotted eighths, which is 150 quarters. That measure would play a third too fast, and no error message would say so. This table comes from reading the file and the script, not from running them.
 
 ## Where the fork stands {#limits}
 

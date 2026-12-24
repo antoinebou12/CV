@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/spec-driven-helper/index.md
 - Published: 2026-12-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/Spec-Driven-Helper
@@ -68,6 +68,17 @@ The domain rules live in `packages/shared` and do no input or output, so the bro
 ## Merging two people's changes
 
 Suppose a file in Git was edited while someone else edited the same specification in the browser. A three-way merge compares both with the version they started from, field by field.
+
+Here are four fields of an invented specification, and what the code does with each:
+
+| Field | At the start | In the browser | In Git | After the merge |
+| --- | --- | --- | --- | --- |
+| `items.REQ-001` | Sign in by email | same | Sign in by email or Google | Git's version |
+| `sections.scope.markdown` | Web only | Web and mobile | same | The browser's version |
+| `sections.discovery.markdown` | For clinics | For small clinics | For hospitals | A conflict. The browser's text stays and both are shown |
+| An answer in a section | Yes | same | removed | The answer stays |
+
+Only the third row needs a person. A tool that compared the two files without the starting point would have to ask about all four.
 
 [packages/shared/src/domain.ts](https://github.com/antoinebou12/Spec-Driven-Helper/blob/abff462a7926e0ead1ddaa83ba40bdd62ade030d/packages/shared/src/domain.ts#L574-L600)
 

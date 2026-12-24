@@ -1,0 +1,16 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="freetime" hidden>
+  <p class="demo-ask">{{ if $fr }}Quand pouvez-vous vous voir cette semaine ?{{ else }}When can the two of you meet this week?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Votre ami est{{ else }}Your friend is{{ end }}<select data-in="who">
+      <option value="0">{{ if $fr }}aux études{{ else }}a student{{ end }}</option>
+      <option value="1">{{ if $fr }}au bureau toute la journée{{ else }}in an office all day{{ end }}</option>
+      <option value="2">{{ if $fr }}de quart le matin{{ else }}on the morning shift{{ end }}</option>
+    </select></label>
+  </div>
+  <ul class="demo-key"><li class="you">{{ if $fr }}Vous êtes occupé{{ else }}You are busy{{ end }}</li><li class="pal">{{ if $fr }}Votre ami est occupé{{ else }}Your friend is busy{{ end }}</li><li class="both">{{ if $fr }}Libres ensemble{{ else }}Both free{{ end }}</li><li class="best">{{ if $fr }}Le plus long moment{{ else }}The longest one{{ end }}</li></ul>
+  <table data-grid></table>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-row"><button type="button" data-clear>{{ if $fr }}Vider ma semaine{{ else }}Empty my week{{ end }}</button></p>
+  <p class="demo-note">{{ if $fr }}Touchez une case pour changer votre semaine. Au clavier : les flèches, puis Espace. Les horaires sont inventés. Ici, une case vaut une heure, du lundi au vendredi, de 8 h à 18 h. Le vrai programme compte en demi-heures, sept jours sur sept, jour et nuit.{{ else }}Select a box to change your week. On a keyboard: arrow keys, then Space. The schedules are invented. Here one box is one hour, Monday to Friday, 8:00 to 18:00. The real program counts half hours, seven days a week, day and night.{{ end }}</p>
+</div>

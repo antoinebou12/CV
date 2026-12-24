@@ -1,7 +1,7 @@
 ---
 title: "SpringBootFilesUploader: file uploads and a small server console"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A Kotlin Spring Boot API that stores uploaded files in S3 or MinIO, behind sign-in and roles, and can also drive Docker and run SSH commands."
 translationKey: repository-note-springbootfilesuploader
 repository_note: "SpringBootFilesUploader"
@@ -92,6 +92,16 @@ fun addDocument(
 
 If saving the ticket fails, the bytes stay in the store with nothing pointing to them. Writing to two systems has no shared undo, so real services plan a cleanup for this.
 
+Line 14 hides a second trap. Suppose the ledger holds 11 tickets and two people upload at the same moment:
+
+| Step | Upload A, `notes.pdf` | Upload B, `plan.pdf` |
+| --- | --- | --- |
+| Store the bytes | In its own random folder | In its own random folder |
+| Count the tickets | 11, so the new number is 12 | 11, so the new number is 12 |
+| Save the ticket | Number 12 | Number 12 |
+
+Both files are safe on the rack, but a later request for number 12 only ever returns one of them. The cure is already in the code: line 9 makes a random identifier that no other upload will have, and it could be the ticket number.
+
 ## A sign-up that trusts the request
 
 This part is a good lesson in why the server must decide roles, not the visitor.
@@ -118,19 +128,19 @@ strRoles.forEach(Consumer { role: String? ->
 user.roles = roles
 ===
 1-2 | The list of roles comes straight from the request body.
-5-11 | Asking for `"mod"` is enough to become a moderator, and `/signup` is public. So anyone can get upload rights.
+5-11 | The server grants a role because the request names it. It should give every new account the ordinary role, and let an admin raise it later.
 12-17 | Any other word gives the ordinary user role.
 19 | The admin role is not reachable here; it has its own endpoint that requires an admin.
 {{< /walk >}}
 
 ## Run it
 
-You need Java 11, MongoDB and an S3-compatible store. The Compose file in the repository is empty, so start the two services yourself. I did not run these commands.
+You need Java 11, MongoDB and an S3-compatible store. The Compose file in the repository is empty, so start the two services yourself, then put the same name and password in the application's settings. I did not run these commands.
 
 ```bash
 docker run -d -p 27017:27017 mongo
-docker run -d -p 9000:9000 -e MINIO_ROOT_USER=minioadmin \
-  -e MINIO_ROOT_PASSWORD=minioadmin minio/minio server /data
+docker run -d -p 9000:9000 -e MINIO_ROOT_USER=choose-a-name \
+  -e MINIO_ROOT_PASSWORD=choose-a-password minio/minio server /data
 ./gradlew bootRun
 ```
 
@@ -156,9 +166,9 @@ Kotlin 1.6 on Spring Boot 2.6.3, with Spring Security and Spring Data MongoDB. T
 
 ## Limits
 
-- **Moderator by asking**, as shown above.
+- **Roles read from the sign-up request**, as shown above.
 - **Role names that never match.** The Docker controller checks for `MOD`, but the role is `MODERATOR`, so only admins get through.
-- **No file ownership.** Any signed-in user can download any file, and the ids are 1, 2, 3.
+- **No file ownership.** A ticket does not say whose file it is, so the service cannot check that before giving it back.
 - **Huge uploads held in memory.** The limit is 500,000 MB, the size check is commented out and the whole file is loaded before it is sent on.
 - **Only the extension is checked**, not what is inside the file.
 - **Default secrets in the configuration files**, including the token signing key. Replace them all.

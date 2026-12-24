@@ -1,0 +1,16 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="logevent" hidden>
+  <p class="demo-ask">{{ if $fr }}Que garde Sentry qu’une ligne de texte perdrait ?{{ else }}What does Sentry keep that a line of text would lose?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Gabarit du message{{ else }}Message template{{ end }}<input type="text" data-in="template" maxlength="160" autocomplete="off" spellcheck="false" value="{{ if $fr }}Commande {OrderId} refusée pour {Customer}{{ else }}Order {OrderId} failed for {Customer}{{ end }}"></label>
+    <label>{{ if $fr }}Valeurs, dans l’ordre, séparées par des virgules{{ else }}Values in order, separated by commas{{ end }}<input type="text" data-in="values" maxlength="160" autocomplete="off" spellcheck="false" value="512, Northwind"></label>
+    <label>{{ if $fr }}Nom envoyé comme étiquette{{ else }}Name sent as a tag{{ end }}<input type="text" data-in="tags" maxlength="80" autocomplete="off" spellcheck="false" value="Customer"></label>
+    <label>{{ if $fr }}Niveau{{ else }}Level{{ end }}<select data-in="level"><option>Verbose</option><option>Debug</option><option>Information</option><option>Warning</option><option selected>Error</option><option>Fatal</option></select></label>
+  </div>
+  <div class="logevent-pair">
+    <div><p class="logevent-head">{{ if $fr }}La ligne de texte{{ else }}The line of text{{ end }}</p><p class="logevent-line" data-line></p></div>
+    <div><p class="logevent-head">{{ if $fr }}L’événement pour Sentry{{ else }}The event for Sentry{{ end }}</p><table><tbody data-event></tbody></table></div>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Une imitation dans votre navigateur : rien n’est envoyé à Sentry. Elle suit le chemin sans traçage et sans exception, avec le niveau minimal par défaut.{{ else }}An imitation in your browser: nothing is sent to Sentry. It follows the path without tracing and without an exception, with the default minimum level.{{ end }}</p>
+</div>

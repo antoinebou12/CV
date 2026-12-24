@@ -102,7 +102,14 @@ La fonction `exec_root` qu&#39;elle appelle n&#39;ajoute `sudo` que si vous n&#3
 
 ## Des pièges à connaître
 
-Ils sont réels et faciles à comprendre.
+Ils sont réels et faciles à comprendre. Le troisième de la liste est le plus difficile à voir, alors le voici au ralenti. Un document en ligne est le bloc de texte entre `&lt;&lt; EOF` et `EOF` qu&#39;un script écrit dans un fichier. L&#39;installateur écrit ainsi les couleurs de l&#39;invite de commande :
+
+| Dans `install.sh` | Dans le fichier écrit |
+| --- | --- |
+| `%{$fg_bold[green]%}%n@%m` | `%{[green]%}%n@%m` |
+| `RPS1=&#34;${return_code}&#34;` | `RPS1=&#34;&#34;` |
+
+La version écrite est ce que bash affiche vraiment quand ces lignes sont exécutées seules. Les noms `$fg_bold` et `$return_code` auront un sens pour zsh plus tard, mais aucun pour bash pendant l&#39;installation : il les remplace donc par du vide. L&#39;invite montre alors le mot `[green]` au lieu de devenir verte. Deux apostrophes, `&lt;&lt; &#39;EOF&#39;`, disent à bash de copier le texte tel quel.
 
 - **Sourcer n&#39;est pas exécuter.** Le README dit de `source` les scripts. Sourcer `install.sh` sans option affiche l&#39;aide et ferme votre shell. Sourcer `uninstall.sh` lance toutes les suppressions d&#39;un coup.
 - **Le désinstallateur est radical.** Exécuter `uninstall.sh` retire Java, Go, Rust, les outils infonuagiques et Node, en plus des réglages de l&#39;éditeur. Seuls les fichiers de Vim et de tmux sont sauvegardés.
@@ -262,6 +269,27 @@ return [Article(**article) for article in articles]
 - Lignes 13-24 : Le signet : une date plus récente, ou la même date et un identifiant plus grand. L&#39;identifiant départage les articles publiés à la même seconde.
 - Lignes 26-28 : Le même ordre que le signet, et une ligne de plus. Cette ligne indique à la route s&#39;il existe une page suivante.
 
+### Un article, tel qu&#39;un autre programme le reçoit
+
+Le contrat du projet pour ce flux donne un exemple, raccourci ici :
+
+```json
+{
+  &#34;publishedAt&#34;: &#34;2026-10-02T20:00:00Z&#34;,
+  &#34;ingestedAt&#34;: &#34;2026-10-02T20:02:15Z&#34;,
+  &#34;tickers&#34;: [&#34;AAPL&#34;],
+  &#34;sentimentLabel&#34;: &#34;positive&#34;,
+  &#34;sentimentProbabilities&#34;: { &#34;positive&#34;: 0.78, &#34;negative&#34;: 0.04, &#34;neutral&#34;: 0.18 },
+  &#34;modelName&#34;: &#34;ProsusAI/finbert&#34;
+}
+```
+
+Les deux dates semblent faire double emploi, et ce n&#39;est pas le cas. L&#39;article est paru à 20:00:00, et le service l&#39;a connu 135 secondes plus tard. Un backtest qui laisse une règle réagir à 20:00:00 lui donne une nouvelle qu&#39;elle n&#39;avait pas. `ingestedAt` est l&#39;horloge honnête, avec un piège : relancer l&#39;amorçage met la fiche à jour, et la date devient celle de la dernière exécution.
+
+### Trois ans d&#39;étiquettes inversées
+
+Jusqu&#39;au 2 octobre 2026, le code nommait « négative » la première probabilité de FinBERT et « positive » la deuxième. Tous les scores étaient justes, et ces deux noms étaient faux. Le flux est arrivé trois jours après le correctif, et il cache les fiches qui n&#39;ont pas les trois probabilités, un champ ajouté avec lui. Les fiches étiquetées à l&#39;ancienne n&#39;en sortent donc jamais. [L&#39;article](https://antoineboucher.info/CV/blog/fr/posts/ainewstracker-financial-news/) raconte cette histoire et montre le correctif.
+
 ## Ce qui marche et ce qui ne marche pas
 
 J&#39;ai lu le code pour ce tableau ; je ne l&#39;ai pas exécuté.
@@ -396,6 +424,19 @@ manage_firewall_ports_allow_list
 - Lignes 9 : Charge `containers/nom/nom.sh`, pour que ses fonctions existent.
 - Lignes 10 : Colle le préfixe au nom et exécute le résultat : `create_docker_sonarr`, par exemple.
 - Lignes 14-16 : Copie la liste dans le dossier de l&#39;usager Docker, puis ouvre le pare-feu.
+
+### Ajouter votre propre service
+
+Disons que vous voulez `whoami`, un minuscule serveur web qui répond avec les détails de la requête reçue. Il n&#39;est pas dans le projet. Sur le modèle des services existants, il demande quatre petits morceaux :
+
+| Où | Quoi écrire | Qui le lit |
+| --- | --- | --- |
+| `containers/whoami/docker-compose.yml` | L&#39;image `traefik/whoami` et le port `8085:80` | Docker Compose |
+| `containers/whoami/whoami.sh` | `create_docker_whoami` et `remove_docker_whoami` | La boucle ci-dessus |
+| `containers/containers.txt` | `whoami,Montre la requête reçue` | Le menu, pour le nom et la description |
+| `config.yml`, sous `containers` | `name`, `ports: [8085]` et `implemented: yes` | Le menu et le pare-feu |
+
+Le script peut être une copie de `containers/sonarr/sonarr.sh` avec le nom et le port changés. Oubliez la dernière rangée et rien ne proteste : le service manque simplement au menu, qui saute tout ce qui n&#39;est pas marqué `implemented: yes`. Cette recette vient de la lecture du code. Je ne l&#39;ai pas exécutée.
 
 ## N&#39;être root qu&#39;au besoin
 
@@ -540,7 +581,20 @@ System_Boundary(ovh, &#34;OVH&#34;, $tags=&#34;cloud&#34;) {
 - Lignes 12 : Le serveur loué. Dans l&#39;image rendue, il affiche aussi la capacité de stockage destinée à Azure.
 - Lignes 13-15 : Ses trois services : accès à distance, surveillance de disponibilité et mandataire inverse, le programme qui envoie chaque requête web au bon endroit.
 
-Une bonne raison de regarder l&#39;image rendue et pas seulement la source.
+L&#39;image rendue le montre tout de suite. Azure n&#39;affiche aucun chiffre, et le petit serveur loué annonce dix gigaoctets de stockage en plus de ses vingt :
+
+![Deux morceaux du schéma rendu : une boîte Azure sans propriété et une boîte OVH VPS dont le tableau commence par Storage Capacity 10GB](https://antoineboucher.info/CV/blog/projects/notes/architecture/images/misplaced-property.webp &#34;Deux morceaux découpés dans l&#39;image rendue. La première ligne du tableau du serveur appartient à la boîte de gauche.&#34;)
+
+La correction consiste à inverser deux lignes, pour que la propriété vienne avant la boîte qu&#39;elle décrit :
+
+```plantuml
+Deployment_Node(azure, &#34;Azure&#34;, $tags=&#34;azure&#34;) {
+    AddProperty(&#34;Storage Capacity&#34;, &#34;10GB&#34;)
+    Container(blob, &#34;Blob Storage&#34;, &#34;Stores CVs &amp; papers&#34;, $tags=&#34;storage&#34;)
+}
+```
+
+Le texte avait l&#39;air juste et aucune erreur n&#39;est apparue. Seule l&#39;image le dit : il faut lire les deux.
 
 ## Le dessiner soi-même
 
@@ -660,7 +714,14 @@ case PresentationMode::Magnify: {
 - Lignes 16-19 : Le déplacement va de -1 à 1. La fenêtre ne peut bouger que dans les limites de la partie cachée.
 - Lignes 20-23 : Les quatre bords de la fenêtre, prêts pour la puce graphique.
 
-Par exemple, une diffusion 16:9 sur l&#39;écran du haut en 5:3 perd environ 3 pour cent de chaque côté en mode Fill.
+Avec des nombres, le choix devient concret. L&#39;écran du haut fait 400 pixels sur 240, un format 5:3. Un PC envoie d&#39;habitude du 16:9, un peu plus large :
+
+| Vue | Ce qu&#39;on voit sur l&#39;écran du haut |
+| --- | --- |
+| Fit | L&#39;image entière, 400 sur 225, avec deux bandes de 7 ou 8 pixels |
+| Fill | Aucune bande, mais environ 3 pour cent de l&#39;image coupés de chaque côté |
+| Stretch | Tout, sans bande, et les gens paraissent environ 7 pour cent plus grands |
+| Magnify au zoom 2 | Un quart de l&#39;image, assez gros pour lire du petit texte, et on glisse pour se déplacer |
 
 ## Une image peut être plusieurs messages
 
@@ -808,7 +869,13 @@ Artemis -&gt; Écran: Redimensionne, affûte et affiche
 
 La console n&#39;a pas de puissance à perdre, donc le travail est réparti entre les puces. Le décodeur vidéo transforme le H.264, le H.265 ou l&#39;AV1 (quand l&#39;hôte et la console le permettent) en images. La puce graphique les remet en forme et les filtre. Le processeur déplace surtout les données et fait tourner l&#39;interface.
 
-Une diffusion est en direct : une image en retard vaut moins qu&#39;une image fraîche. On voit ce choix dans la file d&#39;images.
+## Pourquoi une image doit attendre
+
+Le PC envoie des images à un rythme régulier. Le Wi-Fi les livre de travers, parfois deux d&#39;un coup, parfois aucune pendant un moment. L&#39;écran, lui, en demande une toutes les 16,7 millisecondes, peu importe ce qui s&#39;est passé en route. Si rien n&#39;est prêt, vous revoyez l&#39;ancienne image. Si deux sont prêtes, il y en a une de trop.
+
+Le remède est de retenir chaque image un court moment prévu d&#39;avance, pour qu&#39;une retardataire arrive quand même avant son tour. Le prix : tout ce que vous voyez est plus vieux. Essayez : augmentez l&#39;attente voulue jusqu&#39;à ce que les marques orange disparaissent, et surveillez l&#39;âge de l&#39;image.
+
+Par défaut, Artemis montre les images dans l&#39;ordre et tente de garder une petite réserve, jusqu&#39;à deux images. L&#39;option à faible latence fait l&#39;autre choix. Comme la diffusion est en direct, elle considère qu&#39;une image en retard vaut moins qu&#39;une image fraîche.
 
 *Schéma : Avec la cadence à faible latence, l&#39;écran garde l&#39;image précédente tant que la plus vieille image en attente n&#39;est pas due, puis saute à la plus récente.*
 
@@ -961,6 +1028,16 @@ Le programme n&#39;utilise pas un niveau fixe pour le silence. Il prend la moyen
 - un plus faible, de moyenne −32 dBFS, utilise −46 dBFS.
 
 Un décalage de −14 dB correspond à environ un cinquième de l&#39;amplitude moyenne (10 à la puissance −14/20 vaut 0,20). Un enregistrement faible et un fort sont donc coupés aux mêmes endroits. Un silence doit aussi durer au moins 500 ms, et jusqu&#39;à 500 ms restent autour de chaque morceau pour ne pas rogner les mots.
+
+Poussez le premier curseur vers −30 : la respiration à 12 secondes cesse d&#39;être un silence, puis aucune pause n&#39;est assez calme et l&#39;enregistrement reste entier. Le troisième curseur baisse le volume de tout, et les coupures ne bougent pas.
+
+Quand une coupure tombe mal, voici donc quoi régler :
+
+| Ce que vous voyez | Ce qu&#39;on peut essayer |
+| --- | --- |
+| Des morceaux trop longs | Un décalage plus haut, comme `-s -10`, ou un silence plus court, comme `-m 300` |
+| Des phrases coupées au milieu | Un silence plus long, comme `-m 900` |
+| Une pièce bruyante qui ne passe jamais pour silencieuse | Un décalage plus haut, plus près de 0 |
 
 ## Ce qui marche, et ce qui ne marche pas
 
@@ -1190,6 +1267,17 @@ public function ensureIsNotRateLimited(): void
 - Lignes 21 : Annonce un blocage, pour qu&#39;un autre code puisse envoyer une alerte.
 - Lignes 23-30 : Refuse en indiquant le nombre de secondes à attendre.
 
+Voici ce que voit une personne qui se trompe de mot de passe encore et encore, depuis un même ordinateur :
+
+| Essai | Échecs déjà comptés | Réponse |
+| --- | --- | --- |
+| 1 à 5 | 0 à 4 | Mauvais mot de passe, et le compteur monte d&#39;un cran |
+| 6, même avec le bon mot de passe | 5 | Refusé avant de vérifier le mot de passe : « attendez 40 secondes » |
+| 60 secondes après le premier échec | 0 | Le compteur est vide, cinq nouveaux essais |
+| Une réussite | retour à 0 | Connexion ouverte |
+
+Cinq essais par minute, c&#39;est généreux pour une personne distraite. Pour un programme, c&#39;est un mur : une liste de 10 000 mots de passe courants, qu&#39;un ordinateur essaierait en quelques instants, demande maintenant environ 33 heures pour un seul compte. La limite ralentit les essais sans les arrêter. Voilà pourquoi elle va de pair avec de bonnes règles de mot de passe et un deuxième facteur.
+
 Un détail : l&#39;heure est enregistrée dans `last_login` même quand le mot de passe est mauvais. Cela note le dernier essai, ce qui n&#39;est pas la même chose. La recherche se fait aussi par courriel seulement : une connexion par nom d&#39;utilisateur ne laisse aucune trace, et tous les noms essayés depuis une adresse partagent un même compteur.
 
 ## Le lancer
@@ -1304,6 +1392,10 @@ except Exception as e:
 
 Une stratégie est une petite classe pour la bibliothèque [backtesting.py](https://kernc.github.io/backtesting.py/) : `init` prépare les indicateurs une fois, `next` est appelée chaque jour. Celle par défaut compare deux moyennes mobiles exponentielles. Une moyenne exponentielle donne à la dernière clôture un poids de 2 / (n &#43; 1) : environ 0,095 pour 20 jours et 0,025 pour 80. La courte réagit donc environ quatre fois plus vite.
 
+Essayez-la sur des prix tirés au hasard. Appuyez sur « Prendre la meilleure paire », puis sur « Nouveaux prix », et regardez si les moyennes gagnantes continuent de gagner.
+
+Des prix aléatoires ne cachent aucun motif : aucune paire n’est vraiment meilleure qu’une autre. Pourtant, il y en a toujours une qui arrive première. Sur 3 000 tirages de cette démo, la meilleure paire a gagné 40 % en moyenne sur les prix qui l’avaient choisie. Gardée pour les prix suivants, la même paire a perdu 2 %. C’est le surajustement : les réglages décrivent le passé sur lequel on les a choisis. La classe a une fonction `optimize_func` qui garde les périodes donnant le plus gros montant final, exactement cette recherche, sans seconde période pour vérifier la réponse.
+
 [src/strategies.py](https://github.com/AlgoETS/BatchBacktesting/blob/6aae4af0733c248ae4c4dec1b25affa942f8037d/src/strategies.py#L25-L44)
 
 ```python
@@ -1329,13 +1421,17 @@ class EMA(Strategy):
             self.sell(sl=1.10 * price, tp=0.75 * price)
 ```
 
-- Lignes 2-4 : Trois périodes. La moyenne à 150 jours est calculée et jamais utilisée.
+- Lignes 2-4 : Trois périodes. Aucune décision n’utilise la moyenne à 150 jours, mais elle a quand même un effet, expliqué plus bas.
 - Lignes 6-10 : `self.I` inscrit un indicateur pour que la bibliothèque le dévoile un jour à la fois. Sans cela, une règle pourrait regarder l’avenir.
 - Lignes 13-16 : La moyenne courte passe au-dessus de la longue : on ferme ce qui est ouvert et on achète.
 - Lignes 18-20 : Le croisement inverse vend à découvert, avec le seuil au-dessus et l’objectif au-dessous.
 - Lignes 16 : `price` est toute la série des clôtures. Le tableau de la bibliothèque vaut sa dernière valeur quand un seul nombre est attendu.
 
 *Schéma : Seuil et objectif sont fixés à l’entrée. Un nouveau croisement ferme la transaction avant qu’ils soient atteints.*
+
+### La moyenne que personne ne lit
+
+La bibliothèque attend que chaque indicateur inscrit ait une valeur avant d’appeler `next`. La moyenne à 150 jours n’en a pas pendant ses 149 premiers jours : la règle reste donc immobile elle aussi, alors qu’il ne lui en faut que 80. Les résultats publiés le montrent. Parmi les 493 titres dont le fichier commence le 4 avril 2018 et qui ont des transactions, aucune première transaction ne s’ouvre avant la barre 151. Supprimer cette ligne inutilisée changerait les résultats.
 
 Le fichier contient 23 stratégies sur le même patron, avec des indicateurs de [pandas-ta](https://pypi.org/project/pandas-ta/) : RSI, MACD, bandes de Bollinger, ADX, OBV et d’autres.
 
@@ -1348,6 +1444,14 @@ Lire le code apprend plus que les fichiers de résultats.
 - `BollingerBands` n’utilise que la bande basse.
 
 ## Comparer les résultats
+
+Voici une ligne, celle d’Apple avec la règle EMA, d’avril 2018 à avril 2023 :
+
+| Rendement | Acheter et conserver | Transactions | Gagnantes | Pire recul depuis un sommet |
+| ---: | ---: | ---: | ---: | ---: |
+| &#43;37,8 % | &#43;287,3 % | 16 | 31,25 % | −30,5 % |
+
+Sa première transaction suit la règle à la lettre. Le 13 novembre 2018, elle vend à découvert 2 091 actions à 47,81 $, frais compris. Le 3 janvier 2019, le prix atteint l’objectif de 36,00 $, un quart plus bas, et la transaction rapporte 24 709 $ sur 100 000. Cinq transactions sur 16 ont gagné, juste au-dessus des 29 % nécessaires dans l’exemple du début, et la règle finit quand même loin derrière un investisseur qui n’aurait rien fait.
 
 Le dossier `output` contient les fichiers CSV et des milliers de graphiques HTML issus d’exécutions passées ; l’un d’eux est publié, le [graphique de la règle EMA sur AAPL](https://algoets.github.io/BatchBacktesting/output/charts/EMA/AAPL-2018-04-04-2023-04-03.html). Chaque ligne donne le rendement, le repli maximal, le nombre de transactions et le rendement **acheter et conserver** : ce qu’aurait donné le simple fait de garder le titre. Regardez cette colonne en premier. Une règle qui gagne pendant que le titre gagne bien davantage n’a pas aidé.
 
@@ -1525,13 +1629,21 @@ Il faut Blender 4.3 ou plus récent. Téléchargez `addon.py` depuis [mon fork](
 
 Donnez à la clé l&#39;accès à un seul compartiment, et sans droit de suppression si vous ne faites que lire. Prenez une adresse `https` dès que vous sortez de votre ordinateur.
 
+## Si quelque chose ne marche pas
+
+Ces cas viennent d&#39;une lecture du code, pas d&#39;un essai. Aucun ne demande de modifier l&#39;extension.
+
+| Ce que vous voyez | Pourquoi | Quoi faire |
+| --- | --- | --- |
+| L&#39;envoi ou la suppression échoue juste après l&#39;ouverture de Blender | Les deux utilisent un client que seuls la liste, le téléchargement et le chargement créent | Cliquez d&#39;abord sur Refresh File List |
+| Vous avez changé de connexion et voyez encore l&#39;ancien serveur | La liste garde le client qu&#39;elle a déjà | Téléchargez un fichier une fois, ou redémarrez Blender |
+| Sous Windows, Download échoue pour un fichier rangé dans un dossier | L&#39;arbre recolle le nom avec `\`, alors que le compartiment le connaît avec `/` | Tapez une partie du nom dans Search : ces boutons utilisent le nom d&#39;origine |
+| Un gros compartiment S3 s&#39;arrête à 1 000 noms | S3 répond une page à la fois, et le code ne demande pas la suivante | Gardez un plus petit compartiment pour Blender. Les connexions MinIO listent tout |
+
 ## Les limites
 
 - Le README annonce encore l&#39;envoi d&#39;un fichier avec ses textures. Le `addon.py` actuel n&#39;envoie que le fichier `.blend`.
 - Les fichiers `.blend` se téléchargent mais ne se chargent pas dans la scène.
-- L&#39;envoi et la suppression comptent sur un client déjà créé : rafraîchissez la liste d&#39;abord.
-- Après un changement de connexion, la liste peut garder l&#39;ancien client jusqu&#39;à ce qu&#39;un téléchargement le reconstruise.
-- Une liste S3 retourne au plus 1 000 noms, et le code ne demande pas la suite.
 - Une classe de recherche approximative existe dans le fichier, mais le panneau compare simplement le texte.
 - Le fichier de licence est GPL-3.0, alors que `pyproject.toml` dit MIT.
 
@@ -1599,6 +1711,27 @@ Imprimante --&gt; ChitUI: État et numéro de couche
 
 La caméra suit la même règle. ChitUI va chercher la vidéo sur l&#39;imprimante et la retransmet.
 
+### À quoi ressemble la commande de départ
+
+Un clic sur « imprimer » devient un petit message JSON. Voici la forme qu&#39;envoient les deux branches, avec des identifiants inventés :
+
+```json
+{
+  &#34;Id&#34;: &#34;a1b2c3&#34;,
+  &#34;Data&#34;: {
+    &#34;Cmd&#34;: 128,
+    &#34;Data&#34;: { &#34;Filename&#34;: &#34;vase.goo&#34;, &#34;StartLayer&#34;: 0 },
+    &#34;RequestID&#34;: &#34;4f0c9a7be2d1863c&#34;,
+    &#34;MainboardID&#34;: &#34;000000000001&#34;,
+    &#34;TimeStamp&#34;: 1767225600,
+    &#34;From&#34;: 0
+  },
+  &#34;Topic&#34;: &#34;sdcp/request/000000000001&#34;
+}
+```
+
+`Cmd` est l&#39;ordre : 128 lance une impression, 129 la met en pause, 130 l&#39;arrête et 131 la reprend. `StartLayer` 0 veut dire à partir du bas. L&#39;imprimante répond sur `sdcp/response/`, puis annonce sa progression sur `sdcp/status/` sans qu&#39;on la redemande.
+
 ## Refuser les inconnus sur le canal en direct
 
 Protéger les pages ne suffit pas quand les boutons envoient aussi des messages par Socket.IO, une connexion bidirectionnelle en direct. La branche y vérifie également la connexion.
@@ -1662,7 +1795,13 @@ def _start_next(pid: str):
 - Lignes 13 : Avertit toutes les pages ouvertes de ce qui attend.
 - Lignes 16-22 : Appelé quand l&#39;imprimante passe de l&#39;impression au repos, il lance le plus ancien fichier en attente.
 
-La file est en mémoire : redémarrer ChitUI la vide. Une imprimante résine a aussi besoin d&#39;une personne entre deux travaux, pour retirer la pièce et vérifier le bac. D&#39;après ma lecture du code, une impression arrêtée à la main se termine aussi au repos, ce qui lancerait le fichier suivant. Je ne mettrais rien en file sans rester près de la machine.
+La file est en mémoire : redémarrer ChitUI la vide. Une imprimante résine a aussi besoin d&#39;une personne entre deux travaux, pour retirer la pièce et vérifier le bac. Je ne mettrais rien en file sans rester près de la machine.
+
+Le code juge qu&#39;une impression est finie avec un seul test : le dernier état annoncé était « imprime » et celui-ci est « au repos ».
+
+*Schéma : Seul le passage direct de l&#39;impression au repos fait avancer la file.*
+
+Ce test si court réserve deux surprises, d&#39;après ma lecture. Si l&#39;imprimante passe directement de l&#39;impression au repos quand on l&#39;arrête à la main, le fichier suivant part, ce qui n&#39;est sans doute pas voulu. Et si elle annonce un autre état entre les deux, ou si on arrête pendant une pause, la file reste immobile jusqu&#39;à ce qu&#39;on intervienne.
 
 ## La faire tourner
 
@@ -1716,6 +1855,8 @@ La branche annonce une licence dans son README sans inclure de fichier de licenc
 ComfyUI construit des chaînes de traitement d&#39;images en reliant des boîtes : l&#39;une charge un modèle, une autre écrit une invite, une autre montre l&#39;image. Aucune boîte ne dessinait un diagramme à partir de texte.
 
 Ces cinq nœuds en ajoutent une. Vous tapez `graph LR; A --&gt; B`, ou vous le demandez à un modèle de langage, et le diagramme sort comme une image ComfyUI ordinaire que les autres nœuds peuvent utiliser. Il enregistre aussi le fichier et donne un lien.
+
+![Un graphe ComfyUI : un nœud UML Render qui contient du Mermaid, relié à un nœud Diagram Viewer qui montre le diagramme de séquence terminé](https://antoineboucher.info/CV/blog/projects/notes/comfyui-uml/images/workflow.webp &#34;La source à gauche, l&#39;image qu&#39;elle donne à droite. Changez le texte, relancez le graphe, et l&#39;image suit.&#34;)
 
 ## Ce que font les nœuds
 
@@ -1788,6 +1929,22 @@ return raw
 - Lignes 13-16 : Toujours rien : on prend le premier bloc balisé, quelle que soit son étiquette.
 - Lignes 18 : Aucune balise : le texte est déjà la source.
 
+Prenons une réponse inventée avec deux blocs, envoyée à un nœud réglé sur `mermaid` :
+
+````text
+Sure! Here is the code, then the diagram.
+```python
+login(user)
+```
+```mermaid
+sequenceDiagram
+  User-&gt;&gt;App: Signs in
+```
+Let me know if you want more detail.
+````
+
+La première règle trouve le bloc `mermaid` et ne renvoie que `sequenceDiagram` et la ligne qui le suit. Une règle plus simple, « prendre le premier bloc », aurait envoyé du Python au service de dessin. C&#39;est pourquoi l&#39;étiquette passe avant la position. Le flux d&#39;exemple pour Ollama demande bien au modèle de répondre sans balises ni explication. La fonction est là pour les fois où il n&#39;écoute pas.
+
 ## Installer et lancer
 
 Depuis le registre Comfy :
@@ -1844,15 +2001,37 @@ Ce dépôt les garde ensemble, à côté d&#39;un blogue qui contient des articl
 
 | Ce que vous voyez | D&#39;où cela vient |
 | --- | --- |
-| Pages Web du CV, en français et en anglais | `data/cv-page.yaml`, transformé en `index-fr.html` et `index-en.html` |
-| CV en PDF | Fichiers LaTeX de `cv-fr/` et `cv-en/`, compilés avec XeLaTeX |
+| Pages Web du CV, en français et en anglais | `data/cv-page.yaml` et `data/cv-page-jobs.yaml`, transformés en `index-fr.html` et `index-en.html` |
+| CV en PDF | Fichiers LaTeX de `cv-fr/` et `cv-en/`, écrits en grande partie par des scripts à partir des mêmes données, puis compilés avec XeLaTeX |
 | `resume.json` et `resume.md` | `data/cv-page.yaml`, par `data/resume.fr.json` et `data/resume.en.json` |
 | Blogue, recettes et pages de projet | `hugo/`, construit avec Hugo |
+| Balados et petits films de projet | Des scripts que je lance à la main ; les fichiers finis sont rangés à côté de chaque page |
 | `llms.txt`, copie Markdown de chaque page du blogue, plan du site | Générés pendant la construction |
 
 La dernière ligne vise les programmes qui lisent des sites, comme les assistants IA : ils reçoivent du texte simple, sans la mise en page.
 
-Les emplois et les projets sont écrits une seule fois, dans les fichiers `data/cv-page*.yaml`, et des scripts en tirent les pages Web, le JSON et le LaTeX. Des scripts vérifient que le français et l&#39;anglais restent alignés et que les fichiers générés sont à jour. L&#39;orthographe et les liens ne donnent que des avertissements.
+Un seul gabarit dessine les deux langues : les pages française et anglaise ne peuvent donc pas se retrouver avec des sections différentes. Sur GitHub, une vérification échoue quand un fichier généré ne correspond plus à sa source. L&#39;orthographe et les liens ne donnent que des avertissements.
+
+## Suivre une ligne
+
+Voici une vraie ligne tirée de mon emploi à l&#39;IMC2, un institut de recherche en cybersécurité. Elle est écrite une seule fois, avec les deux langues côte à côte :
+
+```yaml
+- { text: [&#34;Split a monolith into one repository per service and ran 5 GitLab CI/CD
+      pipelines on dedicated runners across two GKE clusters.&#34;,
+    &#34;Découpage d&#39;un monolithe en un dépôt par service et exploitation de 5 pipelines
+      GitLab CI/CD sur des runners dédiés, sur deux clusters GKE.&#34;] }
+```
+
+Ensuite, ce sont des scripts qui la transportent :
+
+1. `build_resume.py` copie la moitié française dans `data/resume.fr.json` et la moitié anglaise dans `data/resume.en.json`.
+2. Le même script écrit chaque moitié dans un fichier LaTeX, sous forme de `\item`. Il place une barre oblique inverse devant des caractères comme `%` et `&amp;`, que LaTeX prendrait sinon pour des commandes.
+3. `render_resume_md.py` transforme le JSON en `resume-fr.md` et `resume.md`.
+
+![Le même emploi montré deux fois : une liste de cinq longs points sur la page Web, et quatre points courts dans le PDF](https://antoineboucher.info/CV/blog/projects/notes/cv/images/one-job.fr.webp &#34;Le même emploi sur la page Web, en haut, et dans le PDF, en bas.&#34;)
+
+La page Web en dit plus que le PDF, parce qu&#39;elle a la place. Son texte plus long pour chaque emploi se trouve dans `data/cv-page-jobs.yaml`. J&#39;écris donc encore chaque emploi deux fois, en version courte et en version longue, et aucun script ne peut me dire si les deux se contredisent. La liste des compétences a la même faiblesse : le PDF lit la sienne, dans `data/cv.yaml`.
 
 ## Comment les morceaux s&#39;emboîtent
 
@@ -1962,7 +2141,7 @@ ChatGPT sait écrire du code de diagramme, mais ne peut pas à lui seul en faire
 
 Il est né en 2023 comme greffon de la boutique de greffons de ChatGPT. Ce mode d&#39;installation a disparu ; il sert maintenant deux plus récents : les Actions d&#39;un GPT personnalisé et les applications qui parlent le Model Context Protocol (MCP). Le vieux manifeste et ses adresses répondent toujours.
 
-![Réponse de ChatGPT avec l&#39;extension : un diagramme de séquence, puis ses étapes en liste numérotée](https://antoineboucher.info/CV/blog/projects/notes/d2copenaiplugin/images/chat.webp &#34;L&#39;extension à l&#39;œuvre dans ChatGPT, pendant les tests en local.&#34;)
+![Réponse de ChatGPT avec le greffon : un diagramme de séquence, puis ses étapes en liste numérotée](https://antoineboucher.info/CV/blog/projects/notes/d2copenaiplugin/images/chat.webp &#34;Le greffon à l&#39;œuvre dans ChatGPT, pendant les tests en local.&#34;)
 
 ## Ce qu&#39;on peut en faire
 
@@ -1995,11 +2174,37 @@ Diagram2Code --&gt; ChatGPT: `url`, `content`, `playground`
 ChatGPT --&gt; Vous: L&#39;image et un lien pour la modifier
 ```
 
+### Une vraie demande {#example}
+
+J&#39;ai envoyé ceci à la copie publique le 24 décembre 2026 :
+
+```json
+{
+  &#34;lang&#34;: &#34;mermaidjs&#34;,
+  &#34;type&#34;: &#34;flowchart&#34;,
+  &#34;code&#34;: &#34;flowchart LR\n  Shop --&gt; Payment --&gt; Delivery&#34;
+}
+```
+
+Elle a répondu avec trois champs. Les deux liens sont raccourcis ici :
+
+```json
+{
+  &#34;url&#34;: &#34;https://mermaid.ink/svg/pako:eNpFjLEOwjAMRH_F8kx…&#34;,
+  &#34;content&#34;: &#34;flowchart LR\n  Shop --&gt; Payment --&gt; Delivery&#34;,
+  &#34;playground&#34;: &#34;https://mermaid.live/edit#pako:eNpFjLEOwjAMRH_F8kx…&#34;
+}
+```
+
+Une image pour la conversation, le texte à garder et un éditeur pour continuer : c&#39;est tout le contrat. Quand j&#39;ai oublié `code`, la réponse était un 422 qui nomme le champ manquant : le modèle sait quoi envoyer la fois suivante.
+
+Le premier lien mène à mermaid.ink, et c&#39;est un indice. La copie publique est encore à la version 1.1.2, d&#39;avant le branchement sur uml-mcp. Le reste de cette page décrit la version 2.0, celle du code du dépôt.
+
 ## Une fonction derrière deux portes
 
 *Schéma : Les deux entrées finissent dans la même fonction : elles ne peuvent pas diverger.*
 
-Pensez à un commerce avec une porte d&#39;entrée et une porte de côté qui mènent au même comptoir. La route HTTP et l&#39;outil MCP appellent tous deux `render_diagram`. Depuis la version 2.0, cette fonction confie le travail à [uml-mcp](https://github.com/antoinebou12/uml-mcp), le serveur de diagrammes d&#39;Antoine, sauf si on règle `UML_MCP_URL` sur une chaîne vide. Elle utilise alors les anciens adaptateurs : le serveur PlantUML public, mermaid.ink ou Kroki.
+Pensez à un commerce avec une porte d&#39;entrée et une porte de côté qui mènent au même comptoir. La route HTTP et l&#39;outil MCP appellent tous deux `render_diagram`. Depuis la version 2.0, cette fonction confie le travail à [uml-mcp](https://github.com/antoinebou12/uml-mcp), mon serveur de diagrammes, sauf si on règle `UML_MCP_URL` sur une chaîne vide. Elle utilise alors les anciens adaptateurs : le serveur PlantUML public, mermaid.ink ou Kroki.
 
 *Schéma : Une mauvaise demande reçoit un 422, un moteur en échec un 502.*
 
@@ -2055,7 +2260,7 @@ uv pip install -r requirements-dev.txt
 uvicorn app:app --host 127.0.0.1 --port 5003
 ```
 
-La documentation de l&#39;API s&#39;affiche à la racine, et `/health` indique le moteur utilisé. Une copie de production tourne sur Vercel à [openai-uml-plugin.vercel.app](https://openai-uml-plugin.vercel.app) ; `vercel.json` envoie tous les chemins à `app.py`. Sur un autre domaine, réglez `PUBLIC_BASE_URL` sur votre adresse HTTPS : elle remplit l&#39;adresse du serveur dans le schéma et la liste des noms d&#39;hôte acceptés par le point MCP.
+La documentation de l&#39;API s&#39;affiche à la racine, et `/health` indique le moteur utilisé. Une copie publique tourne sur Vercel à [openai-uml-plugin.vercel.app](https://openai-uml-plugin.vercel.app). Le 24 décembre 2026, elle était encore à la version 1.1.2 : `/generate_diagram` marchait, mais `/health` et `/mcp/` répondaient 404. Pour la porte MCP, lancez le code vous-même. `vercel.json` envoie tous les chemins à `app.py`. Sur un autre domaine, réglez `PUBLIC_BASE_URL` sur votre adresse HTTPS : elle remplit l&#39;adresse du serveur dans le schéma et la liste des noms d&#39;hôte acceptés par le point MCP.
 
 Pour un GPT personnalisé, importez `/openapi.json` dans les réglages des Actions et choisissez aucune authentification. Le schéma est produit par le code en marche : il correspond au modèle de la demande.
 
@@ -2099,7 +2304,7 @@ Un serveur maison accumule vite les applications web : un serveur multimédia, u
 
 DasherControl est une page faite de tuiles, un peu comme les gadgets de bureau de Windows Vista. Chaque tuile, appelée applet, se déplace et se redimensionne, et la disposition est enregistrée en base de données sous votre compte.
 
-![Le tableau de bord DasherControl avec des tuiles disposées sur une grille](https://raw.githubusercontent.com/antoinebou12/DasherControl/main/images/DasherControl.png)
+![Quatre tuiles côte à côte sur la grille de DasherControl : le jeu 2048, un éditeur de texte, un outil de recherche et un gestionnaire de téléchargements qui demande son mot de passe](https://antoineboucher.info/CV/blog/projects/notes/dashercontrol/images/tiles.webp &#34;Une partie de la capture du projet. Sauf l&#39;éditeur de texte, chaque tuile est une autre application web, affichée dans son propre cadre.&#34;)
 
 ## Ce que font les tuiles
 
@@ -2140,6 +2345,17 @@ Serveur Rocket --&gt; Application Vue: Position, taille et réglages
 Le navigateur fait tourner Vue avec une bibliothèque de grille. Le serveur est en Rust avec le cadriciel Rocket, Diesel pour parler à PostgreSQL et Shiplift pour parler à Docker.
 
 *Schéma : Une tuile n&#39;est qu&#39;un rectangle et un texte qui la décrit : un nouveau type d&#39;applet ne demande aucune nouvelle table.*
+
+Voici le texte d&#39;une tuile, tel que la page l&#39;envoie quand on enregistre. L&#39;adresse est inventée :
+
+```json
+{
+  &#34;name&#34;: &#34;0&#34;, &#34;position_x&#34;: 0, &#34;position_y&#34;: 0, &#34;width&#34;: 4, &#34;height&#34;: 10, &#34;editable&#34;: true,
+  &#34;applet_data&#34;: { &#34;appletName&#34;: &#34;IFrame&#34;, &#34;src&#34;: &#34;http://media.example&#34; }
+}
+```
+
+La grille a 12 colonnes : une largeur de 4 prend donc le tiers de la page. Les rangées font 24 pixels de haut avec 1 pixel entre elles : dix rangées en font donc 249.
 
 ## Vérifier qui vous êtes
 
@@ -2300,6 +2516,16 @@ Passer des angles des articulations à la position de la main est facile : on mu
 FABRIK est une façon de chercher. Imaginez une chaîne de tiges. Saisissez le bout et tirez-le jusqu&#39;à la cible ; chaque tige suit en gardant sa longueur. La base a bougé, alors ramenez-la à sa place et laissez les tiges suivre de nouveau. On recommence jusqu&#39;à ce que le bout soit assez près.
 
 Toute la méthode tient sur une petite fonction. Avec l&#39;ancre en `(3, 0)`, un voisin en `(0, 0)` et une tige de longueur 1, elle déplace le voisin en `(2, 0)` : même direction, bonne distance.
+
+Suivons un tour complet avec deux tiges de longueur 1. L&#39;épaule est en `(0, 0)`, le bras est à plat et la cible est `(0 ; 1,5)`.
+
+| Étape | Épaule | Coude | Main |
+| --- | --- | --- | --- |
+| Départ | (0 ; 0) | (1 ; 0) | (2 ; 0) |
+| Tirer par la main | (-0,08 ; -0,10) | (0,55 ; 0,67) | (0 ; 1,5) |
+| Tirer par l&#39;épaule | (0 ; 0) | (0,64 ; 0,77) | (-0,02 ; 1,52) |
+
+Après la première traction, la main est parfaite et l&#39;épaule a dérivé. Après la deuxième, l&#39;épaule est rentrée chez elle et la main rate la cible de 0,03. Un tour de plus ramène l&#39;écart à 0,001. Aucun angle n&#39;a été calculé.
 
 [kinematics/src/ik/fabrik.rs](https://github.com/antoinebou12/Dimension/blob/5281d0932aa99ea0d2c43e64c388b9256c75b126/kinematics/src/ik/fabrik.rs#L540-L563)
 
@@ -2470,6 +2696,28 @@ Agent --&gt; Vous: Un tableau et le lien
 
 L&#39;agent écrit le SQL. Le serveur le vérifie, et le portail l&#39;exécute.
 
+### Une question et sa vraie réponse {#example}
+
+« Quels arbres sont les plus nombreux à Montréal ? » En cherchant *arbres* dans le catalogue, on trouve l&#39;inventaire des arbres publics. Sa table a un long identifiant en guise de nom, et une colonne `Essence_fr` pour l&#39;espèce. La requête est courte :
+
+```sql
+SELECT &#34;Essence_fr&#34;, COUNT(*) AS n
+FROM &#34;64e28fe6-ef37-437a-972d-d1d3f1f7d891&#34;
+GROUP BY &#34;Essence_fr&#34; ORDER BY n DESC LIMIT 5
+```
+
+Je l&#39;ai envoyée au portail de la Ville le 24 décembre 2026. Le fichier contenait 340 056 arbres ce jour-là :
+
+| Essence | Arbres |
+| --- | --- |
+| Érable argenté | 29 548 |
+| Érable de Norvège | 22 408 |
+| Frêne de Pennsylvanie | 13 794 |
+| Tilleul à petites feuilles | 13 259 |
+| Chicot du Canada | 10 441 |
+
+Le plus dur n&#39;a jamais été de compter. Il fallait savoir que le fichier existe, que `Essence_fr` est la bonne colonne et qu&#39;une table peut s&#39;appeler `64e28fe6-...`. C&#39;est ce travail que les outils prennent en charge. Données : Ville de Montréal, CC BY 4.0.
+
 ## Comment c&#39;est construit
 
 *Schéma : Un seul processus Python. Les agents passent par /mcp, et un navigateur peut ouvrir la page de Montréal servie par le même processus.*
@@ -2587,6 +2835,7 @@ L&#39;adresse d&#39;écoute par défaut est `0.0.0.0`, qui accepte les autres ma
 
 ## Limites
 
+- Le 24 décembre 2026, le portail de Montréal acceptait la requête ci-dessus dans le corps d&#39;un POST, mais répondait que la valeur `sql` manquait quand la même requête arrivait dans l&#39;adresse. Le serveur utilise la deuxième façon : `mtl_query_sql` peut donc échouer tant qu&#39;un des deux côtés ne change pas. `mtl_query_data`, qui filtre sans SQL, passe par une autre route du portail qui répondait normalement.
 - Les données ouvertes peuvent être anciennes. La carte 311 du tableau de bord peut montrer le dernier mois publié plutôt que celui-ci, et affiche les dates.
 - Certaines sources sont des pages web lues par le serveur, qui peuvent casser quand un site change.
 - Les réponses sur le stationnement ne remplacent pas les panneaux dans la rue.
@@ -2639,7 +2888,7 @@ Vous -&gt; Téléphone ou navigateur: Choisit 5 minutes, démarre
 Téléphone ou navigateur -&gt; ESP32: `POST /timer-action`
 ESP32 -&gt; ESP32: Crée la tâche de minuterie
 ESP32 --&gt; Téléphone ou navigateur: « Timer started » par WebSocket
-ESP32 -&gt; Afficheur: Montre 05:00
+ESP32 -&gt; Afficheur: Montre 5:00
 ESP32 -&gt; Afficheur: Une mise à jour par seconde
 ESP32 --&gt; Téléphone ou navigateur: Temps restant à chaque tic
 ```
@@ -2649,6 +2898,22 @@ ESP32 --&gt; Téléphone ou navigateur: Temps restant à chaque tic
 *Schéma : La page web et l&#39;application Android utilisent les mêmes adresses HTTP : la carte n&#39;a qu&#39;une interface à entretenir.*
 
 *Schéma : La vie prévue de la minuterie. L&#39;arrêt la ramène toujours au départ.*
+
+## De cinq minutes à cinq octets
+
+L&#39;afficheur ne sait rien du temps. Le micrologiciel transforme 5 minutes 0 seconde en un simple nombre, 500 (les minutes fois 100, plus les secondes), puis la bibliothèque Adafruit transforme chaque chiffre en un octet. Chaque bit de cet octet est une barre lumineuse. Choisissez un chiffre, ou composez votre propre forme :
+
+Pour un décompte de cinq minutes, le premier envoi contient ces cinq valeurs :
+
+| Position | Montre | Octet |
+| --- | --- | --- |
+| 0 | rien | `0x00` |
+| 1 | 5 | `0x6D` |
+| 2 | le deux-points | `0x02` |
+| 3 | 0 | `0x3F` |
+| 4 | 0 | `0x3F` |
+
+Le premier chiffre reste éteint parce que 500 n&#39;a que trois chiffres et que `print` n&#39;ajoute pas de zéro devant. À 45 secondes de la fin, on lit `:45`, et à la toute fin un seul `0` après le deux-points. Pour obtenir `05:00`, le code devrait écrire les quatre chiffres un par un.
 
 ## Compter sans dériver
 
@@ -2681,7 +2946,7 @@ switch (currentMode)
 - Lignes 11 : Écrit les chiffres et avertit les abonnés.
 - Lignes 12-15 : À zéro, la tâche s&#39;arrête elle-même.
 
-Il y a une subtilité. S&#39;arrêter « soi-même » supprime sur-le-champ la tâche en cours : les lignes qui effacent l&#39;afficheur et remettent le mode à l&#39;arrêt ne sont pas atteintes à la fin d&#39;un décompte. Les chiffres restent à zéro.
+Il y a une subtilité. S&#39;arrêter « soi-même » supprime sur-le-champ la tâche en cours : les lignes qui effacent l&#39;afficheur et remettent le mode à l&#39;arrêt ne sont pas atteintes à la fin d&#39;un décompte. Le dernier `0` reste allumé, et le programme croit encore qu&#39;un décompte est en cours.
 
 ## Trouver le réseau
 
@@ -2758,6 +3023,8 @@ Puis Flash Player a été abandonné à la fin de 2020, et les navigateurs ont c
 
 ## À vous de jouer
 
+![Trois écrans-titres côte à côte : La Tags avec des monstres ronds sur fond bleu, Ricochet Kill avec une grille de quinze niveaux, et Detruit Les Ballons avec des ballons rouges et un tableau des meilleurs scores](https://antoineboucher.info/CV/blog/projects/notes/flashgames/images/titles.webp &#34;Les écrans-titres de Tag, de Ricochet Kill et de Ballon, ouverts avec Ruffle en décembre 2026. L&#39;accent qui manque dans le troisième est d&#39;origine.&#34;)
+
 La [collection](https://antoinebou12.github.io/FlashGames/) compte trois jeux :
 
 | Jeu | Ce qu&#39;on fait | Commandes |
@@ -2766,7 +3033,18 @@ La [collection](https://antoinebou12.github.io/FlashGames/) compte trois jeux :
 | [Ricochet Kill](https://antoinebou12.github.io/FlashGames/#ricochet_kill) | Faire rebondir les tirs sur les murs jusqu&#39;aux cibles | Souris |
 | [Ballon](https://antoinebou12.github.io/FlashGames/#ballon) | Réagir à temps avec les ballons | Flèches |
 
-Deux des fichiers portent encore leur acte de naissance : ils disent avoir été faits avec Adobe Flash Professional CS5 en novembre 2010.
+Deux des fichiers portent encore leur acte de naissance : ils disent avoir été faits avec Adobe Flash Professional CS5 en novembre 2010. Une fois ouverts, les paquets en disent un peu plus :
+
+| | Tag | Ricochet Kill | Ballon |
+| --- | --- | --- | --- |
+| Créé | 16 novembre 2010 | Non inscrit | 9 novembre 2010 |
+| Dernier enregistrement | 12 février 2011 | Non inscrit | 13 décembre 2010 |
+| Taille du fichier | 238 Ko | 4,6 Mo | 44 Ko |
+| Sons | 2 | 6 | Aucun |
+| Version de Flash demandée | 10 | 21 | 10 |
+| Scène | 550 sur 400 pixels, 24 images par seconde | Pareil | Pareil |
+
+Ces tailles racontent une petite histoire. Ricochet Kill pèse cent fois plus que Ballon, et les dessins n&#39;y sont pour rien : une fois le paquet ouvert, environ 96 pour cent du contenu est du son. Flash garde les formes sous forme de lignes et de courbes, qui ne prennent presque pas de place. Le son enregistré, lui, en prend. Les numéros de version parlent aussi : Flash 21 date de 2016, donc cette copie de Ricochet Kill a été exportée des années après les deux autres.
 
 ## Comment un vieux fichier fonctionne aujourd&#39;hui
 
@@ -2781,7 +3059,7 @@ Page -&gt; Ruffle: Crée un lecteur
 Page -&gt; Ruffle: Lui donne l&#39;adresse du jeu
 Ruffle -&gt; Fichier du jeu: Télécharge le `.swf`
 Fichier du jeu --&gt; Ruffle: Dessins, sons, code
-Ruffle --&gt; Vous: Le jeu, comme en 2010
+Ruffle --&gt; Vous: Le jeu d&#39;origine
 ```
 
 *Schéma : Une page web, un lecteur emprunté et trois vieux fichiers.*
@@ -2866,7 +3144,7 @@ On veut un seul fichier d&#39;un projet, et le site propose tout le dépôt en Z
 
 Elle ne fonctionne plus. Le README le dit, et le dépôt est archivé. Elle reste ici comme une courte leçon sur ce qu&#39;une extension de navigateur peut faire, et pourquoi elle peut cesser de le faire.
 
-![Une liste de fichiers GitHub avec une icône de téléchargement et la taille à côté de chaque fichier](https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/dfdd7966db41841e272eddfeefe80332feab161d/images/githubviewsmall.png)
+![Deux listes de fichiers avec une petite icône à côté de chaque nom et une taille à côté de chaque fichier : GitLab derrière, GitHub devant](https://antoineboucher.info/CV/blog/projects/notes/githubsimplefiledownloader/images/both-sites.webp &#34;L&#39;extension en 2019, sur GitLab et sur GitHub. Les dossiers ont l&#39;icône, mais pas de taille.&#34;)
 
 ## Ce qui se passe sur une page
 
@@ -2928,6 +3206,14 @@ Vous -&gt; Page GitHub: Cliquez sur l&#39;icône
 - Lignes 9-12 : Un **Blob** est un fichier gardé dans la mémoire du navigateur. `createObjectURL` lui donne une adresse temporaire, et l&#39;attribut `download` fait qu&#39;un clic l&#39;enregistre sous son nom.
 - Lignes 13-15 : Puis va chercher la page normale du fichier pour lire sa taille.
 - Lignes 16-19 : Un dossier garde un lien ordinaire.
+
+Prenons la rangée `manifest.json`, 1.03 KB sur l&#39;image. Son lien dans la page est `/antoinebou12/GithubSimpleFileDownloader/blob/master/manifest.json`. Le script enlève `blob/` et place l&#39;hôte brut devant :
+
+```text
+https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/master/manifest.json
+```
+
+Cette adresse renvoie le fichier lui-même, sans la page de GitHub autour. On peut encore le faire à la main, et cela marche pour tout fichier public.
 
 Deux choix sont à remarquer. Chaque fichier de la liste est téléchargé dès le chargement de la page, même sans aucun clic, ce qui gaspille sur un gros dossier. Et le fichier est lu comme du texte : une image ou un programme en ressortirait probablement abîmé.
 
@@ -2998,7 +3284,7 @@ Les images restent sur le disque entre les étapes. On peut les ouvrir, en suppr
 
 ## Comment un pixel est jugé vert
 
-Le programme convertit chaque image en YCbCr. Cela sépare une couleur en luminosité (Y) et en deux valeurs de teinte (Cb et Cr). En ignorant Y, une ombre sur le drap, plus foncée mais toujours verte, est jugée comme le reste.
+Le programme convertit chaque image en YCbCr. Cela sépare une couleur en luminosité (Y) et en deux valeurs de teinte (Cb et Cr). En ignorant Y, une ombre sur le drap, plus foncée mais toujours verte, est jugée presque comme le reste.
 
 Il prend le pixel près du coin supérieur gauche comme vert de référence, puis mesure l&#39;écart de couleur de chaque pixel avec lui. Sous 50, le pixel est retiré ; à partir de 130, il est gardé ; entre les deux, il est partiellement transparent. Un pixel à 90 est à mi-chemin, donc à moitié opaque. C&#39;est cette zone qui évite que les cheveux aient l&#39;air découpés aux ciseaux.
 
@@ -3051,6 +3337,22 @@ cleaned.save(out_path, &#34;PNG&#34;)
 - Lignes 8-9 : La soustraire enlève la teinte verte et baisse l&#39;alpha selon le même masque.
 - Lignes 10-11 : On enregistre l&#39;image en PNG avec transparence.
 
+## Pourquoi une chemise blanche devient un fantôme
+
+La règle ne connaît que l&#39;écart entre une couleur et le vert. Le blanc, le gris et le noir n&#39;ont pas de teinte propre : ils sont donc tous à la même distance du vert. Si le drap n&#39;est pas d&#39;un vert très vif, cette distance tombe dans la zone douce.
+
+Voici cinq pixels filmés devant un vert de studio courant, (0, 177, 64), avec les limites du programme, 50 et 130 :
+
+| Pixel | Distance du vert | Opacité |
+| --- | --- | --- |
+| Le drap | 0 | 0 %, retiré |
+| Le drap à l&#39;ombre, deux fois moins lumineux | 42 | 0 %, retiré |
+| Une chemise blanche, grise ou noire | 84 | 43 %, un fantôme |
+| La peau, (224, 172, 140) | 108 | 72 % |
+| Une cravate rouge | 139 | 100 %, gardée |
+
+Devant un vert pur, (0, 255, 0), le blanc est à 137 et reste plein. C&#39;est l&#39;ombre qui pose alors problème : deux fois moins lumineuse, elle est à 68 et garde 22 % de son opacité. Baissez le deuxième curseur ci-dessous pour ravoir la chemise, puis remontez-le et changez de drap.
+
 ## Installer et lancer
 
 Il faut Python 3.12 ou plus récent, et `ffmpeg` est fortement conseillé. D&#39;après le README, avec [uv](https://docs.astral.sh/uv/) :
@@ -3073,12 +3375,16 @@ Il lit votre vidéo et écrit des dossiers dans le répertoire courant ; `conver
 ## Les limites
 
 - Le coin supérieur gauche doit montrer le fond vert.
-- Les deux distances sont fixes dans la ligne de commande.
+- La ligne de commande n&#39;a pas d&#39;option pour les deux distances. En Python, `green_screen_rgba` accepte une paire `tolerance`, comme `(50, 80)` pour la chemise ci-dessus.
 - Un vêtement vert disparaît avec le drap, et un éclairage inégal peut laisser des taches.
 - Avec un lien, le son est enregistré à côté en MP3 ; la vidéo produite n&#39;a pas de piste audio.
 - Un GIF ne connaît que des pixels tout à fait transparents ou opaques : les bords doux s&#39;y perdent.
 
-Le dépôt garde aussi un gabarit de projet Lens Studio pour placer le résultat dans un filtre.
+## Dans Lens Studio
+
+Dans Lens Studio, les images entrent par **Add New**, puis **2D Animation From Files**. Le dépôt garde aussi un gabarit de projet pour placer le résultat dans un filtre.
+
+![Menu Add New de Lens Studio, avec 2D Animation From Files en dernière position](https://antoineboucher.info/CV/blog/projects/notes/greenscreenvideotoalphapngs/images/lens-studio-animation.webp &#34;L&#39;entrée à choisir est la dernière de la liste.&#34;)
 
 
 
@@ -3264,6 +3570,19 @@ Le dossier `api` est un programme FastAPI qui expose les mêmes appels à Renpho
 
 Pour l&#39;héberger, il faut `RSA_PRIVATE_KEY` et `RSA_PUBLIC_KEY` dans l&#39;environnement : il peut émettre une clé d&#39;accès qui contient courriel et mot de passe, chiffrés. Cette route reçoit les deux en paramètres d&#39;adresse, que les serveurs web ont tendance à journaliser, et l&#39;API accepte les appels de n&#39;importe quelle origine web. Gardez votre copie privée. Le Dockerfile de ce dossier ne semble pas prêt : il copie un chemin absent de son contexte de construction et lance `unicorn` là où l&#39;on attend `uvicorn`.
 
+## Quand la configuration dit qu&#39;elle ne peut pas se connecter
+
+L&#39;écran de configuration n&#39;a qu&#39;un message, « cannot connect », pour plusieurs problèmes différents. Le journal de Home Assistant est plus précis. Cherchez-y une de ces lignes :
+
+| Dans le journal | Ce que ça veut dire | Quoi essayer |
+| --- | --- | --- |
+| `Email was not registered` | Renpho ne connaît pas cette adresse | Prendre celle de l&#39;ancienne application Renpho. Un compte de la nouvelle application Renpho Health, c&#39;est autre chose |
+| `Bad Password or Internal Server Error` | Renpho donne la même réponse dans les deux cas | Retaper le mot de passe, puis attendre et réessayer |
+| `Proxy check failed` | Le mandataire n&#39;a pas répondu, et Renpho n&#39;a jamais été interrogé | Essayer sans mandataire, ou corriger son adresse |
+| `No users found` | La connexion a fonctionné, mais aucun profil n&#39;est revenu | Ouvrir l&#39;application du téléphone et vérifier que la balance a un profil |
+
+Si la configuration réussit et que les capteurs se vident plus tard, commencez par le délai d&#39;actualisation. Le README prévient que demander trop souvent peut vous faire bloquer.
+
 ## Ce qui reste ouvert
 
 La feuille de route du README contient deux points : prendre en charge davantage du profil de l&#39;usager et trouver comment éviter que Home Assistant déconnecte le téléphone. La grande question reste le passage à Renpho Health, que ce code ne prend pas en charge.
@@ -3292,6 +3611,8 @@ Acheter un écran HDR ne veut pas dire que l&#39;ordinateur lui envoie ces nivea
 
 Le dépôt fournit deux dégradés de 1280 pixels de large : un fichier à 8 bits par canal et un à 16 bits dont les valeurs vont de 0 à 1022. Dans le premier, un niveau dure environ cinq pixels. Dans le second, il change presque à chaque pixel.
 
+C&#39;est dans les zones sombres, quand un film fond au noir, que les marches se remarquent le mieux. Bougez le curseur pour regarder de plus près le bout sombre, puis ramenez-le à 1.
+
 ## Faire entrer trois couleurs dans un nombre
 
 À 10 bits, le rouge, le vert et le bleu demandent 30 bits ensemble. Cairo, la bibliothèque de dessin, offre un format de pixel pour cela, `RGB30` : un nombre de 32 bits par pixel, dont 2 bits inutilisés.
@@ -3301,6 +3622,17 @@ Le dépôt fournit deux dégradés de 1280 pixels de large : un fichier à 8 bit
 | Contenu | inutilisés | rouge | vert | bleu |
 
 Imaginez trois nombres de trois chiffres écrits côte à côte pour n&#39;en former qu&#39;un de neuf chiffres. Pour placer le rouge à gauche, on le monte de 20 positions, le vert de 10, et le bleu reste en place.
+
+Prenons un gris moyen, le niveau 512 dans les trois couleurs :
+
+| Couleur | Décalage | Ajoute |
+| --- | --- | --- |
+| Rouge, 512 | 20 positions | 536 870 912 |
+| Vert, 512 | 10 positions | 524 288 |
+| Bleu, 512 | 0 | 512 |
+| Le pixel | | 537 395 712 |
+
+En 8 bits, ce gris est le niveau 128, tout comme ses trois voisins 513, 514 et 515 une fois leurs deux derniers bits retirés. Ce sont ces voisins perdus que le test cherche.
 
 [Viewer.py](https://github.com/antoinebou12/HDR-10bpp-Display-Test/blob/9c72e072cdcae0c7d922f502049b6a155fa2daed/Viewer.py#L85-L102)
 
@@ -3474,13 +3806,17 @@ IPC_TOOLKIT_HOST_DEVICE T barrier_first_derivative(const T d, const T dhat)
 
 Le frottement est limité par la force avec laquelle deux objets sont pressés. Avec un coefficient `mu = 0,5` et une force de contact de 10 N, le glissement rencontre au plus 5 N de résistance.
 
-Le bois ne résiste pas de la même façon dans le sens du grain et en travers. Le modèle que j&#39;ai ajouté donne à chaque contact deux coefficients, un par direction sur la surface, et les combine en ellipse. Prenons des coefficients statiques de 0,8 et 0,4, comme dans l&#39;exemple de la bibliothèque, et une force de contact de 10 N.
+Le bois ne résiste pas de la même façon dans le sens du grain et en travers. Le modèle que j&#39;ai ajouté donne à chaque contact deux coefficients, un par direction sur la surface, et les combine à l&#39;aide d&#39;une ellipse : on sépare la direction du glissement en ses deux parts, on multiplie chaque part par son propre coefficient, puis on mesure la longueur du résultat. Prenons des coefficients statiques de 0,8 et 0,4, comme dans l&#39;exemple de la bibliothèque, et une force de contact de 10 N.
 
 | Direction du glissement | Coefficient effectif | Résistance maximale |
 | --- | --- | --- |
 | Selon le premier axe | 0,8 | 8 N |
 | Selon le deuxième axe | 0,4 | 4 N |
 | Entre les deux, à 45 degrés | √(0,57² &#43; 0,28²) = 0,63 | 6,3 N |
+
+Tournez la flèche pour essayer les autres directions, puis donnez le même coefficient aux deux axes.
+
+Le point suit l&#39;ellipse, mais le frottement n&#39;a pas à pointer vers lui. La bibliothèque garde la longueur et la place exactement contre le mouvement. Voilà pourquoi le frottement tracé pour toutes les directions dessine une arachide et non une ellipse.
 
 [src/ipc/friction/smooth_mu.cpp](https://github.com/ipc-sim/ipc-toolkit/blob/8641738931feb11bf4d73cb7483637802429bc56/src/ipc/friction/smooth_mu.cpp#L39-L69)
 
@@ -3590,6 +3926,7 @@ Il n&#39;y a rien à héberger. La bibliothèque tourne dans votre propre progra
 
 - Le résultat dépend de votre choix de `dhat`, de la raideur, des tolérances et du pas de temps. La bibliothèque ne choisit pas la physique d&#39;une scène à votre place.
 - Le frottement utilise des valeurs de l&#39;itération précédente. Oublier de les rafraîchir donne une réponse plausible mais fausse.
+- Réglez `mu_s_aniso`, même si seul le frottement pendant le glissement vous intéresse. Quand seul `mu_k_aniso` est fourni, le rafraîchissement saute ce contact, qui garde ses coefficients uniques habituels.
 - La documentation d&#39;origine marque les coefficients statique et cinétique distincts comme expérimentaux.
 - Les sommets sont passés dans une matrice Eigen, une ligne par point.
 
@@ -3671,9 +4008,36 @@ if (resumeObject.work &amp;&amp; resumeObject.work.length) {
 
 - Lignes 1-2 : Un drapeau dit « il y a au moins un emploi » : le gabarit peut afficher le titre de la section une fois, ou pas du tout.
 - Lignes 3 : Chaque emploi est préparé de la même façon.
-- Lignes 4-8 : `2021-05-01` devient `May ` et `2021`. Le mois est trouvé à partir des sixième et septième caractères.
+- Lignes 4-8 : `2021-05-01` devient `May` et `2021`. Le mois est trouvé à partir des sixième et septième caractères.
 - Lignes 9-14 : Sans date de fin, l&#39;emploi est en cours : la page écrit Present.
 - Lignes 15-21 : Les points de liste ne s&#39;affichent que si le premier n&#39;est pas vide.
+
+## Un tout petit CV, suivi pas à pas {#example}
+
+Prenons ce fichier inventé, avec un emploi et une école :
+
+```json
+{
+  &#34;work&#34;: [
+    { &#34;name&#34;: &#34;Corner Bakery&#34;, &#34;position&#34;: &#34;Baker&#34;, &#34;startDate&#34;: &#34;2021-05-01&#34; }
+  ],
+  &#34;education&#34;: [
+    { &#34;institution&#34;: &#34;Example College&#34;, &#34;startDate&#34;: &#34;2018-09&#34;, &#34;endDate&#34;: &#34;2021-04&#34; }
+  ]
+}
+```
+
+Je l&#39;ai suivi à la main dans le code, sans lancer le thème :
+
+| Dans le fichier | Ce que le code prépare pour le gabarit | Ce que la page affiche |
+| --- | --- | --- |
+| Un emploi dans `work` | `workBool` est vrai | Le titre « Work Experience » |
+| `startDate` vaut `2021-05-01` | `May` et `2021` | May 2021 |
+| Pas de `endDate` | `Present` | May 2021 – Present |
+| Rien dans `awards` | Aucun drapeau | Pas de titre « Awards » |
+| Une école de 2018 à 2021 | `2021` et `2018` | 2021 2018, dans l&#39;ordre de ma copie |
+
+Une date qui ne contient que l&#39;année, comme `2021`, fonctionne aussi : aucun mois n&#39;est trouvé, et la page affiche l&#39;année seule.
 
 La même idée revient pour le bénévolat, les études, les prix et les publications. Cela répète un peu de code, et garde le gabarit facile à lire pour qui veut seulement changer l&#39;apparence.
 
@@ -3742,6 +4106,8 @@ Dans le jeu du carnet, p = 0,5 et b = 1,5, donc f* = 0,5 − 0,5 / 1,5 = 1/6. Av
 
 Chaque lancer vous favorise en moyenne, et pourtant miser 40 % fait perdre. C’est que les pertes et les gains se multiplient. Après avoir perdu la moitié, il faut doubler pour revenir au départ.
 
+Cherchez la plus grande part qui rapporte encore à long terme, puis relancez la pièce quelques fois et regardez combien de fois la grosse mise finit derrière.
+
 ## Quatre joueurs, une pièce
 
 *Schéma : Chaque joueur est une sous-classe qui répond à une seule question : combien maintenant ?*
@@ -3802,6 +4168,10 @@ class KellyWithAnEstimate(BaseGame):
 - Lignes 11-12 : L’estimation est la part de faces, tenue à l’écart de 0 et de 1. Un début chanceux la rend trop haute et la mise trop grosse, d’où l’habitude de ne miser qu’une partie de la part de Kelly.
 - Lignes 14 : La même formule, avec une estimation à la place de la vérité.
 
+### Le joueur qui ne joue jamais
+
+Les graphiques du carnet cachent une surprise. Ses parties durent 10 lancers, et ce joueur en observe 10 avant de miser. Il ne mise donc jamais : dans les résultats enregistrés, ses 15 parties sont des lignes plates à 500, et sa croissance est de 0. Montez `N_flips` au-dessus de 10 dans la deuxième cellule de code pour le faire entrer dans le jeu. Plus il y a de lancers, meilleure devient son estimation.
+
 `BetLikeADummy` mise gros après trois piles de suite, comme si face était « dû ». Une pièce n’a pas de mémoire.
 
 ## De la pièce aux transactions
@@ -3829,7 +4199,9 @@ La règle achète quand le RSI, une jauge de 0 à 100 des hausses récentes face
 
 Pour des transactions, b devrait être le gain moyen divisé par la perte moyenne. Le carnet met un zéro dans la colonne des gains pour chaque transaction perdante, un zéro dans celle des pertes pour chaque gagnante, puis fait les deux moyennes sur toutes les transactions.
 
-Disons que 60 % des transactions gagnent 5 % et les autres perdent 4 %. Le vrai b vaut 1,25 et f* 0,28. Les moyennes du carnet valent 0,6 × 5 et 0,4 × 4 : il obtient b = 1,875 et f* = 0,39. Il mise environ 38 % de trop, dans le sens dangereux. Faire la moyenne des gains sur les seules gagnantes, et des pertes sur les seules perdantes, corrige cela.
+Disons que 60 % des transactions gagnent 5 % et les autres perdent 4 %. Le vrai b vaut 1,25 et f* 0,28. Les moyennes du carnet valent 0,6 × 5 et 0,4 × 4 : il obtient b = 1,875 et f* = 0,39. C’est environ 38 % de trop, dans le sens dangereux. Faire la moyenne des gains sur les seules gagnantes, et des pertes sur les seules perdantes, corrige cela.
+
+Il y a aussi une question d’unités. Dans le jeu de la pièce, une mise perdue l’est en entier. Une transaction qui perd 4 % rend le reste. Une part de Kelly de 0,28 est la part de votre argent que vous pouvez *perdre*, et avec des pertes de 4 % cela voudrait dire une position de sept fois ce que vous possédez. La lire comme « investir 28 % du compte » donne une mise bien plus petite. Le carnet ne tranche pas : juste avant de tracer ses courbes de croissance, il fixe la part à 0,6 pour tous les symboles.
 
 De plus, la vérification sur les années suivantes reprend le nombre de transactions du premier tableau, et les filtres censés écarter les symboles instables sont réglés à -1, ce qui garde tout.
 
@@ -3870,6 +4242,8 @@ Définissez `FMP_API_KEY` dans votre environnement ou un fichier `.env` local. L
 
 Ce bac à sable est l&#39;interface qui manque : on choisit un type, on tape en haut, on regarde en bas. L&#39;image suit la saisie, et la barre d&#39;adresse garde une copie du travail que l&#39;on peut envoyer à quelqu&#39;un.
 
+![La page de l&#39;éditeur : un menu de types réglé sur PlantUML, une zone de texte avec un court échange de connexion, et le diagramme de séquence dessiné dessous](https://antoineboucher.info/CV/blog/projects/notes/kroki-playground/images/editor.webp &#34;La page en ligne avec un court texte PlantUML. La barre d&#39;adresse contient le même texte, compressé.&#34;)
+
 ## Ce qui marche, et à quoi s&#39;attendre
 
 - 27 types de diagrammes dans la liste, de PlantUML et Mermaid à Vega-Lite et WireViz.
@@ -3905,7 +4279,22 @@ Page de l&#39;éditeur -&gt; Page de l&#39;éditeur: La décompresse dans l&#39;
 
 ## Des réponses qui arrivent dans le désordre
 
-Chaque touche lance une demande, et une vieille demande lente peut finir après une plus récente. Sans précaution, l&#39;image reviendrait à une version antérieure. Cet effet s&#39;en protège.
+Chaque touche lance une demande, et une vieille demande lente peut finir après une plus récente. Sans précaution, l&#39;image reviendrait à une version antérieure.
+
+**Deux touches, et une première réponse lente**
+
+```text
+actors: Vous | Page de l&#39;éditeur | Kroki
+Vous -&gt; Page de l&#39;éditeur: Tapez `a`
+Page de l&#39;éditeur -&gt; Kroki: Demande 1
+Vous -&gt; Page de l&#39;éditeur: Tapez `b`
+Page de l&#39;éditeur -&gt; Page de l&#39;éditeur: Marque la demande 1 comme annulée
+Page de l&#39;éditeur -&gt; Kroki: Demande 2
+Kroki --&gt; Page de l&#39;éditeur: Réponse 2, affichée
+Kroki --&gt; Page de l&#39;éditeur: Réponse 1, en retard, jetée
+```
+
+C&#39;est cet effet qui pose la marque.
 
 [components/DiagramGenerator.tsx](https://github.com/antoinebou12/kroki-playground/blob/8def712a64de0f9badb65f2e1a3bb855aeb25523/components/DiagramGenerator.tsx#L91-L124)
 
@@ -3952,7 +4341,9 @@ void (async () =&gt; {
 - Lignes 11-20 : Une bonne réponse met à jour l&#39;image et le lien ensemble : ils concordent toujours.
 - Lignes 24-33 : Un échec affiche un message et efface l&#39;ancienne image, sauf si une demande plus récente est en cours.
 
-React exécute le nettoyage juste après cet extrait : il met le drapeau à `true` dès que le texte ou le type change.
+React exécute le nettoyage juste après cet extrait : il met le drapeau à `true` dès que le texte ou le type change. La vieille demande atteint quand même Kroki, seule sa réponse est ignorée. Une vraie annulation, ou une courte pause avant de demander, épargnerait aussi le serveur.
+
+Pour voir ce que `encodeDiagramPayload` fait d&#39;un texte, essayez le [fabricant de liens de la page uml-skill](https://antoineboucher.info/CV/blog/fr/projects/notes/uml-skill/#link). Il suit les deux mêmes étapes.
 
 ## Vérifier ce qu&#39;envoie un programme
 
@@ -4030,7 +4421,7 @@ L&#39;historique de l&#39;ensemble 001-1, sorti en 1965, indique 67,50 dollars c
 - Ces dates sont séparées d&#39;environ 1,73 an. Le taux annuel constant qui donne le même résultat vaut 1,60 à la puissance 1 / 1,73, environ 1,31, soit 31 % par an.
 - Le *rendement logarithmique* vaut ln(1,60), environ 0,47. On s&#39;en sert souvent parce que ces rendements s&#39;additionnent : deux étapes de suite, c&#39;est leur somme.
 
-Deux points donnent un taux, pas une tendance. C&#39;est pourquoi le projet garde tous les points qu&#39;il trouve.
+Deux points donnent un taux, pas une tendance. Le choix des points change aussi la réponse. Le même fichier contient d&#39;autres valeurs pour la même période, toujours datées du 1er juin ou du 1er décembre : 266,51 en juin 2016 et 370,14 en juin 2018. Avec elles, la variation est de 39 % et non de 60 %. Les dates régulières ressemblent aux estimations du site, les autres à des ventes. Le projet garde tous les points qu&#39;il trouve, et c&#39;est au lecteur de se demander ce que chacun représente.
 
 ## Ce qui marche aujourd&#39;hui
 
@@ -4118,7 +4509,11 @@ Si la page a un second bloc, le collecteur l&#39;enregistre aussi, avec quatre c
 - Un modèle de **gradient boosting** additionne de nombreux petits arbres de décision. Il colle au passé, mais au-delà de la dernière date un arbre ne peut que répéter une valeur déjà vue.
 - Une simulation **Monte Carlo** tire des pas futurs au hasard selon la moyenne et la dispersion des rendements passés. Ici, cinq trajectoires sur trois jours.
 
-Ce sont des exercices sur le comportement de chaque méthode, pas des prévisions. Un seul ensemble et quelques dizaines de points ne permettent pas davantage. Deux détails à connaître : le carnet renomme les valeurs en `C$` « USD Value » sans les convertir, et il traite des points irrégulièrement espacés comme des pas quotidiens.
+![Graphique du carnet pour l&#39;ensemble 001-1 : une ligne bleue qui revient de 2023 à 1974 et, tout à droite, un pic rouge et gris jusqu&#39;à 5 800](https://antoineboucher.info/CV/blog/projects/notes/legostracker/images/monte-carlo.webp &#34;Résultat enregistré dans le carnet. La ligne bleue remonte le temps : voilà l&#39;indice.&#34;)
+
+Ce graphique cache une erreur qu&#39;un tableau ne montrerait pas. Le fichier donne d&#39;abord les dates irrégulières, puis les régulières : il n&#39;est donc pas en ordre chronologique. La simulation mesure le pas d&#39;une ligne à la suivante, et l&#39;un de ces pas revient de 597,24 en décembre 2023 à 8,31 en décembre 1974. Son rendement logarithmique vaut ln(8,31 / 597,24), environ -4,27, comme si l&#39;ensemble avait perdu 99 % de sa valeur en une nuit. Trier d&#39;abord les lignes par date ramène la dispersion des pas de 0,65 à 0,41. Le carnet les trie bien, deux cellules plus loin.
+
+Ce sont des exercices sur le comportement de chaque méthode, pas des prévisions. Un seul ensemble et 79 points de deux sortes ne permettent pas davantage. Deux détails à connaître : le carnet renomme les valeurs en `C$` « USD Value » sans les convertir, et il traite des points irrégulièrement espacés comme des pas quotidiens.
 
 ## Le lancer
 
@@ -4176,7 +4571,7 @@ Un groupe veut un seul endroit pour déposer des pages intéressantes et voir ce
 
 L&#39;historique montre une construction en juillet 2015, étape par étape : comptes, commentaires, votes, recherche, liste des membres en ligne, puis envoi de fichiers. Le README dit qu&#39;elle s&#39;inspire d&#39;un tutoriel en ligne, avec en plus un aperçu des liens, une page d&#39;administration et davantage d&#39;interaction.
 
-![Le fil de linkshare, avec une carte d&#39;aperçu ouverte sur un lien](https://raw.githubusercontent.com/antoinebou12/linkshare/master/linkshare-feed.png)
+![Le fil de linkshare, avec une carte d&#39;aperçu ouverte sur un lien](https://antoineboucher.info/CV/blog/projects/notes/linkshare/images/feed.webp)
 
 ## Publier et lire un lien
 
@@ -4236,6 +4631,17 @@ class LinksController &lt; ApplicationController
 - Lignes 4 : Tout sauf la lecture exige un compte.
 - Lignes 5 : Compte une vue une seule fois par session de visiteur.
 - Lignes 18-20 : L&#39;idée clé : chercher seulement parmi les liens du membre courant. Le lien d&#39;une autre personne est introuvable, donc la demande est refusée.
+
+Voici la différence avec quatre liens, deux membres et la même demande, « modifier le lien 3 » :
+
+| Qui demande | Ses propres liens | Chercher le numéro 3 parmi eux | Réponse |
+| --- | --- | --- | --- |
+| Alice | 1 et 3 | Trouvé | Le formulaire de modification |
+| Bob | 2 et 4 | Rien | Retour à la liste, avec un refus |
+
+Le code ne compare jamais deux noms : il n&#39;y a donc pas de comparaison à oublier. Sur son propre lien, la page montre les boutons pour modifier et supprimer :
+
+![La page d&#39;un lien vue par son auteur, avec une carte d&#39;aperçu, les boutons modifier et supprimer, les votes et un champ de commentaire](https://antoineboucher.info/CV/blog/projects/notes/linkshare/images/link-page.webp &#34;Un lien d&#39;essai tiré des captures du dépôt. La carte d&#39;aperçu au centre est dessinée par Embedly.&#34;)
 
 L&#39;ordre des lignes 3 et 4 compte. La vérification de propriété passe en premier : un visiteur non connecté qui ouvre une adresse de modification reçoit une page d&#39;erreur au lieu du formulaire de connexion. Le contrôleur des commentaires, lui, ne vérifie aucune propriété : tout membre connecté peut supprimer n&#39;importe quel commentaire.
 
@@ -4302,6 +4708,10 @@ La description de la tâche vient de [pranavAL/LLM2SVG](https://github.com/prana
 | `text_parser.py` | Repère les couleurs, les formes et les matières d&#39;une description |
 | `svg_utils.py` | Construit des formes simples et rend le SVG en PNG avec cairosvg |
 
+Plusieurs modèles ont dessiné la même phrase, ce qui permet de les comparer côte à côte :
+
+![Neuf dessins d&#39;une nuit étoilée sur des sommets enneigés, dans une grille qui porte le nom des modèles : certains ont des montagnes en couches et une lune, d&#39;autres quelques triangles et des points](https://antoineboucher.info/CV/blog/projects/notes/llm2svg/images/one-sentence.webp &#34;Une seule description, une nuit étoilée sur des sommets enneigés, dessinée par neuf des fichiers du dépôt. Les étiquettes sont les noms des fichiers.&#34;)
+
 *Schéma : Les boîtes pleines existent dans le dépôt. Les pointillées, le modèle et la notation, restent à écrire.*
 
 ## Le gardien à l&#39;entrée
@@ -4348,6 +4758,21 @@ for element in tree.iter():
 - Lignes 18-22 : Aucune donnée cachée dans une valeur.
 - Lignes 24-29 : Un lien ne peut viser que l&#39;intérieur du même fichier.
 
+### Essayer le gardien {#try}
+
+Modifiez le dessin et regardez à la fois l&#39;image et le verdict. Choisissez ensuite le deuxième exemple : la même image, refusée pour un mot.
+
+Ce deuxième cas est le plus courant dans le dépôt. J&#39;ai réécrit les mêmes vérifications à part et les ai passées sur les 49 dessins d&#39;exemple que le chargeur trouve : 36 passent et 13 sont refusés.
+
+| Raison | Dessins |
+| --- | --- |
+| Un attribut `style` sur le `&lt;stop&gt;` d&#39;un dégradé | 8 |
+| Un élément absent de la liste (`feDropShadow`, `feDisplacementMap`, `style`) | 3 |
+| Un attribut `version` sur `&lt;svg&gt;` | 1 |
+| Plus de 10 000 octets | 1 |
+
+La plupart sont de bons dessins écrits d&#39;une manière un peu différente. Une petite étape de nettoyage qui réécrit `style=&#34;stop-color:...&#34;` en `stop-color=&#34;...&#34;` en récupérerait huit.
+
 ## Charger un exemple
 
 **Lire un élément d&#39;entraînement**
@@ -4362,11 +4787,11 @@ Validateur --&gt; SVGDataset: Oui, ou une erreur
 SVGDataset --&gt; Votre code: Description et SVG
 ```
 
-Quand un dessin échoue, le jeu de données affiche pourquoi et rend un `&lt;svg&gt;&lt;/svg&gt;` vide. Attention : un exemple vide peut se glisser dans l&#39;entraînement sans qu&#39;on le remarque.
+Quand un dessin échoue, le jeu de données affiche pourquoi et rend un `&lt;svg&gt;&lt;/svg&gt;` vide. Avec les chiffres ci-dessus, environ un exemple sur quatre serait une image vide associée à une vraie description, ce qui apprend à un modèle à ne rien dessiner. Écartez-les avant l&#39;entraînement.
 
 ## Le faire tourner
 
-Il n&#39;y a pas de fichier de dépendances. Le code importe PyTorch, pandas, matplotlib, `defusedxml` et `cairosvg`. Le chemin de données par défaut des classes de chargement désigne l&#39;ordinateur de l&#39;auteur : passez le vôtre.
+Il n&#39;y a pas de fichier de dépendances. Le code importe PyTorch, pandas, matplotlib, `defusedxml` et `cairosvg`. Le chemin de données par défaut des classes de chargement désigne mon propre ordinateur : passez le vôtre.
 
 ```python
 from utils.svg_dataset import SVGDataset
@@ -4379,6 +4804,7 @@ J&#39;ai écrit ceci à partir des signatures des classes, sans le lancer. Tout 
 
 ## Les limites
 
+- Le chargeur cherche les dessins dans un dossier nommé `svg` sous chaque description. Les trois fichiers de `f9edd5` sont dans des dossiers aux autres noms : ils ne sont jamais chargés.
 - Le README montre `from model import Model`, mais il n&#39;y a pas de `model.py`.
 - La note de similarité qu&#39;il décrit, avec un modèle SigLIP, n&#39;est pas programmée.
 - Le test intégré d&#39;un fichier trop gros utilise 6 000 caractères, sous la limite de 10 000 octets : cet exemple n&#39;échoue pas comme annoncé.
@@ -4498,6 +4924,23 @@ def apply_custom_tempos(score, custom_tempos):
 - Lignes 1-5 : Insère un tempo dans une mesure d&#39;un instrument, sauf s&#39;il y en a déjà un.
 - Lignes 7-12 : La page envoie une liste JSON ; une liste brisée arrête le script.
 - Lignes 14-21 : Chaque entrée est une mesure et une vitesse en battements par minute, appliquée à toutes les parties.
+
+## Ce que le lecteur comprend d&#39;une vraie ligne
+
+L&#39;équipe a dessiné dix petites partitions pour mettre le lecteur à l&#39;épreuve. Voici la première ligne de la cinquième, qui porte sur la vitesse.
+
+![Quatre mesures de musique sur deux portées, marquées dans l&#39;ordre : croche pointée égale 200, croche pointée égale noire, Swing, Allegretto](https://antoineboucher.info/CV/blog/projects/notes/maestro/images/test-score.webp &#34;La première ligne de la partition d&#39;essai 05 de l&#39;équipe.&#34;)
+
+Le dépôt garde aussi ce qu&#39;Audiveris y a lu. Le script cherche ensuite une vitesse dans ce texte : un nombre après un signe égal, ou un mot italien qu&#39;il connaît.
+
+| Imprimé | Ce qu&#39;Audiveris a noté | Vitesse retenue par le script |
+| --- | --- | --- |
+| Croche pointée = 200 | `= 200` | 200 |
+| Croche pointée = noire | `= J` | Aucune, `J` n&#39;est pas un nombre |
+| Swing | `Swing` | Aucune, ce n&#39;est pas une vitesse |
+| Allegretto | `Allegretto` | 120, tiré de sa table |
+
+La première rangée cache une erreur facile à manquer. La petite note devant le signe égal est perdue. Le script compte donc 200 noires par minute, alors que la partition demande 200 croches pointées, soit 150 noires. Cette mesure jouerait un tiers trop vite, et aucun message d&#39;erreur ne le dirait. Ce tableau vient de la lecture du fichier et du script, pas d&#39;une exécution.
 
 ## Où en est le fork {#limits}
 
@@ -4648,6 +5091,22 @@ return self._submit(
 - Lignes 21-22 : Seuls les ordres à cours limité et stop portent un prix. Un ordre au marché ne doit pas en envoyer.
 - Lignes 24-27 : Envoie l&#39;ordre terminé à l&#39;adresse d&#39;échange et renvoie l&#39;état reçu.
 
+## Ce qui revient
+
+Une page faite pour des humains rend du texte fait pour des humains, et la bibliothèque le transmet presque tel quel. `get_price(&#34;AAPL&#34;)` renvoie la phrase `AAPL : $137.00`, et non le nombre 137. Les deux carnets de stratégie du dépôt ont besoin d&#39;une expression régulière pour en ressortir le nombre.
+
+Une ligne du portefeuille ressemble à ceci, avec l&#39;exemple écrit dans le code :
+
+| Clé | Valeur |
+| --- | --- |
+| `ticker`, `quantity` | `AAPL`, `200 Shares` |
+| `price`, `price_gain` | `$160.25`, `1.32` |
+| `value` | `$32,050.00` |
+
+Le calcul se vérifie à la main : 200 × 160,25 = 32 050. Un script doit d&#39;abord enlever le mot, le signe de dollar et la virgule. Un client destiné aux scripts leur rend un meilleur service en renvoyant un nombre.
+
+Deux erreurs se rencontrent vite. La liste `portfolio_allocation` revient toujours vide, parce que le code efface la variable juste avant de la lire. Et les carnets appellent `short_sell` et `cover_short`, alors que la bibliothèque les nomme `short` et `cover`.
+
 ## Installer et lancer
 
 Il faut Python et `pip`. Lire un cours ne demande aucun compte.
@@ -4717,7 +5176,9 @@ Avec des valeurs inventées, une moyenne de 0,0010 et une volatilité de 0,02, l
 
 Une subtilité : la moyenne des rendements logarithmiques contient déjà la correction − σ² / 2, et la soustraire encore la compte deux fois. Avec ces valeurs, la trajectoire du milieu finit environ 7 % plus bas après 364 jours.
 
-L’article associé, [Predicting Stock Prices with Monte Carlo Simulations](https://antoineboucher.info/CV/blog/fr/posts/predicting-stock-prices-monte-carlo/) (en anglais), déroule la simulation pas à pas. Malgré le nom du dépôt, le code ne contient aucun échantillonneur de Monte-Carlo par chaînes de Markov, comme Metropolis-Hastings. Il contient une simulation de Monte-Carlo et, à part, une chaîne de Markov.
+Amenez la volatilité au minimum, puis remontez-la. L’éventail s’ouvre et, avec la formule du carnet, la trajectoire du milieu descend un peu elle aussi. Décochez la case : elle ne bouge plus.
+
+L’article associé, [Simuler Apple et Microsoft avec Monte Carlo, puis vérifier](https://antoineboucher.info/CV/blog/fr/posts/predicting-stock-prices-monte-carlo/), déroule la simulation pas à pas. Malgré le nom du dépôt, le code ne contient aucun échantillonneur de Monte-Carlo par chaînes de Markov, comme Metropolis-Hastings. Il contient une simulation de Monte-Carlo et, à part, une chaîne de Markov.
 
 ## Chaîne de Markov : demain ne dépend que d’aujourd’hui
 
@@ -4802,9 +5263,25 @@ Comme 0 n’est aucune des tranches de prix, attendez-vous à ce que `init` s’
 
 La référence, `BuyAndHoldStrategy`, achète une fois et attend. Toute règle doit être lue en la comparant à elle.
 
-## Autres essais dans les carnets
+## Trois versions, trois réponses
 
-`mcmc.ipynb` ajoute des variantes avec une volatilité glissante et de rares chocs importants, et se termine par une droite ajustée au prix en fonction du temps. Il affiche une « précision du modèle » qui compare le prix simulé moyen à un vrai prix choisi par sa position dans le tableau, et non à la même date : ce n’est pas une précision. `proto.ipynb` est le premier essai sur des prix aléatoires, et `output/MCMCStrategy.html` est un graphique enregistré.
+`mcmc.ipynb` garde ses résultats affichés. Il lance la simulation trois fois sur les mêmes prix, jusqu’à la fin de 2022, et demande à chaque version le cours du 29 décembre 2023. La vraie clôture de ce jour-là était de 192,53 $.
+
+| Version | Moyenne | Ce que fait le code |
+| --- | ---: | --- |
+| Simple | 206,63 $ | Une dérive et une volatilité, mesurées sur toute la période |
+| « Roulette dynamique » | 136,65 $ | Dès le jour 20, les tire d’une fenêtre de 20 jours qui recule dans le passé |
+| « Améliorée » | 223,28 $ | Repart chaque jour d’un ancien prix, puis ajoute le dernier prix connu |
+
+Les noms promettent plus que le code ne contient. La roulette, un rare choc important, n’est qu’un commentaire, et ses deux réglages ne servent jamais. La troisième version est la plus instructive, parce que son graphique a l’air si convaincant.
+
+![Cours d’Apple de 2019 au début de 2024. La moyenne simulée, en vert, saute à 260 au début de 2023, retombe vers 170, puis monte, plonge et remonte comme la courbe bleue de 2019 et 2020](https://antoineboucher.info/CV/blog/projects/notes/markokchainmontecarlo/images/version-3-replay.webp &#34;La troisième version, telle qu’enregistrée dans le carnet. La ligne verte copie la bleue de 2019 et 2020, décalée vers le haut du dernier prix.&#34;)
+
+Regardez le creux vert vers la fin : c’est la chute du début de 2020, rejouée. Le code écrit `current_price = data[t]` : un jour simulé part donc d’un prix de 2019 ou de 2020, et non du jour simulé précédent. La mince bande grise représente un jour de hasard, pas une année. Un graphique qui épouse la forme de la réalité peut être la réalité copiée par accident.
+
+Après chaque exécution, le carnet affiche une « précision du modèle », ici 92,68 %, 70,98 % et 84,03 %. C’est 100 moins l’erreur de la moyenne pour ce seul jour : elle ne dit rien des autres jours ni de la largeur de l’éventail.
+
+Le carnet se termine par une droite ajustée au prix en fonction du temps. `proto.ipynb` est le premier essai sur des prix aléatoires, et `output/MCMCStrategy.html` est un graphique enregistré.
 
 Un backtest décrit un seul passé. Ces modèles ignorent les nouvelles, les frais au-delà du taux fixe et le glissement des prix, et aucune graine n’est fixée dans les carnets principaux : deux exécutions diffèrent.
 
@@ -4909,6 +5386,27 @@ radarr:
 
 Comme `/movies` et `/downloads` sont deux montages distincts, Linux ne peut pas créer de lien physique de l&#39;un à l&#39;autre : classer un film veut dire le copier. Monter un seul dossier parent commun évite cela.
 
+### À changer vous-même : un montage au lieu de deux
+
+Un lien physique est un deuxième nom pour le même fichier. Grâce à lui, un film de 20 Go reste dans le dossier de téléchargement et apparaît dans la bibliothèque, et le disque n&#39;en contient toujours que 20 Go. Avec une copie, il en contient 40.
+
+Dans Radarr comme dans le programme de téléchargement, remplacez les montages séparés par le parent :
+
+```yaml
+    volumes:
+        - &#39;${ROOT}/config/radarr:/config&#39;
+        - &#39;${ROOT}:/data&#39;
+```
+
+Corrigez ensuite les dossiers dans les réglages de chaque programme, puisque les anciens noms n&#39;existent plus :
+
+| Programme | Dossier | Avant | Après |
+| --- | --- | --- | --- |
+| Deluge | Téléchargements terminés | `/downloads` | `/data/downloads` |
+| Radarr | Bibliothèque | `/movies` | `/data/complete/movies` |
+
+Les deux doivent donner le même nom au même dossier, parce que Deluge dit à Radarr où se trouve un fichier et que Radarr le croit sur parole. En contrepartie, chaque programme voit maintenant tout ce qui est sous `ROOT`, y compris les réglages des autres services. Je n&#39;ai pas testé ce changement sur ce projet. Essayez-le d&#39;abord avec un petit fichier.
+
 ## Surveiller la machine
 
 La plupart des services n&#39;ont besoin que de leurs dossiers. Un outil de surveillance doit regarder l&#39;hôte lui-même.
@@ -5009,6 +5507,18 @@ Le dépôt garde aussi un ancien programme par lots, `main.py`, pour des dossier
 
 Un *champ scalaire* est un nombre gardé pour chaque point d&#39;une surface, comme une température ou une quantité de dommage. Pensez à une carte météo peinte sur l&#39;objet. L&#39;outil peut l&#39;afficher en couleurs (`--look heatmap`) ou s&#39;en servir pour passer d&#39;un matériau à un autre (`--look material`), par exemple d&#39;un métal propre à un métal rayé. Un rendu simple n&#39;a besoin d&#39;aucun champ.
 
+## Un enregistrement en trois lignes
+
+La scène d&#39;essai montre à quel point un enregistrement a peu de choses à dire. Un programme écrit une seule fois la forme du cube et son matériau bleu, puis une ligne par image : le temps, la position du cube et sa rotation. Voici trois de ces valeurs, calculées avec la formule de `cube_throw.py`.
+
+| Temps | De côté | Hauteur | Rotation |
+| --- | --- | --- | --- |
+| 0 s | -1,2 m | 0,55 m | 0° |
+| 0,3 s | 0 m | 0,99 m | 69° |
+| 0,6 s | 1,2 m | 0,55 m | 138° |
+
+C&#39;est une balle lancée à un ami : régulière de côté, montante puis descendante en hauteur. La commande donnée plus bas écrit 24 lignes comme celles-là. On n&#39;y trouve ni lumière, ni caméra, ni qualité d&#39;image, et c&#39;est voulu. Ces choix appartiennent au rendu : on peut les changer aussi souvent qu&#39;on veut.
+
 ## D&#39;un dossier à une vidéo
 
 **Rendre un enregistrement**
@@ -5079,6 +5589,8 @@ class Source(Protocol):
 ## Ne refaire que ce qui a changé
 
 Une texture de surface peut compter des millions de pixels, et d&#39;une image à l&#39;autre seules quelques rayures apparaissent. Le code découpe le champ en tuiles de 128 pixels et reconstruit celles qui ont changé.
+
+Prenons une texture de 4096 sur 4096 pixels. Elle compte presque 17 millions de pixels, en 1 024 tuiles. Si une nouvelle rayure en traverse cinq, le programme reconstruit ces cinq-là, avec une marge autour de chacune, et laisse les 1 019 autres comme elles étaient.
 
 [packages/mitsuba_video/src/mitsuba_video/pipeline.py](https://github.com/ETSim/MistubaVideo/blob/bffb103b43426f680c2ba71170939723a233fe87/packages/mitsuba_video/src/mitsuba_video/pipeline.py#L284-L298)
 
@@ -5253,6 +5765,17 @@ df[&#39;closest_tp&#39;] = df[lead_tp].min(axis=1)
 - Lignes 14-18 : Un signal de sortie opposé ferme la transaction à l&#39;ouverture de la bougie suivante.
 - Lignes 24-25 : L&#39;heure la plus ancienne de toutes les colonnes l&#39;emporte.
 
+Voici ce décalage sur deux achats inventés. Les bougies qui suivent *t* ont pour plus bas 98, 96, 94 et 97.
+
+| Signal à | Stop | `sl_lead_1` | `sl_lead_2` | `sl_lead_3` | `closest_sl` |
+| --- | ---: | --- | --- | --- | --- |
+| t | 95 | 98 : vide | 96 : vide | 94 : **t &#43; 3** | t &#43; 3 |
+| t &#43; 1 | 97 | 96 : **t &#43; 2** | 94 : t &#43; 3 | 97 : t &#43; 4 | t &#43; 2 |
+
+Chaque colonne regarde une bougie plus loin. Dans la seconde ligne, les trois trouvent un contact, et la plus petite heure, le premier contact, est celle qui a eu lieu. Personne n&#39;a eu à demander « cette transaction est-elle encore ouverte ? ».
+
+Le prix à payer est la mémoire. Avec des bougies d&#39;une heure et des transactions gardées jusqu&#39;à trois jours, la boucle fait 71 passages et ajoute 142 colonnes au tableau, 213 avec les signaux de sortie, avant de toutes les retirer.
+
 ## Une transaction détaillée
 
 Prenons un cas inventé. La règle dit « acheter », avec un objectif 5 % plus haut et un stop 5 % plus bas. La bougie suivante ouvre à 100 : l&#39;objectif vaut 105 et le stop 95 (la bougie du signal avait aussi clos à 100).
@@ -5350,6 +5873,26 @@ Application Flask --&gt; Page de profil: Une carte SVG, en cache une seconde
 
 Le **SVG** est une image écrite en texte : formes, lettres et CSS. Voilà pourquoi un serveur peut en fabriquer une avec un gabarit, et pourquoi les barres bougent sans vidéo. Chaque barre est un rectangle dont l&#39;animation commence à un moment légèrement différent : la rangée semble vivante. Les couleurs viennent de la pochette.
 
+## Dans une vraie réponse {#inside}
+
+J&#39;ai demandé une carte à ma propre copie le 24 décembre 2026 et j&#39;ai lu ce qu&#39;elle a renvoyé.
+
+![Une large carte sombre : une pochette carrée à gauche, un titre et un artiste à droite, et une rangée de barres colorées dessous](https://antoineboucher.info/CV/blog/projects/notes/novatorem/images/card.webp &#34;La carte envoyée par mon serveur, avec un titre, un artiste et une pochette inventés à la place des vrais.&#34;)
+
+Les barres sont 80 petites formes, et chacune a sa propre ligne de CSS. Voici les trois premières :
+
+```css
+.bar:nth-child(1) { animation-duration: 559ms, 45000ms; animation-delay: -3ms, -0ms; }
+.bar:nth-child(2) { animation-duration: 548ms, 45000ms; animation-delay: -6ms, -562ms; }
+.bar:nth-child(3) { animation-duration: 558ms, 45000ms; animation-delay: -9ms, -1125ms; }
+```
+
+La première paire de nombres règle le rebond. Le serveur en fait varier la durée au hasard, de 10 % au plus, et les voisines finissent par se décaler. La deuxième paire est une lente promenade dans les quatre couleurs de la pochette, longue de 45 secondes, que chaque barre commence un peu plus loin. Un délai négatif veut dire « comme si c&#39;était déjà commencé » : rien n&#39;attend quand l&#39;image apparaît.
+
+Le code suivrait le tempo de la chanson si Spotify le lui donnait. Dans cette réponse, le battement était de 500 millisecondes et l&#39;énergie de 0,6, exactement les valeurs que le code prend quand il n&#39;en a pas.
+
+La réponse complète fait 155 273 caractères, dont 76 % pour la pochette, écrite deux fois dans l&#39;image : une fois nette, une fois pour un arrière-plan flou que cette version de la carte cache. La pochette doit voyager à l&#39;intérieur, parce qu&#39;un navigateur ne laisse pas un SVG utilisé comme image aller chercher d&#39;autres fichiers.
+
 Un **jeton de renouvellement** est une clé durable qui permet au serveur d&#39;obtenir un accès court sans que vous vous reconnectiez. Selon les notes du dépôt, Spotify y met maintenant fin après six mois.
 
 ## Comment c&#39;est construit
@@ -5444,6 +5987,8 @@ nxsand est ce jouet pour une Switch qui exécute du homebrew, avec une version p
 
 ![Bannière NXSAND : le titre en sable, en eau et en lave](https://antoineboucher.info/CV/blog/projects/notes/nxsand/images/banner.webp &#34;La bannière du projet.&#34;)
 
+![La version pour ordinateur : des bandes de glace, de bois, de verre et de plante au-dessus d&#39;une dune de sable couverte de lave](https://antoineboucher.info/CV/blog/projects/notes/nxsand/images/world.webp &#34;Une image tirée de la vidéo de présentation du projet. La fine ligne pâle entre la lave et le sable est du verre, né là où les deux se touchent.&#34;)
+
 ## Pourquoi la puce graphique fait le travail
 
 Une grille de quelques centaines de cellules de côté contient des dizaines de milliers de grains, mis à jour plusieurs fois par seconde. Un processeur les visiterait un après l&#39;autre. Une puce graphique est faite pour exécuter le même petit programme sur beaucoup de pixels à la fois. Le monde vit donc dans une texture, un entier par cellule, et les règles sont un nuanceur écrit en GLSL pour OpenGL ES 3.0.
@@ -5500,6 +6045,8 @@ uint simulateBlockCell(ivec2 c) {
 
 Avec des blocs fixes, un grain resterait prisonnier de son carré. Chaque pas fait donc quatre passes, et les frontières des blocs se décalent à chaque fois : (0,0), (1,0), (0,1), puis (1,1). Un grain au bord d&#39;un bloc se retrouve au milieu d&#39;un autre à la passe suivante.
 
+En voici une petite version pour jouer. Versez d&#39;abord de la lave dans l&#39;eau. Décochez ensuite la case sur les bords des carrés, et voyez à quoi servait le décalage.
+
 ## Une règle simple pour la chute
 
 Les règles de mouvement sont courtes. Celle-ci fait couler un matériau lourd sous un plus léger, et monter les gaz chauds dans le vide.
@@ -5530,7 +6077,18 @@ void verticalSwap(inout uint bottom, inout uint top, ivec2 bottomPos, uint salt)
 - Lignes 2-9 : Si la cellule du haut peut bouger et qu&#39;elle est plus dense, on échange les deux, avec une probabilité propre au matériau. C&#39;est pourquoi certaines choses tombent plus lentement.
 - Lignes 10-17 : Le feu, la fumée, la vapeur et les braises vont dans l&#39;autre sens, vers des cases vides seulement.
 
-Comme les règles sont des échanges, un déplacement ne crée ni ne détruit de grain. Seules les réactions changent sa nature.
+Comme les règles sont des échanges, un déplacement ne crée ni ne détruit de grain. Seules les réactions changent sa nature. En voici quelques-unes, tirées du fichier `docs/PHYSICS.md` du projet, qui les donne toutes :
+
+| Ce grain | Touche | Et devient |
+| --- | --- | --- |
+| Eau | Lave | Pierre, ou fumée 12 % du temps |
+| Lave | Eau ou glace | Fumée |
+| Lave | Sable | Verre |
+| Sel | Eau | Rien : il se dissout, peu à peu |
+| Bois | Fumée, sans feu | Charbon, lentement |
+| Fumée | Glace | Eau |
+
+Personne n&#39;a écrit de règle disant « une croûte se forme sur le sable chaud ». Elle apparaît parce que le verre ne bouge pas et sépare le reste de la lave du reste du sable.
 
 ## Un geste du pouce, à l&#39;écran
 
@@ -5548,6 +6106,8 @@ Boucle du jeu -&gt; Écran: Colore chaque cellule avec une palette
 ```
 
 La grille existe en deux exemplaires. Chaque passe lit l&#39;un et écrit l&#39;autre, puis on les échange. C&#39;est le principe du ping-pong : aucun pixel ne lit un monde à moitié mis à jour.
+
+![Un menu rond ouvert par-dessus le jeu, avec un point de couleur par matière et le nom de celle qui est choisie au centre](https://antoineboucher.info/CV/blog/projects/notes/nxsand/images/ring.webp &#34;Le menu des matières, tiré de la même vidéo. Il s&#39;ouvre avec X sur la console, ou H sur un ordinateur. La vidéo montre 16 matières, et la version actuelle en a 19.&#34;)
 
 *Schéma : Le joueur modifie la grille d&#39;un côté, le rendu ne fait que la lire de l&#39;autre.*
 
@@ -5618,7 +6178,7 @@ Les taper à la main lasse vite. Ce projet de 2017 les enveloppe dans une petite
 ```text
 actors: Vous | Fenêtre | Port série | Tourelle
 Fenêtre -&gt; Port série: Ouvre COM3, envoie la préparation
-Port série -&gt; Tourelle: Réinitialisation, vitesses, limites, origine
+Port série -&gt; Tourelle: Vitesses, retour au centre, limites
 Vous -&gt; Fenêtre: Flèche droite
 Fenêtre -&gt; Fenêtre: Ajoute 5 à la cible horizontale
 Fenêtre -&gt; Port série: `pp5`
@@ -5626,6 +6186,19 @@ Port série -&gt; Tourelle: Tourne à la position 5
 ```
 
 Le programme retient la position demandée. Il ne relit pas où la tourelle se trouve réellement.
+
+## « 100 », c&#39;est loin ?
+
+La tourelle compte en pas de moteur, pas en degrés. Ce modèle tourne d&#39;environ 0,051 degré par pas, ce qui permet de traduire en angles les nombres du code :
+
+| Envoyé par le programme | En degrés, environ |
+| --- | --- |
+| Une pression de flèche, 5 pas | 0,26 |
+| `pp100` | 5 |
+| `pxu1500` et `pnu-1000`, les limites horizontales | 77 d&#39;un côté, 51 de l&#39;autre |
+| `txu585` et `tnu-850`, les limites verticales | 30 d&#39;un côté, 44 de l&#39;autre |
+
+On comprend mieux les deux façons de la conduire. Les flèches servent à viser finement : tourner de 45 degrés avec elles demande environ 175 pressions. Pour un plus grand mouvement, on tape la position.
 
 ## Les flèches du clavier
 
@@ -5704,7 +6277,7 @@ Ce sont les commandes du README. Je ne les ai pas exécutées, et le télécharg
 
 ## Avant de brancher des moteurs
 
-- La fenêtre fait bouger le matériel dès son lancement : elle réinitialise la tourelle et la ramène à l&#39;origine avant tout clic. Dégagez l&#39;espace.
+- La fenêtre fait bouger le matériel dès son lancement : elle envoie la tourelle à la position 0 sur les deux axes avant tout clic. (Le `rd` qu&#39;elle envoie aussi n&#39;est pas une réinitialisation. Dans la liste de commandes du fabricant, il désactive celle qui se fait à la mise sous tension.) Dégagez l&#39;espace.
 - Des limites logicielles sont envoyées au départ, mais les deux programmes ne s&#39;entendent pas : vertical de -850 à 585 dans la fenêtre, de -900 à 900 dans l&#39;invite, avec des noms de commande un peu différents.
 - L&#39;exemple du README nomme les limites horizontales à l&#39;inverse du code. Consultez le manuel de la tourelle avant de taper des limites.
 - Il n&#39;y a pas de bouton d&#39;arrêt. Gardez l&#39;interrupteur à portée de main.
@@ -5747,6 +6320,34 @@ Le panneau **PolyFem** se trouve dans l&#39;onglet Physique de l&#39;éditeur de
 | Exécution | Docker, ou un programme PolyFEM déjà installé |
 
 Un tétraèdre est une pyramide à quatre faces triangulaires. Un maillage de surface n&#39;est que la peau d&#39;un objet, et l&#39;élasticité a besoin de l&#39;intérieur : c&#39;est le travail de TetWild. Pour le contact, PolyFEM s&#39;appuie sur la méthode IPC, décrite sur la [page d&#39;ipc-toolkit](https://antoineboucher.info/CV/blog/fr/projects/notes/ipc-toolkit/).
+
+## Le fichier qu&#39;elle écrit pour vous
+
+Supposons qu&#39;on lâche un cube de caoutchouc sur un plancher d&#39;acier. Avec les réglages par défaut, la partie intéressante du JSON ressemble à ceci. Je l&#39;ai raccourcie et j&#39;ai arrondi les nombres, en suivant le code.
+
+```json
+{
+  &#34;contact&#34;: { &#34;enabled&#34;: true, &#34;dhat&#34;: 0.001, &#34;friction_coefficient&#34;: 0.0, &#34;epsv&#34;: 0.001 },
+  &#34;time&#34;: { &#34;integrator&#34;: &#34;ImplicitEuler&#34;, &#34;tend&#34;: 5.0, &#34;dt&#34;: 0.025 },
+  &#34;boundary_conditions&#34;: { &#34;rhs&#34;: [0.0, 9.81, 0.0] },
+  &#34;materials&#34;: [
+    { &#34;id&#34;: 1, &#34;type&#34;: &#34;NeoHookean&#34;, &#34;E&#34;: 10000000.0, &#34;nu&#34;: 0.47, &#34;rho&#34;: 1200.0 },
+    { &#34;id&#34;: 2, &#34;type&#34;: &#34;NeoHookean&#34;, &#34;E&#34;: 200000000000.0, &#34;nu&#34;: 0.3, &#34;rho&#34;: 8000.0 }
+  ],
+  &#34;geometry&#34;: [
+    { &#34;mesh&#34;: &#34;Cube.msh&#34;, &#34;volume_selection&#34;: 1, &#34;is_obstacle&#34;: false },
+    { &#34;mesh&#34;: &#34;Floor.msh&#34;, &#34;volume_selection&#34;: 2, &#34;is_obstacle&#34;: true }
+  ]
+}
+```
+
+La dernière liste relie le tout : `volume_selection` donne à chaque forme son matériau, et le plancher est un obstacle, donc il ne bouge pas. Cinq secondes par pas de 0,025 font 200 pas, et 200 formes avec leurs clés sur la ligne de temps.
+
+Trois valeurs par défaut méritent un coup d&#39;œil avant de lancer :
+
+- **La rigidité.** La liste s&#39;ouvre sur Steel (acier), mais les nombres en dessous commencent à E = 210 000 et une masse volumique de 1000. Les vraies valeurs de l&#39;acier (200 milliards et 8000) arrivent quand on choisit une entrée dans la liste. En pascals, la valeur de départ est environ cinquante fois plus molle que le caoutchouc ci-dessus.
+- **La gravité.** Le 9,81 est sur l&#39;axe Y, alors que le haut est Z dans Blender. Vérifiez que les objets tombent du bon côté.
+- **Le frottement.** Il part de zéro : tout glisse comme sur de la glace.
 
 ## Un calcul, du début à la fin
 
@@ -5878,6 +6479,8 @@ On compresse ensuite le dossier `polyfem` et on l&#39;installe par **Edit &gt; P
 
 - Le README signale comme problèmes connus des plantages avec une géométrie complexe et des cas limites à l&#39;export.
 - FBX et glTF apparaissent dans le menu d&#39;export, mais l&#39;opérateur les refuse.
+- L&#39;export OBJ transmet à Blender une option qui appartient à l&#39;export STL (`ascii_format`) : je m&#39;attends à ce qu&#39;il échoue. Le STL est le choix le plus sûr.
+- La création du JSON exporte chaque objet deux fois, une fois à côté du fichier et une fois dans `exported_meshes`. TetWild tourne donc deux fois aussi, ce qui se sent sur un gros maillage.
 - Le conteneur Docker a un nom fixe : deux simulations ne peuvent pas tourner en même temps.
 - Le README décrit un panneau dans la barre latérale de la vue 3D ; le code le place dans l&#39;onglet Physique.
 - Le fichier `LICENSE` et le manifeste disent MIT, alors que le README mentionne encore GPL-3.0.
@@ -5910,6 +6513,10 @@ RawAnalyser, commencé en 2017, lit cette grille brute et pose les questions de 
 ## Comment le capteur voit la couleur
 
 Chaque pixel est sous un minuscule filtre rouge, vert ou bleu, disposés en carrés de quatre qui se répètent, la mosaïque de Bayer. Il y a deux verts pour un rouge et un bleu, parce que l&#39;œil est surtout sensible au vert. La première tâche est donc de trier les nombres par couleur.
+
+![Trois vues du même endroit : un damier de pixels gris, les mêmes pixels teintés de rouge, de vert et de bleu, puis les couleurs de la mire](https://antoineboucher.info/CV/blog/projects/notes/rawanalyser/images/bayer-to-colour.webp &#34;48 pixels sur 36 d&#39;une mire de couleurs du dépôt, là où quatre carrés se rejoignent. À gauche, ce que le capteur enregistre. Au centre, le filtre posé sur chaque pixel. À droite, une couleur tirée de chaque groupe de quatre.&#34;)
+
+À gauche, le carré rose du haut ressemble à une nappe à carreaux : ses pixels rouges sont clairs et ses bleus, foncés. Ce motif, c&#39;est la couleur.
 
 [RawAnalyser.py](https://github.com/antoinebou12/RawAnalyser/blob/ff745802fe293ebba44bf54389509dbb95d0fe5f/RawAnalyser.py#L127-L145)
 
@@ -5992,6 +6599,22 @@ else:
 - Lignes 17 : L&#39;alerte en rouge à l&#39;écran.
 
 Cette ligne mérite d&#39;être corrigée avant de croire un « pas d&#39;écrêtage des blancs ». Les maximums affichés pour le bleu et le vert disent quand même la vérité.
+
+### Le bogue, sur une vraie capture
+
+Le dépôt contient une image qui tombe en plein dans ce trou. Voici les mêmes seuils appliqués à trois de ses captures, sur l&#39;image entière, avec un script à part :
+
+| Capture | Bleu | Vert | Rouge | Le test répond |
+| --- | --- | --- | --- | --- |
+| `grid_15` | 1023 (12 %) | 1023 (37 %) | 978 | Pas d&#39;écrêtage |
+| `test_0100` | 584 | 1023 (0,1 %) | 799 | Pas d&#39;écrêtage |
+| `test_58` | 1009 | 1023 (3 %) | 1023 (0,04 %) | Alerte |
+
+Chaque nombre est la valeur la plus claire de cette couleur. Entre parenthèses, la part de ses pixels bloqués au plafond.
+
+![Une grille photographiée au centre brûlé, à côté de la même image où la zone saturée forme un grand disque orange](https://antoineboucher.info/CV/blog/projects/notes/rawanalyser/images/clipped-green.webp &#34;grid_15.raw. À gauche, l&#39;image. À droite, en orange, chaque groupe de quatre pixels où le vert ou le bleu atteint 1023. Le programme ne dit rien.&#34;)
+
+Le test des noirs a le défaut inverse : un seul pixel au niveau 1 suffit à le déclencher. Dans `grid_15.raw`, il y en a 7 sur environ deux millions. Les pixels exactement à 0 sont ignorés, parce que le script se sert aussi du 0 pour dire « hors de la zone choisie ».
 
 ## Les autres outils
 
@@ -6165,6 +6788,14 @@ FS.mount(BFS, { root: &#34;/home&#34; }, &#34;/home&#34;);
 
 Un navigateur ne peut pas lister un dossier web. C&#39;est pourquoi `entrypoint.sh` lance un petit indexeur à chaque démarrage : il écrit la table des matières que le lecteur consulte.
 
+Cette table est un seul fichier JSON. Un dossier est une paire d&#39;accolades, un fichier est le mot `null`. Pour un dossier inventé qui contiendrait un jeu à vous, on lirait :
+
+```json
+{ &#34;cores&#34;: { &#34;mon-propre-jeu.gb&#34;: null } }
+```
+
+Voilà qui explique la panne la plus déroutante. Un fichier ajouté à un conteneur en marche est bien là, et nginx le servirait, mais le lecteur ne le montre pas, parce qu&#39;il n&#39;est pas dans la table. Redémarrer le conteneur relance l&#39;indexeur. Une construction qui s&#39;arrête sur « Failed to download archive », c&#39;est autre chose : libretro n&#39;a pas de fichier à la date d&#39;hier.
+
 ## Le lancer
 
 Il faut Docker. D&#39;abord, modifiez le `Dockerfile` : retirez la ligne qui lance `InternetArchive.py` et les lignes qui lancent `sort_mkdir.sh` sur les dossiers qu&#39;il aurait créés. Ensuite :
@@ -6252,6 +6883,21 @@ Agent --&gt; Vous: Constats avec fichier et ligne
 ```
 
 La première réponse ne contient aucun correctif. L&#39;attention d&#39;un modèle est limitée : il demande une section à la fois, comme on sort un seul dossier d&#39;une boîte.
+
+## Ce que les noms suffisent à dire {#grouping}
+
+Avant l&#39;aide d&#39;un modèle, le serveur fait un premier regroupement avec les mots des chemins. Il écarte ceux qui ne disent rien du sujet (`api`, `web`, `routes`, `test`), coupe `SaveButton` en *save* et *button*, enlève un *s* final, puis range chaque chemin sous son mot le plus fréquent. Sur les 13 fichiers de l&#39;exemple inclus, en suivant ce code à la main, on obtient :
+
+| Groupe | Fichiers |
+| --- | --- |
+| collection | 7, de la page `web/pages/Collections.tsx` à la table de `014_collections.sql` |
+| save | 3, le nouveau bouton, l&#39;ancien et leur test |
+| bookmark | 2, la route d&#39;API et son service |
+| supporting | 1, `api/app.py`, qui n&#39;a aucun mot utile |
+
+Une page se retrouve déjà à côté de sa table. Mais les noms ne disent pas que le bouton appelle la route des signets, ni que `api/app.py` contient deux modifications sans rapport. Une personne ou un modèle peut le voir. Dans le plan fait à la main pour l&#39;exemple, ce fichier est partagé entre deux sections :
+
+![Diff côte à côte de api/app.py dans le visualiseur. Une note dit que cette section révise 1 bloc sur 2 et que le reste est révisé dans Retire the local save button](https://antoineboucher.info/CV/blog/projects/notes/reviewhelper/images/hunk-split.webp &#34;Un fichier, deux raisons de changer. Chaque bloc de lignes, ou « hunk », appartient à une section.&#34;)
 
 ## Comment c&#39;est construit
 
@@ -6403,7 +7049,7 @@ Senior divisé par débutant donne 143,8 / 112,05, environ 1,28 : un milieu seni
 | `src/wages_in_time.py` | Réunit les fichiers de salaires 2012 à 2022 du Guichet-Emplois | Écrit pour une ancienne version de Polars |
 | `src/stackoverflow_scraper.py` | Lit le tableau des salaires du sondage Stack Overflow 2022 | Petit et à part |
 | Carnets de `sandbox/` | Classent les postes, filtrent l&#39;ingénierie et le Québec, comparent les régions | Sorties enregistrées |
-| `api/app.py` | Sert les données 2023 et 2024 en JSON | Deux routes |
+| `api/app.py` | Doit servir les données 2023 et 2024 en JSON | Deux routes qui répondent par une erreur (plus bas) |
 | Modèle de prédiction | Le but du README | Pas écrit |
 
 ## D&#39;une page PDF à un tableau
@@ -6430,7 +7076,7 @@ Il n&#39;y a pas de programme central. Chaque script lit des fichiers de `data/`
 
 ## Découper une ligne de texte
 
-Le texte d&#39;un PDF n&#39;a pas de cellules. Une rangée arrive comme une seule chaîne, par exemple `administrative assistant43.6 - 56.449.9 - 61.355.2 - 66.7`. Ce code la redécoupe en un poste et trois fourchettes.
+Le texte d&#39;un PDF n&#39;a pas de cellules. Une rangée arrive comme une seule chaîne, par exemple `administrative assistant 43.6 - 56.4 49.9 - 61.3 55.2 - 66.7`. Ce code la redécoupe en un poste et trois fourchettes.
 
 [src/pdf_salary_scraper_2023_1.py](https://github.com/AlgoETS/Salary/blob/40b10f4d6a2a6670400b960c2476d9b7e494eaa1/src/pdf_salary_scraper_2023_1.py#L54-L81)
 
@@ -6474,7 +7120,16 @@ data[&#39;region&#39;].append(current_region)
 - Lignes 20-21 : Les lignes à quatre fourchettes sont sautées.
 - Lignes 23-28 : Ajoute la rangée. Avec moins de trois fourchettes, les valeurs de la ligne précédente resservent.
 
-La ligne 17 a des conséquences. Pour l&#39;architecte infonuagique de Montréal, la fourchette débutant devient 99,1 à 143,1. Son milieu vaut 121,1 au lieu de 112,05 : toute analyse du salaire débutant tirée de ce fichier lit trop haut.
+La ligne 17 a des conséquences. Pour l&#39;architecte infonuagique de Montréal, la fourchette débutant devient 99,1 à 143,1. Son milieu vaut 121,1 au lieu de 112,05, environ 8 % de trop.
+
+Le dépôt garde un résultat de chaque sorte, ce qui rend l&#39;erreur facile à voir :
+
+| Fichier enregistré | Fourchette débutant de cette rangée | Qui le lit |
+| --- | --- | --- |
+| `salary_guide.pkl` | 99,1 à 143,1, fausse | Personne |
+| `salary_guide_2023.pkl` | 99,1 à 125,0, comme imprimé | Les carnets et l&#39;API |
+
+Dans le premier fichier, les 18 605 rangées ont toutes une fourchette débutant qui finit où finit l&#39;intermédiaire. Le deuxième script, `pdf_salary_scraper_2023_2.py`, prend les trois fourchettes telles quelles et n&#39;a pas ce problème. Les deux scripts écrivent sous le même nom, `salary_guide_2023.pkl` : lancer le premier remplace donc le bon fichier par un mauvais.
 
 ## Ce que montre une seconde lecture du guide 2023
 
@@ -6518,7 +7173,7 @@ Ces étapes viennent du dépôt. Je ne les ai pas relancées pour cette page. Pa
 
 ```bash
 pip install -r requirements.txt
-python src/pdf_salary_scraper_2023_1.py
+python src/pdf_salary_scraper_2023_2.py
 jupyter notebook
 ```
 
@@ -6529,7 +7184,7 @@ cd api
 uvicorn app:app --reload
 ```
 
-Démarrez-la depuis `api/` : elle lit les pickles par `../data`. Les fichiers Docker et Vercel ne concordent pas avec cette arborescence (le Dockerfile appelle `unicorn`, Compose publie un autre port) ; prévoyez de les corriger avant d&#39;héberger.
+Démarrez-la depuis `api/` : elle lit les pickles par `../data`. Les deux routes de données demandent ensuite une réparation. L&#39;objet enregistré est un simple dictionnaire Python, et le code lui demande `to_json`, que seul un tableau de données possède. Il suffit de l&#39;envelopper d&#39;abord dans `pd.DataFrame(...)`. Les fichiers Docker et Vercel ne concordent pas avec cette arborescence (le Dockerfile appelle `unicorn`, Compose publie un autre port) ; prévoyez de les corriger avant d&#39;héberger.
 
 ## Les accès nécessaires
 
@@ -6653,6 +7308,12 @@ Voici la fin de la méthode utilisée quand le traçage est désactivé. Elle mo
 - Lignes 18-21 : Sans exception, Sentry reçoit le gabarit et non la phrase remplie. Les valeurs voyagent dans les extras.
 - Lignes 24-25 : Avec une exception, la pile d&#39;appels compte. L&#39;étiquette `exception_type` est ajoutée après la capture : elle n&#39;atteint pas cet événement.
 
+### Essayer la traduction {#try}
+
+Remplacez 512 par un autre nombre et comparez les deux côtés. Réglez ensuite le niveau sur Debug, ou retirez la deuxième valeur.
+
+Le message de droite garde ses accolades. C&#39;est voulu : Sentry regroupe les événements qui ont le même message. Mille commandes refusées deviennent un seul problème avec mille occurrences, et le numéro de commande reste un champ à filtrer.
+
 ## Installer et lancer
 
 ```bash
@@ -6693,6 +7354,7 @@ Elles viennent de la lecture du code, pas d&#39;un essai avec Sentry.
 - Avec le traçage actif, chaque événement reçoit une empreinte faite du gabarit et de l&#39;identifiant de la nouvelle étendue. Cet identifiant change à chaque fois : Sentry verrait les répétitions d&#39;une même erreur comme des problèmes distincts. Désactiver le traçage évite cela.
 - Une transaction par ligne de journal épuise vite le quota de performance d&#39;un service occupé.
 - L&#39;intergiciel ASP.NET joint la requête comme une propriété nommée `SinkHttpContext`. Le puits n&#39;a pas de code qui la relit vers les champs de requête et d&#39;utilisateur de Sentry, même si des classes fabriques existent pour cela.
+- Chaque nom du gabarit a besoin d&#39;exactement une valeur. S&#39;il en manque une, ou si le même nom revient deux fois sans être une étiquette, le code qui bâtit les extras lève une exception, et cet événement n&#39;est pas capturé. Les autres puits de Serilog écrivent quand même la ligne.
 - Sans la `HttpContextDestructingPolicy`, Serilog copierait les propriétés publiques de la requête, en-têtes et témoins compris, dans cette propriété. Vérifiez ce qui parvient à Sentry avant de vous en servir avec de vraies personnes.
 
 
@@ -6728,6 +7390,10 @@ Un modèle de texte lit une description et renvoie un vecteur, une liste de nomb
 | Un dessin animé | (0, 1, 3) |
 
 La *similarité cosinus* mesure l&#39;angle entre deux vecteurs : on multiplie terme à terme, on additionne, puis on divise par les deux longueurs. Pour les deux premiers films, la somme vaut 3×4 &#43; 1×1 &#43; 0×1 = 13, les longueurs √10 et √18, et 13 / (√10 × √18) donne environ 0,97. Face au dessin animé, la somme n&#39;est que de 1, les deux longueurs valent √10, et le score est de 0,10. La première paire pointe presque dans la même direction. La seconde est presque à angle droit.
+
+Deux nombres par film suffisent pour le dessiner. Ci-dessous, le film A est une flèche courte, et le film B une longue qui finit tout près de la vôtre. Changez la longueur de l&#39;une ou de l&#39;autre : le classement ne bouge pas. Puis tournez-en une.
+
+Cela convient au texte : un long résumé et un court sur la même histoire doivent compter comme proches, même si l&#39;une des flèches est plus longue.
 
 ## Ce qui marche, et ce qui ne marche pas
 
@@ -6943,6 +7609,10 @@ Ce que chaque modèle donne en pratique :
 
 Comme les cinq premiers modèles ajoutent un pas absolu au prix, rien n’empêche un cours de devenir négatif. La capture du tableau de jeu ci-dessous le montre : l’action Cambridge City Football Club s’échange autour de −146.
 
+Les données de départ s’y prêtent. Cette action commence à 4,83, et la première simulation utilise le mouvement brownien avec un taux de 0,6. Un pas de 0,6 n’est rien pour une action qui vaut 100, et le huitième d’une action qui vaut 5. Essayez les deux prix ci-dessous, puis comparez les modèles.
+
+Une vraie action ne peut pas valoir moins que rien. La correction habituelle consiste à multiplier au lieu d’additionner : un pas de plus ou moins 2 % rapetisse avec le cours, qui n’atteint donc jamais zéro. La classe Monte-Carlo contient déjà cette formule.
+
 ### Un pas, dans le code
 
 Un pas lit la dernière clôture, demande une chandelle au modèle et avance un compteur.
@@ -7008,7 +7678,7 @@ Serveur --&gt; Joueur: Succès et numéro d’ordre
 
 Le consommateur (`simulation/channels/consumers.py`) rejoint un groupe par salle et répartit les messages entrants selon leur `type` : `stock`, `news`, `trigger`, `event` et `transaction`. Chaque gestionnaire rediffuse au groupe, et la méthode `*_update` correspondante renvoie le contenu à chaque navigateur connecté. Le tableau de jeu (`templates/dashboard/game_dashboard.html`) lit l’identifiant de simulation dans le paramètre `simulation_manager_id` de l’URL (`1` par défaut), se reconnecte jusqu’à dix fois toutes les cinq secondes et envoie au tampon du graphique les messages qui portent un `ticker` et un `timestamp`.
 
-## Acheter une action, et une leçon sur la confiance
+## Acheter une action, et une leçon sur la confiance {#trust}
 
 [simulateur/simulation/api/portfolio.py](https://github.com/AlgoETS/Simulateur/blob/77f9e70c9982784327ac522c6dc6fcd050ad2ffc/simulateur/simulation/api/portfolio.py#L40-L58)
 
@@ -7037,10 +7707,10 @@ if user_portfolio.balance &lt; total_cost:
 - Lignes 1-5 : Le serveur cherche la dernière chandelle. Sans historique de prix, pas de transaction.
 - Lignes 8 : Le prix vient de la requête quand elle en contient un. La clôture enregistrée ne sert que de repli.
 - Lignes 9-10 : Un prix qui n’est pas un nombre est refusé.
-- Lignes 12-13 : La quantité doit être positive. Le prix n’est comparé ni à zéro ni au marché.
+- Lignes 12-13 : La quantité doit être positive.
 - Lignes 15-19 : Le coût est comparé au solde du portefeuille avant toute écriture.
 
-La ligne 8 est à corriger avant une vraie partie : un joueur qui modifie la requête choisit son prix. Un serveur devrait tirer les prix de ses propres données et ne prendre du client que l’action et la quantité.
+La ligne 8 est à corriger avant une vraie partie. Le navigateur appartient au joueur : rien de ce qu’il envoie n’est une preuve. Un serveur devrait tirer les prix de ses propres données et n’accepter du client que l’action et la quantité.
 
 ## Écrans {#screens}
 
@@ -7077,7 +7747,7 @@ python3 run.py --install
 python3 run.py --start-simulation 1
 ```
 
-`--install` crée un superadmin de développement local avec l’identifiant d’exemple du README (`admin`/`admin`) et remplit la base ; changez-le avant d’exposer l’application. Pour créer un autre superadmin avec vos propres valeurs :
+`--install` crée un superadmin de développement local avec l’identifiant d’exemple du README et remplit la base ; changez-le avant d’exposer l’application. Pour créer un autre superadmin avec vos propres valeurs :
 
 ```shell
 python3 manage.py createsuperadmin --username=&lt;nom&gt; --password=&lt;mot-de-passe&gt; --email=&lt;courriel&gt;
@@ -7136,10 +7806,10 @@ Le dépôt fournit aussi un certificat et sa clé privée pour `localhost` dans 
 - Le modèle `monte_carlo` renvoie des chandelles plates avec son horizon par défaut d’un pas, et les modèles additifs permettent des cours négatifs (voir [Comment bougent les cours](#price-engine)).
 - Le consommateur envoie les actualités sous la forme `{&#34;type&#34;: &#34;news&#34;, &#34;message&#34;: …}`, mais le tableau de jeu lit `messageData.news_items` et `messageData.transactions` : sur cette page, actualités et transactions reçues par WebSocket valent `undefined`.
 - Le réglage `interval` est enregistré et réappliqué, mais la boucle ne dort que `timer_step`.
-- La vue d’achat et de vente accepte un champ `price` venant de la requête et ne revient à la dernière clôture que s’il est absent.
+- La vue d’achat et de vente doit encore tirer son prix du serveur seulement (voir [la leçon sur la confiance](#trust)).
 - `backtesting/batchbacktesting.py` importe des modules `src.data` et `strategies` absents du dépôt.
 - Les points d’accès IA exigent un serveur Ollama joignable ; `entrypoint.sh` en démarre un et télécharge un modèle, mais ni le Dockerfile ni le fichier Compose ne l’utilisent.
-- Les valeurs par défaut reposent sur des identifiants de démonstration faibles (`admin`/`admin`, `minioadmin`, `postgres`), et `scripts/` contient un certificat et une clé pour localhost.
+- Les identifiants d’exemple ne conviennent qu’à une démonstration locale, et `scripts/` contient un certificat et une clé pour localhost.
 - Les règles d&#39;accès doivent être revues avant d&#39;héberger le jeu publiquement.
 - `env-default` pointe Celery vers `localhost`, qui dans un conteneur n’est pas le service Redis.
 
@@ -7258,6 +7928,15 @@ def replace_exact_count(text: str, old: str, new: str, expected: int, label: str
 
 C&#39;est comme une épingle de couturier qui refuse d&#39;entrer si le tissu a bougé.
 
+Voici une des vraies modifications. Le code des manettes est écrit pour la version 3 de SDL, la bibliothèque qui lit claviers et manettes, alors que cette construction utilise la version 2. Entre les deux, une constante a changé de nom :
+
+| Dans le fichier d&#39;origine | Dans la copie Switch | À trouver |
+| --- | --- | --- |
+| `#include &lt;SDL3/SDL.h&gt;` | `#include &lt;SDL2/SDL.h&gt;` | une fois |
+| `SDL_SCANCODE_COUNT` | `SDL_NUM_SCANCODES` | 6 fois |
+
+Si l&#39;équipe d&#39;origine ajoute demain un septième usage de cette constante, la construction s&#39;arrête et nomme la modification qui ne correspond plus. Sans ce compte, le septième passerait inaperçu et casserait quelque chose de moins évident.
+
 ## Laisser au jeu la place de se tenir
 
 Un programme garde ses données de travail temporaires dans une pile, de taille fixe. Le jeu en demande plus que ce qu&#39;offre le fil principal de la Switch, donc le portage le démarre sur un nouveau fil avec une pile de 8 Mio.
@@ -7326,6 +8005,15 @@ docker run --rm -v &#34;$PWD:/src&#34; -w /src devkitpro/devkita64:latest bash -
 ```
 
 L&#39;intégration continue compile aussi les couches de console sans aucune ROM, ce qui fait ressortir tôt un changement qui casse.
+
+## S&#39;il ne démarre pas
+
+| Ce que vous voyez | Ce que le guide d&#39;installation dit de vérifier |
+| --- | --- |
+| Un message de ROM absente ou invalide | Le nom du fichier, la région (Amérique du Nord) et l&#39;empreinte |
+| Un blocage, ou un manque de mémoire | Lancer le Homebrew Menu en mode application complète, pas depuis l&#39;album |
+| Le salon d&#39;un ami absent de la liste | Il est peut-être dans la liste des ordinateurs. La Switch montre celle d&#39;Android |
+| Un plantage | Le dossier `switch/sm64coopdx/logs/`, en commençant par `startup.log` |
 
 ## Les accès demandés
 
@@ -7403,6 +8091,17 @@ Les règles du domaine sont dans `packages/shared` et ne font aucune entrée ni 
 ## Fusionner les changements de deux personnes
 
 Supposons qu&#39;un fichier dans Git a été modifié pendant que quelqu&#39;un d&#39;autre modifiait la même spécification dans le navigateur. Une fusion à trois voies compare les deux avec la version de départ, champ par champ.
+
+Voici quatre champs d&#39;une spécification inventée, et ce que le code fait de chacun :
+
+| Champ | Au départ | Dans le navigateur | Dans Git | Après la fusion |
+| --- | --- | --- | --- | --- |
+| `items.REQ-001` | Connexion par courriel | pareil | Connexion par courriel ou Google | La version de Git |
+| `sections.scope.markdown` | Web seulement | Web et mobile | pareil | La version du navigateur |
+| `sections.discovery.markdown` | Pour les cliniques | Pour les petites cliniques | Pour les hôpitaux | Un conflit. Le texte du navigateur reste et les deux sont montrés |
+| Une réponse dans une section | Oui | pareil | retirée | La réponse reste |
+
+Seule la troisième rangée demande une personne. Un outil qui comparerait les deux fichiers sans le point de départ devrait poser la question pour les quatre.
 
 [packages/shared/src/domain.ts](https://github.com/antoinebou12/Spec-Driven-Helper/blob/abff462a7926e0ead1ddaa83ba40bdd62ade030d/packages/shared/src/domain.ts#L574-L600)
 
@@ -7542,16 +8241,29 @@ Une seule somme `S` est sous 1. Pour obtenir le même montant dans les deux cas,
 
 L&#39;écart ne tient que sur papier, à ces nombres exacts. Remplacez 2,05 par 1,95 et la somme vaut 0,989. Remplacez-le par 1,90 et elle vaut 1,0025 : l&#39;écart disparaît.
 
-Avec un match nul, la même règle prend trois cotes. 2,60, 3,40 et 3,50 donnent S = 0,3846 &#43; 0,2941 &#43; 0,2857 = 0,9644, des mises de 398,79, 304,96 et 296,25, et 1 036,86 quel que soit le résultat.
+Essayez d&#39;autres cotes, ou appuyez sur le bouton pour que deux sites inventés cotent 100 matchs inventés. Une barre qui s&#39;arrête avant la ligne du 1 est un écart, et il y en a très peu.
+
+## Quand le match peut finir nul
+
+La même règle prend alors trois cotes. 2,60, 3,40 et 3,50 donnent S = 0,3846 &#43; 0,2941 &#43; 0,2857 = 0,9644, des mises de 398,79, 304,96 et 296,25, et 1 036,86 quel que soit le résultat.
 
 ## Ce qui marche, et ce qui ne marche pas
 
 La page traite deux ou trois issues, teste deux combinaisons entre les sites et affiche les mises, le montant rendu par chacune et la différence avec le total.
 
-- Seules deux combinaisons fixes sont essayées. En mode trois issues, le nul du site 1 accompagne toujours la première, et le nul du site 2 la seconde.
+- Seules deux combinaisons fixes sont essayées. Avec deux issues, ce sont toutes les façons de mélanger les sites. Avec trois, il y en a six, et le nul du site 1 accompagne toujours la première, celui du site 2 la seconde. La page peut donc manquer un écart, comme le montre l&#39;exemple plus bas.
 - Le « pourcentage d&#39;arbitrage » affiché vaut `(1 − S) × 100`, ici 3,60 %. Le montant rendu par rapport au total vaut `1/S − 1`, ici 3,73 %. C&#39;est proche, mais différent.
 - Rien ne valide les champs. Un champ vide mène à `NaN`, « pas un nombre ».
 - Les mises ne sont pas arrondies, et les frais, les plafonds et les changements de cotes sont ignorés. L&#39;étiquette « Guaranteed Profit » de l&#39;interface suppose que chaque saisie est acceptée à la cote tapée, ce que les vrais sites ne promettent pas.
+
+### Un écart que la page ne voit pas
+
+| Site | Victoire | Défaite | Nul | Somme à ce site |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | **2,60** | 3,00 | 3,20 | 1,030 |
+| 2 | 2,45 | **3,20** | **3,55** | 1,002 |
+
+La page essaie victoire 1, défaite 2, nul 1 (1,010), puis défaite 1, victoire 2, nul 2 (1,023), et annonce qu&#39;elle n&#39;a rien trouvé. Les meilleures cotes de chaque issue, en gras, donnent 0,979. Prendre le `Math.max` des deux sites pour chaque issue suffirait, car la cote la plus haute donne toujours la somme la plus basse. Cochez la case du match nul dans la démo pour voir les cinq barres.
 
 ## Du formulaire au résultat
 
@@ -7747,6 +8459,16 @@ fun addDocument(
 
 Si l&#39;enregistrement de la fiche échoue, les octets restent dans le stockage sans que rien ne les désigne. Deux systèmes n&#39;ont pas d&#39;annulation commune : un vrai service prévoit un ménage.
 
+La ligne 14 cache un deuxième piège. Supposons que le registre compte 11 fiches et que deux personnes envoient un fichier au même moment :
+
+| Étape | Envoi A, `notes.pdf` | Envoi B, `plan.pdf` |
+| --- | --- | --- |
+| Ranger les octets | Dans son dossier aléatoire | Dans son dossier aléatoire |
+| Compter les fiches | 11, donc le nouveau numéro est 12 | 11, donc le nouveau numéro est 12 |
+| Enregistrer la fiche | Numéro 12 | Numéro 12 |
+
+Les deux fichiers sont bien sur leur cintre, mais une demande pour le numéro 12 n&#39;en rendra jamais qu&#39;un seul. Le remède est déjà dans le code : la ligne 9 fabrique un identifiant aléatoire qu&#39;aucun autre envoi n&#39;aura, et il pourrait servir de numéro de fiche.
+
 ## Une inscription qui croit la demande
 
 Ce passage montre bien pourquoi c&#39;est au serveur de choisir les rôles, pas au visiteur.
@@ -7776,18 +8498,18 @@ user.roles = roles
 ```
 
 - Lignes 1-2 : La liste des rôles vient directement du corps de la demande.
-- Lignes 5-11 : Demander `&#34;mod&#34;` suffit pour devenir modérateur, et `/signup` est public. N&#39;importe qui peut donc obtenir le droit d&#39;envoi.
+- Lignes 5-11 : Le serveur accorde un rôle parce que la demande le nomme. Il devrait donner le rôle ordinaire à tout nouveau compte, puis laisser un administrateur le changer.
 - Lignes 12-17 : Tout autre mot donne le rôle d&#39;utilisateur ordinaire.
 - Lignes 19 : Le rôle d&#39;administrateur n&#39;est pas accessible ici ; il a son propre point d&#39;accès, réservé aux administrateurs.
 
 ## Le lancer
 
-Il faut Java 11, MongoDB et un stockage compatible S3. Le fichier Compose du dépôt est vide : démarrez les deux services vous-même. Je n&#39;ai pas exécuté ces commandes.
+Il faut Java 11, MongoDB et un stockage compatible S3. Le fichier Compose du dépôt est vide : démarrez les deux services vous-même, puis mettez le même nom et le même mot de passe dans les réglages de l&#39;application. Je n&#39;ai pas exécuté ces commandes.
 
 ```bash
 docker run -d -p 27017:27017 mongo
-docker run -d -p 9000:9000 -e MINIO_ROOT_USER=minioadmin \
-  -e MINIO_ROOT_PASSWORD=minioadmin minio/minio server /data
+docker run -d -p 9000:9000 -e MINIO_ROOT_USER=choose-a-name \
+  -e MINIO_ROOT_PASSWORD=choose-a-password minio/minio server /data
 ./gradlew bootRun
 ```
 
@@ -7813,9 +8535,9 @@ Kotlin 1.6 sur Spring Boot 2.6.3, avec Spring Security et Spring Data MongoDB. L
 
 ## Les limites
 
-- **Modérateur sur demande**, comme montré plus haut.
+- **Des rôles lus dans la demande d&#39;inscription**, comme montré plus haut.
 - **Des noms de rôles qui ne concordent jamais.** Le contrôleur Docker vérifie `MOD`, mais le rôle est `MODERATOR` : seuls les administrateurs passent.
-- **Aucune notion de propriétaire.** Tout utilisateur connecté peut télécharger tout fichier, et les identifiants sont 1, 2, 3.
+- **Aucune notion de propriétaire.** Une fiche ne dit pas à qui est le fichier : le service ne peut donc pas le vérifier avant de le rendre.
 - **De très gros envois gardés en mémoire.** La limite est de 500 000 Mo, la vérification de taille est en commentaire et le fichier est chargé au complet avant d&#39;être transmis.
 - **Seule l&#39;extension est vérifiée**, pas le contenu du fichier.
 - **Des secrets par défaut dans les fichiers de configuration**, dont la clé de signature des jetons. Remplacez-les tous.
@@ -7918,6 +8640,26 @@ inline LatencyStats summarizeLatencySamples(const std::vector&lt;double&gt;&amp;
 - Lignes 21-25 : La gigue parcourt les échantillons dans l&#39;ordre d&#39;arrivée, non triés, et fait la moyenne des sauts.
 
 Ce fichier ne dépend en rien de la console. Il est donc testé sur un ordinateur ordinaire, y compris avec des détecteurs d&#39;erreurs mémoire et de comportement indéfini.
+
+## Déplacer le routeur a-t-il aidé ?
+
+L&#39;application existe pour cette question, et un seul essai ne peut pas y répondre. Les notes de mesure du projet proposent un petit protocole :
+
+1. Laisser la console au même endroit, et noter si elle est sur son socle.
+2. Lancer la mesure trois fois. Garder la médiane de chaque chiffre.
+3. Changer une seule chose : la place du routeur, le canal, ou 2,4 contre 5 GHz.
+4. Refaire trois mesures et comparer les médianes entre elles.
+
+Si votre micrologiciel donne un signal en dBm, l&#39;application y met aussi un mot. L&#39;échelle est négative : plus on approche de zéro, plus c&#39;est fort.
+
+| Signal | L&#39;application dit |
+| --- | --- |
+| -50 dBm ou mieux | Excellent |
+| -51 à -60 | Good (bon) |
+| -61 à -70 | Fair (moyen) |
+| Sous -70 | Poor (faible) |
+
+Un signal plus fort avec le même débit est aussi une réponse utile : ce n&#39;était pas le Wi-Fi qui vous ralentissait.
 
 ## Les couches
 
@@ -8045,6 +8787,16 @@ Un cadriciel cache normalement ceci. Ici, on le voit : on coupe l&#39;adresse à
 - Lignes 16-19 : La route peut pointer vers une fonction, utilisée pour le contrôle admin.
 - Lignes 20-21 : Sinon on inclut le fichier et on s&#39;arrête. La première correspondance gagne.
 
+Suivons une adresse. Le navigateur demande `/api/hello-world/es`, soit trois morceaux : `api`, `hello-world`, `es`. Les routes sont essayées de haut en bas :
+
+| Route dans `routes.php` | Comparaison | Résultat |
+| --- | --- | --- |
+| `/home` | 1 morceau contre 3 | Route suivante |
+| `/api/clients` | 2 morceaux contre 3 | Route suivante |
+| `/api/hello-world/$langue` | `api` = `api`, `hello-world` = `hello-world`, `$langue` prend `es` | Exécute `api/hello-world.php` |
+
+Il y a un petit piège à la fin, parfait pour une première séance de débogage. Quand la page demande avec `GET`, le script redéfinit `$langue` à partir de `?langue=` dans l&#39;adresse, et se rabat sur `fr` s&#39;il est absent. `/api/hello-world/es` répond donc « Bonjour le monde ». Le routeur a fait son travail, et le fichier suivant l&#39;a défait.
+
 ## Vérifier un mot de passe sans le conserver
 
 [api/utils/utils.php](https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/api/utils/utils.php#L4-L23)
@@ -8114,10 +8866,10 @@ La lecture du code révèle de vraies erreurs, utiles à discuter en classe :
 
 - `config.php` affiche « Database connection successful. » à chaque requête, avant le JSON. Les pages appellent `response.json()`, qui ne peut pas lire cela.
 - `config.php` a les réglages locaux de la base écrits en dur et ignore les variables d&#39;environnement.
-- L&#39;API d&#39;inscription accepte un `role` envoyé par le client. C&#39;est au serveur de décider des rôles.
-- La liste des clients renvoie des lignes entières, empreintes de mots de passe comprises. Ne sélectionner que ce que la page affiche.
-- `router.php` affiche les erreurs PHP et accepte toute origine (`Access-Control-Allow-Origin: *`).
-- Les aides CSRF, qui bloquent les formulaires forgés, existent mais aucun script de l&#39;API ne les appelle.
+- C&#39;est au serveur de décider des rôles, sans jamais les lire dans un formulaire.
+- Une liste devrait sélectionner seulement les colonnes que sa page affiche, jamais des lignes entières.
+- Les erreurs PHP vont dans un journal, pas dans la page, et une API devrait nommer les sites qui peuvent l&#39;appeler.
+- Les aides CSRF, qui bloquent les formulaires forgés, existent, mais il reste à les appeler.
 - L&#39;exemple « ajouter une route » du README utilise un format en tableau que le routeur ne possède pas.
 
 J&#39;ai repéré ces points à la lecture ; je ne les ai pas testés sur un serveur en marche.
@@ -8200,6 +8952,23 @@ if (shortCondition)
 
 La plupart ont un jumeau `.indicator` qui trace les mêmes lignes sans passer d&#39;ordre. Les fichiers MACD lissent la ligne de signal avec une moyenne simple, alors que la version habituelle des manuels en utilise une exponentielle : les valeurs peuvent différer d&#39;autres graphiques.
 
+## Deux familles qui se contredisent
+
+Les moyennes suivent un mouvement : elles achètent une fois la hausse commencée. Les bandes et le RSI parient sur un retour : ils achètent après une baisse. Sur un même graphique, elles peuvent tenir des positions opposées.
+
+Pour le voir, j&#39;ai inventé un titre qui reste près de 100 pendant 40 barres, perd 2 par barre pendant 15 barres, puis gagne 1 par barre, avec un léger zigzag. Le creux est à 69,5, à la barre 54. Voici ce qu&#39;en fait chaque règle, avec ses périodes par défaut :
+
+| Fichier | Première réaction | Achète à | Par rapport au creux |
+| --- | --- | ---: | --- |
+| `bollingerbands` | Attend | 76,5 | 3 barres trop tôt, le prix perd encore 7 |
+| `rsi` | Attend | 76,5 | 6 barres après |
+| `mac` | Signal de vente à 97,5, au début de la baisse | 82,5 | 12 barres après |
+| `ema` | Vend à 97,5, au début de la baisse | 84,5 | 15 barres après |
+
+Aucune ligne ne gagne en général. Si la baisse avait continué, les deux premières règles auraient acheté en pleine chute. Si elle s&#39;était arrêtée après trois barres, les deux dernières auraient vendu pour rien. Choisir un indicateur, c&#39;est choisir laquelle de ces erreurs on préfère.
+
+Une version du croisement se règle avec des curseurs, sur des prix simulés, dans la [page de BatchBacktesting](https://antoineboucher.info/CV/blog/fr/projects/notes/batchbacktesting/#lire-une-stratégie).
+
 ## Coller un script dans TradingView
 
 Les étapes viennent du README. Il faut un compte TradingView, et rien à installer.
@@ -8258,6 +9027,16 @@ if (shortCondition)
 - Lignes 11-14 : Un achat exige que la clôture passe au-dessus d&#39;elle-même augmentée de cet écart. Elle ne peut jamais être au-dessus : cela n&#39;arrive pas.
 - Lignes 16-18 : Même problème du côté vente. Le fichier trace des lignes et ne passe aucun ordre. Des bandes autour d&#39;une moyenne mobile, comme dans le fichier Bollinger, donneraient à la règle quelque chose à croiser.
 
+Pour la réparer, il faut un centre qui ne soit pas la clôture elle-même :
+
+```text
+basis = sma(close, n1)
+longCondition = crossover(close, basis &#43; std)
+shortCondition = crossunder(close, basis - std)
+```
+
+Les directions du fichier d&#39;origine sont conservées : la règle achète la force, à l&#39;inverse du fichier Bollinger. C&#39;est une proposition, non compilée.
+
 ## Avant de se fier à un script
 
 J&#39;ai lu ces fichiers ; je ne les ai pas compilés pour cette page.
@@ -8304,6 +9083,19 @@ Ce sont des surfaces mesurées du dépôt. Tournez-en une, glissez une coupe en 
 La structure est courte. Viennent d&#39;abord un en-tête texte et un commentaire, puis la largeur et la hauteur de la grille, puis la longueur réelle du bout de surface en millimètres et deux décalages, et enfin un nombre de 32 bits par point, rangée après rangée. Une capture de 400 sur 400 fait donc 160 000 hauteurs, soit 640 000 octets.
 
 L&#39;ancienne version 1 n&#39;a pas de décalages. Les fichiers de version 2 ne placent pas tous les dimensions au même octet : le lecteur essaie les positions probables.
+
+Voici `examples/v2/Dime.tmd`, une pièce de dix cents mesurée, ouverte octet par octet.
+
+| Octets | Contenu | Valeur dans ce fichier |
+| --- | --- | --- |
+| 0 à 31 | Texte d&#39;en-tête | `Binary TrueMap Data File v2.0` |
+| 32 à 55 | Commentaire | `Created by TrueMap v6` |
+| 56 à 63 | Largeur et hauteur, deux entiers | 300 et 300 |
+| 64 à 71 | Longueurs réelles, deux nombres à virgule | 18,957 et 18,957 mm |
+| 72 à 79 | Décalages, deux nombres à virgule | 0 et 0 |
+| 80 à la fin | Hauteurs | 0,2235, 0,2231 et 89 998 autres |
+
+On peut vérifier à la calculatrice : 80 &#43; 300 × 300 × 4 = 360 080, exactement la taille du fichier. Les échantillons GelSight du même dépôt laissent le commentaire vide, un seul octet nul au lieu de 24, si bien que leurs dimensions commencent à l&#39;octet 33. Lu avec le tableau ci-dessus, un tel fichier donnerait une taille absurde. C&#39;est pour cela que le lecteur sonde plusieurs positions.
 
 [tmd/utils/utils.py](https://github.com/ETSim/TrueMapData/blob/9ccfd7015c5b260d03df2795314c56ed629ac741/tmd/utils/utils.py#L570-L601)
 
@@ -8358,7 +9150,17 @@ Prenez quatre hauteurs en micromètres : 2, 2, 2 et 6. Leur moyenne est 3 : elle
 | Sq | Moyenne quadratique de ces écarts | 1,73 µm |
 | Sz | Du point le plus bas au plus haut | 4 µm |
 
-Sq dépasse Sa parce qu&#39;un point haut pèse davantage. Les valeurs surfaciques normalisées (ISO 25178) viennent du paquet facultatif Surfalize.
+Sq dépasse Sa parce qu&#39;un point haut pèse davantage.
+
+Voici les mêmes formules sur de vraies données : les trois échantillons GelSight du dépôt, calculés pour cette page avec quelques lignes de NumPy.
+
+| Distance de glissement | Sa | Sq |
+| --- | --- | --- |
+| 0 mm | 5,1 µm | 8,1 µm |
+| 150 mm | 5,2 µm | 7,6 µm |
+| 300 mm | 5,1 µm | 7,3 µm |
+
+Sa bouge à peine après 300 mm de glissement sur un abrasif. C&#39;est une seule moyenne sur 24 millions de points : elle ne peut pas dire où quelque chose a changé. Pour l&#39;usure, il faut la carte des différences décrite [plus bas](#wear). Les valeurs surfaciques normalisées (ISO 25178) viennent du paquet facultatif Surfalize.
 
 ## Du fichier à l&#39;image
 
@@ -8386,7 +9188,7 @@ En plus de lire, le paquet dessine des cartes de chaleur, des profils et des sur
 
 ![Profil de hauteur le long de la rangée 100, de 0 à 10 mm](https://antoineboucher.info/CV/blog/projects/notes/truemapdata/images/readme-x-profile.png &#34;Exemple du README : la coupe à la rangée 100, avec l&#39;axe horizontal en millimètres.&#34;)
 
-## Mesurer l&#39;usure
+## Mesurer l&#39;usure {#wear}
 
 On numérise un échantillon, on le frotte, on le numérise de nouveau. Là où la deuxième surface est plus basse, de la matière est partie. Disons que trois points ont perdu 2, 1 et 0 µm et que chacun représente un carré de 10 sur 10 µm. Le volume enlevé est de (2 &#43; 1 &#43; 0) × 10 × 10 = 300 µm³.
 
@@ -8471,6 +9273,7 @@ La bibliothèque est sous licence MIT. L&#39;option de rugosité installe Surfal
 
 - Si un fichier ne peut pas être lu, le lecteur de bas niveau consigne une erreur et rend une grille de zéros. Vérifiez les valeurs avant de vous fier à une mesure.
 - `TMD.dimensions` multiplie la taille de la grille par `resolution_x` et `resolution_y`, qu&#39;un fichier chargé ne définit pas. Pour la taille réelle d&#39;une capture, lisez `x_length` et `y_length` dans ses métadonnées.
+- Un point que l&#39;instrument n&#39;a pas pu mesurer peut être enregistré comme -10 000 000 000. C&#39;est le cas de 29 % de `Euro coin.tmd`, et le chargement ne les enlève pas. Masquez-les avant tout calcul.
 - Les volumes exigent l&#39;espacement des points dans les deux directions et des hauteurs en unités cohérentes.
 - Les images de cette page sont des exemples du dépôt, pas des résultats de recherche.
 
@@ -8532,6 +9335,8 @@ Le README compte 106 types de diagrammes en décembre 2026, venus de trois sourc
 - 15 sont des types interactifs fournis par des extensions incluses : schémas infonuagiques avec de vrais logos, schémas de bases de données, graphes de dépendances, machines à états, chronologies, cartes des couches d&#39;un modèle de langage.
 - 54 sont des types `design_*` tirés de [diagram-design](https://github.com/cathrynlavery/diagram-design) de Cathryn Lavery (MIT). L&#39;assistant dessine lui-même le SVG, et uml-mcp le vérifie (aucun script, aucun fichier distant) avant de l&#39;afficher.
 
+![Neuf diagrammes sur trois rangées : un diagramme de séquence, un graphique à barres et un arbre de décision, puis un schéma de base de données, la chronologie des appels d&#39;outils d&#39;un assistant et les couches d&#39;un modèle de langage en 3D, puis des couches empilées, un diagramme de Sankey et un processus en couloirs](https://antoineboucher.info/CV/blog/projects/notes/uml-mcp/images/nine-types.webp &#34;Neuf résultats tirés du dépôt, une rangée par source : Kroki, les extensions incluses, puis les types design.&#34;)
+
 Le serveur offre aussi des ressources, des invites et des fichiers de compétences qui enseignent chaque notation à l&#39;assistant.
 
 ## Un appel d&#39;outil, étape par étape {#pipeline}
@@ -8552,6 +9357,21 @@ uml-mcp --&gt; Assistant: Image, lien, lien d&#39;édition
 == Même demande dans les cinq minutes
 uml-mcp --&gt; Assistant: La réponse gardée
 ```
+
+Le 24 décembre 2026, j&#39;ai envoyé au serveur hébergé un diagramme de deux boîtes : `graph TD`, puis `Phone --&gt; Server`. Voici une partie de sa réponse :
+
+```json
+{
+  &#34;url&#34;: &#34;https://kroki.io/mermaid/svg/eNpLL0osyFAIceFSUAjIyM9LVdDVtVMITi0qSy0CAHNDCF4=&#34;,
+  &#34;playground&#34;: &#34;https://mermaid.live/edit#pako:eNpFjUEKwkAMRa8S…&#34;,
+  &#34;source&#34;: &#34;kroki&#34;,
+  &#34;render_ms&#34;: 1117.42,
+  &#34;cache_hit&#34;: false,
+  &#34;fallback_used&#34;: false
+}
+```
+
+L&#39;assistant affiche le premier lien comme une image et propose le second pour modifier le dessin. Les autres champs lui disent qui a dessiné, en combien de temps (environ une seconde ici) et si la roue de secours a servi. La [page de uml-skill](https://antoineboucher.info/CV/blog/fr/projects/notes/uml-skill/#link) permet de voir un tel lien se fabriquer.
 
 Quelques détails comptent. Un type inconnu n&#39;est pas un cul-de-sac : le serveur propose les noms les plus proches, et dans les clients capables d&#39;afficher un formulaire, il vous demande d&#39;en choisir un. Si vous demandez du PNG pour un type qui ne dessine que du SVG, le serveur convertit le SVG ensuite. La clé du cache est un SHA-256 du type, de la source, du format, du thème, de l&#39;échelle et des réglages du moteur : changer l&#39;un d&#39;eux relance le dessin. Le cache vit en mémoire, 300 secondes et 128 entrées par défaut, et les appels qui écrivent un fichier le contournent.
 
@@ -8720,6 +9540,19 @@ Les règles sont concrètes : rester autour de 25 nœuds en Mermaid et 30 en Pla
 
 ## D&#39;une demande à une image
 
+Avant d&#39;écrire une ligne, l&#39;agent doit remplir six cases. Pour « Dessine notre connexion », en suivant le formulaire de `SKILL.md`, cela pourrait donner :
+
+| Case | Réponse |
+| --- | --- |
+| Type de diagramme | Séquence |
+| Type d&#39;éléments | Acteurs et messages |
+| But | Documentation |
+| Outil | PlantUML |
+| Langue des étiquettes | Français |
+| Sujet | Une personne se connecte avec un courriel et un mot de passe |
+
+La demande tenait en trois mots. Les cases la transforment en choix que l&#39;on peut voir et corriger avant le premier trait.
+
 *Schéma : Ce que le skill demande à l&#39;agent, selon ce qu&#39;il a sous la main.*
 
 **Avec le serveur connecté**
@@ -8734,9 +9567,9 @@ uml-mcp --&gt; Agent: Un lien, ou une erreur à corriger
 Agent --&gt; Vous: Le lien et la source
 ```
 
-## Le script de secours
+## Un diagramme qui tient dans un lien {#link}
 
-Kroki est un service web qui dessine des diagrammes écrits en texte. Ses liens portent toute la source, compressée : en construire un ne demande aucun appel au serveur.
+Quand uml-mcp n&#39;est pas branché, le skill se rabat sur un petit script. [Kroki](https://kroki.io/) est un service web qui dessine des diagrammes écrits en texte, et ses liens portent toute la source, compressée. En construire un ne demande aucun appel au serveur.
 
 [scripts/kroki_url.py](https://github.com/antoinebou12/uml-skill/blob/05b27cdbe68ea3a9543b8ce8f66586b62194892a/scripts/kroki_url.py#L22-L39)
 
@@ -8765,6 +9598,10 @@ def kroki_url(
 - Lignes 7 : Base64 avec l&#39;alphabet sûr pour les URL.
 - Lignes 8 : Ce remplacement ne change rien : la ligne 7 utilise déjà `-` et `_`.
 - Lignes 11-18 : Assemble le serveur, le type, le format et la source encodée.
+
+Ci-dessous, les mêmes étapes s&#39;exécutent dans votre navigateur. Choisissez d&#39;abord le message seul, puis la connexion, et voyez à partir de quand la compression devient payante.
+
+La dernière étape coûte toujours un tiers de plus : base64 écrit trois octets avec quatre lettres. La compression doit regagner cette place, ce qu&#39;un texte court ne permet pas. Votre navigateur compresse à son niveau habituel et le script au niveau le plus fort : leurs liens peuvent différer de quelques caractères. Kroki ouvre les deux.
 
 ## Installer et utiliser
 
@@ -8835,6 +9672,12 @@ Une arête, c&#39;est là où la surface tourne vite. Le nœud Bevel calcule ver
 
 La comparaison est un produit scalaire, un seul nombre qui vaut 1 quand deux directions concordent et diminue quand elles s&#39;écartent. Une rampe de couleurs transforme ensuite ce nombre en couleur.
 
+Prenons l&#39;arête d&#39;une boîte. Juste dessus, la direction arrondie se trouve à mi-chemin entre deux faces, à 45 degrés de chacune. Le produit scalaire vaut 0,71, donc l&#39;écart avec 1 est de 0,29. La rampe du fichier commence à 0,05 et devient toute blanche à 0,318, ce qui rend l&#39;arête blanche à environ 90 %.
+
+![Trois blocs noirs aux arêtes blanches : des arêtes inégales, puis minces et égales, puis larges et égales](https://antoineboucher.info/CV/blog/projects/notes/wearblender/images/edge-mask.webp &#34;À gauche, le matériau tel que le fichier le câble. Au centre, le simple écart avec 1. À droite, la même chose avec le repère blanc déplacé de 0,318 à 0,1.&#34;)
+
+Ces blocs ont été rendus pour cette page dans Blender 5.0.1, avec un rayon de biseau fixe de 0,18. Regardez celui de gauche : ses arêtes n&#39;ont pas toutes la même clarté. Dans le fichier, le nombre ne va pas directement à la rampe. Il passe par un nœud Mix en même temps que la direction du biseau, si bien qu&#39;une arête pâlit ou fonce aussi selon le côté vers lequel elle regarde. Pour que toutes les arêtes s&#39;usent pareil, calculez 1 moins le produit scalaire avec un nœud Math et branchez le résultat dans la rampe.
+
 ## De l&#39;ouverture du fichier à l&#39;effet
 
 **Étudier une scène**
@@ -8904,7 +9747,8 @@ Un fichier `.blend` peut contenir des scripts Python. Laissez désactivée l&#39
 ## Limites {#limits}
 
 - Ce sont des apparences, pas des modèles physiques d&#39;usure. Rien ne s&#39;use parce que quelque chose l&#39;a touché.
-- Aucun aperçu rendu ni guide écrit pour chaque graphe de nœuds.
+- Le dépôt n&#39;offre ni aperçu rendu ni guide écrit pour chaque graphe de nœuds.
+- L&#39;image de rugosité qui fait varier le biseau dans `Edge wear.blend` n&#39;est pas dans le dépôt. Prenez une image grise à vous, ou débranchez-la et tapez un rayon.
 - Le README ne dit pas quel fichier couvre quel thème.
 - Les fichiers sont binaires : un changement entre deux versions ne se lit pas ligne par ligne sur GitHub.
 
@@ -8937,6 +9781,8 @@ Frottez dix échantillons à la main sur du papier abrasif et vous obtiendrez di
 
 Ce banc s&#39;en charge. Un moteur pas à pas traîne un chariot lesté en va-et-vient sur du papier abrasif. À des distances fixées, on retire l&#39;échantillon et on numérise sa surface avec un capteur GelSight, qui en enregistre le relief. On obtient une suite de cartes de hauteur et de normales de la même zone à mesure qu&#39;elle s&#39;use. Ces mesures appuient ma recherche de maîtrise sur l&#39;usure.
 
+![Le banc : une masse cylindrique brillante sur un support vert, dans un chariot étroit posé sur deux rails de bois au-dessus d&#39;une feuille de papier abrasif brun](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/images/rig-photo.webp &#34;Le banc assemblé. La masse presse le chariot sur le papier abrasif, les rails le gardent droit.&#34;)
+
 Il s&#39;adresse à qui veut reconstruire ou adapter le banc : pour étudier l&#39;usure ou le frottement, ou pour comparer une simulation à quelque chose de réel.
 
 ## Quatre dépôts, une question
@@ -8961,7 +9807,7 @@ Comment une surface change-t-elle quand quelque chose glisse dessus ? Je l&#39;a
 | `firmware/` | le programme Arduino et le premier croquis d&#39;essai |
 | `docs/` | un guide de montage en français (LaTeX et PDF), un schéma de câblage et des photos |
 
-Le dépôt contient une [photo du banc assemblé](https://github.com/ETSim/WearMachine/blob/48a70c97abe50d7ba0ca7b3af2b32a137de8df81/docs/figures/rig-photo.jpg). La station GelSight est un produit commercial : ces fichiers ne servent pas à la construire.
+La station GelSight est un produit commercial : ces fichiers ne servent pas à la construire.
 
 ## Un essai du début à la fin
 
@@ -8981,6 +9827,16 @@ Vous -&gt; Vous: Note la distance totale et recommence
 ```
 
 À la fin, toutes les numérisations d&#39;un échantillon sont alignées sur la première : un pixel désigne alors le même point de la surface du début à la fin. Le jeu de données va jusqu&#39;à 8000 mm de glissement.
+
+## À quoi ressemble l&#39;usure
+
+![Un échantillon carré gris avec de longues rayures pâles horizontales, serrées le long des bords du haut et du bas, et un coin ébréché](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/images/worn-sample.webp &#34;Un échantillon après glissement. Toutes les rayures suivent le mouvement du chariot, et les bords en ont reçu plus que le milieu.&#34;)
+
+![Quatre cartes de relief colorées de la même zone : la première montre une texture fine et désordonnée, les trois suivantes des crêtes horizontales qui apparaissent au milieu](https://antoineboucher.info/CV/blog/projects/notes/wearmachine/images/normals-scans.webp &#34;La même zone à la 1re, 3e, 5e et 8e numérisation, de gauche à droite puis de haut en bas.&#34;)
+
+Ces quatre images sont des cartes de normales. Chaque couleur dit vers où regarde ce petit bout de surface : une zone plate est uniforme, et une rayure se voit comme une ligne claire et une ligne sombre côte à côte. Sur la première numérisation, on ne voit que la texture d&#39;origine. À la troisième, des lignes traversent le milieu dans le sens du glissement. À la huitième, elles forment une large bande, alors que le relief autour est encore celui du départ. C&#39;est pour cela que les numérisations doivent être alignées : sinon, on ne distinguerait pas une nouvelle rayure d&#39;une ancienne qui s&#39;est déplacée.
+
+L&#39;appui est plus doux que les marques le laissent croire. Une masse de 100 g pèse environ 1 N, et les échantillons du jeu de données font 50 sur 40 mm. Répartie sur cette surface, elle exerce à peu près 490 Pa, la pression au fond d&#39;un verre qui contient 5 cm d&#39;eau. C&#39;est la distance qui fait le travail : 8000 mm, ce sont 40 allers-retours d&#39;une course de 100 mm.
 
 ## Comment le mouvement est câblé
 
@@ -9151,6 +10007,20 @@ Ainsi, `Cartboard/Raw/Normal/S60/200g/800mm` désigne du carton, grain 60, une m
 | PLA (imprimé en 3D) | plusieurs grains, mouvement linéaire ou non |
 | Papier abrasif neuf | références du grain 40 à 240 |
 
+En voici une : du carton frotté sur du grain 60 sous une masse de 200 g.
+
+![Quatre cartes de relief colorées du même carton : des fibres désordonnées au départ, puis un sillon horizontal, puis une bande de crêtes](https://antoineboucher.info/CV/blog/projects/notes/wearsurfacesdatasets/images/cardboard-scans.webp &#34;Cartes de normales après 0, 400, 1200 et 2400 mm de glissement, de gauche à droite puis de haut en bas. Tirées des diapositives d&#39;exemple du dépôt.&#34;)
+
+À 0 mm, on ne voit que les fibres du papier. À 400 mm, quelques grains ont creusé un mince sillon. À 1200 mm, c&#39;est une bande, et à 2400 mm des lignes plus pâles sont apparues en dessous. Regardez aussi la courte marque en diagonale en bas à droite : elle apparaît à 400 mm et reste ensuite à sa place. Ce sont des marques comme celle-là qui permettent de superposer les numérisations.
+
+Une bonne comparaison ne change qu&#39;une chose à la fois. Ces groupes de séquences le permettent :
+
+| Question | Séquences à comparer | Distances en commun |
+| --- | --- | --- |
+| Que change la charge ? | Carton, 10, 20, 50, 100 et 200 g | 0, 200, 400, 800, 1200, 2000 et 2400 mm |
+| Que change le grain ? | PLA, linéaire, grains 60, 120 et 240 | 0, 200, 400, 600 et 800 mm |
+| Que se passe-t-il sur une longue distance ? | Mousse seule, grain 40, 200 g | 0, puis des paliers jusqu&#39;à 8000 mm |
+
 Les mêmes enregistrements sont aussi empaquetés en archives WebDataset, de `shard-0000.tar` à `shard-0839.tar`, pratiques pour du code d&#39;entraînement qui lit les fichiers en flux.
 
 ## Pourquoi il faut aligner les numérisations
@@ -9279,7 +10149,7 @@ Python, pandas et pyarrow gèrent les tables, OpenCV le traitement d&#39;image. 
 
 - Le README et `metadata.json` nomment Alu et Resin, mais aucune donnée ni séquence de ce type n&#39;est dans le dépôt.
 - L&#39;arborescence de PNG qui sert à construire le jeu de données n&#39;est pas incluse.
-- Les séquences ont des longueurs très différentes. Certaines n&#39;ont que deux paliers, et un palier de mousse s&#39;appelle `4000000mm`, ce qui ne colle pas avec le reste du jeu (8000 mm au plus).
+- Les séquences ont des longueurs très différentes. Certaines n&#39;ont que deux paliers, et deux paliers ont un nom douteux : `4000000mm` pour la mousse et `200000mm` pour le PLA. Le reste du jeu s&#39;arrête à 8000 mm : laissez ces deux-là de côté tant qu&#39;ils ne sont pas vérifiés.
 - `docs/README.md` et `metadata.json` donnent des réglages de capture différents : lisez-les comme des descriptions, pas comme un étalonnage.
 - Aucun test automatisé.
 
@@ -9431,6 +10301,10 @@ this.wearAccumulation[canvasIdx] &#43;= finalWearRate;
 
 Ce multiplicateur est un choix visuel du code, pas une loi mesurée de la tribologie, l&#39;étude du frottement et de l&#39;usure.
 
+Il a une conséquence facile à manquer : un retour compte comme une nouvelle direction. Si on frotte en va-et-vient, l&#39;habitude s&#39;efface à chaque demi-tour. Les deux traces ci-dessous couvrent la même distance avec le même bloc. Glissez le bloc pour faire la vôtre, ou changez d&#39;abord sa masse et sa taille.
+
+Réduisez de moitié le côté du bloc et la coupe se creuse, parce que la même masse appuie sur quatre fois moins de surface. Il manque un curseur pour le matériau, et c&#39;est normal. La règle ne connaît pas la dureté : la constante `K` vaut 0,15 pour tous les sols, bois ou acier.
+
 ## Lancer le projet
 
 Les pages utilisent des modules ES : un navigateur ne les charge pas directement depuis le disque. Ces commandes viennent du README de `docs/` ; je ne les ai pas relancées pour cette page.
@@ -9496,7 +10370,7 @@ Aucun compte, aucun code serveur, aucune étape de construction. Pour essayer un
 
 ## Un mot de cinq lettres, six essais
 
-Le but écrit dans le README tient en une ligne : un Wordle en plusieurs langues. On tape un mot de cinq lettres. Vert : bonne lettre, bonne place. Jaune : la lettre est dans la réponse, ailleurs. Gris : elle n&#39;y est pas.
+WordsEnigma est un jeu dans le navigateur : on cherche un mot français caché en six essais, sur le modèle du célèbre Wordle. Le but écrit dans le README tient en une ligne : le même jeu en plusieurs langues. On tape un mot de cinq lettres. Vert : bonne lettre, bonne place. Jaune : la lettre est dans la réponse, ailleurs. Gris : elle n&#39;y est pas.
 
 Ce dépôt est un fork de `UFOKEK/WordsEnigma`. Les commits de cette copie, et ceux que j&#39;ai consultés dans l&#39;original, portent mon nom. Le dépôt de l&#39;organisation est allé plus loin ensuite (réécriture React terminée, espagnol, remise à zéro et minuterie) ; ces ajouts ne sont pas décrits ici.
 
@@ -9581,14 +10455,28 @@ for (let i = 0; i &lt; attempt.length; i&#43;&#43;) {
 - Lignes 22-24 : Trouvée ailleurs : jaune.
 - Lignes 28-31 : Toujours sans couleur : gris.
 
-Un cas passe encore entre les mailles. Une lettre jaune ne marque pas la lettre de la réponse comme prise. Avec deux A dans l&#39;essai et un seul dans la réponse, à une autre place, les deux peuvent devenir jaunes. La correction tient en une ligne : poser la marque dans la branche jaune aussi.
+Un cas passe encore entre les mailles. Disons que la réponse est LIVRE et que vous tapez LEVER :
+
+| Votre lettre | L | E | V | E | R |
+| --- | --- | --- | --- | --- | --- |
+| Après la première passe | vert | | vert | | |
+| Après la deuxième passe | vert | jaune | vert | **jaune** | jaune |
+| Ce qu&#39;il faudrait | vert | jaune | vert | gris | jaune |
+
+La réponse n&#39;a qu&#39;un seul E, et pourtant les deux deviennent jaunes, car une lettre jaune ne marque jamais la lettre de la réponse comme prise. La correction demande deux marques dans la branche jaune : cette lettre de la réponse est prise, et cette lettre de l&#39;essai a servi. Avec la première marque seule, une lettre de l&#39;essai pourrait occuper deux places de la réponse et n&#39;en laisser aucune à sa jumelle.
+
+Ci-dessous, un premier essai est déjà joué, coloré selon les mêmes règles. Cochez la case pour appliquer la correction, puis trouvez le mot.
+
+## La liste de mots français
+
+La page apporte son propre dictionnaire, un fichier de 4 629 entrées de cinq lettres sans accents. Sans les accents, des mots comme « abîme » et « abîmé » se confondent : le fichier compte donc 3 668 graphies différentes. Pour le joueur, cela change deux choses : on ne tape jamais d&#39;accent, et un mot absent du fichier est refusé sans coûter d&#39;essai.
 
 ## Le lancer
 
-Il faut Node 14.19 à 16, Yarn et une base PostgreSQL. Ces commandes suivent le README et les fichiers du projet ; je ne les ai pas exécutées.
+Il faut Node 14.19 à 16, Yarn et une base PostgreSQL. Ces commandes suivent le README et les fichiers du projet, avec un mot de passe à choisir. Je ne les ai pas exécutées.
 
 ```bash
-docker run --name=db -e POSTGRES_USER=admin -e POSTGRES_PASSWORD=admin -p 5432:5432 -d postgres
+docker run --name=db -e POSTGRES_USER=admin -e POSTGRES_PASSWORD=choose-one -p 5432:5432 -d postgres
 cd WordsEnigma
 yarn install
 yarn rw prisma migrate dev
@@ -9603,7 +10491,7 @@ Mettez d&#39;abord votre propre `DATABASE_URL` et un long `SESSION_SECRET` aléa
 | Il utilise | Pour | À savoir |
 | --- | --- | --- |
 | Ports 8910 et 8911 | Web et API | Valeurs par défaut de Redwood |
-| PostgreSQL, port 5432 | Comptes et mots | Le mot de passe d&#39;exemple ne convient qu&#39;à un essai local |
+| PostgreSQL, port 5432 | Comptes et mots | Choisissez votre propre mot de passe, même pour un essai local |
 | Internet, pendant le chargement | Définitions du Wiktionnaire et de le-dictionnaire.com | Beaucoup de requêtes : ménagez ces sites |
 
 ## Avant de le mettre en ligne
@@ -9670,6 +10558,18 @@ Le fichier CSV sauvegardé fait survivre la leçon : sans clé, avec une clé ex
 Une moyenne mobile exponentielle (EMA) est une moyenne courante qui fait davantage confiance aux jours récents. Avec une période de 20, chaque nouveau prix pèse 2 / 21, soit environ 0,095, et la moyenne précédente garde le reste. Si la moyenne valait 100 et que la clôture du jour est 110, la nouvelle moyenne vaut environ 100,95. Elle avance vers le prix, lentement. Avec une période de 200, encore plus lentement.
 
 Le projet trace les moyennes de 9, 12, 20, 26, 50, 100 et 200 jours pour qu&#39;on voie ce retard. Un croisement de deux courbes ne prouve pas qu&#39;une transaction rapporterait de l&#39;argent.
+
+## La même action, une fois à l&#39;envers
+
+Deux notebooks tracent le cours d&#39;Apple avec une moyenne sur 20 jours, à partir des mêmes données. Leurs graphiques enregistrés racontent des histoires contraires.
+
+![Courbe de prix noire qui part de 180 environ et descend vers 55, avec des moyennes sur 20 jours en rouge et en vert et un axe numéroté de 0 à 1200](https://antoineboucher.info/CV/blog/projects/notes/workshop1/images/newest-first.webp &#34;Chapitre 4. L&#39;axe horizontal est un numéro de ligne.&#34;)
+
+![Courbe de prix bleue qui monte d&#39;environ 55 en 2018 à environ 180 en 2023, suivie d&#39;une moyenne sur 20 jours en rouge](https://antoineboucher.info/CV/blog/projects/notes/workshop1/images/oldest-first.webp &#34;Chapitre 5. L&#39;axe horizontal est une date.&#34;)
+
+Apple n&#39;a pas chuté. Le service de prix envoie le jour le plus récent en premier, et le chapitre 4 trace les lignes dans l&#39;ordre d&#39;arrivée : le temps va de droite à gauche. Les moyennes sont fausses aussi, car celle d&#39;un jour donné est faite avec les jours qui l&#39;ont suivi. Le chapitre 5 ajoute la ligne manquante, `df.sort_values(&#39;date&#39;, inplace=True)`.
+
+La paire fait un bon exercice. Avant de se fier à un indicateur, on regarde l&#39;axe.
 
 ## Des indicateurs en quelques lignes
 
@@ -9743,6 +10643,7 @@ Mettez vos clés à la place des valeurs d&#39;exemple dans votre propre copie e
 ## Aspérités connues {#limits}
 
 - Le notebook du projet cherche son fichier de secours à `./5.0-project/apple_stock_data.csv`. Jupyter démarre habituellement un notebook dans son propre dossier, où ce chemin n&#39;existe pas. Gardez seulement le nom du fichier.
+- La cellule suivante de ce notebook reconstruit son tableau à partir de `historical_data`, un nom qui n&#39;existe que dans la fonction de téléchargement. Dans une session neuve, elle s&#39;arrête sur une `NameError`. Supprimez cette ligne : `df` contient déjà les prix.
 - Certains exemples utilisent des adresses fictives comme `api.exemple.com`, qui ne répondront pas.
 - Les versions de `requirements.txt` ne sont pas fixées et les services boursiers changent. Des cellules plus anciennes peuvent demander une mise à jour.
 - Dans la copie Markdown de l&#39;exemple d&#39;indicateurs, il manque une parenthèse à la dernière cellule.

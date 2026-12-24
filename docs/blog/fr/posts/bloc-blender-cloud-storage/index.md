@@ -20,7 +20,7 @@ Sortir un modèle d'un stockage infonuagique pour l'ouvrir dans Blender passe d'
 
 Quelques mots aident pour la suite. Un *compartiment* (*bucket* en anglais) est un contenant nommé sur le serveur de stockage, et tout ce qu'on envoie va dans l'un d'eux. Une *clé d'accès* est une paire de codes qui dit au serveur qui fait la demande, un peu comme un nom d'utilisateur et un mot de passe réservés aux programmes. S3 est le service d'Amazon, devenu si courant que d'autres serveurs ont copié sa façon de répondre aux requêtes. MinIO est l'un d'eux.
 
-Prendre en charge MinIO semble se résumer à changer une adresse, et c'est presque le cas. Les opérations sont les mêmes : lister, télécharger, envoyer. Ce qui change, c'est l'endroit où se trouve le serveur et l'usage ou non de HTTPS. L'extension garde maintenant ces réglages pour chaque connexion, et un menu du panneau latéral choisit celle qui est active.
+Prendre en charge MinIO semble se résumer à changer une adresse, et c'est presque le cas. Les opérations sont les mêmes : lister, télécharger, envoyer. Ce qui change, c'est l'endroit où se trouve le serveur et l'usage ou non de HTTPS. L'extension garde maintenant ces réglages pour chaque connexion, et une liste dans les préférences de l'extension choisit celle qui est active.
 
 ## Des dossiers qui n'existent pas
 
@@ -63,7 +63,7 @@ Fil principal --> Vous: Dessine les dossiers
 
 ## Ce qu'il faut savoir avant de l'essayer
 
-Elle a les limites d'un projet de trois jours. Elle demande une seule page de résultats au serveur, c'est-à-dire les 1 000 premiers objets. Passer d'une connexion S3 à une autre peut continuer d'afficher la première jusqu'au redémarrage de Blender. J'ai aussi commencé une recherche tolérante aux fautes de frappe que le panneau n'utilise pas encore; la boîte compare du texte simple.
+Elle a les limites d'un projet de trois jours. Avec S3, elle demande une seule page de résultats au serveur, c'est-à-dire les 1 000 premiers objets. Les noms arrivent en ordre alphabétique : dans un compartiment de 2 500 fichiers, on voit les `chairs` et pas les `windows`, sans aucun message. La bibliothèque de MinIO, elle, redemande jusqu'à ce que la liste soit complète. Passer d'une connexion S3 à une autre peut continuer d'afficher la première jusqu'à ce qu'on télécharge un fichier ou qu'on redémarre Blender. J'ai aussi commencé une recherche tolérante aux fautes de frappe que le panneau n'utilise pas encore; la boîte compare du texte simple.
 
 Les clés d'accès sont enregistrées dans les préférences de Blender. Créez une clé qui donne accès à un seul compartiment et à rien d'autre, et ne partagez pas un dossier de préférences qui la contient.
 

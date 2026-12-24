@@ -2,7 +2,7 @@
 post_kind: article
 title: "Numériser mon appartement avec un iPhone et Rhino"
 date: 2024-01-02T10:00:00-05:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "En une soirée, un iPhone avec LiDAR et l'application iRhino ont fait de notre appartement un modèle 3D coté, assez bon pour parler des meubles."
 translationKey: rhino-lidar-apartment-scan
 topic: maker
@@ -47,6 +47,16 @@ L'application ne cache pas sa précision. Chaque longueur est précédée du sig
 C'est bien assez pour savoir si on peut circuler autour d'une table, ou quel mur peut recevoir la longue étagère. Ce n'est pas assez pour commander un comptoir ou une porte, et pour ça je sortirais encore le ruban à mesurer.
 
 Prenons le ≈2,4 de la numérisation. La vraie longueur peut se trouver n'importe où entre 2,35 et 2,45 m. Disons que je veux centrer une table de 0,9 m de large dans cet espace. Sur papier, il reste 75 cm de chaque côté. Avec l'arrondi, c'est entre 72,5 et 77,5 cm, et personne ne verrait la différence en passant. Pour un comptoir coupé à 2,4 m pile, c'est une autre histoire : il pourrait être 5 cm trop long et ne jamais entrer. Et tout ça ne compte que l'arrondi, pas l'erreur du capteur lui-même.
+
+Le même raisonnement dit quand se lever pour aller chercher le ruban. Supposons qu'une porte affiche ≈0,8. Elle fait en réalité entre 0,75 et 0,85 m de large. Essayons d'y faire passer trois choses :
+
+| Largeur du meuble | Porte la plus étroite possible, 0,75 m | Porte la plus large possible, 0,85 m | Quoi faire |
+| --- | --- | --- | --- |
+| 0,70 m | Passe | Passe | Se fier à la numérisation |
+| 0,80 m | Coincé | Passe | Mesurer la porte |
+| 0,90 m | Coincé | Coincé | Se fier à la numérisation et chercher un autre meuble |
+
+Seule la rangée du milieu demande un ruban. La numérisation fait son travail en disant quelle mesure vaut la peine d'être prise.
 
 ## Comparer avec un plan dessiné
 

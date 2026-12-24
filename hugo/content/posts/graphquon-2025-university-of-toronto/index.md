@@ -1,7 +1,7 @@
 ---
 title: "Two years of GraphQuon, from the website to the podium"
 date: 2025-11-15T10:00:00-05:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "I helped host GraphQuon 2024 at ÉTS and rebuilt its website, then presented Where to Wear? in Toronto in 2025. Slides included."
 translationKey: graphquon-2025-university-of-toronto
 topic: graphics
@@ -65,7 +65,11 @@ The bowl and the pan fit this list. A spoon slides around, so the marks curve. A
 
 GraphQuon exists for feedback, and what I heard was about proof. How would we validate this kind of wear on real things, garments for example, instead of only in simulation?
 
-The slides had the start of an answer: a GelSight sensor, a bench that rubs samples against an abrasive, and an atlas of wear states to interpolate between. It deserved more room, and it got it. Measured samples are a full part of [the thesis I defended the following summer]({{< ref "/posts/thesis-wear-texture-space/index.md" >}}).
+The slides had the start of an answer: a GelSight sensor, a bench that rubs samples against an abrasive, and an atlas of wear states to interpolate between.
+
+A GelSight sensor is a soft, coated pad with lights and a camera behind it. Press it on a surface and the pad takes the shape of every scratch, so the camera photographs the relief and the colour of the material no longer gets in the way. That makes a fair comparison possible: rub a real sample a known number of times, press the sensor on it, then ask the simulation for the same rubbing and put the two pictures side by side.
+
+The question deserved more room, and it got it. Measured samples are a full part of [the thesis I defended the following summer]({{< ref "/posts/thesis-wear-texture-space/index.md" >}}).
 
 ![Two people in winter coats in a downtown Toronto lot at night, with the CN Tower lit in red behind them](images/toronto-cn-tower-night.webp "Downtown Toronto, November 2025.")
 

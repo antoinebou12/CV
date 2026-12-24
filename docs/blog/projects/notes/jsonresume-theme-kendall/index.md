@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/jsonresume-theme-kendall/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/jsonresume-theme-kendall
@@ -78,9 +78,36 @@ if (resumeObject.work && resumeObject.work.length) {
 
 - Lines 1-2: A flag says "there is at least one job", so the template can print the section title once or not at all.
 - Lines 3: Every job is prepared the same way.
-- Lines 4-8: `2021-05-01` becomes `May ` and `2021`. The month comes from a lookup by the sixth and seventh characters.
+- Lines 4-8: `2021-05-01` becomes `May` and `2021`. The month comes from a lookup by the sixth and seventh characters.
 - Lines 9-14: No end date means the job is current, so the page says Present.
 - Lines 15-21: Bullet points are shown only if the first one is not empty.
+
+## A tiny résumé, followed through {#example}
+
+Take this invented file, with one job and one school:
+
+```json
+{
+  "work": [
+    { "name": "Corner Bakery", "position": "Baker", "startDate": "2021-05-01" }
+  ],
+  "education": [
+    { "institution": "Example College", "startDate": "2018-09", "endDate": "2021-04" }
+  ]
+}
+```
+
+I followed it through the code by hand, without running the theme:
+
+| In the file | What the code leaves for the template | What the page prints |
+| --- | --- | --- |
+| One job in `work` | `workBool` is true | The title "Work Experience" |
+| `startDate` is `2021-05-01` | `May` and `2021` | May 2021 |
+| No `endDate` | `Present` | May 2021 – Present |
+| Nothing in `awards` | No flag at all | No "Awards" title |
+| A school from 2018 to 2021 | `2021` and `2018` | 2021 2018, in my copy's order |
+
+A date with only a year, such as `2021`, still works: no month is found, so the page prints the year alone.
 
 The same idea repeats for volunteering, education, awards and publications. It costs some repeated code, and it keeps the template easy to read for someone who only wants to change the look.
 

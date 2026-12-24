@@ -2,7 +2,7 @@
 project_docs: ipc-toolkit
 title: "D'une compilation GPU brisée à la friction anisotrope d'IPC Toolkit"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Cinq demandes de fusion acceptées dans une bibliothèque de contact en C++, d'un correctif de deux lignes à une friction qui dépend de la direction."
 translationKey: ipc-toolkit-contact-library
 topic: graphics
@@ -51,6 +51,12 @@ for (size_t i = 0; i < tangential_collisions.size(); ++i) {
 ```
 
 La première paire de nombres est la friction statique, celle qui retient un objet immobile. La seconde est la friction cinétique, celle qui le freine une fois en mouvement. Si on presse deux surfaces l'une contre l'autre avec 10 N, elles résistent, avant de glisser, avec au plus 8 N dans la première direction, 4 N dans la seconde et environ 6,3 N à 45 degrés.
+
+Faites tourner la flèche pour voir les autres angles. La baisse n'est pas régulière : de 0 à 30 degrés la friction bouge à peine, et de 45 à 75 elle tombe de 6,3 N à 4,4 N.
+
+{{< try "friction" >}}
+
+La recette a deux étapes. L'ellipse donne une longueur : la force de la friction dans cette direction. La bibliothèque place ensuite cette longueur droit contre le mouvement. La friction retient l'objet plus ou moins, mais ne le dévie jamais sur le côté. La section suivante s'appuie sur ce détail.
 
 ## Un PDF dans la révision
 

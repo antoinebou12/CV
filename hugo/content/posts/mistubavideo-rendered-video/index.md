@@ -2,7 +2,7 @@
 project_docs: mistubavideo
 title: "Filming a simulation after it has finished"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "MistubaVideo replays recorded simulations through the Mitsuba 3 path tracer, and profiling it cut the time per frame from 1.3 s to 0.5 s."
 translationKey: mistubavideo-rendered-video
 topic: graphics
@@ -53,13 +53,15 @@ mitsuba-video encode output/demo/render_plain --fps 40 --hold 0
 
 The first line generates a small example, a cube thrown through the air, so the tool can be tried without any simulator. If a long render is interrupted, `--resume` picks up the finished frames and refuses to mix them with different settings.
 
+![Four rendered frames of a blue cube tumbling through the air onto a grey floor](images/cube-throw.webp "Four frames of that example, from the repository's README. The recording behind them is only a list of positions and rotations.")
+
 ![A white box and a smaller grey box in a dim room with a green wall and a red wall](images/spotlight.png "A lighting test. Lights and cameras belong to the renderer, so they can change without touching the recording.")
 
 ## The path tracer was innocent
 
 When a path tracer is slow, the light simulation is the obvious suspect. Profiling a recording of twenty cubes on a plate said otherwise. A frame took 1.3 seconds, and only 0.19 of it was spent tracing light. The rest went into preparing textures: every frame rebuilt the full surface of the plate, even when one scratch had changed. Startup took about 25 seconds, mostly because the same images were decoded several times.
 
-The fix was to do less. The surface is now divided into tiles and only those that changed are blended again, with a test that checks the result is identical to a full rebuild. Images are decoded once and shared. The same scene went to 0.50 seconds per frame, and startup to about 6 seconds.
+The fix was to do less. The surface is now divided into tiles and only those that changed are blended again, with a test that checks the result is identical to a full rebuild. A tile is 128 pixels wide, so a texture of 4096 by 4096 pixels has 1,024 of them. A scratch that crosses five tiles costs those five and a thin margin around each, instead of the whole 17 million pixels. Images are decoded once and shared. The same scene went to 0.50 seconds per frame, and startup to about 6 seconds.
 
 What that means for a video of 240 frames, ten seconds at 24 frames per second:
 

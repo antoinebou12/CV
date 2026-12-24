@@ -50,7 +50,9 @@ The version you are reading grew out of a new repository in January 2026. The CV
 
 I chose a much simpler theme for the blog and wrote the pages I needed on top of it. The colours, the spacing and the rules for motion are written down in [one design document](https://github.com/antoinebou12/CV/blob/main/DESIGN.md), so the CV and the blog look related without being identical. When I fix the header of an article, it is fixed on every article.
 
-It took until December 2026 for the two CVs to share their facts. Jobs, projects and education are now written once, in a data file that holds the English and the French side by side. Scripts turn it into the web pages, the plain-text versions and the matching parts of the PDF. The list of skills in the PDF still has a file of its own. I can live with that, because an automatic check tells me when a generated page no longer matches its source.
+![Project page of the current site in light colours: the list of sections on the left, then the title, a short description, a button to the code and a few figures about the repository](https://antoineboucher.info/CV/blog/posts/portfolio-hugo-website-refonte/images/site-december-2026.en.webp "A project page in December 2026: what it is, where the code is, then the story.")
+
+It took until December 2026 for the two CVs to share their facts. Jobs, projects and education now live in data files that hold the English and the French side by side. Scripts turn them into the web pages, the plain-text versions and the matching parts of the PDF. Two loose ends remain. The list of skills in the PDF still has a file of its own, and each job has a short text for the PDF and a longer one for the web. I can live with that, because an automatic check tells me when a generated page no longer matches its source. The page about [this site's code](https://antoineboucher.info/CV/blog/projects/notes/cv/) follows one real line of my CV from the data file to the PDF.
 
 *Diagram: Two places to write, one website at the end. Everything between them is done by scripts.*
 
@@ -64,11 +66,13 @@ The project pages had a different version of the same problem. Each one had grow
 
 ## Showing the thing itself
 
-The part I like most replaced a lot of text. When a project can run in a browser, its page now runs it, once you press start. [FlashGames](https://antoineboucher.info/CV/blog/projects/notes/flashgames/), for example, is a small collection of old Flash games I put online, and a paragraph about them would be a poor substitute:
+The part I like most replaced a lot of text. When a project can run in a browser, its page now runs it, once you press start. [FlashGames](https://antoineboucher.info/CV/blog/projects/notes/flashgames/), for example, is a collection of three Flash games I made around age 12, and a paragraph about them would be a poor substitute:
 
 FlashGames | https://antoinebou12.github.io/FlashGames/ | Old Flash games that still run in a browser
 
 Nothing loads until you ask for it, which keeps the page light for readers who came for the text.
+
+When the real program cannot run in a page, I sometimes build a small model of its main idea. On the [uml-skill page](https://antoineboucher.info/CV/blog/projects/notes/uml-skill/#link), you type a diagram and watch it shrink into a web address. Trying it takes less time than reading a paragraph about compression.
 
 Each rebuild fixed something real. What made the site easier to look after was having fewer places where the same fact is written. Before adding a page, I would now look for the one that already tells that story.
 

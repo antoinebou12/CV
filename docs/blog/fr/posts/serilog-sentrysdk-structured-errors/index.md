@@ -26,6 +26,8 @@ Voici le même échec, conservé des deux façons :
 | Numéro de commande | Noyé dans le texte | Un champ, `OrderId = 512` |
 | Trouver tous les échecs de la commande 512 | Chercher la phrase, qui a pu changer | Filtrer sur le champ |
 
+Vous pouvez l’essayer ici. Remplacez 512 par un autre numéro de commande : la phrase change, mais pas le message que reçoit Sentry, et le numéro reste dans son propre champ.
+
 Utilisés séparément, ils détiennent chacun la moitié de l’histoire. Le journal sait ce que l’application était en train de faire, et Sentry sait ce qui a explosé. Dans Serilog, un composant qui envoie les journaux quelque part s’appelle un *sink*. La pièce manquante était donc un sink qui livre à Sentry.
 
 Il en existait déjà un, [serilog-sinks-sentry](https://github.com/serilog-contrib/serilog-sinks-sentry), et je suis parti de celui-là. Ma version repose sur le SDK .NET de Sentry et se configure depuis `appsettings.json`. Le premier commit date du 5 juin 2023. Ce même été, j’étais développeur infonuagique chez IONODES, où l’intégration de Sentry avec Serilog en C# faisait partie de mon travail.

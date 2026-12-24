@@ -2,7 +2,7 @@
 post_kind: article
 title: "Des jeux Flash à l'infonuagique et à la recherche en infographie"
 date: 2023-12-30T10:00:00-05:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Des jeux Flash et d'un makerspace aux plateformes infonuagiques, à l'enseignement du DevSecOps et à un mémoire en infographie."
 translationKey: software-engineering-journey
 topic: career
@@ -63,6 +63,18 @@ Je suis arrivé à l'École de technologie supérieure (ÉTS) par le cheminement
 J'ai retrouvé le même problème en logiciel depuis. Pendant le baccalauréat (2018 à 2023), mes stages consistaient surtout à relier des systèmes qui n'avaient pas été conçus ensemble. Chez Wandrian, c'étaient les paiements et une nouvelle interface de réservation pour des billets de train italiens, avec les tests Selenium qui en repéraient les régressions. Chez Power Go, un analyseur pour des catalogues de fournisseurs reçus en XML, JSON, CSV ou Excel. Chez Intact, en 2022, un parcours d'inscription en six étapes et des services de connexion en Kotlin, sur des microservices comptant plus de 10 000 utilisateurs actifs.
 
 Les catalogues de fournisseurs montrent bien ce que relier veut dire. Un fournisseur envoie son prix dans une colonne Excel, un autre dans une balise XML, un troisième dans un champ JSON. L'analyseur lit chaque format à sa façon et remet au reste du programme une seule sorte de produit. Ensuite, plus personne n'a besoin de savoir d'où il venait.
+
+Avec une pompe à vélo inventée, la même information peut arriver sous trois formes et repartir sous une seule :
+
+```text
+Fournisseur A, CSV    PUMP-7;Pompe à pied;24,95
+Fournisseur B, XML    <item sku="PUMP-7"><price>24.95</price></item>
+Fournisseur C, JSON   {"code": "PUMP-7", "priceCents": 2495}
+
+Après l'analyseur     code PUMP-7, prix 24.95
+```
+
+Une virgule pour les décimales, un autre nom pour le code, un prix en cents : chaque différence est banale, et chacune donne un mauvais prix si personne ne la remarque.
 
 À l'été 2023, j'ai rejoint IONODES comme développeur infonuagique sur une plateforme de vidéo et d'objets connectés. J'y ai conçu un modèle d'abonnement à trois niveaux avec Auth0 et relié les journaux C# à Sentry, une combinaison sur laquelle je travaille encore sous forme de [paquet .NET à code source ouvert]({{< ref "/posts/serilog-sentrysdk-structured-errors/index.fr.md" >}}).
 

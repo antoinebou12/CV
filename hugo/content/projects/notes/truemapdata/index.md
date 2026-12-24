@@ -1,7 +1,7 @@
 ---
 title: "TrueMapData: read, measure and export surface height maps"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A Python library and command line that reads TrueMap and GelSight height maps, measures wear and exports them for 3D graphics."
 translationKey: repository-note-truemapdata
 repository_note: "TrueMapData"
@@ -28,6 +28,19 @@ These are measured surfaces from the repository. Turn one, drag a cross-section 
 The layout is short. A text header and a comment come first, then the width and height of the grid, then the physical length of the patch in millimetres and two offsets, and finally one 32-bit number per point, row after row. A 400 by 400 capture is therefore 160,000 heights, or 640,000 bytes.
 
 The older version 1 layout has no offsets. Version 2 files do not all put the dimensions at the same byte, so the reader tries the likely positions.
+
+Here is `examples/v2/Dime.tmd`, a measured ten-cent coin, opened byte by byte.
+
+| Bytes | Content | Value in this file |
+| --- | --- | --- |
+| 0 to 31 | Header text | `Binary TrueMap Data File v2.0` |
+| 32 to 55 | Comment | `Created by TrueMap v6` |
+| 56 to 63 | Width and height, two integers | 300 and 300 |
+| 64 to 71 | Physical lengths, two floats | 18.957 and 18.957 mm |
+| 72 to 79 | Offsets, two floats | 0 and 0 |
+| 80 to the end | Heights | 0.2235, 0.2231 and 89,998 more |
+
+You can check it with a calculator: 80 + 300 × 300 × 4 = 360,080, exactly the size of the file. The GelSight samples in the same repository leave the comment empty, a single zero byte instead of 24, so their dimensions start at byte 33. Read that file with the table above and you would get a nonsense size. That is why the reader probes.
 
 {{< walk lang="python" file="tmd/utils/utils.py" url="https://github.com/ETSim/TrueMapData/blob/9ccfd7015c5b260d03df2795314c56ed629ac741/tmd/utils/utils.py#L570-L601" >}}
 # With offsets, read row by row
@@ -80,7 +93,17 @@ Take four heights in micrometres: 2, 2, 2 and 6. Their mean is 3, so they sit at
 | Sq | Root mean square of those distances | 1.73 µm |
 | Sz | Lowest point to highest point | 4 µm |
 
-Sq is larger than Sa because one tall point weighs more. The standard areal values (ISO 25178) come from the optional Surfalize package.
+Sq is larger than Sa because one tall point weighs more.
+
+Now the same formulas on real data: the three GelSight samples of the repository, computed for this page with a few lines of NumPy.
+
+| Sliding distance | Sa | Sq |
+| --- | --- | --- |
+| 0 mm | 5.1 µm | 8.1 µm |
+| 150 mm | 5.2 µm | 7.6 µm |
+| 300 mm | 5.1 µm | 7.3 µm |
+
+Sa hardly moves after 300 mm of sliding on an abrasive. It is one average over 24 million points, so it cannot say where something changed. For wear, you need the map of differences described [further down](#wear). The standard areal values (ISO 25178) come from the optional Surfalize package.
 
 ## From file to picture
 
@@ -106,7 +129,7 @@ Besides reading, the package draws heat maps, profiles and 3D surfaces; derives 
 
 ![Height profile along row 100, from 0 to 10 mm](images/readme-x-profile.png "README example: the cross-section at row 100, with the horizontal axis in millimetres.")
 
-## Measuring wear
+## Measuring wear {#wear}
 
 Scan a sample, rub it, scan it again. Where the second surface is lower, material is gone. Say three points lost 2, 1 and 0 µm and each point stands for a 10 by 10 µm square. The volume removed is (2 + 1 + 0) × 10 × 10 = 300 µm³.
 
@@ -189,6 +212,7 @@ The library is MIT. The roughness extra installs Surfalize, which is GPL-3.0, so
 
 - If a file cannot be parsed, the low-level reader logs an error and returns a grid of zeros. Check the values before trusting a measurement.
 - `TMD.dimensions` multiplies the grid size by `resolution_x` and `resolution_y`, which a loaded file does not set. For the physical size of a capture, read `x_length` and `y_length` in its metadata.
+- A point the instrument could not measure can be stored as -10,000,000,000. It is the case for 29% of `Euro coin.tmd`, and loading does not remove them. Mask them before you compute anything.
 - Volumes need the point spacing in both directions, and heights in consistent units.
 - The pictures on this page are repository examples, not research results.
 

@@ -38,6 +38,10 @@ That line is short enough for a beginner to own, and it raises good questions. A
 
 An exponential moving average is a running average that trusts recent days more. With a span of 20, today's price counts for 2/21, a little under 10%, and yesterday's average keeps the rest. If the average was 100 and the price closes at 110, the new average is about 100.95. With a span of 200, the same jump moves it by only 0.10. That is why the 200-day curve seems to be asleep.
 
+![Apple's closing price from September 2018 to September 2023 with seven exponential averages, from the 9-day line that hugs the price to the grey 200-day line far behind it](https://antoineboucher.info/CV/blog/posts/algoets-markets-first-competition/images/ema-chart.webp "The finished chart, as saved in the notebook. The longer the average, the further it trails.")
+
+The start of 2023 shows the delay. The price touched its low, $125.02, on 5 January. The 20-day average turned upward again on 11 January, and the 200-day one only at the beginning of February, when the price was already well on its way back up.
+
 ## Practice needed a market
 
 A notebook teaches you to read a price. It does not make you decide anything. For that you need a market, other players and something to lose, even if it is only a rank.

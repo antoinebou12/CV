@@ -1,7 +1,7 @@
 ---
 title: "Deux ans de GraphQuon, du site web au podium"
 date: 2025-11-15T10:00:00-05:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "J'ai aidé à accueillir GraphQuon 2024 à l'ÉTS et refait son site web, puis présenté Where to Wear? à Toronto en 2025. Diapositives incluses."
 translationKey: graphquon-2025-university-of-toronto
 topic: graphics
@@ -65,7 +65,11 @@ Le bol et le plat suivent cette liste. Une cuillère glisse en rond, alors les m
 
 GraphQuon existe pour les commentaires, et ceux que j'ai reçus portaient sur la preuve. Comment valider ce genre d'usure sur de vraies choses, des vêtements par exemple, au lieu de rester en simulation?
 
-Les diapositives contenaient un début de réponse : un capteur GelSight, un banc qui frotte des échantillons contre un abrasif et un atlas d'états d'usure entre lesquels interpoler. Le sujet méritait plus de place et il l'a eue. Les échantillons mesurés sont une partie entière du [mémoire que j'ai soutenu l'été suivant]({{< ref "/posts/thesis-wear-texture-space/index.fr.md" >}}).
+Les diapositives contenaient un début de réponse : un capteur GelSight, un banc qui frotte des échantillons contre un abrasif et un atlas d'états d'usure entre lesquels interpoler.
+
+Un capteur GelSight est un coussinet souple et enduit, avec des lumières et une caméra derrière. On le presse sur une surface et il épouse chaque rayure : la caméra photographie le relief, et la couleur du matériau ne gêne plus. La comparaison devient équitable : frotter un vrai échantillon un nombre connu de fois, presser le capteur dessus, puis demander le même frottement à la simulation et placer les deux images côte à côte.
+
+Le sujet méritait plus de place et il l'a eue. Les échantillons mesurés sont une partie entière du [mémoire que j'ai soutenu l'été suivant]({{< ref "/posts/thesis-wear-texture-space/index.fr.md" >}}).
 
 ![Deux personnes en manteau d'hiver dans un stationnement du centre-ville de Toronto la nuit, avec la Tour CN éclairée en rouge](images/toronto-cn-tower-night.webp "Centre-ville de Toronto, novembre 2025.")
 

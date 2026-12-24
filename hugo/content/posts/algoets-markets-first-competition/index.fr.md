@@ -1,7 +1,7 @@
 ---
 title: "Des soirées Python à une compétition boursière sur le campus"
 date: 2026-01-05T12:00:00-05:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "AlgoÉTS, le club de trading de l'ÉTS, a commencé par des ateliers Python. Sa première compétition MarkÉTS a réuni plus de 170 participants."
 translationKey: algoets-markets-first-competition
 topic: career
@@ -41,6 +41,10 @@ df['EMA_20'] = df['close'].ewm(span=20, adjust=False).mean()
 Cette ligne est assez courte pour qu'un débutant se l'approprie, et elle amène de bonnes questions. Les dates sont-elles dans le bon ordre ? Pourquoi la courbe de 200 jours réagit-elle si tard ? Et si on essayait une autre entreprise ? J'avais suivi cette dernière question quelques mois plus tôt : une même règle de moyennes mobiles, lancée sur des centaines de titres, est devenue nos [backtests par lots]({{< ref "/posts/batchbacktesting-engine/index.fr.md" >}}).
 
 Une moyenne mobile exponentielle est une moyenne qui avance avec le temps et se fie davantage aux jours récents. Avec une portée de 20, le prix du jour compte pour 2/21, un peu moins de 10 %, et la moyenne de la veille garde le reste. Si la moyenne était à 100 et que le prix ferme à 110, la nouvelle moyenne est d'environ 100,95. Avec une portée de 200, le même saut ne la déplace que de 0,10. Voilà pourquoi la courbe de 200 jours a l'air endormie.
+
+![Cours de clôture d'Apple de septembre 2018 à septembre 2023 avec sept moyennes exponentielles, de celle sur 9 jours qui colle au prix à celle sur 200 jours, en gris, loin derrière](images/ema-chart.webp "Le graphique terminé, tel qu'enregistré dans le notebook. Plus la moyenne est longue, plus elle traîne.")
+
+Le début de 2023 montre le retard. Le prix a touché son creux, 125,02 $, le 5 janvier. La moyenne sur 20 jours est repartie à la hausse le 11 janvier, et celle sur 200 jours seulement au début de février, quand le prix remontait déjà depuis un bon moment.
 
 ## Il manquait un marché
 

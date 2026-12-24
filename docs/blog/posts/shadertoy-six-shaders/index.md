@@ -87,6 +87,19 @@ Their code has its own licences, so the version above is a new, smaller one that
 
 The version here is also new. The pointer pulls the pattern toward it, and the light comes from treating the noise as a height map: compare each point with its two neighbours and you know which way the surface leans.
 
+## Change one number
+
+The fastest way to understand a shader is to break it a little. Open the code under a picture, change the line below, press Run, and guess the result before you look.
+
+| Shader | Find | Put | What happens |
+| --- | --- | --- | --- |
+| Domain warping | `fbm(st + r)` | `fbm(st)` | The last reading is no longer displaced. The shape is plain clouds again, and only the colours still swirl |
+| Domain warping | `* 3.0;` on the first line of `mainImage` | `* 10.0;` | You step back and see more of the same noise |
+| Golden spiral, fixed | `radians(137.508)` | `radians(120.0)` | 120° is a third of a turn, so every point lands behind another and the sunflower becomes three straight arms |
+| Sun rays, fixed | `theta * 12.0` | `theta * 5.0` | Five rays, one per cycle of the cosine |
+
+The third one shows why the golden angle matters. A single number separates a full disc from three lines.
+
 ## What I kept
 
 Borrowed code fails quietly. An extra `pow` or a missing `out` does not crash anything. The picture is just a little worse, and you have no way to know unless you read it.

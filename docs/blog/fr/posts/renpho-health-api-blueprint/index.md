@@ -86,5 +86,21 @@ La forêt aléatoire a échoué de façon plus visible. Elle ne peut répondre q
 
 Je garderais les capteurs, l’historique et l’habitude. Pour la prévision, je reviendrais à la droite, sur des valeurs quotidiennes, testée sur les semaines les plus récentes, et je ne la tracerais pas au-delà d’un mois. Si un modèle plus compliqué ne fait pas mieux, il n’a pas sa place.
 
+L’essentiel de la réparation est court. Les 30 mesures redeviennent 30 pas, et l’historique est coupé par date :
+
+```python
+# échantillons, 30 pas, 1 variable
+X = X.reshape(X.shape[0], X.shape[1], 1)
+
+# les premiers 80 %, par date
+cut = int(len(X) * 0.8)
+X_train, X_test = X[:cut], X[cut:]
+y_train, y_test = y[:cut], y[cut:]
+```
+
+L’outil d’optimisation doit ensuite choisir son favori à l’intérieur de la première partie, sans jamais toucher à la dernière.
+
+Je donnerais aussi le même adversaire à tous les modèles, une règle qui n’apprend rien : demain sera pareil à aujourd’hui. Elle ne coûte rien, et elle est difficile à battre pour un nombre qui bouge lentement. Une courbe qui perd contre elle n’est qu’une décoration.
+
 Une dernière précaution si vous faites quelque chose de semblable. Un export brut contient votre date de naissance, votre taille, votre numéro de compte et l’adresse matérielle de la balance à côté de chaque mesure. Retirez-les avant de partager un notebook. Quant aux mesures, elles vivent dans [mon homelab](https://antoineboucher.info/CV/blog/fr/posts/home-networking-evolution/), là où je les voulais au départ.
 

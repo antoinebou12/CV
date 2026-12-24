@@ -2,7 +2,7 @@
 post_kind: article
 title: "Apprendre à questionner avant de pitcher, à QcES"
 date: 2024-06-15T12:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Au printemps 2024, j'ai suivi QcES, un programme québécois qui initie les chercheurs à l'entrepreneuriat. Ce qui m'est resté : les entrevues."
 translationKey: qces-lean-discovery-pitch
 topic: career
@@ -54,6 +54,16 @@ Les gens à qui parler dépassent le client évident : ceux qui utilisent un sub
 Ensuite, il faut le dire à voix haute, en environ quatre-vingt-dix secondes, sans rien à l'écran. Sans diapos, une phrase vague n'a nulle part où se cacher.
 
 La structure qui revenait sans cesse tient en trois mots : intéresser, croire, rejoindre. Commencer par le problème et par ceux qui le vivent, avant de parler d'un produit. Donner ensuite une raison d'y croire : ce qu'on offre, ce qui le distingue, ce qu'on a déjà fait. Finir par une demande précise, comme une mise en contact, l'accès à un laboratoire ou de l'argent pour un but nommé.
+
+Revoici l'idée des laveuses, dans cet ordre. Tous les détails sont inventés :
+
+> **Intéresser.** Dans mon immeuble, quarante logements se partagent quatre laveuses. Le dimanche, les gens descendent trois étages avec leur panier, trouvent tout occupé et remontent.
+>
+> **Croire.** Nous posons un petit capteur sur chaque machine, et une page dit lesquelles sont libres. Nous l'avons essayé un mois dans une buanderie.
+>
+> **Rejoindre.** Nous cherchons deux gestionnaires d'immeuble prêts à l'essayer dans le leur cet automne.
+
+Le produit arrive dans la deuxième partie, et la demande est assez petite pour que quelqu'un dans la salle puisse dire oui.
 
 Les commentaires suivaient aussi une règle. Nommer une chose qui a marché, puis une chose qui rendrait le tout plus fort. C'est une petite contrainte, et la critique devient beaucoup plus facile à entendre.
 

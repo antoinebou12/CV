@@ -1,7 +1,7 @@
 ---
 title: "Simulateur: a stock market game you run yourself"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A Django platform from AlgoÉTS where an admin scripts a fictional market and teams trade its simulated stocks with live prices."
 translationKey: repository-note-simulateur
 repository_note: "Simulateur"
@@ -54,6 +54,12 @@ What each one means in practice:
 - **Monte Carlo.** The class simulates 100 geometric Brownian motion paths with zero drift, `S(t) = S(t−1) · exp(−σ²/2 · dt + σ · √dt · Z)`, and summarises them as a candle. This is the only multiplicative model, so it cannot cross zero. With the default `time_horizon=1`, though, the loop `for t in range(1, 1)` never runs, every path stays at `P`, and the candle is flat.
 
 Because the first five models add an absolute step to the price, nothing stops a price from going below zero. The game-dashboard screenshot below shows exactly that: the Cambridge City Football Club stock trades around −146.
+
+The starting data makes it likely. That stock begins at 4.83, and the first simulation uses Brownian motion with a rate of 0.6. A step of 0.6 is nothing for a share worth 100, and an eighth of a share worth 5. Try both prices below, then compare the models.
+
+{{< try "simulateur" >}}
+
+A real share cannot be worth less than nothing. The usual repair is to multiply instead of adding: a step of plus or minus 2% shrinks as the price shrinks, so it never reaches zero. The Monte Carlo class already has that formula.
 
 ### One tick, in code
 
@@ -116,7 +122,7 @@ Server --> Player: Success and an order id
 
 The consumer (`simulation/channels/consumers.py`) joins one group per room and dispatches incoming messages by their `type`: `stock`, `news`, `trigger`, `event` and `transaction`. Each handler re-broadcasts to the group, and the matching `*_update` method sends the payload back down to every connected browser. The game dashboard (`templates/dashboard/game_dashboard.html`) reads the simulation id from the `simulation_manager_id` query parameter (default `1`), reconnects up to ten times at five-second intervals, and routes messages that carry a `ticker` and a `timestamp` to the chart buffer.
 
-## Buying a share, and a lesson about trust
+## Buying a share, and a lesson about trust {#trust}
 
 {{< walk lang="python" file="simulateur/simulation/api/portfolio.py" url="https://github.com/AlgoETS/Simulateur/blob/77f9e70c9982784327ac522c6dc6fcd050ad2ffc/simulateur/simulation/api/portfolio.py#L40-L58" >}}
 # Get the latest price from StockPriceHistory
@@ -142,11 +148,11 @@ if user_portfolio.balance < total_cost:
 1-5 | The server looks up the latest candle. No price history means no trade.
 8 | The price comes from the request when there is one. The stored close is only the fallback.
 9-10 | A price that is not a number is rejected.
-12-13 | The quantity must be positive. The price is not checked against zero or against the market.
+12-13 | The quantity must be positive.
 15-19 | The cost is compared with the portfolio balance before anything is written.
 {{< /walk >}}
 
-Line 8 is the one to change before a real game: a player who edits the request chooses the price. A server should take prices from its own data and take only the stock and the quantity from the client.
+Line 8 is the one to change before a real game. The browser belongs to the player, so nothing it sends is proof of anything. A server should take prices from its own data and accept only the stock and the quantity from the client.
 
 ## Screens {#screens}
 
@@ -183,7 +189,7 @@ python3 run.py --install
 python3 run.py --start-simulation 1
 ```
 
-`--install` creates a local-development superadmin with the README's sample `admin`/`admin` login and seeds the database; change it before exposing the app. Another superadmin can be created with your own values:
+`--install` creates a local-development superadmin with the README's sample login and seeds the database; change it before exposing the app. Another superadmin can be created with your own values:
 
 ```shell
 python3 manage.py createsuperadmin --username=<name> --password=<password> --email=<email>
@@ -242,10 +248,10 @@ The repository also ships a certificate and its private key for `localhost` in `
 - The `monte_carlo` model returns flat candles with its default one-step horizon, and the additive models allow negative prices (see [How prices move](#price-engine)).
 - The consumer sends news as `{"type": "news", "message": …}`, but the game dashboard reads `messageData.news_items` and `messageData.transactions`, so WebSocket news and transactions arrive as `undefined` on that page.
 - The `interval` setting is stored and re-applied but the loop only sleeps for `timer_step`.
-- The buy and sell view accepts a `price` field from the request and only falls back to the latest close when it is missing.
+- The buy and sell view still has to take its price from the server alone (see [the lesson about trust](#trust)).
 - `backtesting/batchbacktesting.py` imports `src.data` and `strategies` modules that are not in the repository.
 - The AI endpoints need a reachable Ollama server; `entrypoint.sh` starts one and pulls a model, but the Dockerfile and compose file do not use it.
-- Defaults use weak demo credentials (`admin`/`admin`, `minioadmin`, `postgres`), and `scripts/` contains a localhost certificate and key.
+- The sample credentials are for a local demo only, and `scripts/` contains a localhost certificate and key.
 - Access rules need a review before anyone hosts the game in public.
 - `env-default` points Celery at `localhost`, which inside a container is not the Redis service.
 

@@ -104,6 +104,26 @@ C’est un réglage courant quand on ajoute un analyseur à un vieux projet et q
 
 Les contrôles de santé avaient le même optimisme. Ils étaient écrits pour informer, jamais pour arrêter un déploiement, et presque n’importe quelle réponse HTTP leur convenait. Une page d’erreur du proxy prouve que le proxy est debout. Elle ne dit pas si l’application derrière fonctionne. Un contrôle utile demande à une page importante un code et une phrase que je sais devoir y trouver, et arrête tout quand la réponse est mauvaise.
 
+Dans sa plus petite forme, avec une adresse d’exemple, c’est une seule commande :
+
+```bash
+curl --fail --silent --max-time 10 \
+  https://example.com/ \
+  | grep --quiet "Derniers articles" \
+  || exit 1
+```
+
+`--fail` transforme un code d’erreur en réponse vide, `grep` cherche la phrase, et `exit 1` est ce qui arrête le déploiement.
+
+| Ce que reçoit le visiteur | « Toute réponse est bonne » | Une page, une phrase |
+| --- | --- | --- |
+| La bonne page | Passe | Passe |
+| La page d’erreur du proxy, code 502 | Passe | Arrête |
+| Un code 200 avec une page vide | Passe | Arrête |
+| La bonne page, mais la phrase a été reformulée | Passe | Arrête, à tort |
+
+La dernière rangée est le prix à payer : quand le texte change, le contrôle doit changer aussi. Je préfère cette fausse alerte aux deux silences au-dessus.
+
 ## L’ordre dans lequel je le construirais
 
 Les deux générations ont échoué de la même façon. En 2024, un tableau de bord affichait des chiffres que personne n’avait testés ; en 2026, un feu vert que personne n’avait testé non plus. Les deux fois, j’avais construit l’outil qui rapporte avant de m’assurer qu’il pouvait rapporter une mauvaise nouvelle.

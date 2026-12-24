@@ -1,0 +1,13 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="silence" hidden>
+  <p class="demo-ask">{{ if $fr }}Où couperiez-vous cet enregistrement ?{{ else }}Where would you cut this recording?{{ end }}</p>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="a">{{ if $fr }}Morceaux envoyés{{ else }}Pieces sent{{ end }}</li><li class="b">{{ if $fr }}Seuil du silence{{ else }}Silence threshold{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Écart sous la moyenne (-s) :{{ else }}Offset from the average (-s):{{ end }} <span class="val" data-offout></span><input type="range" data-in="off" min="-30" max="-2" value="-14"></label>
+    <label>{{ if $fr }}Silence minimal (-m) :{{ else }}Shortest silence (-m):{{ end }} <span class="val" data-minout></span><input type="range" data-in="min" min="200" max="2000" step="50" value="500"></label>
+    <label>{{ if $fr }}Enregistrement moins fort de :{{ else }}Recording quieter by:{{ end }} <span class="val" data-softout></span><input type="range" data-in="soft" min="0" max="20" value="0"></label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Le volume est inventé : 24 secondes de parole avec des pauses, dont une où l’on entend une respiration. Le découpage suit celui de pydub, au pas de 50 ms au lieu d’une milliseconde.{{ else }}The loudness is invented: 24 seconds of speech with pauses, one of them with an audible breath. The cutting follows pydub, in steps of 50 ms instead of one.{{ end }}</p>
+</div>

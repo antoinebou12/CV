@@ -23,6 +23,10 @@ With one radian per step, the points form 44 curved arms. The primes fill some o
 
 Forty-four radians is almost exactly seven full turns (44 ÷ 2π = 7.003). So *n* and *n* + 44 land in nearly the same direction, and each arm holds the numbers that share one remainder when divided by 44.
 
+"Almost" is why the arms bend. Forty-four radians goes past seven full turns by about one degree. Each step outward adds that degree, so an arm drifts slowly and needs about 355 steps to come all the way around.
+
+The 44 comes from an old shortcut for π, the fraction 22/7. A full turn is 2π, so seven turns are close to 2 × 22 = 44. The better fraction 355/113 works the same way: 710 radians is 113 turns with almost nothing left over.
+
 That settles the pattern. Every number on an even arm is even, so at most one of them can be prime, the number 2 itself. Every number on arms 11 and 33 is a multiple of 11, so only 11 itself is prime. Arms 10, 11 and 12 sit side by side: even, multiple of 11, even. There are the three empty lines from the paper, and arms 32, 33 and 34 do the same on the other side.
 
 {{< diagram "arms" "Two questions about the remainder are enough to know if an arm can hold many primes." >}}

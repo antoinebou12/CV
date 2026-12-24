@@ -1,0 +1,10 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="banding" hidden>
+  <p class="demo-ask">{{ if $fr }}Où finit l’escalier et où commence la pente ?{{ else }}Where does the staircase end and the slope begin?{{ end }}</p>
+  {{ range slice 6 8 10 }}<figure><figcaption data-cap="{{ . }}"></figcaption><canvas data-bits="{{ . }}" height="1" aria-hidden="true"></canvas></figure>
+  {{ end }}<p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Contraste multiplié par :{{ else }}Contrast multiplied by:{{ end }} <span class="val" data-boostout></span><input type="range" data-in="boost" min="1" max="32" value="16"></label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Cette page dessine sur un canevas à 8 bits : les 10 bits sont simulés. Le contraste étire la partie sombre du dégradé jusqu’au blanc, ce qui agrandit chaque marche assez pour la voir sur un écran ordinaire.{{ else }}This page draws on an 8-bit canvas, so 10 bits is simulated. The contrast stretches the dark end of the gradient up to white, which makes each step large enough to see on an ordinary screen.{{ end }}</p>
+</div>

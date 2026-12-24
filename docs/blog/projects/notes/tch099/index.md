@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/tch099/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/TCH099
@@ -92,6 +92,16 @@ A framework normally hides this. Here you can see it: cut the address at each `/
 - Lines 16-19: The route can point to a function, used for the admin check.
 - Lines 20-21: Otherwise include the file and stop. The first match wins.
 
+Follow one address through it. The browser asks for `/api/hello-world/es`, which is three pieces: `api`, `hello-world`, `es`. The routes are tried from top to bottom:
+
+| Route in `routes.php` | Comparison | Result |
+| --- | --- | --- |
+| `/home` | 1 piece against 3 | Next route |
+| `/api/clients` | 2 pieces against 3 | Next route |
+| `/api/hello-world/$langue` | `api` = `api`, `hello-world` = `hello-world`, `$langue` takes `es` | Runs `api/hello-world.php` |
+
+There is a small trap at the end, good for a first debugging session. When the page asks with `GET`, the script sets `$langue` again from `?langue=` in the address, and falls back to `fr` when it is missing. So `/api/hello-world/es` answers "Bonjour le monde". The router did its work, and the next file undid it.
+
 ## Checking a password without storing it
 
 [api/utils/utils.php](https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/api/utils/utils.php#L4-L23)
@@ -161,10 +171,10 @@ Reading the code turns up real mistakes, useful to discuss in class:
 
 - `config.php` prints "Database connection successful." on every request, before the JSON. The pages call `response.json()`, which cannot read that.
 - `config.php` has the local database settings written in and ignores environment variables.
-- The sign-up API accepts a `role` sent by the client. A server should decide roles itself.
-- The client list returns whole rows, including password hashes. Select only what the page shows.
-- `router.php` shows PHP errors and allows any origin (`Access-Control-Allow-Origin: *`).
-- CSRF helpers, which block forged form submissions, exist but no API script calls them.
+- The server should decide roles by itself and never read them from a form.
+- A list should select only the columns its page shows, never whole rows.
+- PHP errors belong in a log, not on the page, and an API should name the sites that may call it.
+- CSRF helpers, which block forged form submissions, exist but still have to be called.
 - The README's "add a route" example uses an array format that the router does not have.
 
 I found these by reading; I did not test them on a running server.

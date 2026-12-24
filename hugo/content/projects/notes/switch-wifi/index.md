@@ -1,7 +1,7 @@
 ---
 title: "switch-wifi: check and benchmark a Switch's connection"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A homebrew app that shows a Nintendo Switch's Wi-Fi state, measures latency and speed over HTTPS, and says when a number is not available."
 translationKey: repository-note-switch-wifi
 repository_note: "switch-wifi"
@@ -88,6 +88,26 @@ inline LatencyStats summarizeLatencySamples(const std::vector<double>& samples) 
 {{< /walk >}}
 
 This file needs nothing from the console, so it is tested on an ordinary computer, including a run with memory and undefined-behaviour checkers.
+
+## Did moving the router help?
+
+This is the question the app is for, and one run cannot answer it. The project's benchmark notes suggest a small protocol:
+
+1. Leave the console in one spot, and note whether it is docked.
+2. Run the benchmark three times. Keep the median of each figure.
+3. Change one thing only: the router's place, the channel, or 2.4 against 5 GHz.
+4. Run it three more times and compare medians with medians.
+
+If your firmware gives a signal in dBm, the app also puts a word on it. The scale is negative, so closer to zero is stronger:
+
+| Signal | The app says |
+| --- | --- |
+| -50 dBm or better | Excellent |
+| -51 to -60 | Good |
+| -61 to -70 | Fair |
+| Below -70 | Poor |
+
+A stronger signal with the same speed is a useful answer too: the Wi-Fi was not what was slowing you down.
 
 ## The layers
 

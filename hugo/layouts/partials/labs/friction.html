@@ -1,0 +1,13 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="friction" hidden>
+  <p class="demo-ask">{{ if $fr }}Vers où est-il le plus facile de glisser ?{{ else }}Which way is it easiest to slide?{{ end }}</p>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="go">{{ if $fr }}Direction du glissement{{ else }}Sliding direction{{ end }}</li><li class="b">{{ if $fr }}Frottement{{ else }}Friction{{ end }}</li><li class="a">{{ if $fr }}Frottement dans toutes les directions{{ else }}Friction in every direction{{ end }}</li><li class="c">{{ if $fr }}Ellipse des deux coefficients{{ else }}Ellipse of the two coefficients{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Direction du glissement :{{ else }}Sliding direction:{{ end }} <span class="val" data-aout></span><input type="range" data-in="angle" min="0" max="360" step="1" value="35"></label>
+    <label>{{ if $fr }}Coefficient du premier axe :{{ else }}Coefficient on the first axis:{{ end }} <span class="val" data-m0out></span><input type="range" data-in="m0" min="0.05" max="1" step="0.05" value="0.8"></label>
+    <label>{{ if $fr }}Coefficient du deuxième axe :{{ else }}Coefficient on the second axis:{{ end }} <span class="val" data-m1out></span><input type="range" data-in="m1" min="0.05" max="1" step="0.05" value="0.4"></label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Vue de dessus, avec deux surfaces pressées à 10 N. On peut aussi tourner la flèche en la glissant. Le petit cercle pointillé montre que le point de l’ellipse et le bout de la flèche du frottement sont à la même distance du centre.{{ else }}Seen from above, with two surfaces pressed together at 10 N. You can also drag the arrow around. The dotted circle shows that the point on the ellipse and the tip of the friction arrow are equally far from the centre.{{ end }}</p>
+</div>

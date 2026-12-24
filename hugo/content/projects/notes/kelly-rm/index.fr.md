@@ -1,7 +1,7 @@
 ---
 title: "Kelly_RM : combien miser, avec le critère de Kelly"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Des essais Python d’AlgoÉTS sur le critère de Kelly : un jeu de pile ou face qui compare des façons de miser, puis la formule sur des trades."
 translationKey: repository-note-kelly-rm
 repository_note: "Kelly_RM"
@@ -33,6 +33,10 @@ Dans le jeu du carnet, p = 0,5 et b = 1,5, donc f* = 0,5 − 0,5 / 1,5 = 1/6. Av
 | 40 % | −2,04 % | 0,82 |
 
 Chaque lancer vous favorise en moyenne, et pourtant miser 40 % fait perdre. C’est que les pertes et les gains se multiplient. Après avoir perdu la moitié, il faut doubler pour revenir au départ.
+
+Cherchez la plus grande part qui rapporte encore à long terme, puis relancez la pièce quelques fois et regardez combien de fois la grosse mise finit derrière.
+
+{{< try "kelly" >}}
 
 ## Quatre joueurs, une pièce
 
@@ -90,6 +94,10 @@ class KellyWithAnEstimate(BaseGame):
 14 | La même formule, avec une estimation à la place de la vérité.
 {{< /walk >}}
 
+### Le joueur qui ne joue jamais
+
+Les graphiques du carnet cachent une surprise. Ses parties durent 10 lancers, et ce joueur en observe 10 avant de miser. Il ne mise donc jamais : dans les résultats enregistrés, ses 15 parties sont des lignes plates à 500, et sa croissance est de 0. Montez `N_flips` au-dessus de 10 dans la deuxième cellule de code pour le faire entrer dans le jeu. Plus il y a de lancers, meilleure devient son estimation.
+
 `BetLikeADummy` mise gros après trois piles de suite, comme si face était « dû ». Une pièce n’a pas de mémoire.
 
 ## De la pièce aux transactions
@@ -115,7 +123,9 @@ La règle achète quand le RSI, une jauge de 0 à 100 des hausses récentes face
 
 Pour des transactions, b devrait être le gain moyen divisé par la perte moyenne. Le carnet met un zéro dans la colonne des gains pour chaque transaction perdante, un zéro dans celle des pertes pour chaque gagnante, puis fait les deux moyennes sur toutes les transactions.
 
-Disons que 60 % des transactions gagnent 5 % et les autres perdent 4 %. Le vrai b vaut 1,25 et f* 0,28. Les moyennes du carnet valent 0,6 × 5 et 0,4 × 4 : il obtient b = 1,875 et f* = 0,39. Il mise environ 38 % de trop, dans le sens dangereux. Faire la moyenne des gains sur les seules gagnantes, et des pertes sur les seules perdantes, corrige cela.
+Disons que 60 % des transactions gagnent 5 % et les autres perdent 4 %. Le vrai b vaut 1,25 et f* 0,28. Les moyennes du carnet valent 0,6 × 5 et 0,4 × 4 : il obtient b = 1,875 et f* = 0,39. C’est environ 38 % de trop, dans le sens dangereux. Faire la moyenne des gains sur les seules gagnantes, et des pertes sur les seules perdantes, corrige cela.
+
+Il y a aussi une question d’unités. Dans le jeu de la pièce, une mise perdue l’est en entier. Une transaction qui perd 4 % rend le reste. Une part de Kelly de 0,28 est la part de votre argent que vous pouvez *perdre*, et avec des pertes de 4 % cela voudrait dire une position de sept fois ce que vous possédez. La lire comme « investir 28 % du compte » donne une mise bien plus petite. Le carnet ne tranche pas : juste avant de tracer ses courbes de croissance, il fixe la part à 0,6 pour tous les symboles.
 
 De plus, la vérification sur les années suivantes reprend le nombre de transactions du premier tableau, et les filtres censés écarter les symboles instables sont réglés à -1, ce qui garde tout.
 

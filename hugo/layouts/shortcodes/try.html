@@ -1,0 +1,4 @@
+{{- /* {{< try "kelly" >}}: a small demo from partials/labs built on assets/labs/kit.js. */ -}}
+{{- $lab := .Get 0 -}}{{- .Page.Scratch.Add "labs" (slice "kit" $lab) -}}
+<div class="try-at" id="try-{{ $lab }}"></div>
+{{ partial (printf "labs/%s.html" $lab) .Page -}}

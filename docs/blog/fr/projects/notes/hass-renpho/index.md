@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/hass-renpho/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/hass_renpho
@@ -183,6 +183,19 @@ Deux mises en garde tirées du code. L'étape de configuration écrit tout ce qu
 Le dossier `api` est un programme FastAPI qui expose les mêmes appels à Renpho avec une page de documentation à `/docs`, pratique pour voir ce que renvoie votre compte. Il est hébergé sur Vercel et lié dans le README. Envoyer son mot de passe à une page hébergée, c'est faire confiance à qui l'exploite ; lancer sa propre copie est plus sûr.
 
 Pour l'héberger, il faut `RSA_PRIVATE_KEY` et `RSA_PUBLIC_KEY` dans l'environnement : il peut émettre une clé d'accès qui contient courriel et mot de passe, chiffrés. Cette route reçoit les deux en paramètres d'adresse, que les serveurs web ont tendance à journaliser, et l'API accepte les appels de n'importe quelle origine web. Gardez votre copie privée. Le Dockerfile de ce dossier ne semble pas prêt : il copie un chemin absent de son contexte de construction et lance `unicorn` là où l'on attend `uvicorn`.
+
+## Quand la configuration dit qu'elle ne peut pas se connecter
+
+L'écran de configuration n'a qu'un message, « cannot connect », pour plusieurs problèmes différents. Le journal de Home Assistant est plus précis. Cherchez-y une de ces lignes :
+
+| Dans le journal | Ce que ça veut dire | Quoi essayer |
+| --- | --- | --- |
+| `Email was not registered` | Renpho ne connaît pas cette adresse | Prendre celle de l'ancienne application Renpho. Un compte de la nouvelle application Renpho Health, c'est autre chose |
+| `Bad Password or Internal Server Error` | Renpho donne la même réponse dans les deux cas | Retaper le mot de passe, puis attendre et réessayer |
+| `Proxy check failed` | Le mandataire n'a pas répondu, et Renpho n'a jamais été interrogé | Essayer sans mandataire, ou corriger son adresse |
+| `No users found` | La connexion a fonctionné, mais aucun profil n'est revenu | Ouvrir l'application du téléphone et vérifier que la balance a un profil |
+
+Si la configuration réussit et que les capteurs se vident plus tard, commencez par le délai d'actualisation. Le README prévient que demander trop souvent peut vous faire bloquer.
 
 ## Ce qui reste ouvert
 

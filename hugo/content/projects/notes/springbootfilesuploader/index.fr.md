@@ -1,7 +1,7 @@
 ---
 title: "SpringBootFilesUploader : envoi de fichiers et petite console serveur"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Une API Kotlin Spring Boot qui range les fichiers dans S3 ou MinIO, derrière une connexion à rôles, et qui peut piloter Docker et lancer des commandes SSH."
 translationKey: repository-note-springbootfilesuploader
 repository_note: "SpringBootFilesUploader"
@@ -92,6 +92,16 @@ fun addDocument(
 
 Si l'enregistrement de la fiche échoue, les octets restent dans le stockage sans que rien ne les désigne. Deux systèmes n'ont pas d'annulation commune : un vrai service prévoit un ménage.
 
+La ligne 14 cache un deuxième piège. Supposons que le registre compte 11 fiches et que deux personnes envoient un fichier au même moment :
+
+| Étape | Envoi A, `notes.pdf` | Envoi B, `plan.pdf` |
+| --- | --- | --- |
+| Ranger les octets | Dans son dossier aléatoire | Dans son dossier aléatoire |
+| Compter les fiches | 11, donc le nouveau numéro est 12 | 11, donc le nouveau numéro est 12 |
+| Enregistrer la fiche | Numéro 12 | Numéro 12 |
+
+Les deux fichiers sont bien sur leur cintre, mais une demande pour le numéro 12 n'en rendra jamais qu'un seul. Le remède est déjà dans le code : la ligne 9 fabrique un identifiant aléatoire qu'aucun autre envoi n'aura, et il pourrait servir de numéro de fiche.
+
 ## Une inscription qui croit la demande
 
 Ce passage montre bien pourquoi c'est au serveur de choisir les rôles, pas au visiteur.
@@ -118,19 +128,19 @@ strRoles.forEach(Consumer { role: String? ->
 user.roles = roles
 ===
 1-2 | La liste des rôles vient directement du corps de la demande.
-5-11 | Demander `"mod"` suffit pour devenir modérateur, et `/signup` est public. N'importe qui peut donc obtenir le droit d'envoi.
+5-11 | Le serveur accorde un rôle parce que la demande le nomme. Il devrait donner le rôle ordinaire à tout nouveau compte, puis laisser un administrateur le changer.
 12-17 | Tout autre mot donne le rôle d'utilisateur ordinaire.
 19 | Le rôle d'administrateur n'est pas accessible ici ; il a son propre point d'accès, réservé aux administrateurs.
 {{< /walk >}}
 
 ## Le lancer
 
-Il faut Java 11, MongoDB et un stockage compatible S3. Le fichier Compose du dépôt est vide : démarrez les deux services vous-même. Je n'ai pas exécuté ces commandes.
+Il faut Java 11, MongoDB et un stockage compatible S3. Le fichier Compose du dépôt est vide : démarrez les deux services vous-même, puis mettez le même nom et le même mot de passe dans les réglages de l'application. Je n'ai pas exécuté ces commandes.
 
 ```bash
 docker run -d -p 27017:27017 mongo
-docker run -d -p 9000:9000 -e MINIO_ROOT_USER=minioadmin \
-  -e MINIO_ROOT_PASSWORD=minioadmin minio/minio server /data
+docker run -d -p 9000:9000 -e MINIO_ROOT_USER=choose-a-name \
+  -e MINIO_ROOT_PASSWORD=choose-a-password minio/minio server /data
 ./gradlew bootRun
 ```
 
@@ -156,9 +166,9 @@ Kotlin 1.6 sur Spring Boot 2.6.3, avec Spring Security et Spring Data MongoDB. L
 
 ## Les limites
 
-- **Modérateur sur demande**, comme montré plus haut.
+- **Des rôles lus dans la demande d'inscription**, comme montré plus haut.
 - **Des noms de rôles qui ne concordent jamais.** Le contrôleur Docker vérifie `MOD`, mais le rôle est `MODERATOR` : seuls les administrateurs passent.
-- **Aucune notion de propriétaire.** Tout utilisateur connecté peut télécharger tout fichier, et les identifiants sont 1, 2, 3.
+- **Aucune notion de propriétaire.** Une fiche ne dit pas à qui est le fichier : le service ne peut donc pas le vérifier avant de le rendre.
 - **De très gros envois gardés en mémoire.** La limite est de 500 000 Mo, la vérification de taille est en commentaire et le fichier est chargé au complet avant d'être transmis.
 - **Seule l'extension est vérifiée**, pas le contenu du fichier.
 - **Des secrets par défaut dans les fichiers de configuration**, dont la clé de signature des jetons. Remplacez-les tous.

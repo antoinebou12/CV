@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/dashercontrol/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/DasherControl
@@ -22,7 +22,7 @@ A home server collects web apps quickly: a media server, a download manager, a c
 
 DasherControl is a page made of tiles, a bit like the desktop gadgets of Windows Vista. Each tile, called an applet, can be moved and resized, and the whole arrangement is saved in a database under your account.
 
-![The DasherControl dashboard with tiles arranged on a grid](https://raw.githubusercontent.com/antoinebou12/DasherControl/main/images/DasherControl.png)
+![Four tiles side by side on the DasherControl grid: the game 2048, a text editor, a search tool and a download manager asking for its password](https://antoineboucher.info/CV/blog/projects/notes/dashercontrol/images/tiles.webp "Part of the project's screenshot. Every tile but the text editor is another web app, shown in its own frame.")
 
 ## What the tiles can do
 
@@ -63,6 +63,17 @@ Rocket server --> Vue app: Position, size and settings of each
 The browser side is Vue with a grid layout library. The server is Rust with the Rocket framework, Diesel to talk to PostgreSQL and Shiplift to talk to Docker.
 
 *Diagram: A tile is only a rectangle plus a text description, which is why a new applet type needs no new table.*
+
+Here is the text for one tile, as the page sends it when you save. The address is invented:
+
+```json
+{
+  "name": "0", "position_x": 0, "position_y": 0, "width": 4, "height": 10, "editable": true,
+  "applet_data": { "appletName": "IFrame", "src": "http://media.example" }
+}
+```
+
+The grid has 12 columns, so a width of 4 is a third of the page. Rows are 24 pixels high with 1 pixel between them, so ten rows make 249 pixels.
 
 ## Checking who you are
 

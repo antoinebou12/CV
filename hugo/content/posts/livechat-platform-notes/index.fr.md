@@ -1,7 +1,7 @@
 ---
 title: "Choisir un clavardage pour une boutique en ligne bilingue"
 date: 2020-09-15T10:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "3CX, ManyChat, Kommunicate et Chatwoot ajoutent tous une bulle de clavardage à un site. Comment j’ai choisi pour une boutique bilingue."
 translationKey: livechat-platform-notes
 post_kind: article
@@ -62,4 +62,10 @@ Personne à la boutique --> Client: Répond, en français ou en anglais
 
 Il y avait un prix à payer. Un système téléphonique avec un clavardage est moins bon qu’un vrai outil de soutien pour suivre une demande sur plusieurs jours, et plus difficile à relier à autre chose. Pour cette équipe, avoir le moins de choses nouvelles à apprendre comptait davantage.
 
-Je poserais les mêmes quatre questions aujourd’hui, et je vérifierais les prix et les canaux sur le site de chaque fournisseur, parce que les deux changent souvent. Si la boutique n’avait pas de système téléphonique, je commencerais par Chatwoot.
+## Si vous choisissez aujourd’hui
+
+Je poserais les mêmes quatre questions aujourd’hui, et une autre avant elles : qu’est-ce que vous payez déjà ? En lisant du haut vers le bas, le premier oui indique où je commencerais à regarder.
+
+{{< diagram "article-choice" "Une première direction seulement. Essayez le produit avec les personnes qui répondront avant de signer quoi que ce soit." >}}
+
+Pour une boutique comme celle-ci, mais sans système téléphonique, je commencerais par Chatwoot. Vérifiez les prix et les canaux sur le site de chaque fournisseur, parce que les deux changent souvent. Puis envoyez au clavardage une vraie question dans chaque langue, tard le soir. Ce que devient ce message jusqu’au matin vous en dira plus que la liste des fonctions.

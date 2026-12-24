@@ -30,6 +30,17 @@ Un canevas 2D ignore tout de la profondeur. C'est une feuille de papier, et ce q
 
 Choisissez une craie, dessinez, déposez une image, enregistrez le résultat. Souris, doigt et stylet demandaient autrefois trois séries d'événements. Les événements de pointeur couvrent maintenant les trois, et un stylet envoie aussi sa pression.
 
+Une ligne du code fait un travail qu'on remarque seulement quand elle manque. À l'intérieur, le tableau a toujours 1600 points de large, peu importe sa taille à l'écran. Il faut donc convertir la position du pointeur :
+
+```javascript
+const at = e => {
+  const r = c.getBoundingClientRect();
+  return [(e.clientX - r.left) / r.width * 1600, (e.clientY - r.top) / r.height * 900];
+};
+```
+
+Sur un téléphone où le tableau fait 400 pixels de large, un doigt posé à 100 pixels du bord gauche est au quart du chemin : la craie va donc au point 400. Sans la conversion, elle apparaîtrait au point 100, bien à gauche du doigt. L'image enregistrée garde aussi ses 1600 points sur 900, même dessinée sur un petit écran.
+
 ## Un compte à rebours
 
 La première version enlevait une seconde à chaque battement. Les navigateurs ralentissent les minuteries des onglets en arrière-plan, alors elle prenait du retard. Celle-ci garde l'heure de fin et calcule ce qui reste. Elle demeure juste même si l'onglet s'endort.
@@ -47,6 +58,14 @@ Le premier a maintenant 40 secondes de retard et ne les rattrapera jamais. Le se
 ## Un petit terminal
 
 L'ancien ne faisait que recopier votre texte dans une fausse invite. Maintenant, il répond un peu. Tapez `aide`.
+
+Les réponses se trouvent dans un objet ordinaire, et le mot tapé sert de clé. C'est suffisant pour un terminal aussi petit, à un piège près :
+
+```javascript
+const r = Object.hasOwn(cmds, k) ? cmds[k] : null;
+```
+
+En JavaScript, chaque objet hérite de quelques noms qu'il n'a pas demandés, comme `constructor`. Un simple `cmds[k]` trouverait celui-là et le lancerait comme une commande. `Object.hasOwn` n'accepte que les mots que j'y ai mis. Tapez `constructor` : le terminal répond qu'il ne connaît pas, et c'est la bonne réponse.
 
 ## Les étapes d'un formulaire
 

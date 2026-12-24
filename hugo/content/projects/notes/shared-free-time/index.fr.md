@@ -27,17 +27,23 @@ Les calendriers suivent rarement les demi-heures. Un événement remplit donc to
 | Votre ami | occupé | occupé | libre | libre | libre |
 | **Libres ensemble** | non | non | non | non | **oui** |
 
-Arrondir ainsi peut cacher dix minutes libres. Mais on ne promet jamais un moment déjà pris, et c’est cette erreur-là qui compte.
+Arrondir ainsi peut cacher dix minutes libres. Mais on ne propose jamais une demi-heure qu’un événement touche, et c’est cette erreur-là qui compte.
+
+Les cases libres voisines sont ensuite réunies : on lit « de 13 h à 17 h », pas huit demi-heures. Essayez : marquez une heure comme occupée et regardez le plus long moment en commun se déplacer.
+
+{{< try "freetime" >}}
 
 {{< diagram "decide" "Ce qui arrive à chaque événement avant de comparer les deux semaines." >}}
 
 ## Trois façons de s’en servir
 
-{{< diagram "architecture" "La fenêtre, la page web et la commande utilisent la même grille : elles donnent la même réponse." >}}
+{{< diagram "architecture" "Tout le monde lit les calendriers et remplit la grille de la même façon. Seule la dernière étape change." >}}
 
 - **Sur l’ordinateur**, deux semaines sont côte à côte. On clique une case pour la marquer occupée, on ajoute un titre, on annule, on surligne ce qui se chevauche.
 - **Dans un navigateur**, on choisit deux fichiers de calendrier et un fuseau horaire. La page donne les moments libres, jour par jour.
 - **Dans un terminal**, une commande compare deux fichiers, ce qui est pratique dans un script.
+
+La page web et la commande font le même test strict : elles sont toujours d’accord. La fenêtre garde sa comparaison de 2018, qui demande si deux cases sont dans le même état. Deux cases occupées sont aussi « dans le même état », alors elle peut surligner une heure où personne n’est libre. Pour choisir une heure de rencontre, fiez-vous à la page web ou à la commande.
 
 {{< sequence title="Comparer deux calendriers dans le navigateur" >}}
 actors: Vous | Page web | Serveur
@@ -52,12 +58,13 @@ Page web --> Vous: La liste du temps libre en commun
 
 ## Ce qu’il lit et ce qu’il garde
 
-Il lit les fichiers ICS, le format qu’exportent Google Agenda et la plupart des calendriers, ainsi que de simples tableaux CSV. Le programme de bureau enregistre aussi ses propres semaines. Il ne demande jamais l’accès à votre compte : vous choisissez le fichier à partager. La version web lit les deux fichiers pour répondre, et son code ne les enregistre pas.
+Il lit les fichiers ICS, le format qu’exportent Google Agenda et la plupart des calendriers. Le programme de bureau ouvre aussi de simples tableaux CSV et enregistre ses propres semaines. Il ne demande jamais l’accès à votre compte : vous choisissez le fichier à partager. La version web lit les deux fichiers pour répondre, et son code ne les enregistre pas.
 
 ## Ses limites
 
 - La comparaison se fait entre deux personnes. Pour un groupe, il faudrait comparer le résultat avec une troisième semaine, et ainsi de suite.
 - Tous les événements tombent sur une seule semaine type. Un rendez-vous chez le dentiste du printemps dernier bloque encore sa case du mardi. Mieux vaut donc exporter une période récente.
+- Un événement qui se répète ne compte que le jour de sa première date. Un cours tous les mardis, ça va. Un cours du lundi et du mercredi, écrit comme un seul événement, ne bloque que le lundi.
 - Un événement marqué « libre » dans votre calendrier est ignoré, et un événement d’une journée remplit toute la journée.
 
 ## En bref

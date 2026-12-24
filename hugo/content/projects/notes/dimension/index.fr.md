@@ -1,7 +1,7 @@
 ---
 title: "Dimension : un espace de travail graphique et physique en Rust"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un projet Rust pour apprendre l'infographie à partir de la matrice : algèbre linéaire, rendu, cinématique et physique à essayer dans le navigateur."
 translationKey: repository-note-dimension
 repository_note: "Dimension"
@@ -57,6 +57,16 @@ Passer des angles des articulations à la position de la main est facile : on mu
 FABRIK est une façon de chercher. Imaginez une chaîne de tiges. Saisissez le bout et tirez-le jusqu'à la cible ; chaque tige suit en gardant sa longueur. La base a bougé, alors ramenez-la à sa place et laissez les tiges suivre de nouveau. On recommence jusqu'à ce que le bout soit assez près.
 
 Toute la méthode tient sur une petite fonction. Avec l'ancre en `(3, 0)`, un voisin en `(0, 0)` et une tige de longueur 1, elle déplace le voisin en `(2, 0)` : même direction, bonne distance.
+
+Suivons un tour complet avec deux tiges de longueur 1. L'épaule est en `(0, 0)`, le bras est à plat et la cible est `(0 ; 1,5)`.
+
+| Étape | Épaule | Coude | Main |
+| --- | --- | --- | --- |
+| Départ | (0 ; 0) | (1 ; 0) | (2 ; 0) |
+| Tirer par la main | (-0,08 ; -0,10) | (0,55 ; 0,67) | (0 ; 1,5) |
+| Tirer par l'épaule | (0 ; 0) | (0,64 ; 0,77) | (-0,02 ; 1,52) |
+
+Après la première traction, la main est parfaite et l'épaule a dérivé. Après la deuxième, l'épaule est rentrée chez elle et la main rate la cible de 0,03. Un tour de plus ramène l'écart à 0,001. Aucun angle n'a été calculé.
 
 {{< walk lang="rust" file="kinematics/src/ik/fabrik.rs" url="https://github.com/antoinebou12/Dimension/blob/5281d0932aa99ea0d2c43e64c388b9256c75b126/kinematics/src/ik/fabrik.rs#L540-L563" >}}
 /// Place `toward` at distance `length` from `anchor` along the segment anchor→toward.

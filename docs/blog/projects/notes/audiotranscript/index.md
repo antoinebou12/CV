@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/audiotranscript/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/AudioTranscript
@@ -32,6 +32,16 @@ The program does not use a fixed level for silence. It takes the file's average 
 - a quieter one averaging −32 dBFS uses −46 dBFS.
 
 An offset of −14 dB means about one fifth of the average amplitude (10 to the power −14/20 is 0.20). So a quiet recording and a loud one are cut in the same places. A silence must also last at least 500 ms, and up to 500 ms of it stays around each piece so words are not clipped.
+
+Move the first slider toward −30: the breath at 12 seconds stops being a silence, then no pause is quiet enough and the recording stays whole. The third slider lowers the volume of everything, and the cuts do not move.
+
+So when a cut looks wrong, these are the settings to touch:
+
+| What you see | What to try |
+| --- | --- |
+| Pieces that are too long | A higher offset, such as `-s -10`, or a shorter silence, such as `-m 300` |
+| Sentences cut in the middle | A longer silence, such as `-m 900` |
+| A noisy room that never counts as silent | A higher offset, closer to 0 |
 
 ## What works, and what does not
 

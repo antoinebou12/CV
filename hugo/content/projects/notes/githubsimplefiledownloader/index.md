@@ -1,7 +1,7 @@
 ---
 title: "GithubSimpleFileDownloader: one file from a repository"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A browser extension from 2019 that added a download button and the file size to GitHub, GitLab and Bitbucket file lists."
 translationKey: repository-note-githubsimplefiledownloader
 repository_note: "GithubSimpleFileDownloader"
@@ -17,7 +17,7 @@ It no longer works. The README says so, and the repository is archived. It is ke
 
 {{< usecases >}}
 
-![A GitHub file list with a download icon and a size beside each file](https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/dfdd7966db41841e272eddfeefe80332feab161d/images/githubviewsmall.png)
+![Two file lists with a small icon beside each name and a size beside each file: GitLab behind, GitHub in front](images/both-sites.webp "The extension in 2019, on GitLab and on GitHub. Folders get the icon but no size.")
 
 ## What happens on a page
 
@@ -75,6 +75,14 @@ You -> GitHub page: Click the icon
 13-15 | Then fetch the file's normal page to read its size.
 16-19 | A folder keeps an ordinary link.
 {{< /walk >}}
+
+Take the row `manifest.json`, 1.03 KB in the picture. Its link in the page is `/antoinebou12/GithubSimpleFileDownloader/blob/master/manifest.json`. The script removes `blob/` and puts the raw host in front:
+
+```text
+https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/master/manifest.json
+```
+
+That address returns the file itself, without GitHub's page around it. You can still do this by hand, and it works for any public file.
 
 Two choices are worth noticing. Every file in the list is fetched as soon as the page loads, even if you never click, which is wasteful on a big folder. And the file is read as text, so an image or a program would likely come out damaged.
 

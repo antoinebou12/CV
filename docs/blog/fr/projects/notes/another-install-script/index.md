@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/another-install-script/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/another-install-script
@@ -86,6 +86,19 @@ manage_firewall_ports_allow_list
 - Lignes 9 : Charge `containers/nom/nom.sh`, pour que ses fonctions existent.
 - Lignes 10 : Colle le préfixe au nom et exécute le résultat : `create_docker_sonarr`, par exemple.
 - Lignes 14-16 : Copie la liste dans le dossier de l'usager Docker, puis ouvre le pare-feu.
+
+### Ajouter votre propre service
+
+Disons que vous voulez `whoami`, un minuscule serveur web qui répond avec les détails de la requête reçue. Il n'est pas dans le projet. Sur le modèle des services existants, il demande quatre petits morceaux :
+
+| Où | Quoi écrire | Qui le lit |
+| --- | --- | --- |
+| `containers/whoami/docker-compose.yml` | L'image `traefik/whoami` et le port `8085:80` | Docker Compose |
+| `containers/whoami/whoami.sh` | `create_docker_whoami` et `remove_docker_whoami` | La boucle ci-dessus |
+| `containers/containers.txt` | `whoami,Montre la requête reçue` | Le menu, pour le nom et la description |
+| `config.yml`, sous `containers` | `name`, `ports: [8085]` et `implemented: yes` | Le menu et le pare-feu |
+
+Le script peut être une copie de `containers/sonarr/sonarr.sh` avec le nom et le port changés. Oubliez la dernière rangée et rien ne proteste : le service manque simplement au menu, qui saute tout ce qui n'est pas marqué `implemented: yes`. Cette recette vient de la lecture du code. Je ne l'ai pas exécutée.
 
 ## N'être root qu'au besoin
 

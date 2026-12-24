@@ -73,6 +73,8 @@ From 2007 the calendar has two dates a year, June 1 and December 1. The same fil
 
 In June 2016 the value on the calendar was about four times the other one, less than a month apart. The gap narrows later. Two more ordinary days, both in late 2023, simply repeat the C$597 the site showed me in February, so even that column needs a second look. The file doesn't say what shape each box was in, so I can't say which column is closer to the truth. I can say that one line through both is an average of two different things.
 
+The mixture set one more trap, further down in the notebook. The file lists the ordinary days first and the calendar after, so its rows are not in date order. A regression line doesn't mind, because it looks at each point alone. A simulation of future prices does mind: mine measured the step from each row to the next, and one step went from C$597.24 in 2023 back to C$8.31 in 1974. The [project page](https://antoineboucher.info/CV/blog/projects/notes/legostracker/) shows what that did to the chart.
+
 The current value is just as fragile. My February file says C$597. On the page I captured for the article, the same sealed set is worth C$265. The set had not changed. The estimate had.
 
 ## If I did it again

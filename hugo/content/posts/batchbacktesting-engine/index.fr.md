@@ -1,7 +1,7 @@
 ---
 title: "Mon palmarès de backtests brillait, la médiane beaucoup moins"
 date: 2024-05-30T15:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Une règle EMA sur 502 titres du S&P 500 et des cryptos : un top 5 autour de +200 % et un titre médian qui perd 17 %."
 translationKey: batchbacktesting-engine
 topic: ai-data
@@ -92,7 +92,15 @@ Côte à côte, les trois simulations se lisent ainsi :
 
 Je regarde la médiane avant le classement, puis le nombre d'instruments qui battent la simple conservation, puis le nombre de transactions derrière chaque ligne dont je veux parler. J'ouvre les gagnants seulement après.
 
-Je changerais aussi le montage. La liste des titres est le tableau du S&P 500 sur Wikipédia au moment de l'exécution : les entreprises sorties de l'indice en cours de route manquent, ce qui flatte les résultats. Les valeurs 20 et 80 n'ont jamais été vérifiées sur une période distincte, et la simulation ignore le glissement des prix et le coût d'emprunt des titres. Une fonction d'analyse prend aussi le maximum de chaque colonne séparément : quand un fichier contient plusieurs exécutions, une ligne « meilleure simulation » peut mêler le rendement de l'une et la perte maximale d'une autre. Trier de vraies lignes évite le problème.
+Je changerais aussi le montage. La liste des titres est le tableau du S&P 500 sur Wikipédia au moment de l'exécution : les entreprises sorties de l'indice en cours de route manquent, ce qui flatte les résultats. Les valeurs 20 et 80 n'ont jamais été vérifiées sur une période distincte, et la simulation ignore le glissement des prix et le coût d'emprunt des titres. Regarder les gagnants ne révèle aucun de ces trous.
+
+L'absence d'une seconde période est le plus facile à éprouver soi-même. Voici la même règle sur 1 000 jours de prix inventés. Laissez la page choisir la meilleure paire de moyennes, puis demandez de nouveaux prix.
+
+{{< try "crossing" >}}
+
+Sur 3 000 tirages de la démo, la meilleure des 88 paires a gagné 40 % en moyenne sur les prix qui l'avaient choisie. Sur les prix suivants, la même paire a perdu 2 %. Des prix aléatoires n'ont rien à enseigner : tout son avantage était de la chance. Une paire réglée sur cinq vraies années porte la même sorte de chance, mêlée à ce qui est vrai, et seuls des prix qu'elle n'a jamais vus permettent de séparer les deux.
+
+Une fonction d'analyse prend aussi le maximum de chaque colonne séparément : quand un fichier contient plusieurs exécutions, une ligne « meilleure simulation » peut mêler le rendement de l'une et la perte maximale d'une autre. Trier de vraies lignes évite le problème.
 
 Rien de tout cela n'est une recommandation d'investissement. Un traitement par lots sert surtout à voir où une règle casse, et celle-ci a perdu de l'argent sur deux titres sur trois. Pour l'exercice inverse, estimer l'étendue des résultats avant qu'ils arrivent, j'ai écrit sur des [trajectoires Monte Carlo pour Apple et Microsoft]({{< ref "/posts/predicting-stock-prices-monte-carlo/index.fr.md" >}}).
 

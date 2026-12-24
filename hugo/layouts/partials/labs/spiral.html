@@ -4,7 +4,7 @@
   <p class="demo-say" data-out role="status"></p>
   <div class="demo-controls">
     <label>{{ if $fr }}Nombre d’entiers{{ else }}How many integers{{ end }}<input type="range" data-n min="200" max="30000" step="200" value="6000"></label>
-    <label data-arms>{{ if $fr }}Éclairer un bras{{ else }}Light up one arm{{ end }} : <output data-armno>{{ if $fr }}aucun{{ else }}none{{ end }}</output><input type="range" data-arm min="-1" max="43" step="1" value="-1"></label>
+    <label data-arms>{{ if $fr }}Éclairer un bras{{ else }}Light up one arm{{ end }} : <span class="val" data-armno>{{ if $fr }}aucun{{ else }}none{{ end }}</span><input type="range" data-arm min="-1" max="43" step="1" value="-1"></label>
     <label class="demo-check"><input type="checkbox" data-primes> {{ if $fr }}Nombres premiers seulement{{ else }}Primes only{{ end }}</label>
     <fieldset><legend>{{ if $fr }}Angle entre deux entiers{{ else }}Angle between two integers{{ end }}</legend>
       <label class="demo-check"><input type="radio" name="angle" value="rad" checked> {{ if $fr }}1 radian{{ else }}1 radian{{ end }}</label>

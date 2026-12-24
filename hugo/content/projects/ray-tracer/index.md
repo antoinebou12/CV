@@ -28,7 +28,7 @@ For each pixel, the program sends a ray from the camera into the scene. The ray 
 
 {{< diagram "path" "The life of one path. The picture is the average of hundreds of these for every pixel." >}}
 
-Patience has a price. To halve the noise, you need four times as many paths. Going from 100 to 400 is quick, but from 10,000 you would need 40,000 for the same improvement. That is why so much of the work goes into choosing better paths instead of more of them.
+Patience has a price. To halve the noise, you need four times as many paths. Going from 100 to 400 is quick, but from 10,000 you would need 40,000 for the same improvement. Our final image of 2023, further down, took 4,096 paths per pixel and 9 h 20. That is about 15 billion paths, or 450,000 a second. The same picture with half the noise would have taken about 37 hours. That is why so much of the work goes into choosing better paths instead of more of them.
 
 There are two ways to find a lamp. A path can bounce at random and hope to hit it, which works for large lamps and shiny metal. Or it can aim at the lamp from every point it touches, which works for small lamps and matte walls. Multiple importance sampling does both and weights each one by how likely it was to find that light. The weights change the noise, not the picture: in the test box, the average brightness of the three settings agrees within 0.1% after 500 paths per pixel.
 

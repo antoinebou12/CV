@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/salary/index.md
 - Published: 2026-11-05
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/AlgoETS/Salary
@@ -43,7 +43,7 @@ Senior divided by entry is 143.8 / 112.05, about 1.28: a senior midpoint about 2
 | `src/wages_in_time.py` | Combines the Job Bank wage files of 2012 to 2022 | Written for an older Polars version |
 | `src/stackoverflow_scraper.py` | Reads the 2022 Stack Overflow survey salary table | Small and separate |
 | Notebooks in `sandbox/` | Rank jobs, filter engineering and Québec, compare regions | Saved outputs |
-| `api/app.py` | Serves the 2023 and 2024 data as JSON | Two routes |
+| `api/app.py` | Meant to serve the 2023 and 2024 data as JSON | Two routes that answer with an error (below) |
 | Salary prediction model | The README's goal | Not written |
 
 ## From a PDF page to a table
@@ -70,7 +70,7 @@ There is no central program. Each script reads files from `data/`, writes a pick
 
 ## Splitting a line of text
 
-PDF text has no table cells. A row arrives as one string, such as `administrative assistant43.6 - 56.449.9 - 61.355.2 - 66.7`. This code cuts it back into a job and three ranges.
+PDF text has no table cells. A row arrives as one string, such as `administrative assistant 43.6 - 56.4 49.9 - 61.3 55.2 - 66.7`. This code cuts it back into a job and three ranges.
 
 [src/pdf_salary_scraper_2023_1.py](https://github.com/AlgoETS/Salary/blob/40b10f4d6a2a6670400b960c2476d9b7e494eaa1/src/pdf_salary_scraper_2023_1.py#L54-L81)
 
@@ -114,7 +114,16 @@ data['region'].append(current_region)
 - Lines 20-21: Lines with four ranges are skipped.
 - Lines 23-28: Adds the row. With fewer than three ranges, the previous line's values are used again.
 
-Line 17 matters. On the Montréal cloud architect row, the entry range becomes 99.1 to 143.1. Its midpoint is 121.1 instead of 112.05, so every analysis of entry pay built on this file reads too high.
+Line 17 matters. On the Montréal cloud architect row, the entry range becomes 99.1 to 143.1. Its midpoint is 121.1 instead of 112.05, about 8% too high.
+
+The repository keeps a result of each kind, which makes the mistake easy to see:
+
+| Saved file | Entry range for that row | Who reads it |
+| --- | --- | --- |
+| `salary_guide.pkl` | 99.1 to 143.1, wrong | Nobody |
+| `salary_guide_2023.pkl` | 99.1 to 125.0, as printed | The notebooks and the API |
+
+All 18,605 rows of the first file have an entry range that ends where the mid range ends. The second script, `pdf_salary_scraper_2023_2.py`, takes the three ranges as they come and does not have the problem. Both scripts write to the same name, `salary_guide_2023.pkl`, so running the first one replaces the good file with a wrong one.
 
 ## What a second reading of the 2023 guide shows
 
@@ -158,7 +167,7 @@ These steps come from the repository. I did not run them again for this page. St
 
 ```bash
 pip install -r requirements.txt
-python src/pdf_salary_scraper_2023_1.py
+python src/pdf_salary_scraper_2023_2.py
 jupyter notebook
 ```
 
@@ -169,7 +178,7 @@ cd api
 uvicorn app:app --reload
 ```
 
-Start it from `api/`: it reads the pickles through `../data`. The Docker and Vercel files disagree with that layout (the Dockerfile calls `unicorn`, Compose maps another port), so expect to fix them before hosting.
+Start it from `api/`: it reads the pickles through `../data`. Both data routes then need one repair. The saved object is a plain Python dictionary, and the code asks it for `to_json`, which only a data frame has. Wrapping it in `pd.DataFrame(...)` first is enough. The Docker and Vercel files disagree with that layout (the Dockerfile calls `unicorn`, Compose maps another port), so expect to fix them before hosting.
 
 ## Access it needs
 

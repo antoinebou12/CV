@@ -1,7 +1,7 @@
 ---
 title: "Spec-Driven-Helper : écrire la conception avant le code"
 date: 2026-12-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "SDD Studio est un espace auto-hébergé pour rédiger des documents de conception, où l'IA et les agents proposent et les personnes approuvent."
 translationKey: repository-note-spec-driven-helper
 repository_note: "Spec-Driven-Helper"
@@ -61,6 +61,17 @@ Les règles du domaine sont dans `packages/shared` et ne font aucune entrée ni 
 ## Fusionner les changements de deux personnes
 
 Supposons qu'un fichier dans Git a été modifié pendant que quelqu'un d'autre modifiait la même spécification dans le navigateur. Une fusion à trois voies compare les deux avec la version de départ, champ par champ.
+
+Voici quatre champs d'une spécification inventée, et ce que le code fait de chacun :
+
+| Champ | Au départ | Dans le navigateur | Dans Git | Après la fusion |
+| --- | --- | --- | --- | --- |
+| `items.REQ-001` | Connexion par courriel | pareil | Connexion par courriel ou Google | La version de Git |
+| `sections.scope.markdown` | Web seulement | Web et mobile | pareil | La version du navigateur |
+| `sections.discovery.markdown` | Pour les cliniques | Pour les petites cliniques | Pour les hôpitaux | Un conflit. Le texte du navigateur reste et les deux sont montrés |
+| Une réponse dans une section | Oui | pareil | retirée | La réponse reste |
+
+Seule la troisième rangée demande une personne. Un outil qui comparerait les deux fichiers sans le point de départ devrait poser la question pour les quatre.
 
 {{< walk lang="typescript" file="packages/shared/src/domain.ts" url="https://github.com/antoinebou12/Spec-Driven-Helper/blob/abff462a7926e0ead1ddaa83ba40bdd62ade030d/packages/shared/src/domain.ts#L574-L600" >}}
 const all = new Set([...b.keys(), ...l.keys(), ...r.keys()]);

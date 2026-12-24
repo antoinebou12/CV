@@ -1,7 +1,7 @@
 ---
 title: "marketwatch: trade a virtual portfolio from Python"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A Python library that plays the MarketWatch stock market game for you: read prices, place virtual orders and follow your portfolio from a script."
 translationKey: repository-note-marketwatch
 repository_note: "marketwatch"
@@ -96,6 +96,22 @@ return self._submit(
 21-22 | Only limit and stop orders carry a price. A market order must not send one.
 24-27 | Sends the finished order to the trading address and returns the status it gives back.
 {{< /walk >}}
+
+## What comes back
+
+A page made for people gives back text made for people, and the library passes most of it on as it is. `get_price("AAPL")` returns the sentence `AAPL : $137.00`, not the number 137. The two strategy notebooks in the repository need a regular expression to dig the number out again.
+
+A line of the portfolio looks like this, with the example written in the code:
+
+| Key | Value |
+| --- | --- |
+| `ticker`, `quantity` | `AAPL`, `200 Shares` |
+| `price`, `price_gain` | `$160.25`, `1.32` |
+| `value` | `$32,050.00` |
+
+You can check it by hand: 200 × 160.25 = 32,050. A script has to remove the word, the dollar sign and the comma first. A client meant for scripts serves its callers better by returning a number.
+
+Two mistakes are easy to meet. The `portfolio_allocation` list always comes back empty, because the code clears the variable just before reading it. And the notebooks call `short_sell` and `cover_short`, while the library names them `short` and `cover`.
 
 ## Install and run
 

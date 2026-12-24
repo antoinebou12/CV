@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/tradingviewbuilder/index.md
 - Published: 2026-11-05
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/AlgoETS/TradingViewBuilder
@@ -70,6 +70,23 @@ if (shortCondition)
 
 Most have an `.indicator` twin that draws the same lines and places no orders. The MACD files smooth the signal line with a simple average, where the usual textbook version uses an exponential one, so numbers can differ from other charts.
 
+## Two families that disagree
+
+The averages follow a movement: they buy once a rise has begun. The bands and the RSI bet on a return: they buy after a fall. Put them on the same chart and they can hold opposite positions.
+
+To see it, I invented a share that stays near 100 for 40 bars, loses 2 a bar for 15 bars, then gains 1 a bar, with a small zigzag. The low is 69.5, on bar 54. Here is what each rule, with its default lengths, does with it:
+
+| File | First reaction | Buys at | Compared with the low |
+| --- | --- | ---: | --- |
+| `bollingerbands` | Waits | 76.5 | 3 bars too early, the price still loses 7 |
+| `rsi` | Waits | 76.5 | 6 bars after |
+| `mac` | Sell signal at 97.5, as the fall begins | 82.5 | 12 bars after |
+| `ema` | Sells at 97.5, as the fall begins | 84.5 | 15 bars after |
+
+No row wins in general. Had the fall gone on, the first two rules would have been buying into it. Had it stopped after three bars, the last two would have sold for nothing. Choosing an indicator is choosing which of these mistakes you prefer.
+
+The crossover has a version you can move with sliders, on simulated prices, on the [BatchBacktesting page](https://antoineboucher.info/CV/blog/projects/notes/batchbacktesting/#reading-a-strategy).
+
 ## Pasting a script into TradingView
 
 The steps are the README's. You need a TradingView account, and there is nothing to install.
@@ -127,6 +144,16 @@ if (shortCondition)
 - Lines 4-6: Both bands are drawn around the current close, not around an average.
 - Lines 11-14: A buy needs the close to cross above the close plus that spread. It can never be above it, so this never happens.
 - Lines 16-18: The same problem for the sell side. The file draws lines and places no trades. Bands around a moving average, as in the Bollinger file, would give the rule something to cross.
+
+To repair it, give the bands a centre that is not the close itself:
+
+```text
+basis = sma(close, n1)
+longCondition = crossover(close, basis + std)
+shortCondition = crossunder(close, basis - std)
+```
+
+This keeps the directions of the original file, so it buys strength, the opposite of the Bollinger file. It is a suggestion, not compiled.
 
 ## Before you trust a script
 

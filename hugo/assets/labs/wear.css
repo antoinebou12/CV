@@ -1,0 +1,5 @@
+[data-lab="wear"] .demo-plot { min-height: 0; }
+[data-lab="wear"] canvas { display: block; width: 100%; border: 1px solid var(--surface-border); touch-action: pan-y; cursor: grab; }
+[data-lab="wear"] canvas:active { cursor: grabbing; }
+[data-lab="wear"] canvas:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 2px; }
+[data-lab="wear"] .ground { fill: var(--lab-c); opacity: .35; }

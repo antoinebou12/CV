@@ -1,7 +1,7 @@
 ---
 title: "Two generations of my reverse proxy, and what the review found"
 date: 2026-10-22T00:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "From Caddy on a ten-cents-a-day EC2 instance to a VPS built with Terraform and Ansible, and what I learned by reviewing my own deployment."
 translationKey: reverse-proxy-infrastructure
 post_kind: article
@@ -113,6 +113,26 @@ continue-on-error: true
 It is a common setting while you introduce a linter to an old project and do not want to be blocked by a hundred warnings on the first day. The mistake is forgetting to remove it. From then on the green badge means that the steps ran, and says nothing about what they found.
 
 The health checks had the same optimism. They were written to report and never to stop a deployment, and they treated almost any HTTP response as good news. An error page from the proxy proves that the proxy is up. It does not tell you that the application behind it works. A useful check asks one page that matters for a status and a sentence I know should be there, and stops everything when the answer is wrong.
+
+In its smallest form, with an example address, it is one command:
+
+```bash
+curl --fail --silent --max-time 10 \
+  https://example.com/ \
+  | grep --quiet "Latest articles" \
+  || exit 1
+```
+
+`--fail` turns an error status into an empty answer, `grep` looks for the sentence, and `exit 1` is what stops the deployment.
+
+| What the visitor gets | "Any response is good" | One page, one sentence |
+| --- | --- | --- |
+| The right page | Passes | Passes |
+| The proxy's error page, status 502 | Passes | Stops |
+| Status 200 with an empty page | Passes | Stops |
+| The right page, but the sentence was reworded | Passes | Stops, wrongly |
+
+The last row is the cost: when the text changes, the check has to change with it. I prefer that false alarm to the two silences above it.
 
 ## The order I would build it in
 

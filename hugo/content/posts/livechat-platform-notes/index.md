@@ -1,7 +1,7 @@
 ---
 title: "Choosing a live chat for a bilingual online store"
 date: 2020-09-15T10:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "3CX, ManyChat, Kommunicate and Chatwoot all put a chat bubble on a website. How I chose between them for a store that sells in French and English."
 translationKey: livechat-platform-notes
 post_kind: article
@@ -62,4 +62,10 @@ Person at the store --> Customer: Replies, in French or English
 
 There was a price. A phone system with a chat attached is weaker than a real support tool at following a request over several days, and it is harder to connect to anything else. For this team, having the fewest new things to learn mattered more.
 
-I would ask the same four questions today, and I would check prices and channels on each vendor's site, because both change often. If the store had no phone system, I would start with Chatwoot.
+## If you are choosing today
+
+I would ask the same four questions today, and one before them: what do you already pay for? Read from the top, the first yes is where I would start looking.
+
+{{< diagram "article-choice" "A first direction only. Try the product with the people who will answer before you sign anything." >}}
+
+For a store like this one but with no phone system, I would start with Chatwoot. Check prices and channels on each vendor's site, because both change often. Then send the chat a real question in each language, late in the evening. What happens to that message until morning tells you more than the list of features.

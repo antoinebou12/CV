@@ -111,6 +111,27 @@ Avec `--target`, pip ignore ce que Blender possède déjà. `meshio` dépend de 
 
 Vérifiez la version de Blender dans sa console Python avec `import numpy; numpy.__version__`, puis fixez cette même version dans `REQUIRED`, ou installez avec `--no-deps` et dressez vous-même la liste de ce qu'il faut. Fixez aussi tout le reste. Une nouvelle version de Blender peut passer à un Python plus récent, et un paquet compilé pour l'un ne se chargera pas dans l'autre.
 
+## Si l'importation échoue encore
+
+Deux lignes tapées dans la console Python de Blender répondent à la plupart des questions :
+
+```python
+import importlib.util
+import sys
+
+print(sys.executable)
+print(importlib.util.find_spec("meshio"))
+```
+
+La première indique quel Python s'exécute. Sur mon ordinateur Windows, c'est `C:\Program Files\Blender Foundation\Blender 5.0\5.0\python\bin\python.exe`. Si le chemin est hors du dossier de Blender, vous êtes dans la mauvaise console. La deuxième dit où le paquet a été trouvé, ou `None` si Blender ne le voit pas.
+
+| Ce que vous voyez | Cause probable | Quoi faire |
+| --- | --- | --- |
+| `None`, alors que pip a annoncé une réussite | Le pip du terminal l'a installé pour l'autre Python | Lancez le script dans Blender |
+| `None`, et la fenêtre a dit que pip a échoué | Pas de réseau, ou une version qui n'existe pas | Lisez le message de pip dans la console système |
+| Le paquet est trouvé, mais l'extension ne se charge pas | Une importation en haut du fichier s'exécute trop tôt | Déplacez-la dans l'opérateur |
+| Une autre extension a cessé de marcher en même temps | Un deuxième NumPy est arrivé | Comparez les versions, comme dans la section précédente |
+
 ## Si vous comptez la publier
 
 Télécharger du code au premier lancement convient à vos propres outils ou à une petite équipe. Pour ce que vous distribuez, Blender 4.2 a apporté une meilleure solution : des extensions qui transportent leurs paquets. On télécharge les fichiers wheel, on les place dans un dossier `wheels` et on les énumère dans `blender_manifest.toml` :

@@ -1,0 +1,18 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="cosine" hidden>
+  <p class="demo-ask">{{ if $fr }}Quel film ressemble le plus au vôtre : le plus proche, ou le mieux aligné ?{{ else }}Which film is most like yours: the nearest one, or the best aligned one?{{ end }}</p>
+  <div class="cos-view">
+    <div class="demo-plot" data-plot></div>
+    <table>
+      <thead><tr><th scope="col">{{ if $fr }}Rang{{ else }}Rank{{ end }}</th><th scope="col">Film</th><th scope="col">Angle</th><th scope="col">{{ if $fr }}Cosinus{{ else }}Cosine{{ end }}</th></tr></thead>
+      <tbody data-rows></tbody>
+    </table>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Flèche à bouger :{{ else }}Arrow to move:{{ end }}<select data-in="who"><option value="1">Film A</option><option value="2">Film B</option><option value="0">{{ if $fr }}Votre film{{ else }}Your film{{ end }}</option></select></label>
+    <label>{{ if $fr }}Direction :{{ else }}Direction:{{ end }} <span class="val" data-angleout></span><input type="range" data-in="angle" min="0" max="90" value="10"></label>
+    <label>{{ if $fr }}Longueur :{{ else }}Length:{{ end }} <span class="val" data-lenout></span><input type="range" data-in="len" min="0.5" max="5" step="0.1" value="1.4"></label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Les flèches sont inventées et n’ont que deux nombres, celles des carnets en ont 384. Vous pouvez aussi tirer leurs pointes. L’arc marque la longueur 1, à laquelle les carnets ramènent chaque vecteur.{{ else }}The arrows are invented and hold two numbers, where those of the notebooks hold 384. You can also drag their tips. The arc marks length 1, to which the notebooks scale every vector.{{ end }}</p>
+</div>

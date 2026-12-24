@@ -48,6 +48,16 @@ Then comes saying it out loud, in about ninety seconds, with nothing on the scre
 
 The structure that kept coming back was Hook, Believe, Join. Begin with the problem and who it hurts, before mentioning any product. Then give people a reason to believe you: what you offer, what makes it different, what you have already done. Finish with a specific request, such as an introduction, access to a lab, or money for a stated purpose.
 
+Here is the washing machine idea again, in that order. Every detail is made up:
+
+> **Hook.** In my building, forty apartments share four washing machines. On Sundays people carry their basket down three floors, find everything taken, and carry it back up.
+>
+> **Believe.** We put a small sensor on each machine and a page that says which ones are free. We ran it for a month in one laundry room.
+>
+> **Join.** We are looking for two building managers who would let us try it in theirs this fall.
+
+The product arrives in the second part, and the request is small enough that someone in the room can say yes.
+
 Feedback followed a rule too. Name one thing that worked, then one thing that would make it stronger. It is a small constraint, and it makes criticism much easier to hear.
 
 ## The smallest useful test

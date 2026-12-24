@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/salary/index.md
 - Publié: 2026-11-05
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/AlgoETS/Salary
@@ -43,7 +43,7 @@ Senior divisé par débutant donne 143,8 / 112,05, environ 1,28 : un milieu seni
 | `src/wages_in_time.py` | Réunit les fichiers de salaires 2012 à 2022 du Guichet-Emplois | Écrit pour une ancienne version de Polars |
 | `src/stackoverflow_scraper.py` | Lit le tableau des salaires du sondage Stack Overflow 2022 | Petit et à part |
 | Carnets de `sandbox/` | Classent les postes, filtrent l'ingénierie et le Québec, comparent les régions | Sorties enregistrées |
-| `api/app.py` | Sert les données 2023 et 2024 en JSON | Deux routes |
+| `api/app.py` | Doit servir les données 2023 et 2024 en JSON | Deux routes qui répondent par une erreur (plus bas) |
 | Modèle de prédiction | Le but du README | Pas écrit |
 
 ## D'une page PDF à un tableau
@@ -70,7 +70,7 @@ Il n'y a pas de programme central. Chaque script lit des fichiers de `data/`, é
 
 ## Découper une ligne de texte
 
-Le texte d'un PDF n'a pas de cellules. Une rangée arrive comme une seule chaîne, par exemple `administrative assistant43.6 - 56.449.9 - 61.355.2 - 66.7`. Ce code la redécoupe en un poste et trois fourchettes.
+Le texte d'un PDF n'a pas de cellules. Une rangée arrive comme une seule chaîne, par exemple `administrative assistant 43.6 - 56.4 49.9 - 61.3 55.2 - 66.7`. Ce code la redécoupe en un poste et trois fourchettes.
 
 [src/pdf_salary_scraper_2023_1.py](https://github.com/AlgoETS/Salary/blob/40b10f4d6a2a6670400b960c2476d9b7e494eaa1/src/pdf_salary_scraper_2023_1.py#L54-L81)
 
@@ -114,7 +114,16 @@ data['region'].append(current_region)
 - Lignes 20-21 : Les lignes à quatre fourchettes sont sautées.
 - Lignes 23-28 : Ajoute la rangée. Avec moins de trois fourchettes, les valeurs de la ligne précédente resservent.
 
-La ligne 17 a des conséquences. Pour l'architecte infonuagique de Montréal, la fourchette débutant devient 99,1 à 143,1. Son milieu vaut 121,1 au lieu de 112,05 : toute analyse du salaire débutant tirée de ce fichier lit trop haut.
+La ligne 17 a des conséquences. Pour l'architecte infonuagique de Montréal, la fourchette débutant devient 99,1 à 143,1. Son milieu vaut 121,1 au lieu de 112,05, environ 8 % de trop.
+
+Le dépôt garde un résultat de chaque sorte, ce qui rend l'erreur facile à voir :
+
+| Fichier enregistré | Fourchette débutant de cette rangée | Qui le lit |
+| --- | --- | --- |
+| `salary_guide.pkl` | 99,1 à 143,1, fausse | Personne |
+| `salary_guide_2023.pkl` | 99,1 à 125,0, comme imprimé | Les carnets et l'API |
+
+Dans le premier fichier, les 18 605 rangées ont toutes une fourchette débutant qui finit où finit l'intermédiaire. Le deuxième script, `pdf_salary_scraper_2023_2.py`, prend les trois fourchettes telles quelles et n'a pas ce problème. Les deux scripts écrivent sous le même nom, `salary_guide_2023.pkl` : lancer le premier remplace donc le bon fichier par un mauvais.
 
 ## Ce que montre une seconde lecture du guide 2023
 
@@ -158,7 +167,7 @@ Ces étapes viennent du dépôt. Je ne les ai pas relancées pour cette page. Pa
 
 ```bash
 pip install -r requirements.txt
-python src/pdf_salary_scraper_2023_1.py
+python src/pdf_salary_scraper_2023_2.py
 jupyter notebook
 ```
 
@@ -169,7 +178,7 @@ cd api
 uvicorn app:app --reload
 ```
 
-Démarrez-la depuis `api/` : elle lit les pickles par `../data`. Les fichiers Docker et Vercel ne concordent pas avec cette arborescence (le Dockerfile appelle `unicorn`, Compose publie un autre port) ; prévoyez de les corriger avant d'héberger.
+Démarrez-la depuis `api/` : elle lit les pickles par `../data`. Les deux routes de données demandent ensuite une réparation. L'objet enregistré est un simple dictionnaire Python, et le code lui demande `to_json`, que seul un tableau de données possède. Il suffit de l'envelopper d'abord dans `pd.DataFrame(...)`. Les fichiers Docker et Vercel ne concordent pas avec cette arborescence (le Dockerfile appelle `unicorn`, Compose publie un autre port) ; prévoyez de les corriger avant d'héberger.
 
 ## Les accès nécessaires
 

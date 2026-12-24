@@ -1,7 +1,7 @@
 ---
 title: "Getting my bathroom scale into Home Assistant"
 date: 2023-09-14T12:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "I took over a dormant Home Assistant integration for Renpho scales, dug through the app's API, and built a weight forecast that was wrong."
 translationKey: renpho-health-api-blueprint
 project_docs: hass-renpho
@@ -93,5 +93,21 @@ The random forest failed in a more visible way. It can only answer with averages
 ## What I would keep
 
 I would keep the sensors, the history and the habit. For the forecast I would go back to the straight line, on daily values, tested on the most recent weeks, and I would not draw it past a month. If a more complicated model cannot beat that, it has no reason to be there.
+
+Most of the repair is short. It turns the 30 readings back into 30 steps, and it cuts the history by date:
+
+```python
+# samples, 30 timesteps, 1 feature
+X = X.reshape(X.shape[0], X.shape[1], 1)
+
+# the first 80 percent, in date order
+cut = int(len(X) * 0.8)
+X_train, X_test = X[:cut], X[cut:]
+y_train, y_test = y[:cut], y[cut:]
+```
+
+The tuner then has to choose its favourite inside the first part, without ever touching the last one.
+
+I would also give every model the same opponent, a rule with no learning in it: tomorrow will be the same as today. It costs nothing, and it is hard to beat for a number that moves slowly. A curve that loses to it is decoration.
 
 One last precaution if you do something similar. A raw export contains your birthday, your height, your account number and the scale's hardware address next to every measurement. Remove those before you share a notebook. The readings themselves live on [my homelab]({{< ref "/posts/home-networking-evolution/index.md" >}}), which is where I wanted them in the first place.

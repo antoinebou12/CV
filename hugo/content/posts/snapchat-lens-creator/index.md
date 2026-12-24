@@ -2,7 +2,7 @@
 post_kind: article
 title: "My Snapchat lenses have been played 14 million times"
 date: 2023-02-16T12:00:00-05:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "I made 42 Snapchat lenses between 2017 and 2020, for fun and for Fiverr clients. They kept being played long after I stopped."
 translationKey: snapchat-lens-creator
 topic: maker
@@ -34,7 +34,7 @@ A play means somebody opened the lens. A view means somebody saw the result, oft
 | Shares | 616,400 | 712,900 |
 | Favourites | 6,893 | 10,250 |
 
-A few lenses carry most of it. In 2023, [Go Crazy Facetime](https://lens.snap.com/experience/5f5c0865-026f-4453-af59-b7cd592ebece) alone had about 2.93 million plays, Face Ghosting 1.24 million and [BIG SMILE](https://lens.snap.com/experience/fa538826-5448-4420-9390-b775b823eb5c) 520,000.
+A few lenses carry most of it. In 2023, [Go Crazy Facetime](https://lens.snap.com/experience/5f5c0865-026f-4453-af59-b7cd592ebece) alone had about 2.93 million plays, Face Ghosting 1.24 million and [BIG SMILE](https://lens.snap.com/experience/fa538826-5448-4420-9390-b775b823eb5c) 520,000. Those three make 4.69 million, about three quarters of the total, and the other 39 lenses share the rest.
 
 I cannot fully explain the growth since. The chart in the screenshot shows a couple of hundred plays on an ordinary day, which does not add up to nearly eight million in under four years. Some lenses may have come back in bursts, or Snapchat may count differently now.
 
@@ -61,6 +61,10 @@ Animated effects in Lens Studio are built from a sequence of PNG images with a t
 In February 2019 I wrote a Python script to do it: give it a video, and it removes the green and writes one transparent PNG per frame. I put it on GitHub as [GreenScreenVideotoAlphaPNGs]({{< ref "/projects/notes/greenscreenvideotoalphapngs/index.md" >}}), and other people making lenses started using it.
 
 A three-second clip at 30 frames per second is 90 pictures, so 90 times cutting carefully around the subject. Each PNG that comes out also stores how transparent every pixel is. Where the green was, the camera view shows through, and a dancing dog filmed in front of a sheet ends up dancing on your head.
+
+Here is the same calculation on a drawing. The shirt is white, and on this green the usual settings turn it into a ghost. Try to fix it with the second slider.
+
+{{< try "greenscreen" >}}
 
 ## A call from Snapchat
 

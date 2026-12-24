@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/novatorem/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/novatorem
@@ -47,6 +47,26 @@ Application Flask --> Page de profil: Une carte SVG, en cache une seconde
 ```
 
 Le **SVG** est une image écrite en texte : formes, lettres et CSS. Voilà pourquoi un serveur peut en fabriquer une avec un gabarit, et pourquoi les barres bougent sans vidéo. Chaque barre est un rectangle dont l'animation commence à un moment légèrement différent : la rangée semble vivante. Les couleurs viennent de la pochette.
+
+## Dans une vraie réponse {#inside}
+
+J'ai demandé une carte à ma propre copie le 24 décembre 2026 et j'ai lu ce qu'elle a renvoyé.
+
+![Une large carte sombre : une pochette carrée à gauche, un titre et un artiste à droite, et une rangée de barres colorées dessous](https://antoineboucher.info/CV/blog/projects/notes/novatorem/images/card.webp "La carte envoyée par mon serveur, avec un titre, un artiste et une pochette inventés à la place des vrais.")
+
+Les barres sont 80 petites formes, et chacune a sa propre ligne de CSS. Voici les trois premières :
+
+```css
+.bar:nth-child(1) { animation-duration: 559ms, 45000ms; animation-delay: -3ms, -0ms; }
+.bar:nth-child(2) { animation-duration: 548ms, 45000ms; animation-delay: -6ms, -562ms; }
+.bar:nth-child(3) { animation-duration: 558ms, 45000ms; animation-delay: -9ms, -1125ms; }
+```
+
+La première paire de nombres règle le rebond. Le serveur en fait varier la durée au hasard, de 10 % au plus, et les voisines finissent par se décaler. La deuxième paire est une lente promenade dans les quatre couleurs de la pochette, longue de 45 secondes, que chaque barre commence un peu plus loin. Un délai négatif veut dire « comme si c'était déjà commencé » : rien n'attend quand l'image apparaît.
+
+Le code suivrait le tempo de la chanson si Spotify le lui donnait. Dans cette réponse, le battement était de 500 millisecondes et l'énergie de 0,6, exactement les valeurs que le code prend quand il n'en a pas.
+
+La réponse complète fait 155 273 caractères, dont 76 % pour la pochette, écrite deux fois dans l'image : une fois nette, une fois pour un arrière-plan flou que cette version de la carte cache. La pochette doit voyager à l'intérieur, parce qu'un navigateur ne laisse pas un SVG utilisé comme image aller chercher d'autres fichiers.
 
 Un **jeton de renouvellement** est une clé durable qui permet au serveur d'obtenir un accès court sans que vous vous reconnectiez. Selon les notes du dépôt, Spotify y met maintenant fin après six mois.
 
