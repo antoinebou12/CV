@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/githubsimplefiledownloader/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/GithubSimpleFileDownloader
@@ -22,7 +22,7 @@ You want one file from a project, and the site offers the whole repository as a 
 
 It no longer works. The README says so, and the repository is archived. It is kept here as a short lesson in what a browser extension can do, and why it can stop doing it.
 
-![A GitHub file list with a download icon and a size beside each file](https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/dfdd7966db41841e272eddfeefe80332feab161d/images/githubviewsmall.png)
+![Two file lists with a small icon beside each name and a size beside each file: GitLab behind, GitHub in front](https://antoineboucher.info/CV/blog/projects/notes/githubsimplefiledownloader/images/both-sites.webp "The extension in 2019, on GitLab and on GitHub. Folders get the icon but no size.")
 
 ## What happens on a page
 
@@ -84,6 +84,14 @@ You -> GitHub page: Click the icon
 - Lines 9-12: A **Blob** is a file held in the browser's memory. `createObjectURL` gives it a temporary address, and the `download` attribute makes a click save it under its own name.
 - Lines 13-15: Then fetch the file's normal page to read its size.
 - Lines 16-19: A folder keeps an ordinary link.
+
+Take the row `manifest.json`, 1.03 KB in the picture. Its link in the page is `/antoinebou12/GithubSimpleFileDownloader/blob/master/manifest.json`. The script removes `blob/` and puts the raw host in front:
+
+```text
+https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/master/manifest.json
+```
+
+That address returns the file itself, without GitHub's page around it. You can still do this by hand, and it works for any public file.
 
 Two choices are worth noticing. Every file in the list is fetched as soon as the page loads, even if you never click, which is wasteful on a big folder. And the file is read as text, so an image or a program would likely come out damaged.
 

@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/mistubavideo/index.md
 - Published: 2026-10-24
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/ETSim/MistubaVideo
@@ -35,6 +35,18 @@ The repository also keeps an older batch program, `main.py`, for folders of OBJ 
 | Source plugin | A reader you write for your own simulator |
 
 A *scalar field* is one number stored for each point of a surface, such as a temperature or an amount of damage. Think of a weather map painted on the object. The tool can show it as a colour overlay (`--look heatmap`) or use it to fade from one material to another (`--look material`), for instance from clean metal to scratched metal. A plain render needs no field at all.
+
+## A recording, in three rows
+
+The test scene shows how little a recording has to say. A program writes the cube's shape and blue material once, then one row per frame: the time, where the cube is and how it is turned. These are three of the values, worked out from the formula in `cube_throw.py`.
+
+| Time | Sideways | Height | Turned by |
+| --- | --- | --- | --- |
+| 0 s | -1.2 m | 0.55 m | 0° |
+| 0.3 s | 0 m | 0.99 m | 69° |
+| 0.6 s | 1.2 m | 0.55 m | 138° |
+
+That is a ball thrown to a friend: steady sideways, up and down in height. The command further down writes 24 such rows. No light, camera or image quality appears in them, and that is the point. Those choices belong to the render, so you can change them as often as you like.
 
 ## From a folder to a video
 
@@ -106,6 +118,8 @@ class Source(Protocol):
 ## Redo only what changed
 
 A surface texture can hold millions of pixels, and between two frames only a few scratches may appear. The code cuts the field into tiles of 128 pixels and rebuilds the ones that changed.
+
+Take a texture of 4096 by 4096 pixels. It has almost 17 million pixels, in 1,024 tiles. If a new scratch crosses five of them, the program rebuilds those five and a margin around each, and leaves the other 1,019 as they were.
 
 [packages/mitsuba_video/src/mitsuba_video/pipeline.py](https://github.com/ETSim/MistubaVideo/blob/bffb103b43426f680c2ba71170939723a233fe87/packages/mitsuba_video/src/mitsuba_video/pipeline.py#L284-L298)
 

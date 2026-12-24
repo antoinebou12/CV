@@ -2,12 +2,14 @@ component "Fenêtre de bureau" as d
 component "Page web" as w
 component "Commande" as c
 rectangle "Code partagé" {
-  component "Lit ICS et CSV" as r
+  component "Lit les fichiers\nde calendrier" as r
   component "Grille de la semaine\n7 jours x 48 demi-heures" as g
-  component "Libre pour les deux" as m
 }
+component "Ancienne comparaison\nmême état des deux côtés" as s
+component "Comparaison stricte\nlibre des deux côtés" as m
 d -down-> r
 w -down-> r
 c -down-> r
 r -right-> g
-g -right-> m
+g -down-> s : pour la fenêtre
+g -down-> m : pour la page\net la commande

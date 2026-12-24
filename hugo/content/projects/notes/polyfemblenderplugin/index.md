@@ -1,7 +1,7 @@
 ---
 title: "PolyFEMBlenderPlugin: run PolyFEM from a Blender scene"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A Blender add-on that turns selected objects into a PolyFEM simulation, runs the solver and brings the deformed shapes back as animation."
 translationKey: repository-note-polyfemblenderplugin
 repository_note: "PolyFEMBlenderPlugin"
@@ -30,6 +30,34 @@ The **PolyFem** panel sits in the Physics tab of Blender's Properties editor.
 | Execution | Docker, or a PolyFEM program already installed |
 
 A tetrahedron is a pyramid with four triangular faces. A surface mesh is only the skin of an object, and elasticity needs the inside too: that is the job of TetWild. For contact, PolyFEM relies on the IPC method, described on the [ipc-toolkit page]({{< ref "/projects/notes/ipc-toolkit/index.md" >}}).
+
+## The file it writes for you
+
+Say you drop a rubber cube on a steel floor. With the default settings, the interesting part of the JSON looks like this. I shortened it and rounded the numbers, following the code.
+
+```json
+{
+  "contact": { "enabled": true, "dhat": 0.001, "friction_coefficient": 0.0, "epsv": 0.001 },
+  "time": { "integrator": "ImplicitEuler", "tend": 5.0, "dt": 0.025 },
+  "boundary_conditions": { "rhs": [0.0, 9.81, 0.0] },
+  "materials": [
+    { "id": 1, "type": "NeoHookean", "E": 10000000.0, "nu": 0.47, "rho": 1200.0 },
+    { "id": 2, "type": "NeoHookean", "E": 200000000000.0, "nu": 0.3, "rho": 8000.0 }
+  ],
+  "geometry": [
+    { "mesh": "Cube.msh", "volume_selection": 1, "is_obstacle": false },
+    { "mesh": "Floor.msh", "volume_selection": 2, "is_obstacle": true }
+  ]
+}
+```
+
+The last list ties everything together: `volume_selection` gives each shape its material, and the floor is an obstacle, so it stays put. Five seconds in steps of 0.025 make 200 steps, and 200 keyframed shapes on the timeline.
+
+Three defaults deserve a look before you press Run:
+
+- **Stiffness.** The list opens on Steel, but the numbers under it start at E = 210,000 and a density of 1000. The real steel values (200 billion and 8000) arrive when you choose an entry in the list. In pascals, the starting value is about fifty times softer than the rubber above.
+- **Gravity.** The 9.81 is on the Y axis, while up is Z in Blender. Check that things fall the way you expect.
+- **Friction.** It starts at zero, so everything slides like ice.
 
 ## One run, start to finish
 
@@ -155,6 +183,8 @@ Then zip the `polyfem` folder and install it through **Edit > Preferences > Add-
 
 - The README lists crashes with complex geometry and mesh export edge cases as known issues.
 - FBX and glTF appear in the export menu, but the operator refuses them.
+- The OBJ export passes Blender an option that belongs to the STL exporter (`ascii_format`), so I expect it to fail. STL is the safer choice.
+- Creating the JSON exports every object twice, once beside the file and once in `exported_meshes`. TetWild also runs twice, which you will feel on a large mesh.
 - The Docker container has a fixed name, so two simulations cannot run at once.
 - The README describes a panel in the 3D viewport sidebar; the code puts it in the Physics tab.
 - The `LICENSE` file and the manifest say MIT, while the README still mentions GPL-3.0.

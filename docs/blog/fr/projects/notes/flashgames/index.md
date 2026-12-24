@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/flashgames/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/FlashGames
@@ -24,6 +24,8 @@ Puis Flash Player a été abandonné à la fin de 2020, et les navigateurs ont c
 
 ## À vous de jouer
 
+![Trois écrans-titres côte à côte : La Tags avec des monstres ronds sur fond bleu, Ricochet Kill avec une grille de quinze niveaux, et Detruit Les Ballons avec des ballons rouges et un tableau des meilleurs scores](https://antoineboucher.info/CV/blog/projects/notes/flashgames/images/titles.webp "Les écrans-titres de Tag, de Ricochet Kill et de Ballon, ouverts avec Ruffle en décembre 2026. L'accent qui manque dans le troisième est d'origine.")
+
 La [collection](https://antoinebou12.github.io/FlashGames/) compte trois jeux :
 
 | Jeu | Ce qu'on fait | Commandes |
@@ -32,7 +34,18 @@ La [collection](https://antoinebou12.github.io/FlashGames/) compte trois jeux :
 | [Ricochet Kill](https://antoinebou12.github.io/FlashGames/#ricochet_kill) | Faire rebondir les tirs sur les murs jusqu'aux cibles | Souris |
 | [Ballon](https://antoinebou12.github.io/FlashGames/#ballon) | Réagir à temps avec les ballons | Flèches |
 
-Deux des fichiers portent encore leur acte de naissance : ils disent avoir été faits avec Adobe Flash Professional CS5 en novembre 2010.
+Deux des fichiers portent encore leur acte de naissance : ils disent avoir été faits avec Adobe Flash Professional CS5 en novembre 2010. Une fois ouverts, les paquets en disent un peu plus :
+
+| | Tag | Ricochet Kill | Ballon |
+| --- | --- | --- | --- |
+| Créé | 16 novembre 2010 | Non inscrit | 9 novembre 2010 |
+| Dernier enregistrement | 12 février 2011 | Non inscrit | 13 décembre 2010 |
+| Taille du fichier | 238 Ko | 4,6 Mo | 44 Ko |
+| Sons | 2 | 6 | Aucun |
+| Version de Flash demandée | 10 | 21 | 10 |
+| Scène | 550 sur 400 pixels, 24 images par seconde | Pareil | Pareil |
+
+Ces tailles racontent une petite histoire. Ricochet Kill pèse cent fois plus que Ballon, et les dessins n'y sont pour rien : une fois le paquet ouvert, environ 96 pour cent du contenu est du son. Flash garde les formes sous forme de lignes et de courbes, qui ne prennent presque pas de place. Le son enregistré, lui, en prend. Les numéros de version parlent aussi : Flash 21 date de 2016, donc cette copie de Ricochet Kill a été exportée des années après les deux autres.
 
 ## Comment un vieux fichier fonctionne aujourd'hui
 
@@ -47,7 +60,7 @@ Page -> Ruffle: Crée un lecteur
 Page -> Ruffle: Lui donne l'adresse du jeu
 Ruffle -> Fichier du jeu: Télécharge le `.swf`
 Fichier du jeu --> Ruffle: Dessins, sons, code
-Ruffle --> Vous: Le jeu, comme en 2010
+Ruffle --> Vous: Le jeu d'origine
 ```
 
 *Schéma : Une page web, un lecteur emprunté et trois vieux fichiers.*

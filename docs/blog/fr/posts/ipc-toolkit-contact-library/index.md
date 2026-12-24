@@ -49,6 +49,10 @@ for (size_t i = 0; i < tangential_collisions.size(); ++i) {
 
 La première paire de nombres est la friction statique, celle qui retient un objet immobile. La seconde est la friction cinétique, celle qui le freine une fois en mouvement. Si on presse deux surfaces l'une contre l'autre avec 10 N, elles résistent, avant de glisser, avec au plus 8 N dans la première direction, 4 N dans la seconde et environ 6,3 N à 45 degrés.
 
+Faites tourner la flèche pour voir les autres angles. La baisse n'est pas régulière : de 0 à 30 degrés la friction bouge à peine, et de 45 à 75 elle tombe de 6,3 N à 4,4 N.
+
+La recette a deux étapes. L'ellipse donne une longueur : la force de la friction dans cette direction. La bibliothèque place ensuite cette longueur droit contre le mouvement. La friction retient l'objet plus ou moins, mais ne le dévie jamais sur le côté. La section suivante s'appuie sur ce détail.
+
 ## Un PDF dans la révision
 
 Je l'ai ouverte en février 2026 et l'accueil a été chaleureux. Puis la révision est arrivée aux mathématiques. Avec les termes que j'avais ajoutés, le gradient ne correspondait plus à la force de friction.

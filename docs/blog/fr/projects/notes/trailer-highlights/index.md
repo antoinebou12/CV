@@ -46,6 +46,8 @@ Voici l’idée sur six secondes, avec une fenêtre de trois. Les notes sont inv
 
 Pas besoin de tout additionner à chaque pas. Quand la fenêtre avance, l’outil ajoute la note qui entre et retire celle qui sort. Le travail reste donc le même pour une fenêtre d’une seconde ou de trente.
 
+Essayez sur une bande-annonce inventée. Elle contient un éclair blanc à 0:22, plus haut que tout le reste, et une poursuite plus loin. Passez votre fenêtre sur les deux, puis changez le nombre de lecteurs, ces parties du programme qui se partagent la vidéo.
+
 **D’une bande-annonce à un extrait**
 
 ```text
@@ -76,7 +78,10 @@ Il tourne sur votre ordinateur, en ligne de commande. Un fichier vidéo ne deman
 
 Le mouvement n’est pas le sens. Une caméra qui tremble ou un fondu rapide peut battre une grande réplique dite en silence.
 
-La lecture par parties cache aussi un piège. Chaque partie doit être plus longue que la fenêtre, sinon elle n’en remplit jamais une. Avec 24 lecteurs et dix secondes, il faut une vidéo d’au moins quatre minutes. Pour une bande-annonce plus courte, prenez moins de lecteurs : avec huit, deux minutes suffisent.
+La lecture par parties, qui rend l’outil rapide, cache deux pièges :
+
+- **Des parties trop courtes.** Chaque partie doit être plus longue que la fenêtre, sinon elle n’en remplit jamais une. Avec les 24 lecteurs du réglage de départ et dix secondes, il faut une vidéo d’un peu plus de quatre minutes. Sur une vidéo plus courte, aucune fenêtre n’est notée et l’outil rend, sans rien dire, les dix premières secondes. Avec huit lecteurs, une bande-annonce de deux minutes passe.
+- **Un moment sur la frontière.** Si les dix meilleures secondes commencent dans une partie et finissent dans la suivante, aucun lecteur ne les voit en entier et un moment plus faible l’emporte. Un seul lecteur évite ce problème, mais prend plus de temps.
 
 ## En bref
 

@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/nxsand/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/nxsand
@@ -23,6 +23,8 @@ Paint some sand and it piles up. Pour water on it and the water finds its level.
 nxsand is that toy for a Switch that runs homebrew, with a desktop build for faster development. You paint with the touchscreen or a Joy-Con, choose a material from a ring, and save up to three worlds.
 
 ![NXSAND banner: the title in falling sand, water and lava](https://antoineboucher.info/CV/blog/projects/notes/nxsand/images/banner.webp "The project's banner.")
+
+![The desktop version: strips of ice, wood, glass and plant above a dune of sand covered in lava](https://antoineboucher.info/CV/blog/projects/notes/nxsand/images/world.webp "A frame from the project's showcase video. The thin pale line between the lava and the sand is glass, made where the two touched.")
 
 ## Why the graphics chip does the work
 
@@ -80,6 +82,8 @@ uint simulateBlockCell(ivec2 c) {
 
 Blocks alone would trap a grain in its square forever. So each step runs four passes, and the block borders shift every time: (0,0), (1,0), (0,1), then (1,1). A grain that hits the edge of one block is in the middle of another on the next pass.
 
+Here is a small version to play with. Pour lava into the water first. Then untick the box about the edges of the squares, and see what the shifting was for.
+
 ## One rule of thumb for falling
 
 The movement rules are short. This one makes a heavy material sink below a lighter one, and hot gas rise into empty space.
@@ -110,7 +114,18 @@ void verticalSwap(inout uint bottom, inout uint top, ivec2 bottomPos, uint salt)
 - Lines 2-9: If the upper cell can move and is denser, swap the two, with a chance that depends on the material. That chance is why some things fall slower.
 - Lines 10-17: Fire, smoke, steam and embers go the other way, into empty cells only.
 
-Because rules are written as swaps, grains are never created or lost by moving. Only reactions change what a grain is.
+Because rules are written as swaps, grains are never created or lost by moving. Only reactions change what a grain is. Here are a few of them, from the project's `docs/PHYSICS.md`, which lists them all:
+
+| This grain | Touches | And becomes |
+| --- | --- | --- |
+| Water | Lava | Stone, or smoke 12% of the time |
+| Lava | Water or ice | Smoke |
+| Lava | Sand | Glass |
+| Salt | Water | Nothing: it dissolves, a little at a time |
+| Wood | Smoke, without fire | Coal, slowly |
+| Smoke | Ice | Water |
+
+Nobody wrote a rule that says "a crust forms on hot sand". It appears because the glass stays put and keeps the rest of the lava away from the rest of the sand.
 
 ## A stroke of the thumb, on screen
 
@@ -128,6 +143,8 @@ Screen --> Player: Sand falls
 ```
 
 The grid exists twice. Each pass reads one copy and writes the other, then they swap. This is called ping-pong, and it keeps a pixel from reading a half-updated world.
+
+![A round menu open over the game, with one coloured dot per material and the name of the selected one in the middle](https://antoineboucher.info/CV/blog/projects/notes/nxsand/images/ring.webp "The material menu, from the same video. It opens with X on the console, or H on a computer. The video shows 16 materials, and the current version has 19.")
 
 *Diagram: The player changes the grid on one side, the renderer only reads it on the other.*
 

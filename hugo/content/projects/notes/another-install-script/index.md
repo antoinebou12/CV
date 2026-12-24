@@ -1,7 +1,7 @@
 ---
 title: "another-install-script: set up a server from a menu"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A Bash menu that installs base tools, Docker and self-hosted services on a personal Linux server, for people tired of repeating the same setup."
 translationKey: repository-note-another-install-script
 repository_note: "another-install-script"
@@ -75,6 +75,19 @@ manage_firewall_ports_allow_list
 10 | Glues the prefix to the name and runs the result: `create_docker_sonarr`, for example.
 14-16 | Copies the list into the Docker user's folder, then opens the firewall.
 {{< /walk >}}
+
+### Add your own service
+
+Say you want `whoami`, a tiny web server that answers with details about the request it received. It is not in the project. Following the existing services, it takes four small pieces:
+
+| Where | What to write | Who reads it |
+| --- | --- | --- |
+| `containers/whoami/docker-compose.yml` | The image `traefik/whoami` and the port `8085:80` | Docker Compose |
+| `containers/whoami/whoami.sh` | `create_docker_whoami` and `remove_docker_whoami` | The loop above |
+| `containers/containers.txt` | `whoami,Shows the request it received` | The menu, for its name and description |
+| `config.yml`, under `containers` | `name`, `ports: [8085]` and `implemented: yes` | The menu and the firewall |
+
+The script can be a copy of `containers/sonarr/sonarr.sh` with the name and the port changed. Forget the last row and nothing complains: the service is simply missing from the menu, because the menu skips anything not marked `implemented: yes`. This recipe comes from reading the code. I did not run it.
 
 ## Running as root only when needed
 

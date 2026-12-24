@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/workshop1/index.md
 - Publié: 2026-10-24
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/AlgoETS/Workshop1
@@ -60,6 +60,18 @@ Le fichier CSV sauvegardé fait survivre la leçon : sans clé, avec une clé ex
 Une moyenne mobile exponentielle (EMA) est une moyenne courante qui fait davantage confiance aux jours récents. Avec une période de 20, chaque nouveau prix pèse 2 / 21, soit environ 0,095, et la moyenne précédente garde le reste. Si la moyenne valait 100 et que la clôture du jour est 110, la nouvelle moyenne vaut environ 100,95. Elle avance vers le prix, lentement. Avec une période de 200, encore plus lentement.
 
 Le projet trace les moyennes de 9, 12, 20, 26, 50, 100 et 200 jours pour qu'on voie ce retard. Un croisement de deux courbes ne prouve pas qu'une transaction rapporterait de l'argent.
+
+## La même action, une fois à l'envers
+
+Deux notebooks tracent le cours d'Apple avec une moyenne sur 20 jours, à partir des mêmes données. Leurs graphiques enregistrés racontent des histoires contraires.
+
+![Courbe de prix noire qui part de 180 environ et descend vers 55, avec des moyennes sur 20 jours en rouge et en vert et un axe numéroté de 0 à 1200](https://antoineboucher.info/CV/blog/projects/notes/workshop1/images/newest-first.webp "Chapitre 4. L'axe horizontal est un numéro de ligne.")
+
+![Courbe de prix bleue qui monte d'environ 55 en 2018 à environ 180 en 2023, suivie d'une moyenne sur 20 jours en rouge](https://antoineboucher.info/CV/blog/projects/notes/workshop1/images/oldest-first.webp "Chapitre 5. L'axe horizontal est une date.")
+
+Apple n'a pas chuté. Le service de prix envoie le jour le plus récent en premier, et le chapitre 4 trace les lignes dans l'ordre d'arrivée : le temps va de droite à gauche. Les moyennes sont fausses aussi, car celle d'un jour donné est faite avec les jours qui l'ont suivi. Le chapitre 5 ajoute la ligne manquante, `df.sort_values('date', inplace=True)`.
+
+La paire fait un bon exercice. Avant de se fier à un indicateur, on regarde l'axe.
 
 ## Des indicateurs en quelques lignes
 
@@ -133,6 +145,7 @@ Mettez vos clés à la place des valeurs d'exemple dans votre propre copie et n'
 ## Aspérités connues {#limits}
 
 - Le notebook du projet cherche son fichier de secours à `./5.0-project/apple_stock_data.csv`. Jupyter démarre habituellement un notebook dans son propre dossier, où ce chemin n'existe pas. Gardez seulement le nom du fichier.
+- La cellule suivante de ce notebook reconstruit son tableau à partir de `historical_data`, un nom qui n'existe que dans la fonction de téléchargement. Dans une session neuve, elle s'arrête sur une `NameError`. Supprimez cette ligne : `df` contient déjà les prix.
 - Certains exemples utilisent des adresses fictives comme `api.exemple.com`, qui ne répondront pas.
 - Les versions de `requirements.txt` ne sont pas fixées et les services boursiers changent. Des cellules plus anciennes peuvent demander une mise à jour.
 - Dans la copie Markdown de l'exemple d'indicateurs, il manque une parenthèse à la dernière cellule.

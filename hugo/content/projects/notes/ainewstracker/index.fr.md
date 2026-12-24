@@ -1,7 +1,7 @@
 ---
 title: "AINewsTracker : noter le ton des nouvelles financières"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un service FastAPI d'AlgoÉTS qui collecte des nouvelles boursières, les étiquette positives, négatives ou neutres et les sert à d'autres programmes."
 translationKey: repository-note-ainewstracker
 repository_note: "AINewsTracker"
@@ -128,6 +128,27 @@ return [Article(**article) for article in articles]
 13-24 | Le signet : une date plus récente, ou la même date et un identifiant plus grand. L'identifiant départage les articles publiés à la même seconde.
 26-28 | Le même ordre que le signet, et une ligne de plus. Cette ligne indique à la route s'il existe une page suivante.
 {{< /walk >}}
+
+### Un article, tel qu'un autre programme le reçoit
+
+Le contrat du projet pour ce flux donne un exemple, raccourci ici :
+
+```json
+{
+  "publishedAt": "2026-10-02T20:00:00Z",
+  "ingestedAt": "2026-10-02T20:02:15Z",
+  "tickers": ["AAPL"],
+  "sentimentLabel": "positive",
+  "sentimentProbabilities": { "positive": 0.78, "negative": 0.04, "neutral": 0.18 },
+  "modelName": "ProsusAI/finbert"
+}
+```
+
+Les deux dates semblent faire double emploi, et ce n'est pas le cas. L'article est paru à 20:00:00, et le service l'a connu 135 secondes plus tard. Un backtest qui laisse une règle réagir à 20:00:00 lui donne une nouvelle qu'elle n'avait pas. `ingestedAt` est l'horloge honnête, avec un piège : relancer l'amorçage met la fiche à jour, et la date devient celle de la dernière exécution.
+
+### Trois ans d'étiquettes inversées
+
+Jusqu'au 2 octobre 2026, le code nommait « négative » la première probabilité de FinBERT et « positive » la deuxième. Tous les scores étaient justes, et ces deux noms étaient faux. Le flux est arrivé trois jours après le correctif, et il cache les fiches qui n'ont pas les trois probabilités, un champ ajouté avec lui. Les fiches étiquetées à l'ancienne n'en sortent donc jamais. [L'article]({{< ref "/posts/ainewstracker-financial-news/index.fr.md" >}}) raconte cette histoire et montre le correctif.
 
 ## Ce qui marche et ce qui ne marche pas
 

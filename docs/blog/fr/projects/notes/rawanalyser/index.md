@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/rawanalyser/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/RawAnalyser
@@ -25,6 +25,10 @@ RawAnalyser, commencé en 2017, lit cette grille brute et pose les questions de 
 ## Comment le capteur voit la couleur
 
 Chaque pixel est sous un minuscule filtre rouge, vert ou bleu, disposés en carrés de quatre qui se répètent, la mosaïque de Bayer. Il y a deux verts pour un rouge et un bleu, parce que l'œil est surtout sensible au vert. La première tâche est donc de trier les nombres par couleur.
+
+![Trois vues du même endroit : un damier de pixels gris, les mêmes pixels teintés de rouge, de vert et de bleu, puis les couleurs de la mire](https://antoineboucher.info/CV/blog/projects/notes/rawanalyser/images/bayer-to-colour.webp "48 pixels sur 36 d'une mire de couleurs du dépôt, là où quatre carrés se rejoignent. À gauche, ce que le capteur enregistre. Au centre, le filtre posé sur chaque pixel. À droite, une couleur tirée de chaque groupe de quatre.")
+
+À gauche, le carré rose du haut ressemble à une nappe à carreaux : ses pixels rouges sont clairs et ses bleus, foncés. Ce motif, c'est la couleur.
 
 [RawAnalyser.py](https://github.com/antoinebou12/RawAnalyser/blob/ff745802fe293ebba44bf54389509dbb95d0fe5f/RawAnalyser.py#L127-L145)
 
@@ -107,6 +111,22 @@ else:
 - Lignes 17 : L'alerte en rouge à l'écran.
 
 Cette ligne mérite d'être corrigée avant de croire un « pas d'écrêtage des blancs ». Les maximums affichés pour le bleu et le vert disent quand même la vérité.
+
+### Le bogue, sur une vraie capture
+
+Le dépôt contient une image qui tombe en plein dans ce trou. Voici les mêmes seuils appliqués à trois de ses captures, sur l'image entière, avec un script à part :
+
+| Capture | Bleu | Vert | Rouge | Le test répond |
+| --- | --- | --- | --- | --- |
+| `grid_15` | 1023 (12 %) | 1023 (37 %) | 978 | Pas d'écrêtage |
+| `test_0100` | 584 | 1023 (0,1 %) | 799 | Pas d'écrêtage |
+| `test_58` | 1009 | 1023 (3 %) | 1023 (0,04 %) | Alerte |
+
+Chaque nombre est la valeur la plus claire de cette couleur. Entre parenthèses, la part de ses pixels bloqués au plafond.
+
+![Une grille photographiée au centre brûlé, à côté de la même image où la zone saturée forme un grand disque orange](https://antoineboucher.info/CV/blog/projects/notes/rawanalyser/images/clipped-green.webp "grid_15.raw. À gauche, l'image. À droite, en orange, chaque groupe de quatre pixels où le vert ou le bleu atteint 1023. Le programme ne dit rien.")
+
+Le test des noirs a le défaut inverse : un seul pixel au niveau 1 suffit à le déclencher. Dans `grid_15.raw`, il y en a 7 sur environ deux millions. Les pixels exactement à 0 sont ignorés, parce que le script se sert aussi du 0 pour dire « hors de la zone choisie ».
 
 ## Les autres outils
 

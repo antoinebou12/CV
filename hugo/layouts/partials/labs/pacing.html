@@ -1,0 +1,13 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="pacing" hidden>
+  <p class="demo-ask">{{ if $fr }}Combien de temps retenir chaque image pour que le mouvement ne saccade plus ?{{ else }}How long must each picture wait before the motion stops stuttering?{{ end }}</p>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="a">{{ if $fr }}Image nouvelle{{ else }}New picture{{ end }}</li><li class="b">{{ if $fr }}Image répétée{{ else }}Picture shown again{{ end }}</li><li>{{ if $fr }}Image jetée (croix){{ else }}Picture thrown away (cross){{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Retard aléatoire du réseau :{{ else }}Random network delay:{{ end }} <span class="val" data-jout></span><input type="range" data-in="jitter" min="0" max="40" value="28"></label>
+    <label>{{ if $fr }}Attente voulue :{{ else }}Planned wait:{{ end }} <span class="val" data-wout></span><input type="range" data-in="wait" min="0" max="40" value="4"></label>
+    <p class="demo-row"><button type="button" class="demo-go" data-again>{{ if $fr }}Essayer un autre réseau{{ else }}Try another network{{ end }}</button></p>
+  </div>
+  <p class="demo-note">{{ if $fr }}Version simplifiée, avec un réseau simulé : une image part tous les soixantièmes de seconde, puis arrive avec un retard au hasard. Le dessin montre une demi-seconde, le texte compte sur dix secondes. Le vrai code estime les heures d’arrivée au lieu de les connaître.{{ else }}Simplified, with a simulated network: one picture leaves every sixtieth of a second, then arrives with a random delay. The drawing shows half a second, the text counts over ten. The real code estimates the arrival times instead of knowing them.{{ end }}</p>
+</div>

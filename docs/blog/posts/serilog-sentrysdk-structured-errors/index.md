@@ -26,6 +26,8 @@ Here is the same failure, kept both ways:
 | Order number | Buried in the text | A field, `OrderId = 512` |
 | Finding every failure of order 512 | Search the wording, which may have changed | Filter on the field |
 
+You can try it here. Replace 512 with another order number: the sentence changes, but the message that Sentry receives does not, and the number stays in its own field.
+
 Used separately, they each hold half of the story. The log knows what the application was doing, and Sentry knows what blew up. Serilog has a name for a component that sends logs somewhere, a *sink*, so the missing piece was a sink that delivers to Sentry.
 
 One already existed, [serilog-sinks-sentry](https://github.com/serilog-contrib/serilog-sinks-sentry), and I started from it. My version is built on Sentry's own .NET SDK and can be configured from `appsettings.json`. The first commit is from June 5, 2023. That same summer I was a cloud developer at IONODES, where integrating Sentry with Serilog in C# was part of my work.

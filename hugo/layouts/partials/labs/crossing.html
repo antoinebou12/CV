@@ -1,0 +1,16 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="crossing" hidden>
+  <p class="demo-ask">{{ if $fr }}Quelles moyennes auraient gagné, et gagneraient-elles la fois suivante ?{{ else }}Which averages would have won, and would they win again?{{ end }}</p>
+  <div class="demo-plot" data-prices></div>
+  <ul class="demo-key"><li class="c">{{ if $fr }}Prix simulé{{ else }}Simulated price{{ end }}</li><li class="b">{{ if $fr }}Moyenne courte{{ else }}Short average{{ end }}</li><li class="a">{{ if $fr }}Moyenne longue{{ else }}Long average{{ end }}</li><li class="up">{{ if $fr }}Achat{{ else }}Buy{{ end }}</li><li class="down">{{ if $fr }}Vente à découvert{{ else }}Sell short{{ end }}</li></ul>
+  <div class="demo-plot money" data-money></div>
+  <ul class="demo-key"><li class="b">{{ if $fr }}100 confiés à la règle{{ else }}100 given to the rule{{ end }}</li><li class="c">{{ if $fr }}100 gardés dans le titre{{ else }}100 left in the share{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Moyenne courte :{{ else }}Short average:{{ end }} <span class="val" data-shortout></span><input type="range" data-in="short" min="5" max="40" step="5" value="20"></label>
+    <label>{{ if $fr }}Moyenne longue :{{ else }}Long average:{{ end }} <span class="val" data-longout></span><input type="range" data-in="long" min="50" max="150" step="10" value="80"></label>
+    <p class="demo-row"><button type="button" data-take>{{ if $fr }}Prendre la meilleure paire{{ else }}Use the best pair{{ end }}</button><button type="button" class="demo-go" data-again>{{ if $fr }}Nouveaux prix{{ else }}New prices{{ end }}</button></p>
+  </div>
+  <p class="best" data-best role="status"></p>
+  <p class="demo-note">{{ if $fr }}Prix tirés au hasard, 1 000 jours. Simplifié : un seul prix par jour, un signal agit le lendemain, 0,2 % de frais à chaque ouverture. La règle attend 150 jours avant de commencer, comme dans le code. Un stop à 10 % et un objectif à 25 % ferment la position.{{ else }}Prices drawn at random, 1,000 days. Simplified: one price a day, a signal acts the next day, and each opening costs 0.2%. The rule waits 150 days before it starts, as in the code. A 10% stop and a 25% target close the position.{{ end }}</p>
+</div>

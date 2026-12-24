@@ -1,7 +1,7 @@
 ---
 title: "WearTrailsExperiments: wear trails from contact, in the browser"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Browser experiments with three.js and Ammo.js that drop objects on a floor and turn their contact, friction and sliding into wear and direction maps."
 translationKey: repository-note-weartrailsexperiments
 repository_note: "WearTrailsExperiments"
@@ -127,6 +127,12 @@ this.wearAccumulation[canvasIdx] += finalWearRate;
 {{< /walk >}}
 
 This multiplier is a visual choice in the code, not a measured law of tribology, the study of friction and wear.
+
+It has a consequence that is easy to miss: a return trip counts as a new direction. Rub back and forth and the habit is wiped at each turn. The two trails below cover the same distance with the same block. Drag the block to make your own, or change its mass and size first.
+
+{{< try "wear" >}}
+
+Halve the side of the block and the cut gets deeper, because the same mass presses on a quarter of the area. What you will not find is a slider for the material. The rule has no hardness: the constant `K` is 0.15 for every floor, wood or steel.
 
 ## Run it
 

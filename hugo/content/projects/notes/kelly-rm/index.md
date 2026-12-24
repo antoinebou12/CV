@@ -1,7 +1,7 @@
 ---
 title: "Kelly_RM: how much to bet, with the Kelly criterion"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Python experiments from AlgoÉTS on the Kelly criterion: a coin-flip game that compares betting habits, then the same formula on trades."
 translationKey: repository-note-kelly-rm
 repository_note: "Kelly_RM"
@@ -33,6 +33,10 @@ In the notebook's game p = 0.5 and b = 1.5, so f* = 0.5 − 0.5 / 1.5 = 1/6. Sta
 | 40 % | −2.04 % | 0.82 |
 
 Every flip favours you on average, yet betting 40 % loses. The reason is that losses and gains multiply. After losing half you need to double to get back.
+
+Find the highest share that still earns something in the long run, then flip again a few times and watch how often the bigger bet still ends behind.
+
+{{< try "kelly" >}}
 
 ## Four players, one coin
 
@@ -90,6 +94,10 @@ class KellyWithAnEstimate(BaseGame):
 14 | The same formula as before, with a guess in place of the truth.
 {{< /walk >}}
 
+### The player who never plays
+
+The notebook's own charts hold a surprise. Its games last 10 flips, and this player watches 10 flips before betting. So he never bets: in the saved output, all 15 of his games are flat lines at 500, and his growth rate is 0. Raise `N_flips` above 10 in the second code cell to put him in the game. The more flips you allow, the better his guess becomes.
+
 `BetLikeADummy` bets big after three tails in a row, as if heads were overdue. A coin has no memory.
 
 ## From coin to trades
@@ -115,7 +123,9 @@ The rule buys when the RSI, a 0 to 100 gauge of recent rises against falls, drop
 
 For trades, b should be the average win divided by the average loss. The notebook puts a zero in the win column for each losing trade, a zero in the loss column for each winning one, then averages both over all trades.
 
-Say 60 % of trades win 5 % and the rest lose 4 %. The true b is 1.25 and f* is 0.28. The notebook's averages are 0.6 × 5 and 0.4 × 4, so it gets b = 1.875 and f* = 0.39. It bets about 38 % too much, in the dangerous direction. Averaging wins over winning trades only, and losses over losing ones, fixes it.
+Say 60 % of trades win 5 % and the rest lose 4 %. The true b is 1.25 and f* is 0.28. The notebook's averages are 0.6 × 5 and 0.4 × 4, so it gets b = 1.875 and f* = 0.39. That is about 38 % too high, in the dangerous direction. Averaging wins over winning trades only, and losses over losing ones, fixes it.
+
+There is a question of units as well. In the coin game a lost bet is gone whole. A trade that loses 4 % gives the rest back. A Kelly share of 0.28 is the part of your money you may *lose*, and with 4 % losses that would mean a position worth seven times what you own. Reading it as "invest 28 % of the account" gives a far smaller bet. The notebook does not settle the question: just before it draws its growth curves, it sets the fraction to 0.6 for every symbol.
 
 Also, the check on the later years takes its number of trades from the earlier table, and the filters meant to drop unstable symbols are set to -1, which keeps everything.
 

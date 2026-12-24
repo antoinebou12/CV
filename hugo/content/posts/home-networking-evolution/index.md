@@ -1,7 +1,7 @@
 ---
 title: "The homelab that grew until it needed its own dashboard"
 date: 2023-07-09T17:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "A cheap rack server on a closet shelf, Docker services in one compose file, and the Rust and Vue dashboard I wrote when the tabs piled up."
 translationKey: home-networking-evolution
 post_kind: article
@@ -42,6 +42,25 @@ The Dell is a PowerEdge R710 with two quad-core Xeon X5667 processors and 24 GB 
 Docker is what made these two computers useful. I listed the jobs I was paying a cloud service to do and looked for a free container that did the same thing. The first commit of [my media server project]({{< ref "/projects/notes/mediaboxdockercompose/index.md" >}}) dates from May 2020: one compose file in which every service keeps its data under the same root folder.
 
 A container is a program packed with everything it needs and kept apart from the others on the same machine. You can delete it and start a new copy in moments, as long as its data lives outside it, in a folder on the disk. A compose file is the list of containers to start, with the folders each one is allowed to see.
+
+Here are two services from that file, cut down to the lines that matter:
+
+```yaml
+jellyfin:
+    volumes:
+        - '${ROOT}/complete/movies:/data/movies'
+filebrowser:
+    volumes:
+        - '${ROOT}:/srv'
+```
+
+On the left of the colon is a real folder on the disk. On the right is the name the program sees. One film then has three names and takes up the space of one:
+
+| Who is looking | Where the film is |
+| --- | --- |
+| The disk | `${ROOT}/complete/movies/film.mkv` |
+| Jellyfin, the media player | `/data/movies/film.mkv` |
+| File Browser | `/srv/complete/movies/film.mkv` |
 
 That shared folder is the decision that lasted. A media player and a file browser need to see the same files, and with a single root path they do, without copying anything. When a service misbehaved, I recreated that container and left the rest of the machine alone. It was also the quickest way to find out what had really been saved to disk.
 

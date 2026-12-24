@@ -1,7 +1,7 @@
 ---
 title: "WearTrailsExperiments : des traces d'usure nées du contact, dans le navigateur"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Expériences web avec three.js et Ammo.js : des objets tombent sur un sol, et contact, frottement et glissement deviennent des cartes d'usure et de direction."
 translationKey: repository-note-weartrailsexperiments
 repository_note: "WearTrailsExperiments"
@@ -127,6 +127,12 @@ this.wearAccumulation[canvasIdx] += finalWearRate;
 {{< /walk >}}
 
 Ce multiplicateur est un choix visuel du code, pas une loi mesurée de la tribologie, l'étude du frottement et de l'usure.
+
+Il a une conséquence facile à manquer : un retour compte comme une nouvelle direction. Si on frotte en va-et-vient, l'habitude s'efface à chaque demi-tour. Les deux traces ci-dessous couvrent la même distance avec le même bloc. Glissez le bloc pour faire la vôtre, ou changez d'abord sa masse et sa taille.
+
+{{< try "wear" >}}
+
+Réduisez de moitié le côté du bloc et la coupe se creuse, parce que la même masse appuie sur quatre fois moins de surface. Il manque un curseur pour le matériau, et c'est normal. La règle ne connaît pas la dureté : la constante `K` vaut 0,15 pour tous les sols, bois ou acier.
 
 ## Lancer le projet
 

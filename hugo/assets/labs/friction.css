@@ -1,0 +1,9 @@
+[data-lab="friction"] .demo-plot { cursor: grab; touch-action: pan-y; user-select: none; }
+[data-lab="friction"] .demo-plot:active { cursor: grabbing; }
+[data-lab="friction"] .arrow { stroke: var(--text-strong); stroke-width: 3; }
+[data-lab="friction"] .arrow.b { stroke: var(--lab-b); stroke-width: 5; }
+[data-lab="friction"] .head { fill: var(--text-strong); }
+[data-lab="friction"] .head.b { fill: var(--lab-b); }
+[data-lab="friction"] .same { fill: none; stroke: var(--text-muted); stroke-width: 1.25; stroke-dasharray: 2 5; }
+[data-lab="friction"] .point { stroke: var(--surface-1); stroke-width: 1.5; }
+[data-lab="friction"] .demo-key .go::before { background: var(--text-strong); }

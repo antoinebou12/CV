@@ -32,6 +32,25 @@ Docker is what made these two computers useful. I listed the jobs I was paying a
 
 A container is a program packed with everything it needs and kept apart from the others on the same machine. You can delete it and start a new copy in moments, as long as its data lives outside it, in a folder on the disk. A compose file is the list of containers to start, with the folders each one is allowed to see.
 
+Here are two services from that file, cut down to the lines that matter:
+
+```yaml
+jellyfin:
+    volumes:
+        - '${ROOT}/complete/movies:/data/movies'
+filebrowser:
+    volumes:
+        - '${ROOT}:/srv'
+```
+
+On the left of the colon is a real folder on the disk. On the right is the name the program sees. One film then has three names and takes up the space of one:
+
+| Who is looking | Where the film is |
+| --- | --- |
+| The disk | `${ROOT}/complete/movies/film.mkv` |
+| Jellyfin, the media player | `/data/movies/film.mkv` |
+| File Browser | `/srv/complete/movies/film.mkv` |
+
 That shared folder is the decision that lasted. A media player and a file browser need to see the same files, and with a single root path they do, without copying anything. When a service misbehaved, I recreated that container and left the rest of the machine alone. It was also the quickest way to find out what had really been saved to disk.
 
 Around the media library I ran small tools: Netdata to see whether the disk was full again, FreshRSS for feeds, BookStack for notes about the lab, Gitea for experiments that were not ready for GitHub, Firefly III for my budget. My list of things to try reached 86 Docker images, and plenty of them never left the list. Starting a container once is easy. Keeping it running is a different job.

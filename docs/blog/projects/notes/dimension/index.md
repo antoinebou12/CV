@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/dimension/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/Dimension
@@ -58,6 +58,16 @@ Turning joint angles into the position of a hand is easy: multiply one transform
 FABRIK is one way to search. Picture a chain of rods. Grab the tip and drag it to the target; each rod follows and keeps its length. The base has now moved, so drag it back home and let the rods follow again. Repeat until the tip is close enough.
 
 The whole method rests on one small function. With the anchor at `(3, 0)`, a neighbour at `(0, 0)` and a rod of length 1, it moves the neighbour to `(2, 0)`: same direction, correct distance.
+
+Follow one full round with two rods of length 1. The shoulder is at `(0, 0)`, the arm lies flat, and the target is `(0, 1.5)`.
+
+| Step | Shoulder | Elbow | Hand |
+| --- | --- | --- | --- |
+| Start | (0, 0) | (1, 0) | (2, 0) |
+| Pull from the hand | (-0.08, -0.10) | (0.55, 0.67) | (0, 1.5) |
+| Pull from the shoulder | (0, 0) | (0.64, 0.77) | (-0.02, 1.52) |
+
+After the first pull the hand is perfect and the shoulder has drifted off. After the second the shoulder is home and the hand misses by 0.03. One more round brings that down to 0.001. No angle was ever computed.
 
 [kinematics/src/ik/fabrik.rs](https://github.com/antoinebou12/Dimension/blob/5281d0932aa99ea0d2c43e64c388b9256c75b126/kinematics/src/ik/fabrik.rs#L540-L563)
 

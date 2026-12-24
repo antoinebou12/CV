@@ -1,7 +1,7 @@
 ---
 title: "AuthLaravel: a lab on logins, roles and sessions"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A Laravel and React lab for a security course: sign up, sign in with a limit on attempts, reset a password and show an admin page."
 translationKey: repository-note-authlaravel
 repository_note: "AuthLaravel"
@@ -99,6 +99,17 @@ public function ensureIsNotRateLimited(): void
 21 | Announces a lockout, so other code could send an alert.
 23-30 | Refuses with the number of seconds left to wait.
 {{< /walk >}}
+
+Here is what someone sees who mistypes the password again and again, from one computer:
+
+| Try | Failures already counted | Answer |
+| --- | --- | --- |
+| 1 to 5 | 0 to 4 | Wrong password, and the counter goes up by one |
+| 6, even with the right password | 5 | Refused before the password is checked: "wait 40 seconds" |
+| 60 seconds after the first failure | 0 | The counter is empty, five new tries |
+| Any success | back to 0 | Signed in |
+
+Five tries a minute is generous for a person with a bad memory. For a program it is a wall: a list of 10,000 common passwords, which a computer could try in moments, now takes about 33 hours for a single account. The limit slows guessing down and does not stop it, which is why it works together with good password rules and a second factor.
 
 One detail: the time is stored as `last_login` even when the password turns out to be wrong. It records the last attempt, which is a different thing. The lookup also uses the email only: a sign-in by username leaves no trace, and all usernames tried from one address share one counter.
 

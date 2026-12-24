@@ -43,7 +43,7 @@
     },
     {
       "speaker": "A",
-      "text": "Il y a aussi un complément pour les applications web. Il joint à l'erreur la requête qui l'a causée, pour qu'on voie ce que la personne essayait de faire."
+      "text": "Il y a aussi un complément pour les applications web. Quand une page plante et que personne n'attrape l'erreur, il l'écrit dans le journal, et elle arrive donc dans Sentry aussi."
     },
     {
       "speaker": "B",
@@ -70,7 +70,7 @@
       "text": "L'article complet montre l'installation, et explique ce qu'un nombre de téléchargements dit vraiment."
     }
   ],
-  "audio_hash": "7a49ee0c07567b87",
-  "duration_seconds": 118,
+  "audio_hash": "6435b81b4a9a4dfe",
+  "duration_seconds": 120,
   "source_hash": "a75a490271181a7f"
 }

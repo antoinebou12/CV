@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/cv/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/CV
@@ -26,15 +26,37 @@ Ce dépôt les garde ensemble, à côté d'un blogue qui contient des articles e
 
 | Ce que vous voyez | D'où cela vient |
 | --- | --- |
-| Pages Web du CV, en français et en anglais | `data/cv-page.yaml`, transformé en `index-fr.html` et `index-en.html` |
-| CV en PDF | Fichiers LaTeX de `cv-fr/` et `cv-en/`, compilés avec XeLaTeX |
+| Pages Web du CV, en français et en anglais | `data/cv-page.yaml` et `data/cv-page-jobs.yaml`, transformés en `index-fr.html` et `index-en.html` |
+| CV en PDF | Fichiers LaTeX de `cv-fr/` et `cv-en/`, écrits en grande partie par des scripts à partir des mêmes données, puis compilés avec XeLaTeX |
 | `resume.json` et `resume.md` | `data/cv-page.yaml`, par `data/resume.fr.json` et `data/resume.en.json` |
 | Blogue, recettes et pages de projet | `hugo/`, construit avec Hugo |
+| Balados et petits films de projet | Des scripts que je lance à la main ; les fichiers finis sont rangés à côté de chaque page |
 | `llms.txt`, copie Markdown de chaque page du blogue, plan du site | Générés pendant la construction |
 
 La dernière ligne vise les programmes qui lisent des sites, comme les assistants IA : ils reçoivent du texte simple, sans la mise en page.
 
-Les emplois et les projets sont écrits une seule fois, dans les fichiers `data/cv-page*.yaml`, et des scripts en tirent les pages Web, le JSON et le LaTeX. Des scripts vérifient que le français et l'anglais restent alignés et que les fichiers générés sont à jour. L'orthographe et les liens ne donnent que des avertissements.
+Un seul gabarit dessine les deux langues : les pages française et anglaise ne peuvent donc pas se retrouver avec des sections différentes. Sur GitHub, une vérification échoue quand un fichier généré ne correspond plus à sa source. L'orthographe et les liens ne donnent que des avertissements.
+
+## Suivre une ligne
+
+Voici une vraie ligne tirée de mon emploi à l'IMC2, un institut de recherche en cybersécurité. Elle est écrite une seule fois, avec les deux langues côte à côte :
+
+```yaml
+- { text: ["Split a monolith into one repository per service and ran 5 GitLab CI/CD
+      pipelines on dedicated runners across two GKE clusters.",
+    "Découpage d'un monolithe en un dépôt par service et exploitation de 5 pipelines
+      GitLab CI/CD sur des runners dédiés, sur deux clusters GKE."] }
+```
+
+Ensuite, ce sont des scripts qui la transportent :
+
+1. `build_resume.py` copie la moitié française dans `data/resume.fr.json` et la moitié anglaise dans `data/resume.en.json`.
+2. Le même script écrit chaque moitié dans un fichier LaTeX, sous forme de `\item`. Il place une barre oblique inverse devant des caractères comme `%` et `&`, que LaTeX prendrait sinon pour des commandes.
+3. `render_resume_md.py` transforme le JSON en `resume-fr.md` et `resume.md`.
+
+![Le même emploi montré deux fois : une liste de cinq longs points sur la page Web, et quatre points courts dans le PDF](https://antoineboucher.info/CV/blog/projects/notes/cv/images/one-job.fr.webp "Le même emploi sur la page Web, en haut, et dans le PDF, en bas.")
+
+La page Web en dit plus que le PDF, parce qu'elle a la place. Son texte plus long pour chaque emploi se trouve dans `data/cv-page-jobs.yaml`. J'écris donc encore chaque emploi deux fois, en version courte et en version longue, et aucun script ne peut me dire si les deux se contredisent. La liste des compétences a la même faiblesse : le PDF lit la sienne, dans `data/cv.yaml`.
 
 ## Comment les morceaux s'emboîtent
 

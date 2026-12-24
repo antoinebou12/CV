@@ -1,7 +1,7 @@
 ---
 title: "How I studied for AWS Cloud Practitioner, then for Claude"
 date: 2024-05-14T16:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "About 60 hours for AWS Cloud Practitioner in 2024, three Claude Academy courses in 2026, and the study habits I kept between the two."
 translationKey: aws-certified-cloud-practitioner
 post_kind: article
@@ -36,6 +36,16 @@ The [official guide](https://docs.aws.amazon.com/aws-certification/latest/cloud-
 | Billing, pricing and support | 12% | How the bill is made, and who to call |
 
 There are 65 questions, and 15 of them don't count: AWS is trying them out for later exams and doesn't say which. You need 700 on a scale from 100 to 1,000. A wrong answer costs nothing more than a blank, so answer them all.
+
+The security part rests on one idea, the shared responsibility model. AWS looks after some layers, you look after the rest, and the line moves with the service. Three cases are enough to see it:
+
+| Task | Virtual server (EC2) | Managed database (RDS) | File storage (S3) |
+| --- | --- | --- | --- |
+| Guard the building and the machines | AWS | AWS | AWS |
+| Update the operating system | You | AWS | AWS |
+| Decide who can read your data | You | You | You |
+
+When a question asks "who is responsible", find the row first, then the service. The last row never changes.
 
 The first half was the Ultimate AWS Certified Cloud Practitioner course on Udemy, videos and hands-on labs together. It gave me the names and the map: which service stores, which one computes, which one sends the bill.
 

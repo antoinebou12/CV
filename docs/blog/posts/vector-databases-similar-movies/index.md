@@ -20,6 +20,8 @@ The [notebooks](https://github.com/AlgoETS/SimilityVectorEmbedding) start from a
 
 A vector is a list of numbers, and you can picture it as an arrow. Cosine similarity looks only at the angle between two arrows. It is 1 when they point the same way and 0 when they are at a right angle. So 75% is not a probability, and it does not mean that three quarters of the two films match. It says how small the angle is between two texts, as one particular encoder reads them.
 
+Here are three invented films with two numbers each. Change their lengths first, then turn one of them.
+
 I stored the vectors in PostgreSQL with pgvector, beside the ordinary columns, so that finding neighbours stayed plain SQL (simplified here):
 
 ```sql
@@ -92,6 +94,8 @@ Take one film that you gave a single star. The stored ratings run from -1 (hated
 | Centred first: -1 | -1 × 1 = -1, further away | -1 × -1 = 1, closer to you |
 
 The first row is what my form did. It sent you toward the wrong crowd.
+
+How wrong? Take the same search, replayed in a small script on the 100K ratings, with five stars for *Fargo* and one for *Independence Day*. Sent as they are, the ratings lead to 20 neighbours who all liked *Independence Day*, and *Star Wars* comes out on top. Centred first, they lead to 20 people who all disliked it, and the first suggestion becomes *The Shawshank Redemption*.
 
 ## A local model on top of the same rows
 

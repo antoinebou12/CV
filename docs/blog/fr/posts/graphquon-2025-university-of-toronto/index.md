@@ -56,7 +56,11 @@ Le bol et le plat suivent cette liste. Une cuillère glisse en rond, alors les m
 
 GraphQuon existe pour les commentaires, et ceux que j'ai reçus portaient sur la preuve. Comment valider ce genre d'usure sur de vraies choses, des vêtements par exemple, au lieu de rester en simulation?
 
-Les diapositives contenaient un début de réponse : un capteur GelSight, un banc qui frotte des échantillons contre un abrasif et un atlas d'états d'usure entre lesquels interpoler. Le sujet méritait plus de place et il l'a eue. Les échantillons mesurés sont une partie entière du [mémoire que j'ai soutenu l'été suivant](https://antoineboucher.info/CV/blog/fr/posts/thesis-wear-texture-space/).
+Les diapositives contenaient un début de réponse : un capteur GelSight, un banc qui frotte des échantillons contre un abrasif et un atlas d'états d'usure entre lesquels interpoler.
+
+Un capteur GelSight est un coussinet souple et enduit, avec des lumières et une caméra derrière. On le presse sur une surface et il épouse chaque rayure : la caméra photographie le relief, et la couleur du matériau ne gêne plus. La comparaison devient équitable : frotter un vrai échantillon un nombre connu de fois, presser le capteur dessus, puis demander le même frottement à la simulation et placer les deux images côte à côte.
+
+Le sujet méritait plus de place et il l'a eue. Les échantillons mesurés sont une partie entière du [mémoire que j'ai soutenu l'été suivant](https://antoineboucher.info/CV/blog/fr/posts/thesis-wear-texture-space/).
 
 ![Deux personnes en manteau d'hiver dans un stationnement du centre-ville de Toronto la nuit, avec la Tour CN éclairée en rouge](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/toronto-cn-tower-night.webp "Centre-ville de Toronto, novembre 2025.")
 

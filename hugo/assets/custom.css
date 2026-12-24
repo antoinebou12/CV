@@ -159,7 +159,14 @@ body {
   vertical-align: top;
 }
 
-.post-table-scroll :where(th, td):not(:last-child) {
+@media (min-width: 641px) {
+  .post-table-scroll.is-wide td:first-child code {
+    white-space: nowrap;
+  }
+}
+
+/* :where keeps this rule weaker than the phone layout below. */
+.post-table-scroll:where(:not(.is-wide)) :where(th, td):not(:last-child) {
   white-space: nowrap;
 }
 

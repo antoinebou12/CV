@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/marketwatch/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/marketwatch
@@ -103,6 +103,22 @@ return self._submit(
 - Lines 15-18: The order itself. Enums such as `OrderType.BUY` keep typing mistakes out of the values.
 - Lines 21-22: Only limit and stop orders carry a price. A market order must not send one.
 - Lines 24-27: Sends the finished order to the trading address and returns the status it gives back.
+
+## What comes back
+
+A page made for people gives back text made for people, and the library passes most of it on as it is. `get_price("AAPL")` returns the sentence `AAPL : $137.00`, not the number 137. The two strategy notebooks in the repository need a regular expression to dig the number out again.
+
+A line of the portfolio looks like this, with the example written in the code:
+
+| Key | Value |
+| --- | --- |
+| `ticker`, `quantity` | `AAPL`, `200 Shares` |
+| `price`, `price_gain` | `$160.25`, `1.32` |
+| `value` | `$32,050.00` |
+
+You can check it by hand: 200 × 160.25 = 32,050. A script has to remove the word, the dollar sign and the comma first. A client meant for scripts serves its callers better by returning a number.
+
+Two mistakes are easy to meet. The `portfolio_allocation` list always comes back empty, because the code clears the variable just before reading it. And the notebooks call `short_sell` and `cover_short`, while the library names them `short` and `cover`.
 
 ## Install and run
 

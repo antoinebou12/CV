@@ -1,7 +1,7 @@
 ---
 title: "ChitUI : piloter des imprimantes résine depuis le navigateur"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Une page sur votre réseau qui trouve les imprimantes 3D résine SDCP, leur envoie des fichiers et lance les impressions, avec une branche à comptes."
 translationKey: repository-note-chitui
 repository_note: "ChitUI"
@@ -56,6 +56,27 @@ Imprimante --> ChitUI: État et numéro de couche
 {{< diagram "architecture" "ChitUI est entre les deux : le navigateur ne parle jamais directement à l'imprimante." >}}
 
 La caméra suit la même règle. ChitUI va chercher la vidéo sur l'imprimante et la retransmet.
+
+### À quoi ressemble la commande de départ
+
+Un clic sur « imprimer » devient un petit message JSON. Voici la forme qu'envoient les deux branches, avec des identifiants inventés :
+
+```json
+{
+  "Id": "a1b2c3",
+  "Data": {
+    "Cmd": 128,
+    "Data": { "Filename": "vase.goo", "StartLayer": 0 },
+    "RequestID": "4f0c9a7be2d1863c",
+    "MainboardID": "000000000001",
+    "TimeStamp": 1767225600,
+    "From": 0
+  },
+  "Topic": "sdcp/request/000000000001"
+}
+```
+
+`Cmd` est l'ordre : 128 lance une impression, 129 la met en pause, 130 l'arrête et 131 la reprend. `StartLayer` 0 veut dire à partir du bas. L'imprimante répond sur `sdcp/response/`, puis annonce sa progression sur `sdcp/status/` sans qu'on la redemande.
 
 ## Refuser les inconnus sur le canal en direct
 
@@ -117,7 +138,13 @@ def _start_next(pid: str):
 16-22 | Appelé quand l'imprimante passe de l'impression au repos, il lance le plus ancien fichier en attente.
 {{< /walk >}}
 
-La file est en mémoire : redémarrer ChitUI la vide. Une imprimante résine a aussi besoin d'une personne entre deux travaux, pour retirer la pièce et vérifier le bac. D'après ma lecture du code, une impression arrêtée à la main se termine aussi au repos, ce qui lancerait le fichier suivant. Je ne mettrais rien en file sans rester près de la machine.
+La file est en mémoire : redémarrer ChitUI la vide. Une imprimante résine a aussi besoin d'une personne entre deux travaux, pour retirer la pièce et vérifier le bac. Je ne mettrais rien en file sans rester près de la machine.
+
+Le code juge qu'une impression est finie avec un seul test : le dernier état annoncé était « imprime » et celui-ci est « au repos ».
+
+{{< diagram "queue" "Seul le passage direct de l'impression au repos fait avancer la file." >}}
+
+Ce test si court réserve deux surprises, d'après ma lecture. Si l'imprimante passe directement de l'impression au repos quand on l'arrête à la main, le fichier suivant part, ce qui n'est sans doute pas voulu. Et si elle annonce un autre état entre les deux, ou si on arrête pendant une pause, la file reste immobile jusqu'à ce qu'on intervienne.
 
 ## La faire tourner
 

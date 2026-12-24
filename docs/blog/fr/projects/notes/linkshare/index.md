@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/linkshare/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/linkshare
@@ -22,7 +22,7 @@ Un groupe veut un seul endroit pour déposer des pages intéressantes et voir ce
 
 L'historique montre une construction en juillet 2015, étape par étape : comptes, commentaires, votes, recherche, liste des membres en ligne, puis envoi de fichiers. Le README dit qu'elle s'inspire d'un tutoriel en ligne, avec en plus un aperçu des liens, une page d'administration et davantage d'interaction.
 
-![Le fil de linkshare, avec une carte d'aperçu ouverte sur un lien](https://raw.githubusercontent.com/antoinebou12/linkshare/master/linkshare-feed.png)
+![Le fil de linkshare, avec une carte d'aperçu ouverte sur un lien](https://antoineboucher.info/CV/blog/projects/notes/linkshare/images/feed.webp)
 
 ## Publier et lire un lien
 
@@ -82,6 +82,17 @@ class LinksController < ApplicationController
 - Lignes 4 : Tout sauf la lecture exige un compte.
 - Lignes 5 : Compte une vue une seule fois par session de visiteur.
 - Lignes 18-20 : L'idée clé : chercher seulement parmi les liens du membre courant. Le lien d'une autre personne est introuvable, donc la demande est refusée.
+
+Voici la différence avec quatre liens, deux membres et la même demande, « modifier le lien 3 » :
+
+| Qui demande | Ses propres liens | Chercher le numéro 3 parmi eux | Réponse |
+| --- | --- | --- | --- |
+| Alice | 1 et 3 | Trouvé | Le formulaire de modification |
+| Bob | 2 et 4 | Rien | Retour à la liste, avec un refus |
+
+Le code ne compare jamais deux noms : il n'y a donc pas de comparaison à oublier. Sur son propre lien, la page montre les boutons pour modifier et supprimer :
+
+![La page d'un lien vue par son auteur, avec une carte d'aperçu, les boutons modifier et supprimer, les votes et un champ de commentaire](https://antoineboucher.info/CV/blog/projects/notes/linkshare/images/link-page.webp "Un lien d'essai tiré des captures du dépôt. La carte d'aperçu au centre est dessinée par Embedly.")
 
 L'ordre des lignes 3 et 4 compte. La vérification de propriété passe en premier : un visiteur non connecté qui ouvre une adresse de modification reçoit une page d'erreur au lieu du formulaire de connexion. Le contrôleur des commentaires, lui, ne vérifie aucune propriété : tout membre connecté peut supprimer n'importe quel commentaire.
 

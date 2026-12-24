@@ -44,6 +44,10 @@ Here is the idea on six seconds with a window of three. The scores are made up f
 
 There is no need to add everything again at each step. When the window moves, the tool adds the score that enters and subtracts the one that leaves. That keeps the work the same for a window of one second or of thirty.
 
+Try it on an invented trailer. It has a white flash at 0:22, taller than anything else, and a chase later on. Slide your window over both, then change the number of readers, the parts of the program that share the video.
+
+{{< try "trailer" >}}
+
 {{< sequence title="From a trailer to a clip" >}}
 actors: You | The tool | Several readers | Video file
 You -> The tool: One trailer
@@ -72,7 +76,10 @@ It runs on your own computer from a command line. A video file needs no account 
 
 Movement is not meaning. A shaky camera or a fast fade can beat a great line said in silence.
 
-There is also a trap in the reading by parts. Each part has to be longer than the window, or it never fills one. With 24 readers and ten seconds, that takes a video of at least four minutes. For a shorter trailer, use fewer readers: with eight, a two minute trailer works.
+The reading by parts, which makes the tool fast, sets two traps:
+
+- **Parts that are too short.** Each part has to be longer than the window, or it never fills one. With the 24 readers of the default setting and ten seconds, that takes a video of a little more than four minutes. On a shorter one no window is ever scored, and the tool quietly returns the first ten seconds. With eight readers, a two minute trailer works.
+- **A moment on the border.** If the best ten seconds begin in one part and end in the next, no reader sees them whole and a weaker moment wins. One reader avoids this, but takes longer.
 
 ## In short
 

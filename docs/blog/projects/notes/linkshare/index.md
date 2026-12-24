@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/linkshare/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/linkshare
@@ -22,7 +22,7 @@ A group of people wants one place to drop interesting pages and see what the oth
 
 The history shows it was built in July 2015, step by step: accounts, comments, votes, search, a list of who is online, then file upload. The README says it was inspired by an online tutorial, with a link previewer, an admin page and more interaction added.
 
-![The linkshare feed, with a preview card open over one link](https://raw.githubusercontent.com/antoinebou12/linkshare/master/linkshare-feed.png)
+![The linkshare feed, with a preview card open over one link](https://antoineboucher.info/CV/blog/projects/notes/linkshare/images/feed.webp)
 
 ## Posting and reading a link
 
@@ -82,6 +82,17 @@ class LinksController < ApplicationController
 - Lines 4: Everything except reading requires an account.
 - Lines 5: Counts a view once per visitor session.
 - Lines 18-20: The key idea: search only among the current member's own links. Someone else's link is simply not found, so the request is turned away.
+
+Here is the difference with four links, two members and the same request, "edit link 3":
+
+| Who asks | Their own links | Search for number 3 among them | Answer |
+| --- | --- | --- | --- |
+| Alice | 1 and 3 | Found | The edit form |
+| Bob | 2 and 4 | Nothing | Back to the list, "Not authorized to edit this link" |
+
+The code never compares two names, so there is no comparison to forget. On your own link, the page shows the Edit and delete buttons:
+
+![A link page signed in as its author, with a preview card, Edit and delete buttons, votes and a comment box](https://antoineboucher.info/CV/blog/projects/notes/linkshare/images/link-page.webp "A test link from the repository's screenshots. The preview card in the middle is drawn by Embedly.")
 
 The order of lines 3 and 4 matters. The ownership check runs first, so a visitor who is not signed in and opens an edit address gets an error page instead of the sign-in form. The comment controller has no ownership check at all: any signed-in member can delete any comment.
 

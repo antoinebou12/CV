@@ -24,6 +24,16 @@ Every joint has a position between 0 and 1 across the image, so drawing the skel
 
 Hands 20 cm apart at four metres cover the same part of the picture as hands 10 cm apart at two metres. One way around it is to compare the gap with something that shrinks at the same rate, such as the width of your own shoulders.
 
+Take someone with shoulders 40 cm apart who holds their hands 10 cm apart. Suppose the picture covers 2.8 m at two metres from the sensor, and twice that at four metres:
+
+| Distance from the sensor | Hands, as a share of the picture | Shoulders | Hands ÷ shoulders |
+| --- | --- | --- | --- |
+| 2 m | 0.036, a clap under my rule | 0.143 | 0.25 |
+| 4 m | 0.018, a clap | 0.071 | 0.25 |
+| 1 m | 0.071, not a clap | 0.286 | 0.25 |
+
+The same gesture passes or fails depending on where you stand. The last column does not move, so a rule such as "less than a third of the shoulders" would mean the same thing everywhere in the room.
+
 ## Six gestures, looked up by name
 
 Each gesture is a function that takes the body and answers yes or no. Clapping means both hands are less than 0.05 apart. Both hands raised means they are above the head. Rather than a long chain of conditions, the sketch builds the function name from the label it will display:
@@ -66,6 +76,19 @@ Here are five frames in a row with the hands held together. "Up" means the flag 
 | 5 | Down | Fireworks, flag up | Nothing |
 
 The "flag before" column is for my code. With the fix, the flag stays up from frame 1 until the timer runs out. Hands held together for three seconds would still count about once a second. To count them once, the flag should also wait until the hands come apart.
+
+That version needs no timer at all. It has not been tried with a sensor:
+
+```javascript
+if (distance < 0.05 && !isClapped) {
+  isClapped = true;
+  triggerFireworks(x, y);
+} else if (distance > 0.08) {
+  isClapped = false;
+}
+```
+
+The two limits differ on purpose. A sensor trembles, and hands held at exactly 0.05 would read 0.049, 0.051, 0.049. With a single limit, each wobble would count as a new clap. Here the hands must really open before the next one counts. A thermostat works the same way, so that a furnace doesn't switch on and off every few seconds.
 
 I had also wired the clap to something real. The sketch sent a request to a small Node server, which used the [tuyapi](https://github.com/codetheweb/tuyapi) library to switch a smart device on or off. That part behaved, because each new clap cancelled the previous timer and only the last one sent the request.
 

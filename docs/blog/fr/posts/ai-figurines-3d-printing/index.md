@@ -54,6 +54,21 @@ Vous pouvez [télécharger le graphe](https://antoineboucher.info/CV/blog/posts/
 
 Le premier réglage est la finesse de cette grille, 512 dans mon fichier. Un nombre plus bas demande beaucoup moins de mémoire et perd les petits détails. Le second est le nombre de points calculés à la fois : plus bas, il ménage la carte graphique et prend plus de temps.
 
+Un petit calcul montre pourquoi le premier compte autant. Une grille de 512 points de côté en contient environ 134 millions. À 256, il en reste environ 17 millions, huit fois moins, parce que les trois directions rétrécissent en même temps.
+
+Si vous ouvrez le fichier, voici les réglages à connaître :
+
+| Réglage | Dans mon fichier | Ce qu'il change |
+| --- | --- | --- |
+| La consigne | Figurine chibi en pied, plastique lisse, fond blanc | L'allure du jouet. Commencez par là |
+| `megapixels` | 1 | La photo est d'abord ramenée à environ un million de pixels |
+| `steps` | 45 pour l'image, 40 pour la forme | Plus il y en a, plus c'est long |
+| `octree_resolution` | 512 | La finesse de la grille, et la mémoire |
+| `num_chunks` | 8000 | Le nombre de points calculés à la fois |
+| `threshold` | 0,7 et 0,6 | La certitude demandée avant qu'un point compte comme plein |
+
+Les deux fichiers ne dessinent pas non plus la peau de la même façon. Celui à 0,7 emploie une méthode appelée *surface net*, qui adoucit les marches de la grille. Celui à 0,6 emploie la méthode de base, qui suit exactement les petits cubes : de près, sa surface a l'air faite de blocs.
+
 ## Les îlots, et d'autres façons de gaspiller de la résine
 
 Une imprimante à résine construit la figurine à l'envers, une mince couche à la fois. On incline le modèle pour qu'aucune couche ne change de taille trop brusquement, et de fins supports retiennent tout ce qui pendrait dans le vide.

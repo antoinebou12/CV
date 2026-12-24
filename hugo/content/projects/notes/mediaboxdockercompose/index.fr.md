@@ -1,7 +1,7 @@
 ---
 title: "MediaBoxDockerCompose : un serveur multimédia maison en un fichier"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un fichier Docker Compose qui démarre un serveur multimédia maison avec gestionnaires, lecteurs et outils d'administration, sur sa propre machine."
 translationKey: repository-note-mediaboxdockercompose
 repository_note: "MediaBoxDockerCompose"
@@ -80,6 +80,27 @@ radarr:
 {{< /walk >}}
 
 Comme `/movies` et `/downloads` sont deux montages distincts, Linux ne peut pas créer de lien physique de l'un à l'autre : classer un film veut dire le copier. Monter un seul dossier parent commun évite cela.
+
+### À changer vous-même : un montage au lieu de deux
+
+Un lien physique est un deuxième nom pour le même fichier. Grâce à lui, un film de 20 Go reste dans le dossier de téléchargement et apparaît dans la bibliothèque, et le disque n'en contient toujours que 20 Go. Avec une copie, il en contient 40.
+
+Dans Radarr comme dans le programme de téléchargement, remplacez les montages séparés par le parent :
+
+```yaml
+    volumes:
+        - '${ROOT}/config/radarr:/config'
+        - '${ROOT}:/data'
+```
+
+Corrigez ensuite les dossiers dans les réglages de chaque programme, puisque les anciens noms n'existent plus :
+
+| Programme | Dossier | Avant | Après |
+| --- | --- | --- | --- |
+| Deluge | Téléchargements terminés | `/downloads` | `/data/downloads` |
+| Radarr | Bibliothèque | `/movies` | `/data/complete/movies` |
+
+Les deux doivent donner le même nom au même dossier, parce que Deluge dit à Radarr où se trouve un fichier et que Radarr le croit sur parole. En contrepartie, chaque programme voit maintenant tout ce qui est sous `ROOT`, y compris les réglages des autres services. Je n'ai pas testé ce changement sur ce projet. Essayez-le d'abord avec un petit fichier.
 
 ## Surveiller la machine
 

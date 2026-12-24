@@ -27,7 +27,7 @@ Pour chaque pixel, le programme lance un rayon de la caméra vers la scène. Le 
 
 *Schéma : La vie d’un chemin. L’image est la moyenne de centaines de ces chemins pour chaque pixel.*
 
-La patience a un prix. Pour diviser le bruit par deux, il faut quatre fois plus de chemins. Passer de 100 à 400 va vite, mais à partir de 10 000, il en faudrait 40 000 pour le même gain. Voilà pourquoi on travaille autant à choisir de meilleurs chemins plutôt qu'à en lancer davantage.
+La patience a un prix. Pour diviser le bruit par deux, il faut quatre fois plus de chemins. Passer de 100 à 400 va vite, mais à partir de 10 000, il en faudrait 40 000 pour le même gain. Notre image finale de 2023, plus bas, a demandé 4 096 chemins par pixel et 9 h 20. Cela fait environ 15 milliards de chemins, ou 450 000 par seconde. La même image avec deux fois moins de bruit aurait pris environ 37 heures. Voilà pourquoi on travaille autant à choisir de meilleurs chemins plutôt qu'à en lancer davantage.
 
 Il y a deux façons de trouver une lampe. Un chemin peut rebondir au hasard en espérant la toucher, ce qui marche bien pour les grandes lampes et le métal lisse. Ou il peut viser la lampe depuis chaque point touché, ce qui marche bien pour les petites lampes et les murs mats. L'échantillonnage préférentiel multiple fait les deux et pondère chacune selon ses chances de trouver cette lumière. Les poids changent le bruit, pas l'image : dans la boîte de test, la luminosité moyenne des trois réglages concorde à 0,1 % près après 500 chemins par pixel.
 

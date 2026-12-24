@@ -1,7 +1,7 @@
 ---
 title: "WordsEnigma : un jeu de mots à la Wordle en français"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un jeu où l'on devine un mot français, bâti avec RedwoodJS et Prisma : six essais, lettres colorées, comptes et pages d'administration."
 translationKey: repository-note-wordsenigma
 repository_note: "WordsEnigma"
@@ -11,7 +11,7 @@ mermaid: true
 
 ## Un mot de cinq lettres, six essais
 
-Le but écrit dans le README tient en une ligne : un Wordle en plusieurs langues. On tape un mot de cinq lettres. Vert : bonne lettre, bonne place. Jaune : la lettre est dans la réponse, ailleurs. Gris : elle n'y est pas.
+WordsEnigma est un jeu dans le navigateur : on cherche un mot français caché en six essais, sur le modèle du célèbre Wordle. Le but écrit dans le README tient en une ligne : le même jeu en plusieurs langues. On tape un mot de cinq lettres. Vert : bonne lettre, bonne place. Jaune : la lettre est dans la réponse, ailleurs. Gris : elle n'y est pas.
 
 Ce dépôt est un fork de `UFOKEK/WordsEnigma`. Les commits de cette copie, et ceux que j'ai consultés dans l'original, portent mon nom. Le dépôt de l'organisation est allé plus loin ensuite (réécriture React terminée, espagnol, remise à zéro et minuterie) ; ces ajouts ne sont pas décrits ici.
 
@@ -94,14 +94,30 @@ for (let i = 0; i < attempt.length; i++) {
 28-31 | Toujours sans couleur : gris.
 {{< /walk >}}
 
-Un cas passe encore entre les mailles. Une lettre jaune ne marque pas la lettre de la réponse comme prise. Avec deux A dans l'essai et un seul dans la réponse, à une autre place, les deux peuvent devenir jaunes. La correction tient en une ligne : poser la marque dans la branche jaune aussi.
+Un cas passe encore entre les mailles. Disons que la réponse est LIVRE et que vous tapez LEVER :
+
+| Votre lettre | L | E | V | E | R |
+| --- | --- | --- | --- | --- | --- |
+| Après la première passe | vert | | vert | | |
+| Après la deuxième passe | vert | jaune | vert | **jaune** | jaune |
+| Ce qu'il faudrait | vert | jaune | vert | gris | jaune |
+
+La réponse n'a qu'un seul E, et pourtant les deux deviennent jaunes, car une lettre jaune ne marque jamais la lettre de la réponse comme prise. La correction demande deux marques dans la branche jaune : cette lettre de la réponse est prise, et cette lettre de l'essai a servi. Avec la première marque seule, une lettre de l'essai pourrait occuper deux places de la réponse et n'en laisser aucune à sa jumelle.
+
+Ci-dessous, un premier essai est déjà joué, coloré selon les mêmes règles. Cochez la case pour appliquer la correction, puis trouvez le mot.
+
+{{< try "wordgame" >}}
+
+## La liste de mots français
+
+La page apporte son propre dictionnaire, un fichier de 4 629 entrées de cinq lettres sans accents. Sans les accents, des mots comme « abîme » et « abîmé » se confondent : le fichier compte donc 3 668 graphies différentes. Pour le joueur, cela change deux choses : on ne tape jamais d'accent, et un mot absent du fichier est refusé sans coûter d'essai.
 
 ## Le lancer
 
-Il faut Node 14.19 à 16, Yarn et une base PostgreSQL. Ces commandes suivent le README et les fichiers du projet ; je ne les ai pas exécutées.
+Il faut Node 14.19 à 16, Yarn et une base PostgreSQL. Ces commandes suivent le README et les fichiers du projet, avec un mot de passe à choisir. Je ne les ai pas exécutées.
 
 ```bash
-docker run --name=db -e POSTGRES_USER=admin -e POSTGRES_PASSWORD=admin -p 5432:5432 -d postgres
+docker run --name=db -e POSTGRES_USER=admin -e POSTGRES_PASSWORD=choose-one -p 5432:5432 -d postgres
 cd WordsEnigma
 yarn install
 yarn rw prisma migrate dev
@@ -116,7 +132,7 @@ Mettez d'abord votre propre `DATABASE_URL` et un long `SESSION_SECRET` aléatoir
 | Il utilise | Pour | À savoir |
 | --- | --- | --- |
 | Ports 8910 et 8911 | Web et API | Valeurs par défaut de Redwood |
-| PostgreSQL, port 5432 | Comptes et mots | Le mot de passe d'exemple ne convient qu'à un essai local |
+| PostgreSQL, port 5432 | Comptes et mots | Choisissez votre propre mot de passe, même pour un essai local |
 | Internet, pendant le chargement | Définitions du Wiktionnaire et de le-dictionnaire.com | Beaucoup de requêtes : ménagez ces sites |
 
 ## Avant de le mettre en ligne

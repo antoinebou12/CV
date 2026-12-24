@@ -1,0 +1,12 @@
+state "Au repos" as Idle
+state "Imprime" as Printing
+state "En pause" as Paused
+state "Arrêtée" as Stopped
+[*] --> Idle
+Idle --> Printing : un fichier est envoyé
+Printing --> Idle : le fichier suivant\npart tout seul
+Printing --> Paused : pause
+Paused --> Printing : reprise
+Paused --> Idle : arrêt\nla file attend
+Printing --> Stopped : arrêt, si l'imprimante\nannonce cet état
+Stopped --> Idle : la file attend

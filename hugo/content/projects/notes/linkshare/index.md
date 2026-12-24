@@ -1,7 +1,7 @@
 ---
 title: "linkshare: a small social network for links"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A Ruby on Rails app from 2015 where members share links and files, preview them, vote and comment."
 translationKey: repository-note-linkshare
 repository_note: "linkshare"
@@ -17,7 +17,7 @@ The history shows it was built in July 2015, step by step: accounts, comments, v
 
 {{< usecases >}}
 
-![The linkshare feed, with a preview card open over one link](https://raw.githubusercontent.com/antoinebou12/linkshare/master/linkshare-feed.png)
+![The linkshare feed, with a preview card open over one link](images/feed.webp)
 
 ## Posting and reading a link
 
@@ -73,6 +73,17 @@ class LinksController < ApplicationController
 5 | Counts a view once per visitor session.
 18-20 | The key idea: search only among the current member's own links. Someone else's link is simply not found, so the request is turned away.
 {{< /walk >}}
+
+Here is the difference with four links, two members and the same request, "edit link 3":
+
+| Who asks | Their own links | Search for number 3 among them | Answer |
+| --- | --- | --- | --- |
+| Alice | 1 and 3 | Found | The edit form |
+| Bob | 2 and 4 | Nothing | Back to the list, "Not authorized to edit this link" |
+
+The code never compares two names, so there is no comparison to forget. On your own link, the page shows the Edit and delete buttons:
+
+![A link page signed in as its author, with a preview card, Edit and delete buttons, votes and a comment box](images/link-page.webp "A test link from the repository's screenshots. The preview card in the middle is drawn by Embedly.")
 
 The order of lines 3 and 4 matters. The ownership check runs first, so a visitor who is not signed in and opens an edit address gets an error page instead of the sign-in form. The comment controller has no ownership check at all: any signed-in member can delete any comment.
 

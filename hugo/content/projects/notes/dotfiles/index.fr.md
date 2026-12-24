@@ -1,7 +1,7 @@
 ---
 title: "dotfiles : préparer une nouvelle machine Linux"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Des scripts shell qui installent Vim, Zsh, tmux et des outils de développement sur une machine neuve, pour ne plus le faire à la main."
 translationKey: repository-note-dotfiles
 repository_note: ".dotfiles"
@@ -90,7 +90,14 @@ La fonction `exec_root` qu'elle appelle n'ajoute `sudo` que si vous n'êtes pas 
 
 ## Des pièges à connaître
 
-Ils sont réels et faciles à comprendre.
+Ils sont réels et faciles à comprendre. Le troisième de la liste est le plus difficile à voir, alors le voici au ralenti. Un document en ligne est le bloc de texte entre `<< EOF` et `EOF` qu'un script écrit dans un fichier. L'installateur écrit ainsi les couleurs de l'invite de commande :
+
+| Dans `install.sh` | Dans le fichier écrit |
+| --- | --- |
+| `%{$fg_bold[green]%}%n@%m` | `%{[green]%}%n@%m` |
+| `RPS1="${return_code}"` | `RPS1=""` |
+
+La version écrite est ce que bash affiche vraiment quand ces lignes sont exécutées seules. Les noms `$fg_bold` et `$return_code` auront un sens pour zsh plus tard, mais aucun pour bash pendant l'installation : il les remplace donc par du vide. L'invite montre alors le mot `[green]` au lieu de devenir verte. Deux apostrophes, `<< 'EOF'`, disent à bash de copier le texte tel quel.
 
 - **Sourcer n'est pas exécuter.** Le README dit de `source` les scripts. Sourcer `install.sh` sans option affiche l'aide et ferme votre shell. Sourcer `uninstall.sh` lance toutes les suppressions d'un coup.
 - **Le désinstallateur est radical.** Exécuter `uninstall.sh` retire Java, Go, Rust, les outils infonuagiques et Node, en plus des réglages de l'éditeur. Seuls les fichiers de Vim et de tmux sont sauvegardés.

@@ -1,0 +1,2 @@
+[data-lab="markov"] .path { fill: none; stroke: var(--lab-c); stroke-width: 1; opacity: .4; }
+[data-lab="markov"] .bin { fill: var(--lab-c); opacity: .7; }

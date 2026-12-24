@@ -2,7 +2,7 @@
 post_kind: article
 title: "Où attend une image diffusée vers une Nintendo Switch"
 date: 2026-10-20T10:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Suivre une image de mon PC à une Nintendo Switch, le bogue de cadence que j'ai écrit moi-même, et ce que l'écran 400x240 d'une New 3DS oblige à sacrifier."
 translationKey: artemis-switch-frame-pacing
 topic: maker
@@ -43,6 +43,10 @@ Ma première contribution à ce projet était petite. En mars 2026, il ne compil
 Une image décodée ne va pas directement à l'écran. Elle entre dans une courte file, et le moteur de rendu en choisit une quand il est prêt à dessiner. Le panneau mesurait les deux côtés de cette file et rien de ce qui se passait dedans.
 
 Pourquoi une file ? Le Wi-Fi livre les images de façon irrégulière, alors que l'écran en veut une à un rythme constant. Une courte attente cache la différence, et c'est aussi un délai entre le pouce et l'image. Décider combien de temps retenir chaque image, c'est ce qu'on appelle la cadence.
+
+Le compromis se sent bien ci-dessous. Augmentez l'attente voulue jusqu'à ce que les marques orange disparaissent, puis regardez l'âge que l'image a pris. Allez-y lentement : pendant un moment rien ne change, parce qu'une attente ne compte que lorsqu'elle atteint le prochain battement de l'écran.
+
+{{< try "pacing" >}}
 
 Deux jours après cette capture, j'ai fusionné une télémétrie qui marque chaque image quatre fois : quand ses données sont arrivées, quand elle est décodée, quand elle est choisie et quand elle est dessinée. Le temps entre « décodée » et « choisie » est l'attente que je ne voyais pas. Le panneau l'affiche maintenant à côté des autres, avec le total de l'arrivée au dessin. Ce total ne couvre que la Switch. L'encodage sur le PC, le trajet en Wi-Fi et l'écran lui-même s'ajoutent.
 

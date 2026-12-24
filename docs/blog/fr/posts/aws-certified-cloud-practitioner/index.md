@@ -29,6 +29,16 @@ Le [guide officiel](https://docs.aws.amazon.com/aws-certification/latest/cloud-p
 
 Il y a 65 questions, dont 15 qui ne comptent pas : AWS les met à l’essai pour de futurs examens, sans dire lesquelles. Il faut 700 sur une échelle de 100 à 1 000. Une mauvaise réponse ne coûte rien de plus qu’une case vide, alors répondez à tout.
 
+La partie sécurité repose sur une idée, le modèle de responsabilité partagée. AWS s’occupe de certaines couches, vous du reste, et la limite bouge selon le service. Trois cas suffisent pour la voir :
+
+| Tâche | Serveur virtuel (EC2) | Base de données gérée (RDS) | Stockage de fichiers (S3) |
+| --- | --- | --- | --- |
+| Garder le bâtiment et les machines | AWS | AWS | AWS |
+| Mettre à jour le système d’exploitation | Vous | AWS | AWS |
+| Décider qui peut lire vos données | Vous | Vous | Vous |
+
+Quand une question demande « qui est responsable », trouvez d’abord la rangée, puis le service. La dernière rangée ne change jamais.
+
 La première, c’était le cours Ultimate AWS Certified Cloud Practitioner sur Udemy, vidéos et labs ensemble. Il m’a donné les noms et la carte : quel service stocke, lequel calcule, lequel envoie la facture.
 
 La seconde était consacrée à la pratique sur [AWS Skill Builder](https://skillbuilder.aws/). [Cloud Quest](https://aws.amazon.com/training/digital/immersive-learning/) transforme la matière de Cloud Practitioner en jeu de rôle, où chaque quête est un petit problème à régler avec de vrais services. C’est gratuit pour ce rôle, et bien plus facile à terminer un soir de fatigue qu’un autre chapitre de vidéo.

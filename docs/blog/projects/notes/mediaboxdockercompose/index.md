@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/mediaboxdockercompose/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/MediaBoxDockerCompose
@@ -89,6 +89,27 @@ radarr:
 - Lines 12-15: The mounts: clock (read-only), its settings, the movie library and the download folder.
 
 Because `/movies` and `/downloads` are two separate mounts, Linux cannot hard-link a file from one to the other, so filing a movie means copying it. Mounting one common parent folder avoids that.
+
+### Change it yourself: one mount instead of two
+
+A hard link is a second name for the same file. With one, a 20 GB movie stays in the download folder and appears in the library, and the disk still holds 20 GB. With a copy it holds 40.
+
+In both Radarr and the download program, replace the separate mounts by the parent:
+
+```yaml
+    volumes:
+        - '${ROOT}/config/radarr:/config'
+        - '${ROOT}:/data'
+```
+
+Then correct the folders in the settings of each program, since the old names are gone:
+
+| Program | Folder | Before | After |
+| --- | --- | --- | --- |
+| Deluge | Finished downloads | `/downloads` | `/data/downloads` |
+| Radarr | Library | `/movies` | `/data/complete/movies` |
+
+Both must use the same name for the same folder, because Deluge tells Radarr where a file is and Radarr takes it at its word. The price is that each program can now see everything under `ROOT`, the other services' settings included. I have not tested this change on this project. Try it with one small file first.
 
 ## Watching the machine
 

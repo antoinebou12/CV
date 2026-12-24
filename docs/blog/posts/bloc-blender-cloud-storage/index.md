@@ -20,7 +20,7 @@ Getting a model out of cloud storage and into Blender usually goes through a web
 
 A few words help from here on. A *bucket* is a named container on the storage server, and everything you upload goes into one. An *access key* is a pair of codes that tells the server who is asking, much like a user name and password made for programs. S3 is Amazon's service, and it became so common that other servers copied its way of answering requests. MinIO is one of them.
 
-Supporting MinIO sounds like changing an address, and it nearly is. The operations are the same: list, download, upload. What differs is where the server lives and whether it uses HTTPS. The add-on now stores those settings per connection, and a menu in the sidebar picks the active one.
+Supporting MinIO sounds like changing an address, and it nearly is. The operations are the same: list, download, upload. What differs is where the server lives and whether it uses HTTPS. The add-on now stores those settings per connection, and a list in the add-on's preferences picks the active one.
 
 ## Folders that do not exist
 
@@ -63,7 +63,7 @@ Main thread --> You: Draws the folders
 
 ## What to know before trying it
 
-It has the edges of a three-day project. It asks the server for a single page of results, which means the first 1,000 objects of a bucket. Switching between two S3 connections can keep listing the first one until Blender restarts. I also started a typo-tolerant search that the panel does not use yet; the box matches plain text.
+It has the edges of a three-day project. With S3, it asks the server for a single page of results, which means the first 1,000 objects of a bucket. Names come back in alphabetical order, so in a bucket of 2,500 files the `chairs` show up and the `windows` do not, with no message to say so. MinIO's own library keeps asking until the list is complete. Switching between two S3 connections can keep listing the first one until you download a file or restart Blender. I also started a typo-tolerant search that the panel does not use yet; the box matches plain text.
 
 The access keys are saved in Blender's preferences. Create a key that can reach one bucket and nothing else, and do not share a preferences folder that contains it.
 

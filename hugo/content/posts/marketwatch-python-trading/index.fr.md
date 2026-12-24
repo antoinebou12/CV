@@ -1,7 +1,7 @@
 ---
 title: "Un client Python pour un jeu boursier, jusqu'au captcha"
 date: 2023-03-27T12:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Comment j'ai publié marketwatch, un client Python pour un jeu boursier sans API publique, et ce qui est arrivé quand la connexion a fermé."
 translationKey: marketwatch-python-trading
 topic: ai-data
@@ -58,6 +58,17 @@ Un client n'a d'intérêt que si quelque chose s'en sert. J'ai ajouté au dépô
 Une moyenne mobile est la moyenne des derniers prix, recalculée chaque fois qu'il en arrive un nouveau. Ici, une période correspond à une lecture de prix. La moyenne sur 20 lectures tourne vite, celle sur 80 tourne lentement, et la règle voit dans leur croisement le signe d'un changement de direction.
 
 {{< diagram "article-bot" "Ce que le robot se demande pour chacune des neuf entreprises. La plupart du temps, la réponse est de ne rien faire." >}}
+
+Les deux mêmes nombres veulent dire autre chose ici, parce que l'horloge a changé :
+
+| | Test sur le S&P 500 | Robot du jeu |
+| --- | --- | --- |
+| Une période | Un jour de bourse | Une lecture, à une minute d'écart |
+| La moyenne sur 20 couvre | Environ un mois | 20 minutes |
+| La moyenne sur 80 couvre | Environ quatre mois | 80 minutes |
+| Mémoire | Cinq ans de prix | Aucune, chaque exécution part de zéro |
+
+La dernière ligne est la plus sérieuse. Une exécution dure 160 lectures, environ deux heures quarante, et ne peut rien décider avant la 80e. Pendant ce temps, le planificateur demande une nouvelle exécution toutes les cinq minutes. Si GitHub les démarrait toutes, une trentaine de copies du robot surveilleraient en même temps les neuf mêmes titres, chacune avec sa propre mémoire et chacune libre de passer le même ordre. Un verrou, ou un seul fichier de prix conservé, l'éviterait.
 
 La version encore présente dans le dépôt est une ébauche. Elle est passée à une autre source de prix et oublie de l'importer : elle s'arrêterait à la première cote. L'idée tient quand même. Un planificateur gratuit, un jeu gratuit et une centaine de lignes suffisent pour regarder une stratégie échouer en direct.
 

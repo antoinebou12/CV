@@ -1,7 +1,7 @@
 ---
 title: "Pan-Tilt-Controller : orienter un support motorisé au clavier"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "De petits outils Python 2 qui dirigent une tourelle PTU-46-17.5 par port série, avec une fenêtre, les flèches ou une invite de texte."
 translationKey: repository-note-pan-tilt-controller
 repository_note: "Pan-Tilt-Controller"
@@ -32,7 +32,7 @@ Les taper à la main lasse vite. Ce projet de 2017 les enveloppe dans une petite
 {{< sequence title="Appuyer sur la flèche droite" >}}
 actors: Vous | Fenêtre | Port série | Tourelle
 Fenêtre -> Port série: Ouvre COM3, envoie la préparation
-Port série -> Tourelle: Réinitialisation, vitesses, limites, origine
+Port série -> Tourelle: Vitesses, retour au centre, limites
 Vous -> Fenêtre: Flèche droite
 Fenêtre -> Fenêtre: Ajoute 5 à la cible horizontale
 Fenêtre -> Port série: `pp5`
@@ -40,6 +40,19 @@ Port série -> Tourelle: Tourne à la position 5
 {{< /sequence >}}
 
 Le programme retient la position demandée. Il ne relit pas où la tourelle se trouve réellement.
+
+## « 100 », c'est loin ?
+
+La tourelle compte en pas de moteur, pas en degrés. Ce modèle tourne d'environ 0,051 degré par pas, ce qui permet de traduire en angles les nombres du code :
+
+| Envoyé par le programme | En degrés, environ |
+| --- | --- |
+| Une pression de flèche, 5 pas | 0,26 |
+| `pp100` | 5 |
+| `pxu1500` et `pnu-1000`, les limites horizontales | 77 d'un côté, 51 de l'autre |
+| `txu585` et `tnu-850`, les limites verticales | 30 d'un côté, 44 de l'autre |
+
+On comprend mieux les deux façons de la conduire. Les flèches servent à viser finement : tourner de 45 degrés avec elles demande environ 175 pressions. Pour un plus grand mouvement, on tape la position.
 
 ## Les flèches du clavier
 
@@ -114,7 +127,7 @@ Ce sont les commandes du README. Je ne les ai pas exécutées, et le télécharg
 
 ## Avant de brancher des moteurs
 
-- La fenêtre fait bouger le matériel dès son lancement : elle réinitialise la tourelle et la ramène à l'origine avant tout clic. Dégagez l'espace.
+- La fenêtre fait bouger le matériel dès son lancement : elle envoie la tourelle à la position 0 sur les deux axes avant tout clic. (Le `rd` qu'elle envoie aussi n'est pas une réinitialisation. Dans la liste de commandes du fabricant, il désactive celle qui se fait à la mise sous tension.) Dégagez l'espace.
 - Des limites logicielles sont envoyées au départ, mais les deux programmes ne s'entendent pas : vertical de -850 à 585 dans la fenêtre, de -900 à 900 dans l'invite, avec des noms de commande un peu différents.
 - L'exemple du README nomme les limites horizontales à l'inverse du code. Consultez le manuel de la tourelle avant de taper des limites.
 - Il n'y a pas de bouton d'arrêt. Gardez l'interrupteur à portée de main.

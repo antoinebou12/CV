@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/llm2svg/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/LLM2SVG
@@ -34,6 +34,10 @@ The task description comes from [pranavAL/LLM2SVG](https://github.com/pranavAL/L
 | `svg_analyzer.py` | Counts sizes and elements, and reports by source model |
 | `text_parser.py` | Picks out colours, shapes and materials from a description |
 | `svg_utils.py` | Builds simple shapes and renders SVG to PNG with cairosvg |
+
+Several models drew the same sentence, so the folder lets you compare them side by side:
+
+![Nine drawings of a starlit night over snow-covered peaks, in a grid labelled with the model names: some have layered mountains and a moon, others a few triangles and dots](https://antoineboucher.info/CV/blog/projects/notes/llm2svg/images/one-sentence.webp "One description, a starlit night over snow-covered peaks, drawn by nine of the files in the repository. Labels are the file names.")
 
 *Diagram: Solid boxes exist in the repository. The dashed ones, the model and the scorer, are still to be written.*
 
@@ -81,6 +85,21 @@ for element in tree.iter():
 - Lines 18-22: No data hidden in a value.
 - Lines 24-29: A link may only point inside the same file.
 
+### Try the gatekeeper {#try}
+
+Edit the drawing and watch both the picture and the verdict. Then pick the second example: the same picture, refused for one word.
+
+That second case is the most common one in the repository. I wrote the same checks separately and ran them over the 49 example drawings that the loader finds: 36 pass and 13 are refused.
+
+| Reason | Drawings |
+| --- | --- |
+| A `style` attribute on a gradient's `<stop>` | 8 |
+| An element that is not on the list (`feDropShadow`, `feDisplacementMap`, `style`) | 3 |
+| A `version` attribute on `<svg>` | 1 |
+| Larger than 10,000 bytes | 1 |
+
+Most of these are good drawings written in a slightly different style. A small cleaning step that rewrites `style="stop-color:..."` as `stop-color="..."` would bring eight of them back.
+
 ## Loading one example
 
 **Reading a training item**
@@ -95,11 +114,11 @@ Validator --> SVGDataset: Yes, or an error
 SVGDataset --> Your code: Description and SVG
 ```
 
-When a drawing fails, the dataset prints why and returns an empty `<svg></svg>`. Watch for this: an empty example can slip into training unnoticed.
+When a drawing fails, the dataset prints why and returns an empty `<svg></svg>`. With the counts above, about one example in four would be an empty picture paired with a real description, which teaches a model to draw nothing. Filter them out before training.
 
 ## Running it
 
-There is no requirements file. The code imports PyTorch, pandas, matplotlib, `defusedxml` and `cairosvg`. The default data path in the loader classes points to the author's own computer, so pass yours.
+There is no requirements file. The code imports PyTorch, pandas, matplotlib, `defusedxml` and `cairosvg`. The default data path in the loader classes points to my own computer, so pass yours.
 
 ```python
 from utils.svg_dataset import SVGDataset
@@ -112,6 +131,7 @@ I wrote this from the class signatures and did not run it. It works on local fil
 
 ## Limits
 
+- The loader looks for drawings in a folder named `svg` under each description. The three files of `f9edd5` sit in folders with other names, so they are never loaded.
 - The README shows `from model import Model`, but there is no `model.py`.
 - The similarity score it describes, with a SigLIP model, is not implemented.
 - The built-in check for an oversized file uses 6,000 characters, below the 10,000-byte limit, so that example does not fail as announced.

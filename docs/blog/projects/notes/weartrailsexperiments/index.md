@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/weartrailsexperiments/index.md
 - Published: 2026-11-05
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/ETSim/WearTrailsExperiments
@@ -140,6 +140,10 @@ this.wearAccumulation[canvasIdx] += finalWearRate;
 - Lines 30-32: Adds the result, shared between neighbouring pixels by `weight`.
 
 This multiplier is a visual choice in the code, not a measured law of tribology, the study of friction and wear.
+
+It has a consequence that is easy to miss: a return trip counts as a new direction. Rub back and forth and the habit is wiped at each turn. The two trails below cover the same distance with the same block. Drag the block to make your own, or change its mass and size first.
+
+Halve the side of the block and the cut gets deeper, because the same mass presses on a quarter of the area. What you will not find is a slider for the material. The rule has no hardness: the constant `K` is 0.15 for every floor, wood or steel.
 
 ## Run it
 

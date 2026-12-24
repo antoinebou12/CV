@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/sport-arbitrage/index.md
 - Published: 2026-11-05
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/AlgoETS/Sport-Arbitrage
@@ -39,16 +39,29 @@ Only one sum `S` is below 1. To get the same payout for both results, each stake
 
 The gap holds only on paper, at exactly these numbers. Change 2.05 to 1.95 and the sum is 0.989. Change it to 1.90 and it is 1.0025: the gap is gone.
 
-With a draw, the same rule takes three odds. 2.60, 3.40 and 3.50 give S = 0.3846 + 0.2941 + 0.2857 = 0.9644, stakes of 398.79, 304.96 and 296.25, and 1,036.86 for any result.
+Type other odds, or press the button to have two invented sites price 100 invented matches. A bar that stops short of the 1 line is a gap, and very few do.
+
+## When the match can be a draw
+
+The same rule then takes three odds. 2.60, 3.40 and 3.50 give S = 0.3846 + 0.2941 + 0.2857 = 0.9644, stakes of 398.79, 304.96 and 296.25, and 1,036.86 for any result.
 
 ## What works, and what does not
 
 The page handles two or three outcomes, tests two cross-site combinations, and shows the stakes, the payout for each and the difference with the total.
 
-- Only two fixed combinations are tried. In three-outcome mode, the draw from site 1 always goes with the first, and the draw from site 2 with the second.
+- Only two fixed combinations are tried. With two outcomes, those are all the ways to mix the sites. With three there are six, and the draw from site 1 always goes with the first, the draw from site 2 with the second. So the page can miss a gap, as the example below shows.
 - The "arbitrage percentage" on screen is `(1 − S) × 100`, here 3.60%. The payout relative to the total is `1/S − 1`, here 3.73%. They are close but not the same.
 - Nothing validates the fields. An empty one leads to `NaN`, "not a number".
 - Stakes are not rounded, and fees, limits and changing odds are ignored. The label "Guaranteed Profit" in the interface assumes every entry is accepted at the typed odds, which real sites do not promise.
+
+### A gap the page does not see
+
+| Site | Win | Loss | Draw | Sum at that site |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | **2.60** | 3.00 | 3.20 | 1.030 |
+| 2 | 2.45 | **3.20** | **3.55** | 1.002 |
+
+The page tries win 1, loss 2, draw 1 (1.010) and loss 1, win 2, draw 2 (1.023), then reports that nothing was found. The best odds of each outcome, in bold, add up to 0.979. Comparing `Math.max` of the two sites for each outcome would be enough, because the highest odds always give the lowest sum. Tick the draw box in the demo to see the five bars.
 
 ## From the form to the result
 

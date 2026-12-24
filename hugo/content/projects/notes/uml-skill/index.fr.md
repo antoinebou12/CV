@@ -1,7 +1,7 @@
 ---
 title: "uml-skill : apprendre à un agent à dessiner des diagrammes"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un skill qui montre aux agents de code comment planifier, écrire et rendre des diagrammes en texte, avec un petit script quand aucun serveur n'est là."
 translationKey: repository-note-uml-skill
 repository_note: "uml-skill"
@@ -32,6 +32,19 @@ Les règles sont concrètes : rester autour de 25 nœuds en Mermaid et 30 en Pla
 
 ## D'une demande à une image
 
+Avant d'écrire une ligne, l'agent doit remplir six cases. Pour « Dessine notre connexion », en suivant le formulaire de `SKILL.md`, cela pourrait donner :
+
+| Case | Réponse |
+| --- | --- |
+| Type de diagramme | Séquence |
+| Type d'éléments | Acteurs et messages |
+| But | Documentation |
+| Outil | PlantUML |
+| Langue des étiquettes | Français |
+| Sujet | Une personne se connecte avec un courriel et un mot de passe |
+
+La demande tenait en trois mots. Les cases la transforment en choix que l'on peut voir et corriger avant le premier trait.
+
 {{< diagram "route" "Ce que le skill demande à l'agent, selon ce qu'il a sous la main." >}}
 
 {{< sequence title="Avec le serveur connecté" >}}
@@ -44,9 +57,9 @@ uml-mcp --> Agent: Un lien, ou une erreur à corriger
 Agent --> Vous: Le lien et la source
 {{< /sequence >}}
 
-## Le script de secours
+## Un diagramme qui tient dans un lien {#link}
 
-Kroki est un service web qui dessine des diagrammes écrits en texte. Ses liens portent toute la source, compressée : en construire un ne demande aucun appel au serveur.
+Quand uml-mcp n'est pas branché, le skill se rabat sur un petit script. [Kroki](https://kroki.io/) est un service web qui dessine des diagrammes écrits en texte, et ses liens portent toute la source, compressée. En construire un ne demande aucun appel au serveur.
 
 {{< walk lang="python" file="scripts/kroki_url.py" url="https://github.com/antoinebou12/uml-skill/blob/05b27cdbe68ea3a9543b8ce8f66586b62194892a/scripts/kroki_url.py#L22-L39" >}}
 def encode_for_kroki(text: str) -> str:
@@ -74,6 +87,12 @@ def kroki_url(
 8 | Ce remplacement ne change rien : la ligne 7 utilise déjà `-` et `_`.
 11-18 | Assemble le serveur, le type, le format et la source encodée.
 {{< /walk >}}
+
+Ci-dessous, les mêmes étapes s'exécutent dans votre navigateur. Choisissez d'abord le message seul, puis la connexion, et voyez à partir de quand la compression devient payante.
+
+{{< try "kroki" >}}
+
+La dernière étape coûte toujours un tiers de plus : base64 écrit trois octets avec quatre lettres. La compression doit regagner cette place, ce qu'un texte court ne permet pas. Votre navigateur compresse à son niveau habituel et le script au niveau le plus fort : leurs liens peuvent différer de quelques caractères. Kroki ouvre les deux.
 
 ## Installer et utiliser
 

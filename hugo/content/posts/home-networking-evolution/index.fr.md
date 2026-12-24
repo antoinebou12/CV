@@ -1,7 +1,7 @@
 ---
 title: "Le homelab qui a fini par avoir besoin de son tableau de bord"
 date: 2023-07-09T17:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Un serveur rack sur une tablette de placard, des services Docker dans un seul fichier compose, puis un tableau de bord écrit en Rust et Vue."
 translationKey: home-networking-evolution
 post_kind: article
@@ -42,6 +42,25 @@ Le Dell est un PowerEdge R710 avec deux processeurs Xeon X5667 à quatre cœurs 
 C’est Docker qui a rendu ces deux ordinateurs utiles. J’ai dressé la liste des tâches que je payais un service infonuagique pour accomplir, et j’ai cherché un conteneur gratuit qui faisait la même chose. Le premier commit de [mon projet de serveur multimédia]({{< ref "/projects/notes/mediaboxdockercompose/index.fr.md" >}}) date de mai 2020 : un seul fichier compose, où chaque service range ses données sous le même dossier racine.
 
 Un conteneur est un programme emballé avec tout ce qu’il lui faut et tenu à l’écart des autres sur la même machine. On peut le supprimer et en repartir une copie en quelques instants, à condition que ses données vivent ailleurs, dans un dossier sur le disque. Un fichier compose est la liste des conteneurs à démarrer, avec les dossiers que chacun a le droit de voir.
+
+Voici deux services de ce fichier, réduits aux lignes qui comptent :
+
+```yaml
+jellyfin:
+    volumes:
+        - '${ROOT}/complete/movies:/data/movies'
+filebrowser:
+    volumes:
+        - '${ROOT}:/srv'
+```
+
+À gauche du deux-points se trouve un vrai dossier du disque. À droite, le nom que voit le programme. Un film a donc trois noms et prend la place d’un seul :
+
+| Qui regarde | Où est le film |
+| --- | --- |
+| Le disque | `${ROOT}/complete/movies/film.mkv` |
+| Jellyfin, le lecteur multimédia | `/data/movies/film.mkv` |
+| File Browser | `/srv/complete/movies/film.mkv` |
 
 Ce dossier partagé est la décision qui a duré. Un lecteur multimédia et un gestionnaire de fichiers doivent voir les mêmes fichiers, et avec une seule racine, c’est le cas, sans rien copier. Quand un service faisait des siennes, je recréais son conteneur et je laissais le reste de la machine tranquille. C’était aussi la façon la plus rapide de découvrir ce qui avait vraiment été enregistré sur le disque.
 

@@ -1,7 +1,7 @@
 ---
 title: "AuthLaravel : un laboratoire sur la connexion, les rôles et les sessions"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un laboratoire Laravel et React pour un cours de sécurité : s'inscrire, se connecter avec un nombre d'essais limité et voir une page d'administration."
 translationKey: repository-note-authlaravel
 repository_note: "AuthLaravel"
@@ -99,6 +99,17 @@ public function ensureIsNotRateLimited(): void
 21 | Annonce un blocage, pour qu'un autre code puisse envoyer une alerte.
 23-30 | Refuse en indiquant le nombre de secondes à attendre.
 {{< /walk >}}
+
+Voici ce que voit une personne qui se trompe de mot de passe encore et encore, depuis un même ordinateur :
+
+| Essai | Échecs déjà comptés | Réponse |
+| --- | --- | --- |
+| 1 à 5 | 0 à 4 | Mauvais mot de passe, et le compteur monte d'un cran |
+| 6, même avec le bon mot de passe | 5 | Refusé avant de vérifier le mot de passe : « attendez 40 secondes » |
+| 60 secondes après le premier échec | 0 | Le compteur est vide, cinq nouveaux essais |
+| Une réussite | retour à 0 | Connexion ouverte |
+
+Cinq essais par minute, c'est généreux pour une personne distraite. Pour un programme, c'est un mur : une liste de 10 000 mots de passe courants, qu'un ordinateur essaierait en quelques instants, demande maintenant environ 33 heures pour un seul compte. La limite ralentit les essais sans les arrêter. Voilà pourquoi elle va de pair avec de bonnes règles de mot de passe et un deuxième facteur.
 
 Un détail : l'heure est enregistrée dans `last_login` même quand le mot de passe est mauvais. Cela note le dernier essai, ce qui n'est pas la même chose. La recherche se fait aussi par courriel seulement : une connexion par nom d'utilisateur ne laisse aucune trace, et tous les noms essayés depuis une adresse partagent un même compteur.
 

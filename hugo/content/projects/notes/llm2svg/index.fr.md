@@ -1,7 +1,7 @@
 ---
 title: "LLM2SVG : des outils pour étudier des dessins écrits par des modèles"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Des utilitaires Python qui chargent des descriptions et des dessins SVG, les vérifient selon des règles strictes et les analysent avant l'entraînement."
 translationKey: repository-note-llm2svg
 repository_note: "LLM2SVG"
@@ -29,6 +29,10 @@ La description de la tâche vient de [pranavAL/LLM2SVG](https://github.com/prana
 | `svg_analyzer.py` | Compte les tailles et les éléments, et fait un rapport par modèle source |
 | `text_parser.py` | Repère les couleurs, les formes et les matières d'une description |
 | `svg_utils.py` | Construit des formes simples et rend le SVG en PNG avec cairosvg |
+
+Plusieurs modèles ont dessiné la même phrase, ce qui permet de les comparer côte à côte :
+
+![Neuf dessins d'une nuit étoilée sur des sommets enneigés, dans une grille qui porte le nom des modèles : certains ont des montagnes en couches et une lune, d'autres quelques triangles et des points](images/one-sentence.webp "Une seule description, une nuit étoilée sur des sommets enneigés, dessinée par neuf des fichiers du dépôt. Les étiquettes sont les noms des fichiers.")
 
 {{< diagram "architecture" "Les boîtes pleines existent dans le dépôt. Les pointillées, le modèle et la notation, restent à écrire." >}}
 
@@ -74,6 +78,23 @@ for element in tree.iter():
 24-29 | Un lien ne peut viser que l'intérieur du même fichier.
 {{< /walk >}}
 
+### Essayer le gardien {#try}
+
+Modifiez le dessin et regardez à la fois l'image et le verdict. Choisissez ensuite le deuxième exemple : la même image, refusée pour un mot.
+
+{{< try "svgtext" >}}
+
+Ce deuxième cas est le plus courant dans le dépôt. J'ai réécrit les mêmes vérifications à part et les ai passées sur les 49 dessins d'exemple que le chargeur trouve : 36 passent et 13 sont refusés.
+
+| Raison | Dessins |
+| --- | --- |
+| Un attribut `style` sur le `<stop>` d'un dégradé | 8 |
+| Un élément absent de la liste (`feDropShadow`, `feDisplacementMap`, `style`) | 3 |
+| Un attribut `version` sur `<svg>` | 1 |
+| Plus de 10 000 octets | 1 |
+
+La plupart sont de bons dessins écrits d'une manière un peu différente. Une petite étape de nettoyage qui réécrit `style="stop-color:..."` en `stop-color="..."` en récupérerait huit.
+
 ## Charger un exemple
 
 {{< sequence title="Lire un élément d'entraînement" >}}
@@ -86,11 +107,11 @@ Validateur --> SVGDataset: Oui, ou une erreur
 SVGDataset --> Votre code: Description et SVG
 {{< /sequence >}}
 
-Quand un dessin échoue, le jeu de données affiche pourquoi et rend un `<svg></svg>` vide. Attention : un exemple vide peut se glisser dans l'entraînement sans qu'on le remarque.
+Quand un dessin échoue, le jeu de données affiche pourquoi et rend un `<svg></svg>` vide. Avec les chiffres ci-dessus, environ un exemple sur quatre serait une image vide associée à une vraie description, ce qui apprend à un modèle à ne rien dessiner. Écartez-les avant l'entraînement.
 
 ## Le faire tourner
 
-Il n'y a pas de fichier de dépendances. Le code importe PyTorch, pandas, matplotlib, `defusedxml` et `cairosvg`. Le chemin de données par défaut des classes de chargement désigne l'ordinateur de l'auteur : passez le vôtre.
+Il n'y a pas de fichier de dépendances. Le code importe PyTorch, pandas, matplotlib, `defusedxml` et `cairosvg`. Le chemin de données par défaut des classes de chargement désigne mon propre ordinateur : passez le vôtre.
 
 ```python
 from utils.svg_dataset import SVGDataset
@@ -103,6 +124,7 @@ J'ai écrit ceci à partir des signatures des classes, sans le lancer. Tout se p
 
 ## Les limites
 
+- Le chargeur cherche les dessins dans un dossier nommé `svg` sous chaque description. Les trois fichiers de `f9edd5` sont dans des dossiers aux autres noms : ils ne sont jamais chargés.
 - Le README montre `from model import Model`, mais il n'y a pas de `model.py`.
 - La note de similarité qu'il décrit, avec un modèle SigLIP, n'est pas programmée.
 - Le test intégré d'un fichier trop gros utilise 6 000 caractères, sous la limite de 10 000 octets : cet exemple n'échoue pas comme annoncé.

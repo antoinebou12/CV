@@ -1,7 +1,7 @@
 ---
 title: "MarkokChainMonteCarlo : trajectoires aléatoires et chaîne de Markov"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Des carnets d’AlgoÉTS qui simulent le cours d’Apple avec des trajectoires aléatoires et une chaîne de Markov, puis essaient une règle de trading."
 translationKey: repository-note-markokchainmontecarlo
 repository_note: "MarkokChainMonteCarlo"
@@ -27,7 +27,11 @@ Avec des valeurs inventées, une moyenne de 0,0010 et une volatilité de 0,02, l
 
 Une subtilité : la moyenne des rendements logarithmiques contient déjà la correction − σ² / 2, et la soustraire encore la compte deux fois. Avec ces valeurs, la trajectoire du milieu finit environ 7 % plus bas après 364 jours.
 
-L’article associé, [Predicting Stock Prices with Monte Carlo Simulations]({{< ref "/posts/predicting-stock-prices-monte-carlo/index.md" >}}) (en anglais), déroule la simulation pas à pas. Malgré le nom du dépôt, le code ne contient aucun échantillonneur de Monte-Carlo par chaînes de Markov, comme Metropolis-Hastings. Il contient une simulation de Monte-Carlo et, à part, une chaîne de Markov.
+Amenez la volatilité au minimum, puis remontez-la. L’éventail s’ouvre et, avec la formule du carnet, la trajectoire du milieu descend un peu elle aussi. Décochez la case : elle ne bouge plus.
+
+{{< try "markov" >}}
+
+L’article associé, [Simuler Apple et Microsoft avec Monte Carlo, puis vérifier]({{< ref "/posts/predicting-stock-prices-monte-carlo/index.fr.md" >}}), déroule la simulation pas à pas. Malgré le nom du dépôt, le code ne contient aucun échantillonneur de Monte-Carlo par chaînes de Markov, comme Metropolis-Hastings. Il contient une simulation de Monte-Carlo et, à part, une chaîne de Markov.
 
 ## Chaîne de Markov : demain ne dépend que d’aujourd’hui
 
@@ -108,9 +112,25 @@ Comme 0 n’est aucune des tranches de prix, attendez-vous à ce que `init` s’
 
 La référence, `BuyAndHoldStrategy`, achète une fois et attend. Toute règle doit être lue en la comparant à elle.
 
-## Autres essais dans les carnets
+## Trois versions, trois réponses
 
-`mcmc.ipynb` ajoute des variantes avec une volatilité glissante et de rares chocs importants, et se termine par une droite ajustée au prix en fonction du temps. Il affiche une « précision du modèle » qui compare le prix simulé moyen à un vrai prix choisi par sa position dans le tableau, et non à la même date : ce n’est pas une précision. `proto.ipynb` est le premier essai sur des prix aléatoires, et `output/MCMCStrategy.html` est un graphique enregistré.
+`mcmc.ipynb` garde ses résultats affichés. Il lance la simulation trois fois sur les mêmes prix, jusqu’à la fin de 2022, et demande à chaque version le cours du 29 décembre 2023. La vraie clôture de ce jour-là était de 192,53 $.
+
+| Version | Moyenne | Ce que fait le code |
+| --- | ---: | --- |
+| Simple | 206,63 $ | Une dérive et une volatilité, mesurées sur toute la période |
+| « Roulette dynamique » | 136,65 $ | Dès le jour 20, les tire d’une fenêtre de 20 jours qui recule dans le passé |
+| « Améliorée » | 223,28 $ | Repart chaque jour d’un ancien prix, puis ajoute le dernier prix connu |
+
+Les noms promettent plus que le code ne contient. La roulette, un rare choc important, n’est qu’un commentaire, et ses deux réglages ne servent jamais. La troisième version est la plus instructive, parce que son graphique a l’air si convaincant.
+
+![Cours d’Apple de 2019 au début de 2024. La moyenne simulée, en vert, saute à 260 au début de 2023, retombe vers 170, puis monte, plonge et remonte comme la courbe bleue de 2019 et 2020](images/version-3-replay.webp "La troisième version, telle qu’enregistrée dans le carnet. La ligne verte copie la bleue de 2019 et 2020, décalée vers le haut du dernier prix.")
+
+Regardez le creux vert vers la fin : c’est la chute du début de 2020, rejouée. Le code écrit `current_price = data[t]` : un jour simulé part donc d’un prix de 2019 ou de 2020, et non du jour simulé précédent. La mince bande grise représente un jour de hasard, pas une année. Un graphique qui épouse la forme de la réalité peut être la réalité copiée par accident.
+
+Après chaque exécution, le carnet affiche une « précision du modèle », ici 92,68 %, 70,98 % et 84,03 %. C’est 100 moins l’erreur de la moyenne pour ce seul jour : elle ne dit rien des autres jours ni de la largeur de l’éventail.
+
+Le carnet se termine par une droite ajustée au prix en fonction du temps. `proto.ipynb` est le premier essai sur des prix aléatoires, et `output/MCMCStrategy.html` est un graphique enregistré.
 
 Un backtest décrit un seul passé. Ces modèles ignorent les nouvelles, les frais au-delà du taux fixe et le glissement des prix, et aucune graine n’est fixée dans les carnets principaux : deux exécutions diffèrent.
 

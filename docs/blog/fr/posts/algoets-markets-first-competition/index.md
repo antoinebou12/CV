@@ -38,6 +38,10 @@ Cette ligne est assez courte pour qu'un débutant se l'approprie, et elle amène
 
 Une moyenne mobile exponentielle est une moyenne qui avance avec le temps et se fie davantage aux jours récents. Avec une portée de 20, le prix du jour compte pour 2/21, un peu moins de 10 %, et la moyenne de la veille garde le reste. Si la moyenne était à 100 et que le prix ferme à 110, la nouvelle moyenne est d'environ 100,95. Avec une portée de 200, le même saut ne la déplace que de 0,10. Voilà pourquoi la courbe de 200 jours a l'air endormie.
 
+![Cours de clôture d'Apple de septembre 2018 à septembre 2023 avec sept moyennes exponentielles, de celle sur 9 jours qui colle au prix à celle sur 200 jours, en gris, loin derrière](https://antoineboucher.info/CV/blog/posts/algoets-markets-first-competition/images/ema-chart.webp "Le graphique terminé, tel qu'enregistré dans le notebook. Plus la moyenne est longue, plus elle traîne.")
+
+Le début de 2023 montre le retard. Le prix a touché son creux, 125,02 $, le 5 janvier. La moyenne sur 20 jours est repartie à la hausse le 11 janvier, et celle sur 200 jours seulement au début de février, quand le prix remontait déjà depuis un bon moment.
+
 ## Il manquait un marché
 
 Un notebook apprend à lire un prix. Il n'oblige à prendre aucune décision. Pour cela, il faut un marché, d'autres joueurs et quelque chose à perdre, ne serait-ce qu'un rang.

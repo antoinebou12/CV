@@ -1,7 +1,7 @@
 ---
 title: "Comment j’ai étudié pour AWS Cloud Practitioner, puis pour Claude"
 date: 2024-05-14T16:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Environ 60 heures pour AWS Cloud Practitioner en 2024, trois cours Claude Academy en 2026, et les habitudes d’étude que j’ai gardées."
 translationKey: aws-certified-cloud-practitioner
 post_kind: article
@@ -36,6 +36,16 @@ Le [guide officiel](https://docs.aws.amazon.com/aws-certification/latest/cloud-p
 | Facturation, prix et soutien | 12 % | Comment la facture se calcule, et qui appeler |
 
 Il y a 65 questions, dont 15 qui ne comptent pas : AWS les met à l’essai pour de futurs examens, sans dire lesquelles. Il faut 700 sur une échelle de 100 à 1 000. Une mauvaise réponse ne coûte rien de plus qu’une case vide, alors répondez à tout.
+
+La partie sécurité repose sur une idée, le modèle de responsabilité partagée. AWS s’occupe de certaines couches, vous du reste, et la limite bouge selon le service. Trois cas suffisent pour la voir :
+
+| Tâche | Serveur virtuel (EC2) | Base de données gérée (RDS) | Stockage de fichiers (S3) |
+| --- | --- | --- | --- |
+| Garder le bâtiment et les machines | AWS | AWS | AWS |
+| Mettre à jour le système d’exploitation | Vous | AWS | AWS |
+| Décider qui peut lire vos données | Vous | Vous | Vous |
+
+Quand une question demande « qui est responsable », trouvez d’abord la rangée, puis le service. La dernière rangée ne change jamais.
 
 La première, c’était le cours Ultimate AWS Certified Cloud Practitioner sur Udemy, vidéos et labs ensemble. Il m’a donné les noms et la carte : quel service stocke, lequel calcule, lequel envoie la facture.
 

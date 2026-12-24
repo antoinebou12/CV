@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/spec-driven-helper/index.md
 - Publié: 2026-12-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/Spec-Driven-Helper
@@ -68,6 +68,17 @@ Les règles du domaine sont dans `packages/shared` et ne font aucune entrée ni 
 ## Fusionner les changements de deux personnes
 
 Supposons qu'un fichier dans Git a été modifié pendant que quelqu'un d'autre modifiait la même spécification dans le navigateur. Une fusion à trois voies compare les deux avec la version de départ, champ par champ.
+
+Voici quatre champs d'une spécification inventée, et ce que le code fait de chacun :
+
+| Champ | Au départ | Dans le navigateur | Dans Git | Après la fusion |
+| --- | --- | --- | --- | --- |
+| `items.REQ-001` | Connexion par courriel | pareil | Connexion par courriel ou Google | La version de Git |
+| `sections.scope.markdown` | Web seulement | Web et mobile | pareil | La version du navigateur |
+| `sections.discovery.markdown` | Pour les cliniques | Pour les petites cliniques | Pour les hôpitaux | Un conflit. Le texte du navigateur reste et les deux sont montrés |
+| Une réponse dans une section | Oui | pareil | retirée | La réponse reste |
+
+Seule la troisième rangée demande une personne. Un outil qui comparerait les deux fichiers sans le point de départ devrait poser la question pour les quatre.
 
 [packages/shared/src/domain.ts](https://github.com/antoinebou12/Spec-Driven-Helper/blob/abff462a7926e0ead1ddaa83ba40bdd62ade030d/packages/shared/src/domain.ts#L574-L600)
 

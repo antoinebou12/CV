@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/d2copenaiplugin/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/D2COpenAIPlugin
@@ -22,7 +22,7 @@ ChatGPT sait écrire du code de diagramme, mais ne peut pas à lui seul en faire
 
 Il est né en 2023 comme greffon de la boutique de greffons de ChatGPT. Ce mode d'installation a disparu ; il sert maintenant deux plus récents : les Actions d'un GPT personnalisé et les applications qui parlent le Model Context Protocol (MCP). Le vieux manifeste et ses adresses répondent toujours.
 
-![Réponse de ChatGPT avec l'extension : un diagramme de séquence, puis ses étapes en liste numérotée](https://antoineboucher.info/CV/blog/projects/notes/d2copenaiplugin/images/chat.webp "L'extension à l'œuvre dans ChatGPT, pendant les tests en local.")
+![Réponse de ChatGPT avec le greffon : un diagramme de séquence, puis ses étapes en liste numérotée](https://antoineboucher.info/CV/blog/projects/notes/d2copenaiplugin/images/chat.webp "Le greffon à l'œuvre dans ChatGPT, pendant les tests en local.")
 
 ## Ce qu'on peut en faire
 
@@ -55,11 +55,37 @@ Diagram2Code --> ChatGPT: `url`, `content`, `playground`
 ChatGPT --> Vous: L'image et un lien pour la modifier
 ```
 
+### Une vraie demande {#example}
+
+J'ai envoyé ceci à la copie publique le 24 décembre 2026 :
+
+```json
+{
+  "lang": "mermaidjs",
+  "type": "flowchart",
+  "code": "flowchart LR\n  Shop --> Payment --> Delivery"
+}
+```
+
+Elle a répondu avec trois champs. Les deux liens sont raccourcis ici :
+
+```json
+{
+  "url": "https://mermaid.ink/svg/pako:eNpFjLEOwjAMRH_F8kx…",
+  "content": "flowchart LR\n  Shop --> Payment --> Delivery",
+  "playground": "https://mermaid.live/edit#pako:eNpFjLEOwjAMRH_F8kx…"
+}
+```
+
+Une image pour la conversation, le texte à garder et un éditeur pour continuer : c'est tout le contrat. Quand j'ai oublié `code`, la réponse était un 422 qui nomme le champ manquant : le modèle sait quoi envoyer la fois suivante.
+
+Le premier lien mène à mermaid.ink, et c'est un indice. La copie publique est encore à la version 1.1.2, d'avant le branchement sur uml-mcp. Le reste de cette page décrit la version 2.0, celle du code du dépôt.
+
 ## Une fonction derrière deux portes
 
 *Schéma : Les deux entrées finissent dans la même fonction : elles ne peuvent pas diverger.*
 
-Pensez à un commerce avec une porte d'entrée et une porte de côté qui mènent au même comptoir. La route HTTP et l'outil MCP appellent tous deux `render_diagram`. Depuis la version 2.0, cette fonction confie le travail à [uml-mcp](https://github.com/antoinebou12/uml-mcp), le serveur de diagrammes d'Antoine, sauf si on règle `UML_MCP_URL` sur une chaîne vide. Elle utilise alors les anciens adaptateurs : le serveur PlantUML public, mermaid.ink ou Kroki.
+Pensez à un commerce avec une porte d'entrée et une porte de côté qui mènent au même comptoir. La route HTTP et l'outil MCP appellent tous deux `render_diagram`. Depuis la version 2.0, cette fonction confie le travail à [uml-mcp](https://github.com/antoinebou12/uml-mcp), mon serveur de diagrammes, sauf si on règle `UML_MCP_URL` sur une chaîne vide. Elle utilise alors les anciens adaptateurs : le serveur PlantUML public, mermaid.ink ou Kroki.
 
 *Schéma : Une mauvaise demande reçoit un 422, un moteur en échec un 502.*
 
@@ -115,7 +141,7 @@ uv pip install -r requirements-dev.txt
 uvicorn app:app --host 127.0.0.1 --port 5003
 ```
 
-La documentation de l'API s'affiche à la racine, et `/health` indique le moteur utilisé. Une copie de production tourne sur Vercel à [openai-uml-plugin.vercel.app](https://openai-uml-plugin.vercel.app) ; `vercel.json` envoie tous les chemins à `app.py`. Sur un autre domaine, réglez `PUBLIC_BASE_URL` sur votre adresse HTTPS : elle remplit l'adresse du serveur dans le schéma et la liste des noms d'hôte acceptés par le point MCP.
+La documentation de l'API s'affiche à la racine, et `/health` indique le moteur utilisé. Une copie publique tourne sur Vercel à [openai-uml-plugin.vercel.app](https://openai-uml-plugin.vercel.app). Le 24 décembre 2026, elle était encore à la version 1.1.2 : `/generate_diagram` marchait, mais `/health` et `/mcp/` répondaient 404. Pour la porte MCP, lancez le code vous-même. `vercel.json` envoie tous les chemins à `app.py`. Sur un autre domaine, réglez `PUBLIC_BASE_URL` sur votre adresse HTTPS : elle remplit l'adresse du serveur dans le schéma et la liste des noms d'hôte acceptés par le point MCP.
 
 Pour un GPT personnalisé, importez `/openapi.json` dans les réglages des Actions et choisissez aucune authentification. Le schéma est produit par le code en marche : il correspond au modèle de la demande.
 

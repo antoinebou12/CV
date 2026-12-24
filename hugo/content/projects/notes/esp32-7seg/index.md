@@ -1,7 +1,7 @@
 ---
 title: "ESP32-7SEG: a Wi-Fi countdown on four digits"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Firmware and an Android app that turn an ESP32 board and a four-digit display into a countdown timer and stopwatch you control over Wi-Fi."
 translationKey: repository-note-esp32-7seg
 repository_note: "ESP32-7SEG"
@@ -42,7 +42,7 @@ You -> Phone or browser: Pick 5 minutes, press start
 Phone or browser -> ESP32: `POST /timer-action`
 ESP32 -> ESP32: Creates the timer task
 ESP32 --> Phone or browser: "Timer started" on the WebSocket
-ESP32 -> Display: Shows 05:00
+ESP32 -> Display: Shows 5:00
 ESP32 -> Display: One update per second
 ESP32 --> Phone or browser: Remaining time on each tick
 {{< /sequence >}}
@@ -52,6 +52,24 @@ ESP32 --> Phone or browser: Remaining time on each tick
 {{< diagram "architecture" "The web page and the Android app use the same HTTP addresses, so the board has one interface to maintain." >}}
 
 {{< diagram "states" "The intended life of the timer. Stop always brings it home." >}}
+
+## From five minutes to five bytes
+
+The display knows nothing about time. The firmware turns 5 minutes 0 seconds into the plain number 500 (minutes times 100, plus seconds), and the Adafruit library turns each digit into one byte. Each bit of that byte is one bar of light. Press a digit, or build your own shape:
+
+{{< try "sevenseg" >}}
+
+For a five-minute countdown, the first update holds these five values:
+
+| Position | Shows | Byte |
+| --- | --- | --- |
+| 0 | nothing | `0x00` |
+| 1 | 5 | `0x6D` |
+| 2 | the colon | `0x02` |
+| 3 | 0 | `0x3F` |
+| 4 | 0 | `0x3F` |
+
+The first digit is dark because 500 has only three digits, and `print` does not add zeros in front. With 45 seconds left, the display reads `:45`, and at the end a single `0` after the colon. To get `05:00`, the code would have to write the four digits one by one.
 
 ## Counting without drifting
 
@@ -82,7 +100,7 @@ switch (currentMode)
 12-15 | At zero the task stops itself.
 {{< /walk >}}
 
-There is a subtlety here. Stopping "itself" deletes the running task immediately, so the lines that clear the display and set the mode back to stopped are not reached when a countdown ends. The digits stay at zero.
+There is a subtlety here. Stopping "itself" deletes the running task immediately, so the lines that clear the display and set the mode back to stopped are not reached when a countdown ends. The last `0` stays lit, and the program still believes a countdown is running.
 
 ## Finding the network
 

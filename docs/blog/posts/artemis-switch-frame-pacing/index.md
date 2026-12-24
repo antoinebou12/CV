@@ -32,6 +32,8 @@ A decoded frame does not go straight to the screen. It enters a short queue, and
 
 Why have a queue at all? Wi-Fi delivers frames unevenly, while the screen wants one at a steady beat. A short wait hides the difference, and it is also a delay between your thumb and the picture. Deciding how long to hold each frame is called frame pacing.
 
+You can feel the trade below. Raise the planned wait until the orange marks are gone, then look at how old the picture has become. Raise it slowly: for a while nothing changes, because a wait only counts once it reaches the next beat of the screen.
+
 Two days after that screenshot I merged a telemetry change that marks each frame four times: when its data has arrived, when it is decoded, when it is picked, and when it is drawn. The time between decoded and picked is the wait I could not see before. The panel now shows it next to the others, with the total from arrival to drawing. That total covers the Switch only. The PC's encoding, the trip over Wi-Fi and the screen itself come on top.
 
 *Diagram: The four marks and the time between them. The wait in the queue is the part nobody could see before.*

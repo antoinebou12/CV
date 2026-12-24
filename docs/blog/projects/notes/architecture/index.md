@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/architecture/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/architecture
@@ -84,7 +84,20 @@ System_Boundary(ovh, "OVH", $tags="cloud") {
 - Lines 12: The rented server. In the rendered picture it also shows the storage capacity meant for Azure.
 - Lines 13-15: The three services on it: remote access, uptime checks and a reverse proxy, the program that sends each web request to the right place.
 
-It is a good reason to look at the rendered picture and not only at the source.
+The rendered picture shows it at once. Azure has no figure at all, and the small rented server claims ten gigabytes of storage on top of its own twenty:
+
+![Two parts of the rendered diagram: an Azure box without any property, and an OVH VPS box whose table starts with Storage Capacity 10GB](https://antoineboucher.info/CV/blog/projects/notes/architecture/images/misplaced-property.webp "Two pieces cut from the rendered picture. The first line of the server's table belongs to the box on the left.")
+
+The repair is to swap two lines, so that the property comes before the box it describes:
+
+```plantuml
+Deployment_Node(azure, "Azure", $tags="azure") {
+    AddProperty("Storage Capacity", "10GB")
+    Container(blob, "Blob Storage", "Stores CVs & papers", $tags="storage")
+}
+```
+
+The text looked right and no error was raised. Only the picture tells, so read both.
 
 ## Draw it yourself
 

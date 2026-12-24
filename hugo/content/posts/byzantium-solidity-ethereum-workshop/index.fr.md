@@ -1,7 +1,7 @@
 ---
 title: "Déployer un jeton au premier atelier Ethereum de Byzantium"
 date: 2024-03-04T18:30:00-05:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Une soirée à l'ÉTS avec le club de blockchain : écrire un petit contrat ERC-20, le déployer sur un réseau de test et s'échanger des jetons."
 translationKey: byzantium-solidity-ethereum-workshop
 topic: career
@@ -81,6 +81,8 @@ Le club disait vouloir continuer avec d'autres types de jetons et des techniques
 ## La suite : un grand prix
 
 Plus tard en 2024, j'ai rejoint l'équipe Byzantium à [ZK Hack Montréal](https://zkhack.dev/), un hackathon sur les preuves à divulgation nulle de connaissance. L'idée : prouver qu'une chose est vraie sans montrer les données qui la rendent vraie.
+
+Un exemple classique demande deux balles, une rouge et une verte. Une amie qui ne distingue pas ces couleurs les croit identiques, et vous voulez lui prouver le contraire. Elle les cache derrière son dos, les échange ou non, puis les montre de nouveau. Vous dites si elles ont été échangées. Un menteur aurait raison une fois sur deux, alors un seul essai ne prouve pas grand-chose. Vingt bonnes réponses de suite n'arriveraient par chance qu'environ une fois sur un million. Votre amie est maintenant convaincue que les balles sont différentes, et elle ne sait toujours pas laquelle est rouge.
 
 Nous avons créé zkAds, qui trouve le bon public pour une publicité sans dire à la plateforme qui sont ces personnes. NovaNet, un des commanditaires, lui a remis son grand prix.
 

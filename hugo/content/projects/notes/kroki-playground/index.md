@@ -1,7 +1,7 @@
 ---
 title: "kroki-playground: write a diagram and see it live"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A Next.js editor that previews Kroki diagrams as you type, shares them through the address bar and offers a small rendering API."
 translationKey: repository-note-kroki-playground
 repository_note: "kroki-playground"
@@ -16,6 +16,8 @@ aliases:
 [Kroki](https://kroki.io) is a web service that draws diagrams from text in many notations. To try one, you have to put your source into a URL in a special compressed form, which nobody does by hand.
 
 This playground is the missing front end: choose a diagram type, type on top, look below. The picture follows your typing, and the address bar keeps a copy of your work that you can send to someone.
+
+![The editor page: a diagram type menu set to PlantUML, a text box with a short login exchange, and the drawn sequence diagram below it](images/editor.webp "The live page with a short PlantUML text. The address bar holds the same text, compressed.")
 
 {{< usecases >}}
 
@@ -52,7 +54,20 @@ Editor page -> Editor page: Decompresses it into the editor
 
 ## Answers that arrive out of order
 
-Each keystroke starts a request, and a slow old one can finish after a newer one. Without care, the picture would jump back to an earlier version. This effect guards against that.
+Each keystroke starts a request, and a slow old one can finish after a newer one. Without care, the picture would jump back to an earlier version.
+
+{{< sequence title="Two keystrokes, and the first answer is slow" >}}
+actors: You | Editor page | Kroki
+You -> Editor page: Type `a`
+Editor page -> Kroki: Request 1
+You -> Editor page: Type `b`
+Editor page -> Editor page: Marks request 1 as cancelled
+Editor page -> Kroki: Request 2
+Kroki --> Editor page: Answer 2, shown
+Kroki --> Editor page: Answer 1, late, thrown away
+{{< /sequence >}}
+
+This effect does the marking.
 
 {{< walk lang="typescript" file="components/DiagramGenerator.tsx" url="https://github.com/antoinebou12/kroki-playground/blob/8def712a64de0f9badb65f2e1a3bb855aeb25523/components/DiagramGenerator.tsx#L91-L124" >}}
 let cancelled = false;
@@ -97,7 +112,9 @@ void (async () => {
 24-33 | A failure shows a message and clears the old picture, unless a newer request is already running.
 {{< /walk >}}
 
-React runs the cleanup just after this excerpt: it sets the flag to `true` as soon as the text or type changes.
+React runs the cleanup just after this excerpt: it sets the flag to `true` as soon as the text or type changes. The old request still reaches Kroki, only its answer is ignored. A real cancellation, or a short pause before asking, would also spare the server.
+
+To see what `encodeDiagramPayload` does to a text, try the [link maker on the uml-skill page]({{< ref "/projects/notes/uml-skill/index.md" >}}#link). It follows the same two steps.
 
 ## Checking what a program sends
 

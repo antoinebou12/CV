@@ -1,7 +1,7 @@
 ---
 title: "PolyFEMBlenderPlugin : lancer PolyFEM depuis une scène Blender"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Une extension Blender qui transforme les objets choisis en simulation PolyFEM, lance le solveur et ramène les formes déformées en animation."
 translationKey: repository-note-polyfemblenderplugin
 repository_note: "PolyFEMBlenderPlugin"
@@ -30,6 +30,34 @@ Le panneau **PolyFem** se trouve dans l'onglet Physique de l'éditeur de propri�
 | Exécution | Docker, ou un programme PolyFEM déjà installé |
 
 Un tétraèdre est une pyramide à quatre faces triangulaires. Un maillage de surface n'est que la peau d'un objet, et l'élasticité a besoin de l'intérieur : c'est le travail de TetWild. Pour le contact, PolyFEM s'appuie sur la méthode IPC, décrite sur la [page d'ipc-toolkit]({{< ref "/projects/notes/ipc-toolkit/index.fr.md" >}}).
+
+## Le fichier qu'elle écrit pour vous
+
+Supposons qu'on lâche un cube de caoutchouc sur un plancher d'acier. Avec les réglages par défaut, la partie intéressante du JSON ressemble à ceci. Je l'ai raccourcie et j'ai arrondi les nombres, en suivant le code.
+
+```json
+{
+  "contact": { "enabled": true, "dhat": 0.001, "friction_coefficient": 0.0, "epsv": 0.001 },
+  "time": { "integrator": "ImplicitEuler", "tend": 5.0, "dt": 0.025 },
+  "boundary_conditions": { "rhs": [0.0, 9.81, 0.0] },
+  "materials": [
+    { "id": 1, "type": "NeoHookean", "E": 10000000.0, "nu": 0.47, "rho": 1200.0 },
+    { "id": 2, "type": "NeoHookean", "E": 200000000000.0, "nu": 0.3, "rho": 8000.0 }
+  ],
+  "geometry": [
+    { "mesh": "Cube.msh", "volume_selection": 1, "is_obstacle": false },
+    { "mesh": "Floor.msh", "volume_selection": 2, "is_obstacle": true }
+  ]
+}
+```
+
+La dernière liste relie le tout : `volume_selection` donne à chaque forme son matériau, et le plancher est un obstacle, donc il ne bouge pas. Cinq secondes par pas de 0,025 font 200 pas, et 200 formes avec leurs clés sur la ligne de temps.
+
+Trois valeurs par défaut méritent un coup d'œil avant de lancer :
+
+- **La rigidité.** La liste s'ouvre sur Steel (acier), mais les nombres en dessous commencent à E = 210 000 et une masse volumique de 1000. Les vraies valeurs de l'acier (200 milliards et 8000) arrivent quand on choisit une entrée dans la liste. En pascals, la valeur de départ est environ cinquante fois plus molle que le caoutchouc ci-dessus.
+- **La gravité.** Le 9,81 est sur l'axe Y, alors que le haut est Z dans Blender. Vérifiez que les objets tombent du bon côté.
+- **Le frottement.** Il part de zéro : tout glisse comme sur de la glace.
 
 ## Un calcul, du début à la fin
 
@@ -155,6 +183,8 @@ On compresse ensuite le dossier `polyfem` et on l'installe par **Edit > Preferen
 
 - Le README signale comme problèmes connus des plantages avec une géométrie complexe et des cas limites à l'export.
 - FBX et glTF apparaissent dans le menu d'export, mais l'opérateur les refuse.
+- L'export OBJ transmet à Blender une option qui appartient à l'export STL (`ascii_format`) : je m'attends à ce qu'il échoue. Le STL est le choix le plus sûr.
+- La création du JSON exporte chaque objet deux fois, une fois à côté du fichier et une fois dans `exported_meshes`. TetWild tourne donc deux fois aussi, ce qui se sent sur un gros maillage.
 - Le conteneur Docker a un nom fixe : deux simulations ne peuvent pas tourner en même temps.
 - Le README décrit un panneau dans la barre latérale de la vue 3D ; le code le place dans l'onglet Physique.
 - Le fichier `LICENSE` et le manifeste disent MIT, alors que le README mentionne encore GPL-3.0.

@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/ainewstracker/index.md
 - Publié: 2026-10-24
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/AlgoETS/AINewsTracker
@@ -139,6 +139,27 @@ return [Article(**article) for article in articles]
 - Lignes 7-12 : `from` est inclus et `to` ne l'est pas : deux périodes voisines ne partagent jamais un article.
 - Lignes 13-24 : Le signet : une date plus récente, ou la même date et un identifiant plus grand. L'identifiant départage les articles publiés à la même seconde.
 - Lignes 26-28 : Le même ordre que le signet, et une ligne de plus. Cette ligne indique à la route s'il existe une page suivante.
+
+### Un article, tel qu'un autre programme le reçoit
+
+Le contrat du projet pour ce flux donne un exemple, raccourci ici :
+
+```json
+{
+  "publishedAt": "2026-10-02T20:00:00Z",
+  "ingestedAt": "2026-10-02T20:02:15Z",
+  "tickers": ["AAPL"],
+  "sentimentLabel": "positive",
+  "sentimentProbabilities": { "positive": 0.78, "negative": 0.04, "neutral": 0.18 },
+  "modelName": "ProsusAI/finbert"
+}
+```
+
+Les deux dates semblent faire double emploi, et ce n'est pas le cas. L'article est paru à 20:00:00, et le service l'a connu 135 secondes plus tard. Un backtest qui laisse une règle réagir à 20:00:00 lui donne une nouvelle qu'elle n'avait pas. `ingestedAt` est l'horloge honnête, avec un piège : relancer l'amorçage met la fiche à jour, et la date devient celle de la dernière exécution.
+
+### Trois ans d'étiquettes inversées
+
+Jusqu'au 2 octobre 2026, le code nommait « négative » la première probabilité de FinBERT et « positive » la deuxième. Tous les scores étaient justes, et ces deux noms étaient faux. Le flux est arrivé trois jours après le correctif, et il cache les fiches qui n'ont pas les trois probabilités, un champ ajouté avec lui. Les fiches étiquetées à l'ancienne n'en sortent donc jamais. [L'article](https://antoineboucher.info/CV/blog/fr/posts/ainewstracker-financial-news/) raconte cette histoire et montre le correctif.
 
 ## Ce qui marche et ce qui ne marche pas
 

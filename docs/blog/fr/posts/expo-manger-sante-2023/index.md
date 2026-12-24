@@ -22,6 +22,15 @@ Au bout de deux jours, le total était de 300 $. Pas de quoi changer de carrièr
 
 ## Les voisins
 
+Quatre noms reviennent dans la suite de cette page. Pour qui n'habite pas au Québec, voici à quoi ils correspondent.
+
+| Nom | Ce qu'on y fait |
+| --- | --- |
+| Mate Libre | Des boissons pétillantes à base de yerba maté, de Montréal |
+| Gen V | Des laitues et d'autres légumes de serre. La marque avait [deux semaines](https://canadiangrocer.com/produce-brands-mirabel-and-vog-unite-under-new-name-gen-v) au moment du salon |
+| BKind | Des soins véganes pour la peau et le corps, aussi de Montréal |
+| Wise | Des mélanges de fruits lyophilisés pour smoothies, faits au Québec |
+
 Mate Libre tenait le kiosque d'à côté, un coup de chance pour quelqu'un qui boit déjà du maté. Leur matéina a été ma plus belle découverte du salon.
 
 Si vous ne connaissez pas le maté, c'est une infusion, comme le thé, faite avec les feuilles d'une plante d'Amérique du Sud, la yerba maté. Elle contient naturellement de la caféine, ce qui en fait une bonne voisine le deuxième jour.
@@ -31,15 +40,6 @@ J'ai aussi goûté à beaucoup de fruits et de légumes. Les laitues Gen V étai
 ## Un nouveau déjeuner
 
 La découverte que je comptais garder, c'est le mélange à smoothie Wise, en vert et en rouge. Un matin pressé, quelque chose de rapide et de nourrissant, je n'en demande pas plus à un déjeuner.
-
-Pour qui n'habite pas au Québec, voici à quoi correspondent ces noms.
-
-| Nom | Ce qu'on y fait |
-| --- | --- |
-| Mate Libre | Des boissons pétillantes à base de yerba maté, de Montréal |
-| Gen V | Des laitues et d'autres légumes de serre. La marque avait [deux semaines](https://canadiangrocer.com/produce-brands-mirabel-and-vog-unite-under-new-name-gen-v) au moment du salon |
-| BKind | Des soins véganes pour la peau et le corps, aussi de Montréal |
-| Wise | Des mélanges de fruits lyophilisés pour smoothies, faits au Québec |
 
 Je referais volontiers une édition, d'un côté ou de l'autre de la table.
 

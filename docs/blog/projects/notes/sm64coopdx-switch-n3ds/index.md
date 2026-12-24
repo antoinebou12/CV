@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/sm64coopdx-switch-n3ds/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/sm64coopdx-switch-N3DS
@@ -102,6 +102,15 @@ def replace_exact_count(text: str, old: str, new: str, expected: int, label: str
 
 It is like a tailor's pin that refuses to go in if the cloth has moved.
 
+Here is one of the real edits. The game's controller code is written for version 3 of SDL, the library that reads keyboards and gamepads, while this build uses version 2. Between the two, one constant changed its name:
+
+| In the original file | In the Switch copy | Must be found |
+| --- | --- | --- |
+| `#include <SDL3/SDL.h>` | `#include <SDL2/SDL.h>` | once |
+| `SDL_SCANCODE_COUNT` | `SDL_NUM_SCANCODES` | 6 times |
+
+If the upstream team adds a seventh use of that constant tomorrow, the build stops and names the edit that no longer fits. Without the count, the seventh would slip through and fail somewhere less obvious.
+
 ## Giving the game more room to stand
 
 Programs keep their temporary working data on a stack, which has a fixed size. The game needs more than the Switch's main thread offers, so the port starts it on a new thread with an 8 MiB stack.
@@ -170,6 +179,15 @@ docker run --rm -v "$PWD:/src" -w /src devkitpro/devkita64:latest bash -lc \
 ```
 
 CI also compiles the console layers without any ROM, so a broken change shows up early.
+
+## If it does not start
+
+| What you see | What the install guide says to check |
+| --- | --- |
+| A message about a missing or invalid ROM | The file name, the region (North America) and the fingerprint |
+| A freeze, or not enough memory | Start the Homebrew Menu in full application mode, not from the album |
+| A friend's lobby is not in the list | It may be on the desktop list. The Switch shows the Android one |
+| A crash | The `switch/sm64coopdx/logs/` folder, starting with `startup.log` |
 
 ## Access it needs
 

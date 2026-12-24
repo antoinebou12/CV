@@ -1,0 +1,14 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="wear" hidden>
+  <p class="demo-ask">{{ if $fr }}Où le bloc creuse-t-il le plus ?{{ else }}Where does the block dig deepest?{{ end }}</p>
+  <div class="demo-plot"><canvas data-floor tabindex="0" role="img" aria-label="{{ if $fr }}Le sol vu de dessus. Glissez le bloc avec la souris ou le doigt, ou avec les flèches du clavier.{{ else }}The floor from above. Slide the block with the mouse, a finger or the arrow keys.{{ end }}"></canvas></div>
+  <div class="demo-plot cut" data-plot></div>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Masse du bloc :{{ else }}Mass of the block:{{ end }} <span class="val" data-massout></span><input type="range" data-in="mass" min="0.5" max="10" step="0.5" value="4"></label>
+    <label>{{ if $fr }}Frottement :{{ else }}Friction:{{ end }} <span class="val" data-muout></span><input type="range" data-in="mu" min="0" max="1" step="0.05" value="0.5"></label>
+    <label>{{ if $fr }}Côté du bloc :{{ else }}Side of the block:{{ end }} <span class="val" data-sideout></span><input type="range" data-in="side" min="4" max="16" step="1" value="10"></label>
+    <p class="demo-row"><button type="button" class="demo-go" data-clear>{{ if $fr }}Sol neuf{{ else }}New floor{{ end }}</button><button type="button" data-both>{{ if $fr }}Revoir les deux traces{{ else }}Show the two trails{{ end }}</button></p>
+  </div>
+  <p class="demo-note">{{ if $fr }}En haut, le sol vu de dessus : plus la couleur est vive, plus c’est usé. En bas, une coupe le long de la ligne pointillée, très agrandie. Les réglages rejouent le même trajet. Version simplifiée : un bloc carré qui ne tourne pas, un contact plein et une étape d’usure par case parcourue.{{ else }}On top, the floor from above: stronger colour means more wear. Below, a cut along the dashed line, greatly enlarged. Changing a setting replays the same path. Simplified: a square block that does not turn, full contact, and one wear step per cell travelled.{{ end }}</p>
+</div>

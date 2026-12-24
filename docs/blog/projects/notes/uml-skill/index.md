@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/uml-skill/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/uml-skill
@@ -35,6 +35,19 @@ The rules are concrete: stay near 25 nodes in Mermaid and 30 in PlantUML, label 
 
 ## From a request to a picture
 
+Before it writes a line, the agent is asked to fill in six blanks. For "Draw our login flow", following the form in `SKILL.md`, that could give:
+
+| Blank | Filled in |
+| --- | --- |
+| Diagram type | Sequence |
+| Element type | Actors and messages |
+| Purpose | Documentation |
+| Diagramming tool | PlantUML |
+| Target language | English |
+| Prompt | A person signs in with an email and a password |
+
+The request was four words long. The blanks turn it into choices that you can see and correct before anything is drawn.
+
 *Diagram: What the skill asks the agent to do, depending on what it has at hand.*
 
 **With the server connected**
@@ -49,9 +62,9 @@ uml-mcp --> Agent: Link, or an error to fix
 Agent --> You: Link and the source
 ```
 
-## The fallback script
+## A diagram that fits in a link {#link}
 
-Kroki is a web service that draws text diagrams. Its links carry the whole source, compressed, so building one needs no server call at all.
+When uml-mcp is not connected, the skill falls back on a small script. [Kroki](https://kroki.io/) is a web service that draws text diagrams, and its links carry the whole source, compressed. Building one needs no server call at all.
 
 [scripts/kroki_url.py](https://github.com/antoinebou12/uml-skill/blob/05b27cdbe68ea3a9543b8ce8f66586b62194892a/scripts/kroki_url.py#L22-L39)
 
@@ -80,6 +93,10 @@ def kroki_url(
 - Lines 7: Base64 with the URL-safe alphabet.
 - Lines 8: This replacement changes nothing: line 7 already uses `-` and `_`.
 - Lines 11-18: Assembles server, diagram type, format and encoded source.
+
+Below, the same steps run in your browser. Pick the single message first, then the login, and see when compression starts to pay.
+
+The last step always costs a third: base64 writes three bytes as four letters. Compression has to win that back, which a short text cannot do. Your browser compresses at its usual level and the script at the strongest, so their links may differ by a few characters. Kroki opens both.
 
 ## Install and use
 

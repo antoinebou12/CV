@@ -1,7 +1,7 @@
 ---
 title: "Un petit paquet .NET qui a dépassé 300 000 téléchargements"
 date: 2026-10-20T10:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "Serilog.Sinks.SentrySDK envoie les journaux .NET à Sentry avec leur contexte. Ce qu’il fait, ses choix, et ce que valent 302 931 téléchargements."
 translationKey: serilog-sentrysdk-structured-errors
 project_docs: serilog-sinks-sentrysdk
@@ -26,6 +26,10 @@ Voici le même échec, conservé des deux façons :
 | Message | `la commande 512 a échoué` | `La commande {OrderId} a échoué` |
 | Numéro de commande | Noyé dans le texte | Un champ, `OrderId = 512` |
 | Trouver tous les échecs de la commande 512 | Chercher la phrase, qui a pu changer | Filtrer sur le champ |
+
+Vous pouvez l’essayer ici. Remplacez 512 par un autre numéro de commande : la phrase change, mais pas le message que reçoit Sentry, et le numéro reste dans son propre champ.
+
+{{< try "logevent" >}}
 
 Utilisés séparément, ils détiennent chacun la moitié de l’histoire. Le journal sait ce que l’application était en train de faire, et Sentry sait ce qui a explosé. Dans Serilog, un composant qui envoie les journaux quelque part s’appelle un *sink*. La pièce manquante était donc un sink qui livre à Sentry.
 

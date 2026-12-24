@@ -1,7 +1,7 @@
 ---
 title: "The backtest leaderboard looked great until I read the median"
 date: 2024-05-30T15:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "One EMA rule, 502 S&P 500 stocks and a set of crypto pairs: a top five near +200%, and a median stock that lost 17%."
 translationKey: batchbacktesting-engine
 topic: ai-data
@@ -92,7 +92,15 @@ Side by side, the three runs read like this:
 
 I look at the median before the ranking, then at how many instruments beat buy-and-hold, then at the number of trades behind any row I want to talk about. Only after that do I open the winners.
 
-I would also change the setup. The stock list is Wikipedia's S&P 500 table as it stood when the code ran, so companies dropped from the index along the way are missing, which flatters the results. The 20 and 80 were never tested on a separate period, and the simulation knows nothing about slippage or borrowing costs. One helper in the analysis code takes the maximum of each column separately, so when a file holds several runs, a "best run" row can mix the return of one with the drawdown of another. Sorting real rows avoids that.
+I would also change the setup. The stock list is Wikipedia's S&P 500 table as it stood when the code ran, so companies dropped from the index along the way are missing, which flatters the results. The 20 and 80 were never tested on a separate period, and the simulation knows nothing about slippage or borrowing costs. None of these gaps can be seen by looking at the winners.
+
+The missing second period is the easiest to feel for yourself. Here is the same rule on 1,000 days of invented prices. Let the page pick the best pair of averages, then ask for new prices.
+
+{{< try "crossing" >}}
+
+Over 3,000 draws of the demo, the best of the 88 pairs gained 40% on average on the prices that chose it. On the next prices, the same pair lost 2%. Random prices have nothing to teach, so all of its advantage was luck. A pair tuned on five real years carries the same kind of luck, mixed with whatever is true, and only prices it has never seen can separate the two.
+
+One helper in the analysis code takes the maximum of each column separately, so when a file holds several runs, a "best run" row can mix the return of one with the drawdown of another. Sorting real rows avoids that.
 
 None of this is a recommendation to trade anything. A batch run is good at showing where a rule breaks, and this one lost money on two stocks out of three. For the opposite exercise, estimating how wide the outcome could be before it happens, I wrote about [Monte Carlo paths on Apple and Microsoft]({{< ref "/posts/predicting-stock-prices-monte-carlo/index.md" >}}).
 

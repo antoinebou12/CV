@@ -1,7 +1,7 @@
 ---
 title: "ipc-toolkit: contact and friction for physics simulations"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A C++ and Python library that keeps simulated objects from passing through each other, with my merged work on friction."
 translationKey: repository-note-ipc-toolkit
 repository_note: "ipc-toolkit"
@@ -85,13 +85,19 @@ IPC_TOOLKIT_HOST_DEVICE T barrier_first_derivative(const T d, const T dhat)
 
 Friction is limited by how hard two things press together. With a coefficient `mu = 0.5` and a contact force of 10 N, sliding is resisted by up to 5 N.
 
-Wood does not resist the same way along the grain and across it. The model I added gives each contact two coefficients, one per direction on the surface, and blends them as an ellipse. Take static coefficients of 0.8 and 0.4, as in the library's example, and a contact force of 10 N.
+Wood does not resist the same way along the grain and across it. The model I added gives each contact two coefficients, one per direction on the surface, and blends them with an ellipse: split the direction of sliding into its two parts, multiply each part by its own coefficient, and measure the length of the result. Take static coefficients of 0.8 and 0.4, as in the library's example, and a contact force of 10 N.
 
 | Direction of sliding | Effective coefficient | Most resistance |
 | --- | --- | --- |
 | Along the first axis | 0.8 | 8 N |
 | Along the second axis | 0.4 | 4 N |
 | Halfway, at 45 degrees | √(0.57² + 0.28²) = 0.63 | 6.3 N |
+
+Turn the arrow to try the other directions, then give both axes the same coefficient.
+
+{{< try "friction" >}}
+
+The point runs along the ellipse, but the friction does not have to point at it. The library keeps the length and lays it exactly against the motion. That is why friction drawn for every direction makes a peanut and not an ellipse.
 
 {{< walk lang="cpp" file="src/ipc/friction/smooth_mu.cpp" url="https://github.com/ipc-sim/ipc-toolkit/blob/8641738931feb11bf4d73cb7483637802429bc56/src/ipc/friction/smooth_mu.cpp#L39-L69" >}}
 std::pair<double, double> anisotropic_mu_eff_from_tau_aniso(
@@ -197,5 +203,6 @@ There is nothing to host. The library runs inside your own program, on your mach
 
 - The result depends on your choices of `dhat`, stiffness, tolerances and time step. The library does not pick a scene's physics for you.
 - Friction uses values from the previous iteration. Forgetting to refresh them gives a plausible but wrong answer.
+- Set `mu_s_aniso`, even if you only care about friction during sliding. When only `mu_k_aniso` is given, the refresh skips the contact and it keeps its ordinary single coefficients.
 - The upstream documentation marks separate static and kinetic coefficients as experimental.
 - Vertices are passed as an Eigen matrix, one row per point.

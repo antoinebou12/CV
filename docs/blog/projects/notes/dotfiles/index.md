@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/dotfiles/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/.dotfiles
@@ -101,7 +101,14 @@ The `exec_root` helper it calls adds `sudo` only when you are not already the ad
 
 ## Traps worth knowing
 
-These are real and easy to learn from.
+These are real and easy to learn from. The third one in the list is the hardest to see, so here it is in slow motion. A here-document is the block of text between `<< EOF` and `EOF` that a script writes into a file. The installer writes the colours of the prompt that way:
+
+| In `install.sh` | In the file it writes |
+| --- | --- |
+| `%{$fg_bold[green]%}%n@%m` | `%{[green]%}%n@%m` |
+| `RPS1="${return_code}"` | `RPS1=""` |
+
+The written version is what bash really prints when those lines run on their own. The names `$fg_bold` and `$return_code` mean something to zsh later, but nothing to bash while it installs, so bash replaces them with nothing. The prompt then shows the word `[green]` instead of turning green. Two quotes, `<< 'EOF'`, tell bash to copy the text as it is.
 
 - **Sourcing is not running.** The README says to `source` the scripts. Sourcing `install.sh` without an option shows the help and exits your shell. Sourcing `uninstall.sh` runs every removal at once.
 - **The uninstaller is drastic.** Running `uninstall.sh` removes Java, Go, Rust, cloud tools and Node, besides the editor settings. Only the Vim and tmux files are backed up.

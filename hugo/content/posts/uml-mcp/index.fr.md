@@ -1,7 +1,7 @@
 ---
 title: "Trois ans pour qu’un assistant dessine un diagramme juste"
 date: 2026-09-02T14:00:00-04:00
-lastmod: 2026-12-24T09:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "D’un gabarit de prompt à un plugin ChatGPT, puis un GPT à 25 000 conversations et uml-mcp, un serveur MCP libre pour les diagrammes."
 translationKey: uml-mcp-post
 post_kind: article
@@ -90,6 +90,24 @@ L’assistant dispose de cinq outils : produire un diagramme, le produire sous f
 
 Le choix de conception auquel je tiens le plus, c’est ce que le serveur renvoie. Une image se corrige mal. La réponse contient donc l’image, un lien vers le fichier et un lien vers un éditeur en ligne où la source reste modifiable. `validate_uml` existe pour une raison semblable : le modèle reçoit une erreur exploitable avant qu’on dessine quoi que ce soit.
 
+En voici une que j’ai provoquée en décembre 2026. La dernière flèche ne pointe vers personne, et le contrôle strict le dit :
+
+```text
+sequenceDiagram
+Browser->>Server: Can I see this page?
+Server-->>
+```
+
+```json
+{
+  "message": "Mermaid (strict): sequence message on line 3 has an arrow but no target actor.",
+  "code": "MERMAID_DANGLING_ARROW",
+  "line": 3
+}
+```
+
+Un numéro de ligne et une raison suffisent à un modèle pour réparer son texte et recommencer. Sans l’option stricte, le même texte passe : l’assistant qui veut cette aide doit donc la demander.
+
 Ouvrir le serveur à d’autres a amené de nouveaux problèmes. Le moteur Mermaid de Kroki peut se bloquer : le serveur lui accorde huit secondes puis, si le repli est activé, essaie un autre moteur. Les clients locaux communiquent avec le serveur par la sortie standard, où un affichage égaré coupe la connexion. Une personne qui contribue au projet a corrigé ce défaut avant la première version étiquetée, en avril 2026. En décembre 2026, le projet compte 112 étoiles et 29 forks. La [page du projet]({{< ref "/projects/notes/uml-mcp/index.fr.md" >}}) suit un appel étape par étape et montre en vidéo le visualiseur qui s’ouvre dans le chat.
 
 | Version | Ce qu’on donne | Ce qu’on reçoit | Ce qui manquait encore |
@@ -109,7 +127,7 @@ Le nœud accepte aussi la sortie d’un modèle de langage. Il extrait le bloc d
 
 ## Ce qu’un moteur de rendu ne peut pas vérifier
 
-La boucle s’est refermée en novembre 2026, quand j’ai modifié l’API de l’ancien plugin pour qu’elle confie par défaut son rendu à uml-mcp. J’aimerais toujours que quelqu’un reprenne le GPT personnalisé, et je transmettrai volontiers ce que j’en ai appris.
+La boucle s’est refermée en novembre 2026, quand j’ai modifié l’API de l’ancien plugin pour qu’elle confie par défaut son rendu à uml-mcp. C’est vrai du code. La copie publique du plugin tournait encore dans une version plus ancienne quand je l’ai vérifiée le 24 décembre. J’aimerais toujours que quelqu’un reprenne le GPT personnalisé, et je transmettrai volontiers ce que j’en ai appris.
 
 {{< diagram "article-loop" "L’assistant peut faire la première boucle tout seul. La dernière question demande quelqu’un qui connaît le système." >}}
 

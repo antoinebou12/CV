@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/githubsimplefiledownloader/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/GithubSimpleFileDownloader
@@ -22,7 +22,7 @@ On veut un seul fichier d'un projet, et le site propose tout le dépôt en ZIP, 
 
 Elle ne fonctionne plus. Le README le dit, et le dépôt est archivé. Elle reste ici comme une courte leçon sur ce qu'une extension de navigateur peut faire, et pourquoi elle peut cesser de le faire.
 
-![Une liste de fichiers GitHub avec une icône de téléchargement et la taille à côté de chaque fichier](https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/dfdd7966db41841e272eddfeefe80332feab161d/images/githubviewsmall.png)
+![Deux listes de fichiers avec une petite icône à côté de chaque nom et une taille à côté de chaque fichier : GitLab derrière, GitHub devant](https://antoineboucher.info/CV/blog/projects/notes/githubsimplefiledownloader/images/both-sites.webp "L'extension en 2019, sur GitLab et sur GitHub. Les dossiers ont l'icône, mais pas de taille.")
 
 ## Ce qui se passe sur une page
 
@@ -84,6 +84,14 @@ Vous -> Page GitHub: Cliquez sur l'icône
 - Lignes 9-12 : Un **Blob** est un fichier gardé dans la mémoire du navigateur. `createObjectURL` lui donne une adresse temporaire, et l'attribut `download` fait qu'un clic l'enregistre sous son nom.
 - Lignes 13-15 : Puis va chercher la page normale du fichier pour lire sa taille.
 - Lignes 16-19 : Un dossier garde un lien ordinaire.
+
+Prenons la rangée `manifest.json`, 1.03 KB sur l'image. Son lien dans la page est `/antoinebou12/GithubSimpleFileDownloader/blob/master/manifest.json`. Le script enlève `blob/` et place l'hôte brut devant :
+
+```text
+https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/master/manifest.json
+```
+
+Cette adresse renvoie le fichier lui-même, sans la page de GitHub autour. On peut encore le faire à la main, et cela marche pour tout fichier public.
 
 Deux choix sont à remarquer. Chaque fichier de la liste est téléchargé dès le chargement de la page, même sans aucun clic, ce qui gaspille sur un gros dossier. Et le fichier est lu comme du texte : une image ou un programme en ressortirait probablement abîmé.
 

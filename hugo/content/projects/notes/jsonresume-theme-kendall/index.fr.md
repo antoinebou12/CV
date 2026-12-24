@@ -1,7 +1,7 @@
 ---
 title: "jsonresume-theme-kendall : un fichier de données, une page de CV"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un fork du thème Kendall pour JSON Resume, qui transforme un CV écrit sous forme de données en une page Web imprimable."
 translationKey: repository-note-jsonresume-theme-kendall
 repository_note: "jsonresume-theme-kendall"
@@ -68,10 +68,37 @@ if (resumeObject.work && resumeObject.work.length) {
 ===
 1-2 | Un drapeau dit « il y a au moins un emploi » : le gabarit peut afficher le titre de la section une fois, ou pas du tout.
 3 | Chaque emploi est préparé de la même façon.
-4-8 | `2021-05-01` devient `May ` et `2021`. Le mois est trouvé à partir des sixième et septième caractères.
+4-8 | `2021-05-01` devient `May` et `2021`. Le mois est trouvé à partir des sixième et septième caractères.
 9-14 | Sans date de fin, l'emploi est en cours : la page écrit Present.
 15-21 | Les points de liste ne s'affichent que si le premier n'est pas vide.
 {{< /walk >}}
+
+## Un tout petit CV, suivi pas à pas {#example}
+
+Prenons ce fichier inventé, avec un emploi et une école :
+
+```json
+{
+  "work": [
+    { "name": "Corner Bakery", "position": "Baker", "startDate": "2021-05-01" }
+  ],
+  "education": [
+    { "institution": "Example College", "startDate": "2018-09", "endDate": "2021-04" }
+  ]
+}
+```
+
+Je l'ai suivi à la main dans le code, sans lancer le thème :
+
+| Dans le fichier | Ce que le code prépare pour le gabarit | Ce que la page affiche |
+| --- | --- | --- |
+| Un emploi dans `work` | `workBool` est vrai | Le titre « Work Experience » |
+| `startDate` vaut `2021-05-01` | `May` et `2021` | May 2021 |
+| Pas de `endDate` | `Present` | May 2021 – Present |
+| Rien dans `awards` | Aucun drapeau | Pas de titre « Awards » |
+| Une école de 2018 à 2021 | `2021` et `2018` | 2021 2018, dans l'ordre de ma copie |
+
+Une date qui ne contient que l'année, comme `2021`, fonctionne aussi : aucun mois n'est trouvé, et la page affiche l'année seule.
 
 La même idée revient pour le bénévolat, les études, les prix et les publications. Cela répète un peu de code, et garde le gabarit facile à lire pour qui veut seulement changer l'apparence.
 

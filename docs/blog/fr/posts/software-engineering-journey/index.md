@@ -53,6 +53,18 @@ J'ai retrouvé le même problème en logiciel depuis. Pendant le baccalauréat (
 
 Les catalogues de fournisseurs montrent bien ce que relier veut dire. Un fournisseur envoie son prix dans une colonne Excel, un autre dans une balise XML, un troisième dans un champ JSON. L'analyseur lit chaque format à sa façon et remet au reste du programme une seule sorte de produit. Ensuite, plus personne n'a besoin de savoir d'où il venait.
 
+Avec une pompe à vélo inventée, la même information peut arriver sous trois formes et repartir sous une seule :
+
+```text
+Fournisseur A, CSV    PUMP-7;Pompe à pied;24,95
+Fournisseur B, XML    <item sku="PUMP-7"><price>24.95</price></item>
+Fournisseur C, JSON   {"code": "PUMP-7", "priceCents": 2495}
+
+Après l'analyseur     code PUMP-7, prix 24.95
+```
+
+Une virgule pour les décimales, un autre nom pour le code, un prix en cents : chaque différence est banale, et chacune donne un mauvais prix si personne ne la remarque.
+
 À l'été 2023, j'ai rejoint IONODES comme développeur infonuagique sur une plateforme de vidéo et d'objets connectés. J'y ai conçu un modèle d'abonnement à trois niveaux avec Auth0 et relié les journaux C# à Sentry, une combinaison sur laquelle je travaille encore sous forme de [paquet .NET à code source ouvert](https://antoineboucher.info/CV/blog/fr/posts/serilog-sentrysdk-structured-errors/).
 
 Pendant ce temps, je m'occupais d'un club étudiant. J'ai présidé AlgoÉTS, le club de trading algorithmique, de janvier 2023 à janvier 2025. Nous donnions des ateliers Python, nous exploitions notre propre infrastructure et nous avons tenu une [compétition de trading simulé](https://antoineboucher.info/CV/blog/fr/posts/algoets-markets-first-competition/) qui a réuni plus de 170 participants et 4 154 ordres.

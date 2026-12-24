@@ -1,7 +1,7 @@
 ---
 title: "hass_renpho: body scale readings in Home Assistant"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A Home Assistant integration that fetches Renpho scale measurements from the maker's cloud and shows them as sensors, for people who run their own smart home."
 translationKey: repository-note-hass-renpho
 repository_note: "hass_renpho"
@@ -172,6 +172,19 @@ Two cautions from reading the code. The setup step writes everything you typed, 
 The `api` folder is a FastAPI program that exposes the same Renpho calls with a documentation page at `/docs`, handy to see what your account returns. It is hosted on Vercel and linked from the README. Sending your password to a hosted page means trusting whoever runs it, so running your own copy is safer.
 
 To host it you need `RSA_PRIVATE_KEY` and `RSA_PUBLIC_KEY` in the environment: it can issue an access key that holds your email and password, encrypted. That route takes the two as query parameters, which web servers tend to log, and the API accepts calls from any web origin. Keep your copy private. The Dockerfile in that folder does not look ready: it copies a path that is not in its build context and starts `unicorn` where `uvicorn` is meant.
+
+## When setup says it cannot connect
+
+The setup screen has one message, "cannot connect", for several different problems. The Home Assistant log is more precise. Look there for one of these lines:
+
+| In the log | What it means | What to try |
+| --- | --- | --- |
+| `Email was not registered` | Renpho does not know this address | Use the address of the older Renpho app. An account in the newer Renpho Health app is a separate matter |
+| `Bad Password or Internal Server Error` | Renpho gives the same answer for both | Type the password again, then wait and retry |
+| `Proxy check failed` | The proxy did not answer, and Renpho was never asked | Test without the proxy, or fix its address |
+| `No users found` | Sign-in worked, but no profile came back | Open the phone app and check that the scale has a profile |
+
+If setup works and the sensors empty out later, start with the refresh delay. The README warns that asking too often can get you blocked.
 
 ## What is still open
 

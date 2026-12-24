@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/wearblender/index.md
 - Published: 2026-11-05
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/ETSim/WearBlender
@@ -47,6 +47,12 @@ An edge is where the surface turns quickly. The Bevel node computes the directio
 *Diagram: The mask comes from comparing two surface directions. No one paints the edges.*
 
 The comparison is a dot product, a single number that is 1 when two directions agree and smaller as they separate. A colour ramp then turns that number into a colour.
+
+Take the edge of a box. Right on it, the rounded direction sits halfway between two faces, 45 degrees from each. The dot product is 0.71, so the difference from 1 is 0.29. The ramp in the file starts at 0.05 and is fully white at 0.318, which makes the edge about 90% white.
+
+![Three black blocks with white edges: uneven edges, then thin even edges, then wide even edges](https://antoineboucher.info/CV/blog/projects/notes/wearblender/images/edge-mask.webp "Left, the material as the file wires it. Centre, the plain difference from 1. Right, the same with the white stop moved from 0.318 to 0.1.")
+
+These blocks were rendered for this page in Blender 5.0.1, with a fixed bevel radius of 0.18. Look at the left one: its edges are not equally bright. In the file, the number does not go straight to the ramp. It passes through a Mix node together with the bevelled direction, so an edge also gets lighter or darker depending on which way it faces. If you want every edge to wear the same, compute 1 minus the dot product with a Math node and plug that into the ramp.
 
 ## From opening a file to seeing the effect
 
@@ -117,7 +123,8 @@ A `.blend` file can contain Python scripts. Keep Blender's automatic script exec
 ## Limits {#limits}
 
 - These are looks, not physical wear models. Nothing wears because something touched it.
-- There are no rendered previews and no written guide for each node graph.
+- The repository has no rendered previews and no written guide for each node graph.
+- The roughness image that varies the bevel in `Edge wear.blend` is not in the repository. Pick any grey image of your own, or unplug it and type a radius.
 - The README does not say which file covers which theme.
 - The files are binary, so a change between versions cannot be read line by line on GitHub.
 

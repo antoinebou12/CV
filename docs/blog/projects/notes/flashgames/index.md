@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/flashgames/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/FlashGames
@@ -24,6 +24,8 @@ Then Flash Player was retired at the end of 2020, and browsers stopped running t
 
 ## Go play
 
+![Three title screens side by side: La Tags with round monsters on blue, Ricochet Kill with a grid of fifteen levels, and Detruit Les Ballons with red balloons and a table of best scores](https://antoineboucher.info/CV/blog/projects/notes/flashgames/images/titles.webp "The title screens of Tag, Ricochet Kill and Ballon, opened with Ruffle in December 2026. The missing accent in the third is part of the original.")
+
 The [collection](https://antoinebou12.github.io/FlashGames/) has three games:
 
 | Game | What you do | Controls |
@@ -32,7 +34,18 @@ The [collection](https://antoinebou12.github.io/FlashGames/) has three games:
 | [Ricochet Kill](https://antoinebou12.github.io/FlashGames/#ricochet_kill) | Bounce shots off walls to reach targets | Mouse |
 | [Ballon](https://antoinebou12.github.io/FlashGames/#ballon) | React in time with the balloons | Arrow keys |
 
-Two of the files still carry their birth certificate: they say they were made with Adobe Flash Professional CS5 in November 2010.
+Two of the files still carry their birth certificate: they say they were made with Adobe Flash Professional CS5 in November 2010. The packages say a little more when you open them:
+
+| | Tag | Ricochet Kill | Ballon |
+| --- | --- | --- | --- |
+| Created | November 16, 2010 | Not written | November 9, 2010 |
+| Last saved | February 12, 2011 | Not written | December 13, 2010 |
+| File size | 238 KB | 4.6 MB | 44 KB |
+| Sounds | 2 | 6 | None |
+| Flash version it asks for | 10 | 21 | 10 |
+| Stage | 550 by 400 pixels, 24 images a second | Same | Same |
+
+The sizes tell a small story. Ricochet Kill weighs a hundred times more than Ballon, and it is not because of the drawings: about 96 percent of it, once unpacked, is sound. Shapes in Flash are stored as lines and curves, which take almost no room. Recorded sound does. The version numbers say something too: Flash 21 dates from 2016, so this copy of Ricochet Kill was exported years after the other two.
 
 ## How an old file runs today
 
@@ -47,7 +60,7 @@ Page -> Ruffle: Creates a player
 Page -> Ruffle: Give it the game's address
 Ruffle -> Game file: Downloads the `.swf`
 Game file --> Ruffle: Drawings, sounds, code
-Ruffle --> You: The game, as in 2010
+Ruffle --> You: The original game
 ```
 
 *Diagram: One web page, a borrowed player and three old files.*

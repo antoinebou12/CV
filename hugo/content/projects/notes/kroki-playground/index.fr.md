@@ -1,7 +1,7 @@
 ---
 title: "kroki-playground : écrire un diagramme et le voir en direct"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "Un éditeur Next.js qui affiche vos diagrammes Kroki pendant la saisie, les partage par la barre d'adresse et offre une petite API de rendu."
 translationKey: repository-note-kroki-playground
 repository_note: "kroki-playground"
@@ -16,6 +16,8 @@ aliases:
 [Kroki](https://kroki.io) est un service web qui dessine des diagrammes à partir de texte dans plusieurs notations. Pour en essayer une, il faut placer la source dans une URL sous une forme compressée, ce que personne ne fait à la main.
 
 Ce bac à sable est l'interface qui manque : on choisit un type, on tape en haut, on regarde en bas. L'image suit la saisie, et la barre d'adresse garde une copie du travail que l'on peut envoyer à quelqu'un.
+
+![La page de l'éditeur : un menu de types réglé sur PlantUML, une zone de texte avec un court échange de connexion, et le diagramme de séquence dessiné dessous](images/editor.webp "La page en ligne avec un court texte PlantUML. La barre d'adresse contient le même texte, compressé.")
 
 {{< usecases >}}
 
@@ -52,7 +54,20 @@ Page de l'éditeur -> Page de l'éditeur: La décompresse dans l'éditeur
 
 ## Des réponses qui arrivent dans le désordre
 
-Chaque touche lance une demande, et une vieille demande lente peut finir après une plus récente. Sans précaution, l'image reviendrait à une version antérieure. Cet effet s'en protège.
+Chaque touche lance une demande, et une vieille demande lente peut finir après une plus récente. Sans précaution, l'image reviendrait à une version antérieure.
+
+{{< sequence title="Deux touches, et une première réponse lente" >}}
+actors: Vous | Page de l'éditeur | Kroki
+Vous -> Page de l'éditeur: Tapez `a`
+Page de l'éditeur -> Kroki: Demande 1
+Vous -> Page de l'éditeur: Tapez `b`
+Page de l'éditeur -> Page de l'éditeur: Marque la demande 1 comme annulée
+Page de l'éditeur -> Kroki: Demande 2
+Kroki --> Page de l'éditeur: Réponse 2, affichée
+Kroki --> Page de l'éditeur: Réponse 1, en retard, jetée
+{{< /sequence >}}
+
+C'est cet effet qui pose la marque.
 
 {{< walk lang="typescript" file="components/DiagramGenerator.tsx" url="https://github.com/antoinebou12/kroki-playground/blob/8def712a64de0f9badb65f2e1a3bb855aeb25523/components/DiagramGenerator.tsx#L91-L124" >}}
 let cancelled = false;
@@ -97,7 +112,9 @@ void (async () => {
 24-33 | Un échec affiche un message et efface l'ancienne image, sauf si une demande plus récente est en cours.
 {{< /walk >}}
 
-React exécute le nettoyage juste après cet extrait : il met le drapeau à `true` dès que le texte ou le type change.
+React exécute le nettoyage juste après cet extrait : il met le drapeau à `true` dès que le texte ou le type change. La vieille demande atteint quand même Kroki, seule sa réponse est ignorée. Une vraie annulation, ou une courte pause avant de demander, épargnerait aussi le serveur.
+
+Pour voir ce que `encodeDiagramPayload` fait d'un texte, essayez le [fabricant de liens de la page uml-skill]({{< ref "/projects/notes/uml-skill/index.md" >}}#link). Il suit les deux mêmes étapes.
 
 ## Vérifier ce qu'envoie un programme
 

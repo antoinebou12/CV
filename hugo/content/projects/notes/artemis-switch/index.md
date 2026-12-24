@@ -1,7 +1,7 @@
 ---
 title: "Artemis-Switch: play your PC games on a Nintendo Switch"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 description: "A game streaming client for Nintendo Switch: your PC runs the game, the console shows it and sends your inputs back, with upscaling and telemetry."
 translationKey: repository-note-artemis-switch
 repository_note: "Artemis-Switch"
@@ -70,7 +70,15 @@ Artemis -> Screen: Scales, sharpens and shows it
 
 The console has no spare power, so work is split across chips. The video decoder turns H.264, H.265 or AV1 (when the host and console allow it) into images. The graphics chip then reshapes and filters them. The processor mostly moves data and runs the interface.
 
-Because a stream is live, a late frame is worth less than a fresh one. That choice shows up in the frame queue.
+## Why a frame has to wait at all
+
+The PC sends pictures at an even beat. Wi-Fi delivers them unevenly, sometimes two at once, sometimes none for a while. The screen asks for one every 16.7 milliseconds, whatever happened on the way. If nothing is ready, you see the old picture again. If two are ready, one is wasted.
+
+The cure is to hold each picture for a short, planned time, so a late one still arrives before its turn. The cost is that everything you see is older. Try it: raise the planned wait until the orange marks disappear, and watch the age of the picture.
+
+{{< try "pacing" >}}
+
+By default, Artemis shows frames in order and tries to keep a small reserve, up to two frames. The low-latency option makes the other choice. Because a stream is live, it treats a late frame as worth less than a fresh one.
 
 {{< diagram "pacing" "With low-latency pacing on, the screen keeps the previous picture until the oldest waiting frame is due, then jumps to the newest." >}}
 

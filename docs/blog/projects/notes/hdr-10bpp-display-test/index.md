@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/hdr-10bpp-display-test/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-23
+- Updated: 2026-12-24
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/HDR-10bpp-Display-Test
@@ -24,6 +24,8 @@ Buying an HDR monitor does not mean your computer sends it those levels. The app
 
 The repository ships two gradients, 1280 pixels wide: one file with 8 bits per channel and one with 16 bits holding values from 0 to 1022. On the first, a level stays for about five pixels. On the second, it changes almost at every pixel.
 
+The steps are easiest to catch in dark areas, where a film fades to black. Move the slider to look closer at the dark end, then bring it back to 1.
+
 ## Squeezing three colours into one number
 
 At 10 bits, red, green and blue need 30 bits together. Cairo, the drawing library, has a pixel format for that called `RGB30`: one 32-bit number per pixel, with 2 bits unused.
@@ -33,6 +35,17 @@ At 10 bits, red, green and blue need 30 bits together. Cairo, the drawing librar
 | Content | unused | red | green | blue |
 
 Think of three three-digit numbers written side by side as one nine-digit number. To put red on the left you move it up 20 places, green moves 10, and blue stays put.
+
+Take a middle gray, level 512 in all three colours:
+
+| Colour | Shifted by | Adds |
+| --- | --- | --- |
+| Red, 512 | 20 places | 536,870,912 |
+| Green, 512 | 10 places | 524,288 |
+| Blue, 512 | 0 | 512 |
+| The pixel | | 537,395,712 |
+
+In 8 bits, that gray is level 128, and so are its three neighbours 513, 514 and 515 once their last two bits are dropped. Those lost neighbours are what this test looks for.
 
 [Viewer.py](https://github.com/antoinebou12/HDR-10bpp-Display-Test/blob/9c72e072cdcae0c7d922f502049b6a155fa2daed/Viewer.py#L85-L102)
 

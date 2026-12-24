@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/wearsurfacesdatasets/index.md
 - Publié: 2026-11-05
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/ETSim/WearSurfacesDatasets
@@ -43,6 +43,20 @@ Ainsi, `Cartboard/Raw/Normal/S60/200g/800mm` désigne du carton, grain 60, une m
 | MDF | un trajet circulaire et un trajet droit |
 | PLA (imprimé en 3D) | plusieurs grains, mouvement linéaire ou non |
 | Papier abrasif neuf | références du grain 40 à 240 |
+
+En voici une : du carton frotté sur du grain 60 sous une masse de 200 g.
+
+![Quatre cartes de relief colorées du même carton : des fibres désordonnées au départ, puis un sillon horizontal, puis une bande de crêtes](https://antoineboucher.info/CV/blog/projects/notes/wearsurfacesdatasets/images/cardboard-scans.webp "Cartes de normales après 0, 400, 1200 et 2400 mm de glissement, de gauche à droite puis de haut en bas. Tirées des diapositives d'exemple du dépôt.")
+
+À 0 mm, on ne voit que les fibres du papier. À 400 mm, quelques grains ont creusé un mince sillon. À 1200 mm, c'est une bande, et à 2400 mm des lignes plus pâles sont apparues en dessous. Regardez aussi la courte marque en diagonale en bas à droite : elle apparaît à 400 mm et reste ensuite à sa place. Ce sont des marques comme celle-là qui permettent de superposer les numérisations.
+
+Une bonne comparaison ne change qu'une chose à la fois. Ces groupes de séquences le permettent :
+
+| Question | Séquences à comparer | Distances en commun |
+| --- | --- | --- |
+| Que change la charge ? | Carton, 10, 20, 50, 100 et 200 g | 0, 200, 400, 800, 1200, 2000 et 2400 mm |
+| Que change le grain ? | PLA, linéaire, grains 60, 120 et 240 | 0, 200, 400, 600 et 800 mm |
+| Que se passe-t-il sur une longue distance ? | Mousse seule, grain 40, 200 g | 0, puis des paliers jusqu'à 8000 mm |
 
 Les mêmes enregistrements sont aussi empaquetés en archives WebDataset, de `shard-0000.tar` à `shard-0839.tar`, pratiques pour du code d'entraînement qui lit les fichiers en flux.
 
@@ -172,7 +186,7 @@ Python, pandas et pyarrow gèrent les tables, OpenCV le traitement d'image. Parq
 
 - Le README et `metadata.json` nomment Alu et Resin, mais aucune donnée ni séquence de ce type n'est dans le dépôt.
 - L'arborescence de PNG qui sert à construire le jeu de données n'est pas incluse.
-- Les séquences ont des longueurs très différentes. Certaines n'ont que deux paliers, et un palier de mousse s'appelle `4000000mm`, ce qui ne colle pas avec le reste du jeu (8000 mm au plus).
+- Les séquences ont des longueurs très différentes. Certaines n'ont que deux paliers, et deux paliers ont un nom douteux : `4000000mm` pour la mousse et `200000mm` pour le PLA. Le reste du jeu s'arrête à 8000 mm : laissez ces deux-là de côté tant qu'ils ne sont pas vérifiés.
 - `docs/README.md` et `metadata.json` donnent des réglages de capture différents : lisez-les comme des descriptions, pas comme un étalonnage.
 - Aucun test automatisé.
 

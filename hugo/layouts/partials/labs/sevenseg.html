@@ -1,0 +1,15 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="sevenseg" hidden>
+  <p class="demo-ask">{{ if $fr }}Quel octet dessine un 5 ?{{ else }}Which byte draws a 5?{{ end }}</p>
+  <div class="seg-top">
+    <div class="demo-plot" data-plot></div>
+    <div>
+      <p class="seg-label" id="seg-digits">{{ if $fr }}Choisissez un chiffre{{ else }}Pick a digit{{ end }}</p>
+      <div class="demo-choice" role="group" aria-labelledby="seg-digits" data-digits>{{ range seq 0 9 }}<button type="button" data-digit="{{ . }}">{{ . }}</button>{{ end }}</div>
+    </div>
+  </div>
+  <p class="seg-label" id="seg-bits">{{ if $fr }}Ou changez les bits un à un{{ else }}Or change the bits one by one{{ end }}</p>
+  <div class="seg-bits" role="group" aria-labelledby="seg-bits" data-bits></div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}L’ordre des bits et les chiffres sont ceux de la table de la bibliothèque Adafruit que le micrologiciel utilise. Vous pouvez aussi toucher un segment.{{ else }}The bit order and the digits come from the table in the Adafruit library the firmware uses. You can also press a segment.{{ end }}</p>
+</div>
