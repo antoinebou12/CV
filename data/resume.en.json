@@ -11,14 +11,14 @@
     "markdownCv": "https://antoineboucher.info/CV/resume.md",
     "markdownCvFr": "https://antoineboucher.info/CV/resume-fr.md",
     "jsonCvFr": "https://antoineboucher.info/CV/resume-fr.json",
-    "lastModified": "2026-12-23T12:00:00-05:00"
+    "lastModified": "2026-12-24T12:00:00-05:00"
   },
   "basics": {
     "name": "Antoine Boucher",
-    "label": "Software Engineer, Full stack, DevOps and graphics",
+    "label": "Software Engineer, Simulation and graphics, full stack and DevOps",
     "email": "antoine@antoineboucher.info",
     "url": "https://antoineboucher.info/CV/index-en.html",
-    "summary": "Software engineer working across full-stack development, DevOps and graphics. I have split a monolith into five tested services on Kubernetes, built sign-up and login APIs for an app with 10,000+ users, and moved applications to containers on AWS. My open-source .NET packages have 300,000+ downloads, and my master's research put real-time surface wear into physics simulations.",
+    "summary": "Software engineer working across simulation, graphics, full-stack development and DevOps. My master's research put real-time surface wear into physics simulations, and five of my pull requests are merged into IPC Toolkit, a C++ contact simulation library. At work I have split a monolith into five tested services on Kubernetes, built sign-up and login APIs for an app with 10,000+ users, and moved applications to containers on AWS. My open-source .NET packages have 300,000+ downloads.",
     "location": {
       "city": "Montréal",
       "region": "QC",
@@ -238,9 +238,9 @@
       "location": "Montréal, QC",
       "startDate": "2017-05",
       "endDate": "2018-08",
-      "summary": "Automated camera testing and a 12,000-image outdoor vision dataset.",
+      "summary": "A 12,000-image outdoor dataset for computer vision, and camera tests that run by themselves.",
       "highlights": [
-        "Built Python, C++ and OpenCV tools for camera and image-processor validation, including HDR test images and RAW colour analysis.",
+        "Built a 12,000-image outdoor vision dataset, and Python, C++ and OpenCV tools to validate cameras and image processors with HDR test images and RAW colour analysis.",
         "Automated lab machines with Ansible and Flask services for remote capture, replacing manual test loops."
       ],
       "keywords": [
@@ -280,6 +280,18 @@
     }
   ],
   "skills": [
+    {
+      "name": "Graphics and simulation",
+      "keywords": [
+        "C++",
+        "OpenGL",
+        "GLSL",
+        "Blender",
+        "CUDA",
+        "OpenCV",
+        "Rust"
+      ]
+    },
     {
       "name": "Full stack",
       "keywords": [
@@ -340,21 +352,17 @@
         "OWASP",
         "Sentry"
       ]
-    },
-    {
-      "name": "Graphics",
-      "keywords": [
-        "C++",
-        "OpenGL",
-        "GLSL",
-        "Blender",
-        "CUDA",
-        "OpenCV",
-        "Rust"
-      ]
     }
   ],
   "projects": [
+    {
+      "name": "IPC Toolkit",
+      "description": "A C++ library for simulating contact, used in graphics research. I added friction that depends on sliding direction.",
+      "url": "https://github.com/ipc-sim/ipc-toolkit",
+      "highlights": [
+        "5 pull requests merged"
+      ]
+    },
     {
       "name": "uml-mcp",
       "description": "A server that lets AI assistants draw real diagrams, in dozens of types, from Cursor, ChatGPT or any MCP client.",
@@ -377,14 +385,6 @@
       "url": "https://github.com/antoinebou12/Artemis-Switch",
       "highlights": [
         "46 stars, one fix merged upstream"
-      ]
-    },
-    {
-      "name": "IPC Toolkit",
-      "description": "A C++ library for simulating contact, used in graphics research. I added friction that depends on sliding direction.",
-      "url": "https://github.com/ipc-sim/ipc-toolkit",
-      "highlights": [
-        "5 pull requests merged"
       ]
     },
     {

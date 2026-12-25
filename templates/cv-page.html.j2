@@ -89,7 +89,7 @@ if(matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 560px)')
     <canvas id="wear" aria-hidden="true"></canvas>
     <div>
       <h1 id="name">{{ d.basics.name }}</h1>
-      <p class="hero-role">{{ t(d.basics.role) }}<span>{{ t(d.basics.focus) }}. {{ t(d.basics.place) }}</span></p>
+      <p class="hero-role">{{ t(d.basics.role) }}<span>{{ t(d.basics.focus) }}. <span class="hero-place">{{ t(d.basics.place) }}</span></span></p>
       <p class="hero-pitch">{{ t(d.basics.pitch) }}</p>
       <div class="actions">
         <a class="btn" href="cv-{{ lang }}/resume.pdf" download="Antoine-Boucher-CV-{{ lang }}.pdf">{{ t(u.download) }}</a>

@@ -52,6 +52,7 @@ html.dark .on-canvas { --rule: #334559; --soft: #182839; }
 h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: .92; }
 .hero-role { margin-top: 1.5rem; font-size: clamp(1.15rem, 1.8vw, 1.375rem); font-weight: 700; }
 .hero-role span { display: block; font-weight: 400; color: var(--muted); }
+.hero-role .hero-place { display: inline-block; }
 .hero-pitch { margin-top: 1rem; max-width: 60ch; }
 .portrait { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s var(--motion-ease-out); }
 .portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: 50% 30%; border-radius: 6px; }
