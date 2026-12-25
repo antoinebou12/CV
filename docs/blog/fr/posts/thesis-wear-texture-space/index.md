@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/thesis-wear-texture-space/index.md
 - Publié: 2026-08-14
-- Mis à jour: 2026-12-23
+- Mis à jour: 2026-12-24
 - Tags: Mémoire, ÉTS, Infographie, Frottement, GelSight
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -32,9 +32,15 @@ Ma méthode travaille à l'échelle du contact. Les points de contact voisins so
 
 Dans cette région, le GPU reconstruit la vitesse de glissement et la force de friction de chaque petite cellule. Ensemble, elles donnent l'énergie perdue en frottement, une bonne raison physique pour qu'une surface s'use. Le résultat s'ajoute à des cartes qui persistent d'une image à l'autre : distance glissée, direction principale, usure accumulée. Le matériau affiché évolue avec elles, sans qu'on touche au maillage 3D.
 
+*Schéma : Les valeurs d'un contact ont disparu au pas suivant. L'énergie perdue en frottement reste dans les cartes, et le pas suivant s'y ajoute.*
+
 ![Un anneau laisse une traînée pâle de cercles superposés sur un sol sombre, entouré de lignes colorées](https://antoineboucher.info/CV/blog/posts/thesis-wear-texture-space/images/ring-contact-path.webp "La trace laissée par un anneau dans le simulateur, avec les lignes de débogage activées.")
 
 Le simulateur est une application de bureau construite avec Qt 6 et OpenGL.
+
+Vous pouvez essayer ici une parente beaucoup plus simple de l'idée. Elle vient d'[une expérience web publique](https://antoineboucher.info/CV/blog/fr/projects/notes/weartrailsexperiments/) que j'ai faite, et non du mémoire : un bloc carré, un sol plat et un contact plein partout. L'usure augmente avec la pression, la friction et la distance. Elle augmente aussi plus vite quand le bloc garde la même direction, un choix visuel de cette expérience et non une loi.
+
+Les deux traces couvrent la même distance, et l'une est beaucoup plus creuse. Réduisez maintenant de moitié le côté du bloc. Le trajet n'a pas changé, mais la marque, oui.
 
 ## Fabriquer de vraies rayures pour comparer
 

@@ -20,6 +20,14 @@ I already liked olives, which helps, because the job is talking about them: how 
 
 After two days the total was $300. It will not finance a career change, but it was a good break from talking to computers.
 
+## Never straight from the tree
+
+People who meet an olive tree on a trip sometimes try one, and only one. A raw olive is bitter, whether it is green or ripe. Every olive you have enjoyed was [cured first](https://ucanr.edu/sites/mfp_of_cs/files/312251.pdf), in water, in salt or in lye, a strong base.
+
+*Diagram: Three common roads from the tree to the table. This is the general picture, not the recipe of the olives I sold.*
+
+The middle road is the surprising one. The smooth black olives from the grocery store are picked green. They darken because air reaches them during the lye bath.
+
 ## The neighbours
 
 Four names come up in the rest of this page. For readers outside Québec, here is who they are.

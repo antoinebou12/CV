@@ -38,6 +38,8 @@ Deux tiges de longueur 1, reliées par un coude, avec l'épaule à `(0, 0)`, suf
 
 La boucle s'arrête aussi après un nombre de tours fixé. Si la cible est hors de portée, le solveur tend la chaîne en ligne droite vers elle, le plus près possible.
 
+Ces bras exécutent le vrai code Rust, converti en JavaScript. Éloignez la balle, puis changez la façon de chercher.
+
 Le module `physics` suit la même idée avec des particules, des corps rigides et des corps mous, tous traités par un seul solveur à base de positions appelé XPBD.
 
 *À base de positions* veut dire que le solveur laisse d'abord les choses bouger, puis répare le résultat. Supposons que deux particules soient reliées par une tige de longueur 1 et que, une fois la gravité passée, elles se trouvent à 1,2 l'une de l'autre. L'erreur est de 0,2 : le solveur les rapproche donc de 0,2 au total. La plus légère bouge davantage. Si elle pèse 1 et l'autre 3, elle parcourt 0,15 et sa partenaire 0,05. On recommence pour chaque tige, chaque contact et chaque articulation, plusieurs fois par image, et un tas de points libres se met à se comporter comme un objet.

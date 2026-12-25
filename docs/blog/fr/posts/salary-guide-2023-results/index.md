@@ -34,7 +34,17 @@ Sur 19 387 lignes, 677 étaient chiffrées selon les revenus de l'entreprise, e
 
 Deux autres problèmes sont sortis pendant le nettoyage. Les emplois de soutien industriel, comme préparateur de commandes, manœuvre ou chauffeur, sont exprimés à l'heure : un salaire annuel de 75 (milliers) se trouvait dans la même colonne qu'un taux de 22 (dollars). Et 3 607 lignes répétaient un emploi déjà inscrit pour la même région.
 
-J'ai gardé l'en-tête de colonne avec chaque ligne, mis les emplois horaires à part et retiré les doublons, avec trois fourchettes cassées. Il reste 14 305 lignes dans 57 régions. Chaque chiffre ci-dessous est une médiane de milieux de fourchette : une fourchette de 75 à 90 compte pour 82,5.
+Je suis reparti des 19 387 lignes, chacune avec son en-tête de colonne, et j'ai retiré ce qui ne se comparait pas :
+
+| Ce que j'ai retiré | Lignes | Il en reste |
+| --- | --- | --- |
+| Tableaux selon les revenus de l'entreprise | 677 | 18 710 |
+| Tableaux selon les années d'expérience | 760 | 17 950 |
+| Lignes qui n'entrent dans aucun tableau connu | 35 | 17 915 |
+| Emplois répétés pour la même région | 3 607 | 14 308 |
+| Fourchettes cassées | 3 | 14 305 |
+
+Des 14 305 lignes restantes, 1 242 sont à l'heure et restent à part des salaires annuels, qui couvrent 57 régions. Chaque chiffre ci-dessous est une médiane de milieux de fourchette : une fourchette de 75 à 90 compte pour 82,5.
 
 Une médiane est la valeur du milieu une fois que tout est trié. Prenons cinq salaires de 60, 70, 80, 90 et 713. Leur moyenne est de 203, un chiffre que personne ne gagne dans le groupe. Leur médiane est de 80. Avec une médiane, un point décimal mal placé ne peut plus tirer toute une province vers le haut.
 
@@ -74,7 +84,7 @@ Pourquoi trois fois ? J'ai compté. Le fichier 2023 enregistré contient 18 59
 | Surintendant, Montréal, senior | 80,0 à 180,0 | 2,25 |
 | Direction financière, Estrie, première colonne | 140,0 à 263,8 | 1,88 |
 
-Une limite de trois laisse beaucoup de place au-dessus des fourchettes honnêtes et signale une seule ligne sur 55 776. Deux autres tests, aussi courts que celui-là, trouvent deux autres anomalies : une fourchette qui commence à 0,0 et une autre à l'envers, de 37,5 à 37,2.
+Une limite de trois laisse beaucoup de place au-dessus des fourchettes honnêtes et signale une seule fourchette sur 55 776. Deux autres tests, aussi courts que celui-là, trouvent deux autres anomalies : une fourchette qui commence à 0,0 et une autre à l'envers, de 37,5 à 37,2.
 
 J'ai laissé le guide 2024 de côté pour l'instant. Ses fourchettes de niveau débutant ne sont pas fiables dans les données enregistrées, et il est en français alors que l'édition 2023 est en anglais. Il faudra donc apparier les titres d'emploi avant de pouvoir dire comment la paie a bougé en un an.
 

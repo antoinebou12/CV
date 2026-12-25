@@ -18,9 +18,25 @@ Give an engineer an idea for a product and we start building it. In the spring o
 
 QcES is short for *Programme québécois d'entrepreneuriat scientifique*. It is run by [V1 Studio](https://www.concordia.ca/research/d3/v1-studio.html), at Concordia, for people who come from a lab rather than a business school.
 
-It starts with the Business Model Canvas, one page divided into nine boxes: customers, what you promise them, how you reach them, what it costs, and so on. It looks like a form, so the temptation is to fill it in once and be done. The program treats it as a list of guesses. You write down what you believe, starting with the customer and the promise, then go and find out which boxes are wrong.
+It starts with the [Business Model Canvas](https://www.strategyzer.com/library/what-is-a-business-model), one page divided into nine boxes. It looks like a form, so the temptation is to fill it in once and be done. The program treats it as a list of guesses. You write down what you believe, starting with the customer and the promise, then go and find out which boxes are wrong.
 
-The customer box is the easiest one to get wrong. "Doctors" or "parents" sounds like an answer until you have to pick one to write to. A useful group is one you can find, contact and sit down with. It also helps to notice that the person who pays is often not the person who uses the thing.
+Here is what a first page could look like for an idea I made up, an app that tells you when a washing machine is free in your building. Every line is a guess:
+
+| Box | A first guess |
+| --- | --- |
+| Customers | Tenants who share a laundry room |
+| Promise | No more trips downstairs for nothing |
+| How they find you | A poster next to the machines |
+| Relationship | A page that works without calling anybody |
+| Money coming in | A monthly fee for each building |
+| What you need | Sensors and a small server |
+| What you have to do | Install the sensors and keep the page running |
+| Partners | Building managers |
+| Costs | Sensors, hosting, a visit when one breaks |
+
+Two of these lines already argue with each other. The tenants use the app, and the building pays for it. The person who pays is often not the person who uses the thing, and that is easier to notice on one page than in your head.
+
+The customer box is the easiest one to get wrong. "Doctors" or "parents" sounds like an answer until you have to pick one to write to. A useful group is one you can find, contact and sit down with.
 
 ## The interview is not a sales call
 
@@ -28,7 +44,7 @@ This was the heart of the program for me, and it goes against instinct. In a dis
 
 The line that stuck with me was: connect, don't convince. The moment you start defending your idea, people become polite, and polite answers are useless. The best sign is somebody who has already patched together a workaround of their own, because that person knows the problem is real.
 
-Here is an example I made up to show the difference. Say the idea is an app that tells you when a washing machine is free in your building.
+The washing machines show the difference:
 
 | A question that sells | A question that learns |
 | --- | --- |

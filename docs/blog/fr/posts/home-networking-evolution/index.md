@@ -55,6 +55,10 @@ Ce dossier partagé est la décision qui a duré. Un lecteur multimédia et un g
 
 Autour de la bibliothèque multimédia, je faisais tourner de petits outils : Netdata pour savoir si le disque était encore plein, FreshRSS pour les flux, BookStack pour les notes sur le lab, Gitea pour les essais pas encore prêts pour GitHub, Firefly III pour mon budget. Ma liste de choses à essayer a atteint 86 images Docker, et beaucoup n’ont jamais quitté la liste. Démarrer un conteneur une fois, c’est facile. Le garder en marche est un autre travail.
 
+La différence se voit sur un petit modèle d’un serveur comme le mien. Commencez au mois zéro, puis laissez passer le temps. Ajoutez ensuite les machines virtuelles.
+
+La mémoire se règle le premier jour. Ce qui manque plus tard, c’est ce qui continue de s’accumuler. Un vrai serveur est moins ordonné : Docker [ne limite pas la mémoire d’un conteneur](https://docs.docker.com/engine/containers/resource_constraints/) si on ne le demande pas, et un seul service gourmand peut prendre ce dont les autres avaient besoin.
+
 Compose n’était pas toujours le bon format. Quand je voulais une vraie isolation plutôt que des fichiers partagés, je créais un conteneur séparé sur Proxmox, souvent avec les [scripts de la communauté](https://github.com/community-scripts/ProxmoxVE). Les deux approches ont fini par cohabiter sur le même serveur.
 
 ## Y accéder de l’extérieur
@@ -66,6 +70,10 @@ Un tunnel VPN est un lien chiffré entre deux machines. Quelqu’un qui surveill
 *Schéma : Le principe seulement. Les visiteurs rencontrent le serveur loué, et l’administration reste de l’autre côté du VPN.*
 
 D’autres choses, je les ai apprises en les faisant mal. J’ai exposé des pages d’administration avant de comprendre que leur place est derrière le VPN. J’ai aussi roulé un temps sur un seul disque, sans sauvegarde, jusqu’à ce qu’une mise à jour ratée me coûte une fin de semaine à tout remonter à partir de zéro.
+
+Voici la première de ces erreurs, avec l’installation qui l’évite. Essayez d’ouvrir la page d’administration comme un inconnu, puis décochez la dernière case.
+
+La page la plus sûre est celle qui n’a aucune adresse publique. Un mot de passe compte toujours, mais personne ne peut l’essayer.
 
 Le serveur de façade est devenu un projet en soi, que je raconte dans [l’histoire de mon proxy inverse](https://antoineboucher.info/CV/blog/fr/posts/reverse-proxy-infrastructure/).
 

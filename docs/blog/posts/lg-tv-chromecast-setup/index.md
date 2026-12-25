@@ -30,7 +30,7 @@ AirPlay and casting still work. Ads and tracking are blocked in the background, 
 
 Then came the evening when the TV started on LG's home page. The launcher was gone, and so were the app rows, as if I had never installed anything. Restarting it changed nothing.
 
-The cause is a trap that other people with a rooted LG TV could fall into. Homebrew, the software made by hobbyists for these TVs, is installed in a folder called `/media/developer`. That folder belongs to LG's Developer Mode app, which is meant for people testing their own apps, and Developer Mode runs on a timer. When the session expires, webOS does more than turn the developer features off. It deletes the whole folder.
+The cause is a trap that other people with a rooted LG TV could fall into. Homebrew, the software made by hobbyists for these TVs, is installed in a folder called `/media/developer`. That folder belongs to LG's Developer Mode app, which is meant for people testing their own apps, and Developer Mode runs on a timer of [1,000 hours](https://www.webosbrew.org/devmode), a little under six weeks. When the session expires, webOS does more than turn the developer features off. It deletes the whole folder.
 
 My launcher was in there. So was the [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel), the program that restores root each time the TV starts.
 
@@ -77,7 +77,7 @@ Don't change anything on it yet.
 
 ### The LG TV, step by step
 
-A few things have to be done on the TV, because they are not Claude's to do. LG's own [Developer Mode guide](https://www.webosbrew.org/devmode) has the screenshots; the short version is:
+A few things have to be done on the TV, because they are not Claude's to do. The community's [Developer Mode guide](https://www.webosbrew.org/devmode) covers them in detail; the short version is:
 
 1. Open the **LG Content Store**, search for **Developer Mode**, and install the **Developer Mode** app.
 2. Launch it, sign in with a free LG developer account, turn **Dev Mode Status** on, and let the TV restart.
@@ -120,6 +120,8 @@ The first connection pops an **Allow USB debugging?** box on the TV; I accepted 
 ## What I would tell someone with a rooted LG
 
 **Do not put the Developer Mode app back.** Its timer is what erased my setup, and root no longer needs it. The pwnLG instructions do use the app while rooting, then have you remove it before the first reboot. Do not skip that step.
+
+*Diagram: The app is needed at the start and harmful at the end. The reboot in the middle is where the order counts.*
 
 **Installed does not mean permanent.** Anything in `/media/developer` lasts only as long as whatever is in charge of that folder allows.
 

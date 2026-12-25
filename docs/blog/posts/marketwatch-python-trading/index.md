@@ -69,7 +69,9 @@ The same two numbers mean something else here, because the clock changed:
 | The 80 average covers | About four months | 80 minutes |
 | Memory | Five years of prices | None, each run starts empty |
 
-The last line is the serious one. A run lasts 160 readings, about two hours and forty minutes, and cannot decide anything before the 80th. Meanwhile the scheduler asks for a new run every five minutes. If GitHub started them all, some thirty copies of the bot would be watching the same nine stocks at once, each with its own memory, and each free to place the same order. A lock, or one saved file of prices, would prevent that.
+The last line is the serious one. A run lasts 160 readings, about two hours and forty minutes, and cannot decide anything before the 80th. Meanwhile the scheduler asks for a new run every five minutes. If GitHub started them all, some thirty copies of the bot would be watching the same nine stocks at once, each with its own memory, and each free to place the same order.
+
+A lock, so that only one copy runs at a time, is the obvious repair, and it is only half of one. Each new copy would still spend its first 80 minutes collecting prices, so about half of the crossings would pass unseen. The prices also have to be kept in a file that the next copy opens.
 
 The version still in the repository is a sketch. It switched to another price source and forgets to import it, so it would stop at the first quote. The idea still holds: a free scheduler, a free game and a hundred lines are enough to watch a strategy fail in real time.
 
