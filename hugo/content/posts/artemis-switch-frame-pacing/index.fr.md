@@ -88,6 +88,10 @@ Voici les deux ordres côte à côte, avec des nombres ronds inventés : une im
 
 Avec le premier ordre, l'écran est toujours à 20 ms de montrer quelque chose.
 
+Raccourcissez l'attente sous 17 ms et les deux ordres donnent le même résultat. C'est ainsi que l'erreur pouvait passer inaperçue.
+
+{{< try "freeze" >}}
+
 Si trop d'images s'accumulent, l'échéance est ignorée pour qu'un rendu bloqué puisse se rattraper. Un test rejoue maintenant cette séquence exacte à 60 et à 30 images par seconde, avec une horloge simulée. J'aurais dû l'écrire avant la fonction, puisqu'il ne demande ni console ni réseau. Ce qui me manque encore, c'est une mesure de latence avant et après, prise sur une vraie Switch.
 
 ## La même diffusion sur un écran de 400x240

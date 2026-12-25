@@ -50,7 +50,7 @@ model = LinearRegression().fit(X, y)
 
 ![Nuage de points des valeurs de la boîte 001-1 avec une droite de régression rouge et une projection verte en pointillés jusqu'en 2030](https://antoineboucher.info/CV/blog/posts/economics-lego-data-science/images/set-001-1-regression.png "La tendance de la boîte 001-1. L'axe indique USD, les valeurs sont en dollars canadiens.")
 
-La droite gagne environ 6,60 $ CA par an et atteint à peu près 379 $ CA à la fin de 2030. Elle explique 60 % de la variation. Elle affirme aussi que la boîte valait moins 55 $ CA l'année de sa sortie, ce qui rappelle bien ce qu'une ligne droite connaît aux jouets.
+La droite gagne environ 6,60 $ CA par an et atteint à peu près 379 $ CA à la fin de 2030. Elle explique 60 % de la variation. Elle affirme aussi que la boîte valait moins 56 $ CA l'année de sa sortie, ce qui rappelle bien ce qu'une ligne droite connaît aux jouets.
 
 Un mot sur ces 60 %. Imaginez qu'on devine le même prix moyen pour toutes les dates et qu'on additionne les carrés des erreurs. Se servir de la droite enlève 60 % de ce total. Ce nombre dit à quelle distance la droite passe des points qu'on lui a donnés. Il ne dit pas si ces points sont justes, et rien non plus sur les années après le dernier.
 
@@ -73,13 +73,17 @@ La seconde est l'espacement. De 1974 à 2006, il y a exactement une valeur par a
 
 En juin 2016, la valeur du calendrier était environ quatre fois plus élevée que l'autre, à moins d'un mois d'écart. La différence diminue ensuite. Deux autres jours ordinaires, à la fin de 2023, répètent simplement les 597 $ CA que le site m'affichait en février. Même cette colonne mérite donc un deuxième regard. Le fichier ne dit pas dans quel état était chaque boîte, alors je ne peux pas dire quelle colonne est la plus proche de la vérité. Je peux dire qu'une seule droite à travers les deux fait la moyenne de deux choses différentes.
 
+Voici les 79 points derrière mon graphique, triés selon leur origine probable. Décochez un groupe et regardez 2030 bouger.
+
+Le calcul est juste chaque fois. Les 79 points promettent 379 $ CA pour 2030. Les sept jours ordinaires, seuls, promettent 500 $ CA, et l'ajout des trois lignes qui répètent 597 $ CA double presque ce montant, à 989 $ CA. Aucun de ces nombres ne prédit autre chose que les lignes que j'ai choisies.
+
 Ce mélange a tendu un autre piège, plus loin dans le carnet. Le fichier donne d'abord les jours ordinaires, puis le calendrier : ses lignes ne sont donc pas en ordre de date. Une droite de régression s'en moque, parce qu'elle regarde chaque point séparément. Une simulation des prix futurs, non : la mienne mesurait le pas d'une ligne à la suivante, et l'un de ces pas revenait de 597,24 $ CA en 2023 à 8,31 $ CA en 1974. La [page du projet](https://antoineboucher.info/CV/blog/fr/projects/notes/legostracker/) montre ce que ça donnait sur le graphique.
 
 La valeur actuelle est tout aussi fragile. Mon fichier de février dit 597 $ CA. Sur la page que j'ai capturée pour l'article, la même boîte scellée vaut 265 $ CA. La boîte n'avait pas changé. L'estimation, oui.
 
 ## Si je recommençais
 
-Je garderais seulement les lignes aux dates irrégulières, celles qui ressemblent à des ventes, quitte à avoir une dizaine de points plutôt que quatre-vingts. J'enregistrerais la devise à côté de chaque montant, et je relirais la même page chaque mois, puisque le mouvement de l'estimation en dit plus sur la méthode qu'une lecture isolée. Et je laisserais la boîte 001-1 en dehors de mes plans de retraite.
+Je garderais seulement les lignes aux dates irrégulières, celles qui ressemblent à des ventes, quitte à avoir une dizaine de points plutôt que quatre-vingts. C'est trop peu pour tracer une droite jusqu'en 2030 : sur les sept jours ordinaires, elle dit aussi que la boîte valait moins 1 442 $ CA en 1965. J'enregistrerais la devise à côté de chaque montant, et je relirais la même page chaque mois, puisque le mouvement de l'estimation en dit plus sur la méthode qu'une lecture isolée. Et je laisserais la boîte 001-1 en dehors de mes plans de retraite.
 
 *Schéma : Deux questions à poser à chaque ligne avant qu'elle n'atteigne le modèle.*
 

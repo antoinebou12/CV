@@ -45,6 +45,20 @@ Each save is stored as a small bundle of two files: `Save Game Data`, which hold
 4. **Download and check them.** Each saved file was checked against a fingerprint (a SHA-256 hash) taken as it downloaded, to catch any damage.
 5. **Make them easy to use.** Each save went into a Desktop folder named after its slot, title, progress and date, and every file was marked read-only. A zip holds the same saves for use in other tools.
 
+The first and fourth steps hide a small relay. The script that wants the file never talks to the cloud itself:
+
+{{< sequence title="One file, from the cloud to my PC" >}}
+actors: Script | Helper | Xbox app | Xbox cloud
+Script -> Helper: GET this file
+Helper -> Helper: Checks that the word is allowed
+Helper -> Xbox app: Sign this request for me
+Xbox app --> Helper: A signature, never my password
+Helper -> Xbox cloud: The signed request
+Xbox cloud --> Helper: The file
+Helper --> Script: The file
+Script -> Script: Takes its fingerprint and saves it
+{{< /sequence >}}
+
 ## Keeping it read-only
 
 Save Garage can also send edited saves back to the Xbox, and I didn't want that to be possible even by accident. So Claude ran a separate copy of its download code with one line changed.
@@ -61,7 +75,13 @@ The changed line allows reading only:
 if ($method -cne 'GET') { throw 'READ-ONLY: only GET is permitted' }
 ```
 
-`GET` is the web's word for "show me this". Anything else now stops with an error. A second check in the download script did the same job, in case the first one failed.
+`GET` is the web's word for "show me this", and `PUT` for "store this here". Anything other than `GET` now stops with an error. A second check in the download script did the same job, in case the first one failed.
+
+Here is a pretend cloud to try both lines on. Copy a save, replace it, then switch to the changed line and try again.
+
+{{< try "readonly" >}}
+
+`PUT` is the one to worry about: it takes the place of the save that was there. [The line that follows this check](https://github.com/NotHGM/save-garage/blob/main/engine/xbox_cloud/windows/native_storage_broker.ps1) in Save Garage already limits `DELETE` to giving back a lock, the sign it leaves on the cloud while it works there.
 
 ## How I know nothing changed
 

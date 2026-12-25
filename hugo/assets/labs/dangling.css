@@ -1,0 +1,6 @@
+.demo[data-lab="dangling"] textarea { font: 400 .9375rem/1.6 ui-monospace, Consolas, monospace; }
+.demo[data-lab="dangling"] .dangling-answer { margin: 1rem 0 0 !important; padding: .75rem 0 !important; border-block: 1px solid var(--surface-border); background: none; color: var(--text-strong); font: 400 .9375rem/1.6 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+[data-lab="dangling"] .dash { stroke-dasharray: 6 5; }
+[data-lab="dangling"] [data-plot] { min-height: 0; }
+[data-lab="dangling"] .wide { grid-column: 1/-1; }
+.demo[data-lab="dangling"] .demo-say { margin-top: 1rem !important; }

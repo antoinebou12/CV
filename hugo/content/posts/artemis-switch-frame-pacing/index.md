@@ -88,6 +88,10 @@ Here are both orders side by side, with made-up round numbers: a frame arrives e
 
 With the first order, the screen is always 20 ms away from showing something.
 
+Shorten the wait below 17 ms and the two orders behave the same, which is how the mistake could pass unnoticed.
+
+{{< try "freeze" >}}
+
 If too many frames pile up, the deadline is ignored so that a stalled renderer can catch up. A test now plays that exact sequence at 60 and at 30 frames per second, with a simulated clock. I should have written it before the feature, since it needs neither a console nor a network. What I still do not have is a before-and-after latency measurement taken on a real Switch.
 
 ## The same stream on a 400x240 screen

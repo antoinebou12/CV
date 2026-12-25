@@ -84,6 +84,12 @@ Picture ten weigh-ins, numbered in order.
 
 Guessing weigh-in 6 is easy when you have seen 5 and 7: aim for the middle. A real forecast never gets to see 7.
 
+Compare the two ways below, then hide the days you like.
+
+{{< try "split" >}}
+
+The model never improved or got worse. Shuffling the days only gave it an easier exam.
+
 And a year was far too long. Each prediction became an input for the next one, so a small error in the first week was still being fed back in at the end of the year.
 
 Suppose each step leans only 0.01 kg too high. Nobody would notice on the first day. After 365 steps the curve is 3.65 kg off, and that is if the error does not grow along the way.

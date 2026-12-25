@@ -55,6 +55,10 @@ That shared folder is the decision that lasted. A media player and a file browse
 
 Around the media library I ran small tools: Netdata to see whether the disk was full again, FreshRSS for feeds, BookStack for notes about the lab, Gitea for experiments that were not ready for GitHub, Firefly III for my budget. My list of things to try reached 86 Docker images, and plenty of them never left the list. Starting a container once is easy. Keeping it running is a different job.
 
+You can see the difference on a small model of a server like mine. Start with month zero, then let time pass. Add the virtual machines after that.
+
+Memory is settled on the first day. What runs out later is whatever keeps adding up. A real server is less tidy, because Docker [sets no memory limit on a container](https://docs.docker.com/engine/containers/resource_constraints/) unless you ask for one, and a single greedy service can take what the others needed.
+
 Compose was not always the right shape. When I wanted strict isolation instead of shared files, I created a separate container on Proxmox, often with the [community helper scripts](https://github.com/community-scripts/ProxmoxVE). Both approaches ended up on the same server.
 
 ## Reaching it from outside
@@ -66,6 +70,10 @@ A VPN tunnel is an encrypted link between two machines. Anyone watching the netw
 *Diagram: The principle only. Visitors meet the rented server, and administration stays on the other side of the VPN.*
 
 Other things I learned by doing them badly. I exposed administration pages before learning that they belong behind the VPN. I also ran for a while on a single disk with no backup, until one bad upgrade cost me a weekend of restoring everything from scratch.
+
+Here is the first of those mistakes, along with the setup that prevents it. Try to open the administration page as a stranger, then untick the last box.
+
+The safest page is the one that has no public address at all. A password still matters, but nobody gets to try it.
 
 The front server eventually became a project of its own, which I tell in [the story of my reverse proxy](https://antoineboucher.info/CV/blog/posts/reverse-proxy-infrastructure/).
 

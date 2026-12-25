@@ -47,7 +47,7 @@ The security part rests on one idea, the shared responsibility model. AWS looks 
 
 When a question asks "who is responsible", find the row first, then the service. The last row never changes.
 
-The first half was the Ultimate AWS Certified Cloud Practitioner course on Udemy, videos and hands-on labs together. It gave me the names and the map: which service stores, which one computes, which one sends the bill.
+The first half of my two weeks was the Ultimate AWS Certified Cloud Practitioner course on Udemy, videos and hands-on labs together. It gave me the names and the map: which service stores, which one computes, which one sends the bill.
 
 The second half was practice on [AWS Skill Builder](https://skillbuilder.aws/). [Cloud Quest](https://aws.amazon.com/training/digital/immersive-learning/) turns the Cloud Practitioner material into a role-playing game, where each quest is a small problem solved with real services. It is free for that role, and it was much easier to finish a quest on a tired evening than another chapter of video.
 
@@ -55,7 +55,11 @@ The second half was practice on [AWS Skill Builder](https://skillbuilder.aws/). 
 
 The Escape Room puts exam-style questions against a clock, and I used it with the official prep course during the free trial of the paid tier. I added the free [W3Schools practice exam](https://www.w3schools.com/aws/aws_cloudessentials_awscert.php). A surprise in the format of the questions costs more than a gap in the content, so I would not skip this step.
 
-If you do the labs in your own account, set a budget alert first.
+If you do the labs in your own account, set a budget alert first. Then learn what it does, because the word "alert" is meant literally. Here is a two-hour lab on a rented server, with invented prices. Leave the server on, stop it or delete it, and choose the day you look at your account again.
+
+{{< try "cloudbill" >}}
+
+The middle choice is the surprise. A stopped server is no longer charged for, but [its disk still is](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html). As for the alert, AWS refreshes its budgets [up to three times a day](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html), so the email can come hours after the limit is passed. It tells you to act. Unless you set up an action beside it, nothing is switched off for you.
 
 ## Thirty extra minutes for a second language
 

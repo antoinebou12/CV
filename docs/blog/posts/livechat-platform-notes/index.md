@@ -33,7 +33,7 @@ Side by side, the four look like this:
 | 3CX | A phone system | The same people answer calls and chats | Requests last several days |
 | ManyChat | A marketing tool | You run campaigns on social media | You need a support desk |
 | Kommunicate | A bot, then a person | Many questions repeat | You want to host it yourself |
-| Chatwoot | A shared inbox | A team splits many channels | Nobody can look after a server |
+| Chatwoot | A shared inbox | A team splits many channels | Nobody can look after a server and you don't want to pay for hosting |
 
 ## What the team needed
 

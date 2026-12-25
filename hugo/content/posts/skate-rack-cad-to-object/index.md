@@ -52,6 +52,14 @@ The rest came from Home Depot: plywood for the panels, lumber for the cross piec
 
 ![Large plywood sheet loaded on an orange lumber cart in a store](./images/skate-rack-plywood-cart.jpg "The raw material, on its way to the checkout.")
 
+A drawing also forgets the saw. The blade is thick, so every cut turns a strip of wood into dust, [1.5 to 3.2 mm wide](https://questions.toolstoday.com/7219101/What-is-the-kerf-width-of-a-circular-saw-blade) depending on the blade. Parts that fill a sheet perfectly on paper stop fitting after the second cut.
+
+The rack below is made up, with seven parts to cut from half a sheet. The plan adds up to the exact width of the board. Drag the parts, or turn them, until they all fit with the saw counted.
+
+{{< try "cutplan" >}}
+
+The way out is to stop laying the cross pieces side by side. Two of them end to end use the length of the board, and the feet turn to fill the corner. Put the saw at 0 and the first plan works again, which is why the mistake is so easy to make on a screen.
+
 ## Five slots instead of six
 
 By the time I was cutting, the design had moved. The panels have five slots, much longer and steeper than the ones in the model, so that a deck sits deep in the wood instead of resting on the edge. The gap under the top slot is wider than the others, because the snowboard goes there with its bindings on.

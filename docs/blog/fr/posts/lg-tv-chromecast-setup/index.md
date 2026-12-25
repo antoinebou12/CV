@@ -30,7 +30,7 @@ AirPlay et la diffusion depuis le téléphone fonctionnent toujours. La pub et l
 
 Puis est arrivé le soir où la télé s’est allumée sur l’accueil de LG. Plus de lanceur, plus de rangées d’applications, comme si je n’avais jamais rien installé. La redémarrer n’y changeait rien.
 
-La cause est un piège qui peut attendre d’autres propriétaires de LG rootées. Le homebrew, ces logiciels faits par des passionnés, s’installe dans un dossier nommé `/media/developer`. Ce dossier appartient à l’application Developer Mode de LG, conçue pour les gens qui testent leurs propres applications, et ce mode fonctionne avec une minuterie. Quand la session expire, webOS ne fait pas que désactiver les fonctions de développement. Il supprime le dossier au complet.
+La cause est un piège qui peut attendre d’autres propriétaires de LG rootées. Le homebrew, ces logiciels faits par des passionnés, s’installe dans un dossier nommé `/media/developer`. Ce dossier appartient à l’application Developer Mode de LG, conçue pour les gens qui testent leurs propres applications, et ce mode fonctionne avec une minuterie de [1 000 heures](https://www.webosbrew.org/devmode), un peu moins de six semaines. Quand la session expire, webOS ne fait pas que désactiver les fonctions de développement. Il supprime le dossier au complet.
 
 Mon lanceur était là. Le [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel) aussi, et c’est lui qui rétablit l’accès root à chaque démarrage.
 
@@ -77,7 +77,7 @@ Ne change rien dessus pour l'instant.
 
 ### La télé LG, étape par étape
 
-Certaines choses doivent se faire sur la télé, car ce n’est pas à Claude de les faire. Le [guide Developer Mode](https://www.webosbrew.org/devmode) de LG a les captures d’écran ; en résumé :
+Certaines choses doivent se faire sur la télé, car ce n’est pas à Claude de les faire. Le [guide Developer Mode](https://www.webosbrew.org/devmode) de la communauté les décrit en détail ; en résumé :
 
 1. Ouvrez le **LG Content Store**, cherchez **Developer Mode** et installez l’application **Developer Mode**.
 2. Lancez-la, connectez-vous avec un compte développeur LG gratuit, activez **Dev Mode Status** et laissez la télé redémarrer.
@@ -122,6 +122,8 @@ La première connexion fait apparaître une boîte **Autoriser le débogage USB�
 ## Ce que je dirais à quelqu’un qui a une LG rootée
 
 **Ne remettez pas l’application Developer Mode.** C’est sa minuterie qui a effacé mon installation, et le root n’en a plus besoin. Les instructions de pwnLG s’en servent pendant l’opération, puis demandent de la retirer avant le premier redémarrage. Ne sautez pas cette étape.
+
+*Schéma : L’application est nécessaire au début et nuisible à la fin. C’est au redémarrage que l’ordre compte.*
 
 **Installé ne veut pas dire permanent.** Ce qui se trouve dans `/media/developer` dure tant que le veut bien ce qui gère ce dossier.
 

@@ -24,6 +24,10 @@ Blender est livré avec son propre interpréteur Python. Celui de votre terminal
 
 Deux éléments règlent le problème. Dans Blender, `sys.executable` désigne le Python de Blender : on peut donc s'en servir pour lancer pip. Et chaque utilisateur a un dossier `scripts/modules` que Blender ajoute à son chemin d'importation. On peut y écrire sans droits d'administrateur, contrairement au dossier du programme sous Windows.
 
+Installez un paquet de quatre façons et voyez ce que chacune donne. Pip annonce une réussite à tout coup.
+
+Le piège le mieux caché est le Python de Blender sans `--target`. Il ne peut pas écrire dans le dossier du programme, alors pip se rabat sur votre dossier personnel pour cette version de Python. Blender ne regarde pas dans ce dossier, à moins d'être lancé avec [`--python-use-system-env`](https://docs.blender.org/manual/en/latest/advanced/command_line/arguments.html).
+
 Je suis tombé sur ce problème en ajoutant des paquets à [bloc, mon extension de stockage infonuagique](https://antoineboucher.info/CV/blog/fr/posts/bloc-blender-cloud-storage/), qui utilise la même astuce.
 
 ![Blender 4.3 avec la première version de l'installateur dans l'éditeur de texte, la console à gauche et le cube par défaut au-dessus](https://antoineboucher.info/CV/blog/posts/blender-python-packages/images/blender-scripting-installer.webp "La première version de l'installateur dans l'espace Scripting de Blender.")
@@ -130,6 +134,8 @@ La première indique quel Python s'exécute. Sur mon ordinateur Windows, c'est `
 | `None`, alors que pip a annoncé une réussite | Le pip du terminal l'a installé pour l'autre Python | Lancez le script dans Blender |
 | `None`, et la fenêtre a dit que pip a échoué | Pas de réseau, ou une version qui n'existe pas | Lisez le message de pip dans la console système |
 | Le paquet est trouvé, mais l'extension ne se charge pas | Une importation en haut du fichier s'exécute trop tôt | Déplacez-la dans l'opérateur |
+| `None`, et pip a dit « Defaulting to user installation » | Le paquet est dans votre dossier personnel, que Blender ignore | Ajoutez `--target`, comme le fait le script |
+| `cannot import name '_imaging'`, ou une autre plainte sur une partie compilée | Le paquet a été compilé pour une autre version de Python | Installez-le avec le Python de Blender |
 | Une autre extension a cessé de marcher en même temps | Un deuxième NumPy est arrivé | Comparez les versions, comme dans la section précédente |
 
 ## Si vous comptez la publier

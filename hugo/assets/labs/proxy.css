@@ -1,0 +1,15 @@
+[data-lab="proxy"] .proxy-form { align-items: end; }
+.demo[data-lab="proxy"] .proxy-form input[type="text"] { font: 400 1rem/1.5 ui-monospace, Consolas, monospace; }
+[data-lab="proxy"] .proxy-head { margin: 1.25rem 0 .5rem !important; font-weight: 600; }
+[data-lab="proxy"] .proxy-pair { display: grid; gap: 0 2.5rem; }
+[data-lab="proxy"] .proxy-pair > div { min-width: 0; }
+[data-lab="proxy"] .proxy-rules > div { padding: .5rem .75rem; border-left: 4px solid var(--surface-border); font: 400 .875rem/1.55 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+[data-lab="proxy"] .proxy-rules span { display: block; }
+[data-lab="proxy"] .proxy-rules .on { border-color: var(--lab-a); background: color-mix(in srgb, var(--lab-a) 12%, transparent); font-weight: 700; }
+.demo .proxy-steps { min-height: 17rem; margin: 0 !important; padding: 0 !important; list-style: none !important; }
+.demo .proxy-steps li { display: grid; grid-template-columns: 7.2rem minmax(0, 1fr); gap: 0 .75rem; margin: 0 0 .4rem !important; padding: .4rem 0 .4rem .75rem !important; border-left: 4px solid var(--lab-a); overflow-wrap: anywhere; }
+.demo .proxy-steps .turn { border-color: var(--lab-c); }
+.demo .proxy-steps .fail { border-color: var(--lab-b); }
+.demo .proxy-steps .fail span { color: color-mix(in srgb, var(--lab-b) 75%, var(--text-strong)); font-weight: 600; }
+[data-lab="proxy"] .demo-say { min-height: 5.1em; }
+@media (min-width: 60rem) { [data-lab="proxy"] .proxy-pair { grid-template-columns: 1fr 1.25fr; } [data-lab="proxy"] .demo-say { min-height: 3.4em; } }

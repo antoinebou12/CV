@@ -58,6 +58,10 @@ The story enters the database as bad news, with a score of 0.91 to back it up. T
 
 Nothing crashed. Every article received a label, a confident score and a place in the database. The mistake stayed there from 2023 until October 2026, when a contributor sent this fix, a few days before adding a feed for another service.
 
+You can put the mistake back. Choose "Profit doubles", then tick the last box.
+
+The bars do not move. Only the names trade places, and nothing on the screen looks broken.
+
 I know how it should have been caught. One test would have been enough: feed the function a sentence such as "profits doubled this quarter" and check that it comes back positive. The tests in the repository covered the database, the routes and the data models, and none of them asked the sentiment model a question with a known answer. It could look like this, a sketch that is not in the repository:
 
 ```python

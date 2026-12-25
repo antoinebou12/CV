@@ -72,6 +72,10 @@ L'éditeur ne détient jamais la clé du portefeuille. Il prépare une transacti
 
 Nous avons ensuite copié des adresses de contrat et nous nous sommes envoyé des jetons. Jusque-là, Solidity n'était que de la syntaxe. Voir ma transaction dans un explorateur de blocs, avec un expéditeur, un destinataire, des frais et un numéro de bloc, a donné un sens au reste.
 
+Vous pouvez refaire cet échange ici. Envoyez 5 jetons à votre voisine, puis demandez-lui d'en renvoyer un. Ensuite, essayez de casser quelque chose : trop de jetons, votre propre adresse, ou la case qui oublie les 18 zéros.
+
+Deux gardiens différents sont au travail. Le contrat ne regarde que son tableau : le solde est-il suffisant, et y a-t-il quelqu'un à l'autre bout ? Le réseau, lui, veut ses frais, appelés « gaz », payés en ether, et il les prend [même quand la transaction échoue](https://ethereum.org/developers/docs/gas/). Voilà pourquoi une voisine qui a des jetons mais pas d'ether de test est bloquée, et pourquoi la soirée avait besoin d'un robinet.
+
 Les questions qui ont suivi étaient bonnes. Pourquoi une boucle infinie échoue-t-elle ? Parce que chaque étape coûte du gaz et qu'il finit par manquer. Où ranger une image ? D'habitude ailleurs, avec seulement son adresse ou son empreinte sur la chaîne, parce que le stockage y coûte cher.
 
 ![Six personnes devant le tableau, à côté de la diapositive intitulée Workshop sur Solidity (Ethereum)](https://antoineboucher.info/CV/blog/posts/byzantium-solidity-ethereum-workshop/images/group.jpg "Une partie du groupe à la fin de la soirée.")

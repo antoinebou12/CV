@@ -38,6 +38,10 @@ The stops overlap, so here they are in order before the stories.
 | March 2025 to January 2026 | IMC2 | Pipelines and cloud infrastructure |
 | August 2026 to January 2027 | La Caisse | Moving applications to AWS containers |
 
+The last four years are the crowded part. Twice, four of them ran at the same time:
+
+![Timeline from January 2023 to January 2027 with seven bars: AlgoÉTS, IONODES, the master's degree, teaching at ÉTS, teaching at Polytechnique, IMC2 and La Caisse](./images/overlap.svg "The shaded periods are the ones with four commitments at once: from September 2024 to January 2025, and from March 2025 to January 2026.")
+
 ## Games first, then a makerspace
 
 Flash was a generous place to start. A loop ran, a score went up, and a friend could click on the result. I picked up HTML and JavaScript along the way, then moved to heavier engines around 2015 and rebuilt old favourites in Unity, CryEngine and Unreal, where a single asset could take a week to look right.

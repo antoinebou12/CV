@@ -37,6 +37,10 @@ Le tracé de chemins envoie de nombreux rayons aléatoires dans chaque pixel, et
 
 Un *échantillon* est un de ces rayons. S'il y en a trop peu, les pixels voisins ne s'accordent pas et l'image a du grain, comme une photo prise dans le noir. Le dernier préréglage utilise 16 fois plus d'échantillons par pixel que le premier, sur 4 fois plus de pixels.
 
+{{< try "grain" >}}
+
+Quatre rayons suffisent pour voir que la lampe est mal placée. C'est à cela que sert le premier préréglage.
+
 | Préréglage | Résolution | Échantillons par pixel | Ce que je vérifie |
 | --- | --- | ---: | --- |
 | `preview` | 960 × 540 | 16 | Le cadrage et le mouvement |

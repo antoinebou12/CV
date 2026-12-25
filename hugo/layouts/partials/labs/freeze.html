@@ -1,0 +1,14 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="freeze" hidden>
+  <p class="demo-ask">{{ if $fr }}Quel ordre garde l’image en mouvement ?{{ else }}Which order keeps the picture moving?{{ end }}</p>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="c">{{ if $fr }}Une image arrive{{ else }}A frame arrives{{ end }}</li><li class="a">{{ if $fr }}L’écran change{{ else }}The screen changes{{ end }}</li><li class="b">{{ if $fr }}L’écran reste figé plus de 60 ms{{ else }}The screen is frozen for over 60 ms{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Attente prévue :{{ else }}Planned wait:{{ end }} <span class="val" data-waitout></span><input type="range" data-in="wait" min="0" max="50" step="1" value="20"></label>
+    <label>{{ if $fr }}Désordre du Wi-Fi :{{ else }}Wi-Fi disorder:{{ end }} <span class="val" data-jitterout></span><input type="range" data-in="jitter" min="0" max="16" step="1" value="0"></label>
+    <label>{{ if $fr }}Le PC envoie{{ else }}The PC sends{{ end }}
+      <select data-in="gap"><option value="17">{{ if $fr }}Une image toutes les 17 ms{{ else }}A frame every 17 ms{{ end }}</option><option value="33">{{ if $fr }}Une image toutes les 33 ms{{ else }}A frame every 33 ms{{ end }}</option></select></label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Simulation d’une demi-seconde, vérifiée chaque milliseconde. Le second ordre suit le code du correctif. Ici, le temps de dessin est ignoré et la file se vide dès que quatre images attendent.{{ else }}Half a second, simulated and checked every millisecond. The second order follows the code of the fix. Here, drawing takes no time, and the queue empties as soon as four frames are waiting.{{ end }}</p>
+</div>

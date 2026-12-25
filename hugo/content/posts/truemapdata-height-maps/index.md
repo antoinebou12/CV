@@ -63,6 +63,12 @@ Here is one row of five heights that crosses a small bump, with invented values.
 
 Point 3 seems to have lost 5 and point 4 to have gained 5, while the bump is intact. Move the second row back by one step and every difference is 0.
 
+A real scan has thousands of rows, and this time something did wear. Slide the second scan until the pattern goes quiet, or let the button find the place.
+
+{{< try "scanalign" >}}
+
+The scratch was there from the start, hidden by stripes and bumps that belong to both scans. Off by a single step, the subtraction still finds several times the material that is really gone. The colour gives the mistake away: when half the picture says that material was added, the scans are not lined up.
+
 {{< diagram "article-compare" "Alignment comes before the subtraction. Skip it and the result measures the shift." >}}
 
 The repository includes GelSight captures taken after 0, 150 and 300 mm of sliding under 100 g, plus a pair already on the same grid. From a clone, this compares that pair without needing an instrument:

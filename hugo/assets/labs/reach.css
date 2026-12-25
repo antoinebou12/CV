@@ -1,0 +1,13 @@
+[data-lab="reach"] .house { fill: color-mix(in srgb, var(--lab-c) 14%, transparent); stroke: var(--surface-border); }
+[data-lab="reach"] .road { fill: none; stroke: var(--lab-c); stroke-width: 2; opacity: .6; }
+[data-lab="reach"] .cut { stroke-dasharray: 3 9; }
+[data-lab="reach"] .used { stroke: var(--lab-a); stroke-width: 4; stroke-linejoin: round; opacity: 1; }
+[data-lab="reach"] .used.bad { stroke: var(--lab-b); }
+[data-lab="reach"] .stop { fill: var(--surface-1); stroke: var(--lab-c); stroke-width: 3; }
+[data-lab="reach"] .stop.who { stroke: var(--text-strong); }
+[data-lab="reach"] .stop.hit { fill: var(--lab-a); stroke: var(--lab-a); }
+[data-lab="reach"] .stop.hit.bad { fill: var(--lab-b); stroke: var(--lab-b); }
+[data-lab="reach"] .parcel { fill: var(--text-strong); stroke: var(--surface-1); stroke-width: 2; }
+[data-lab="reach"] .demo-say { min-height: 5.1em; }
+[data-lab="reach"] .reach-seen { margin-top: .5rem !important; }
+@media (min-width: 48rem) { [data-lab="reach"] .demo-say { min-height: 3.4em; } }

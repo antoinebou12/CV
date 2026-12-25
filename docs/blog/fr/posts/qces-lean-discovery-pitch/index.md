@@ -18,9 +18,25 @@ Donnez une idée de produit à un ingénieur et il commence à la construire. Au
 
 QcES veut dire Programme québécois d'entrepreneuriat scientifique. Il est mené par [V1 Studio](https://www.concordia.ca/fr/recherche/d3/v1-studio.html), à Concordia, pour des gens qui sortent d'un laboratoire plutôt que d'une école de gestion.
 
-Tout part du canevas de modèle d'affaires, une page divisée en neuf cases : les clients, ce qu'on leur promet, comment on les rejoint, ce que ça coûte, et ainsi de suite. Ça ressemble à un formulaire, alors on est tenté de le remplir une fois et de passer à autre chose. Le programme le traite comme une liste de suppositions. On écrit ce qu'on croit, en commençant par le client et la promesse, puis on va découvrir quelles cases sont fausses.
+Tout part du [canevas de modèle d'affaires](https://www.strategyzer.com/library/what-is-a-business-model), une page divisée en neuf cases. Ça ressemble à un formulaire, alors on est tenté de le remplir une fois et de passer à autre chose. Le programme le traite comme une liste de suppositions. On écrit ce qu'on croit, en commençant par le client et la promesse, puis on va découvrir quelles cases sont fausses.
 
-Celle du client est la plus facile à rater. « Les médecins » ou « les parents », ça ressemble à une réponse jusqu'au moment d'en choisir un à qui écrire. Un groupe utile est un groupe qu'on peut trouver, contacter et rencontrer. Il faut aussi se rappeler que la personne qui paie n'est souvent pas celle qui utilise.
+Voici à quoi pourrait ressembler une première page pour une idée que j'ai inventée, une application qui dit quand une laveuse est libre dans votre immeuble. Chaque ligne est une supposition :
+
+| Case | Une première supposition |
+| --- | --- |
+| Clients | Des locataires qui partagent une buanderie |
+| Promesse | Ne plus descendre pour rien |
+| Comment ils vous trouvent | Une affiche à côté des laveuses |
+| Relation | Une page qui marche sans appeler personne |
+| Revenus | Un tarif mensuel par immeuble |
+| Ce qu'il vous faut | Des capteurs et un petit serveur |
+| Ce que vous devez faire | Poser les capteurs et garder la page en marche |
+| Partenaires | Les gestionnaires d'immeuble |
+| Coûts | Les capteurs, l'hébergement, une visite quand un capteur brise |
+
+Deux de ces lignes se contredisent déjà. Les locataires utilisent l'application, et c'est l'immeuble qui la paie. La personne qui paie n'est souvent pas celle qui utilise, et cela se voit mieux sur une page que dans sa tête.
+
+Celle du client est la plus facile à rater. « Les médecins » ou « les parents », ça ressemble à une réponse jusqu'au moment d'en choisir un à qui écrire. Un groupe utile est un groupe qu'on peut trouver, contacter et rencontrer.
 
 ## Une entrevue n'est pas un appel de vente
 
@@ -28,7 +44,7 @@ C'était le cœur du programme pour moi, et ça va contre l'instinct. Dans une e
 
 La formule qui m'est restée : créer un lien, sans chercher à convaincre. Dès qu'on défend son idée, les gens deviennent polis, et les réponses polies ne servent à rien. Le meilleur signe, c'est quelqu'un qui s'est déjà bricolé une solution, parce que cette personne sait que le problème existe.
 
-Voici un exemple que j'ai inventé pour montrer la différence. L'idée serait une application qui dit quand une laveuse est libre dans votre immeuble.
+Les laveuses montrent la différence :
 
 | Une question qui vend | Une question qui apprend |
 | --- | --- |

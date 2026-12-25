@@ -1,0 +1,8 @@
+.demo[data-lab="readonly"] .readonly-rule { margin: 1rem 0 0 !important; padding: .6rem 0; border-block: 1px solid var(--surface-border); font: 400 .9375rem/1.55 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+.demo .readonly-saves { margin: 1rem 0 0 !important; padding: 0 !important; list-style: none !important; }
+.demo .readonly-saves li { display: grid; gap: 0 1.5rem; margin: 0 0 .5rem !important; padding: .35rem 0 .35rem 1rem !important; border-left: 4px solid var(--lab-c); font-variant-numeric: tabular-nums; }
+.demo .readonly-saves .hit { border-color: var(--lab-b); }
+.demo .readonly-saves b { font-weight: 600; }
+.demo .readonly-saves .hit b { color: color-mix(in srgb, var(--lab-b) 75%, var(--text-strong)); }
+@media (min-width: 48rem) { .demo .readonly-saves li { grid-template-columns: 9rem 1fr 1fr; } }
+.demo[data-lab="readonly"] .demo-say { margin-top: 1rem !important; }

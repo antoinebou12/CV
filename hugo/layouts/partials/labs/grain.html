@@ -1,0 +1,12 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="grain" hidden>
+  <p class="demo-ask">{{ if $fr }}Combien de rayons de lumière avant que l’image soit propre ?{{ else }}How many light paths before the picture is clean?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Rayons par pixel :{{ else }}Paths per pixel:{{ end }} <span class="val" data-nout></span><input type="range" data-in="n" min="0" max="8" value="2"></label>
+    <label>{{ if $fr }}Taille de la lampe :{{ else }}Size of the lamp:{{ end }} <span class="val" data-lampout></span><input type="range" data-in="lamp" min="0" max="10" value="6"></label>
+    <label>{{ if $fr }}Position de la lampe :{{ else }}Position of the lamp:{{ end }} <span class="val" data-xout></span><input type="range" data-in="x" min="-10" max="10" value="-5"></label>
+  </div>
+  <canvas class="grain-view" width="300" height="170" role="img" aria-label="{{ if $fr }}Une boule sur un sol, éclairée par une lampe{{ else }}A ball on a floor, lit by a lamp{{ end }}"></canvas>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Une toute petite scène calculée dans votre navigateur, sans Mitsuba et sans rebonds de lumière : chaque rayon vise un point au hasard sur la lampe. Le grain est l’écart moyen avec une image de 1 024 rayons par pixel.{{ else }}A very small scene computed in your browser, without Mitsuba and without light bouncing around: each path aims at a random point on the lamp. The grain is the average distance from a picture with 1,024 paths per pixel.{{ end }}</p>
+</div>

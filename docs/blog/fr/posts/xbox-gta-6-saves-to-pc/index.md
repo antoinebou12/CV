@@ -41,6 +41,22 @@ Chaque sauvegarde est un petit paquet de deux fichiers : `Save Game Data`, qui 
 4. **Télécharger et vérifier.** Chaque fichier enregistré a été comparé à une empreinte (un hachage SHA-256) prise pendant le téléchargement, pour repérer tout dommage.
 5. **Rendre le tout facile à utiliser.** Chaque sauvegarde a son dossier sur le Bureau, avec l’emplacement, le titre, la progression et la date dans le nom, et tous les fichiers sont en lecture seule. Un fichier zip contient les mêmes sauvegardes pour d’autres outils.
 
+La première et la quatrième étape cachent un petit relais. Le script qui veut le fichier ne parle jamais lui-même au nuage :
+
+**Un fichier, du nuage à mon PC**
+
+```text
+actors: Script | Relais | Application Xbox | Nuage Xbox
+Script -> Relais: GET, ce fichier
+Relais -> Relais: Vérifie que le mot est permis
+Relais -> Application Xbox: Signe cette requête pour moi
+Application Xbox --> Relais: Une signature, jamais mon mot de passe
+Relais -> Nuage Xbox: La requête signée
+Nuage Xbox --> Relais: Le fichier
+Relais --> Script: Le fichier
+Script -> Script: Prend son empreinte et l’enregistre
+```
+
 ## Rester en lecture seule
 
 Save Garage peut aussi renvoyer des sauvegardes modifiées vers la Xbox, et je ne voulais pas que ce soit possible, même par accident. Claude a donc utilisé une copie à part de son code de téléchargement, avec une seule ligne changée.
@@ -57,7 +73,11 @@ La ligne modifiée permet seulement de lire :
 if ($method -cne 'GET') { throw 'READ-ONLY: only GET is permitted' }
 ```
 
-Sur le Web, `GET` veut dire « montre-moi ceci ». Toute autre demande s’arrête maintenant sur une erreur. Une deuxième vérification, dans le script de téléchargement, faisait le même travail au cas où la première échouerait.
+Sur le Web, `GET` veut dire « montre-moi ceci », et `PUT`, « range ceci ici ». Toute demande autre que `GET` s’arrête maintenant sur une erreur. Une deuxième vérification, dans le script de téléchargement, faisait le même travail au cas où la première échouerait.
+
+Voici un nuage pour rire, où essayer les deux lignes. Copiez une sauvegarde, remplacez-la, puis passez à la ligne modifiée et réessayez.
+
+C’est de `PUT` qu’il faut se méfier : ce qu’il envoie prend la place de la sauvegarde qui était là. [La ligne qui suit cette vérification](https://github.com/NotHGM/save-garage/blob/main/engine/xbox_cloud/windows/native_storage_broker.ps1) dans Save Garage limite déjà `DELETE` à rendre un verrou, la marque qu’il laisse sur le nuage pendant qu’il y travaille.
 
 ## Comment je sais que rien n’a changé
 

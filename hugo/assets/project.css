@@ -79,7 +79,7 @@ html.dark .demo, html.dark .lab { --lab-a: #6fdbd0; --lab-b: #ffa56b; --lab-c: #
 .demo-plot .dot.on { stroke: var(--text-strong); stroke-width: 3; }
 .demo-plot .dot:focus { outline: none; stroke: var(--text-strong); stroke-width: 3; }
 .demo-plot .bar { fill: var(--lab-c); opacity: .55; } .demo-plot .bar.far { fill: var(--lab-b); opacity: 1; }
-.demo-say { min-height: 3.4em; margin-top: 1rem !important; font-weight: 600; }
+.demo .demo-say { min-height: 3.4em; margin-top: 1rem !important; font-weight: 600; }
 .demo table { border-collapse: collapse; }
 .demo :is(th, td) { padding: .4rem 1.5rem .4rem 0; border-bottom: 1px solid var(--surface-border); text-align: left; }
 .demo-game { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }

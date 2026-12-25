@@ -1,0 +1,12 @@
+[data-lab="homelab"] .hl-apps { grid-column: 1/-1; }
+[data-lab="homelab"] .hl-apps > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: .1rem 1rem; }
+[data-lab="homelab"] .demo-check { min-height: 3.4rem; line-height: 1.3; }
+[data-lab="homelab"] .demo-check small { display: block; color: var(--text-muted); font-size: .875rem; }
+.demo .hl-bars { display: grid; gap: .9rem; margin: 1.5rem 0 0 !important; padding: 0 !important; list-style: none !important; }
+.demo .hl-bars li { display: grid; grid-template-columns: 1fr auto; gap: .3rem 1rem; margin: 0 !important; padding: 0 !important; }
+.demo .hl-bars span { font-variant-numeric: tabular-nums; }
+.demo .hl-bars i { grid-column: 1/-1; height: 1.1rem; border: 1px solid var(--text-muted); border-radius: 3px; background: linear-gradient(90deg, var(--lab-a) var(--full), transparent var(--full)); }
+.demo .hl-bars .over i { background: var(--lab-b); border-color: var(--lab-b); }
+.demo .hl-bars .over span { color: color-mix(in srgb, var(--lab-b) 75%, var(--text-strong)); font-weight: 700; }
+[data-lab="homelab"] .demo-say { min-height: 6.8em; }
+@media (min-width: 48rem) { [data-lab="homelab"] .demo-say { min-height: 5.1em; } }

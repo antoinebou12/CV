@@ -38,6 +38,8 @@ Two rods of length 1, joined at an elbow and with the shoulder at `(0, 0)`, are 
 
 The loop also stops after a set number of rounds. If the target is out of reach, the solver stretches the chain straight toward it, which is as close as it can get.
 
+These arms run the real Rust code, converted to JavaScript. Drag the ball away from them, then change the way of reaching.
+
 The `physics` crate follows the same idea with particles, rigid bodies and soft bodies, all handled by a single position-based solver called XPBD.
 
 *Position-based* means that the solver lets things move first and repairs the result after. Say two particles are tied by a rod of length 1, and after gravity had its way they are 1.2 apart. The error is 0.2, so the solver pulls them together by 0.2 in total. The lighter one moves more: if it weighs 1 and the other weighs 3, it travels 0.15 and its partner 0.05. Do this for every rod, every contact and every joint, several times per frame, and a pile of loose points starts to behave like an object.

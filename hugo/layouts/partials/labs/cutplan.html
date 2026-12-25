@@ -1,0 +1,11 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="cutplan" hidden>
+  <p class="demo-ask">{{ if $fr }}Pouvez-vous faire entrer les sept pièces, trait de scie compris ?{{ else }}Can you fit all seven parts, with room for the saw?{{ end }}</p>
+  <div class="demo-plot"><svg data-board viewBox="-4 -4 130 130" role="group" aria-label="{{ if $fr }}Panneau de 122 cm de côté. Chaque pièce se glisse, se déplace avec les flèches et tourne avec la touche R.{{ else }}Board of 122 cm on each side. Every part can be dragged, moved with the arrow keys and turned with the R key.{{ end }}"></svg></div>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Largeur du trait de scie :{{ else }}Width of the saw cut:{{ end }} <span class="val" data-kerfout></span><input type="range" data-in="kerf" min="0" max="5" step="0.5" value="3"></label>
+    <p class="demo-row"><button type="button" class="demo-go" data-turn>{{ if $fr }}Tourner la pièce choisie{{ else }}Turn the chosen part{{ end }}</button><button type="button" data-reset>{{ if $fr }}Revenir au plan sur papier{{ else }}Back to the paper plan{{ end }}</button><button type="button" data-answer>{{ if $fr }}Montrer une solution{{ else }}Show one answer{{ end }}</button></p>
+  </div>
+  <p class="demo-note">{{ if $fr }}Toutes les mesures sont inventées pour l’exemple. Mes traverses venaient de morceaux de bois, pas du contreplaqué. Le plan ne vérifie pas l’ordre des coupes ni le sens du grain. En orange, les pièces qui dépassent ou qui se touchent de trop près.{{ else }}Every measurement is invented for the example. My own cross pieces were lumber, not plywood. The plan does not check the order of the cuts or the direction of the grain. In orange, the parts that stick out or sit too close together.{{ end }}</p>
+</div>

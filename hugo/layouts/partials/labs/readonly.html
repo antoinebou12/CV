@@ -1,0 +1,23 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="readonly" hidden>
+  <p class="demo-ask">{{ if $fr }}Pouvez-vous abîmer l’original ?{{ else }}Can you damage the original?{{ end }}</p>
+  <div class="demo-controls">
+    <fieldset>
+      <legend>{{ if $fr }}La ligne qui vérifie{{ else }}The line that checks{{ end }}</legend>
+      <label class="demo-check"><input type="radio" name="readonly-rule" data-in="rule" value="first" checked> {{ if $fr }}Celle d’origine{{ else }}The original one{{ end }}</label>
+      <label class="demo-check"><input type="radio" name="readonly-rule" data-in="rule" value="mine"> {{ if $fr }}Celle qui a été changée{{ else }}The changed one{{ end }}</label>
+    </fieldset>
+    <label>{{ if $fr }}Sauvegarde visée{{ else }}Save to aim at{{ end }}
+      <select data-in="save"><option value="0">{{ if $fr }}Emplacement 1{{ else }}Slot 1{{ end }}</option><option value="1">{{ if $fr }}Emplacement 2{{ else }}Slot 2{{ end }}</option><option value="2">{{ if $fr }}Automatique{{ else }}Autosave{{ end }}</option></select></label>
+  </div>
+  <p class="readonly-rule" data-rule></p>
+  <p class="demo-row">
+    <button type="button" data-send="GET">{{ if $fr }}GET : la copier{{ else }}GET: copy it{{ end }}</button>
+    <button type="button" data-send="PUT">{{ if $fr }}PUT : la remplacer{{ else }}PUT: replace it{{ end }}</button>
+    <button type="button" data-send="DELETE">{{ if $fr }}DELETE : l’effacer{{ else }}DELETE: erase it{{ end }}</button>
+    <button type="button" data-reset>{{ if $fr }}Recommencer{{ else }}Start over{{ end }}</button>
+  </p>
+  <p class="demo-say" data-out role="status"></p>
+  <ul class="readonly-saves" data-saves></ul>
+  <p class="demo-note">{{ if $fr }}Un nuage pour rire, dans votre navigateur : rien n’est envoyé, et les sauvegardes et leurs marques sont inventées. Les deux lignes sont celles de l’article. Le script met d’abord le mot en majuscules, donc « get » passe aussi. Un vrai envoi prend plusieurs requêtes, réduites ici à une seule.{{ else }}A pretend cloud in your browser: nothing is sent, and the saves and their stamps are invented. The two lines are the ones in the article. The script puts the word in capitals first, so “get” passes too. A real upload takes several requests, reduced here to one.{{ end }}</p>
+</div>

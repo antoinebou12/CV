@@ -68,7 +68,11 @@ Les deux mêmes nombres veulent dire autre chose ici, parce que l'horloge a chan
 | La moyenne sur 80 couvre | Environ quatre mois | 80 minutes |
 | Mémoire | Cinq ans de prix | Aucune, chaque exécution part de zéro |
 
-La dernière ligne est la plus sérieuse. Une exécution dure 160 lectures, environ deux heures quarante, et ne peut rien décider avant la 80e. Pendant ce temps, le planificateur demande une nouvelle exécution toutes les cinq minutes. Si GitHub les démarrait toutes, une trentaine de copies du robot surveilleraient en même temps les neuf mêmes titres, chacune avec sa propre mémoire et chacune libre de passer le même ordre. Un verrou, ou un seul fichier de prix conservé, l'éviterait.
+La dernière ligne est la plus sérieuse. Une exécution dure 160 lectures, environ deux heures quarante, et ne peut rien décider avant la 80e. Pendant ce temps, le planificateur demande une nouvelle exécution toutes les cinq minutes. Si GitHub les démarrait toutes, une trentaine de copies du robot surveilleraient en même temps les neuf mêmes titres, chacune avec sa propre mémoire et chacune libre de passer le même ordre.
+
+{{< try "copies" >}}
+
+Un verrou, pour qu'une seule copie tourne à la fois, est la réparation évidente, et ce n'est que la moitié du travail. Chaque nouvelle copie passerait encore ses 80 premières minutes à ramasser des prix, et environ la moitié des croisements passeraient inaperçus. Il faut aussi garder les prix dans un fichier que la copie suivante ouvre.
 
 La version encore présente dans le dépôt est une ébauche. Elle est passée à une autre source de prix et oublie de l'importer : elle s'arrêterait à la première cote. L'idée tient quand même. Un planificateur gratuit, un jeu gratuit et une centaine de lignes suffisent pour regarder une stratégie échouer en direct.
 

@@ -1,0 +1,20 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="dangling" hidden>
+  <p class="demo-ask">{{ if $fr }}Quelles erreurs le contrôle attrape-t-il ?{{ else }}Which mistakes does the check catch?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Exemple{{ else }}Example{{ end }}
+      <select data-pick>
+        <option value="gap">{{ if $fr }}Une flèche vers personne{{ else }}An arrow to nobody{{ end }}</option>
+        <option value="typo">{{ if $fr }}Un nom mal écrit{{ else }}A misspelled name{{ end }}</option>
+        <option value="lie">{{ if $fr }}Un appel qui n’existe pas{{ else }}A call that does not exist{{ end }}</option>
+        <option value="pack">{{ if $fr }}Tout sur une ligne{{ else }}Everything on one line{{ end }}</option>
+        <option value="">{{ if $fr }}Votre propre texte{{ else }}Your own text{{ end }}</option>
+      </select></label>
+    <label class="demo-check"><input type="checkbox" data-in="strict" checked> {{ if $fr }}Contrôle strict{{ else }}Strict check{{ end }}</label>
+    <label class="wide">{{ if $fr }}Texte du diagramme (modifiez-le){{ else }}Diagram text (edit it){{ end }}<textarea data-in="code" rows="5" maxlength="600" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></label>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="dangling-answer" data-answer></p>
+  <div class="demo-plot" data-plot></div>
+  <p class="demo-note">{{ if $fr }}Rien n’est envoyé. Les trois règles strictes et leurs messages sont ceux de uml-mcp, avec moins de champs. Le dessin est une petite version faite pour cette page : il ne connaît que les flèches et les participants.{{ else }}Nothing is sent. The three strict rules and their messages are those of uml-mcp, with fewer fields. The drawing is a small version made for this page: it knows only arrows and participants.{{ end }}</p>
+</div>

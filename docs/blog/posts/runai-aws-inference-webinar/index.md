@@ -43,6 +43,12 @@ The slice size decides how much of the bill is lost in the gaps. With slices of 
 
 It never goes above 80%, because the last 0.2 of each card is too small for anybody. With slices of 0.5, two servers would fill a card completely.
 
+Two details help here. In Run:ai, 0.4 of a GPU [means 40% of its memory](https://run-ai-docs.nvidia.com/saas/platform-management/runai-scheduler/resource-optimization/fractions), and by default the containers take turns on the computing part. Kubernetes alone [only hands out whole cards](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/), which is where the waste begins.
+
+Real servers do not all ask for the same slice, and then a second kind of gap appears. Start with a whole card each, move to fractions, then spread them over the two cards.
+
+Free space in two pieces is worth less than the same space in one. By default, Run:ai [fills the machines it already uses](https://run-ai-docs.nvidia.com/saas/platform-management/aiinitiatives/resources/node-pools) before it turns to an empty one.
+
 I never deployed Run:ai, but I kept that gap between what is allocated and what is used. If I cannot say who holds a GPU and how busy it is, I have a shared server and no platform. I would also agree on a latency target before choosing what triggers scaling.
 
 Latency is the time between a request and its answer. The order matters, because a card can be busy and still answer fast, or look calm while people wait. If the target is an answer within a set time, that waiting is the signal to add a machine.

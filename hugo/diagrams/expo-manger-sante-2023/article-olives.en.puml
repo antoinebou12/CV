@@ -1,0 +1,13 @@
+rectangle "Olives on the tree,\ngreen or ripe, all bitter" as t
+component "Lye bath, then\nfermented" as a
+component "Lye bath\nwith air" as b
+component "Months\nin brine" as c
+rectangle "Green olives,\nSpanish style" as x
+rectangle "Smooth black\nolives of the\ngrocery store" as y
+rectangle "Black olives,\nGreek style" as z
+t -down-> a : green
+t -down-> b : green
+t -down-> c : ripe
+a -down-> x
+b -down-> y
+c -down-> z

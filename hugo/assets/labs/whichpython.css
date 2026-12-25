@@ -1,0 +1,19 @@
+[data-lab="whichpython"] .wp-pair { display: grid; gap: 0 2.5rem; }
+[data-lab="whichpython"] .wp-pair > div { min-width: 0; }
+[data-lab="whichpython"] .wp-head { margin: 1.25rem 0 .5rem !important; font-weight: 600; }
+.demo .wp-folders { margin: 0 !important; padding: 0 !important; list-style: none !important; }
+.demo .wp-folders li { margin: 0 0 .75rem !important; padding: .5rem .75rem !important; border: 2px dashed var(--surface-border); border-radius: 6px; }
+.demo .wp-folders .read { border: 2px solid var(--text-strong); }
+.demo .wp-folders .has { background: color-mix(in srgb, var(--lab-a) 14%, transparent); }
+.demo .wp-folders :is(strong, div, span) { display: block; overflow-wrap: anywhere; }
+.demo .wp-folders li > div { font: 400 .8125rem/1.55 ui-monospace, Consolas, monospace; }
+.demo .wp-folders span { font-size: .9375rem; }
+.demo .wp-folders .has span { color: var(--lab-a); font-weight: 600; }
+[data-lab="whichpython"] .wp-screen { min-height: 14rem; padding: .75rem 0; border-block: 1px solid var(--surface-border); }
+[data-lab="whichpython"] .wp-screen div { margin: 0 0 .5rem; font: 400 .875rem/1.55 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+[data-lab="whichpython"] .wp-screen .in.in { font-weight: 700; }
+[data-lab="whichpython"] .wp-screen .in::before { content: "> "; color: var(--text-muted); }
+[data-lab="whichpython"] .wp-screen .bad.bad { color: color-mix(in srgb, var(--lab-b) 75%, var(--text-strong)); font-weight: 600; }
+[data-lab="whichpython"] .wp-screen .good.good { color: var(--lab-a); font-weight: 600; }
+[data-lab="whichpython"] .demo-say { min-height: 5.1em; }
+@media (min-width: 60rem) { [data-lab="whichpython"] .wp-pair { grid-template-columns: 1fr 1fr; } [data-lab="whichpython"] .demo-say { min-height: 3.4em; } }

@@ -27,6 +27,14 @@ J'aimais déjà les olives, ce qui aide, parce que le travail consiste à en par
 
 Au bout de deux jours, le total était de 300 $. Pas de quoi changer de carrière, mais une belle pause de mes conversations avec des ordinateurs.
 
+## Jamais directement de l'arbre
+
+Les gens qui croisent un olivier en voyage goûtent parfois une olive, et une seule. Crue, une olive est amère, qu'elle soit verte ou mûre. Toutes celles que vous avez aimées ont d'abord été [désamérisées](https://ucanr.edu/sites/mfp_of_cs/files/312251.pdf), dans l'eau, dans le sel ou dans la soude, une base forte.
+
+{{< diagram "article-olives" "Trois chemins courants, de l'arbre à la table. C'est le portrait général, pas la recette des olives que je vendais." >}}
+
+Le chemin du milieu est le plus étonnant. Les olives noires et lisses de l'épicerie sont cueillies vertes. Elles foncent parce que l'air les atteint pendant le bain de soude.
+
 ## Les voisins
 
 Quatre noms reviennent dans la suite de cette page. Pour qui n'habite pas au Québec, voici à quoi ils correspondent.

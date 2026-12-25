@@ -1,0 +1,7 @@
+[data-lab="split"] .split-days { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.demo[data-lab="split"] .split-days button { justify-self: center; width: min(100%, 44px); min-width: 0; min-height: 44px; padding: 0; border-radius: 6px; }
+.demo[data-lab="split"] .split-days button[aria-pressed="true"] { border: 2px dashed var(--text-strong); }
+.demo[data-lab="split"] .split-days button[aria-pressed="false"] { border-color: transparent; }
+[data-lab="split"] .secret { fill: var(--surface-1); stroke: var(--lab-c); stroke-width: 2.5; }
+[data-lab="split"] .gap { stroke: var(--lab-b); stroke-width: 2; }
+[data-lab="split"] .split-many { margin: .75rem 0 0; }

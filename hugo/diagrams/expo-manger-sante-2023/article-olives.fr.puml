@@ -1,0 +1,13 @@
+rectangle "Olives sur l'arbre, vertes\nou mûres, toutes amères" as t
+component "Soude, puis\nfermentation" as a
+component "Soude\net air" as b
+component "Saumure,\ndes mois" as c
+rectangle "Vertes, à\nl'espagnole" as x
+rectangle "Noires et\nlisses, de\nl'épicerie" as y
+rectangle "Noires,\nà la grecque" as z
+t -down-> a : vertes
+t -down-> b : vertes
+t -down-> c : mûres
+a -down-> x
+b -down-> y
+c -down-> z

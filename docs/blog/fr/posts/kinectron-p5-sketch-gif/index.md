@@ -98,9 +98,15 @@ Le signe OK comparait le pouce et l'index. La Kinect v2 n'a pas d'index. Elle do
 
 « Main levée » et « main baissée » se trompaient dans l'autre sens. Chacune regarde l'une ou l'autre main : avec un bras en haut et un bras en bas, les deux sont vraies. On voit le même genre de chevauchement dans l'enregistrement, où une seule pose est étiquetée clap, main levée et mains croisées à la fois. Rien de tout cela n'est faux. Le sketch ignore simplement lequel vous vouliez faire, et il lui faudrait un ordre de priorité pour choisir.
 
+« Levée » était aussi plus généreux qu'il n'y paraît. Mon code compare la main à l'articulation située à la base de la colonne : une main sur le ventre compte donc comme levée. Il ne reste aucune position de repos, puisqu'une main est toujours au-dessus ou au-dessous de ce point. L'enregistrement compte 300 images, et chacune porte une étiquette.
+
+Voici les mêmes règles sur un squelette que vous pouvez bouger. Glissez les mains et cherchez une pose sans aucun geste, puis retirez un point des données pour voir ce qui survit.
+
+Perdre une main fait taire les six gestes, parce que mes fonctions lisent sa position sans vérifier qu'elle est là. Seul le signe OK vérifiait. Le capteur a sa propre réponse : quand il ne voit pas une articulation, il [calcule sa position à partir de celles qui l'entourent](https://learn.microsoft.com/en-us/previous-versions/windows/kinect/dn758896%28v=ieb.10%29) et la marque comme déduite. Mon sketch ne lit jamais cette marque. Il fait donc autant confiance à une supposition qu'à une main bien visible.
+
 ## Un squelette qu'on peut rejouer
 
-Tester des gestes tout seul est fatigant : on change un nombre, on marche jusqu'au capteur, on tape des mains, on revient. Le sketch a donc un deuxième mode, qui lit un squelette enregistré dans un fichier JSON et le joue en boucle, une image à la fois, à travers exactement les mêmes fonctions. Deux boutons l'arrêtent et le relancent, et un troisième appelle [`saveGif`](https://p5js.org/reference/p5/saveGif/) de p5.js, qui enregistre le canevas pendant quelques secondes et télécharge le fichier. L'animation du début sort de ce bouton.
+Tester des gestes tout seul est fatigant : on change un nombre, on marche jusqu'au capteur, on tape des mains, on revient. Le sketch a donc un deuxième mode, qui lit un squelette enregistré dans un fichier JSON et le joue en boucle, une image à la fois, à travers exactement les mêmes fonctions. Deux boutons l'arrêtent et le relancent, et un troisième appelle [`saveGif`](https://p5js.org/reference/p5/saveGif/) de p5.js, qui enregistre le canevas pendant quelques secondes et télécharge le fichier. L'animation du début sort de ce bouton. Le [sketch au complet](https://github.com/antoinebou12/kinect-experiment/blob/main/gesture/sketch.js) est sur GitHub.
 
 *Schéma : Les fonctions de gestes reçoivent le même genre de corps dans les deux modes. Ce que je corrige sur l'enregistrement est donc corrigé aussi pour le vrai capteur.*
 

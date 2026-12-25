@@ -38,6 +38,10 @@ Les étapes se chevauchent, alors les voici dans l'ordre avant les histoires.
 | Mars 2025 à janvier 2026 | IMC2 | Pipelines et infrastructure infonuagique |
 | Août 2026 à janvier 2027 | La Caisse | Passage d'applications vers des conteneurs AWS |
 
+Les quatre dernières années sont les plus chargées. Deux fois, quatre de ces étapes ont roulé en même temps :
+
+![Ligne du temps de janvier 2023 à janvier 2027 avec sept barres : AlgoÉTS, IONODES, la maîtrise, l'enseignement à l'ÉTS, l'enseignement à Polytechnique, l'IMC2 et La Caisse](./images/overlap-fr.svg "Les périodes ombrées sont celles où quatre engagements se superposaient : de septembre 2024 à janvier 2025, et de mars 2025 à janvier 2026.")
+
 ## Les jeux d'abord, puis un makerspace
 
 Flash était un bel endroit pour commencer. Une boucle tournait, un score montait, et un ami pouvait cliquer sur le résultat. J'ai appris le HTML et le JavaScript en chemin, puis je suis passé vers 2015 à des moteurs plus lourds. J'y ai refait de vieux favoris avec Unity, CryEngine et Unreal, où un seul élément de décor pouvait demander une semaine avant d'avoir l'air correct.

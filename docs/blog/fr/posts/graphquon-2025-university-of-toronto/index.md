@@ -42,7 +42,7 @@ J'ai commencé par des objets qu'on a chez soi. Les rayures d'un bol à mélange
 
 ![L'intérieur d'un bol à mélanger pâle couvert de fines rayures circulaires](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/images/mixing-bowl-scratches.jpg "Le bol à mélanger des diapositives. Ses rayures suivent le mouvement du brassage.")
 
-Venait ensuite la question pour une salle d'infographistes : une simulation peut-elle écrire cette biographie toute seule, pendant qu'elle tourne? La présentation suit les étapes. Quand deux corps se touchent, on compare leur dureté, et seul le plus mou s'use. On trouve la zone exacte du contact. On calcule à quelle vitesse elle glisse et à quel point la friction tire. On ajoute le résultat à la texture.
+Venait ensuite la question pour une salle d'infographistes : une simulation peut-elle écrire cette biographie toute seule, pendant qu'elle tourne ? La présentation suit les étapes. Quand deux corps se touchent, on compare leur dureté, et seul le plus mou s'use. On trouve la zone exacte du contact. On calcule à quelle vitesse elle glisse et à quel point la friction tire. On ajoute le résultat à la texture.
 
 Une texture, ici, est l'image enroulée autour d'un objet 3D, comme du papier autour d'un cadeau. Écrire dedans change l'apparence de l'objet et laisse sa forme tranquille.
 
@@ -54,7 +54,7 @@ Le bol et le plat suivent cette liste. Une cuillère glisse en rond, alors les m
 
 ## La question qui est revenue
 
-GraphQuon existe pour les commentaires, et ceux que j'ai reçus portaient sur la preuve. Comment valider ce genre d'usure sur de vraies choses, des vêtements par exemple, au lieu de rester en simulation?
+GraphQuon existe pour les commentaires, et ceux que j'ai reçus portaient sur la preuve. Comment valider ce genre d'usure sur de vraies choses, des vêtements par exemple, au lieu de rester en simulation ?
 
 Les diapositives contenaient un début de réponse : un capteur GelSight, un banc qui frotte des échantillons contre un abrasif et un atlas d'états d'usure entre lesquels interpoler.
 

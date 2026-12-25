@@ -1,0 +1,14 @@
+start
+:Install LG's Developer\nMode app;
+:Root the TV with pwnLG;
+if (Is the app still there?) then (yes)
+  :Uninstall it;
+else (no)
+endif
+:Reboot;
+if (Did the launcher\ncome back?) then (yes)
+  :Leave the app off\nfor good;
+else (no)
+  :Remove the app and\nroot the TV again;
+endif
+stop

@@ -1,0 +1,14 @@
+[data-lab="gpushare"] .gpu-head { margin: 1.25rem 0 .5rem !important; font-weight: 600; }
+[data-lab="gpushare"] .gpu-cards { display: grid; gap: 0 2rem; }
+[data-lab="gpushare"] .gpu-bar { display: flex; gap: 2px; padding: 3px; border: 2px solid var(--text-muted); border-radius: 6px; }
+[data-lab="gpushare"] .gpu-bar > * { flex: 0 1 0; display: grid; place-content: center; min-width: 0; min-height: 4.5rem; padding: 0 .1rem; overflow: hidden; text-align: center; }
+[data-lab="gpushare"] .gpu-bar > span { color: var(--text-muted); font-size: .875rem; line-height: 1.25; }
+[data-lab="gpushare"] :is(.gpu-bar, .gpu-wait) button { border: 1px solid var(--lab-a); border-radius: 3px; background: color-mix(in srgb, var(--lab-a) 16%, var(--surface-1)); color: var(--text-strong); line-height: 1.25; }
+[data-lab="gpushare"] .gpu-bar button.whole { background: linear-gradient(90deg, color-mix(in srgb, var(--lab-a) 28%, var(--surface-1)) var(--used), var(--surface-1) var(--used)); }
+[data-lab="gpushare"] button :is(b, span) { display: block; }
+[data-lab="gpushare"] button span { font-size: .8125rem; font-weight: 400; }
+.demo .gpu-wait { display: flex; flex-wrap: wrap; gap: .5rem; min-height: 3.6rem; margin: 0 !important; padding: 0 !important; list-style: none !important; }
+.demo .gpu-wait li { margin: 0 !important; padding: 0 !important; }
+.demo[data-lab="gpushare"] .gpu-wait button { border-style: dashed; border-color: var(--lab-b); background: none; min-height: 3.4rem; }
+[data-lab="gpushare"] .demo-say { min-height: 5.1em; }
+@media (min-width: 48rem) { [data-lab="gpushare"] .gpu-cards { grid-template-columns: 1fr 1fr; } }

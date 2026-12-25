@@ -1,0 +1,3 @@
+[data-lab="hill"] .wide { stroke-width: 4; stroke-linecap: round; }
+[data-lab="hill"] .here { fill: var(--text-strong); stroke: var(--surface-1); stroke-width: 2; }
+[data-lab="hill"] .level { stroke-dasharray: 3 5; stroke: var(--text-muted); }

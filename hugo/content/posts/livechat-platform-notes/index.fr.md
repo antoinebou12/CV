@@ -29,7 +29,7 @@ ManyChat est un outil de marketing. Il automatise des conversations sur Instagra
 
 Kommunicate fait passer le robot en premier. Il répond à ce qu’il peut, puis transfère la conversation à une personne. L’entreprise héberge le tout, donc il n’y a rien à exploiter soi-même.
 
-Chatwoot est une boîte de réception partagée. Le clavardage du site, les courriels et les messageries arrivent dans une seule liste qu’une équipe peut se répartir. Le cœur est ouvert sous licence MIT, et on peut payer la version hébergée ou l’installer sur son propre serveur.
+Chatwoot est une boîte de réception partagée. Le clavardage du site, les courriels et les messageries arrivent dans une seule liste qu’une équipe peut se répartir. Le cœur est à code ouvert, sous licence MIT, et on peut payer la version hébergée ou l’installer sur son propre serveur.
 
 ![Page de réglages de Chatwoot listant des boîtes pour Telegram, Line, le clavardage web, WhatsApp et Messenger](images/chatwoot-inbox.png "Chatwoot traite chaque canal comme une boîte de réception. Capture du projet, interface de 2024.")
 
@@ -40,7 +40,7 @@ Côte à côte, les quatre donnent ceci :
 | 3CX | Un système téléphonique | Les mêmes personnes répondent aux appels et au clavardage | Les demandes durent plusieurs jours |
 | ManyChat | Un outil de marketing | On mène des campagnes sur les réseaux sociaux | Il vous faut un service de soutien |
 | Kommunicate | Un robot, puis une personne | Beaucoup de questions reviennent | Vous voulez l’héberger vous-même |
-| Chatwoot | Une boîte de réception partagée | Une équipe se répartit plusieurs canaux | Personne ne peut s’occuper d’un serveur |
+| Chatwoot | Une boîte de réception partagée | Une équipe se répartit plusieurs canaux | Personne ne peut s’occuper d’un serveur et vous ne voulez pas payer l’hébergement |
 
 ## Ce dont l’équipe avait besoin
 
@@ -64,7 +64,7 @@ Il y avait un prix à payer. Un système téléphonique avec un clavardage est m
 
 ## Si vous choisissez aujourd’hui
 
-Je poserais les mêmes quatre questions aujourd’hui, et une autre avant elles : qu’est-ce que vous payez déjà ? En lisant du haut vers le bas, le premier oui indique où je commencerais à regarder.
+Je poserais les mêmes quatre questions aujourd’hui, et une autre avant elles : qu’est-ce que vous payez déjà ? En lisant de haut en bas, le premier oui indique où je commencerais à regarder.
 
 {{< diagram "article-choice" "Une première direction seulement. Essayez le produit avec les personnes qui répondront avant de signer quoi que ce soit." >}}
 

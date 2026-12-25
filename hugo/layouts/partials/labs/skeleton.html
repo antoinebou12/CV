@@ -1,0 +1,20 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="skeleton" hidden>
+  <p class="demo-ask">{{ if $fr }}Trouverez-vous une pose sans aucun geste ?{{ else }}Can you find a pose with no gesture at all?{{ end }}</p>
+  <div class="demo-plot"><svg data-stage viewBox="0 0 640 480" tabindex="0" role="group" aria-label="{{ if $fr }}Un squelette de 25 points. Glissez un point, ou choisissez-le dans la liste et déplacez-le avec les flèches du clavier.{{ else }}A skeleton of 25 dots. Drag a dot, or choose it in the list and move it with the arrow keys.{{ end }}"></svg></div>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <fieldset>
+      <legend>{{ if $fr }}Poses de départ{{ else }}Starting poses{{ end }}</legend>
+      <div class="demo-choice">
+        <button type="button" data-pose="rest">{{ if $fr }}Au repos{{ else }}At rest{{ end }}</button>
+        <button type="button" data-pose="clap">Clap</button>
+        <button type="button" data-pose="crossed">{{ if $fr }}Mains croisées{{ else }}Hands crossed{{ end }}</button>
+        <button type="button" data-pose="raised">{{ if $fr }}Bras en l’air{{ else }}Arms in the air{{ end }}</button>
+      </div>
+    </fieldset>
+    <label>{{ if $fr }}Point choisi{{ else }}Chosen dot{{ end }}<select data-in="joint"></select></label>
+    <label class="demo-check"><input type="checkbox" data-in="gone"> {{ if $fr }}Retirer ce point des données{{ else }}Remove this dot from the data{{ end }}</label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Les règles, leur ordre et leurs seuils sont ceux du sketch. Les poses sont inventées, les effets sont figés au lieu de bouger, et les lignes pointillées montrent les limites du code, que le sketch ne dessine pas. Les noms des gestes restent en anglais, comme à l’écran.{{ else }}The rules, their order and their limits are the sketch’s own. The poses are invented, the effects are frozen instead of moving, and the dashed lines show the limits in the code, which the sketch does not draw.{{ end }}</p>
+</div>

@@ -98,9 +98,15 @@ The OK sign compared the thumb with the index finger. The Kinect v2 has no index
 
 Hand Up and Hand Down were wrong in the other direction. Each one looks at either hand, so with one arm up and one down, both are true. You can see the same kind of overlap in the recording, where a single pose is labelled clapping, hand up and hands crossed at once. None of those is false. The sketch has no idea which one you meant, and it would need an order of priority to choose.
 
+"Up" was also more generous than it sounds. My code compares the hand with the joint at the base of the spine, so a hand on your belly counts as raised. That leaves no resting position: a hand is either above that point or below it. The recording lasts 300 frames, and every one of them has a label.
+
+Here are the same rules on a skeleton you can move. Drag the hands and look for a pose with no gesture, then remove a dot from the data to see what survives.
+
+Losing one hand silences all six gestures, because my functions read its position without checking that it is there. Only the OK sign checked. The sensor has its own answer to this: when it cannot see a joint, it [works out a position from the joints around it](https://learn.microsoft.com/en-us/previous-versions/windows/kinect/dn758896%28v=ieb.10%29) and marks it as inferred. My sketch never reads that mark, so it trusts a guess as much as a hand it can see.
+
 ## A skeleton you can replay
 
-Testing gestures alone is tiring: you change a number, walk to the sensor, clap, walk back. So the sketch has a second mode that reads a recorded skeleton from a JSON file and plays it in a loop, one frame at a time, through exactly the same functions. Two buttons stop and restart it, and a third calls p5.js's [`saveGif`](https://p5js.org/reference/p5/saveGif/), which records the canvas for a few seconds and downloads the file. The animation above came out of that button.
+Testing gestures alone is tiring: you change a number, walk to the sensor, clap, walk back. So the sketch has a second mode that reads a recorded skeleton from a JSON file and plays it in a loop, one frame at a time, through exactly the same functions. Two buttons stop and restart it, and a third calls p5.js's [`saveGif`](https://p5js.org/reference/p5/saveGif/), which records the canvas for a few seconds and downloads the file. The animation above came out of that button. The [whole sketch](https://github.com/antoinebou12/kinect-experiment/blob/main/gesture/sketch.js) is on GitHub.
 
 *Diagram: The gesture functions receive the same kind of body in both modes, so what I fix on the recording is fixed for the live sensor too.*
 

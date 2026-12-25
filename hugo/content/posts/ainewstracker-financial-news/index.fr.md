@@ -60,6 +60,12 @@ La nouvelle entre dans la base comme une mauvaise nouvelle, avec un score de 0,9
 
 Rien n'a planté. Chaque article recevait une étiquette, un score assuré et une place dans la base. L'erreur est restée de 2023 jusqu'en octobre 2026, quand une personne a envoyé ce correctif, quelques jours avant d'ajouter un flux destiné à un autre service.
 
+Vous pouvez remettre l'erreur en place. Choisissez « Le profit double », puis cochez la dernière case.
+
+{{< try "sentiment" >}}
+
+Les barres ne bougent pas. Seuls les noms changent de place, et rien à l'écran n'a l'air brisé.
+
 Je sais comment l'attraper. Un seul test aurait suffi : donner à la fonction une phrase comme « les profits ont doublé ce trimestre » et vérifier que la réponse est positive. Les tests du dépôt couvraient la base, les routes et les modèles de données, et aucun ne posait au modèle de sentiment une question dont on connaissait la réponse. Il pourrait ressembler à ceci, une ébauche qui n'est pas dans le dépôt :
 
 ```python

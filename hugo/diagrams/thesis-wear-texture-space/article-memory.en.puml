@@ -1,0 +1,12 @@
+component "Physics step" as p
+rectangle "New position\nof the objects" as m
+rectangle "Each contact:\nplace, speed, friction" as n
+component "Energy lost to friction,\ncell by cell" as e
+database "Maps in the texture:\ndistance, direction, wear" as t
+rectangle "Worn surface\non screen" as s
+p -down-> n
+n -left-> m
+m -up-> p : next step,\ncontact forgotten
+n -down-> e : where the\nshapes overlap
+e -down-> t : added,\nnever erased
+t -down-> s

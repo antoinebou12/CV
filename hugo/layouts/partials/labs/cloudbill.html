@@ -1,0 +1,18 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="cloudbill" hidden>
+  <p class="demo-ask">{{ if $fr }}Le lab est fini après deux heures. Que faites-vous du serveur ?{{ else }}The lab is over after two hours. What do you do with the server?{{ end }}</p>
+  <div class="demo-controls">
+    <fieldset>
+      <legend>{{ if $fr }}En partant{{ else }}On your way out{{ end }}</legend>
+      <label class="demo-check"><input type="radio" name="cloudbill-end" data-in="end" value="on" checked> {{ if $fr }}J’oublie : il reste allumé{{ else }}I forget: it stays on{{ end }}</label>
+      <label class="demo-check"><input type="radio" name="cloudbill-end" data-in="end" value="stop"> {{ if $fr }}Je l’arrête{{ else }}I stop it{{ end }}</label>
+      <label class="demo-check"><input type="radio" name="cloudbill-end" data-in="end" value="gone"> {{ if $fr }}Je le supprime, avec son disque{{ else }}I delete it, disk included{{ end }}</label>
+    </fieldset>
+    <label>{{ if $fr }}Je rouvre mon compte le jour :{{ else }}I open my account again on day:{{ end }} <span class="val" data-dayout></span><input type="range" data-in="day" min="1" max="30" value="30"></label>
+    <label class="demo-check"><input type="checkbox" data-in="alert"> {{ if $fr }}Alerte de budget à 5 ${{ else }}Budget alert at $5{{ end }}</label>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="b">{{ if $fr }}Votre facture{{ else }}Your bill{{ end }}</li><li>{{ if $fr }}Si personne ne regarde{{ else }}If nobody looks{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Les prix sont inventés : 0,10 $ l’heure pour le serveur, 0,01 $ l’heure pour son disque. Ce ne sont pas ceux d’AWS. Dès que vous rouvrez le compte ou lisez l’alerte, vous supprimez tout. Le courriel arrive ici au plus 12 heures après le dépassement.{{ else }}The prices are invented: $0.10 an hour for the server, $0.01 an hour for its disk. They are not AWS prices. As soon as you open the account or read the alert, you delete everything. Here the email comes at most 12 hours after the limit is passed.{{ end }}</p>
+</div>

@@ -188,3 +188,19 @@ test('table headings keep their words whole, and small tables stay tables on a p
   await expect(tables.first().locator('thead')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test('each arrow of a sequence figure starts under its own actor, in an article and on a project page', async ({ page }) => {
+  for (const path of ['posts/marketwatch-python-trading/', 'projects/notes/marketwatch/']) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(blog('en', path));
+    const off = await page.locator('.seq').first().evaluate(figure => {
+      const box = figure.querySelector('.seq-steps')!.getBoundingClientRect(), n = figure.querySelectorAll('.seq-actors span').length;
+      return [...figure.querySelectorAll<HTMLElement>('.seq-steps > :is(.right, .left)')].map(step => {
+        const at = Number(getComputedStyle(step).getPropertyValue('--at'));
+        return Math.abs(step.getBoundingClientRect().left - box.left - (at - .5) * box.width / n);
+      });
+    });
+    expect(off.length, path).toBeGreaterThan(3);
+    expect(Math.max(...off), path).toBeLessThan(3);
+  }
+});
