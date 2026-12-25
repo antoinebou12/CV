@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/codepen-demos-antoinebou13/index.md
 - Publié: 2017-01-10
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Tags: CodePen, Frontend, JavaScript, Canvas, HTML
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -54,6 +54,10 @@ Prenons un compte à rebours de cinq minutes, et supposons que le navigateur ne 
 | Après une autre minute, onglet caché | 3:40 | 3:00 |
 
 Le premier a maintenant 40 secondes de retard et ne les rattrapera jamais. Le second peut manquer autant de battements qu'on veut. Au prochain, il regarde l'heure et affiche la bonne valeur.
+
+Cachez l'onglet plus longtemps, ou laissez passer moins de tics.
+
+À 60 tics par minute, les deux minuteries ne diffèrent jamais. Voilà pourquoi la première version avait l'air juste le jour où elle a été écrite.
 
 ## Un petit terminal
 

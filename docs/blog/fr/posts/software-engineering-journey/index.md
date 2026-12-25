@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/software-engineering-journey/index.md
 - Publié: 2023-12-30
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Tags: Software Engineering, Career, Enseignement, DevSecOps, Computer Graphics
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -68,6 +68,10 @@ Après l'analyseur     code PUMP-7, prix 24.95
 ```
 
 Une virgule pour les décimales, un autre nom pour le code, un prix en cents : chaque différence est banale, et chacune donne un mauvais prix si personne ne la remarque.
+
+Voici les trois lignes avec un programme qui les lit trop vite. Cochez la case pour lui apprendre les habitudes de chaque fournisseur, ou changez les lignes.
+
+Un prix qui a l'air valide est le plus dangereux, parce qu'aucune erreur ne le signale. La règle propre à chaque fournisseur a sa place à un seul endroit, à l'entrée, et elle mérite un test.
 
 À l'été 2023, j'ai rejoint IONODES comme développeur infonuagique sur une plateforme de vidéo et d'objets connectés. J'y ai conçu un modèle d'abonnement à trois niveaux avec Auth0 et relié les journaux C# à Sentry, une combinaison sur laquelle je travaille encore sous forme de [paquet .NET à code source ouvert](https://antoineboucher.info/CV/blog/fr/posts/serilog-sentrysdk-structured-errors/).
 

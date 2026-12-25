@@ -38,6 +38,10 @@ My launcher was in there. So was the [Homebrew Channel](https://github.com/webos
 
 That explains why restarting did not help. The repair tool had been erased along with the thing it was supposed to repair.
 
+The timer is easy to underestimate, because nothing happens for weeks. Move the days forward.
+
+Extending the session works, and it turns the TV into a chore with a deadline. The repair below is the version where the days stop counting.
+
 ## Getting it back, for good this time
 
 The repair took three steps:

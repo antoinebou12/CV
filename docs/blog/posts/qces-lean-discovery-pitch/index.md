@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/qces-lean-discovery-pitch/index.md
 - Published: 2024-06-15
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Tags: QcES, Entrepreneurship, Lean Startup, Pitch
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -53,6 +53,10 @@ The washing machines show the difference:
 | Would you pay for it? | What have you already tried so you don't wait? |
 
 The left column asks about the future, where saying yes is free. The right column asks about something that already happened. Someone who shrugs and says they do their laundry on Tuesday mornings has just told you a lot, possibly that they don't need you.
+
+Now it is your turn. This tenant has time for three questions.
+
+The kind answers are the ones that feel best to hear. The useful ones are a little disappointing, and they arrive before anything has been built.
 
 The people worth talking to go beyond the obvious customer: users of a substitute, experts, suppliers. And it does not end after the first round. Every change of direction sends you back to ask again.
 

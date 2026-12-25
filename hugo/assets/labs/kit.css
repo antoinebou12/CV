@@ -1,5 +1,6 @@
 /* Shared by the small demos (assets/labs/kit.js). */
 .demo.mini { padding-block: 1.25rem; border-block: 1px solid var(--surface-border); }
+.mini .demo-plot { min-height: 0; } /* no empty band under a short drawing */
 .demo .demo-ask { max-width: 60ch; text-wrap: balance; font: 600 1.35rem/1.3 var(--type-display); }
 .demo-plot .line { fill: none; stroke: var(--lab-c); stroke-width: 2.25; stroke-linejoin: round; }
 .demo-plot .line.a { stroke: var(--lab-a); }

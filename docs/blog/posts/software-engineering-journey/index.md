@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/software-engineering-journey/index.md
 - Published: 2023-12-30
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Tags: Software Engineering, Career, Teaching, DevSecOps, Computer Graphics
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -68,6 +68,10 @@ After the parser   code PUMP-7, price 24.95
 ```
 
 A comma for the decimals, a different name for the code, a price in cents: each one is trivial, and each one is a wrong price if nobody notices.
+
+Here are the three lines with a program that reads them too quickly. Tick the box to teach it each supplier's habits, or change the lines.
+
+A price that looks valid is the dangerous kind, because no error points to it. The rule about each supplier belongs in one place, at the door, and it needs a test.
 
 In the summer of 2023 I joined IONODES as a cloud developer on a video and IoT platform. I designed its three-tier subscription model with Auth0 and connected its C# logs to Sentry, a combination I still work on as an [open-source .NET package](https://antoineboucher.info/CV/blog/posts/serilog-sentrysdk-structured-errors/).
 

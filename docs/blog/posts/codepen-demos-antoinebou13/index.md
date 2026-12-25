@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/codepen-demos-antoinebou13/index.md
 - Published: 2017-01-10
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Tags: CodePen, Frontend, JavaScript, Canvas, HTML
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -54,6 +54,10 @@ Take a five-minute countdown, and suppose the browser lets only 20 ticks through
 | After one more minute, tab hidden | 3:40 | 3:00 |
 
 The first timer is now 40 seconds late and will never catch up. The second one can miss any number of ticks. At the next one it looks at the clock and shows the right time.
+
+Hide the tab for longer, or let fewer ticks through.
+
+At 60 ticks a minute the two timers never differ. That is why the first version looked right on the day it was written.
 
 ## A tiny terminal
 

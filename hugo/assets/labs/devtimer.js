@@ -9,7 +9,7 @@ mini('devtimer', k => {
     const d = Math.floor(left / 24), h = left % 24;
     k.say(v.gone ? L('No app, no session, no countdown. The number of days no longer matters.', 'Pas d’application, pas de session, pas de compte à rebours. Le nombre de jours n’a plus d’importance.')
       : erased ? L('The session is over, so the folder is gone. The repair tool was inside, and a restart brings back LG’s home page.', 'La session est finie, donc le dossier a disparu. L’outil de réparation était dedans, et un redémarrage ramène la page d’accueil de LG.')
-        : v.renew ? L(`${d} days and ${h} hours left. It holds for as long as you never forget.`, `Il reste ${d} jours et ${h} heures. Ça tient tant que vous n’oubliez jamais.`)
-          : L(`${d} days and ${h} hours left. Nothing on the screen warns you.`, `Il reste ${d} jours et ${h} heures. Rien à l’écran ne vous prévient.`));
+        : v.renew ? L(`${d} ${d === 1 ? 'day' : 'days'} and ${h} hours left. It holds for as long as you never forget.`, `Il reste ${d} ${d > 1 ? 'jours' : 'jour'} et ${h} heures. Ça tient tant que vous n’oubliez jamais.`)
+          : L(`${d} ${d === 1 ? 'day' : 'days'} and ${h} hours left. Nothing on the screen warns you.`, `Il reste ${d} ${d > 1 ? 'jours' : 'jour'} et ${h} heures. Rien à l’écran ne vous prévient.`));
   });
 });

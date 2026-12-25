@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/qces-lean-discovery-pitch/index.md
 - Publié: 2024-06-15
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Tags: QcES, Entrepreneurship, Lean Startup, Pitch
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -53,6 +53,10 @@ Les laveuses montrent la différence :
 | Paieriez-vous pour ça ? | Qu'avez-vous déjà essayé pour ne pas attendre ? |
 
 La colonne de gauche parle de l'avenir, où dire oui ne coûte rien. Celle de droite parle de quelque chose qui est déjà arrivé. Quelqu'un qui hausse les épaules et répond qu'il fait son lavage le mardi matin vient de vous en apprendre beaucoup, peut-être qu'il n'a pas besoin de vous.
+
+À vous maintenant. Ce locataire a le temps de répondre à trois questions.
+
+Les réponses aimables sont les plus agréables à entendre. Les réponses utiles sont un peu décevantes, et elles arrivent avant qu'on ait construit quoi que ce soit.
 
 Les gens à qui parler dépassent le client évident : ceux qui utilisent un substitut, les experts, les fournisseurs. Et ça ne s'arrête pas après la première série. Chaque changement de direction renvoie poser des questions.
 
