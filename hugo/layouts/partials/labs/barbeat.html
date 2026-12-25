@@ -1,0 +1,14 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="barbeat" hidden>
+  <p class="demo-ask">{{ if $fr }}Réglez les barres de la carte sur votre chanson.{{ else }}Tune the card’s bars to your song.{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Tempo, en battements par minute :{{ else }}Tempo, in beats per minute:{{ end }} <span class="val" data-tempoout></span><input type="range" data-in="tempo" min="60" max="200" value="120"></label>
+    <label>{{ if $fr }}Énergie :{{ else }}Energy:{{ end }} <span class="val" data-energyout></span><input type="range" data-in="energy" min="0" max="100" value="60"></label>
+    <label>{{ if $fr }}Nombre de barres :{{ else }}Number of bars:{{ end }} <span class="val" data-barsout></span><input type="range" data-in="bars" min="8" max="80" value="40"></label>
+    <div class="demo-row"><button type="button" data-pause>Pause</button></div>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="barbeat-line"><code data-css></code></p>
+  <p class="demo-note">{{ if $fr }}Les durées suivent <code>generate_bar_css</code>, avec sa variation de 10 % au plus par barre. Le mouvement est redessiné pour cette page.{{ else }}The durations follow <code>generate_bar_css</code>, with its variation of up to 10% per bar. The movement is redrawn for this page.{{ end }}</p>
+</div>

@@ -1,7 +1,7 @@
 ---
 title: "WearMachine : un banc qui use des échantillons de façon mesurée"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Fichiers CAO, code Arduino et guide de câblage d'un petit banc qui frotte des échantillons sur du papier abrasif pour numériser et mesurer leur usure."
 translationKey: repository-note-wearmachine
 repository_note: "WearMachine"
@@ -116,6 +116,12 @@ void runTest(float distanceMm) {
 {{< /walk >}}
 
 Avec une course de 100 mm, `run 450` donne deux allers-retours complets (400 mm) et un dernier de 25 mm dans chaque sens.
+
+La distance ne vaut que ce que valent les deux nombres au début du fichier. Demandez une distance, puis changez le réglage du pilote du moteur sans prévenir le programme.
+
+{{< try "strokes" >}}
+
+L'Arduino compte des impulsions et ne voit jamais le chariot : il ne peut pas s'en rendre compte. C'est pourquoi le premier essai se vérifie à la règle : demandez un passage, mesurez-le, et corrigez `PULSES_PER_REV` ou `LEAD_MM`.
 
 ## Vue 3D des pièces {#model}
 

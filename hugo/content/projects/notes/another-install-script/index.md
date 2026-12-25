@@ -1,7 +1,7 @@
 ---
 title: "another-install-script: set up a server from a menu"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "A Bash menu that installs base tools, Docker and self-hosted services on a personal Linux server, for people tired of repeating the same setup."
 translationKey: repository-note-another-install-script
 repository_note: "another-install-script"
@@ -115,6 +115,12 @@ exec_root() {
 5-6 | A normal user gets `sudo` added, and the command is printed first, so you see what runs as root.
 11 | It reports success whatever the command did, so a failed install does not stop the script.
 {{< /walk >}}
+
+Joining the arguments has another effect. Line 2 forgets where each one started, so the quotes you typed are lost. Try a few commands.
+
+{{< try "execroot" >}}
+
+The usual repair is to run `"$@"`, which keeps each argument whole, and to return the result of the command. The calls that pass one long quoted text would then have to be written as separate words.
 
 ## Install
 

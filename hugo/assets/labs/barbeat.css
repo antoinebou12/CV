@@ -1,0 +1,3 @@
+[data-lab="barbeat"] .demo-row { align-self: end; }
+.demo[data-lab="barbeat"] .barbeat-line { margin: 1rem 0 0 !important; overflow-wrap: anywhere; }
+[data-lab="barbeat"] .barbeat-line code { white-space: normal; }

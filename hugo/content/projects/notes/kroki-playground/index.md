@@ -1,7 +1,7 @@
 ---
 title: "kroki-playground: write a diagram and see it live"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "A Next.js editor that previews Kroki diagrams as you type, shares them through the address bar and offers a small rendering API."
 translationKey: repository-note-kroki-playground
 repository_note: "kroki-playground"
@@ -113,6 +113,12 @@ void (async () => {
 {{< /walk >}}
 
 React runs the cleanup just after this excerpt: it sets the flag to `true` as soon as the text or type changes. The old request still reaches Kroki, only its answer is ignored. A real cancellation, or a short pause before asking, would also spare the server.
+
+Set the delays yourself. The first answer starts slower than the second, as on a bad connection. Then untick the box.
+
+{{< try "late" >}}
+
+The flag costs one line, and without it the page would be right most of the time. That is what makes this kind of bug hard to find: it needs a slow answer at the wrong moment.
 
 To see what `encodeDiagramPayload` does to a text, try the [link maker on the uml-skill page]({{< ref "/projects/notes/uml-skill/index.md" >}}#link). It follows the same two steps.
 

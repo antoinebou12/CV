@@ -1,0 +1,13 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="gridtile" hidden>
+  <p class="demo-ask">{{ if $fr }}La même tuile, sur un grand écran puis sur un téléphone ?{{ else }}The same tile, on a big screen and then on a phone?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Largeur de la page :{{ else }}Width of the page:{{ end }} <span class="val" data-pageout></span><input type="range" data-in="page" min="320" max="1600" step="10" value="1400"></label>
+    <label>{{ if $fr }}Colonne de départ :{{ else }}Starting column:{{ end }} <span class="val" data-xout></span><input type="range" data-in="x" min="0" max="11" value="4"></label>
+    <label>{{ if $fr }}Largeur, en colonnes :{{ else }}Width, in columns:{{ end }} <span class="val" data-wout></span><input type="range" data-in="w" min="1" max="12" value="4"></label>
+    <label>{{ if $fr }}Hauteur, en rangées :{{ else }}Height, in rows:{{ end }} <span class="val" data-hout></span><input type="range" data-in="h" min="1" max="20" value="10"></label>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}La tuile est enregistrée en colonnes et en rangées. Les rangées de 24 pixels et l’écart de 1 pixel viennent du projet. Le nombre de colonnes selon la largeur suit les valeurs par défaut de la bibliothèque vue-grid-layout.{{ else }}A tile is saved in columns and rows. The 24 pixel rows and the 1 pixel gap come from the project. The number of columns for each width follows the defaults of the vue-grid-layout library.{{ end }}</p>
+</div>

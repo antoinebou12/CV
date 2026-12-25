@@ -1,7 +1,7 @@
 ---
 title: "D2COpenAIPlugin: diagram links for ChatGPT"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "A small web service that turns PlantUML, Mermaid, D2 or Kroki source into diagram links for a Custom GPT or a ChatGPT app."
 translationKey: repository-note-d2copenaiplugin
 repository_note: "D2COpenAIPlugin"
@@ -121,6 +121,12 @@ async def generate_with_uml_mcp(lang: str, diagram_type: str, code: str, theme: 
 14-23 | Prefers the structured answer; older servers may only send JSON as text.
 24-26 | Checks that there is a link, then returns the same three fields as before, with your own source as `content`.
 {{< /walk >}}
+
+Fill in the three fields as ChatGPT would, and see what is left of them when they reach uml-mcp.
+
+{{< try "toolcall" >}}
+
+A clear refusal is part of the design here. A person would shrug at a 422, but a model reads which field is wrong and tries again.
 
 ## Run it and host it
 

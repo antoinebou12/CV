@@ -1,0 +1,14 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="strokes" hidden>
+  <p class="demo-ask">{{ if $fr }}La machine dit « terminé ». A-t-elle glissé la bonne distance ?{{ else }}The machine says "done". Did it slide the right distance?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Distance demandée :{{ else }}Distance you ask for:{{ end }} <span class="val" data-distout></span><input type="range" data-in="dist" min="50" max="1000" step="50" value="450"></label>
+    <label>{{ if $fr }}Longueur d’un passage :{{ else }}Length of one pass:{{ end }} <span class="val" data-strokeout></span><input type="range" data-in="stroke" min="40" max="150" step="10" value="100"></label>
+    <label>{{ if $fr }}Réglage du pilote du moteur{{ else }}Setting on the motor driver{{ end }}
+      <select data-in="driver"><option value="2000">{{ if $fr }}2000 impulsions par tour{{ else }}2000 pulses per turn{{ end }}</option><option value="1600">{{ if $fr }}1600 impulsions par tour{{ else }}1600 pulses per turn{{ end }}</option><option value="3200">{{ if $fr }}3200 impulsions par tour{{ else }}3200 pulses per turn{{ end }}</option></select></label>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="c">{{ if $fr }}Ce que le programme croit{{ else }}What the program believes{{ end }}</li><li class="a">{{ if $fr }}Où est le chariot{{ else }}Where the carriage is{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Le calcul suit <code>runTest</code>, avec les valeurs du fichier : 2000 impulsions par tour et 8 mm par tour. Le graphique montre la position du chariot, en millimètres, pendant l’essai.{{ else }}The calculation follows <code>runTest</code>, with the values in the file: 2000 pulses per turn and 8 mm per turn. The graph shows where the carriage is, in millimetres, during the run.{{ end }}</p>
+</div>

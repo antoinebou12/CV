@@ -1,7 +1,7 @@
 ---
 title: "DasherControl : un tableau de bord maison en Rust et Vue"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Un tableau de bord auto-hébergé où l'on dispose applications web, raccourcis et un petit panneau Docker sur une grille, pour un serveur à la maison."
 translationKey: repository-note-dashercontrol
 repository_note: "DasherControl"
@@ -67,6 +67,12 @@ Voici le texte d'une tuile, tel que la page l'envoie quand on enregistre. L'adre
 ```
 
 La grille a 12 colonnes : une largeur de 4 prend donc le tiers de la page. Les rangées font 24 pixels de haut avec 1 pixel entre elles : dix rangées en font donc 249.
+
+Ce tiers vaut pour un écran large. La grille a aussi un mode adaptatif, activé dans le code, qui utilise moins de colonnes sur une page étroite. Rétrécissez la page et regardez la tuile.
+
+{{< try "gridtile" >}}
+
+Enregistrer des colonnes plutôt que des pixels permet à une même disposition de servir sur plusieurs écrans. En échange, une tuile de quatre colonnes peut couvrir le tiers d'un écran et la totalité d'un autre.
 
 ## Vérifier qui vous êtes
 

@@ -1,0 +1,16 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="filesign" hidden>
+  <p class="demo-ask">{{ if $fr }}Pouvez-vous tromper le serveur en renommant un fichier ?{{ else }}Can you fool the server by renaming a file?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Ce que le fichier contient vraiment{{ else }}What the file really contains{{ end }}
+      <select data-in="kind"><option value="png">{{ if $fr }}Une image PNG{{ else }}A PNG picture{{ end }}</option><option value="pdf">PDF</option><option value="jpg">{{ if $fr }}Une photo JPEG{{ else }}A JPEG photo{{ end }}</option><option value="zip">{{ if $fr }}Une archive ZIP{{ else }}A ZIP archive{{ end }}</option><option value="gif">{{ if $fr }}Une image GIF{{ else }}A GIF picture{{ end }}</option></select></label>
+    <label>{{ if $fr }}Nom du fichier (modifiez-le){{ else }}File name (edit it){{ end }}<input type="text" data-in="name" value="sonata.pdf" maxlength="60" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+    <label>{{ if $fr }}Taille :{{ else }}Size:{{ end }} <span class="val" data-sizeout></span><input type="range" data-in="size" min="1" max="20" value="3"></label>
+  </div>
+  <table>
+    <thead><tr><th scope="col">{{ if $fr }}Étape{{ else }}Step{{ end }}</th><th scope="col">{{ if $fr }}Ce que le serveur voit{{ else }}What the server sees{{ end }}</th></tr></thead>
+    <tbody data-rows></tbody>
+  </table>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Rien n’est envoyé. L’ordre des étapes et la limite de 10 Mo sont ceux de <code>ConvertController</code>. Le nom au hasard est un exemple.{{ else }}Nothing is sent. The order of the steps and the 10 MB limit are those of <code>ConvertController</code>. The random name is an example.{{ end }}</p>
+</div>

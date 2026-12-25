@@ -1,0 +1,5 @@
+.demo[data-lab="execroot"] .execroot-line { margin: 1.25rem 0 0 !important; overflow-wrap: anywhere; }
+.demo[data-lab="execroot"] .execroot-head { margin: 1rem 0 .5rem !important; font-weight: 600; }
+.demo .execroot-parts { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 !important; padding: 0 !important; list-style: none !important; }
+.demo .execroot-parts li { max-width: 100%; margin: 0 !important; padding: .35rem .6rem !important; border: 1px solid var(--lab-a); overflow-wrap: anywhere; }
+.demo .execroot-parts code { padding: 0; background: none; white-space: normal; }

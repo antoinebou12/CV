@@ -1,7 +1,7 @@
 ---
 title: "kroki-playground : écrire un diagramme et le voir en direct"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Un éditeur Next.js qui affiche vos diagrammes Kroki pendant la saisie, les partage par la barre d'adresse et offre une petite API de rendu."
 translationKey: repository-note-kroki-playground
 repository_note: "kroki-playground"
@@ -113,6 +113,12 @@ void (async () => {
 {{< /walk >}}
 
 React exécute le nettoyage juste après cet extrait : il met le drapeau à `true` dès que le texte ou le type change. La vieille demande atteint quand même Kroki, seule sa réponse est ignorée. Une vraie annulation, ou une courte pause avant de demander, épargnerait aussi le serveur.
+
+Réglez les délais vous-même. La première réponse est plus lente que la deuxième, comme sur une mauvaise connexion. Décochez ensuite la case.
+
+{{< try "late" >}}
+
+Le drapeau coûte une ligne, et sans lui la page aurait raison la plupart du temps. C'est ce qui rend ce genre de bogue difficile à trouver : il lui faut une réponse lente au mauvais moment.
 
 Pour voir ce que `encodeDiagramPayload` fait d'un texte, essayez le [fabricant de liens de la page uml-skill]({{< ref "/projects/notes/uml-skill/index.md" >}}#link). Il suit les deux mêmes étapes.
 

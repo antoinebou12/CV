@@ -1,7 +1,7 @@
 ---
 title: "Maestro : d'une page de partition à un fichier MIDI"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Une application web d'équipe qui lit une partition numérisée avec Audiveris et rend un fichier MIDI, avec mon travail sur les conteneurs, la CI et le serveur."
 translationKey: repository-note-maestro
 repository_note: "Maestro"
@@ -69,6 +69,12 @@ Path filePath = FileUtil.saveFile(fileExtension, multipartFile, "In");
 7-11 | Le type est lu dans les premiers octets du fichier : renommer un fichier ne trompe pas la vérification.
 13-15 | Le fichier est sauvegardé sous un nom aléatoire de huit caractères, pour éviter les collisions.
 {{< /walk >}}
+
+Essayez de faire passer un fichier. Changez son contenu, puis son nom.
+
+{{< try "filesign" >}}
+
+Le contenu décide qui entre, mais la ligne 14 fait encore confiance au nom pour l'extension. Un PNG nommé `sonata.pdf` est enregistré comme un PDF, et un fichier sans extension finit en `.null`. Reprendre le type trouvé à la ligne 8 réglerait les deux cas. Je l'ai vu en lisant le code, sans envoyer de fichiers à l'application.
 
 ## Le tempo sans écraser le compositeur
 

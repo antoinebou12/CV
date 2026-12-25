@@ -1,7 +1,7 @@
 ---
 title: "CV : un seul dépôt pour un CV bilingue et un blogue de projets"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Le code de ce site : un CV bilingue en pages Web, en PDF et en JSON, et un blogue Hugo qui documente mes dépôts publics."
 translationKey: repository-note-cv
 repository_note: "CV"
@@ -48,6 +48,12 @@ Ensuite, ce sont des scripts qui la transportent :
 1. `build_resume.py` copie la moitié française dans `data/resume.fr.json` et la moitié anglaise dans `data/resume.en.json`.
 2. Le même script écrit chaque moitié dans un fichier LaTeX, sous forme de `\item`. Il place une barre oblique inverse devant des caractères comme `%` et `&`, que LaTeX prendrait sinon pour des commandes.
 3. `render_resume_md.py` transforme le JSON en `resume-fr.md` et `resume.md`.
+
+Écrivez votre propre ligne et voyez ce que chaque format demande.
+
+{{< try "oneline" >}}
+
+Du côté de LaTeX, la table n'a que huit entrées, celles dont mon texte a eu besoin jusqu'ici. Une accolade ou une barre oblique inverse passerait au travers, et je l'apprendrais quand le PDF ne se construirait plus.
 
 ![Le même emploi montré deux fois : une liste de cinq longs points sur la page Web, et quatre points courts dans le PDF](images/one-job.fr.webp "Le même emploi sur la page Web, en haut, et dans le PDF, en bas.")
 

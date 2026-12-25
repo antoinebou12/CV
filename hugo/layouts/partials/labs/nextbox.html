@@ -1,0 +1,13 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="nextbox" hidden>
+  <p class="demo-ask">{{ if $fr }}Où faut-il écrire la ligne pour que la bonne boîte la reçoive ?{{ else }}Where must the line go so that the right box gets it?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Position de la ligne :{{ else }}Position of the line:{{ end }} <span class="val" data-posout></span><input type="range" data-in="pos" min="0" max="4" value="2"></label>
+  </div>
+  <div class="nextbox-pair">
+    <p class="nextbox-code" data-code></p>
+    <ul class="nextbox-boxes" data-boxes></ul>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Un extrait raccourci de <code>architecture.plantuml</code>. La règle est celle de la bibliothèque C4 : une propriété s’attache au prochain élément déclaré.{{ else }}A shortened excerpt of <code>architecture.plantuml</code>. The rule is the C4 library’s: a property attaches to the next element declared.{{ end }}</p>
+</div>

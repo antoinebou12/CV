@@ -1,0 +1,4 @@
+.demo[data-lab="rawlink"] input[type="text"] { font: 400 .9375rem/1.6 ui-monospace, Consolas, monospace; }
+[data-lab="rawlink"] .wide { grid-column: 1/-1; }
+.demo[data-lab="rawlink"] .rawlink-line { margin: 1.25rem 0 0 !important; overflow-wrap: anywhere; }
+[data-lab="rawlink"] .rawlink-line code { white-space: normal; }

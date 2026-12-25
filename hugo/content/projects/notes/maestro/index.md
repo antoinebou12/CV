@@ -1,7 +1,7 @@
 ---
 title: "Maestro: from a page of sheet music to a MIDI file"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "A team web app that reads a scanned score with Audiveris and returns a MIDI file, with my fork's work on containers, CI and the backend."
 translationKey: repository-note-maestro
 repository_note: "Maestro"
@@ -69,6 +69,12 @@ Path filePath = FileUtil.saveFile(fileExtension, multipartFile, "In");
 7-11 | The type is read from the first bytes of the file, so renaming a file does not fool the check.
 13-15 | The file is saved under a random eight-character name, so two uploads do not collide.
 {{< /walk >}}
+
+Try to get a file past these checks. Change what it contains, then change its name.
+
+{{< try "filesign" >}}
+
+The content decides who gets in, but line 14 still trusts the name for the ending. A PNG called `sonata.pdf` is saved as a PDF, and a file without an ending is saved as `.null`. Using the type found on line 8 would settle both. I found this by reading the code, not by sending files to the app.
 
 ## Tempo without overwriting the composer
 

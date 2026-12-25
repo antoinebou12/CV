@@ -102,6 +102,17 @@ tries:
   - [pathwords, "Group changed files by their names", "Regroupez des fichiers d’après leurs noms"]
   - [ownlinks, "Try to delete someone else’s comment", "Essayez d’effacer le commentaire de quelqu’un"]
   - [edgewear, "Wear down an edge with one number", "Usez une arête avec un seul nombre"]
+  - [late, "Make two answers arrive in the wrong order", "Faites arriver deux réponses dans le mauvais ordre"]
+  - [nextbox, "Move a line until the right box gets it", "Déplacez une ligne jusqu’à la bonne boîte"]
+  - [execroot, "See how a script cuts a command into pieces", "Voyez comment un script découpe une commande"]
+  - [routes, "Follow an address through a small router", "Suivez une adresse dans un petit routeur"]
+  - [gridtile, "Shrink a dashboard tile to a phone", "Rétrécissez une tuile jusqu’au téléphone"]
+  - [filesign, "Try to fool a server by renaming a file", "Essayez de tromper un serveur en renommant un fichier"]
+  - [toolcall, "Send a diagram request the way ChatGPT does", "Envoyez une demande de diagramme comme ChatGPT"]
+  - [rawlink, "Guess file or folder from a link", "Devinez fichier ou dossier d’après un lien"]
+  - [oneline, "Turn one résumé line into three formats", "Changez une ligne de CV en trois formats"]
+  - [barbeat, "Tune the bars of a music card to a song", "Réglez les barres d’une carte musicale"]
+  - [strokes, "Check a wear machine that never looks", "Vérifiez une machine d’usure qui ne regarde jamais"]
 groups:
   - id: tools
     label: ["Developer tools", "Outils de développement"]

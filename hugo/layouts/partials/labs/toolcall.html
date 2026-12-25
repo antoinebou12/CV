@@ -1,0 +1,15 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="toolcall" hidden>
+  <p class="demo-ask">{{ if $fr }}Que devient votre demande avant d’être dessinée ?{{ else }}What happens to your request before it is drawn?{{ end }}</p>
+  <div class="demo-controls">
+    <label>lang<input type="text" data-in="lang" value="MermaidJS" maxlength="30" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+    <label>type<input type="text" data-in="type" value="flowchart" maxlength="40" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+    <label class="wide">code<textarea data-in="code" rows="3" maxlength="400" spellcheck="false" autocomplete="off" autocapitalize="off">flowchart LR
+  Shop --> Payment --> Delivery</textarea></label>
+    <div class="demo-row"><button type="button" data-set="d2lang|network">d2lang</button> <button type="button" data-set="plantuml|class">plantuml</button> <button type="button" data-set="visio|flowchart">visio</button></div>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="toolcall-head">{{ if $fr }}Ce qui part vers uml-mcp{{ else }}What goes out to uml-mcp{{ end }}</p>
+  <p class="toolcall-text" data-sent></p>
+  <p class="demo-note">{{ if $fr }}Rien n’est envoyé. Les vérifications sont celles de <code>app.py</code>, version 2.0, et le message est celui de <code>uml_backend.py</code>.{{ else }}Nothing is sent. The checks are those of <code>app.py</code>, version 2.0, and the message is that of <code>uml_backend.py</code>.{{ end }}</p>
+</div>

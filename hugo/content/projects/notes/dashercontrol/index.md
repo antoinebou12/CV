@@ -1,7 +1,7 @@
 ---
 title: "DasherControl: a home lab dashboard in Rust and Vue"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "A self-hosted dashboard where you arrange web apps, shortcuts and a small Docker panel on a grid, for people who run a few services at home."
 translationKey: repository-note-dashercontrol
 repository_note: "DasherControl"
@@ -67,6 +67,12 @@ Here is the text for one tile, as the page sends it when you save. The address i
 ```
 
 The grid has 12 columns, so a width of 4 is a third of the page. Rows are 24 pixels high with 1 pixel between them, so ten rows make 249 pixels.
+
+That third holds on a wide screen. The grid also has a responsive setting, turned on in the code, which uses fewer columns on a narrow page. Shrink the page and watch the tile.
+
+{{< try "gridtile" >}}
+
+Saving columns instead of pixels is what lets one layout fit several screens. The price is that a tile four columns wide can be a third of one screen and all of another.
 
 ## Checking who you are
 

@@ -1,0 +1,14 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="oneline" hidden>
+  <p class="demo-ask">{{ if $fr }}Une ligne de CV, trois formats. Que faut-il changer dans chacun ?{{ else }}One résumé line, three formats. What has to change in each?{{ end }}</p>
+  <div class="demo-controls">
+    <label class="wide">{{ if $fr }}Votre ligne (modifiez-la){{ else }}Your line (edit it){{ end }}<input type="text" data-in="line" maxlength="140" autocomplete="off" value="{{ if $fr }}Réduit la facture de 40 % & écrit &quot;deploy_all&quot; en C#{{ else }}Cut the bill by 40% & wrote &quot;deploy_all&quot; in C#{{ end }}"></label>
+  </div>
+  <dl class="oneline-out">
+    <dt>{{ if $fr }}Pour les programmes (JSON){{ else }}For programs (JSON){{ end }}</dt><dd data-json></dd>
+    <dt>{{ if $fr }}Pour le PDF (LaTeX){{ else }}For the PDF (LaTeX){{ end }}</dt><dd data-tex></dd>
+    <dt>{{ if $fr }}Pour les assistants (Markdown){{ else }}For assistants (Markdown){{ end }}</dt><dd data-md></dd>
+  </dl>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Votre texte reste dans cette page. Les remplacements LaTeX sont les huit de <code>build_resume.py</code>.{{ else }}Your text stays on this page. The LaTeX replacements are the eight in <code>build_resume.py</code>.{{ end }}</p>
+</div>
