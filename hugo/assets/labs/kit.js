@@ -66,5 +66,8 @@ window.mini = (name, run) => document.querySelectorAll(`[data-lab="${name}"]`).f
       label();
     },
   };
+  // French questions such as "A-t-elle" must not break at a hyphen: a word joiner follows each one.
+  const ask = $('.demo-ask');
+  if (fr && ask && !ask.children.length) ask.textContent = ask.textContent.replace(/-/g, '-\u2060');
   run(k);
 });
