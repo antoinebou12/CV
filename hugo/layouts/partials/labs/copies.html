@@ -1,0 +1,18 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="copies" hidden>
+  <p class="demo-ask">{{ if $fr }}Les deux moyennes se croisent. Combien de copies du robot achètent ?{{ else }}The two averages cross. How many copies of the bot buy?{{ end }}</p>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="c">{{ if $fr }}Copie qui lit encore ses 80 premiers prix{{ else }}Copy still reading its first 80 prices{{ end }}</li><li class="a">{{ if $fr }}Copie prête à décider{{ else }}Copy ready to decide{{ end }}</li><li class="b">{{ if $fr }}Le croisement{{ else }}The crossing{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Organisation{{ else }}Arrangement{{ end }}
+      <select data-in="how">
+        <option value="free">{{ if $fr }}Comme dans le dépôt{{ else }}As in the repository{{ end }}</option>
+        <option value="lock">{{ if $fr }}Une seule copie à la fois{{ else }}One copy at a time{{ end }}</option>
+        <option value="file">{{ if $fr }}Une copie, prix gardés{{ else }}One copy, prices kept{{ end }}</option>
+      </select></label>
+    <label>{{ if $fr }}Une nouvelle copie toutes les :{{ else }}A new copy every:{{ end }} <span class="val" data-everyout></span><input type="range" data-in="every" min="5" max="60" step="5" value="5"></label>
+    <label>{{ if $fr }}Croisement à la minute :{{ else }}Crossing at minute:{{ end }} <span class="val" data-atout></span><input type="range" data-in="at" min="10" max="350" step="10" value="200"></label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Simulation : aucun ordre ne part, et le croisement est inventé. Les 160 lectures à une minute d’écart, l’attente de 80 prix et les 100 actions viennent du robot. Je suppose que GitHub lance chaque copie à l’heure et que toutes lisent le même prix.{{ else }}Simulated: no order is sent, and the crossing is invented. The 160 readings a minute apart, the wait for 80 prices and the 100 shares come from the bot. I assume that GitHub starts every copy on time and that all of them read the same price.{{ end }}</p>
+</div>

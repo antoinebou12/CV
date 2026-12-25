@@ -66,6 +66,8 @@ Le mainteneur a rédigé un PDF pour expliquer pourquoi. La bibliothèque tire l
 
 Une image aide à comprendre. Imaginons le potentiel comme un paysage de collines, et la force comme la pente sous nos pieds. Dans un paysage, une promenade qui revient à son point de départ finit à la hauteur où elle a commencé. Essayons d'en bâtir un avec les nombres ci-dessus. Un pas vers l'extérieur, dans la direction où la friction vaut 0,8, fait monter de 0,8. On suit ensuite un quart de cercle autour du point de départ : la friction tire droit vers le centre, jamais de côté, donc on ne monte pas. Un pas pour revenir, dans la direction où elle vaut 0,4, fait descendre de 0,4. Nous voilà au point de départ, 0,4 trop haut. Aucun paysage ne fait ça.
 
+{{< try "hill" >}}
+
 La suggestion était de faire comme la bibliothèque le fait déjà pour les forces normales : calculer le coefficient directionnel une fois à partir de l'état précédent, le garder fixe pendant que le solveur évalue les forces et les dérivées, puis le rafraîchir. C'est une approximation, et toutes les quantités restent cohérentes entre elles. J'ai réécrit le changement ainsi en avril. Certains commits de ma branche viennent du mainteneur : du code simplifié, de la documentation, une vérification que le gradient est bien l'opposé de la force. La demande a été fusionnée le 16 avril 2026, avec 53 commits, un carnet qui contient la dérivation et plus de lignes de tests que de code de bibliothèque.
 
 {{< diagram "article-lag" "Le coefficient change entre deux résolutions et jamais pendant, si bien que la force et ses dérivées décrivent le même paysage." >}}

@@ -1,0 +1,32 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="whichpython" hidden>
+  <p class="demo-ask">{{ if $fr }}Pip annonce toujours une réussite. Blender trouvera-t-il le paquet ?{{ else }}Pip always reports success. Will Blender find the package?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Paquet{{ else }}Package{{ end }}<select data-in="pack">
+      <option value="fileseq" selected>{{ if $fr }}fileseq, écrit seulement en Python{{ else }}fileseq, written in Python only{{ end }}</option>
+      <option value="pillow">{{ if $fr }}Pillow, avec des parties compilées{{ else }}Pillow, with compiled parts{{ end }}</option>
+    </select></label>
+    <label>{{ if $fr }}Comment vous l’installez{{ else }}How you install it{{ end }}<select data-in="how">
+      <option value="term" selected>{{ if $fr }}pip dans un terminal{{ else }}pip in a terminal{{ end }}</option>
+      <option value="aim">{{ if $fr }}Le même pip, avec --target{{ else }}The same pip, with --target{{ end }}</option>
+      <option value="own">{{ if $fr }}Le Python de Blender, sans dire où{{ else }}Blender’s Python, without saying where{{ end }}</option>
+      <option value="script">{{ if $fr }}Le script de cet article{{ else }}The script in this article{{ end }}</option>
+    </select></label>
+    <label>{{ if $fr }}Où vous l’importez{{ else }}Where you import it{{ end }}<select data-in="where">
+      <option value="blender" selected>{{ if $fr }}Dans Blender{{ else }}In Blender{{ end }}</option>
+      <option value="term">{{ if $fr }}Dans le terminal{{ else }}In the terminal{{ end }}</option>
+    </select></label>
+  </div>
+  <div class="wp-pair">
+    <div>
+      <p class="wp-head">{{ if $fr }}Trois dossiers sur le même disque{{ else }}Three folders on the same disk{{ end }}</p>
+      <ul class="wp-folders" data-folders></ul>
+    </div>
+    <div>
+      <p class="wp-head">{{ if $fr }}Ce que vous lisez{{ else }}What you read{{ end }}</p>
+      <div class="wp-screen" data-screen></div>
+    </div>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Rien ne s’installe ici. Le terminal a Python 3.13, et Blender 5.0.1 a Python 3.11, sous Windows et sans droits d’administrateur. Les dossiers et les erreurs d’importation ont été relevés dans ces deux versions. Les chemins sont raccourcis.{{ else }}Nothing is installed here. The terminal has Python 3.13 and Blender 5.0.1 has Python 3.11, on Windows without administrator rights. The folders and the import errors were read from those two versions. Paths are shortened.{{ end }}</p>
+</div>

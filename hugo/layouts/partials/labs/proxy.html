@@ -1,0 +1,30 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="proxy" hidden>
+  <p class="demo-ask">{{ if $fr }}Vous tapez une adresse : qui vous répond ?{{ else }}You type an address: who answers you?{{ end }}</p>
+  <div class="demo-controls proxy-form">
+    <label>{{ if $fr }}Adresse{{ else }}Address{{ end }}<input type="text" data-in="url" maxlength="120" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" value="https://notes.example.com"></label>
+    <div>
+      <label class="demo-check"><input type="checkbox" data-in="notes" checked> {{ if $fr }}L’application de notes est en marche{{ else }}The notes app is running{{ end }}</label>
+      <label class="demo-check"><input type="checkbox" data-in="caddy" checked> {{ if $fr }}Caddy est en marche{{ else }}Caddy is running{{ end }}</label>
+    </div>
+  </div>
+  <p class="proxy-head">{{ if $fr }}Ou essayez{{ else }}Or try{{ end }}</p>
+  <div class="demo-choice">
+    <button type="button" data-try="http://example.com">{{ if $fr }}Sans chiffrement{{ else }}No encryption{{ end }}</button>
+    <button type="button" data-try="https://photos.example.com">{{ if $fr }}Un site oublié{{ else }}A forgotten site{{ end }}</button>
+    <button type="button" data-try="https://example.com:8080">{{ if $fr }}Un autre port{{ else }}Another port{{ end }}</button>
+    <button type="button" data-try="http://notes">{{ if $fr }}La porte de derrière{{ else }}The back door{{ end }}</button>
+  </div>
+  <div class="proxy-pair">
+    <div>
+      <p class="proxy-head">{{ if $fr }}Les règles de Caddy{{ else }}Caddy’s rules{{ end }}</p>
+      <div class="proxy-rules"><div data-rule="example.com"><span>example.com {</span><span>&nbsp;&nbsp;reverse_proxy blog:80</span><span>}</span></div><div data-rule="notes.example.com"><span>notes.example.com {</span><span>&nbsp;&nbsp;reverse_proxy notes:80</span><span>}</span></div><div data-rule="hello.example.com"><span>hello.example.com {</span><span>&nbsp;&nbsp;respond "{{ if $fr }}Bonjour du comptoir{{ else }}Hello from the desk{{ end }}"</span><span>}</span></div></div>
+    </div>
+    <div>
+      <p class="proxy-head">{{ if $fr }}Le trajet{{ else }}The trip{{ end }}</p>
+      <ol class="proxy-steps" data-steps></ol>
+    </div>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Une imitation : aucune requête ne part, et ces noms ne sont pas ceux de mes sites. Tous les noms qui finissent par example.com mènent ici au serveur, et seuls les ports 80 et 443 y sont ouverts. Une adresse sans http:// est essayée en HTTPS.{{ else }}An imitation: no request is sent, and these names are not those of my sites. Here, every name ending in example.com leads to the server, and only ports 80 and 443 are open on it. An address without http:// is tried over HTTPS.{{ end }}</p>
+</div>

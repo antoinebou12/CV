@@ -269,6 +269,20 @@
       "publisher": "www.w3schools.com"
     },
     {
+      "title": "son disque l’est toujours",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.aws.amazon.com"
+    },
+    {
+      "title": "jusqu’à trois fois par jour",
+      "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.aws.amazon.com"
+    },
+    {
       "title": "badge",
       "url": "https://www.credly.com/badges/b57717b2-640e-459b-be04-6de7062b1564",
       "author": "",
@@ -311,6 +325,20 @@
       "author": "",
       "type": "Web page",
       "publisher": "www.w3schools.com"
+    },
+    {
+      "title": "its disk still is",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.aws.amazon.com"
+    },
+    {
+      "title": "up to three times a day",
+      "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.aws.amazon.com"
     },
     {
       "title": "badge",
@@ -417,6 +445,13 @@
   ],
   "posts/blender-python-packages/index.fr.md": [
     {
+      "title": "--python-use-system-env",
+      "url": "https://docs.blender.org/manual/en/latest/advanced/command_line/arguments.html",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.blender.org"
+    },
+    {
       "title": "déconseille",
       "url": "https://docs.blender.org/api/current/info_gotchas_threading.html",
       "author": "",
@@ -439,6 +474,13 @@
     }
   ],
   "posts/blender-python-packages/index.md": [
+    {
+      "title": "--python-use-system-env",
+      "url": "https://docs.blender.org/manual/en/latest/advanced/command_line/arguments.html",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.blender.org"
+    },
     {
       "title": "warns against",
       "url": "https://docs.blender.org/api/current/info_gotchas_threading.html",
@@ -516,6 +558,13 @@
       "publisher": "docs.openzeppelin.com"
     },
     {
+      "title": "même quand la transaction échoue",
+      "url": "https://ethereum.org/developers/docs/gas/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "ethereum.org"
+    },
+    {
       "title": "LinkedIn",
       "url": "https://www.linkedin.com/posts/antoineboucher12_retour-sur-notre-tout-premier-workshop-activity-7173128307155156992-tQy4",
       "author": "",
@@ -551,6 +600,13 @@
       "author": "",
       "type": "Web page",
       "publisher": "docs.openzeppelin.com"
+    },
+    {
+      "title": "even when the transaction fails",
+      "url": "https://ethereum.org/developers/docs/gas/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "ethereum.org"
     },
     {
       "title": "LinkedIn",
@@ -735,6 +791,13 @@
   ],
   "posts/expo-manger-sante-2023/index.fr.md": [
     {
+      "title": "désamérisées",
+      "url": "https://ucanr.edu/sites/mfp_of_cs/files/312251.pdf",
+      "author": "",
+      "type": "Web page",
+      "publisher": "ucanr.edu"
+    },
+    {
       "title": "deux semaines",
       "url": "https://canadiangrocer.com/produce-brands-mirabel-and-vog-unite-under-new-name-gen-v",
       "author": "",
@@ -743,6 +806,13 @@
     }
   ],
   "posts/expo-manger-sante-2023/index.md": [
+    {
+      "title": "cured first",
+      "url": "https://ucanr.edu/sites/mfp_of_cs/files/312251.pdf",
+      "author": "",
+      "type": "Web page",
+      "publisher": "ucanr.edu"
+    },
     {
       "title": "two weeks old",
       "url": "https://canadiangrocer.com/produce-brands-mirabel-and-vog-unite-under-new-name-gen-v",
@@ -834,6 +904,13 @@
       "publisher": "github.com"
     },
     {
+      "title": "ne limite pas la mémoire d’un conteneur",
+      "url": "https://docs.docker.com/engine/containers/resource_constraints/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.docker.com"
+    },
+    {
       "title": "ProxmoxVE",
       "url": "https://github.com/community-scripts/ProxmoxVE",
       "author": "community-scripts",
@@ -848,6 +925,13 @@
       "author": "antoinebou12",
       "type": "Software repository",
       "publisher": "github.com"
+    },
+    {
+      "title": "sets no memory limit on a container",
+      "url": "https://docs.docker.com/engine/containers/resource_constraints/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.docker.com"
     },
     {
       "title": "ProxmoxVE",
@@ -1165,11 +1249,25 @@
       "publisher": "github.com"
     },
     {
+      "title": "calcule sa position à partir de celles qui l'entourent",
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/kinect/dn758896%28v=ieb.10%29",
+      "author": "",
+      "type": "Web page",
+      "publisher": "learn.microsoft.com"
+    },
+    {
       "title": "saveGif",
       "url": "https://p5js.org/reference/p5/saveGif/",
       "author": "",
       "type": "Web page",
       "publisher": "p5js.org"
+    },
+    {
+      "title": "sketch au complet",
+      "url": "https://github.com/antoinebou12/kinect-experiment/blob/main/gesture/sketch.js",
+      "author": "antoinebou12",
+      "type": "Source file or documentation",
+      "publisher": "github.com"
     }
   ],
   "posts/kinectron-p5-sketch-gif/index.md": [
@@ -1188,11 +1286,25 @@
       "publisher": "github.com"
     },
     {
+      "title": "works out a position from the joints around it",
+      "url": "https://learn.microsoft.com/en-us/previous-versions/windows/kinect/dn758896%28v=ieb.10%29",
+      "author": "",
+      "type": "Web page",
+      "publisher": "learn.microsoft.com"
+    },
+    {
       "title": "saveGif",
       "url": "https://p5js.org/reference/p5/saveGif/",
       "author": "",
       "type": "Web page",
       "publisher": "p5js.org"
+    },
+    {
+      "title": "whole sketch",
+      "url": "https://github.com/antoinebou12/kinect-experiment/blob/main/gesture/sketch.js",
+      "author": "antoinebou12",
+      "type": "Source file or documentation",
+      "publisher": "github.com"
     }
   ],
   "posts/lg-tv-chromecast-setup/index.fr.md": [
@@ -1202,6 +1314,13 @@
       "author": "lasharor",
       "type": "Software repository",
       "publisher": "github.com"
+    },
+    {
+      "title": "1 000 heures",
+      "url": "https://www.webosbrew.org/devmode",
+      "author": "",
+      "type": "Web page",
+      "publisher": "www.webosbrew.org"
     },
     {
       "title": "webos-homebrew-channel",
@@ -1216,13 +1335,6 @@
       "author": "switchboy",
       "type": "Software repository",
       "publisher": "github.com"
-    },
-    {
-      "title": "guide Developer Mode",
-      "url": "https://www.webosbrew.org/devmode",
-      "author": "",
-      "type": "Web page",
-      "publisher": "www.webosbrew.org"
     },
     {
       "title": "guide des options pour développeurs",
@@ -1262,6 +1374,13 @@
       "publisher": "github.com"
     },
     {
+      "title": "1,000 hours",
+      "url": "https://www.webosbrew.org/devmode",
+      "author": "",
+      "type": "Web page",
+      "publisher": "www.webosbrew.org"
+    },
+    {
       "title": "webos-homebrew-channel",
       "url": "https://github.com/webosbrew/webos-homebrew-channel",
       "author": "webosbrew",
@@ -1274,13 +1393,6 @@
       "author": "switchboy",
       "type": "Software repository",
       "publisher": "github.com"
-    },
-    {
-      "title": "Developer Mode guide",
-      "url": "https://www.webosbrew.org/devmode",
-      "author": "",
-      "type": "Web page",
-      "publisher": "www.webosbrew.org"
     },
     {
       "title": "developer-options guide",
@@ -1506,6 +1618,13 @@
       "author": "",
       "type": "Web page",
       "publisher": "www.concordia.ca"
+    },
+    {
+      "title": "canevas de modèle d'affaires",
+      "url": "https://www.strategyzer.com/library/what-is-a-business-model",
+      "author": "",
+      "type": "Web page",
+      "publisher": "www.strategyzer.com"
     }
   ],
   "posts/qces-lean-discovery-pitch/index.md": [
@@ -1515,6 +1634,13 @@
       "author": "",
       "type": "Web page",
       "publisher": "www.concordia.ca"
+    },
+    {
+      "title": "Business Model Canvas",
+      "url": "https://www.strategyzer.com/library/what-is-a-business-model",
+      "author": "",
+      "type": "Web page",
+      "publisher": "www.strategyzer.com"
     }
   ],
   "posts/renpho-health-api-blueprint/index.fr.md": [
@@ -1579,6 +1705,13 @@
   ],
   "posts/reverse-proxy-infrastructure/index.fr.md": [
     {
+      "title": "obtient et renouvelle les certificats HTTPS",
+      "url": "https://caddyserver.com/docs/automatic-https",
+      "author": "",
+      "type": "Web page",
+      "publisher": "caddyserver.com"
+    },
+    {
       "title": "Medium",
       "url": "https://medium.com/@antoine.boucher012/making-caddy-aws-ec2-cloudwatch-step-functions-and-lambda-work-together-creating-a-cheap-and-990fd0d9427d",
       "author": "",
@@ -1587,6 +1720,13 @@
     }
   ],
   "posts/reverse-proxy-infrastructure/index.md": [
+    {
+      "title": "obtains and renews HTTPS certificates",
+      "url": "https://caddyserver.com/docs/automatic-https",
+      "author": "",
+      "type": "Web page",
+      "publisher": "caddyserver.com"
+    },
     {
       "title": "Medium",
       "url": "https://medium.com/@antoine.boucher012/making-caddy-aws-ec2-cloudwatch-step-functions-and-lambda-work-together-creating-a-cheap-and-990fd0d9427d",
@@ -1615,20 +1755,48 @@
   ],
   "posts/runai-aws-inference-webinar/index.fr.md": [
     {
-      "title": "Article manuscript and bundled media",
-      "author": "antoinebou12",
-      "type": "Article source",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/CV/tree/main/hugo/content/posts/runai-aws-inference-webinar"
+      "title": "veut dire 40 % de sa mémoire",
+      "url": "https://run-ai-docs.nvidia.com/saas/platform-management/runai-scheduler/resource-optimization/fractions",
+      "author": "",
+      "type": "Web page",
+      "publisher": "run-ai-docs.nvidia.com"
+    },
+    {
+      "title": "ne distribue que des cartes entières",
+      "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "kubernetes.io"
+    },
+    {
+      "title": "remplit les machines déjà utilisées",
+      "url": "https://run-ai-docs.nvidia.com/saas/platform-management/aiinitiatives/resources/node-pools",
+      "author": "",
+      "type": "Web page",
+      "publisher": "run-ai-docs.nvidia.com"
     }
   ],
   "posts/runai-aws-inference-webinar/index.md": [
     {
-      "title": "Article manuscript and bundled media",
-      "author": "antoinebou12",
-      "type": "Article source",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/CV/tree/main/hugo/content/posts/runai-aws-inference-webinar"
+      "title": "means 40% of its memory",
+      "url": "https://run-ai-docs.nvidia.com/saas/platform-management/runai-scheduler/resource-optimization/fractions",
+      "author": "",
+      "type": "Web page",
+      "publisher": "run-ai-docs.nvidia.com"
+    },
+    {
+      "title": "only hands out whole cards",
+      "url": "https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "kubernetes.io"
+    },
+    {
+      "title": "fills the machines it already uses",
+      "url": "https://run-ai-docs.nvidia.com/saas/platform-management/aiinitiatives/resources/node-pools",
+      "author": "",
+      "type": "Web page",
+      "publisher": "run-ai-docs.nvidia.com"
     }
   ],
   "posts/salary-guide-2023-results/index.fr.md": [
@@ -1799,20 +1967,20 @@
   ],
   "posts/skate-rack-cad-to-object/index.fr.md": [
     {
-      "title": "Article manuscript and bundled media",
-      "author": "antoinebou12",
-      "type": "Article source",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/CV/tree/main/hugo/content/posts/skate-rack-cad-to-object"
+      "title": "large de 1,5 à 3,2 mm",
+      "url": "https://questions.toolstoday.com/7219101/What-is-the-kerf-width-of-a-circular-saw-blade",
+      "author": "",
+      "type": "Web page",
+      "publisher": "questions.toolstoday.com"
     }
   ],
   "posts/skate-rack-cad-to-object/index.md": [
     {
-      "title": "Article manuscript and bundled media",
-      "author": "antoinebou12",
-      "type": "Article source",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/CV/tree/main/hugo/content/posts/skate-rack-cad-to-object"
+      "title": "1.5 to 3.2 mm wide",
+      "url": "https://questions.toolstoday.com/7219101/What-is-the-kerf-width-of-a-circular-saw-blade",
+      "author": "",
+      "type": "Web page",
+      "publisher": "questions.toolstoday.com"
     }
   ],
   "posts/snapchat-lens-creator/index.fr.md": [
@@ -2135,6 +2303,13 @@
       "publisher": "github.com"
     },
     {
+      "title": "La ligne qui suit cette vérification",
+      "url": "https://github.com/NotHGM/save-garage/blob/main/engine/xbox_cloud/windows/native_storage_broker.ps1",
+      "author": "NotHGM",
+      "type": "Source file or documentation",
+      "publisher": "github.com"
+    },
+    {
       "title": "page officielle",
       "url": "https://github.com/NotHGM/save-garage/releases",
       "author": "NotHGM",
@@ -2169,6 +2344,13 @@
       "url": "https://github.com/Noamb15/gta6-save-to-anything",
       "author": "Noamb15",
       "type": "Software repository",
+      "publisher": "github.com"
+    },
+    {
+      "title": "The line that follows this check",
+      "url": "https://github.com/NotHGM/save-garage/blob/main/engine/xbox_cloud/windows/native_storage_broker.ps1",
+      "author": "NotHGM",
+      "type": "Source file or documentation",
       "publisher": "github.com"
     },
     {

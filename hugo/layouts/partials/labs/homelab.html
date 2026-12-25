@@ -1,0 +1,29 @@
+{{- $fr := eq .Lang "fr" -}}
+{{- $apps := slice
+  (slice "media" "Jellyfin" "Jellyfin" (slice "films and series" "films et séries") true)
+  (slice "netdata" "Netdata" "Netdata" (slice "is the disk full?" "le disque est-il plein ?") true)
+  (slice "rss" "FreshRSS" "FreshRSS" (slice "news feeds" "fils de nouvelles") true)
+  (slice "wiki" "BookStack" "BookStack" (slice "notes" "notes") true)
+  (slice "git" "Gitea" "Gitea" (slice "code" "code") true)
+  (slice "budget" "Firefly III" "Firefly III" (slice "budget" "budget") true)
+  (slice "vm1" "A virtual machine" "Une machine virtuelle" (slice "for a student club" "pour un club étudiant") false)
+  (slice "vm2" "A second one" "Une deuxième" (slice "for another club" "pour un autre club") false) -}}
+<div class="demo mini" data-lab="homelab" hidden>
+  <p class="demo-ask">{{ if $fr }}Qu’est-ce qui cède en premier : la mémoire, le disque ou vous ?{{ else }}What gives first: the memory, the disk or you?{{ end }}</p>
+  <div class="demo-controls">
+    <fieldset class="hl-apps">
+      <legend>{{ if $fr }}Ce qui tourne{{ else }}What is running{{ end }}</legend>
+      <div>
+      {{- range $apps }}
+        <label class="demo-check"><input type="checkbox" data-in="{{ index . 0 }}"{{ if index . 4 }} checked{{ end }}> <span>{{ index . (cond $fr 2 1) }}<small>{{ index (index . 3) (cond $fr 1 0) }}</small></span></label>
+      {{- end }}
+      </div>
+    </fieldset>
+    <label>{{ if $fr }}Mois écoulés :{{ else }}Months gone by:{{ end }} <span class="val" data-monthsout></span><input type="range" data-in="months" min="0" max="24" step="1" value="0"></label>
+    <label>{{ if $fr }}Votre temps, par mois :{{ else }}Your time, per month:{{ end }} <span class="val" data-timeout></span><input type="range" data-in="time" min="0" max="6" step="0.5" value="1"></label>
+  </div>
+  <ul class="hl-bars" data-bars></ul>
+  <p class="demo-row"><button type="button" data-clean hidden>{{ if $fr }}Supprimer les dossiers laissés derrière{{ else }}Delete the folders left behind{{ end }}</button></p>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Les 24 Go de mémoire sont ceux de mon serveur. Tout le reste est inventé pour l’exemple : le disque de 1 000 Go, la taille et la croissance de chaque service, son entretien, et la limite de 8 heures de retard.{{ else }}The 24 GB of memory are those of my server. Everything else is invented for the example: the 1,000 GB disk, the size and growth of each service, its upkeep, and the limit of 8 hours of overdue work.{{ end }}</p>
+</div>

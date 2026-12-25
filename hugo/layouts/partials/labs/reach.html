@@ -1,0 +1,25 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="reach" hidden>
+  <p class="demo-ask">{{ if $fr }}Qui peut ouvrir quoi, et par où ?{{ else }}Who can open what, and by which road?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Qui frappe à la porte{{ else }}Who is knocking{{ end }}
+      <select data-in="who">
+        <option value="stranger">{{ if $fr }}Un inconnu{{ else }}A stranger{{ end }}</option>
+        <option value="away">{{ if $fr }}Moi, au café, sans VPN{{ else }}Me, in a café, VPN off{{ end }}</option>
+        <option value="vpn">{{ if $fr }}Moi, au café, avec le VPN{{ else }}Me, in a café, VPN on{{ end }}</option>
+        <option value="home">{{ if $fr }}Moi, à la maison{{ else }}Me, at home{{ end }}</option>
+      </select></label>
+    <label>{{ if $fr }}Pour ouvrir{{ else }}To open{{ end }}
+      <select data-in="what">
+        <option value="shared">{{ if $fr }}Un service partagé{{ else }}A shared service{{ end }}</option>
+        <option value="admin">{{ if $fr }}La page d’administration{{ else }}The administration page{{ end }}</option>
+      </select></label>
+    <label class="demo-check"><input type="checkbox" data-in="tunnel" checked> {{ if $fr }}Le tunnel vers la maison fonctionne{{ else }}The tunnel to the house is up{{ end }}</label>
+    <label class="demo-check"><input type="checkbox" data-in="hidden" checked> {{ if $fr }}L’administration reste derrière le VPN{{ else }}Administration stays behind the VPN{{ end }}</label>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <p class="demo-row"><button type="button" class="demo-go" data-again>{{ if $fr }}Envoyer encore{{ else }}Send it again{{ end }}</button></p>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="reach-seen" data-seen></p>
+  <p class="demo-note">{{ if $fr }}Le principe seulement : aucune requête ne part, et ce n’est pas le plan de mon réseau. Le VPN du téléphone va ici droit à la maison, sans passer par le serveur loué.{{ else }}The principle only: no request is sent, and this is not the map of my network. The phone’s VPN goes straight to the house here, without passing through the rented server.{{ end }}</p>
+</div>

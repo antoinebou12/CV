@@ -1,0 +1,18 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="scanalign" hidden>
+  <p class="demo-ask">{{ if $fr }}Une rayure se cache entre ces deux numérisations. Où ?{{ else }}A scratch hides between these two scans. Where?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Ce que vous regardez{{ else }}What you look at{{ end }}
+      <select data-in="view"><option value="diff">{{ if $fr }}Première moins seconde{{ else }}First minus second{{ end }}</option><option value="one">{{ if $fr }}Première numérisation (avant){{ else }}First scan (before){{ end }}</option><option value="two">{{ if $fr }}Seconde numérisation (après){{ else }}Second scan (after){{ end }}</option></select></label>
+    <label>{{ if $fr }}Glisser la seconde, de côté :{{ else }}Slide the second one sideways:{{ end }} <span class="val" data-dxout></span><input type="range" data-in="dx" min="-10" max="10" value="0"></label>
+    <label>{{ if $fr }}Glisser la seconde, de haut en bas :{{ else }}Slide the second one up or down:{{ end }} <span class="val" data-dyout></span><input type="range" data-in="dy" min="-10" max="10" value="0"></label>
+  </div>
+  <div class="demo-plot"><canvas data-map width="120" height="60" role="img" aria-label="{{ if $fr }}La surface vue de dessus. Orange : plus bas qu’avant. Turquoise : plus haut qu’avant.{{ else }}The surface from above. Orange: lower than before. Teal: higher than before.{{ end }}"></canvas></div>
+  <ul class="demo-key" data-key><li class="b">{{ if $fr }}Matière disparue{{ else }}Material gone{{ end }}</li><li class="a">{{ if $fr }}Matière ajoutée{{ else }}Material added{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-row"><button type="button" class="demo-go" data-fit>{{ if $fr }}Trouver le meilleur ajustement{{ else }}Find the best fit{{ end }}</button><button type="button" data-reset>{{ if $fr }}Remettre le décalage{{ else }}Put the shift back{{ end }}</button></p>
+  <p class="scan-head">{{ if $fr }}Coupe le long de la ligne en tirets{{ else }}Slice along the dashed line{{ end }}</p>
+  <div class="demo-plot scan-cut" data-plot></div>
+  <ul class="demo-key"><li class="a">{{ if $fr }}Première{{ else }}First{{ end }}</li><li class="b">{{ if $fr }}Seconde{{ else }}Second{{ end }}</li></ul>
+  <p class="demo-note">{{ if $fr }}Les deux surfaces sont inventées, avec un peu de bruit de mesure. La soustraction suit celle de TrueMapData : la première moins la seconde, en additionnant les différences positives. Ici, le bouton essaie les 441 glissements possibles et garde celui où les deux grilles diffèrent le moins. La bibliothèque trouve le glissement par corrélation de phase, ou en associant des détails visuels.{{ else }}Both surfaces are invented, with a little measurement noise. The subtraction follows TrueMapData: first minus second, adding up the positive differences. Here the button tries all 441 possible slides and keeps the one where the two grids differ least. The library finds the slide by phase correlation, or by matching visual details.{{ end }}</p>
+</div>

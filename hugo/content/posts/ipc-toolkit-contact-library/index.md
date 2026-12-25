@@ -66,6 +66,8 @@ The maintainer wrote a PDF to explain why. The library derives friction from a p
 
 A picture helps. Think of the potential as a hilly landscape and of the force as the slope under your feet. In a landscape, any walk that returns to its starting point ends at the height where it began. Now build one from the numbers above. Walk one step out in the direction where friction is 0.8, and you climb 0.8. Follow a quarter circle around your starting point: friction pulls straight back to the centre, never sideways, so you climb nothing. Walk one step back in along the direction where friction is 0.4, and you come down 0.4. You are where you started, and 0.4 too high. No landscape can do that.
 
+{{< try "hill" >}}
+
 The suggestion was to do what the library already does with normal forces: compute the direction-dependent coefficient once from the previous state, hold it fixed while the solver evaluates forces and derivatives, then refresh it. It is an approximation, and it keeps every quantity consistent. I rewrote the change that way in April. Some of the commits on my branch are the maintainer's: simplified code, documentation, a check that the gradient really is the opposite of the force. The pull request was merged on 16 April 2026, with 53 commits, a notebook with the derivation, and more lines of tests than of library code.
 
 {{< diagram "article-lag" "The coefficient changes between two solves and never during one, so the force and its derivatives describe the same landscape." >}}

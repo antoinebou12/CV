@@ -1,0 +1,18 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="token" hidden>
+  <p class="demo-ask">{{ if $fr }}Envoyez des jetons. Qui dit oui, qui dit non ?{{ else }}Send some tokens. Who says yes, and who says no?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}De{{ else }}From{{ end }}<select data-in="from"><option value="me">{{ if $fr }}Vous{{ else }}You{{ end }}</option><option value="pal">{{ if $fr }}Votre voisine{{ else }}Your neighbour{{ end }}</option></select></label>
+    <label>{{ if $fr }}À{{ else }}To{{ end }}<select data-in="to"><option value="pal">{{ if $fr }}Votre voisine{{ else }}Your neighbour{{ end }}</option><option value="me">{{ if $fr }}Vous{{ else }}You{{ end }}</option><option value="self">{{ if $fr }}Le contrat lui-même{{ else }}The contract itself{{ end }}</option><option value="zero">{{ if $fr }}Personne (l’adresse zéro){{ else }}Nobody (address zero){{ end }}</option></select></label>
+    <label>{{ if $fr }}Montant{{ else }}Amount{{ end }}<input type="text" data-in="amount" value="5" inputmode="decimal" maxlength="32" autocomplete="off"></label>
+    <div>
+      <label class="demo-check"><input type="checkbox" data-in="raw"> {{ if $fr }}Oublier les 18 zéros{{ else }}Forget the 18 zeros{{ end }}</label>
+      <label class="demo-check"><input type="checkbox" data-in="tap"> {{ if $fr }}Votre voisine est passée au robinet{{ else }}Your neighbour went to the faucet{{ end }}</label>
+    </div>
+    <p class="demo-row"><button type="button" class="demo-go" data-go>{{ if $fr }}Envoyer{{ else }}Send{{ end }}</button><button type="button" data-reset>{{ if $fr }}Recommencer{{ else }}Start over{{ end }}</button></p>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <dl class="token-says"><div><dt>{{ if $fr }}Le portefeuille{{ else }}The wallet{{ end }}</dt><dd data-wallet></dd></div><div><dt>{{ if $fr }}Le contrat{{ else }}The contract{{ end }}</dt><dd data-contract></dd></div></dl>
+  <ul class="token-rows" data-rows></ul>
+  <p class="demo-note">{{ if $fr }}Aucun réseau n’est contacté. Les vérifications et leur ordre viennent du contrat ERC20 d’OpenZeppelin, version 5. Les soldes en ether de test et les frais, toujours de 0,0001, sont inventés. Le petit nombre sous chaque solde est celui que le contrat garde vraiment.{{ else }}No network is contacted. The checks and their order come from OpenZeppelin’s ERC20 contract, version 5. The test ether balances and the fee, always 0.0001, are invented. The small number under each balance is the one the contract really keeps.{{ end }}</p>
+</div>

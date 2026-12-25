@@ -71,6 +71,16 @@ La négociation fictive est un exercice avec de l'argent virtuel : on passe un 
 
 Le chiffre que je préfère est un autre. L'équipe a livré plus de 15 fonctionnalités et améliorations pendant que la compétition roulait, avec de vrais utilisateurs qui attendaient que leurs ordres passent. C'est beaucoup plus proche d'un emploi en logiciel que n'importe quel travail de session, et six nouveaux développeurs se sont joints au club en chemin, ce qui l'a porté à 20 membres.
 
+## Ce qu'un classement ne dit pas
+
+Un classement dit qui a fini premier. Il ne dit pas pourquoi. Les bonnes décisions et la chance arrivent dans la même colonne, et une seule manche ne suffit pas à les séparer. Le piège n'est pas propre à MarkÉTS. Il attend dans tous les concours, et dans toutes les [listes de backtests]({{< ref "/posts/batchbacktesting-engine/index.fr.md" >}}), où la meilleure de nombreuses règles a toujours l'air brillante.
+
+Une compétition inventée le rend visible. Aucune de ces équipes ne sait quoi que ce soit, et chacune lance une pièce tous les jours. Regardez la gagnante, puis jouez la deuxième manche.
+
+{{< try "luck" >}}
+
+Les dix premières se dispersent dans la foule, parce qu'il n'y avait rien à répéter. Ajoutez maintenant l'équipe qui a raison 55 jours sur 100. Sur 80 jours, elle se perd le plus souvent parmi les chanceuses. Sur 1 000 jours, elle est souvent près de la tête. C'est un bon argument pour une longue compétition, et pour en tenir une deuxième.
+
 ## Ce que j'en ai gardé
 
 Comme président, je m'occupais de l'infrastructure et du site du club ainsi que de ses projets de trading et de données. J'en retiens un ordre des choses. Enseigner quelque chose d'assez petit pour être terminé en une soirée, puis donner aux gens un endroit où ça compte. Un notebook suffit pour la première moitié, et un classement est une bonne réponse à la seconde.

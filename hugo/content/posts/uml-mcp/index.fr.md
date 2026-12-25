@@ -108,6 +108,12 @@ Server-->>
 
 Un numéro de ligne et une raison suffisent à un modèle pour réparer son texte et recommencer. Sans l’option stricte, le même texte passe : l’assistant qui veut cette aide doit donc la demander.
 
+Essayez les quatre exemples, puis cassez-en un vous-même.
+
+{{< try "dangling" >}}
+
+Deux des quatre erreurs passent. Un nom mal écrit reste un nom, et une flèche qui ne devrait pas exister reste une flèche.
+
 Ouvrir le serveur à d’autres a amené de nouveaux problèmes. Le moteur Mermaid de Kroki peut se bloquer : le serveur lui accorde huit secondes puis, si le repli est activé, essaie un autre moteur. Les clients locaux communiquent avec le serveur par la sortie standard, où un affichage égaré coupe la connexion. Une personne qui contribue au projet a corrigé ce défaut avant la première version étiquetée, en avril 2026. En décembre 2026, le projet compte 112 étoiles et 29 forks. La [page du projet]({{< ref "/projects/notes/uml-mcp/index.fr.md" >}}) suit un appel étape par étape et montre en vidéo le visualiseur qui s’ouvre dans le chat.
 
 | Version | Ce qu’on donne | Ce qu’on reçoit | Ce qui manquait encore |

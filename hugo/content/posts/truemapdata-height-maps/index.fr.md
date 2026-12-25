@@ -63,6 +63,12 @@ Voici une ligne de cinq hauteurs qui traverse une petite bosse, avec des valeurs
 
 Le point 3 semble avoir perdu 5 et le point 4 avoir gagné 5, alors que la bosse est intacte. Il suffit de reculer la seconde ligne d'un pas pour que toutes les différences tombent à 0.
 
+Une vraie numérisation a des milliers de lignes, et cette fois, quelque chose s'est usé. Glissez la seconde numérisation jusqu'à ce que le motif se calme, ou laissez le bouton trouver la place.
+
+{{< try "scanalign" >}}
+
+La rayure était là dès le début, cachée par des stries et des bosses qui appartiennent aux deux numérisations. À un seul pas près, la soustraction trouve encore plusieurs fois la matière vraiment partie. La couleur trahit l'erreur : quand la moitié de l'image dit que de la matière s'est ajoutée, les numérisations ne sont pas alignées.
+
 {{< diagram "article-compare" "L'alignement vient avant la soustraction. Sans lui, le résultat mesure le décalage." >}}
 
 Le dépôt inclut des captures GelSight prises après 0, 150 et 300 mm de glissement sous 100 g, ainsi qu'une paire déjà placée sur la même grille. À partir d'un clone, cette commande compare la paire sans qu'il faille un instrument :

@@ -86,6 +86,12 @@ Le piège s'appelle un îlot : un point qui commence au milieu d'une couche san
 
 ![À gauche, le modèle coupé à une couche. À droite, cette couche en noir et blanc, avec quelques points blancs à l'écart de la forme principale](images/slicer-islands.webp "Une couche de l'impression. Les points blancs isolés à droite sont des îlots et demandent un support.")
 
+L'inclinaison a pourtant un prix. La figurine à plat ci-dessous commence bien droite. Mettez l'inclinaison à 15 degrés, puis à −15, et comparez.
+
+{{< try "layers" >}}
+
+Debout, toute la base doit apparaître dans le premier millimètre. À 15 degrés, elle arrive petit à petit, au prix de trois supports de plus. Le même angle de l'autre côté en coûte dix de plus, parce que le bras baissé se retrouve plus à plat. Des couches plus minces adoucissent les rondeurs et prennent plus de temps, mais elles n'enlèvent jamais un îlot.
+
 Je parcours les couches avant d'imprimer, et [UVtools](https://github.com/sn4k3/UVtools) sait trouver les îlots et les corriger dans le fichier tranché.
 
 ![Deux figurines grises en complet qui se serrent la main, tenues entre le pouce et les doigts](images/printed-pair-in-hand.jpg "La poignée de main, imprimée.")

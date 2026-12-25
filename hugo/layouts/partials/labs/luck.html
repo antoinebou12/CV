@@ -1,0 +1,14 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="luck" hidden>
+  <p class="demo-ask">{{ if $fr }}La gagnante refera-t-elle le coup à la deuxième manche ?{{ else }}Will the winner do it again in a second round?{{ end }}</p>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="a">{{ if $fr }}Les dix premières de la manche 1{{ else }}The ten best of round 1{{ end }}</li><li>{{ if $fr }}Les autres équipes{{ else }}The other teams{{ end }}</li><li class="b" data-edgekey hidden>{{ if $fr }}L’équipe qui sait quelque chose{{ else }}The team that knows something{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <p class="demo-row"><button type="button" class="demo-go" data-second>{{ if $fr }}Jouer la deuxième manche{{ else }}Play the second round{{ end }}</button><button type="button" data-again>{{ if $fr }}Recommencer avec d’autres pièces{{ else }}Start over with new coins{{ end }}</button></p>
+    <label>{{ if $fr }}Nombre d’équipes :{{ else }}Number of teams:{{ end }} <span class="val" data-teamsout></span><input type="range" data-in="teams" min="10" max="500" step="10" value="200"></label>
+    <label>{{ if $fr }}Durée d’une manche :{{ else }}Length of a round:{{ end }} <span class="val" data-daysout></span><input type="range" data-in="days" min="20" max="1000" step="20" value="80"></label>
+    <label class="demo-check"><input type="checkbox" data-in="edge"> {{ if $fr }}Ajouter une équipe qui a raison 55 jours sur 100{{ else }}Add one team that is right 55 days out of 100{{ end }}</label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Tout est inventé : aucune de ces équipes n’existe et aucune donnée ne vient de MarkÉTS. Chaque jour, une équipe lance une pièce et gagne ou perd 1 %. Un vrai marché n’est pas une pièce, et rien ici n’est un conseil de placement.{{ else }}Everything is invented: none of these teams exist and no data comes from MarkÉTS. Every day a team tosses a coin and gains or loses 1%. A real market is not a coin, and nothing here is investment advice.{{ end }}</p>
+</div>

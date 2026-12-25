@@ -1,0 +1,16 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="layers" hidden>
+  <p class="demo-ask">{{ if $fr }}Que gagne-t-on à incliner la figurine, et à quel prix ?{{ else }}What does tilting the figurine buy, and what does it cost?{{ end }}</p>
+  <div class="ly-views">
+    <figure><div class="demo-plot" data-plot></div><figcaption>{{ if $fr }}La figurine pend sous le plateau, la tête en bas. À droite, la largeur de chaque couche, avec le changement le plus brusque en orange{{ else }}The figurine hangs from the plate, head down. At right, the width of each layer, with the sharpest change in orange{{ end }}</figcaption></figure>
+    <figure><div class="demo-plot" data-zoom></div><figcaption>{{ if $fr }}Le bord de la tête, très agrandi{{ else }}The edge of the head, greatly enlarged{{ end }}</figcaption></figure>
+  </div>
+  <ul class="demo-key"><li class="a">{{ if $fr }}Déjà imprimé{{ else }}Already printed{{ end }}</li><li>Supports</li><li class="b">{{ if $fr }}Départ dans le vide (îlot){{ else }}Starts in mid-air (island){{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Impression rendue à :{{ else }}Print so far:{{ end }} <span class="val" data-atout></span><input type="range" data-in="at" min="0" max="100" value="21"></label>
+    <label>{{ if $fr }}Inclinaison :{{ else }}Tilt:{{ end }} <span class="val" data-tiltout></span><input type="range" data-in="tilt" min="-60" max="60" step="5" value="0"></label>
+    <label>{{ if $fr }}Hauteur d’une couche :{{ else }}Layer height:{{ end }} <span class="val" data-hout></span><input type="range" data-in="h" min="0.02" max="0.1" step="0.01" value="0.05"></label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Une figurine inventée de 38 mm, vue en coupe à plat. Un vrai trancheur travaille en 3D et place ses supports autrement. Le temps compte 4 secondes par couche, un chiffre inventé pour l’exemple.{{ else }}An invented 38 mm figurine, seen as a flat cut. A real slicer works in 3D and places its supports differently. The time counts 4 seconds per layer, a number invented for the example.{{ end }}</p>
+</div>

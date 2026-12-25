@@ -37,6 +37,10 @@ Path tracing sends many random light paths through each pixel, and the image get
 
 A *sample* is one of those paths. With too few, neighbouring pixels disagree and the picture looks grainy, like a photo taken in the dark. The last preset uses 16 times as many samples per pixel as the first, on 4 times as many pixels.
 
+{{< try "grain" >}}
+
+Four paths are enough to see that the lamp is in the wrong place. That is what the first preset is for.
+
 | Preset | Resolution | Samples per pixel | What I check |
 | --- | --- | ---: | --- |
 | `preview` | 960 × 540 | 16 | Framing and motion |

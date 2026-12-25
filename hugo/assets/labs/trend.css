@@ -1,0 +1,6 @@
+[data-lab="trend"] .pt { fill: var(--lab-c); }
+[data-lab="trend"] .own { fill: var(--lab-a); }
+[data-lab="trend"] .off { fill: none; stroke: var(--lab-c); }
+[data-lab="trend"] .demo-plot .line.c { stroke-dasharray: 6 5; }
+.demo[data-lab="trend"] .demo-say { min-height: 5.1em; margin-top: .75rem !important; }
+.demo[data-lab="trend"] .trend-range { margin: .5rem 0 0 !important; }

@@ -1,0 +1,11 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="split" hidden>
+  <p class="demo-ask">{{ if $fr }}Quelles pesées cachez-vous au modèle ?{{ else }}Which weigh-ins do you hide from the model?{{ end }}</p>
+  <div class="demo-controls"><p class="demo-row"><button type="button" class="demo-go" data-hide="3,6,9">{{ if $fr }}Cacher 3, 6 et 9{{ else }}Hide 3, 6 and 9{{ end }}</button><button type="button" class="demo-go" data-hide="8,9,10">{{ if $fr }}Cacher les trois dernières{{ else }}Hide the last three{{ end }}</button><button type="button" data-again>{{ if $fr }}Autre historique{{ else }}Another history{{ end }}</button></p></div>
+  <div class="demo-plot" data-plot></div>
+  <div class="split-days" role="group" aria-label="{{ if $fr }}Pesées cachées{{ else }}Hidden weigh-ins{{ end }}" data-days></div>
+  <ul class="demo-key"><li class="a">{{ if $fr }}Pesée connue du modèle{{ else }}Weigh-in the model knows{{ end }}</li><li class="c">{{ if $fr }}Pesée cachée{{ else }}Hidden weigh-in{{ end }}</li><li class="b">{{ if $fr }}Ce que le modèle devine{{ else }}What the model guesses{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="split-many" data-many></p>
+  <p class="demo-note">{{ if $fr }}Les poids sont inventés. Le modèle est volontairement simple : entre deux pesées connues, il vise la ligne qui les joint. Après la dernière, il prolonge les deux dernières connues.{{ else }}The weights are invented. The model is simple on purpose: between two known weigh-ins, it aims for the line that joins them. After the last one, it extends the last two it knows.{{ end }}</p>
+</div>

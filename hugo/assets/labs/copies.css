@@ -1,0 +1,5 @@
+[data-lab="copies"] .copy-wait { fill: var(--lab-c); opacity: .55; }
+[data-lab="copies"] .copy-ready { fill: var(--lab-a); opacity: .4; }
+[data-lab="copies"] .copy-buys { fill: var(--lab-a); }
+[data-lab="copies"] .copy-now { stroke: var(--lab-b); stroke-width: 3; }
+[data-lab="copies"] input:disabled { opacity: .5; }

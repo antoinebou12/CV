@@ -1,0 +1,13 @@
+[data-lab="skeleton"] .demo-plot svg { width: 100%; height: auto; border-radius: 6px; overflow: hidden; user-select: none; }
+[data-lab="skeleton"] .demo-plot svg:focus-visible { outline: 3px solid var(--brand-accent); outline-offset: 2px; }
+[data-lab="skeleton"] .night { fill: #000; }
+[data-lab="skeleton"] .joint { fill: #8c8c8c; }
+[data-lab="skeleton"] .chosen { fill: none; stroke: #6fdbd0; stroke-width: 2.5; }
+[data-lab="skeleton"] .grip { fill: transparent; cursor: grab; touch-action: none; }
+[data-lab="skeleton"] .limit { stroke: #6fdbd0; stroke-opacity: .7; stroke-dasharray: 4 8; }
+[data-lab="skeleton"] .limit-text { fill: #6fdbd0; font-size: 20px; }
+[data-lab="skeleton"] .demo-plot .label { fill: #ff4d4d; font-family: Arial, sans-serif; }
+[data-lab="skeleton"] .fire { fill: #fff; fill-opacity: .7; }
+[data-lab="skeleton"] .bubble { fill: #6464ff; fill-opacity: .75; }
+[data-lab="skeleton"] .star { fill: #ffff64; fill-opacity: .8; }
+[data-lab="skeleton"] fieldset { grid-column: 1/-1; }

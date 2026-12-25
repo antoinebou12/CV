@@ -26,9 +26,15 @@ Mes sites personnels se trouvent derrière un petit serveur qui fait tourner Cad
 
 ## Dix cents par jour sur AWS
 
-Au printemps 2024, je voulais un point d’entrée public pour mes sites, et je voulais voir leur trafic sans payer un produit de surveillance. Caddy s’imposait : je l’utilisais déjà pour [mon homelab]({{< ref "/posts/home-networking-evolution/index.fr.md" >}}), et il obtient et renouvelle les certificats HTTPS tout seul.
+Au printemps 2024, je voulais un point d’entrée public pour mes sites, et je voulais voir leur trafic sans payer un produit de surveillance. Caddy s’imposait : je l’utilisais déjà pour [mon homelab]({{< ref "/posts/home-networking-evolution/index.fr.md" >}}), et il [obtient et renouvelle les certificats HTTPS](https://caddyserver.com/docs/automatic-https) tout seul.
 
 Un proxy inverse est la réception d’un immeuble. Tous les visiteurs arrivent au même comptoir, disent quel site ils cherchent et sont conduits à la bonne porte. Les sites derrière n’ont jamais affaire à la rue, et le chiffrement qui met un cadenas dans le navigateur se gère à un seul endroit.
+
+Voici ce comptoir, avec trois sites inventés derrière. Demandez un site pour lequel personne n’a écrit de règle, puis arrêtez l’application de notes et demandez-la de nouveau.
+
+{{< try "proxy" >}}
+
+Une visite passe par un nom, un port, un certificat et une règle avant qu’une application en entende parler. Quand l’application est arrêtée, Caddy répond à sa place, avec une erreur. Plus tard, mes contrôles de santé prendraient cette réponse pour une bonne nouvelle.
 
 Il tournait sur une `t4g.nano`, une des plus petites machines qu’EC2 loue : un demi-gigaoctet de mémoire pour 0,0042 $ US l’heure, soit environ dix cents par jour.
 

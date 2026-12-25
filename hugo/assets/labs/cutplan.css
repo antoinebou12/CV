@@ -1,0 +1,11 @@
+[data-lab="cutplan"] .demo-plot svg { width: 100%; max-width: 34rem; height: auto; user-select: none; }
+[data-lab="cutplan"] .sheet { fill: none; stroke: var(--text-strong); stroke-width: .7; }
+[data-lab="cutplan"] .part { cursor: grab; touch-action: pan-y; outline: none; }
+[data-lab="cutplan"] .part.on { touch-action: none; }
+[data-lab="cutplan"] .part:active { cursor: grabbing; }
+[data-lab="cutplan"] .face { fill: color-mix(in srgb, var(--lab-a) 22%, var(--surface-1)); stroke: var(--lab-a); stroke-width: .5; }
+[data-lab="cutplan"] .bad .face { fill: color-mix(in srgb, var(--lab-b) 24%, var(--surface-1)); stroke: var(--lab-b); }
+[data-lab="cutplan"] .on .face { stroke: var(--text-strong); stroke-width: 1; }
+[data-lab="cutplan"] .part:focus-visible .face { stroke: var(--brand-accent); stroke-width: 2; }
+[data-lab="cutplan"] .slot { fill: none; stroke: var(--surface-1); stroke-width: 3; stroke-linecap: round; }
+[data-lab="cutplan"] .demo-plot .name { font-size: 4.4px; font-weight: 600; pointer-events: none; }

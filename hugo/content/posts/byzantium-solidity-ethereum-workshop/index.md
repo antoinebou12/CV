@@ -72,6 +72,12 @@ The editor never holds the key to the wallet. It prepares a transaction, and onl
 
 Then we copied contract addresses and sent tokens to each other. Solidity had been syntax until that moment. Seeing my transaction on a block explorer, with a sender, a receiver, a fee and a block number, is what made the rest click.
 
+You can run the same exchange here. Send 5 tokens to your neighbour, then have her send one back. After that, try to break something: too many tokens, your own address, or the box that forgets the 18 zeros.
+
+{{< try "token" >}}
+
+Two different guards are at work. The contract looks only at its table: is the balance large enough, and is there somebody at the other end? The network wants its fee, called gas, paid in ether, and takes it [even when the transaction fails](https://ethereum.org/developers/docs/gas/). That is why a neighbour with tokens but no test ether is stuck, and why the evening needed a faucet.
+
 The questions afterwards were good ones. Why does an endless loop fail? Because every step costs gas, and it runs out. Where do you store an image? Usually somewhere else, with only its address or hash on the chain, because storage there is expensive.
 
 ![Six people in front of the blackboard beside the slide titled Workshop sur Solidity (Ethereum)](images/group.jpg "Some of the group at the end of the evening.")

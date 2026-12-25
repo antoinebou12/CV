@@ -31,6 +31,12 @@ Blender ships with its own Python interpreter. The one you use in a terminal is 
 
 Two things solve this. Inside Blender, `sys.executable` points to Blender's Python, so pip can be started with it. And each user has a `scripts/modules` folder that Blender adds to its import path. It is writable without administrator rights, unlike the program folder on Windows.
 
+Install a package four ways and see what each one gives you. Pip says that it succeeded every time.
+
+{{< try "whichpython" >}}
+
+The best hidden trap is Blender's own Python without `--target`. It cannot write in the program's folder, so pip falls back to your personal folder for that version of Python. Blender leaves that folder out of its search unless you start it with [`--python-use-system-env`](https://docs.blender.org/manual/en/latest/advanced/command_line/arguments.html).
+
 I ran into this while adding packages to [bloc, my cloud storage add-on]({{< ref "/posts/bloc-blender-cloud-storage/index.md" >}}), which uses the same trick.
 
 ![Blender 4.3 with the first version of the installer in the Text Editor, the console on the left and the default cube above](images/blender-scripting-installer.webp "The first version of the installer in Blender's Scripting workspace.")
@@ -141,6 +147,8 @@ The first shows which Python is running. On my Windows computer it is `C:\Progra
 | `None`, but pip said it succeeded | The terminal's pip installed it for the other Python | Run the script inside Blender |
 | `None`, and the popup said pip failed | No network, or a version that does not exist | Read pip's message in the system console |
 | The package is found, but the add-on will not load | An import at the top of the file runs too early | Move it inside the operator |
+| `None`, and pip said "Defaulting to user installation" | It went to your personal folder, which Blender ignores | Add `--target`, as the script does |
+| `cannot import name '_imaging'`, or another complaint about a compiled part | The package was built for another version of Python | Install it with Blender's Python |
 | Another add-on broke at the same time | A second NumPy came along | Compare the versions, as in the section above |
 
 ## If you plan to publish it

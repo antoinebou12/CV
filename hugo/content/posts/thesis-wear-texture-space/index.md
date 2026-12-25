@@ -1,7 +1,7 @@
 ---
 title: "Teaching a simulated surface to remember contact"
 date: 2026-08-14T14:00:00-04:00
-lastmod: 2026-12-23T12:00:00-05:00
+lastmod: 2026-12-24T12:00:00-05:00
 description: "My ÉTS master's thesis: a real-time simulation where objects show wear where they rubbed, compared with real samples worn on a bench."
 translationKey: thesis-wear-texture-space
 topic: graphics
@@ -43,9 +43,17 @@ My method works at the scale of the contact itself. Nearby contact points are gr
 
 Inside that patch, the GPU rebuilds the sliding speed and the friction force for each small cell. Together they give the energy lost to friction, which is a good physical reason for a surface to wear. The result is added to maps that persist from frame to frame: distance slid, main direction, accumulated wear. The rendered material then changes with them, and the 3D mesh is never touched.
 
+{{< diagram "article-memory" "The numbers of a contact are gone at the next step. What friction burned stays in the maps, and the next step adds to it." >}}
+
 ![A ring leaving a pale trail of overlapping circles on a dark ground, with coloured lines around it](images/ring-contact-path.webp "The trail left by a ring in the simulator, with its debug lines switched on.")
 
 The simulator is a desktop application built with Qt 6 and OpenGL.
+
+You can try a much simpler relative of the idea here. It comes from [a public web experiment]({{< ref "/projects/notes/weartrailsexperiments/index.md" >}}) of mine, not from the thesis: one square block, a flat floor, and full contact everywhere. Wear grows with pressure, friction and distance. It also grows faster when the block keeps going the same way, which is a visual choice in that experiment and not a law.
+
+{{< try "wear" >}}
+
+Both trails cover the same distance, and one is much deeper. Now halve the side of the block. The path has not changed, but the mark has.
 
 ## Making real scratches to compare with
 

@@ -108,6 +108,12 @@ Server-->>
 
 A line number and a reason are enough for a model to repair its own text and try again. Without the strict option, the same text passes, so an assistant that wants this help has to ask for it.
 
+Try the four examples, then break one yourself.
+
+{{< try "dangling" >}}
+
+Two of the four mistakes get through. A misspelled name is still a name, and an arrow that should not exist is still an arrow.
+
 Running it for other people brought new problems. Kroki's Mermaid engine can stall, so the server gives it eight seconds and, when fallback is on, tries another renderer. Local clients talk to the server over standard output, where a stray print breaks the connection; a contributor fixed that one before the first tagged release in April 2026. As of December 2026 the project has 112 stars and 29 forks. The [project page]({{< ref "/projects/notes/uml-mcp/index.md" >}}) follows a tool call step by step and has a video of the viewer that opens inside the chat.
 
 | Version | What you give | What you get | What was still missing |

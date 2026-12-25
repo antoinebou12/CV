@@ -26,9 +26,15 @@ My personal sites sit behind one small server running Caddy. I have built it twi
 
 ## Ten cents a day on AWS
 
-In the spring of 2024 I wanted a public entry point for my sites, and I wanted to see its traffic without paying for a monitoring product. Caddy was the easy choice. I already used it for [my homelab]({{< ref "/posts/home-networking-evolution/index.md" >}}), and it obtains and renews HTTPS certificates on its own.
+In the spring of 2024 I wanted a public entry point for my sites, and I wanted to see its traffic without paying for a monitoring product. Caddy was the easy choice. I already used it for [my homelab]({{< ref "/posts/home-networking-evolution/index.md" >}}), and it [obtains and renews HTTPS certificates](https://caddyserver.com/docs/automatic-https) on its own.
 
 A reverse proxy is the front desk of a building. Every visitor comes to the same counter, says which site they want and is taken to the right door. The sites behind it never deal with the street, and the encryption that puts a padlock in the browser is handled in one place.
+
+Here is that desk with three invented sites behind it. Ask for a site that nobody wrote a rule for, then stop the notes app and ask for it again.
+
+{{< try "proxy" >}}
+
+A visit passes a name, a port, a certificate and a rule before any application hears about it. When the application is down, Caddy answers in its place, with an error. My health checks would later take that for good news.
 
 It ran on a `t4g.nano`, one of the smallest machines EC2 rents: half a gigabyte of memory for $0.0042 an hour, or about ten cents a day.
 

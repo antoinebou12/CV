@@ -1,0 +1,2 @@
+[data-lab="grain"] .grain-view { display: block; width: 100%; max-width: 40rem; height: auto; margin-top: 1rem; border-radius: 6px; image-rendering: pixelated; }
+.demo[data-lab="grain"] .demo-say { margin-top: 1rem !important; }

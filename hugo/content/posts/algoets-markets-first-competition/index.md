@@ -71,6 +71,16 @@ Paper trading is practice with virtual money: you place an order to buy or sell,
 
 The figure I like best is a different one. The team shipped more than 15 features and improvements while the competition was running, with real users waiting for their orders to go through. That is much closer to a software job than any assignment, and six new developers joined the club along the way, bringing it to 20 members.
 
+## What a leaderboard cannot tell you
+
+A leaderboard says who finished first. It does not say why. Good decisions and good luck land in the same column, and one round is not enough to separate them. The trap is not special to MarkÉTS. It waits in every contest, and in every [list of backtests]({{< ref "/posts/batchbacktesting-engine/index.md" >}}), where the best of many rules always looks clever.
+
+An invented competition makes it visible. None of these teams know anything, and each one tosses a coin every day. Look at the winner, then play the second round.
+
+{{< try "luck" >}}
+
+The ten best scatter back into the crowd, because there was nothing to repeat. Now add the team that is right 55 days out of 100. Over 80 days it usually gets lost among the lucky ones. Over 1,000 days it is often near the top. That is a good argument for a long competition, and for holding a second one.
+
 ## What I kept from it
 
 As president I looked after the club's infrastructure and website along with its trading and data projects. What I took from it is an order of operations. Teach something small enough to finish in one evening, then give people a place where it matters. A notebook covers the first half, and a leaderboard is one good answer to the second.

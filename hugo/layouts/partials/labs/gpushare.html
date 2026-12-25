@@ -1,0 +1,24 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="gpushare" hidden>
+  <p class="demo-ask">{{ if $fr }}Combien de serveurs de modèles entrent sur vos cartes ?{{ else }}How many model servers fit on your cards?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Façon de partager{{ else }}Way of sharing{{ end }}<select data-in="mode">
+      <option value="whole" selected>{{ if $fr }}Une carte entière chacun{{ else }}A whole card each{{ end }}</option>
+      <option value="pack">{{ if $fr }}Des fractions, une carte à la fois{{ else }}Fractions, filling one card first{{ end }}</option>
+      <option value="spread">{{ if $fr }}Des fractions, étalées sur les cartes{{ else }}Fractions, spread over the cards{{ end }}</option>
+    </select></label>
+    <label>{{ if $fr }}Cartes graphiques{{ else }}Graphics cards{{ end }}<select data-in="cards"><option value="1">1</option><option value="2" selected>2</option></select></label>
+  </div>
+  <p class="gpu-head">{{ if $fr }}Ajouter un serveur qui demande{{ else }}Add a server that asks for{{ end }}</p>
+  <div class="demo-choice">
+    {{- range slice 2 4 5 10 }}
+    <button type="button" data-add="{{ . }}">{{ if eq . 10 }}{{ if $fr }}1 carte{{ else }}1 card{{ end }}{{ else }}{{ if $fr }}0,{{ else }}0.{{ end }}{{ . }}{{ end }}</button>
+    {{- end }}
+    <button type="button" data-reset>{{ if $fr }}Recommencer{{ else }}Start over{{ end }}</button>
+  </div>
+  <div class="gpu-cards" data-cards></div>
+  <p class="gpu-head">{{ if $fr }}En attente{{ else }}Waiting{{ end }}</p>
+  <ul class="gpu-wait" data-wait></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Les demandes sont inventées, et rien ne tourne. Appuyez sur un serveur pour l’arrêter. Simplifié : chaque demande est essayée dans l’ordre d’arrivée, une petite peut passer devant une grande qui attend, et un serveur en marche ne change jamais de carte. Un changement de réglage recommence tout.{{ else }}The requests are invented and nothing runs. Press a server to stop it. Simplified: each request is tried in order of arrival, a small one may pass a big one that waits, and a running server never changes card. Changing a setting starts everything again.{{ end }}</p>
+</div>

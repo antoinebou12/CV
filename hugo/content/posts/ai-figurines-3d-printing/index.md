@@ -86,6 +86,12 @@ The trap is called an island: a spot that starts in the middle of a layer with n
 
 ![Left: the model cut at one layer. Right: that layer in black and white, with several small white dots away from the main shape](images/slicer-islands.webp "One layer of the print. The isolated white dots at right are islands and need a support.")
 
+The tilt has a price, though. The flat figurine below starts standing straight. Move the tilt to 15 degrees, then to −15, and compare.
+
+{{< try "layers" >}}
+
+Straight up, the whole base has to appear in the first millimetre. At 15 degrees it arrives little by little, and three more supports pay for it. The same angle on the other side costs ten extra, because the lowered arm ends up hanging flatter. Thinner layers smooth the round parts and take longer, but they never remove an island.
+
 I scan the layers before printing, and [UVtools](https://github.com/sn4k3/UVtools) can find islands and repair them in the sliced file.
 
 ![Two grey resin figurines in suits shaking hands, held between a thumb and fingers](images/printed-pair-in-hand.jpg "The handshake, printed.")

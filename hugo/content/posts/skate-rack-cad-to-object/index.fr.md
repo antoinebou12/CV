@@ -52,6 +52,14 @@ Le reste venait de Home Depot : du contreplaqué pour les panneaux, du bois pou
 
 ![Grande feuille de contreplaqué sur un chariot à bois orange dans un magasin](./images/skate-rack-plywood-cart.jpg "La matière première, en route vers la caisse.")
 
+Un dessin oublie aussi la scie. La lame a une épaisseur : chaque coupe change en poussière une bande de bois [large de 1,5 à 3,2 mm](https://questions.toolstoday.com/7219101/What-is-the-kerf-width-of-a-circular-saw-blade), selon la lame. Des pièces qui remplissent parfaitement une feuille sur papier n'entrent plus après la deuxième coupe.
+
+Le support ci-dessous est inventé, avec sept pièces à tailler dans une demi-feuille. Le plan arrive exactement à la largeur du panneau. Glissez les pièces, ou tournez-les, jusqu'à ce que tout entre en comptant la scie.
+
+{{< try "cutplan" >}}
+
+La solution est de ne plus mettre les traverses côte à côte. Deux traverses bout à bout profitent de la longueur du panneau, et les pieds tournent pour remplir le coin. Mettez la scie à 0 et le premier plan fonctionne de nouveau. Voilà pourquoi l'erreur est si facile à faire à l'écran.
+
 ## Cinq fentes au lieu de six
 
 Au moment de tailler, le plan avait bougé. Les panneaux ont cinq fentes, beaucoup plus longues et plus inclinées que celles du modèle, pour que la planche s'enfonce dans le bois au lieu de reposer sur le bord. L'espace sous la fente du haut est plus grand que les autres, parce que la planche à neige y va avec ses fixations.

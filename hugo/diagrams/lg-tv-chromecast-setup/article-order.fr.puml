@@ -1,0 +1,14 @@
+start
+:Installer l'application\nDeveloper Mode de LG;
+:Rooter la télé avec pwnLG;
+if (L'application est-elle\nencore là ?) then (oui)
+  :La désinstaller;
+else (non)
+endif
+:Redémarrer;
+if (Le lanceur est-il\nrevenu ?) then (oui)
+  :Ne jamais remettre\nl'application;
+else (non)
+  :Retirer l'application et\nrooter la télé de nouveau;
+endif
+stop

@@ -84,6 +84,12 @@ Imaginons dix pesées, numérotées dans l’ordre.
 
 Deviner la pesée 6 est facile quand on a vu la 5 et la 7 : il suffit de viser le milieu. Une vraie prévision ne voit jamais la 7.
 
+Comparez les deux façons ci-dessous, puis cachez les jours de votre choix.
+
+{{< try "split" >}}
+
+Le modèle n'est devenu ni meilleur ni pire. Mélanger les jours lui a seulement donné un examen plus facile.
+
 Et un an, c’était beaucoup trop long. Chaque prédiction servait d’entrée à la suivante, donc une petite erreur de la première semaine était encore réinjectée à la fin de l’année.
 
 Supposons que chaque pas vise seulement 0,01 kg trop haut. Personne ne le remarquerait le premier jour. Après 365 pas, la courbe se trompe de 3,65 kg, et encore, si l’erreur ne grossit pas en chemin.

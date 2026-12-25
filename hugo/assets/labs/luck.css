@@ -1,0 +1,8 @@
+[data-lab="luck"] .band { fill: none; stroke: var(--surface-border); }
+[data-lab="luck"] .zero { stroke: var(--text-muted); stroke-dasharray: 3 5; }
+[data-lab="luck"] .team { fill: var(--lab-c); fill-opacity: .7; }
+[data-lab="luck"] .best { fill: var(--lab-a); stroke: var(--surface-1); stroke-width: 1; }
+[data-lab="luck"] .knows { fill: var(--lab-b); stroke: var(--surface-1); stroke-width: 1.5; }
+[data-lab="luck"] .thread { fill: none; stroke: var(--lab-a); stroke-opacity: .5; stroke-width: 1.5; }
+[data-lab="luck"] .thread.first { stroke-opacity: 1; stroke-width: 3; }
+[data-lab="luck"] button:disabled { background: none; border-color: var(--surface-border); color: var(--text-muted); font-weight: 400; }

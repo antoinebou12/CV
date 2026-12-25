@@ -47,15 +47,19 @@ La partie sécurité repose sur une idée, le modèle de responsabilité partag�
 
 Quand une question demande « qui est responsable », trouvez d’abord la rangée, puis le service. La dernière rangée ne change jamais.
 
-La première, c’était le cours Ultimate AWS Certified Cloud Practitioner sur Udemy, vidéos et labs ensemble. Il m’a donné les noms et la carte : quel service stocke, lequel calcule, lequel envoie la facture.
+La première moitié de mes deux semaines, c’était le cours Ultimate AWS Certified Cloud Practitioner sur Udemy, vidéos et labs ensemble. Il m’a donné les noms et la carte : quel service stocke, lequel calcule, lequel envoie la facture.
 
-La seconde était consacrée à la pratique sur [AWS Skill Builder](https://skillbuilder.aws/). [Cloud Quest](https://aws.amazon.com/training/digital/immersive-learning/) transforme la matière de Cloud Practitioner en jeu de rôle, où chaque quête est un petit problème à régler avec de vrais services. C’est gratuit pour ce rôle, et bien plus facile à terminer un soir de fatigue qu’un autre chapitre de vidéo.
+La seconde moitié était consacrée à la pratique sur [AWS Skill Builder](https://skillbuilder.aws/). [Cloud Quest](https://aws.amazon.com/training/digital/immersive-learning/) transforme la matière de Cloud Practitioner en jeu de rôle, où chaque quête est un petit problème à régler avec de vrais services. C’est gratuit pour ce rôle, et bien plus facile à terminer un soir de fatigue qu’un autre chapitre de vidéo.
 
 ![Page d’AWS Cloud Quest décrivant un jeu de rôle dans une ville en 3D](images/aws-cloud-quest.png "Cloud Quest : les mêmes services que dans le cours, abordés par petites tâches.")
 
 L’Escape Room propose des questions de type examen contre la montre. Je l’ai utilisée avec le cours préparatoire officiel, pendant l’essai gratuit de l’offre payante. J’ai ajouté l’[examen blanc gratuit de W3Schools](https://www.w3schools.com/aws/aws_cloudessentials_awscert.php). Une surprise dans la forme des questions coûte plus cher qu’une lacune dans la matière : je ne sauterais pas cette étape.
 
-Si vous faites les labs dans votre propre compte, configurez d’abord une alerte de budget.
+Si vous faites les labs dans votre propre compte, configurez d’abord une alerte de budget. Apprenez ensuite ce qu’elle fait, parce que le mot « alerte » est à prendre au pied de la lettre. Voici un lab de deux heures sur un serveur loué, avec des prix inventés. Laissez le serveur allumé, arrêtez-le ou supprimez-le, et choisissez le jour où vous rouvrez votre compte.
+
+{{< try "cloudbill" >}}
+
+La surprise est dans le choix du milieu. Un serveur arrêté n’est plus facturé, mais [son disque l’est toujours](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html). Quant à l’alerte, AWS met ses budgets à jour [jusqu’à trois fois par jour](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) : le courriel peut arriver des heures après le dépassement. Il vous dit d’agir. À moins d’avoir configuré une action à côté, rien ne s’éteint à votre place.
 
 ## Trente minutes de plus dans une seconde langue
 

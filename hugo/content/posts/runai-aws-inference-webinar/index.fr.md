@@ -52,6 +52,14 @@ La taille des tranches décide de la part de la facture qui se perd dans les tro
 
 On ne dépasse jamais 80 %, parce que le dernier 0,2 de chaque carte est trop petit pour qui que ce soit. Avec des tranches de 0,5, deux serveurs rempliraient une carte au complet.
 
+Deux précisions aident ici. Chez Run:ai, 0,4 GPU [veut dire 40 % de sa mémoire](https://run-ai-docs.nvidia.com/saas/platform-management/runai-scheduler/resource-optimization/fractions), et par défaut les conteneurs utilisent le calcul à tour de rôle. Kubernetes seul [ne distribue que des cartes entières](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins/), et c’est là que le gaspillage commence.
+
+Les vrais serveurs ne demandent pas tous la même tranche, et un deuxième genre de trou apparaît alors. Commencez avec une carte entière chacun, passez aux fractions, puis étalez-les sur les deux cartes.
+
+{{< try "gpushare" >}}
+
+Un espace libre en deux morceaux vaut moins que le même espace d’un seul tenant. Par défaut, Run:ai [remplit les machines déjà utilisées](https://run-ai-docs.nvidia.com/saas/platform-management/aiinitiatives/resources/node-pools) avant de se tourner vers une machine vide.
+
 Je n’ai jamais déployé Run:ai, mais j’ai retenu cet écart entre ce qui est alloué et ce qui sert. Si je ne peux pas dire qui occupe un GPU et à quel point il travaille, j’ai un serveur partagé, pas une plateforme. Je m’entendrais aussi sur une cible de latence avant de choisir ce qui déclenche la mise à l’échelle.
 
 La latence est le temps qui passe entre une demande et sa réponse. L’ordre compte, parce qu’une carte peut être très occupée et répondre vite, ou sembler calme pendant que des gens attendent. Si la cible est une réponse dans un délai fixé, c’est cette attente qui indique quand ajouter une machine.

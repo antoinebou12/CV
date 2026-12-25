@@ -357,7 +357,7 @@ html:not(.dark) .blog-site .terminal {
 .article-contents a:hover { text-decoration: underline !important; }
 .journal-article .single-post-content > p:first-child { margin-top: 0 !important; font-size: 1.15rem !important; line-height: 1.7 !important; }
 .journal-article .single-post-content :is(h2, h3) { scroll-margin-top: 1.5rem !important; text-wrap: balance !important; }
-.journal-article .single-post-content li { margin: .55rem 0 !important; padding-left: .25rem !important; }
+.journal-article .single-post-content li:not(.seq-steps > li) { margin: .55rem 0 !important; padding-left: .25rem !important; }
 .journal-article .single-post-content > figure img { max-height: 34rem !important; object-fit: contain !important; }
 
 .deck-wrap { max-width: 100% !important; margin: 1.5rem 0 !important; overflow: hidden !important; border: 1px solid var(--surface-border) !important; border-radius: 12px !important; background: var(--journal-soft) !important; }

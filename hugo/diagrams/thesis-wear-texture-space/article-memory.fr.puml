@@ -1,0 +1,12 @@
+component "Pas de simulation" as p
+rectangle "Nouvelle position\ndes objets" as m
+rectangle "Chaque contact : lieu,\nvitesse, friction" as n
+component "Énergie perdue\nen frottement,\ncellule par cellule" as e
+database "Cartes dans la texture :\ndistance, direction,\nusure" as t
+rectangle "Surface usée\nà l'écran" as s
+p -down-> n
+n -left-> m
+m -up-> p : pas suivant,\ncontact oublié
+n -down-> e : là où les formes\nse recouvrent
+e -down-> t : ajoutée,\njamais effacée
+t -down-> s

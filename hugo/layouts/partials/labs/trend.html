@@ -1,0 +1,16 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="trend" hidden>
+  <p class="demo-ask">{{ if $fr }}Quelles lignes du fichier donneriez-vous au modèle ?{{ else }}Which rows of the file would you give the model?{{ end }}</p>
+  <div class="demo-controls">
+    <label class="demo-check"><input type="checkbox" data-in="cal" checked> {{ if $fr }}Le calendrier, 1er juin et 1er décembre (67){{ else }}The calendar, June 1 and December 1 (67){{ end }}</label>
+    <label class="demo-check"><input type="checkbox" data-in="odd" checked> {{ if $fr }}Les jours ordinaires (7){{ else }}The ordinary days (7){{ end }}</label>
+    <label class="demo-check"><input type="checkbox" data-in="same" checked> {{ if $fr }}Les 597 $ CA répétés, fin 2023 et 2024 (3){{ else }}The repeated C$597, late 2023 and 2024 (3){{ end }}</label>
+    <label class="demo-check"><input type="checkbox" data-in="guess" checked> {{ if $fr }}La prévision du site, août 2024 (1){{ else }}The site’s forecast, August 2024 (1){{ end }}</label>
+    <label class="demo-check"><input type="checkbox" data-in="shop" checked> {{ if $fr }}Le prix de détail de 1965 (1){{ else }}The retail price of 1965 (1){{ end }}</label>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="b">{{ if $fr }}Votre droite{{ else }}Your line{{ end }}</li><li>{{ if $fr }}La droite de l’article{{ else }}The line in the article{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="trend-range" data-range></p>
+  <p class="demo-note">{{ if $fr }}Les 79 points viennent du fichier 001-1_history.csv du dépôt LegosTracker, en dollars canadiens, sans les doublons. Le calcul est la même régression linéaire que dans le carnet. Les cinq groupes ont été faits pour cette démo, d’après les dates et les mentions.{{ else }}The 79 points come from 001-1_history.csv in the LegosTracker repository, in Canadian dollars, without the duplicates. The calculation is the same linear regression as in the notebook. The five groups were made for this demo, from the dates and the labels.{{ end }}</p>
+</div>
