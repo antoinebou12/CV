@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/livechat-platform-notes/index.md
 - Publié: 2020-09-15
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Tags: Live Chat, Chatbot, Customer Support, Open Source
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -64,4 +64,8 @@ Je poserais les mêmes quatre questions aujourd’hui, et une autre avant elles�
 *Schéma : Une première direction seulement. Essayez le produit avec les personnes qui répondront avant de signer quoi que ce soit.*
 
 Pour une boutique comme celle-ci, mais sans système téléphonique, je commencerais par Chatwoot. Vérifiez les prix et les canaux sur le site de chaque fournisseur, parce que les deux changent souvent. Puis envoyez au clavardage une vraie question dans chaque langue, tard le soir. Ce que devient ce message jusqu’au matin vous en dira plus que la liste des fonctions.
+
+Voici ce test en petit. Déplacez l’heure, changez la question, puis désactivez le bot.
+
+La dernière case coûte une phrase dans les réglages, et elle aide dans tous les cas où le bot ne peut rien. Elle mérite d’être écrite avant de configurer le moindre bot.
 

@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/graphquon-2025-university-of-toronto/index.md
 - Published: 2025-11-15
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Tags: Conference, GraphQuon, Computer Graphics, ÉTS
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -25,6 +25,10 @@ JSON is a plain text format for lists of facts. One line of the programme looks 
 ```
 
 The page reads the file and draws the schedule from it. If the opening moves by ten minutes, somebody edits the time between the quotes. Nobody has to find the right spot in the layout, or risk breaking it the night before.
+
+Try it on a small programme. Move the whole day, then see what one missing comma does.
+
+The file trades one risk for another. Nobody can break the layout any more, but a typo can empty the page, so the habit to keep is opening the page once after every edit.
 
 Five of my pull requests were merged into [the site's repository](https://github.com/GRAPHQUON/graphquon.github.io/pulls?q=is%3Apr+author%3Aantoinebou12+is%3Amerged). Their dates tell the story of any event site: the rewrite in October, the new schedule on 2 November, sponsors on the 5th, and a small fix for phones the evening before the doors opened. The last one, on the 19th, added the awards to the schedule. The [2024 site](https://graphquon.github.io/2024/) is still online.
 

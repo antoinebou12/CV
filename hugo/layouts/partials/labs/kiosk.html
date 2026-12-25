@@ -1,0 +1,11 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="kiosk" hidden>
+  <p class="demo-ask">{{ if $fr }}Combien de conversations font 300 $ ?{{ else }}How much talking is $300?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Prix d’un sachet :{{ else }}Price of a pouch:{{ end }} <span class="val" data-p></span><input type="range" data-in="price" min="4" max="15" step="1" value="8"></label>
+    <label>{{ if $fr }}Heures par jour au kiosque :{{ else }}Hours a day at the kiosk:{{ end }} <span class="val" data-h></span><input type="range" data-in="hours" min="4" max="10" step="1" value="8"></label>
+    <label>{{ if $fr }}Visiteurs qui s’arrêtent avant qu’un achète :{{ else }}Visitors who stop before one buys:{{ end }} <span class="val" data-s></span><input type="range" data-in="stops" min="1" max="20" step="1" value="6"></label>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Les 300 $ et les deux jours sont vrais. Personne n’a compté les sachets ni les visiteurs : ces trois nombres sont à vous de deviner.{{ else }}The $300 and the two days are real. Nobody counted the pouches or the visitors, so those three numbers are yours to guess.{{ end }}</p>
+</div>

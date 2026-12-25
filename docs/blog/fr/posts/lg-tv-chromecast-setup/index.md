@@ -38,6 +38,10 @@ Mon lanceur était là. Le [Homebrew Channel](https://github.com/webosbrew/webos
 
 Voilà pourquoi redémarrer ne servait à rien. L’outil de réparation avait été effacé en même temps que ce qu’il devait réparer.
 
+On sous-estime facilement cette minuterie, parce qu’il ne se passe rien pendant des semaines. Faites avancer les jours.
+
+Prolonger la session fonctionne, mais la télé devient alors une corvée avec une date limite. La réparation ci-dessous est la version où les jours ne comptent plus.
+
 ## Tout ramener, pour de bon
 
 La réparation s’est faite en trois étapes :

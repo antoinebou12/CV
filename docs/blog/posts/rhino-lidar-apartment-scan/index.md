@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/rhino-lidar-apartment-scan/index.md
 - Published: 2024-01-02
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Tags: LiDAR, Rhino, IOS, 3D Scanning, Architecture
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -47,6 +47,10 @@ The same reasoning says when to stand up and find the tape. Suppose a doorway re
 | 0.90 m | Stuck | Stuck | Trust the scan, and look for another piece |
 
 Only the middle row needs a tape. The scan does its job by telling you which measurement is worth taking.
+
+Try your own sofa. Change the piece and the reading, then take out the tape.
+
+The doubt is always ten centimetres wide, whatever the size of the room. For a wall of five metres that is nothing, and for a door it can decide everything.
 
 ## Checking it against a drawn plan
 

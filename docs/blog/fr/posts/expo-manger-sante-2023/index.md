@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/expo-manger-sante-2023/index.md
 - Publié: 2023-03-18
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Tags: Expo Manger Santé, Montreal, Conférences, Food
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -19,6 +19,10 @@ En mars 2023, j'ai laissé le clavier à la maison et j'ai vendu des olives. L'E
 J'aimais déjà les olives, ce qui aide, parce que le travail consiste à en parler : leur goût riche et salé, et leurs bienfaits pour la santé. Le meilleur, c'étaient les histoires qui revenaient de l'autre côté de la table, racontées par des gens qui les aiment autant que moi.
 
 Au bout de deux jours, le total était de 300 $. Pas de quoi changer de carrière, mais une belle pause de mes conversations avec des ordinateurs.
+
+Un total comme celui-là cache bien des conversations. Devinez les trois nombres que personne n'a notés, et voyez à quoi ressemblent les deux jours.
+
+Peu importe vos choix, l'essentiel du travail est la conversation, et la vente en est une toute petite partie.
 
 ## Jamais directement de l'arbre
 

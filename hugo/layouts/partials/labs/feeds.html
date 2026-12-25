@@ -1,0 +1,13 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="feeds" hidden>
+  <p class="demo-ask">{{ if $fr }}Trois fournisseurs, une pompe. S’entendent-ils sur le prix ?{{ else }}Three suppliers, one pump. Do they agree on the price?{{ end }}</p>
+  <div class="demo-controls">
+    <label class="wide">{{ if $fr }}Fournisseur A, CSV{{ else }}Supplier A, CSV{{ end }}<input type="text" data-in="a" value="PUMP-7;Floor pump;24,95" maxlength="80" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+    <label class="wide">{{ if $fr }}Fournisseur B, XML{{ else }}Supplier B, XML{{ end }}<input type="text" data-in="b" value="&lt;item sku=&quot;PUMP-7&quot;&gt;&lt;price&gt;24.95&lt;/price&gt;&lt;/item&gt;" maxlength="80" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+    <label class="wide">{{ if $fr }}Fournisseur C, JSON{{ else }}Supplier C, JSON{{ end }}<input type="text" data-in="c" value="{&quot;code&quot;: &quot;PUMP-7&quot;, &quot;priceCents&quot;: 2495}" maxlength="80" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+    <label class="demo-check"><input type="checkbox" data-in="know"> {{ if $fr }}Connaître les habitudes de chaque fournisseur{{ else }}Know each supplier’s habits{{ end }}</label>
+  </div>
+  <table><thead><tr><th scope="col">{{ if $fr }}Fournisseur{{ else }}Supplier{{ end }}</th><th scope="col">Code</th><th scope="col">{{ if $fr }}Prix lu{{ else }}Price read{{ end }}</th></tr></thead><tbody data-rows></tbody></table>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Les trois lignes sont celles, inventées, du dessus. Sans la case, le programme lit le premier nombre qu’il comprend, comme le ferait une version écrite trop vite.{{ else }}The three lines are the invented ones above. Unticked, the program reads the first number it understands, as a hurried version would.{{ end }}</p>
+</div>

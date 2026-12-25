@@ -1,0 +1,12 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="devtimer" hidden>
+  <p class="demo-ask">{{ if $fr }}Six semaines plus tard, que reste-t-il sur la télé ?{{ else }}Six weeks later, what is left on the TV?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Jours depuis l’activation du mode développeur :{{ else }}Days since Developer Mode was turned on:{{ end }} <span class="val" data-d></span><input type="range" data-in="days" min="0" max="90" step="1" value="42"></label>
+    <label class="demo-check"><input type="checkbox" data-in="renew"> {{ if $fr }}Je prolonge la session tous les 30 jours{{ else }}I extend the session every 30 days{{ end }}</label>
+    <label class="demo-check"><input type="checkbox" data-in="gone"> {{ if $fr }}J’ai supprimé l’application Developer Mode{{ else }}I removed the Developer Mode app{{ end }}</label>
+  </div>
+  <table><thead><tr><th scope="col">{{ if $fr }}Dans le dossier{{ else }}In the folder{{ end }}</th><th scope="col">{{ if $fr }}État{{ else }}State{{ end }}</th></tr></thead><tbody data-rows></tbody></table>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Rien n’est envoyé à une télé. Le seul nombre est la session de 1 000 heures. Supprimer l’application n’est sûr qu’une fois l’accès root rendu permanent, comme dans les étapes ci-dessous.{{ else }}Nothing is sent to a TV. The only number is the 1,000-hour session. Removing the app is safe only after root is made permanent, as in the steps below.{{ end }}</p>
+</div>

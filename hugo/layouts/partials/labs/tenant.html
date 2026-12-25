@@ -1,0 +1,9 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="tenant" hidden>
+  <p class="demo-ask">{{ if $fr }}Vous avez trois questions pour un locataire. Lesquelles ?{{ else }}You have three questions for a tenant. Which ones?{{ end }}</p>
+  <div class="tenant-asks" data-asks></div>
+  <div class="demo-row"><button type="button" data-again>{{ if $fr }}Recommencer l’entrevue{{ else }}Meet the tenant again{{ end }}</button></div>
+  <ol class="tenant-notes" data-notes></ol>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Le locataire et ses réponses sont inventés. Les six questions sont celles du tableau ci-dessus.{{ else }}The tenant and the answers are invented. The six questions are those of the table above.{{ end }}</p>
+</div>

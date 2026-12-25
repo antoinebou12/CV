@@ -1,0 +1,14 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="nightchat" hidden>
+  <p class="demo-ask">{{ if $fr }}Un client écrit tard. Quand reçoit-il une réponse ?{{ else }}A customer writes late. When does somebody answer?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Le message arrive à :{{ else }}The message arrives at:{{ end }} <span class="val" data-h></span><input type="range" data-in="hour" min="0" max="23" step="1" value="22"></label>
+    <label>{{ if $fr }}La question{{ else }}The question{{ end }}
+      <select data-in="kind"><option value="hard">{{ if $fr }}Ma commande est arrivée brisée{{ else }}My order arrived broken{{ end }}</option><option value="easy">{{ if $fr }}Livrez-vous à Gaspé ?{{ else }}Do you ship to Gaspé?{{ end }}</option></select></label>
+    <label class="demo-check"><input type="checkbox" data-in="bot" checked> {{ if $fr }}Un bot répond aux questions simples{{ else }}A bot answers simple questions{{ end }}</label>
+    <label class="demo-check"><input type="checkbox" data-in="sign"> {{ if $fr }}Le clavardage dit quand l’équipe revient{{ else }}The chat says when people are back{{ end }}</label>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Le magasin et ses heures, de 9 h à 17 h tous les jours, sont inventés. Le bot fait ce que montre la figure ci-dessus : il répond aux questions simples et transmet le reste.{{ else }}The store and its hours, 9:00 to 17:00 every day, are invented. The bot does what the figure above describes: it answers the simple questions and passes on the rest.{{ end }}</p>
+</div>

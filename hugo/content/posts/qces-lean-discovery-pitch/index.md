@@ -2,7 +2,7 @@
 post_kind: article
 title: "Learning to ask before pitching, at QcES"
 date: 2024-06-15T12:00:00-04:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-25T12:00:00-05:00
 description: "In spring 2024 I joined QcES, a Québec program that introduces researchers to entrepreneurship. What stayed with me most were the interviews."
 translationKey: qces-lean-discovery-pitch
 topic: career
@@ -60,6 +60,12 @@ The washing machines show the difference:
 | Would you pay for it? | What have you already tried so you don't wait? |
 
 The left column asks about the future, where saying yes is free. The right column asks about something that already happened. Someone who shrugs and says they do their laundry on Tuesday mornings has just told you a lot, possibly that they don't need you.
+
+Now it is your turn. This tenant has time for three questions.
+
+{{< try "tenant" >}}
+
+The kind answers are the ones that feel best to hear. The useful ones are a little disappointing, and they arrive before anything has been built.
 
 The people worth talking to go beyond the obvious customer: users of a substitute, experts, suppliers. And it does not end after the first round. Every change of direction sends you back to ask again.
 

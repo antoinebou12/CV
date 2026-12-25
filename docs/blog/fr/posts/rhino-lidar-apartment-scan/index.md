@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/rhino-lidar-apartment-scan/index.md
 - Publié: 2024-01-02
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Tags: LiDAR, Rhino, IOS, 3D Scanning, Architecture
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -47,6 +47,10 @@ Le même raisonnement dit quand se lever pour aller chercher le ruban. Supposons
 | 0,90 m | Coincé | Coincé | Se fier à la numérisation et chercher un autre meuble |
 
 Seule la rangée du milieu demande un ruban. La numérisation fait son travail en disant quelle mesure vaut la peine d'être prise.
+
+Essayez avec votre propre divan. Changez le meuble et la lecture, puis sortez le ruban.
+
+Le doute fait toujours dix centimètres, peu importe la taille de la pièce. Pour un mur de cinq mètres, ce n'est rien, et pour une porte, il peut tout décider.
 
 ## Comparer avec un plan dessiné
 

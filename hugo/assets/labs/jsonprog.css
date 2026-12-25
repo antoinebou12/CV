@@ -1,0 +1,3 @@
+[data-lab="jsonprog"] .wide { grid-column: 1 / -1; }
+[data-lab="jsonprog"] textarea { font: .875rem/1.6 ui-monospace, Consolas, monospace; }
+[data-lab="jsonprog"] table { width: 100%; margin: 1.25rem 0 0; }

@@ -1,7 +1,7 @@
 ---
 title: "Deux ans de GraphQuon, du site web au podium"
 date: 2025-11-15T10:00:00-05:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-25T12:00:00-05:00
 description: "J'ai aidé à accueillir GraphQuon 2024 à l'ÉTS et refait son site web, puis présenté Where to Wear? à Toronto en 2025. Diapositives incluses."
 translationKey: graphquon-2025-university-of-toronto
 topic: graphics
@@ -34,6 +34,12 @@ JSON est un format de texte simple pour les listes de faits. Une ligne du progra
 ```
 
 La page lit le fichier et en tire l'horaire affiché. Si l'ouverture est décalée de dix minutes, quelqu'un change l'heure entre les guillemets. Personne n'a à chercher le bon endroit dans la mise en page, ni à risquer de la briser la veille.
+
+Essayez sur un petit programme. Décalez toute la journée, puis voyez ce que fait une seule virgule oubliée.
+
+{{< try "jsonprog" >}}
+
+Le fichier échange un risque contre un autre. Personne ne peut plus briser la mise en page, mais une faute de frappe peut vider la page : l'habitude à garder est d'ouvrir la page une fois après chaque changement.
 
 Cinq de mes demandes de fusion ont été acceptées dans [le dépôt du site](https://github.com/GRAPHQUON/graphquon.github.io/pulls?q=is%3Apr+author%3Aantoinebou12+is%3Amerged). Leurs dates racontent la vie de n'importe quel site d'événement : la réécriture en octobre, le nouvel horaire le 2 novembre, les commanditaires le 5, puis une petite correction pour les téléphones la veille de l'ouverture. La dernière, le 19, a ajouté les prix à l'horaire. Le [site de 2024](https://graphquon.github.io/2024/) est toujours en ligne.
 

@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/salary-guide-2023-results/index.md
 - Publié: 2026-11-05
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Tags: Python, AlgoETS, Data Analysis, Salaries
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -47,6 +47,10 @@ Je suis reparti des 19 387 lignes, chacune avec son en-tête de colonne, et j'a
 Des 14 305 lignes restantes, 1 242 sont à l'heure et restent à part des salaires annuels, qui couvrent 57 régions. Chaque chiffre ci-dessous est une médiane de milieux de fourchette : une fourchette de 75 à 90 compte pour 82,5.
 
 Une médiane est la valeur du milieu une fois que tout est trié. Prenons cinq salaires de 60, 70, 80, 90 et 713. Leur moyenne est de 203, un chiffre que personne ne gagne dans le groupe. Leur médiane est de 80. Avec une médiane, un point décimal mal placé ne peut plus tirer toute une province vers le haut.
+
+Ramenez le salaire erroné vers les autres et regardez les deux chiffres.
+
+La médiane ne répare pas l'erreur. Elle empêche une mauvaise ligne de contaminer tous les chiffres, et il faut quand même trouver cette ligne : c'est le sujet de la dernière section.
 
 ## La techno paie le mieux, et les échelons sont réguliers
 
