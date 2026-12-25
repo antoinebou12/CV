@@ -1,6 +1,6 @@
 # Antoine Boucher
 
-Software Engineer, Full stack, DevOps and graphics
+Software Engineer, Simulation and graphics, full stack and DevOps
 
 ## Contact
 - Email: antoine@antoineboucher.info
@@ -11,7 +11,7 @@ Software Engineer, Full stack, DevOps and graphics
 
 ## Summary
 
-Software engineer working across full-stack development, DevOps and graphics. I have split a monolith into five tested services on Kubernetes, built sign-up and login APIs for an app with 10,000+ users, and moved applications to containers on AWS. My open-source .NET packages have 300,000+ downloads, and my master's research put real-time surface wear into physics simulations.
+Software engineer working across simulation, graphics, full-stack development and DevOps. My master's research put real-time surface wear into physics simulations, and five of my pull requests are merged into IPC Toolkit, a C++ contact simulation library. At work I have split a monolith into five tested services on Kubernetes, built sign-up and login APIs for an app with 10,000+ users, and moved applications to containers on AWS. My open-source .NET packages have 300,000+ downloads.
 
 ## Experience
 
@@ -77,7 +77,7 @@ Software engineer working across full-stack development, DevOps and graphics. I 
 ### Engineering intern, imaging lab @ Algolux
 
 2017-05 — 2018-08 | Montréal, QC
-- Built Python, C++ and OpenCV tools for camera and image-processor validation, including HDR test images and RAW colour analysis.
+- Built a 12,000-image outdoor vision dataset, and Python, C++ and OpenCV tools to validate cameras and image processors with HDR test images and RAW colour analysis.
 - Automated lab machines with Ansible and Flask services for remote capture, replacing manual test loops.
 
 ## Education
@@ -94,13 +94,17 @@ Software engineer working across full-stack development, DevOps and graphics. I 
 - Academic focus: software engineering, distributed systems, databases, and team-based integrator projects
 
 ## Skills
+- **Graphics and simulation:** C++, OpenGL, GLSL, Blender, CUDA, OpenCV, Rust
 - **Full stack:** TypeScript, JavaScript, Python, Java, Kotlin, Spring Boot, FastAPI, Flask, Angular, React, MCP, C#, .NET, Django, Vue.js, GraphQL, Android
 - **DevOps and cloud:** Docker, Kubernetes, GitLab CI/CD, GitHub Actions, AWS, Google Cloud, Azure, Linux, Ansible, Terraform, Azure DevOps
 - **Data:** PostgreSQL, SQL, MongoDB, Redis, Kafka
 - **Quality and monitoring:** Playwright, JUnit, Selenium, Grafana, Prometheus, ELK, OWASP, Sentry
-- **Graphics:** C++, OpenGL, GLSL, Blender, CUDA, OpenCV, Rust
 
 ## Selected projects
+
+### [IPC Toolkit](https://github.com/ipc-sim/ipc-toolkit)
+
+A C++ library for simulating contact, used in graphics research. I added friction that depends on sliding direction.
 
 ### [uml-mcp](https://github.com/antoinebou12/uml-mcp)
 
@@ -113,10 +117,6 @@ A .NET library that sends an application's logs to Sentry as structured errors. 
 ### [Artemis-Switch](https://github.com/antoinebou12/Artemis-Switch)
 
 Play PC games on a Nintendo Switch over Wi-Fi. My fork adds image upscaling, stream profiles and live latency figures.
-
-### [IPC Toolkit](https://github.com/ipc-sim/ipc-toolkit)
-
-A C++ library for simulating contact, used in graphics research. I added friction that depends on sliding direction.
 
 ### [Snapchat lenses](https://antoineboucher.info/CV/blog/posts/snapchat-lens-creator/)
 

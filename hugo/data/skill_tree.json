@@ -4,6 +4,42 @@
     "name": "Antoine Boucher",
     "children": [
       {
+        "name": "Graphics",
+        "children": [
+          {
+            "name": "C++",
+            "url": "https://isocpp.org/"
+          },
+          {
+            "name": "OpenGL",
+            "url": "https://www.opengl.org/"
+          },
+          {
+            "name": "GLSL",
+            "url": "https://www.khronos.org/opengl/wiki/OpenGL_Shading_Language"
+          },
+          {
+            "name": "Blender",
+            "url": "https://www.blender.org/",
+            "level": "intermediate"
+          },
+          {
+            "name": "CUDA",
+            "url": "https://developer.nvidia.com/cuda-toolkit",
+            "level": "intermediate"
+          },
+          {
+            "name": "OpenCV",
+            "url": "https://opencv.org/",
+            "level": "intermediate"
+          },
+          {
+            "name": "Rust",
+            "level": "intermediate"
+          }
+        ]
+      },
+      {
         "name": "Full stack",
         "children": [
           {
@@ -182,42 +218,6 @@
         ]
       },
       {
-        "name": "Graphics",
-        "children": [
-          {
-            "name": "C++",
-            "url": "https://isocpp.org/"
-          },
-          {
-            "name": "OpenGL",
-            "url": "https://www.opengl.org/"
-          },
-          {
-            "name": "GLSL",
-            "url": "https://www.khronos.org/opengl/wiki/OpenGL_Shading_Language"
-          },
-          {
-            "name": "Blender",
-            "url": "https://www.blender.org/",
-            "level": "intermediate"
-          },
-          {
-            "name": "CUDA",
-            "url": "https://developer.nvidia.com/cuda-toolkit",
-            "level": "intermediate"
-          },
-          {
-            "name": "OpenCV",
-            "url": "https://opencv.org/",
-            "level": "intermediate"
-          },
-          {
-            "name": "Rust",
-            "level": "intermediate"
-          }
-        ]
-      },
-      {
         "name": "Certifications",
         "children": [
           {
@@ -259,6 +259,42 @@
   "fr": {
     "name": "Antoine Boucher",
     "children": [
+      {
+        "name": "Infographie",
+        "children": [
+          {
+            "name": "C++",
+            "url": "https://isocpp.org/"
+          },
+          {
+            "name": "OpenGL",
+            "url": "https://www.opengl.org/"
+          },
+          {
+            "name": "GLSL",
+            "url": "https://www.khronos.org/opengl/wiki/OpenGL_Shading_Language"
+          },
+          {
+            "name": "Blender",
+            "url": "https://www.blender.org/",
+            "level": "intermediate"
+          },
+          {
+            "name": "CUDA",
+            "url": "https://developer.nvidia.com/cuda-toolkit",
+            "level": "intermediate"
+          },
+          {
+            "name": "OpenCV",
+            "url": "https://opencv.org/",
+            "level": "intermediate"
+          },
+          {
+            "name": "Rust",
+            "level": "intermediate"
+          }
+        ]
+      },
       {
         "name": "Full stack",
         "children": [
@@ -434,42 +470,6 @@
           {
             "name": "OWASP",
             "url": "https://owasp.org/"
-          }
-        ]
-      },
-      {
-        "name": "Infographie",
-        "children": [
-          {
-            "name": "C++",
-            "url": "https://isocpp.org/"
-          },
-          {
-            "name": "OpenGL",
-            "url": "https://www.opengl.org/"
-          },
-          {
-            "name": "GLSL",
-            "url": "https://www.khronos.org/opengl/wiki/OpenGL_Shading_Language"
-          },
-          {
-            "name": "Blender",
-            "url": "https://www.blender.org/",
-            "level": "intermediate"
-          },
-          {
-            "name": "CUDA",
-            "url": "https://developer.nvidia.com/cuda-toolkit",
-            "level": "intermediate"
-          },
-          {
-            "name": "OpenCV",
-            "url": "https://opencv.org/",
-            "level": "intermediate"
-          },
-          {
-            "name": "Rust",
-            "level": "intermediate"
           }
         ]
       },

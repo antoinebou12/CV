@@ -1,38 +1,38 @@
 # Facts for search and answer engines, in English and French.
 # build_cv_page.py puts the lead, dates and topics in the CV page and its structured data.
 # build_agent_home.py publishes the questions in hugo/static/agent/home.md.
-lastUpdated: "2026-12-23"
+lastUpdated: "2026-12-24"
 datePublished: "2024-06-01"
 
 lead:
   en: >
-    Antoine Boucher is a software engineer in Montréal working across full-stack development, DevOps and
-    graphics. He builds web services in TypeScript, .NET, Java, Kotlin and Python, runs them on Docker,
-    Kubernetes and AWS, and completed an M.Sc. at ÉTS on real-time surface wear in physics simulations.
+    Antoine Boucher is a software engineer in Montréal working across simulation, graphics, full-stack development
+    and DevOps. He completed an M.Sc. at ÉTS on real-time surface wear in physics simulations, contributed to IPC Toolkit,
+    builds web services in TypeScript, .NET, Java, Kotlin and Python, and runs them on Docker, Kubernetes and AWS.
   fr: >
-    Antoine Boucher est ingénieur logiciel à Montréal, en développement full stack, DevOps et infographie.
-    Il conçoit des services web en TypeScript, .NET, Java, Kotlin et Python, les exploite avec Docker,
-    Kubernetes et AWS, et a fait à l'ÉTS une maîtrise sur l'usure de surface en temps réel dans des simulations physiques.
+    Antoine Boucher est ingénieur logiciel à Montréal, en simulation, infographie, développement full stack et DevOps.
+    Il a fait à l'ÉTS une maîtrise sur l'usure de surface en temps réel dans des simulations physiques, a contribué à IPC Toolkit,
+    conçoit des services web en TypeScript, .NET, Java, Kotlin et Python, et les exploite avec Docker, Kubernetes et AWS.
 
 personKnowsAbout:
-  en: [Full-stack development, DevOps, DevSecOps, Model Context Protocol, Real-time graphics, Physics simulation]
-  fr: [Développement full stack, DevOps, DevSecOps, Model Context Protocol, Infographie temps réel, Simulation physique]
+  en: [Physics simulation, Real-time graphics, Full-stack development, DevOps, DevSecOps, Model Context Protocol]
+  fr: [Simulation physique, Infographie temps réel, Développement full stack, DevOps, DevSecOps, Model Context Protocol]
 
 faq:
   - question: { en: "Who is Antoine Boucher?", fr: "Qui est Antoine Boucher ?" }
     answer:
       en: >
-        A software engineer in Montréal working across full-stack development, DevOps and graphics. Since August 2026
+        A software engineer in Montréal working across simulation, graphics, full-stack development and DevOps. Since August 2026
         he has been a software developer intern at La Caisse. Before that he worked on secure cloud platforms at IMC2,
         and taught at Polytechnique Montréal and ÉTS.
       fr: >
-        Un ingénieur logiciel de Montréal, en développement full stack, DevOps et infographie. Depuis août 2026, il est
+        Un ingénieur logiciel de Montréal, en simulation, infographie, développement full stack et DevOps. Depuis août 2026, il est
         stagiaire développeur à La Caisse. Avant, il a travaillé sur des plateformes cloud sécurisées à l'IMC2 et enseigné
         à Polytechnique Montréal et à l'ÉTS.
   - question: { en: "What roles is he looking for?", fr: "Quels postes recherche-t-il ?" }
     answer:
-      en: Software, full-stack and DevOps roles in Montréal or remote, in French or English.
-      fr: Des postes en développement logiciel, full stack et DevOps, à Montréal ou à distance, en français ou en anglais.
+      en: Simulation, graphics, full-stack and DevOps roles in Montréal or remote, in French or English.
+      fr: Des postes en simulation, infographie, full stack et DevOps, à Montréal ou à distance, en français ou en anglais.
   - question: { en: "What is his experience with CI/CD and Kubernetes?", fr: "Quelle est son expérience en CI/CD et Kubernetes ?" }
     answer:
       en: >
