@@ -123,9 +123,10 @@ wandrian:
 algolux:
   lead: null
   highlights:
-  - ['Automated camera/ISP validation by combining Ansible with Linux/QEMU UEFI VM installs, HDR 10bpp Nexus 6 test imagery, and Flask REST services for remote capture and display, shrinking manual validation loops', 'Automatisé validation caméra/ISP en combinant Ansible, VM Linux/QEMU UEFI pour déploiements REST, imagerie HDR 10 bpp Nexus 6 et services REST Flask pour capture et affichage à distance, réduisant boucles manuelles']
-  - ['Built outdoor vision datasets (~12,000 images) with capture/annotation, Python RAW-color tooling, and rig control for multi-viewpoint experiments', 'Construit jeux de données vision extérieure (~12 000 images) avec capture/annotation, outillage Python couleur RAW et commande de rigs pour expériences multi-points de vue']
-  - ['Sustained imaging lab throughput with QNAP-backed Ubuntu workstations, networking support, and Linux/Windows servers powering experiments and REST tooling', 'Maintenu débit du laboratoire d''imagerie avec sauvegardes QNAP pour postes Ubuntu, support réseau et serveurs Linux/Windows pour expériences et outillage REST']
+  - ['Built outdoor vision datasets of about 12,000 images, with capture, annotation, Python tools for RAW colour and rig control for multi-viewpoint experiments', 'Construit des jeux de données de vision extérieure d''environ 12 000 images, avec capture, annotation, outils Python pour la couleur RAW et commande de rigs pour des expériences à plusieurs points de vue']
+  - ['Wrote Python, C++ and OpenCV tools to validate cameras and image signal processors (ISP), including 10-bit HDR test images for a Nexus 6', 'Écrit des outils Python, C++ et OpenCV pour valider des caméras et des processeurs d''image (ISP), dont des images de test HDR 10 bits pour un Nexus 6']
+  - ['Replaced manual test loops with Ansible, Linux virtual machines (QEMU, UEFI) and Flask REST services that capture and display images remotely', 'Remplacé des boucles de test manuelles par Ansible, des machines virtuelles Linux (QEMU, UEFI) et des services REST Flask qui capturent et affichent les images à distance']
+  - ['Kept the imaging lab running: Ubuntu workstations backed up on QNAP, networking, and the Linux and Windows servers behind the experiments', 'Gardé le laboratoire d''imagerie en marche : postes Ubuntu sauvegardés sur QNAP, réseau, et serveurs Linux et Windows derrière les expériences']
   tech:
   - [Python, C++, CUDA, OpenCV, Flask, Ansible, Linux, Windows, REST APIs]
   - [Python, C++, CUDA, OpenCV, Flask, Ansible, Linux, Windows, REST APIs]

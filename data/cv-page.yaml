@@ -2,7 +2,7 @@
 # Build: python scripts/build/build_cv_page.py
 # Figures marked `checked` were read from the public API of the source on that date.
 
-updated: "2026-12-23"
+updated: "2026-12-24"
 
 
 github: { contributions: "617", stars: "327", forks: "74" }  # antoinebou12, checked 2026-12-23
@@ -10,22 +10,22 @@ github: { contributions: "617", stars: "327", forks: "74" }  # antoinebou12, che
 basics:
   name: Antoine Boucher
   role: ["Software Engineer", "Ingénieur logiciel"]
-  focus: ["Full stack, DevOps and graphics", "Full stack, DevOps et infographie"]
+  focus: ["Simulation and graphics, full stack and DevOps", "Simulation et infographie, full stack et DevOps"]
   place: ["Montréal, Québec", "Montréal (Québec)"]
-  pitch: ["I build web services, the cloud platforms that run them, and real-time graphics tools, across TypeScript, .NET, Java and Kotlin, Python, Docker and Kubernetes. My master's research focuses on interactive graphics with C++, OpenGL and Blender, especially surface wear, friction and textures. Outside work, I enjoy games and travelling.", "Je développe des services web, les plateformes cloud qui les font tourner et des outils graphiques en temps réel, avec TypeScript, .NET, Java et Kotlin, Python, Docker et Kubernetes. Ma maîtrise porte sur l'infographie interactive avec C++, OpenGL et Blender, surtout l'usure des surfaces, le frottement et les textures. En dehors du travail, j'aime les jeux et les voyages."]
+  pitch: ["I work on real-time graphics and physics simulation, and I build web services and the cloud platforms that run them. My master's research at ÉTS makes simulated surfaces wear where they rub, with C++, OpenGL and Blender. I added directional friction to IPC Toolkit, a C++ research library, and worked in the imaging lab at Algolux. I also use TypeScript, .NET, Java and Kotlin, Python, Docker and Kubernetes. Outside work, I enjoy games and travelling.", "Je travaille en infographie temps réel et en simulation physique, et je développe des services web et les plateformes cloud qui les font tourner. Ma recherche de maîtrise à l'ÉTS use les surfaces simulées là où elles frottent, avec C++, OpenGL et Blender. J'ai ajouté un frottement directionnel à IPC Toolkit, une bibliothèque C++ de recherche, et travaillé au laboratoire d'imagerie d'Algolux. J'utilise aussi TypeScript, .NET, Java et Kotlin, Python, Docker et Kubernetes. En dehors du travail, j'aime les jeux et les voyages."]
   email: antoine@antoineboucher.info
   linkedin: https://www.linkedin.com/in/antoineboucher12
   github: https://github.com/antoinebou12
   booking: https://cal.com/antoine-boucher-dev/30min
 
 resume_summary:
-  - "Software engineer working across full-stack development, DevOps and graphics. I have split a monolith into five tested services on Kubernetes, built sign-up and login APIs for an app with 10,000+ users, and moved applications to containers on AWS. My open-source .NET packages have 300,000+ downloads, and my master's research put real-time surface wear into physics simulations."
-  - "Ingénieur logiciel en développement full stack, DevOps et infographie. J'ai découpé un monolithe en cinq services testés sur Kubernetes, développé les API d'inscription et de connexion d'une application de plus de 10 000 utilisateurs et migré des applications vers des conteneurs sur AWS. Mes paquets .NET open source comptent plus de 300 000 téléchargements, et ma maîtrise a porté sur l'usure de surface en temps réel."
+  - "Software engineer working across simulation, graphics, full-stack development and DevOps. My master's research put real-time surface wear into physics simulations, and five of my pull requests are merged into IPC Toolkit, a C++ contact simulation library. At work I have split a monolith into five tested services on Kubernetes, built sign-up and login APIs for an app with 10,000+ users, and moved applications to containers on AWS. My open-source .NET packages have 300,000+ downloads."
+  - "Ingénieur logiciel en simulation, infographie, développement full stack et DevOps. Ma maîtrise a porté sur l'usure de surface en temps réel, et cinq de mes contributions sont fusionnées dans la bibliothèque C++ IPC Toolkit. J'ai découpé un monolithe en cinq services testés sur Kubernetes, développé l'inscription et la connexion d'une application de plus de 10 000 utilisateurs et migré des applications vers AWS. Mes paquets .NET comptent plus de 300 000 téléchargements."
 
 title: ["Antoine Boucher, Software Engineer in Montréal | CV", "Antoine Boucher, ingénieur logiciel à Montréal | CV"]
 description:
-  - "CV of Antoine Boucher, software engineer in Montréal: full-stack services, DevOps on AWS and GCP, real-time graphics, and open source with 300,000+ downloads."
-  - "CV d'Antoine Boucher, ingénieur logiciel à Montréal : full stack, DevOps sur AWS et GCP, infographie temps réel et open source (300 000+ téléchargements)."
+  - "CV of Antoine Boucher, software engineer in Montréal: real-time simulation and graphics, full stack, DevOps, and open source with 300,000+ downloads."
+  - "CV d'Antoine Boucher, ingénieur logiciel à Montréal : simulation et infographie temps réel, full stack, DevOps et open source (300 000+ téléchargements)."
 
 work:
   - id: la-caisse
@@ -181,9 +181,9 @@ work:
     logo: tiles/algolux.webp
     dates: ["Summers 2017 and 2018", "Étés 2017 et 2018"]
     role: ["Engineering intern, imaging lab", "Stagiaire en ingénierie, laboratoire d'imagerie"]
-    result: ["Automated camera testing and a 12,000-image outdoor vision dataset.", "Automatisation des tests de caméras et jeu de données de vision extérieure de 12 000 images."]
+    result: ["A 12,000-image outdoor dataset for computer vision, and camera tests that run by themselves.", "Un jeu de 12 000 images extérieures pour la vision par ordinateur, et des tests de caméras automatisés."]
     bullets:
-      - { text: ["Built Python, C++ and OpenCV tools for camera and image-processor validation, including HDR test images and RAW colour analysis.", "Développement d'outils Python, C++ et OpenCV pour valider caméras et processeurs d'image, dont des images de test HDR et l'analyse de couleur RAW."] }
+      - { text: ["Built a 12,000-image outdoor vision dataset, and Python, C++ and OpenCV tools to validate cameras and image processors with HDR test images and RAW colour analysis.", "Création d'un jeu de 12 000 images extérieures pour la vision par ordinateur et d'outils Python, C++ et OpenCV de validation de caméras (HDR, couleur RAW)."] }
       - { text: ["Automated lab machines with Ansible and Flask services for remote capture, replacing manual test loops.", "Automatisation des machines du laboratoire avec Ansible et des services Flask de capture à distance, en remplacement de boucles manuelles."] }
     tech: [Python, C++, CUDA, OpenCV, Ansible]
 
@@ -213,6 +213,16 @@ community:
     page_only: true
 
 projects:
+  - name: IPC Toolkit
+    note: ipc-toolkit
+    big: ["5", "5"]
+    unit: ["pull requests merged", "contributions fusionnées"]
+    tech: [C++, Python]
+    repo: https://github.com/ipc-sim/ipc-toolkit
+    img: images/projects/ipc-toolkit.webp
+    alt: ["Plot of friction strength by sliding direction, strong sideways and weak lengthwise", "Graphique du frottement selon la direction, fort dans un sens et faible dans l'autre"]
+    text: ["A C++ library for simulating contact, used in graphics research. I added friction that depends on sliding direction.", "Une bibliothèque C++ de simulation de contact, utilisée en recherche. J'y ai ajouté un frottement qui dépend de la direction du glissement."]
+    result: ["5 pull requests merged", "5 contributions fusionnées"]
   - name: uml-mcp
     note: uml-mcp
     big: ["112", "112"]
@@ -243,16 +253,6 @@ projects:
     alt: ["Artemis performance menu on a Nintendo Switch: bitrate, Wi-Fi and latency", "Menu de performance d'Artemis sur Nintendo Switch : débit, Wi-Fi et latence"]
     text: ["Play PC games on a Nintendo Switch over Wi-Fi. My fork adds image upscaling, stream profiles and live latency figures.", "Jouer à ses jeux PC sur Nintendo Switch par Wi-Fi. Mon fork ajoute la mise à l'échelle, des profils et la latence en direct."]
     result: ["46 stars, one fix merged upstream", "46 étoiles, un correctif fusionné en amont"]
-  - name: IPC Toolkit
-    note: ipc-toolkit
-    big: ["5", "5"]
-    unit: ["pull requests merged", "contributions fusionnées"]
-    tech: [C++, Python]
-    repo: https://github.com/ipc-sim/ipc-toolkit
-    img: images/projects/ipc-toolkit.webp
-    alt: ["Plot of friction strength by sliding direction, strong sideways and weak lengthwise", "Graphique du frottement selon la direction, fort dans un sens et faible dans l'autre"]
-    text: ["A C++ library for simulating contact, used in graphics research. I added friction that depends on sliding direction.", "Une bibliothèque C++ de simulation de contact, utilisée en recherche. J'y ai ajouté un frottement qui dépend de la direction du glissement."]
-    result: ["5 pull requests merged", "5 contributions fusionnées"]
   - name: ["Snapchat lenses", "Lentilles Snapchat"]
     post: snapchat-lens-creator
     big: ["14.07 M", "14,07 M"]
@@ -266,11 +266,11 @@ projects:
 skills:
   # `also` holds the tools Antoine rates as intermediate. `page` and `page_also` are shown on the web page only, not in the PDF.
   # Where a tool was used comes from the `tech` lists above and in cv-page-jobs.yaml.
+  - { id: gx, name: ["Graphics and simulation", "Infographie et simulation"], items: [C++, OpenGL, GLSL], also: [Blender, CUDA, OpenCV, Rust] }
   - { id: fs, name: ["Full stack", "Full stack"], items: [TypeScript, JavaScript, Python, Java, Kotlin, Spring Boot, FastAPI, Flask, Angular, React, MCP], also: ["C#", .NET, Django, Vue.js, GraphQL, Android], page: [HTML, jQuery, SnapLogic, Microsoft Graph, SharePoint, Auth0, WebRTC, ONVIF], page_also: [CSS] }
   - { id: do, name: ["DevOps and cloud", "DevOps et cloud"], items: [Docker, Kubernetes, GitLab CI/CD, GitHub Actions, AWS, Google Cloud, Azure, Linux, Ansible], also: [Terraform, Azure DevOps], page: [Docker Swarm, Git] }
   - { id: da, name: ["Data", "Données"], items: [PostgreSQL, SQL, MongoDB, Redis, Kafka] }
   - { id: qa, name: ["Quality and monitoring", "Qualité et surveillance"], items: [Playwright, JUnit, Selenium, Grafana, Prometheus, ELK, OWASP], also: [Sentry], page: [Serilog] }
-  - { id: gx, name: ["Graphics", "Infographie"], items: [C++, OpenGL, GLSL], also: [Blender, CUDA, OpenCV, Rust] }
 
 education:
   - degree: ["Master's in Information Technology Engineering", "Maîtrise en génie des technologies de l'information"]
@@ -373,7 +373,7 @@ ui:
   email: ["Email", "Courriel"]
   call: ["Call", "Appel"]
   cv_file: ["CV", "CV"]
-  contact_text: ["I am open to software, full-stack and DevOps roles in Montréal or remote, in French or English.", "Ouvert aux postes en développement logiciel, full stack et DevOps, à Montréal ou à distance, en français ou en anglais."]
+  contact_text: ["I am open to simulation, graphics, full-stack and DevOps roles in Montréal or remote, in French or English.", "Ouvert aux postes en simulation, infographie, full stack et DevOps, à Montréal ou à distance, en français ou en anglais."]
   updated: ["Last updated", "Dernière mise à jour"]
   highlights: ["Highlights", "Points saillants"]
   technical: ["Technical", "Technique"]

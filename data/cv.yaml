@@ -7,8 +7,8 @@ person:
   github: https://github.com/antoinebou12
   linkedin: https://www.linkedin.com/in/antoineboucher12
   position:
-    en: "Software Engineer · Full stack, DevOps and graphics"
-    fr: "Ingénieur logiciel · Full stack, DevOps et infographie"
+    en: "Software Engineer · Simulation and graphics, full stack and DevOps"
+    fr: "Ingénieur logiciel · Simulation et infographie, full stack et DevOps"
 
 certifications:
   - id: aws-ccp
@@ -60,6 +60,8 @@ skills:
 skill_groups:
   # PDF stays short: core tools only. Full subdomain detail lives on the HTML CV.
   latex_en:
+    - category: "Graphics"
+      latex_line: "C++, OpenGL, GLSL · Int.: Blender, CUDA, OpenCV, Rust"
     - category: "Full stack"
       latex_line: "TypeScript, JavaScript, Python, Java, Kotlin, Spring Boot, FastAPI, Angular, React · Int.: C\\#, .NET, Django, Vue.js, GraphQL, Android"
     - category: "DevOps and cloud"
@@ -68,11 +70,11 @@ skill_groups:
       latex_line: "PostgreSQL, SQL, MongoDB, Redis, Kafka"
     - category: "Quality"
       latex_line: "Playwright, JUnit, Selenium, Grafana, Prometheus, ELK, OWASP"
-    - category: "Graphics"
-      latex_line: "C++, OpenGL, GLSL · Int.: Blender, CUDA, OpenCV, Rust"
     - category: Certifications
       generated: certifications
   latex_fr:
+    - category: "Infographie"
+      latex_line: "C++, OpenGL, GLSL · Int. : Blender, CUDA, OpenCV, Rust"
     - category: "Full stack"
       latex_line: "TypeScript, JavaScript, Python, Java, Kotlin, Spring Boot, FastAPI, Angular, React · Int. : C\\#, .NET, Django, Vue.js, GraphQL, Android"
     - category: "DevOps et cloud"
@@ -81,8 +83,6 @@ skill_groups:
       latex_line: "PostgreSQL, SQL, MongoDB, Redis, Kafka"
     - category: "Qualité"
       latex_line: "Playwright, JUnit, Selenium, Grafana, Prometheus, ELK, OWASP"
-    - category: "Infographie"
-      latex_line: "C++, OpenGL, GLSL · Int. : Blender, CUDA, OpenCV, Rust"
     - category: Certifications
       generated: certifications
 
