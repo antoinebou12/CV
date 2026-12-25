@@ -1,6 +1,6 @@
 # Antoine Boucher
 
-Ingénieur logiciel, Full stack, DevOps et infographie
+Ingénieur logiciel, Simulation et infographie, full stack et DevOps
 
 ## Coordonnées
 - Email: antoine@antoineboucher.info
@@ -11,7 +11,7 @@ Ingénieur logiciel, Full stack, DevOps et infographie
 
 ## Profil
 
-Ingénieur logiciel en développement full stack, DevOps et infographie. J'ai découpé un monolithe en cinq services testés sur Kubernetes, développé les API d'inscription et de connexion d'une application de plus de 10 000 utilisateurs et migré des applications vers des conteneurs sur AWS. Mes paquets .NET open source comptent plus de 300 000 téléchargements, et ma maîtrise a porté sur l'usure de surface en temps réel.
+Ingénieur logiciel en simulation, infographie, développement full stack et DevOps. Ma maîtrise a porté sur l'usure de surface en temps réel, et cinq de mes contributions sont fusionnées dans la bibliothèque C++ IPC Toolkit. J'ai découpé un monolithe en cinq services testés sur Kubernetes, développé l'inscription et la connexion d'une application de plus de 10 000 utilisateurs et migré des applications vers AWS. Mes paquets .NET comptent plus de 300 000 téléchargements.
 
 ## Expérience
 
@@ -77,7 +77,7 @@ Ingénieur logiciel en développement full stack, DevOps et infographie. J'ai d�
 ### Stagiaire en ingénierie, laboratoire d'imagerie @ Algolux
 
 2017-05 — 2018-08 | Montréal, QC
-- Développement d'outils Python, C++ et OpenCV pour valider caméras et processeurs d'image, dont des images de test HDR et l'analyse de couleur RAW.
+- Création d'un jeu de 12 000 images extérieures pour la vision par ordinateur et d'outils Python, C++ et OpenCV de validation de caméras (HDR, couleur RAW).
 - Automatisation des machines du laboratoire avec Ansible et des services Flask de capture à distance, en remplacement de boucles manuelles.
 
 ## Formation
@@ -94,13 +94,17 @@ Ingénieur logiciel en développement full stack, DevOps et infographie. J'ai d�
 - Axes du programme : génie logiciel, systèmes distribués, bases de données et livraison en équipe
 
 ## Compétences
+- **Infographie et simulation:** C++, OpenGL, GLSL, Blender, CUDA, OpenCV, Rust
 - **Full stack:** TypeScript, JavaScript, Python, Java, Kotlin, Spring Boot, FastAPI, Flask, Angular, React, MCP, C#, .NET, Django, Vue.js, GraphQL, Android
 - **DevOps et cloud:** Docker, Kubernetes, GitLab CI/CD, GitHub Actions, AWS, Google Cloud, Azure, Linux, Ansible, Terraform, Azure DevOps
 - **Données:** PostgreSQL, SQL, MongoDB, Redis, Kafka
 - **Qualité et surveillance:** Playwright, JUnit, Selenium, Grafana, Prometheus, ELK, OWASP, Sentry
-- **Infographie:** C++, OpenGL, GLSL, Blender, CUDA, OpenCV, Rust
 
 ## Projets sélectionnés
+
+### [IPC Toolkit](https://github.com/ipc-sim/ipc-toolkit)
+
+Une bibliothèque C++ de simulation de contact, utilisée en recherche. J'y ai ajouté un frottement qui dépend de la direction du glissement.
 
 ### [uml-mcp](https://github.com/antoinebou12/uml-mcp)
 
@@ -113,10 +117,6 @@ Une bibliothèque .NET qui envoie les journaux d’une application à Sentry sou
 ### [Artemis-Switch](https://github.com/antoinebou12/Artemis-Switch)
 
 Jouer à ses jeux PC sur Nintendo Switch par Wi-Fi. Mon fork ajoute la mise à l'échelle, des profils et la latence en direct.
-
-### [IPC Toolkit](https://github.com/ipc-sim/ipc-toolkit)
-
-Une bibliothèque C++ de simulation de contact, utilisée en recherche. J'y ai ajouté un frottement qui dépend de la direction du glissement.
 
 ### [Lentilles Snapchat](https://antoineboucher.info/CV/blog/fr/posts/snapchat-lens-creator/)
 

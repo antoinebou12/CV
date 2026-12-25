@@ -1,8 +1,8 @@
 # Antoine Boucher
 
-Antoine Boucher is a software engineer in Montréal working across full-stack development, DevOps and graphics. He builds web services in TypeScript, .NET, Java, Kotlin and Python, runs them on Docker, Kubernetes and AWS, and completed an M.Sc. at ÉTS on real-time surface wear in physics simulations.
+Antoine Boucher is a software engineer in Montréal working across simulation, graphics, full-stack development and DevOps. He completed an M.Sc. at ÉTS on real-time surface wear in physics simulations, contributed to IPC Toolkit, builds web services in TypeScript, .NET, Java, Kotlin and Python, and runs them on Docker, Kubernetes and AWS.
 
-Updated 2026-12-23.
+Updated 2026-12-24.
 
 ## Pages
 
@@ -14,11 +14,11 @@ Updated 2026-12-23.
 
 ### Who is Antoine Boucher?
 
-A software engineer in Montréal working across full-stack development, DevOps and graphics. Since August 2026 he has been a software developer intern at La Caisse. Before that he worked on secure cloud platforms at IMC2, and taught at Polytechnique Montréal and ÉTS.
+A software engineer in Montréal working across simulation, graphics, full-stack development and DevOps. Since August 2026 he has been a software developer intern at La Caisse. Before that he worked on secure cloud platforms at IMC2, and taught at Polytechnique Montréal and ÉTS.
 
 ### What roles is he looking for?
 
-Software, full-stack and DevOps roles in Montréal or remote, in French or English.
+Simulation, graphics, full-stack and DevOps roles in Montréal or remote, in French or English.
 
 ### What is his experience with CI/CD and Kubernetes?
 
@@ -44,11 +44,11 @@ Email antoine@antoineboucher.info or book a 30-minute call at https://cal.com/an
 
 ### Qui est Antoine Boucher ?
 
-Un ingénieur logiciel de Montréal, en développement full stack, DevOps et infographie. Depuis août 2026, il est stagiaire développeur à La Caisse. Avant, il a travaillé sur des plateformes cloud sécurisées à l'IMC2 et enseigné à Polytechnique Montréal et à l'ÉTS.
+Un ingénieur logiciel de Montréal, en simulation, infographie, développement full stack et DevOps. Depuis août 2026, il est stagiaire développeur à La Caisse. Avant, il a travaillé sur des plateformes cloud sécurisées à l'IMC2 et enseigné à Polytechnique Montréal et à l'ÉTS.
 
 ### Quels postes recherche-t-il ?
 
-Des postes en développement logiciel, full stack et DevOps, à Montréal ou à distance, en français ou en anglais.
+Des postes en simulation, infographie, full stack et DevOps, à Montréal ou à distance, en français ou en anglais.
 
 ### Quelle est son expérience en CI/CD et Kubernetes ?
 
