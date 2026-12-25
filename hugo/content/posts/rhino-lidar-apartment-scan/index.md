@@ -2,7 +2,7 @@
 post_kind: article
 title: "Scanning my apartment with an iPhone and Rhino"
 date: 2024-01-02T10:00:00-05:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-25T12:00:00-05:00
 description: "One evening, an iPhone with LiDAR and the iRhino app turned our apartment into a dimensioned 3D model, good enough to talk about furniture."
 translationKey: rhino-lidar-apartment-scan
 topic: maker
@@ -57,6 +57,12 @@ The same reasoning says when to stand up and find the tape. Suppose a doorway re
 | 0.90 m | Stuck | Stuck | Trust the scan, and look for another piece |
 
 Only the middle row needs a tape. The scan does its job by telling you which measurement is worth taking.
+
+Try your own sofa. Change the piece and the reading, then take out the tape.
+
+{{< try "doorfit" >}}
+
+The doubt is always ten centimetres wide, whatever the size of the room. For a wall of five metres that is nothing, and for a door it can decide everything.
 
 ## Checking it against a drawn plan
 

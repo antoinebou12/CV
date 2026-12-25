@@ -3,7 +3,7 @@ image_alt: "Grid of green cubes shaped into a wave, next to code editor panes"
 post_kind: article
 title: "Rebuilding my 2017 CodePens without jQuery"
 date: 2017-01-10T10:00:00-04:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-25T12:00:00-05:00
 description: "Around 2017 I learned front-end by making small pens: a blackboard, a wave of cubes, a countdown. I rebuilt six of them for this page, and most of the libraries turned out to be unnecessary."
 translationKey: codepen-demos-antoinebou13
 aliases:
@@ -68,6 +68,12 @@ Take a five-minute countdown, and suppose the browser lets only 20 ticks through
 | After one more minute, tab hidden | 3:40 | 3:00 |
 
 The first timer is now 40 seconds late and will never catch up. The second one can miss any number of ticks. At the next one it looks at the clock and shows the right time.
+
+Hide the tab for longer, or let fewer ticks through.
+
+{{< try "ticks" >}}
+
+At 60 ticks a minute the two timers never differ. That is why the first version looked right on the day it was written.
 
 ## A tiny terminal
 

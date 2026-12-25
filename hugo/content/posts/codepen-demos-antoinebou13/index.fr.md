@@ -3,7 +3,7 @@ image_alt: "Grille de cubes verts en forme de vague, à côté d'un éditeur de 
 post_kind: article
 title: "Refaire mes CodePen de 2017 sans jQuery"
 date: 2017-01-10T10:00:00-04:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-25T12:00:00-05:00
 description: "Vers 2017, j'ai appris le frontal en faisant de petits essais : un tableau noir, une vague de cubes, un compte à rebours. J'en ai refait six pour cette page, et la plupart des bibliothèques ne servaient plus à rien."
 translationKey: codepen-demos-antoinebou13
 aliases:
@@ -68,6 +68,12 @@ Prenons un compte à rebours de cinq minutes, et supposons que le navigateur ne 
 | Après une autre minute, onglet caché | 3:40 | 3:00 |
 
 Le premier a maintenant 40 secondes de retard et ne les rattrapera jamais. Le second peut manquer autant de battements qu'on veut. Au prochain, il regarde l'heure et affiche la bonne valeur.
+
+Cachez l'onglet plus longtemps, ou laissez passer moins de tics.
+
+{{< try "ticks" >}}
+
+À 60 tics par minute, les deux minuteries ne diffèrent jamais. Voilà pourquoi la première version avait l'air juste le jour où elle a été écrite.
 
 ## Un petit terminal
 

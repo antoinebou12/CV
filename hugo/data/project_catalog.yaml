@@ -120,6 +120,8 @@ tries:
   - [medianmean, "Watch one wrong salary pull the average", "Voyez un seul salaire faux tirer la moyenne"]
   - [devtimer, "Let a TV’s six-week timer run out", "Laissez finir la minuterie d’une télé"]
   - [feeds, "Read one price in three formats", "Lisez un même prix dans trois formats"]
+  - [doorfit, "Check a sofa against a blurry door", "Comparez un divan à une porte imprécise"]
+  - [ticks, "Hide a tab and make a countdown late", "Cachez un onglet et retardez un compte à rebours"]
 groups:
   - id: tools
     label: ["Developer tools", "Outils de développement"]

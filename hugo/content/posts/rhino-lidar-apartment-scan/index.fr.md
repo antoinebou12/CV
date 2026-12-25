@@ -2,7 +2,7 @@
 post_kind: article
 title: "Numériser mon appartement avec un iPhone et Rhino"
 date: 2024-01-02T10:00:00-05:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-25T12:00:00-05:00
 description: "En une soirée, un iPhone avec LiDAR et l'application iRhino ont fait de notre appartement un modèle 3D coté, assez bon pour parler des meubles."
 translationKey: rhino-lidar-apartment-scan
 topic: maker
@@ -57,6 +57,12 @@ Le même raisonnement dit quand se lever pour aller chercher le ruban. Supposons
 | 0,90 m | Coincé | Coincé | Se fier à la numérisation et chercher un autre meuble |
 
 Seule la rangée du milieu demande un ruban. La numérisation fait son travail en disant quelle mesure vaut la peine d'être prise.
+
+Essayez avec votre propre divan. Changez le meuble et la lecture, puis sortez le ruban.
+
+{{< try "doorfit" >}}
+
+Le doute fait toujours dix centimètres, peu importe la taille de la pièce. Pour un mur de cinq mètres, ce n'est rien, et pour une porte, il peut tout décider.
 
 ## Comparer avec un plan dessiné
 
