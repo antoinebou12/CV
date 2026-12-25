@@ -1,7 +1,7 @@
 ---
 title: "MistubaVideo: turn simulation results into rendered video"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "A Python tool that renders recorded shapes, motion and surface values with Mitsuba 3, frame by frame, and encodes them as a video."
 translationKey: repository-note-mistubavideo
 repository_note: "MistubaVideo"
@@ -40,6 +40,12 @@ The test scene shows how little a recording has to say. A program writes the cub
 | 0.6 s | 1.2 m | 0.55 m | 138° |
 
 That is a ball thrown to a friend: steady sideways, up and down in height. The command further down writes 24 such rows. No light, camera or image quality appears in them, and that is the point. Those choices belong to the render, so you can change them as often as you like.
+
+The number of light paths per pixel is one of those choices. Add some to this small scene and watch the grain fade.
+
+{{< try "grain" >}}
+
+The first few paths help a lot, and later ones help less and less. That is why the tool has quality presets: a rough video to check the motion, a clean one for the end.
 
 ## From a folder to a video
 

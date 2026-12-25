@@ -1,7 +1,7 @@
 ---
 title: "Spec-Driven-Helper: write the design before the code"
 date: 2026-12-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "SDD Studio is a self-hosted workspace for writing software design documents, where AI and coding agents propose and people approve."
 translationKey: repository-note-spec-driven-helper
 repository_note: "Spec-Driven-Helper"
@@ -72,6 +72,12 @@ Here are four fields of an invented specification, and what the code does with e
 | An answer in a section | Yes | same | removed | The answer stays |
 
 Only the third row needs a person. A tool that compared the two files without the starting point would have to ask about all four.
+
+Try it on one field. Untick the starting version to see what the tool would know without it.
+
+{{< try "threeway" >}}
+
+The starting text never appears in the result when something changed. It still decides everything, because it is the only witness of who moved.
 
 {{< walk lang="typescript" file="packages/shared/src/domain.ts" url="https://github.com/antoinebou12/Spec-Driven-Helper/blob/abff462a7926e0ead1ddaa83ba40bdd62ade030d/packages/shared/src/domain.ts#L574-L600" >}}
 const all = new Set([...b.keys(), ...l.keys(), ...r.keys()]);

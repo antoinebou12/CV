@@ -1,7 +1,7 @@
 ---
 title: "RawAnalyser: health checks for raw camera frames"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Python 2 scripts that check raw camera sensor captures for clipped blacks and whites, tone response and darkened corners."
 translationKey: repository-note-rawanalyser
 repository_note: "RawAnalyser"
@@ -119,6 +119,12 @@ Each number is the brightest value of that colour. In brackets is the share of i
 ![A photographed grid with a blown-out centre, next to the same frame where the saturated area is a large orange disc](images/clipped-green.webp "grid_15.raw. Left, the frame. Right, in orange, every group of four pixels where green or blue has reached 1023. The program stays silent.")
 
 The black check leans the other way: one pixel at level 1 is enough to raise it. In `grid_15.raw`, 7 pixels out of about two million do. Pixels at exactly 0 are skipped, because the script also uses 0 for "outside the selected area".
+
+You can make the same mistake happen here. Raise the exposure in daylight and watch which colour touches the ceiling first.
+
+{{< try "clip" >}}
+
+In daylight, green gets there well before red, so there is a wide band of exposures where the program is wrong. Under the warm bulb red goes first, and the same test looks fine. That is how a bug like this survives: it depends on the lamp you tried.
 
 ## The other tools
 

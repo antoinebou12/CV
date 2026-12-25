@@ -1,0 +1,5 @@
+.demo[data-lab="pathwords"] textarea { font: 400 .9375rem/1.6 ui-monospace, Consolas, monospace; }
+[data-lab="pathwords"] .wide { grid-column: 1/-1; }
+.demo .pathwords-groups { display: grid; gap: 1rem 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); margin: .75rem 0 0 !important; padding: 0 !important; list-style: none !important; }
+.demo .pathwords-groups li { margin: 0 !important; padding: 0 0 0 1rem !important; border-left: 4px solid var(--lab-a); }
+.demo .pathwords-groups code { display: block; margin-top: .25rem; padding: 0; background: none; font-size: .875rem; overflow-wrap: anywhere; }

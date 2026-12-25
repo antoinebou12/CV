@@ -1,7 +1,7 @@
 ---
 title: "MistubaVideo : transformer des résultats de simulation en vidéo"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Un outil Python qui rend avec Mitsuba 3 les formes, les mouvements et les valeurs de surface enregistrés, image par image, puis en fait une vidéo."
 translationKey: repository-note-mistubavideo
 repository_note: "MistubaVideo"
@@ -40,6 +40,12 @@ La scène d'essai montre à quel point un enregistrement a peu de choses à dire
 | 0,6 s | 1,2 m | 0,55 m | 138° |
 
 C'est une balle lancée à un ami : régulière de côté, montante puis descendante en hauteur. La commande donnée plus bas écrit 24 lignes comme celles-là. On n'y trouve ni lumière, ni caméra, ni qualité d'image, et c'est voulu. Ces choix appartiennent au rendu : on peut les changer aussi souvent qu'on veut.
+
+Le nombre de rayons par pixel est l'un de ces choix. Ajoutez-en à cette petite scène et regardez le grain disparaître.
+
+{{< try "grain" >}}
+
+Les premiers rayons aident beaucoup, les suivants de moins en moins. C'est pourquoi l'outil a des réglages de qualité : une vidéo grossière pour vérifier le mouvement, une propre pour la fin.
 
 ## D'un dossier à une vidéo
 

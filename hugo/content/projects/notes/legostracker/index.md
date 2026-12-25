@@ -1,7 +1,7 @@
 ---
 title: "LegosTracker: track LEGO set prices over time"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "A scraper, a catalog export and notebooks that record how LEGO set prices move over the years, for collectors and data learners."
 translationKey: repository-note-legostracker
 repository_note: "LegosTracker"
@@ -116,6 +116,12 @@ If the page has a second block, the scraper saves it too, with four price lines.
 This chart hides a mistake that a table would not show. The file lists the odd dates first and the regular ones after, so it is not in date order. The simulation measures the step from each row to the next, and one of those steps goes from 597.24 in December 2023 back to 8.31 in December 1974. Its log return is ln(8.31 / 597.24), about -4.27, as if the set had lost 99% of its value overnight. Sorting the rows by date first brings the spread of the steps from 0.65 down to 0.41. The notebook does sort them, two cells later.
 
 These are exercises in how each method behaves, not forecasts. One set and 79 points of two different kinds cannot support more. Two details to know: the notebook renames the `C$` values to "USD Value" without converting them, and it treats unevenly spaced points as if they were regular daily steps.
+
+The straight line is the easiest to test. Here are the 79 points, in groups. Tick and untick them, and watch where the line lands in 2030.
+
+{{< try "trend" >}}
+
+The forecast depends on which rows you trust more than on the method. The [article on this project]({{< ref "/posts/economics-lego-data-science" >}}) explains where each group comes from.
 
 ## Run it
 

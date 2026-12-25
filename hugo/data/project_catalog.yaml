@@ -93,6 +93,15 @@ tries:
   - [grain, "Clean a grainy picture, one light path at a time", "Nettoyez une image pleine de grain, un rayon à la fois"]
   - [freeze, "Freeze a video stream with two sensible rules", "Figez une vidéo avec deux règles sensées"]
   - [hill, "Walk a loop on a hill that cannot exist", "Faites le tour d’une colline impossible"]
+  - [clip, "Burn out a photo without a warning", "Brûlez une photo sans aucune alerte"]
+  - [fences, "Find the diagram inside a chatty answer", "Trouvez le diagramme dans une réponse bavarde"]
+  - [exits, "See which price level is touched first", "Voyez quel niveau de prix est touché en premier"]
+  - [payline, "Read three salaries from one line of text", "Lisez trois salaires dans une ligne de texte"]
+  - [slowline, "Watch an average catch up with a price", "Regardez une moyenne rattraper un prix"]
+  - [threeway, "Merge two people’s changes to one sentence", "Fusionnez les changements de deux personnes"]
+  - [pathwords, "Group changed files by their names", "Regroupez des fichiers d’après leurs noms"]
+  - [ownlinks, "Try to delete someone else’s comment", "Essayez d’effacer le commentaire de quelqu’un"]
+  - [edgewear, "Wear down an edge with one number", "Usez une arête avec un seul nombre"]
 groups:
   - id: tools
     label: ["Developer tools", "Outils de développement"]

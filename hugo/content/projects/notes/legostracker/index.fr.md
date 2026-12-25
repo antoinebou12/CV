@@ -1,7 +1,7 @@
 ---
 title: "LegosTracker : suivre le prix des ensembles LEGO dans le temps"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Un collecteur, un export de catalogue et des carnets qui suivent le prix des ensembles LEGO au fil des ans, pour collectionneurs et curieux."
 translationKey: repository-note-legostracker
 repository_note: "LegosTracker"
@@ -116,6 +116,12 @@ Si la page a un second bloc, le collecteur l'enregistre aussi, avec quatre courb
 Ce graphique cache une erreur qu'un tableau ne montrerait pas. Le fichier donne d'abord les dates irrégulières, puis les régulières : il n'est donc pas en ordre chronologique. La simulation mesure le pas d'une ligne à la suivante, et l'un de ces pas revient de 597,24 en décembre 2023 à 8,31 en décembre 1974. Son rendement logarithmique vaut ln(8,31 / 597,24), environ -4,27, comme si l'ensemble avait perdu 99 % de sa valeur en une nuit. Trier d'abord les lignes par date ramène la dispersion des pas de 0,65 à 0,41. Le carnet les trie bien, deux cellules plus loin.
 
 Ce sont des exercices sur le comportement de chaque méthode, pas des prévisions. Un seul ensemble et 79 points de deux sortes ne permettent pas davantage. Deux détails à connaître : le carnet renomme les valeurs en `C$` « USD Value » sans les convertir, et il traite des points irrégulièrement espacés comme des pas quotidiens.
+
+La droite est la plus facile à mettre à l'épreuve. Voici les 79 points, en groupes. Cochez et décochez-les, et regardez où la droite arrive en 2030.
+
+{{< try "trend" >}}
+
+La prévision dépend plus des lignes auxquelles on fait confiance que de la méthode. L'[article sur ce projet]({{< ref "/posts/economics-lego-data-science" >}}) explique d'où vient chaque groupe.
 
 ## Le lancer
 

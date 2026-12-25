@@ -1,7 +1,7 @@
 ---
 title: "Salary : comparer la paie canadienne à partir des guides salariaux"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Des scripts et carnets Python qui extraient les tableaux des guides salariaux canadiens en PDF et comparent les postes par région et niveau."
 translationKey: repository-note-salary
 repository_note: "Salary"
@@ -106,6 +106,12 @@ data['region'].append(current_region)
 {{< /walk >}}
 
 La ligne 17 a des conséquences. Pour l'architecte infonuagique de Montréal, la fourchette débutant devient 99,1 à 143,1. Son milieu vaut 121,1 au lieu de 112,05, environ 8 % de trop.
+
+Essayez cette rangée, avec et sans l'erreur. Enlevez ensuite une fourchette, ou mettez un chiffre dans le titre de l'emploi.
+
+{{< try "payline" >}}
+
+La plupart de ces erreurs sont muettes. Le script n'affiche rien quand il saute une rangée ou répète la précédente, et le tableau a l'air complet. Compter les fourchettes trouvées sur chaque ligne révélerait les deux cas.
 
 Le dépôt garde un résultat de chaque sorte, ce qui rend l'erreur facile à voir :
 

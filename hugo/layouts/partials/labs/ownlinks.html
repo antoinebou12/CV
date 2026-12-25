@@ -1,0 +1,18 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="ownlinks" hidden>
+  <p class="demo-ask">{{ if $fr }}Pouvez-vous effacer quelque chose qui n’est pas à vous ?{{ else }}Can you delete something that is not yours?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Vous êtes{{ else }}You are{{ end }}
+      <select data-in="who"><option value="bob">Bob</option><option value="alice">Alice</option><option value="none">{{ if $fr }}Pas connecté{{ else }}Not signed in{{ end }}</option></select></label>
+    <label>{{ if $fr }}Vous voulez{{ else }}You want to{{ end }}
+      <select data-in="act"><option value="edit">{{ if $fr }}Modifier un lien{{ else }}Edit a link{{ end }}</option><option value="read">{{ if $fr }}Lire un lien{{ else }}Read a link{{ end }}</option><option value="comment">{{ if $fr }}Effacer un commentaire{{ else }}Delete a comment{{ end }}</option></select></label>
+    <label>{{ if $fr }}Numéro dans l’adresse :{{ else }}Number in the address:{{ end }} <span class="val" data-idout></span><input type="range" data-in="id" min="1" max="4" value="3"></label>
+  </div>
+  <p class="ownlinks-line"><code data-request></code></p>
+  <table>
+    <thead><tr><th scope="col">{{ if $fr }}Question du serveur{{ else }}Question the server asks{{ end }}</th><th scope="col">{{ if $fr }}Réponse{{ else }}Answer{{ end }}</th></tr></thead>
+    <tbody data-rows></tbody>
+  </table>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Une imitation, avec les vérifications des deux contrôleurs du dépôt. Alice possède les numéros 1 et 3, Bob les numéros 2 et 4, pour les liens comme pour les commentaires.{{ else }}An imitation, with the checks of the repository’s two controllers. Alice owns numbers 1 and 3, Bob owns 2 and 4, for links and comments alike.{{ end }}</p>
+</div>

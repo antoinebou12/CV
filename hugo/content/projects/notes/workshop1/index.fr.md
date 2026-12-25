@@ -1,7 +1,7 @@
 ---
 title: "Workshop1 : de la première ligne de Python au graphique boursier"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Neuf notebooks Jupyter d'AlgoÉTS en français, pour débuter en Python et aller jusqu'aux API, à pandas et aux graphiques de cours boursiers."
 translationKey: repository-note-workshop1
 repository_note: "Workshop1"
@@ -51,6 +51,12 @@ Le fichier CSV sauvegardé fait survivre la leçon : sans clé, avec une clé e
 Une moyenne mobile exponentielle (EMA) est une moyenne courante qui fait davantage confiance aux jours récents. Avec une période de 20, chaque nouveau prix pèse 2 / 21, soit environ 0,095, et la moyenne précédente garde le reste. Si la moyenne valait 100 et que la clôture du jour est 110, la nouvelle moyenne vaut environ 100,95. Elle avance vers le prix, lentement. Avec une période de 200, encore plus lentement.
 
 Le projet trace les moyennes de 9, 12, 20, 26, 50, 100 et 200 jours pour qu'on voie ce retard. Un croisement de deux courbes ne prouve pas qu'une transaction rapporterait de l'argent.
+
+Déplacez le curseur pour sentir le compromis. Une période courte réagit tout de suite, une longue prend son temps.
+
+{{< try "slowline" >}}
+
+Faites ensuite durer le saut un seul jour. La moyenne courte bondit et retombe, la longue le remarque à peine. Aucune période ne convient aux deux cas : chacune choisit entre réagir tôt et ignorer le bruit.
 
 ## La même action, une fois à l'envers
 

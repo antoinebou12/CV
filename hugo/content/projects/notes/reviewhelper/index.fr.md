@@ -1,7 +1,7 @@
 ---
 title: "ReviewHelper : voir une demande de fusion en un seul graphe"
 date: 2026-12-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Un visualiseur auto-hébergé qui change une demande de fusion en graphe de fichiers, pour le navigateur et pour les agents par MCP."
 translationKey: repository-note-reviewhelper
 repository_note: "ReviewHelper"
@@ -72,6 +72,12 @@ Avant l'aide d'un modèle, le serveur fait un premier regroupement avec les mots
 Une page se retrouve déjà à côté de sa table. Mais les noms ne disent pas que le bouton appelle la route des signets, ni que `api/app.py` contient deux modifications sans rapport. Une personne ou un modèle peut le voir. Dans le plan fait à la main pour l'exemple, ce fichier est partagé entre deux sections :
 
 ![Diff côte à côte de api/app.py dans le visualiseur. Une note dit que cette section révise 1 bloc sur 2 et que le reste est révisé dans Retire the local save button](images/hunk-split.webp "Un fichier, deux raisons de changer. Chaque bloc de lignes, ou « hunk », appartient à une section.")
+
+Revoici le premier regroupement, sur un changement inventé, plus petit, que vous pouvez modifier.
+
+{{< try "pathwords" >}}
+
+Dans la démo, un seul meilleur nom de fichier suffit à réunir les deux moitiés d'une fonction. Des noms clairs aident la personne qui révise, et cette règle pour la même raison.
 
 ## Comment c'est construit
 

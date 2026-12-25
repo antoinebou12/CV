@@ -1,7 +1,7 @@
 ---
 title: "RawAnalyser : vérifier la santé d'images brutes de capteur"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Des scripts Python 2 qui vérifient sur des captures brutes les noirs et blancs écrêtés, la réponse des gris et l'assombrissement des coins."
 translationKey: repository-note-rawanalyser
 repository_note: "RawAnalyser"
@@ -119,6 +119,12 @@ Chaque nombre est la valeur la plus claire de cette couleur. Entre parenthèses,
 ![Une grille photographiée au centre brûlé, à côté de la même image où la zone saturée forme un grand disque orange](images/clipped-green.webp "grid_15.raw. À gauche, l'image. À droite, en orange, chaque groupe de quatre pixels où le vert ou le bleu atteint 1023. Le programme ne dit rien.")
 
 Le test des noirs a le défaut inverse : un seul pixel au niveau 1 suffit à le déclencher. Dans `grid_15.raw`, il y en a 7 sur environ deux millions. Les pixels exactement à 0 sont ignorés, parce que le script se sert aussi du 0 pour dire « hors de la zone choisie ».
+
+Vous pouvez provoquer la même erreur ici. Montez l'exposition à la lumière du jour et regardez quelle couleur touche le plafond en premier.
+
+{{< try "clip" >}}
+
+À la lumière du jour, le vert y arrive bien avant le rouge : sur toute une plage d'expositions, le programme se trompe. Sous l'ampoule chaude, le rouge passe en premier et le même test semble bon. C'est ainsi qu'un tel bogue survit : tout dépend de la lampe essayée.
 
 ## Les autres outils
 

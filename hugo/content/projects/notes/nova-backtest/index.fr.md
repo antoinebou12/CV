@@ -1,7 +1,7 @@
 ---
 title: "nova-backtest : rejouer une règle de trading sur des bougies passées"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Un fork archivé d'une bibliothèque Python qui rejoue une règle de trading sur d'anciens cours crypto, pour comprendre les backtests."
 translationKey: repository-note-nova-backtest
 repository_note: "nova-backtest"
@@ -120,6 +120,12 @@ Prenons un cas inventé. La règle dit « acheter », avec un objectif 5 % pl
 | t + 3 | 96 | 105,5 | Le haut atteint 105, le bas reste au-dessus de 95 : sortie à 105 |
 
 La variation est de +5 %. La bibliothèque compte sur un nominal de 100, avec les frais *maker* de Binance de 0,02 % : `100 × (2 + 0,05 − 0,0002) × 0,0002 = 0,041`, donc un chiffre net de 5 − 0,041 = 4,959. Avec un plus bas de 94 à la bougie t + 3, la même transaction aurait compté comme une perte.
+
+À vous de déplacer les deux niveaux. Commencez par le premier prix et ramenez le stop de 5 % à 4 %.
+
+{{< try "exits" >}}
+
+Un point d'écart change le gain en perte, avec le même prix et le même objectif. Le deuxième prix montre la limite des bougies : une seule contient les deux réponses, et la bibliothèque retient la pire. C'est le choix prudent pour un essai sur de vieux prix.
 
 ## Vérifier que la règle ne triche pas
 

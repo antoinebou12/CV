@@ -1,7 +1,7 @@
 ---
 title: "Salary: compare Canadian pay from salary guides"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Python scripts and notebooks that pull pay tables out of Canadian salary guide PDFs and compare jobs by province, region and level."
 translationKey: repository-note-salary
 repository_note: "Salary"
@@ -106,6 +106,12 @@ data['region'].append(current_region)
 {{< /walk >}}
 
 Line 17 matters. On the Montréal cloud architect row, the entry range becomes 99.1 to 143.1. Its midpoint is 121.1 instead of 112.05, about 8% too high.
+
+Try that row yourself, with and without the mistake. Then remove a range or put a digit in the job title.
+
+{{< try "payline" >}}
+
+Most of these failures are silent. The script prints nothing when it skips a row or repeats the previous one, so the table looks complete. Counting the ranges found on each line would catch both.
 
 The repository keeps a result of each kind, which makes the mistake easy to see:
 

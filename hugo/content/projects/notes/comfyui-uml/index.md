@@ -1,7 +1,7 @@
 ---
 title: "ComfyUI-UML: draw diagrams inside ComfyUI"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Custom ComfyUI nodes that turn Mermaid, PlantUML and other diagram text into images in a workflow, with an optional language model to write it."
 translationKey: repository-note-comfyui-uml
 repository_note: "ComfyUI-UML"
@@ -103,6 +103,12 @@ Let me know if you want more detail.
 ````
 
 The first rule finds the `mermaid` block and returns only `sequenceDiagram` and the line under it. A simpler rule, "take the first block", would have sent Python to the drawing service. That is why the label is checked before the position. The example workflow for Ollama does ask the model for no fences and no explanation. The function is there for the times it does not listen.
+
+Here are the rules at work. Pick an answer, change the type of the node, or paste a reply you got from a model.
+
+{{< try "fences" >}}
+
+The answer cut off before the end is the common one: a model stops at its length limit and never closes the block. The rule saves what arrived, but it cannot invent the missing line.
 
 ## Install and run
 

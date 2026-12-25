@@ -1,7 +1,7 @@
 ---
 title: "uml-mcp : des diagrammes pour les assistants IA"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Un serveur MCP qui permet à un assistant IA de transformer une source de diagramme en image dans la conversation, pour qui explique avec des dessins."
 translationKey: repository-note-uml-mcp
 repository_note: "uml-mcp"
@@ -92,6 +92,12 @@ L'assistant affiche le premier lien comme une image et propose le second pour mo
 Quelques détails comptent. Un type inconnu n'est pas un cul-de-sac : le serveur propose les noms les plus proches, et dans les clients capables d'afficher un formulaire, il vous demande d'en choisir un. Si vous demandez du PNG pour un type qui ne dessine que du SVG, le serveur convertit le SVG ensuite. La clé du cache est un SHA-256 du type, de la source, du format, du thème, de l'échelle et des réglages du moteur : changer l'un d'eux relance le dessin. Le cache vit en mémoire, 300 secondes et 128 entrées par défaut, et les appels qui écrivent un fichier le contournent.
 
 Sur le serveur hébergé, une demande en SVG reçoit le lien sans télécharger l'image d'abord. Une demande en PNG la télécharge pour que la conversation puisse l'afficher.
+
+Avant de dessiner, le serveur peut aussi chercher des erreurs dans le texte. Essayez le contrôle strict sur un diagramme de séquence, et cherchez une erreur qu'il laisse passer.
+
+{{< try "dangling" >}}
+
+Un nom mal écrit reste un nom valide : le contrôle l'accepte, et le dessin gagne un inconnu. C'est une bonne raison de regarder l'image avant de la partager.
 
 ## Comment c'est construit
 

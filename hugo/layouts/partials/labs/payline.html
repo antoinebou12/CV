@@ -1,0 +1,22 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="payline" hidden>
+  <p class="demo-ask">{{ if $fr }}Une ligne de texte, trois salaires. Le code la lit-il bien ?{{ else }}One line of text, three salaries. Does the code read it right?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Exemple{{ else }}Example{{ end }}
+      <select data-pick>
+        <option value="ok">{{ if $fr }}Une ligne du guide{{ else }}A line from the guide{{ end }}</option>
+        <option value="digit">{{ if $fr }}Un titre avec un chiffre{{ else }}A title with a digit{{ end }}</option>
+        <option value="two">{{ if $fr }}Une fourchette manquante{{ else }}A missing range{{ end }}</option>
+        <option value="four">{{ if $fr }}Quatre fourchettes{{ else }}Four ranges{{ end }}</option>
+        <option value="">{{ if $fr }}Votre propre ligne{{ else }}Your own line{{ end }}</option>
+      </select></label>
+    <label class="demo-check"><input type="checkbox" data-in="bug" checked> {{ if $fr }}Garder l’erreur de la ligne 17{{ else }}Keep the mistake of line 17{{ end }}</label>
+    <label class="wide">{{ if $fr }}Texte tiré du PDF (modifiez-le){{ else }}Text from the PDF (edit it){{ end }}<input type="text" data-in="line" maxlength="140" spellcheck="false" autocomplete="off"></label>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <table>
+    <thead><tr><th scope="col">{{ if $fr }}Niveau{{ else }}Level{{ end }}</th><th scope="col">{{ if $fr }}Fourchette lue{{ else }}Range read{{ end }}</th><th scope="col">{{ if $fr }}Milieu{{ else }}Midpoint{{ end }}</th></tr></thead>
+    <tbody data-rows></tbody>
+  </table>
+  <p class="demo-note">{{ if $fr }}En milliers de dollars par an. La première ligne vient du guide de 2023, les autres sont inventées. La ligne lue juste avant est celle de l’adjointe administrative : 43.6 à 56.4, 49.9 à 61.3, 55.2 à 66.7.{{ else }}In thousands of dollars a year. The first line is from the 2023 guide, the others are invented. The line read just before is the administrative assistant’s: 43.6 to 56.4, 49.9 to 61.3, 55.2 to 66.7.{{ end }}</p>
+</div>

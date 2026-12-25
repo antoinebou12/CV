@@ -1,7 +1,7 @@
 ---
 title: "Spec-Driven-Helper : écrire la conception avant le code"
 date: 2026-12-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "SDD Studio est un espace auto-hébergé pour rédiger des documents de conception, où l'IA et les agents proposent et les personnes approuvent."
 translationKey: repository-note-spec-driven-helper
 repository_note: "Spec-Driven-Helper"
@@ -72,6 +72,12 @@ Voici quatre champs d'une spécification inventée, et ce que le code fait de ch
 | Une réponse dans une section | Oui | pareil | retirée | La réponse reste |
 
 Seule la troisième rangée demande une personne. Un outil qui comparerait les deux fichiers sans le point de départ devrait poser la question pour les quatre.
+
+Essayez avec un seul champ. Décochez la version de départ pour voir ce que l'outil saurait sans elle.
+
+{{< try "threeway" >}}
+
+Le texte de départ n'apparaît jamais dans le résultat quand quelque chose a changé. C'est pourtant lui qui décide de tout, parce qu'il est le seul témoin de qui a bougé.
 
 {{< walk lang="typescript" file="packages/shared/src/domain.ts" url="https://github.com/antoinebou12/Spec-Driven-Helper/blob/abff462a7926e0ead1ddaa83ba40bdd62ade030d/packages/shared/src/domain.ts#L574-L600" >}}
 const all = new Set([...b.keys(), ...l.keys(), ...r.keys()]);

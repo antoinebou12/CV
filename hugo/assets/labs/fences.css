@@ -1,0 +1,7 @@
+.demo[data-lab="fences"] textarea { font: 400 .9375rem/1.6 ui-monospace, Consolas, monospace; }
+[data-lab="fences"] .wide { grid-column: 1/-1; }
+[data-lab="fences"] .fences-pair { display: grid; gap: 1.25rem 2.5rem; margin-top: 1rem; }
+[data-lab="fences"] .fences-pair > div { min-width: 0; }
+.demo[data-lab="fences"] .fences-head { margin: 0 0 .5rem !important; font-weight: 600; }
+.demo[data-lab="fences"] .fences-text { margin: 0 !important; padding: .75rem 0 !important; border-block: 1px solid var(--surface-border); font: 400 .9375rem/1.6 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (min-width: 60rem) { [data-lab="fences"] .fences-pair { grid-template-columns: 1fr 1fr; } }

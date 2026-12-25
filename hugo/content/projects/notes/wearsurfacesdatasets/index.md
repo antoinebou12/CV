@@ -1,7 +1,7 @@
 ---
 title: "WearSurfacesDatasets: measured surfaces as they wear"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Scanned surface maps of materials worn under known grit, load and distance, with alignment tools and a browser viewer, for graphics and wear researchers."
 translationKey: repository-note-wearsurfacesdatasets
 repository_note: "WearSurfacesDatasets"
@@ -60,6 +60,12 @@ You cannot put a sample back under the sensor in exactly the same place. It come
 The fix is the one your eyes use when lining up two photos: find recognisable details in both, then shift and turn one until the details sit on top of each other.
 
 {{< diagram "pipeline" "Only the normal maps decide the alignment. The other maps receive the same movement." >}}
+
+Here is the problem in small. A scratch hides between two scans of the same bumpy surface. Slide one over the other until it shows.
+
+{{< try "scanalign" >}}
+
+Before you line them up, the subtraction shows every bump twice and the scratch is lost among them. This demo only slides. A real sample also comes back turned, which is why the project matches details instead of trying every position.
 
 ## Finding the same bump twice
 

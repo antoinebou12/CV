@@ -1,7 +1,7 @@
 ---
 title: "Workshop1: from first Python line to a price chart"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Nine French Jupyter notebooks for AlgoÉTS that take a beginner from Python basics through APIs and pandas to stock price charts."
 translationKey: repository-note-workshop1
 repository_note: "Workshop1"
@@ -51,6 +51,12 @@ The saved CSV file is what makes the lesson survive: no key, an expired key or a
 An exponential moving average (EMA) is a running average that trusts recent days more. With a span of 20, each new price gets a weight of 2 / 21, about 0.095, and the previous average keeps the rest. If the average was 100 and today closes at 110, the new average is about 100.95. It moves toward the price, slowly. A span of 200 moves even more slowly.
 
 The project plots 9, 12, 20, 26, 50, 100 and 200 day averages so you can see that lag. A crossing of two lines does not prove that a trade would make money.
+
+Move the slider to feel the trade-off. A short span reacts at once, a long one takes its time.
+
+{{< try "slowline" >}}
+
+Then make the jump last a single day. The short average leaps and falls back, while the long one barely notices. No span is right for both cases: each one chooses between reacting early and ignoring noise.
 
 ## The same share, once backwards
 

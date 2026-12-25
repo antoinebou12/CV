@@ -1,0 +1,17 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="clip" hidden>
+  <p class="demo-ask">{{ if $fr }}Pouvez-vous brûler l’image sans que le programme le dise ?{{ else }}Can you burn out the picture without the program noticing?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Exposition :{{ else }}Exposure:{{ end }} <span class="val" data-expo></span><input type="range" data-in="expo" min="40" max="220" value="125"></label>
+    <label>{{ if $fr }}Lumière{{ else }}Light{{ end }}
+      <select data-in="lamp">
+        <option value="day">{{ if $fr }}Lumière du jour{{ else }}Daylight{{ end }}</option>
+        <option value="warm">{{ if $fr }}Ampoule chaude{{ else }}Warm bulb{{ end }}</option>
+        <option value="blue">{{ if $fr }}Écran bleu{{ else }}Blue screen{{ end }}</option>
+      </select></label>
+    <label class="demo-check"><input type="checkbox" data-in="fix"> {{ if $fr }}Corriger le test : regarder les trois couleurs{{ else }}Fix the test: look at all three colours{{ end }}</label>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}La scène est inventée : du noir au plus clair, en parts égales, avec une réponse différente par couleur. Le plafond de 1023 et le test, qui nomme trois fois le rouge, sont ceux du code.{{ else }}The scene is invented: black to brightest in equal shares, with a different response for each colour. The ceiling of 1023 and the test, which names red three times, are those of the code.{{ end }}</p>
+</div>

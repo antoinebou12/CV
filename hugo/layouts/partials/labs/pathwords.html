@@ -1,0 +1,11 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="pathwords" hidden>
+  <p class="demo-ask">{{ if $fr }}Que peut-on deviner d’un changement avec les seuls noms de fichiers ?{{ else }}How much can file names alone tell about a change?{{ end }}</p>
+  <div class="demo-controls">
+    <label class="wide">{{ if $fr }}Fichiers changés, un par ligne (modifiez-les){{ else }}Changed files, one per line (edit them){{ end }}<textarea data-in="files" rows="8" maxlength="1200" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></label>
+    <div class="demo-row"><button type="button" class="demo-go" data-rename>{{ if $fr }}Renommer ratings.py en rate.py{{ else }}Rename ratings.py to rate.py{{ end }}</button> <button type="button" data-reset>{{ if $fr }}Revenir au départ{{ else }}Start again{{ end }}</button></div>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <ul class="pathwords-groups" data-groups></ul>
+  <p class="demo-note">{{ if $fr }}Les fichiers sont inventés. Les mots ignorés et le tri sont ceux de <code>group_review</code>, le regroupement de secours de Review Helper.{{ else }}The files are invented. The ignored words and the sorting are those of <code>group_review</code>, the fallback grouping of Review Helper.{{ end }}</p>
+</div>

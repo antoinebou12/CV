@@ -1,0 +1,12 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="slowline" hidden>
+  <p class="demo-ask">{{ if $fr }}Combien de jours une moyenne met-elle à comprendre ?{{ else }}How many days does an average need to catch on?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Durée de la moyenne, en jours :{{ else }}Span of the average, in days:{{ end }} <span class="val" data-spanout></span><input type="range" data-in="span" min="2" max="200" value="20"></label>
+    <label class="demo-check"><input type="checkbox" data-in="once"> {{ if $fr }}Le saut ne dure qu’un jour{{ else }}The jump lasts only one day{{ end }}</label>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="c">{{ if $fr }}Prix{{ else }}Price{{ end }}</li><li class="a">{{ if $fr }}Moyenne exponentielle{{ else }}Exponential moving average{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Un prix inventé : 100 $, puis 110 $ au jour 20. Chaque nouveau prix pèse 2 / (durée + 1). Le projet trace des moyennes de 9 à 200 jours.{{ else }}An invented price: $100, then $110 on day 20. Each new price weighs 2 / (span + 1). The project plots averages from 9 to 200 days.{{ end }}</p>
+</div>
