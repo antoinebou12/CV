@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/salary/index.md
 - Published: 2026-11-05
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/AlgoETS/Salary
@@ -115,6 +115,10 @@ data['region'].append(current_region)
 - Lines 23-28: Adds the row. With fewer than three ranges, the previous line's values are used again.
 
 Line 17 matters. On the Montréal cloud architect row, the entry range becomes 99.1 to 143.1. Its midpoint is 121.1 instead of 112.05, about 8% too high.
+
+Try that row yourself, with and without the mistake. Then remove a range or put a digit in the job title.
+
+Most of these failures are silent. The script prints nothing when it skips a row or repeats the previous one, so the table looks complete. Counting the ranges found on each line would catch both.
 
 The repository keeps a result of each kind, which makes the mistake easy to see:
 

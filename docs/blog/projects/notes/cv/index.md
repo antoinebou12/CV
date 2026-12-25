@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/cv/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/CV
@@ -53,6 +53,10 @@ From there it travels by script:
 1. `build_resume.py` copies the English half into `data/resume.en.json` and the French half into `data/resume.fr.json`.
 2. The same script writes each half in a LaTeX file, as one `\item`. It puts a backslash before characters such as `%` and `&`, which LaTeX would otherwise read as commands.
 3. `render_resume_md.py` turns the JSON into `resume.md`.
+
+Write a line of your own and see what each format asks for.
+
+The table on the LaTeX side has only eight entries, those my text has needed so far. A brace or a backslash would slip through, and I would find out when the PDF fails to build.
 
 ![The same job shown twice: a list of five long points on the web page, and four one-line points in the PDF](https://antoineboucher.info/CV/blog/projects/notes/cv/images/one-job.en.webp "The same job on the web page, at the top, and in the PDF, below.")
 

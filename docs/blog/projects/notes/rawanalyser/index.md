@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/rawanalyser/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/RawAnalyser
@@ -127,6 +127,10 @@ Each number is the brightest value of that colour. In brackets is the share of i
 ![A photographed grid with a blown-out centre, next to the same frame where the saturated area is a large orange disc](https://antoineboucher.info/CV/blog/projects/notes/rawanalyser/images/clipped-green.webp "grid_15.raw. Left, the frame. Right, in orange, every group of four pixels where green or blue has reached 1023. The program stays silent.")
 
 The black check leans the other way: one pixel at level 1 is enough to raise it. In `grid_15.raw`, 7 pixels out of about two million do. Pixels at exactly 0 are skipped, because the script also uses 0 for "outside the selected area".
+
+You can make the same mistake happen here. Raise the exposure in daylight and watch which colour touches the ceiling first.
+
+In daylight, green gets there well before red, so there is a wide band of exposures where the program is wrong. Under the warm bulb red goes first, and the same test looks fine. That is how a bug like this survives: it depends on the lamp you tried.
 
 ## The other tools
 

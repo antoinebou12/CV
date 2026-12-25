@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/another-install-script/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/another-install-script
@@ -128,6 +128,10 @@ exec_root() {
 - Lignes 4 : `$UID` vaut 0 pour root.
 - Lignes 5-6 : Un usager normal reçoit `sudo`, et la commande est affichée d'abord : on voit ce qui s'exécute en root.
 - Lignes 11 : La fonction annonce un succès quoi qu'il arrive : une installation ratée n'arrête pas le script.
+
+Coller les arguments a un autre effet. La ligne 2 oublie où chacun commençait, et les guillemets que vous avez tapés sont perdus. Essayez quelques commandes.
+
+La réparation habituelle est d'exécuter `"$@"`, qui garde chaque argument entier, et de renvoyer le résultat de la commande. Les appels qui passent un long texte entre guillemets devraient alors être écrits en mots séparés.
 
 ## Installer
 

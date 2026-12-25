@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/wearblender/index.md
 - Published: 2026-11-05
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/ETSim/WearBlender
@@ -53,6 +53,10 @@ Take the edge of a box. Right on it, the rounded direction sits halfway between 
 ![Three black blocks with white edges: uneven edges, then thin even edges, then wide even edges](https://antoineboucher.info/CV/blog/projects/notes/wearblender/images/edge-mask.webp "Left, the material as the file wires it. Centre, the plain difference from 1. Right, the same with the white stop moved from 0.318 to 0.1.")
 
 These blocks were rendered for this page in Blender 5.0.1, with a fixed bevel radius of 0.18. Look at the left one: its edges are not equally bright. In the file, the number does not go straight to the ramp. It passes through a Mix node together with the bevelled direction, so an edge also gets lighter or darker depending on which way it faces. If you want every edge to wear the same, compute 1 minus the dot product with a Math node and plug that into the ramp.
+
+Turn the edge yourself and watch the mask. This is the plain version of the calculation, the one in the centre block.
+
+Below about 36 degrees the edge stays black, because the difference never reaches 0.05. A wider rounding spreads the mark but does not make it brighter. Only the angle and the white stop do that.
 
 ## From opening a file to seeing the effect
 

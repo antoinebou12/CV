@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/mistubavideo/index.md
 - Publié: 2026-10-24
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/ETSim/MistubaVideo
@@ -47,6 +47,10 @@ La scène d'essai montre à quel point un enregistrement a peu de choses à dire
 | 0,6 s | 1,2 m | 0,55 m | 138° |
 
 C'est une balle lancée à un ami : régulière de côté, montante puis descendante en hauteur. La commande donnée plus bas écrit 24 lignes comme celles-là. On n'y trouve ni lumière, ni caméra, ni qualité d'image, et c'est voulu. Ces choix appartiennent au rendu : on peut les changer aussi souvent qu'on veut.
+
+Le nombre de rayons par pixel est l'un de ces choix. Ajoutez-en à cette petite scène et regardez le grain disparaître.
+
+Les premiers rayons aident beaucoup, les suivants de moins en moins. C'est pourquoi l'outil a des réglages de qualité : une vidéo grossière pour vérifier le mouvement, une propre pour la fin.
 
 ## D'un dossier à une vidéo
 

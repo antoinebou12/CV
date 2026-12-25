@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/dashercontrol/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/DasherControl
@@ -74,6 +74,10 @@ Here is the text for one tile, as the page sends it when you save. The address i
 ```
 
 The grid has 12 columns, so a width of 4 is a third of the page. Rows are 24 pixels high with 1 pixel between them, so ten rows make 249 pixels.
+
+That third holds on a wide screen. The grid also has a responsive setting, turned on in the code, which uses fewer columns on a narrow page. Shrink the page and watch the tile.
+
+Saving columns instead of pixels is what lets one layout fit several screens. The price is that a tile four columns wide can be a third of one screen and all of another.
 
 ## Checking who you are
 

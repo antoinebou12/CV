@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/maestro/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/Maestro
@@ -80,6 +80,10 @@ Path filePath = FileUtil.saveFile(fileExtension, multipartFile, "In");
 - Lignes 1-5 : Les fichiers de plus de 10 Mo sont refusés avant tout travail lourd.
 - Lignes 7-11 : Le type est lu dans les premiers octets du fichier : renommer un fichier ne trompe pas la vérification.
 - Lignes 13-15 : Le fichier est sauvegardé sous un nom aléatoire de huit caractères, pour éviter les collisions.
+
+Essayez de faire passer un fichier. Changez son contenu, puis son nom.
+
+Le contenu décide qui entre, mais la ligne 14 fait encore confiance au nom pour l'extension. Un PNG nommé `sonata.pdf` est enregistré comme un PDF, et un fichier sans extension finit en `.null`. Reprendre le type trouvé à la ligne 8 réglerait les deux cas. Je l'ai vu en lisant le code, sans envoyer de fichiers à l'application.
 
 ## Le tempo sans écraser le compositeur
 

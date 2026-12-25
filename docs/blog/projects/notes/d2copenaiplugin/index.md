@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/d2copenaiplugin/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/D2COpenAIPlugin
@@ -130,6 +130,10 @@ async def generate_with_uml_mcp(lang: str, diagram_type: str, code: str, theme: 
 - Lines 12-13: A refusal becomes an error, which the caller turns into a 502.
 - Lines 14-23: Prefers the structured answer; older servers may only send JSON as text.
 - Lines 24-26: Checks that there is a link, then returns the same three fields as before, with your own source as `content`.
+
+Fill in the three fields as ChatGPT would, and see what is left of them when they reach uml-mcp.
+
+A clear refusal is part of the design here. A person would shrug at a 422, but a model reads which field is wrong and tries again.
 
 ## Run it and host it
 

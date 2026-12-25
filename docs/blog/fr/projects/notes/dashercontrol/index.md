@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/dashercontrol/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/DasherControl
@@ -74,6 +74,10 @@ Voici le texte d'une tuile, tel que la page l'envoie quand on enregistre. L'adre
 ```
 
 La grille a 12 colonnes : une largeur de 4 prend donc le tiers de la page. Les rangées font 24 pixels de haut avec 1 pixel entre elles : dix rangées en font donc 249.
+
+Ce tiers vaut pour un écran large. La grille a aussi un mode adaptatif, activé dans le code, qui utilise moins de colonnes sur une page étroite. Rétrécissez la page et regardez la tuile.
+
+Enregistrer des colonnes plutôt que des pixels permet à une même disposition de servir sur plusieurs écrans. En échange, une tuile de quatre colonnes peut couvrir le tiers d'un écran et la totalité d'un autre.
 
 ## Vérifier qui vous êtes
 

@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/githubsimplefiledownloader/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/GithubSimpleFileDownloader
@@ -100,6 +100,10 @@ Deux choix sont à remarquer. Chaque fichier de la liste est téléchargé dès 
 Les scripts trouvent les rangées grâce aux noms de classes internes de la page, comme `td.content`. Les sites refont leur apparence, ces noms changent, et le script ne trouve plus rien. La leçon probable : plus on dépend de la mise en page des autres, plus vite on casse. Chrome a aussi depuis abandonné la version 2 du format d'extension, celle que ce fichier déclare.
 
 Un dossier est reconnu à son absence d'extension : des fichiers comme `LICENSE` étaient donc traités comme des dossiers.
+
+Donnez quelques liens au script et voyez où il se trompe. Essayez le dépôt qui a un point dans son nom.
+
+La page donnait déjà un meilleur indice. GitHub écrit `blob` dans le lien d'un fichier et `tree` dans celui d'un dossier : regarder ce mot aurait suffi.
 
 ## La regarder aujourd'hui
 

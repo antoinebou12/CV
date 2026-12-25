@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/kroki-playground/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/kroki-playground
@@ -122,6 +122,10 @@ void (async () => {
 - Lines 24-33: A failure shows a message and clears the old picture, unless a newer request is already running.
 
 React runs the cleanup just after this excerpt: it sets the flag to `true` as soon as the text or type changes. The old request still reaches Kroki, only its answer is ignored. A real cancellation, or a short pause before asking, would also spare the server.
+
+Set the delays yourself. The first answer starts slower than the second, as on a bad connection. Then untick the box.
+
+The flag costs one line, and without it the page would be right most of the time. That is what makes this kind of bug hard to find: it needs a slow answer at the wrong moment.
 
 To see what `encodeDiagramPayload` does to a text, try the [link maker on the uml-skill page](https://antoineboucher.info/CV/blog/projects/notes/uml-skill/#link). It follows the same two steps.
 

@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/nova-backtest/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/nova-backtest
@@ -129,6 +129,10 @@ Prenons un cas inventé. La règle dit « acheter », avec un objectif 5 % pl
 | t + 3 | 96 | 105,5 | Le haut atteint 105, le bas reste au-dessus de 95 : sortie à 105 |
 
 La variation est de +5 %. La bibliothèque compte sur un nominal de 100, avec les frais *maker* de Binance de 0,02 % : `100 × (2 + 0,05 − 0,0002) × 0,0002 = 0,041`, donc un chiffre net de 5 − 0,041 = 4,959. Avec un plus bas de 94 à la bougie t + 3, la même transaction aurait compté comme une perte.
+
+À vous de déplacer les deux niveaux. Commencez par le premier prix et ramenez le stop de 5 % à 4 %.
+
+Un point d'écart change le gain en perte, avec le même prix et le même objectif. Le deuxième prix montre la limite des bougies : une seule contient les deux réponses, et la bibliothèque retient la pire. C'est le choix prudent pour un essai sur de vieux prix.
 
 ## Vérifier que la règle ne triche pas
 

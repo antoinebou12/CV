@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/d2copenaiplugin/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/D2COpenAIPlugin
@@ -130,6 +130,10 @@ async def generate_with_uml_mcp(lang: str, diagram_type: str, code: str, theme: 
 - Lignes 12-13 : Un refus devient une erreur, que l'appelant change en 502.
 - Lignes 14-23 : Préfère la réponse structurée ; de vieux serveurs n'envoient parfois que du JSON en texte.
 - Lignes 24-26 : Vérifie qu'il y a un lien, puis renvoie les trois mêmes champs qu'avant, avec votre source comme `content`.
+
+Remplissez les trois champs comme le ferait ChatGPT, et voyez ce qu'il en reste à l'arrivée chez uml-mcp.
+
+Un refus clair fait partie de la conception. Une personne hausserait les épaules devant une erreur 422, mais un modèle lit quel champ est fautif et réessaie.
 
 ## Le lancer et l'héberger
 

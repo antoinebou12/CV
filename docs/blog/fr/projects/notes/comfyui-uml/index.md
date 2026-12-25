@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/comfyui-uml/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/ComfyUI-UML
@@ -110,6 +110,10 @@ Let me know if you want more detail.
 ````
 
 La première règle trouve le bloc `mermaid` et ne renvoie que `sequenceDiagram` et la ligne qui le suit. Une règle plus simple, « prendre le premier bloc », aurait envoyé du Python au service de dessin. C'est pourquoi l'étiquette passe avant la position. Le flux d'exemple pour Ollama demande bien au modèle de répondre sans balises ni explication. La fonction est là pour les fois où il n'écoute pas.
+
+Voici les règles à l'œuvre. Choisissez une réponse, changez le type du nœud, ou collez ce qu'un modèle vous a répondu.
+
+La réponse coupée avant la fin est un cas courant : le modèle atteint sa limite de longueur et ne ferme jamais le bloc. La règle sauve ce qui est arrivé, mais elle ne peut pas inventer la ligne manquante.
 
 ## Installer et lancer
 

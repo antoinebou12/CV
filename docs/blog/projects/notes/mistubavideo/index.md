@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/mistubavideo/index.md
 - Published: 2026-10-24
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/ETSim/MistubaVideo
@@ -47,6 +47,10 @@ The test scene shows how little a recording has to say. A program writes the cub
 | 0.6 s | 1.2 m | 0.55 m | 138° |
 
 That is a ball thrown to a friend: steady sideways, up and down in height. The command further down writes 24 such rows. No light, camera or image quality appears in them, and that is the point. Those choices belong to the render, so you can change them as often as you like.
+
+The number of light paths per pixel is one of those choices. Add some to this small scene and watch the grain fade.
+
+The first few paths help a lot, and later ones help less and less. That is why the tool has quality presets: a rough video to check the motion, a clean one for the end.
 
 ## From a folder to a video
 
