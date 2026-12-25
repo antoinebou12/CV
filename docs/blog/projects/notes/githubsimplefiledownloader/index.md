@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/githubsimplefiledownloader/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/GithubSimpleFileDownloader
@@ -100,6 +100,10 @@ Two choices are worth noticing. Every file in the list is fetched as soon as the
 The scripts find rows by the page's internal class names, such as `td.content`. Sites redesign, those names change, and the script finds nothing. The likely lesson: the further you depend on someone else's page layout, the sooner you break. Chrome has also since retired version 2 of the extension format, which this one declares.
 
 A folder is recognised by having no file extension, so files such as `LICENSE` were treated as folders.
+
+Give the script a few links and see where the guess goes wrong. Try the repository with a dot in its name.
+
+The page already held a better clue. GitHub writes `blob` in the link of a file and `tree` in the link of a folder, so one look at that word would have been enough.
 
 ## Looking at it today
 

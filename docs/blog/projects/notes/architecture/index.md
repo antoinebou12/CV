@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/architecture/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/architecture
@@ -98,6 +98,10 @@ Deployment_Node(azure, "Azure", $tags="azure") {
 ```
 
 The text looked right and no error was raised. Only the picture tells, so read both.
+
+Move the line up and down, and watch which box picks it up.
+
+Reading the braces does not help here. The library looks only at the order of the lines, so a property goes just above the thing it describes, like a label on a shelf.
 
 ## Draw it yourself
 

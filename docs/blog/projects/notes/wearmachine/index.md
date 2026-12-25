@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/wearmachine/index.md
 - Published: 2026-11-05
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/ETSim/WearMachine
@@ -125,6 +125,10 @@ void runTest(float distanceMm) {
 - Lines 20-21: Reports the distance and the real elapsed time.
 
 With a 100 mm stroke, `run 450` gives two full trips (400 mm) and a last one of 25 mm each way.
+
+The distance is only as good as the two numbers at the top of the file. Ask for a distance, then change the setting on the motor driver without telling the program.
+
+The Arduino counts pulses and never sees the carriage, so it cannot notice. That is why the first run should be checked with a ruler: ask for one pass, measure it, and correct `PULSES_PER_REV` or `LEAD_MM`.
 
 ## 3D view of the parts {#model}
 

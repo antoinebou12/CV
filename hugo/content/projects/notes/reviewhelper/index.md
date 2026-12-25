@@ -1,7 +1,7 @@
 ---
 title: "ReviewHelper: see a pull request as one graph"
 date: 2026-12-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "A self-hosted viewer that turns a pull request into a graph of changed files, for people in a browser and for chat agents through MCP."
 translationKey: repository-note-reviewhelper
 repository_note: "ReviewHelper"
@@ -72,6 +72,12 @@ Before any model helps, the server makes a first grouping from the words in the 
 This already puts a page next to its table. It cannot know that the save button calls the bookmark route, or that `api/app.py` holds two unrelated edits. A person or a model can. In the sample's hand-made plan, that one file is split between two sections:
 
 ![Side-by-side diff of api/app.py in the viewer. A note says that this section reviews 1 of 2 hunks and that the rest is reviewed in Retire the local save button](images/hunk-split.webp "One file, two reasons to change. Each block of lines, or hunk, belongs to one section.")
+
+Here is the first grouping again, on a smaller invented change that you can edit.
+
+{{< try "pathwords" >}}
+
+The demo needs one better file name to join two halves of a feature. Clear names help a reviewer, and they help this rule for the same reason.
 
 ## How it is put together
 

@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/wearblender/index.md
 - Publié: 2026-11-05
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/ETSim/WearBlender
@@ -53,6 +53,10 @@ Prenons l'arête d'une boîte. Juste dessus, la direction arrondie se trouve à 
 ![Trois blocs noirs aux arêtes blanches : des arêtes inégales, puis minces et égales, puis larges et égales](https://antoineboucher.info/CV/blog/projects/notes/wearblender/images/edge-mask.webp "À gauche, le matériau tel que le fichier le câble. Au centre, le simple écart avec 1. À droite, la même chose avec le repère blanc déplacé de 0,318 à 0,1.")
 
 Ces blocs ont été rendus pour cette page dans Blender 5.0.1, avec un rayon de biseau fixe de 0,18. Regardez celui de gauche : ses arêtes n'ont pas toutes la même clarté. Dans le fichier, le nombre ne va pas directement à la rampe. Il passe par un nœud Mix en même temps que la direction du biseau, si bien qu'une arête pâlit ou fonce aussi selon le côté vers lequel elle regarde. Pour que toutes les arêtes s'usent pareil, calculez 1 moins le produit scalaire avec un nœud Math et branchez le résultat dans la rampe.
+
+Tournez l'arête vous-même et regardez le masque. C'est la version simple du calcul, celle du bloc du centre.
+
+Sous environ 36 degrés, l'arête reste noire, parce que l'écart n'atteint jamais 0,05. Un arrondi plus large étale la marque sans l'éclaircir. Seuls l'angle et le repère blanc le font.
 
 ## De l'ouverture du fichier à l'effet
 

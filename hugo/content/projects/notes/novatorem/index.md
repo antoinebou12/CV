@@ -1,7 +1,7 @@
 ---
 title: "novatorem: the song I am playing, as a picture"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "A small web service that draws your current Spotify or Last.fm track as an animated card you can put in a GitHub profile."
 translationKey: repository-note-novatorem
 repository_note: "novatorem"
@@ -58,6 +58,12 @@ The bars are 80 small shapes, and each one gets its own line of CSS. Here are th
 The first pair of numbers is the bounce. The server varies its length at random by up to 10%, so neighbours drift apart. The second pair is a slow walk through the four cover colours, 45 seconds long, and each bar starts a little further along the walk. A negative delay means "as if it had already started", so nothing waits when the image appears.
 
 The code would follow the tempo of the song if Spotify gave it one. In this answer the beat was 500 milliseconds and the energy 0.6, exactly the values the code falls back on when it has none.
+
+Here is what the bars would do with a real tempo. Set your song, then press the button to stop or start them.
+
+{{< try "barbeat" >}}
+
+Energy changes the speed, not the height. An intense song bounces once per beat, and a calm one takes up to one and a half beats to do the same.
 
 The whole answer is 155,273 characters long, and 76% of that is the album cover, written inside the image twice: once sharp, once for a blurred background that this version of the card hides. The cover has to travel inside, because a browser does not let an SVG used as a picture fetch other files.
 

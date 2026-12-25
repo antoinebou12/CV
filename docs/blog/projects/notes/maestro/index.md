@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/maestro/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/Maestro
@@ -80,6 +80,10 @@ Path filePath = FileUtil.saveFile(fileExtension, multipartFile, "In");
 - Lines 1-5: Files over 10 MB are refused before any heavy work.
 - Lines 7-11: The type is read from the first bytes of the file, so renaming a file does not fool the check.
 - Lines 13-15: The file is saved under a random eight-character name, so two uploads do not collide.
+
+Try to get a file past these checks. Change what it contains, then change its name.
+
+The content decides who gets in, but line 14 still trusts the name for the ending. A PNG called `sonata.pdf` is saved as a PDF, and a file without an ending is saved as `.null`. Using the type found on line 8 would settle both. I found this by reading the code, not by sending files to the app.
 
 ## Tempo without overwriting the composer
 

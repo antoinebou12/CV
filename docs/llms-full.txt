@@ -475,6 +475,10 @@ exec_root() {
 - Lines 5-6: A normal user gets `sudo` added, and the command is printed first, so you see what runs as root.
 - Lines 11: It reports success whatever the command did, so a failed install does not stop the script.
 
+Joining the arguments has another effect. Line 2 forgets where each one started, so the quotes you typed are lost. Try a few commands.
+
+The usual repair is to run `&#34;$@&#34;`, which keeps each argument whole, and to return the result of the command. The calls that pass one long quoted text would then have to be written as separate words.
+
 ## Install
 
 ```bash
@@ -603,6 +607,10 @@ Deployment_Node(azure, &#34;Azure&#34;, $tags=&#34;azure&#34;) {
 ```
 
 The text looked right and no error was raised. Only the picture tells, so read both.
+
+Move the line up and down, and watch which box picks it up.
+
+Reading the braces does not help here. The library looks only at the order of the lines, so a property goes just above the thing it describes, like a label on a shelf.
 
 ## Draw it yourself
 
@@ -1973,6 +1981,10 @@ Let me know if you want more detail.
 
 The first rule finds the `mermaid` block and returns only `sequenceDiagram` and the line under it. A simpler rule, &#34;take the first block&#34;, would have sent Python to the drawing service. That is why the label is checked before the position. The example workflow for Ollama does ask the model for no fences and no explanation. The function is there for the times it does not listen.
 
+Here are the rules at work. Pick an answer, change the type of the node, or paste a reply you got from a model.
+
+The answer cut off before the end is the common one: a model stops at its length limit and never closes the block. The rule saves what arrived, but it cannot invent the missing line.
+
 ## Install and run
 
 From the Comfy registry:
@@ -2056,6 +2068,10 @@ From there it travels by script:
 1. `build_resume.py` copies the English half into `data/resume.en.json` and the French half into `data/resume.fr.json`.
 2. The same script writes each half in a LaTeX file, as one `\item`. It puts a backslash before characters such as `%` and `&amp;`, which LaTeX would otherwise read as commands.
 3. `render_resume_md.py` turns the JSON into `resume.md`.
+
+Write a line of your own and see what each format asks for.
+
+The table on the LaTeX side has only eight entries, those my text has needed so far. A brace or a backslash would slip through, and I would find out when the PDF fails to build.
 
 ![The same job shown twice: a list of five long points on the web page, and four one-line points in the PDF](https://antoineboucher.info/CV/blog/projects/notes/cv/images/one-job.en.webp &#34;The same job on the web page, at the top, and in the PDF, below.&#34;)
 
@@ -2278,6 +2294,10 @@ async def generate_with_uml_mcp(lang: str, diagram_type: str, code: str, theme: 
 - Lines 14-23: Prefers the structured answer; older servers may only send JSON as text.
 - Lines 24-26: Checks that there is a link, then returns the same three fields as before, with your own source as `content`.
 
+Fill in the three fields as ChatGPT would, and see what is left of them when they reach uml-mcp.
+
+A clear refusal is part of the design here. A person would shrug at a 422, but a model reads which field is wrong and tries again.
+
 ## Run it and host it
 
 You need Python 3.12 or newer. These commands are the README&#39;s; I did not run them for this page.
@@ -2384,6 +2404,10 @@ Here is the text for one tile, as the page sends it when you save. The address i
 ```
 
 The grid has 12 columns, so a width of 4 is a third of the page. Rows are 24 pixels high with 1 pixel between them, so ten rows make 249 pixels.
+
+That third holds on a wide screen. The grid also has a responsive setting, turned on in the code, which uses fewer columns on a narrow page. Shrink the page and watch the tile.
+
+Saving columns instead of pixels is what lets one layout fit several screens. The price is that a tile four columns wide can be a third of one screen and all of another.
 
 ## Checking who you are
 
@@ -3254,6 +3278,10 @@ Two choices are worth noticing. Every file in the list is fetched as soon as the
 The scripts find rows by the page&#39;s internal class names, such as `td.content`. Sites redesign, those names change, and the script finds nothing. The likely lesson: the further you depend on someone else&#39;s page layout, the sooner you break. Chrome has also since retired version 2 of the extension format, which this one declares.
 
 A folder is recognised by having no file extension, so files such as `LICENSE` were treated as folders.
+
+Give the script a few links and see where the guess goes wrong. Try the repository with a dot in its name.
+
+The page already held a better clue. GitHub writes `blob` in the link of a file and `tree` in the link of a folder, so one look at that word would have been enough.
 
 ## Looking at it today
 
@@ -4383,6 +4411,10 @@ void (async () =&gt; {
 
 React runs the cleanup just after this excerpt: it sets the flag to `true` as soon as the text or type changes. The old request still reaches Kroki, only its answer is ignored. A real cancellation, or a short pause before asking, would also spare the server.
 
+Set the delays yourself. The first answer starts slower than the second, as on a bad connection. Then untick the box.
+
+The flag costs one line, and without it the page would be right most of the time. That is what makes this kind of bug hard to find: it needs a slow answer at the wrong moment.
+
 To see what `encodeDiagramPayload` does to a text, try the [link maker on the uml-skill page](https://antoineboucher.info/CV/blog/projects/notes/uml-skill/#link). It follows the same two steps.
 
 ## Checking what a program sends
@@ -4555,6 +4587,10 @@ This chart hides a mistake that a table would not show. The file lists the odd d
 
 These are exercises in how each method behaves, not forecasts. One set and 79 points of two different kinds cannot support more. Two details to know: the notebook renames the `C$` values to &#34;USD Value&#34; without converting them, and it treats unevenly spaced points as if they were regular daily steps.
 
+The straight line is the easiest to test. Here are the 79 points, in groups. Tick and untick them, and watch where the line lands in 2030.
+
+The forecast depends on which rows you trust more than on the method. The [article on this project](https://antoineboucher.info/CV/blog/posts/economics-lego-data-science/) explains where each group comes from.
+
 ## Run it
 
 These steps come from the repository. I did not run them again for this page.
@@ -4684,6 +4720,10 @@ The code never compares two names, so there is no comparison to forget. On your 
 ![A link page signed in as its author, with a preview card, Edit and delete buttons, votes and a comment box](https://antoineboucher.info/CV/blog/projects/notes/linkshare/images/link-page.webp &#34;A test link from the repository&#39;s screenshots. The preview card in the middle is drawn by Embedly.&#34;)
 
 The order of lines 3 and 4 matters. The ownership check runs first, so a visitor who is not signed in and opens an edit address gets an error page instead of the sign-in form. The comment controller has no ownership check at all: any signed-in member can delete any comment.
+
+Play each visitor in turn. Change the number in the address, as someone curious would.
+
+Hiding the delete button would not close the hole, because the number is in the address and anyone can type it. The fix is the line the links already have: look for the comment among those of the signed-in member.
 
 ## Running it today
 
@@ -4930,6 +4970,10 @@ Path filePath = FileUtil.saveFile(fileExtension, multipartFile, &#34;In&#34;);
 - Lines 1-5: Files over 10 MB are refused before any heavy work.
 - Lines 7-11: The type is read from the first bytes of the file, so renaming a file does not fool the check.
 - Lines 13-15: The file is saved under a random eight-character name, so two uploads do not collide.
+
+Try to get a file past these checks. Change what it contains, then change its name.
+
+The content decides who gets in, but line 14 still trusts the name for the ending. A PNG called `sonata.pdf` is saved as a PDF, and a file without an ending is saved as `.null`. Using the type found on line 8 would settle both. I found this by reading the code, not by sending files to the app.
 
 ## Tempo without overwriting the composer
 
@@ -5569,6 +5613,10 @@ The test scene shows how little a recording has to say. A program writes the cub
 
 That is a ball thrown to a friend: steady sideways, up and down in height. The command further down writes 24 such rows. No light, camera or image quality appears in them, and that is the point. Those choices belong to the render, so you can change them as often as you like.
 
+The number of light paths per pixel is one of those choices. Add some to this small scene and watch the grain fade.
+
+The first few paths help a lot, and later ones help less and less. That is why the tool has quality presets: a rough video to check the motion, a clean one for the end.
+
 ## From a folder to a video
 
 **Rendering a recording**
@@ -5837,6 +5885,10 @@ Take an invented case. The rule says &#34;buy&#34;, with a target 5% above and a
 
 The move is &#43;5%. The library counts on a notional of 100, with Binance&#39;s 0.02% *maker* fee: `100 × (2 &#43; 0.05 − 0.0002) × 0.0002 = 0.041`, so the net figure is 5 − 0.041 = 4.959. Had the low of candle t &#43; 3 been 94, the same trade would have counted as a loss.
 
+Now move the two levels yourself. Start with the first price and bring the stop from 5% to 4%.
+
+One point of difference turns the gain into a loss, on the same price and with the same target. The second price shows the limit of candles: one bar holds both answers, and the library picks the worse one. That is the careful choice for a test on old prices.
+
 ## Checking that the rule does not cheat
 
 The classic backtest error is *look-ahead bias*: a rule that accidentally reads the future. `not_any_future_info()` picks up to five trades, cuts the data just before each entry, computes the signal again and asserts that entry, target and stop are unchanged. It is a simple and useful idea.
@@ -5940,6 +5992,10 @@ The bars are 80 small shapes, and each one gets its own line of CSS. Here are th
 The first pair of numbers is the bounce. The server varies its length at random by up to 10%, so neighbours drift apart. The second pair is a slow walk through the four cover colours, 45 seconds long, and each bar starts a little further along the walk. A negative delay means &#34;as if it had already started&#34;, so nothing waits when the image appears.
 
 The code would follow the tempo of the song if Spotify gave it one. In this answer the beat was 500 milliseconds and the energy 0.6, exactly the values the code falls back on when it has none.
+
+Here is what the bars would do with a real tempo. Set your song, then press the button to stop or start them.
+
+Energy changes the speed, not the height. An intense song bounces once per beat, and a calm one takes up to one and a half beats to do the same.
 
 The whole answer is 155,273 characters long, and 76% of that is the album cover, written inside the image twice: once sharp, once for a blurred background that this version of the card hides. The cover has to travel inside, because a browser does not let an SVG used as a picture fetch other files.
 
@@ -6675,6 +6731,10 @@ Each number is the brightest value of that colour. In brackets is the share of i
 
 The black check leans the other way: one pixel at level 1 is enough to raise it. In `grid_15.raw`, 7 pixels out of about two million do. Pixels at exactly 0 are skipped, because the script also uses 0 for &#34;outside the selected area&#34;.
 
+You can make the same mistake happen here. Raise the exposure in daylight and watch which colour touches the ceiling first.
+
+In daylight, green gets there well before red, so there is a wide band of exposures where the program is wrong. Under the warm bulb red goes first, and the same test looks fine. That is how a bug like this survives: it depends on the lamp you tried.
+
 ## The other tools
 
 | Script | Job |
@@ -6958,6 +7018,10 @@ This already puts a page next to its table. It cannot know that the save button 
 
 ![Side-by-side diff of api/app.py in the viewer. A note says that this section reviews 1 of 2 hunks and that the rest is reviewed in Retire the local save button](https://antoineboucher.info/CV/blog/projects/notes/reviewhelper/images/hunk-split.webp &#34;One file, two reasons to change. Each block of lines, or hunk, belongs to one section.&#34;)
 
+Here is the first grouping again, on a smaller invented change that you can edit.
+
+The demo needs one better file name to join two halves of a feature. Clear names help a reviewer, and they help this rule for the same reason.
+
 ## How it is put together
 
 *Diagram: One FastAPI process serves the viewer, the REST API and the MCP endpoint, over the same SQLite file.*
@@ -7180,6 +7244,10 @@ data[&#39;region&#39;].append(current_region)
 - Lines 23-28: Adds the row. With fewer than three ranges, the previous line&#39;s values are used again.
 
 Line 17 matters. On the Montréal cloud architect row, the entry range becomes 99.1 to 143.1. Its midpoint is 121.1 instead of 112.05, about 8% too high.
+
+Try that row yourself, with and without the mistake. Then remove a range or put a digit in the job title.
+
+Most of these failures are silent. The script prints nothing when it skips a row or repeats the previous one, so the table looks complete. Counting the ranges found on each line would catch both.
 
 The repository keeps a result of each kind, which makes the mistake easy to see:
 
@@ -8166,6 +8234,10 @@ Here are four fields of an invented specification, and what the code does with e
 
 Only the third row needs a person. A tool that compared the two files without the starting point would have to ask about all four.
 
+Try it on one field. Untick the starting version to see what the tool would know without it.
+
+The starting text never appears in the result when something changed. It still decides everything, because it is the only witness of who moved.
+
 [packages/shared/src/domain.ts](https://github.com/antoinebou12/Spec-Driven-Helper/blob/abff462a7926e0ead1ddaa83ba40bdd62ade030d/packages/shared/src/domain.ts#L574-L600)
 
 ```typescript
@@ -8868,6 +8940,10 @@ Follow one address through it. The browser asks for `/api/hello-world/es`, which
 
 There is a small trap at the end, good for a first debugging session. When the page asks with `GET`, the script sets `$langue` again from `?langue=` in the address, and falls back to `fr` when it is missing. So `/api/hello-world/es` answers &#34;Bonjour le monde&#34;. The router did its work, and the next file undid it.
 
+Type an address and follow it. Start with the trap, then add `?langue=es` at the end.
+
+Try `/login` as a `POST` too. The page exists, but only for `GET`, so the router ends on the 404 page. A larger framework would answer 405, &#34;method not allowed&#34;, which tells you what to change.
+
 ## Checking a password without storing it
 
 [api/utils/utils.php](https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/api/utils/utils.php#L4-L23)
@@ -9458,6 +9534,10 @@ A few details matter. An unknown type is not a dead end: the server suggests the
 
 On the hosted server, SVG requests get the link without downloading the picture first. PNG requests are fetched so the chat can show the image.
 
+Before drawing, the server can also check the text for mistakes. Try the strict check on a sequence diagram, and look for an error it lets through.
+
+A misspelled name is still a valid name, so a checker accepts it and the drawing gains a stranger. That is a good reason to look at the picture before sharing it.
+
 ## How it is put together
 
 *Diagram: Follow one line from left to right. Only the render pipeline talks to the outside world.*
@@ -9759,6 +9839,10 @@ Take the edge of a box. Right on it, the rounded direction sits halfway between 
 
 These blocks were rendered for this page in Blender 5.0.1, with a fixed bevel radius of 0.18. Look at the left one: its edges are not equally bright. In the file, the number does not go straight to the ramp. It passes through a Mix node together with the bevelled direction, so an edge also gets lighter or darker depending on which way it faces. If you want every edge to wear the same, compute 1 minus the dot product with a Math node and plug that into the ramp.
 
+Turn the edge yourself and watch the mask. This is the plain version of the calculation, the one in the centre block.
+
+Below about 36 degrees the edge stays black, because the difference never reaches 0.05. A wider rounding spreads the mark but does not make it brighter. Only the angle and the white stop do that.
+
 ## From opening a file to seeing the effect
 
 **Studying one scene**
@@ -9966,6 +10050,10 @@ void runTest(float distanceMm) {
 
 With a 100 mm stroke, `run 450` gives two full trips (400 mm) and a last one of 25 mm each way.
 
+The distance is only as good as the two numbers at the top of the file. Ask for a distance, then change the setting on the motor driver without telling the program.
+
+The Arduino counts pulses and never sees the carriage, so it cannot notice. That is why the first run should be checked with a ruler: ask for one pass, measure it, and correct `PULSES_PER_REV` or `LEAD_MM`.
+
 ## 3D view of the parts {#model}
 
 The viewer loads the repository&#39;s STL files, converted to one GLB file for the browser. Drag to orbit, scroll or pinch to zoom. Rail parts are blue, weight holders orange, GelSight sample holders green. The parts lie flat side by side, not assembled. The T8 nut is left out: it is a part you buy, and its STL alone weighs 6.7 MB.
@@ -10111,6 +10199,10 @@ You cannot put a sample back under the sensor in exactly the same place. It come
 The fix is the one your eyes use when lining up two photos: find recognisable details in both, then shift and turn one until the details sit on top of each other.
 
 *Diagram: Only the normal maps decide the alignment. The other maps receive the same movement.*
+
+Here is the problem in small. A scratch hides between two scans of the same bumpy surface. Slide one over the other until it shows.
+
+Before you line them up, the subtraction shows every bump twice and the scratch is lost among them. This demo only slides. A real sample also comes back turned, which is why the project matches details instead of trying every position.
 
 ## Finding the same bump twice
 
@@ -10639,6 +10731,10 @@ The saved CSV file is what makes the lesson survive: no key, an expired key or a
 An exponential moving average (EMA) is a running average that trusts recent days more. With a span of 20, each new price gets a weight of 2 / 21, about 0.095, and the previous average keeps the rest. If the average was 100 and today closes at 110, the new average is about 100.95. It moves toward the price, slowly. A span of 200 moves even more slowly.
 
 The project plots 9, 12, 20, 26, 50, 100 and 200 day averages so you can see that lag. A crossing of two lines does not prove that a trade would make money.
+
+Move the slider to feel the trade-off. A short span reacts at once, a long one takes its time.
+
+Then make the jump last a single day. The short average leaps and falls back, while the long one barely notices. No span is right for both cases: each one chooses between reacting early and ignoring noise.
 
 ## The same share, once backwards
 

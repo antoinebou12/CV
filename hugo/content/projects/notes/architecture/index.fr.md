@@ -1,7 +1,7 @@
 ---
 title: "architecture : un laboratoire maison dessiné en texte"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Un instantané archivé de mon labo maison en schémas : une version texte en C4 PlantUML et une version dessinée dans draw.io, pour qui documente des serveurs."
 translationKey: repository-note-architecture
 repository_note: "architecture"
@@ -87,6 +87,12 @@ Deployment_Node(azure, "Azure", $tags="azure") {
 ```
 
 Le texte avait l'air juste et aucune erreur n'est apparue. Seule l'image le dit : il faut lire les deux.
+
+Montez et descendez la ligne, et regardez quelle boîte la prend.
+
+{{< try "nextbox" >}}
+
+Lire les accolades n'aide pas ici. La bibliothèque ne regarde que l'ordre des lignes : une propriété se place juste au-dessus de ce qu'elle décrit, comme une étiquette sur une tablette.
 
 ## Le dessiner soi-même
 

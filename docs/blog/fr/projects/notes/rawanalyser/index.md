@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/rawanalyser/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/RawAnalyser
@@ -127,6 +127,10 @@ Chaque nombre est la valeur la plus claire de cette couleur. Entre parenthèses,
 ![Une grille photographiée au centre brûlé, à côté de la même image où la zone saturée forme un grand disque orange](https://antoineboucher.info/CV/blog/projects/notes/rawanalyser/images/clipped-green.webp "grid_15.raw. À gauche, l'image. À droite, en orange, chaque groupe de quatre pixels où le vert ou le bleu atteint 1023. Le programme ne dit rien.")
 
 Le test des noirs a le défaut inverse : un seul pixel au niveau 1 suffit à le déclencher. Dans `grid_15.raw`, il y en a 7 sur environ deux millions. Les pixels exactement à 0 sont ignorés, parce que le script se sert aussi du 0 pour dire « hors de la zone choisie ».
+
+Vous pouvez provoquer la même erreur ici. Montez l'exposition à la lumière du jour et regardez quelle couleur touche le plafond en premier.
+
+À la lumière du jour, le vert y arrive bien avant le rouge : sur toute une plage d'expositions, le programme se trompe. Sous l'ampoule chaude, le rouge passe en premier et le même test semble bon. C'est ainsi qu'un tel bogue survit : tout dépend de la lampe essayée.
 
 ## Les autres outils
 

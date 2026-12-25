@@ -57,7 +57,7 @@
 .proj-section > details.proj-files { margin-top: 0; }
 
 /* Demos */
-.demo, .lab { --lab-a: #0f6a5f; --lab-b: #c2571a; --lab-c: #7d93a3; }
+.demo, .lab { --lab-a: #0f6a5f; --lab-b: #b34e14; --lab-c: #7d93a3; }
 html.dark .demo, html.dark .lab { --lab-a: #6fdbd0; --lab-b: #ffa56b; --lab-c: #7f98ab; }
 .demo { margin-top: 2.5rem; }
 .demo[hidden], .demo [hidden] { display: none; }

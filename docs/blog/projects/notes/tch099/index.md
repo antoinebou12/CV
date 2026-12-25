@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/tch099/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/TCH099
@@ -101,6 +101,10 @@ Follow one address through it. The browser asks for `/api/hello-world/es`, which
 | `/api/hello-world/$langue` | `api` = `api`, `hello-world` = `hello-world`, `$langue` takes `es` | Runs `api/hello-world.php` |
 
 There is a small trap at the end, good for a first debugging session. When the page asks with `GET`, the script sets `$langue` again from `?langue=` in the address, and falls back to `fr` when it is missing. So `/api/hello-world/es` answers "Bonjour le monde". The router did its work, and the next file undid it.
+
+Type an address and follow it. Start with the trap, then add `?langue=es` at the end.
+
+Try `/login` as a `POST` too. The page exists, but only for `GET`, so the router ends on the 404 page. A larger framework would answer 405, "method not allowed", which tells you what to change.
 
 ## Checking a password without storing it
 

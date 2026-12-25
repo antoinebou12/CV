@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/tch099/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/TCH099
@@ -101,6 +101,10 @@ Suivons une adresse. Le navigateur demande `/api/hello-world/es`, soit trois mor
 | `/api/hello-world/$langue` | `api` = `api`, `hello-world` = `hello-world`, `$langue` prend `es` | Exécute `api/hello-world.php` |
 
 Il y a un petit piège à la fin, parfait pour une première séance de débogage. Quand la page demande avec `GET`, le script redéfinit `$langue` à partir de `?langue=` dans l'adresse, et se rabat sur `fr` s'il est absent. `/api/hello-world/es` répond donc « Bonjour le monde ». Le routeur a fait son travail, et le fichier suivant l'a défait.
+
+Tapez une adresse et suivez-la. Commencez par le piège, puis ajoutez `?langue=es` à la fin.
+
+Essayez aussi `/login` en `POST`. La page existe, mais seulement pour `GET` : le routeur finit donc sur la page 404. Un cadriciel plus complet répondrait 405, « méthode non permise », ce qui dit quoi changer.
 
 ## Vérifier un mot de passe sans le conserver
 

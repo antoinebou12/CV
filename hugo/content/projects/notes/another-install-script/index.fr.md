@@ -1,7 +1,7 @@
 ---
 title: "another-install-script : monter un serveur à partir d'un menu"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Un menu Bash qui installe outils de base, Docker et services auto-hébergés sur un serveur Linux personnel, pour ne plus refaire la même installation."
 translationKey: repository-note-another-install-script
 repository_note: "another-install-script"
@@ -115,6 +115,12 @@ exec_root() {
 5-6 | Un usager normal reçoit `sudo`, et la commande est affichée d'abord : on voit ce qui s'exécute en root.
 11 | La fonction annonce un succès quoi qu'il arrive : une installation ratée n'arrête pas le script.
 {{< /walk >}}
+
+Coller les arguments a un autre effet. La ligne 2 oublie où chacun commençait, et les guillemets que vous avez tapés sont perdus. Essayez quelques commandes.
+
+{{< try "execroot" >}}
+
+La réparation habituelle est d'exécuter `"$@"`, qui garde chaque argument entier, et de renvoyer le résultat de la commande. Les appels qui passent un long texte entre guillemets devraient alors être écrits en mots séparés.
 
 ## Installer
 

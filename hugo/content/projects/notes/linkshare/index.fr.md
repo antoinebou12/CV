@@ -1,7 +1,7 @@
 ---
 title: "linkshare : un petit réseau social de liens"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Une application Ruby on Rails de 2015 où les membres partagent des liens et des fichiers, les prévisualisent, votent et commentent."
 translationKey: repository-note-linkshare
 repository_note: "linkshare"
@@ -86,6 +86,12 @@ Le code ne compare jamais deux noms : il n'y a donc pas de comparaison à oubli
 ![La page d'un lien vue par son auteur, avec une carte d'aperçu, les boutons modifier et supprimer, les votes et un champ de commentaire](images/link-page.webp "Un lien d'essai tiré des captures du dépôt. La carte d'aperçu au centre est dessinée par Embedly.")
 
 L'ordre des lignes 3 et 4 compte. La vérification de propriété passe en premier : un visiteur non connecté qui ouvre une adresse de modification reçoit une page d'erreur au lieu du formulaire de connexion. Le contrôleur des commentaires, lui, ne vérifie aucune propriété : tout membre connecté peut supprimer n'importe quel commentaire.
+
+Jouez chaque visiteur à tour de rôle. Changez le numéro dans l'adresse, comme le ferait une personne curieuse.
+
+{{< try "ownlinks" >}}
+
+Cacher le bouton pour supprimer ne fermerait pas la faille : le numéro est dans l'adresse, et n'importe qui peut le taper. La solution est la ligne que les liens ont déjà : chercher le commentaire parmi ceux du membre connecté.
 
 ## La lancer aujourd'hui
 

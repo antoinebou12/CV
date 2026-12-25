@@ -1,0 +1,12 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="late" hidden>
+  <p class="demo-ask">{{ if $fr }}Deux réponses reviennent dans le mauvais ordre. Laquelle voyez-vous ?{{ else }}Two answers come back in the wrong order. Which one do you see?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Réponse pour « a » :{{ else }}Answer for "a":{{ end }} <span class="val" data-t1></span><input type="range" data-in="one" min="100" max="1500" step="50" value="1100"></label>
+    <label>{{ if $fr }}Réponse pour « ab » :{{ else }}Answer for "ab":{{ end }} <span class="val" data-t2></span><input type="range" data-in="two" min="100" max="1500" step="50" value="400"></label>
+    <label class="demo-check"><input type="checkbox" data-in="flag" checked> {{ if $fr }}Jeter les réponses en retard{{ else }}Throw away late answers{{ end }}</label>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Vous tapez « a », puis « b » 300 ms plus tard. Les délais sont inventés et rien n’est envoyé. La case correspond à la variable <code>cancelled</code> du code.{{ else }}You type "a", then "b" 300 ms later. The delays are invented and nothing is sent. The tick box stands for the <code>cancelled</code> variable in the code.{{ end }}</p>
+</div>

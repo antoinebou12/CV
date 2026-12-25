@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/wearmachine/index.md
 - Publié: 2026-11-05
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/ETSim/WearMachine
@@ -125,6 +125,10 @@ void runTest(float distanceMm) {
 - Lignes 20-21 : Affiche la distance et la durée réellement écoulée.
 
 Avec une course de 100 mm, `run 450` donne deux allers-retours complets (400 mm) et un dernier de 25 mm dans chaque sens.
+
+La distance ne vaut que ce que valent les deux nombres au début du fichier. Demandez une distance, puis changez le réglage du pilote du moteur sans prévenir le programme.
+
+L'Arduino compte des impulsions et ne voit jamais le chariot : il ne peut pas s'en rendre compte. C'est pourquoi le premier essai se vérifie à la règle : demandez un passage, mesurez-le, et corrigez `PULSES_PER_REV` ou `LEAD_MM`.
 
 ## Vue 3D des pièces {#model}
 

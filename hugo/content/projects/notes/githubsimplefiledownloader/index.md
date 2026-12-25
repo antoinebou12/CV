@@ -1,7 +1,7 @@
 ---
 title: "GithubSimpleFileDownloader: one file from a repository"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "A browser extension from 2019 that added a download button and the file size to GitHub, GitLab and Bitbucket file lists."
 translationKey: repository-note-githubsimplefiledownloader
 repository_note: "GithubSimpleFileDownloader"
@@ -91,6 +91,12 @@ Two choices are worth noticing. Every file in the list is fetched as soon as the
 The scripts find rows by the page's internal class names, such as `td.content`. Sites redesign, those names change, and the script finds nothing. The likely lesson: the further you depend on someone else's page layout, the sooner you break. Chrome has also since retired version 2 of the extension format, which this one declares.
 
 A folder is recognised by having no file extension, so files such as `LICENSE` were treated as folders.
+
+Give the script a few links and see where the guess goes wrong. Try the repository with a dot in its name.
+
+{{< try "rawlink" >}}
+
+The page already held a better clue. GitHub writes `blob` in the link of a file and `tree` in the link of a folder, so one look at that word would have been enough.
 
 ## Looking at it today
 

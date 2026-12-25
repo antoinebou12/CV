@@ -1,7 +1,7 @@
 ---
 title: "GithubSimpleFileDownloader : un seul fichier d'un dépôt"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Une extension de navigateur de 2019 qui ajoutait un bouton de téléchargement et la taille des fichiers aux listes de GitHub, GitLab et Bitbucket."
 translationKey: repository-note-githubsimplefiledownloader
 repository_note: "GithubSimpleFileDownloader"
@@ -91,6 +91,12 @@ Deux choix sont à remarquer. Chaque fichier de la liste est téléchargé dès 
 Les scripts trouvent les rangées grâce aux noms de classes internes de la page, comme `td.content`. Les sites refont leur apparence, ces noms changent, et le script ne trouve plus rien. La leçon probable : plus on dépend de la mise en page des autres, plus vite on casse. Chrome a aussi depuis abandonné la version 2 du format d'extension, celle que ce fichier déclare.
 
 Un dossier est reconnu à son absence d'extension : des fichiers comme `LICENSE` étaient donc traités comme des dossiers.
+
+Donnez quelques liens au script et voyez où il se trompe. Essayez le dépôt qui a un point dans son nom.
+
+{{< try "rawlink" >}}
+
+La page donnait déjà un meilleur indice. GitHub écrit `blob` dans le lien d'un fichier et `tree` dans celui d'un dossier : regarder ce mot aurait suffi.
 
 ## La regarder aujourd'hui
 

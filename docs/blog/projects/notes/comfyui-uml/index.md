@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/comfyui-uml/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/ComfyUI-UML
@@ -110,6 +110,10 @@ Let me know if you want more detail.
 ````
 
 The first rule finds the `mermaid` block and returns only `sequenceDiagram` and the line under it. A simpler rule, "take the first block", would have sent Python to the drawing service. That is why the label is checked before the position. The example workflow for Ollama does ask the model for no fences and no explanation. The function is there for the times it does not listen.
+
+Here are the rules at work. Pick an answer, change the type of the node, or paste a reply you got from a model.
+
+The answer cut off before the end is the common one: a model stops at its length limit and never closes the block. The rule saves what arrived, but it cannot invent the missing line.
 
 ## Install and run
 

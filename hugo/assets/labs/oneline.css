@@ -1,0 +1,4 @@
+[data-lab="oneline"] .wide { grid-column: 1/-1; }
+.demo .oneline-out { margin: 1.25rem 0 0; }
+.demo .oneline-out dt { margin: .75rem 0 .25rem; font-weight: 600; }
+.demo .oneline-out dd { margin: 0; padding: .5rem 0; border-bottom: 1px solid var(--surface-border); font: 400 .9375rem/1.6 ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }

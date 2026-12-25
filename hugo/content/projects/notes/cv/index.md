@@ -1,7 +1,7 @@
 ---
 title: "CV: one repository for a bilingual résumé and a project blog"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "The source of this website: a bilingual résumé as web pages, PDFs and JSON, plus a Hugo blog that documents my public repositories."
 translationKey: repository-note-cv
 repository_note: "CV"
@@ -48,6 +48,12 @@ From there it travels by script:
 1. `build_resume.py` copies the English half into `data/resume.en.json` and the French half into `data/resume.fr.json`.
 2. The same script writes each half in a LaTeX file, as one `\item`. It puts a backslash before characters such as `%` and `&`, which LaTeX would otherwise read as commands.
 3. `render_resume_md.py` turns the JSON into `resume.md`.
+
+Write a line of your own and see what each format asks for.
+
+{{< try "oneline" >}}
+
+The table on the LaTeX side has only eight entries, those my text has needed so far. A brace or a backslash would slip through, and I would find out when the PDF fails to build.
 
 ![The same job shown twice: a list of five long points on the web page, and four one-line points in the PDF](images/one-job.en.webp "The same job on the web page, at the top, and in the PDF, below.")
 

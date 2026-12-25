@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/kroki-playground/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/kroki-playground
@@ -122,6 +122,10 @@ void (async () => {
 - Lignes 24-33 : Un échec affiche un message et efface l'ancienne image, sauf si une demande plus récente est en cours.
 
 React exécute le nettoyage juste après cet extrait : il met le drapeau à `true` dès que le texte ou le type change. La vieille demande atteint quand même Kroki, seule sa réponse est ignorée. Une vraie annulation, ou une courte pause avant de demander, épargnerait aussi le serveur.
+
+Réglez les délais vous-même. La première réponse est plus lente que la deuxième, comme sur une mauvaise connexion. Décochez ensuite la case.
+
+Le drapeau coûte une ligne, et sans lui la page aurait raison la plupart du temps. C'est ce qui rend ce genre de bogue difficile à trouver : il lui faut une réponse lente au mauvais moment.
 
 Pour voir ce que `encodeDiagramPayload` fait d'un texte, essayez le [fabricant de liens de la page uml-skill](https://antoineboucher.info/CV/blog/fr/projects/notes/uml-skill/#link). Il suit les deux mêmes étapes.
 

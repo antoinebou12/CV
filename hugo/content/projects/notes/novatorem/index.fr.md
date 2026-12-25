@@ -1,7 +1,7 @@
 ---
 title: "novatorem : la chanson que j'écoute, en image"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Un petit service Web qui dessine votre morceau Spotify ou Last.fm du moment en carte animée à placer dans un profil GitHub."
 translationKey: repository-note-novatorem
 repository_note: "novatorem"
@@ -58,6 +58,12 @@ Les barres sont 80 petites formes, et chacune a sa propre ligne de CSS. Voici le
 La première paire de nombres règle le rebond. Le serveur en fait varier la durée au hasard, de 10 % au plus, et les voisines finissent par se décaler. La deuxième paire est une lente promenade dans les quatre couleurs de la pochette, longue de 45 secondes, que chaque barre commence un peu plus loin. Un délai négatif veut dire « comme si c'était déjà commencé » : rien n'attend quand l'image apparaît.
 
 Le code suivrait le tempo de la chanson si Spotify le lui donnait. Dans cette réponse, le battement était de 500 millisecondes et l'énergie de 0,6, exactement les valeurs que le code prend quand il n'en a pas.
+
+Voici ce que feraient les barres avec un vrai tempo. Réglez votre chanson, puis arrêtez ou relancez le mouvement avec le bouton.
+
+{{< try "barbeat" >}}
+
+L'énergie change la vitesse, pas la hauteur. Une chanson intense rebondit une fois par battement, et une chanson calme prend jusqu'à un battement et demi pour en faire autant.
 
 La réponse complète fait 155 273 caractères, dont 76 % pour la pochette, écrite deux fois dans l'image : une fois nette, une fois pour un arrière-plan flou que cette version de la carte cache. La pochette doit voyager à l'intérieur, parce qu'un navigateur ne laisse pas un SVG utilisé comme image aller chercher d'autres fichiers.
 

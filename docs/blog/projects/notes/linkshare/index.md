@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/linkshare/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/linkshare
@@ -95,6 +95,10 @@ The code never compares two names, so there is no comparison to forget. On your 
 ![A link page signed in as its author, with a preview card, Edit and delete buttons, votes and a comment box](https://antoineboucher.info/CV/blog/projects/notes/linkshare/images/link-page.webp "A test link from the repository's screenshots. The preview card in the middle is drawn by Embedly.")
 
 The order of lines 3 and 4 matters. The ownership check runs first, so a visitor who is not signed in and opens an edit address gets an error page instead of the sign-in form. The comment controller has no ownership check at all: any signed-in member can delete any comment.
+
+Play each visitor in turn. Change the number in the address, as someone curious would.
+
+Hiding the delete button would not close the hole, because the number is in the address and anyone can type it. The fix is the line the links already have: look for the comment among those of the signed-in member.
 
 ## Running it today
 

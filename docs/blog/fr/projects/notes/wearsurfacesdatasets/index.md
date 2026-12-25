@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/wearsurfacesdatasets/index.md
 - Publié: 2026-11-05
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/ETSim/WearSurfacesDatasets
@@ -67,6 +67,10 @@ On ne remet jamais un échantillon exactement au même endroit sous le capteur. 
 La solution est celle de vos yeux quand ils superposent deux photos : repérer des détails dans les deux, puis déplacer et tourner l'une jusqu'à ce que les détails coïncident.
 
 *Schéma : Seules les cartes de normales décident de l'alignement. Les autres cartes subissent le même mouvement.*
+
+Voici le problème en petit. Une rayure se cache entre deux numérisations de la même surface bosselée. Faites glisser l'une sur l'autre jusqu'à la voir.
+
+Avant l'alignement, la soustraction montre chaque bosse deux fois, et la rayure s'y perd. Cette démo ne fait que glisser. Un vrai échantillon revient aussi tourné : c'est pourquoi le projet associe des détails au lieu d'essayer toutes les positions.
 
 ## Retrouver deux fois la même bosse
 

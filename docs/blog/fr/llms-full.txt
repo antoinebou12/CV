@@ -475,6 +475,10 @@ exec_root() {
 - Lignes 5-6 : Un usager normal reçoit `sudo`, et la commande est affichée d&#39;abord : on voit ce qui s&#39;exécute en root.
 - Lignes 11 : La fonction annonce un succès quoi qu&#39;il arrive : une installation ratée n&#39;arrête pas le script.
 
+Coller les arguments a un autre effet. La ligne 2 oublie où chacun commençait, et les guillemets que vous avez tapés sont perdus. Essayez quelques commandes.
+
+La réparation habituelle est d&#39;exécuter `&#34;$@&#34;`, qui garde chaque argument entier, et de renvoyer le résultat de la commande. Les appels qui passent un long texte entre guillemets devraient alors être écrits en mots séparés.
+
 ## Installer
 
 ```bash
@@ -603,6 +607,10 @@ Deployment_Node(azure, &#34;Azure&#34;, $tags=&#34;azure&#34;) {
 ```
 
 Le texte avait l&#39;air juste et aucune erreur n&#39;est apparue. Seule l&#39;image le dit : il faut lire les deux.
+
+Montez et descendez la ligne, et regardez quelle boîte la prend.
+
+Lire les accolades n&#39;aide pas ici. La bibliothèque ne regarde que l&#39;ordre des lignes : une propriété se place juste au-dessus de ce qu&#39;elle décrit, comme une étiquette sur une tablette.
 
 ## Le dessiner soi-même
 
@@ -1973,6 +1981,10 @@ Let me know if you want more detail.
 
 La première règle trouve le bloc `mermaid` et ne renvoie que `sequenceDiagram` et la ligne qui le suit. Une règle plus simple, « prendre le premier bloc », aurait envoyé du Python au service de dessin. C&#39;est pourquoi l&#39;étiquette passe avant la position. Le flux d&#39;exemple pour Ollama demande bien au modèle de répondre sans balises ni explication. La fonction est là pour les fois où il n&#39;écoute pas.
 
+Voici les règles à l&#39;œuvre. Choisissez une réponse, changez le type du nœud, ou collez ce qu&#39;un modèle vous a répondu.
+
+La réponse coupée avant la fin est un cas courant : le modèle atteint sa limite de longueur et ne ferme jamais le bloc. La règle sauve ce qui est arrivé, mais elle ne peut pas inventer la ligne manquante.
+
 ## Installer et lancer
 
 Depuis le registre Comfy :
@@ -2056,6 +2068,10 @@ Ensuite, ce sont des scripts qui la transportent :
 1. `build_resume.py` copie la moitié française dans `data/resume.fr.json` et la moitié anglaise dans `data/resume.en.json`.
 2. Le même script écrit chaque moitié dans un fichier LaTeX, sous forme de `\item`. Il place une barre oblique inverse devant des caractères comme `%` et `&amp;`, que LaTeX prendrait sinon pour des commandes.
 3. `render_resume_md.py` transforme le JSON en `resume-fr.md` et `resume.md`.
+
+Écrivez votre propre ligne et voyez ce que chaque format demande.
+
+Du côté de LaTeX, la table n&#39;a que huit entrées, celles dont mon texte a eu besoin jusqu&#39;ici. Une accolade ou une barre oblique inverse passerait au travers, et je l&#39;apprendrais quand le PDF ne se construirait plus.
 
 ![Le même emploi montré deux fois : une liste de cinq longs points sur la page Web, et quatre points courts dans le PDF](https://antoineboucher.info/CV/blog/projects/notes/cv/images/one-job.fr.webp &#34;Le même emploi sur la page Web, en haut, et dans le PDF, en bas.&#34;)
 
@@ -2278,6 +2294,10 @@ async def generate_with_uml_mcp(lang: str, diagram_type: str, code: str, theme: 
 - Lignes 14-23 : Préfère la réponse structurée ; de vieux serveurs n&#39;envoient parfois que du JSON en texte.
 - Lignes 24-26 : Vérifie qu&#39;il y a un lien, puis renvoie les trois mêmes champs qu&#39;avant, avec votre source comme `content`.
 
+Remplissez les trois champs comme le ferait ChatGPT, et voyez ce qu&#39;il en reste à l&#39;arrivée chez uml-mcp.
+
+Un refus clair fait partie de la conception. Une personne hausserait les épaules devant une erreur 422, mais un modèle lit quel champ est fautif et réessaie.
+
 ## Le lancer et l&#39;héberger
 
 Il faut Python 3.12 ou plus récent. Ces commandes sont celles du README ; je ne les ai pas lancées pour cette page.
@@ -2384,6 +2404,10 @@ Voici le texte d&#39;une tuile, tel que la page l&#39;envoie quand on enregistre
 ```
 
 La grille a 12 colonnes : une largeur de 4 prend donc le tiers de la page. Les rangées font 24 pixels de haut avec 1 pixel entre elles : dix rangées en font donc 249.
+
+Ce tiers vaut pour un écran large. La grille a aussi un mode adaptatif, activé dans le code, qui utilise moins de colonnes sur une page étroite. Rétrécissez la page et regardez la tuile.
+
+Enregistrer des colonnes plutôt que des pixels permet à une même disposition de servir sur plusieurs écrans. En échange, une tuile de quatre colonnes peut couvrir le tiers d&#39;un écran et la totalité d&#39;un autre.
 
 ## Vérifier qui vous êtes
 
@@ -3254,6 +3278,10 @@ Deux choix sont à remarquer. Chaque fichier de la liste est téléchargé dès 
 Les scripts trouvent les rangées grâce aux noms de classes internes de la page, comme `td.content`. Les sites refont leur apparence, ces noms changent, et le script ne trouve plus rien. La leçon probable : plus on dépend de la mise en page des autres, plus vite on casse. Chrome a aussi depuis abandonné la version 2 du format d&#39;extension, celle que ce fichier déclare.
 
 Un dossier est reconnu à son absence d&#39;extension : des fichiers comme `LICENSE` étaient donc traités comme des dossiers.
+
+Donnez quelques liens au script et voyez où il se trompe. Essayez le dépôt qui a un point dans son nom.
+
+La page donnait déjà un meilleur indice. GitHub écrit `blob` dans le lien d&#39;un fichier et `tree` dans celui d&#39;un dossier : regarder ce mot aurait suffi.
 
 ## La regarder aujourd&#39;hui
 
@@ -4383,6 +4411,10 @@ void (async () =&gt; {
 
 React exécute le nettoyage juste après cet extrait : il met le drapeau à `true` dès que le texte ou le type change. La vieille demande atteint quand même Kroki, seule sa réponse est ignorée. Une vraie annulation, ou une courte pause avant de demander, épargnerait aussi le serveur.
 
+Réglez les délais vous-même. La première réponse est plus lente que la deuxième, comme sur une mauvaise connexion. Décochez ensuite la case.
+
+Le drapeau coûte une ligne, et sans lui la page aurait raison la plupart du temps. C&#39;est ce qui rend ce genre de bogue difficile à trouver : il lui faut une réponse lente au mauvais moment.
+
 Pour voir ce que `encodeDiagramPayload` fait d&#39;un texte, essayez le [fabricant de liens de la page uml-skill](https://antoineboucher.info/CV/blog/fr/projects/notes/uml-skill/#link). Il suit les deux mêmes étapes.
 
 ## Vérifier ce qu&#39;envoie un programme
@@ -4555,6 +4587,10 @@ Ce graphique cache une erreur qu&#39;un tableau ne montrerait pas. Le fichier do
 
 Ce sont des exercices sur le comportement de chaque méthode, pas des prévisions. Un seul ensemble et 79 points de deux sortes ne permettent pas davantage. Deux détails à connaître : le carnet renomme les valeurs en `C$` « USD Value » sans les convertir, et il traite des points irrégulièrement espacés comme des pas quotidiens.
 
+La droite est la plus facile à mettre à l&#39;épreuve. Voici les 79 points, en groupes. Cochez et décochez-les, et regardez où la droite arrive en 2030.
+
+La prévision dépend plus des lignes auxquelles on fait confiance que de la méthode. L&#39;[article sur ce projet](https://antoineboucher.info/CV/blog/fr/posts/economics-lego-data-science/) explique d&#39;où vient chaque groupe.
+
 ## Le lancer
 
 Ces étapes viennent du dépôt. Je ne les ai pas relancées pour cette page.
@@ -4684,6 +4720,10 @@ Le code ne compare jamais deux noms : il n&#39;y a donc pas de comparaison à o
 ![La page d&#39;un lien vue par son auteur, avec une carte d&#39;aperçu, les boutons modifier et supprimer, les votes et un champ de commentaire](https://antoineboucher.info/CV/blog/projects/notes/linkshare/images/link-page.webp &#34;Un lien d&#39;essai tiré des captures du dépôt. La carte d&#39;aperçu au centre est dessinée par Embedly.&#34;)
 
 L&#39;ordre des lignes 3 et 4 compte. La vérification de propriété passe en premier : un visiteur non connecté qui ouvre une adresse de modification reçoit une page d&#39;erreur au lieu du formulaire de connexion. Le contrôleur des commentaires, lui, ne vérifie aucune propriété : tout membre connecté peut supprimer n&#39;importe quel commentaire.
+
+Jouez chaque visiteur à tour de rôle. Changez le numéro dans l&#39;adresse, comme le ferait une personne curieuse.
+
+Cacher le bouton pour supprimer ne fermerait pas la faille : le numéro est dans l&#39;adresse, et n&#39;importe qui peut le taper. La solution est la ligne que les liens ont déjà : chercher le commentaire parmi ceux du membre connecté.
 
 ## La lancer aujourd&#39;hui
 
@@ -4930,6 +4970,10 @@ Path filePath = FileUtil.saveFile(fileExtension, multipartFile, &#34;In&#34;);
 - Lignes 1-5 : Les fichiers de plus de 10 Mo sont refusés avant tout travail lourd.
 - Lignes 7-11 : Le type est lu dans les premiers octets du fichier : renommer un fichier ne trompe pas la vérification.
 - Lignes 13-15 : Le fichier est sauvegardé sous un nom aléatoire de huit caractères, pour éviter les collisions.
+
+Essayez de faire passer un fichier. Changez son contenu, puis son nom.
+
+Le contenu décide qui entre, mais la ligne 14 fait encore confiance au nom pour l&#39;extension. Un PNG nommé `sonata.pdf` est enregistré comme un PDF, et un fichier sans extension finit en `.null`. Reprendre le type trouvé à la ligne 8 réglerait les deux cas. Je l&#39;ai vu en lisant le code, sans envoyer de fichiers à l&#39;application.
 
 ## Le tempo sans écraser le compositeur
 
@@ -5569,6 +5613,10 @@ La scène d&#39;essai montre à quel point un enregistrement a peu de choses à 
 
 C&#39;est une balle lancée à un ami : régulière de côté, montante puis descendante en hauteur. La commande donnée plus bas écrit 24 lignes comme celles-là. On n&#39;y trouve ni lumière, ni caméra, ni qualité d&#39;image, et c&#39;est voulu. Ces choix appartiennent au rendu : on peut les changer aussi souvent qu&#39;on veut.
 
+Le nombre de rayons par pixel est l&#39;un de ces choix. Ajoutez-en à cette petite scène et regardez le grain disparaître.
+
+Les premiers rayons aident beaucoup, les suivants de moins en moins. C&#39;est pourquoi l&#39;outil a des réglages de qualité : une vidéo grossière pour vérifier le mouvement, une propre pour la fin.
+
 ## D&#39;un dossier à une vidéo
 
 **Rendre un enregistrement**
@@ -5837,6 +5885,10 @@ Prenons un cas inventé. La règle dit « acheter », avec un objectif 5 % pl
 
 La variation est de &#43;5 %. La bibliothèque compte sur un nominal de 100, avec les frais *maker* de Binance de 0,02 % : `100 × (2 &#43; 0,05 − 0,0002) × 0,0002 = 0,041`, donc un chiffre net de 5 − 0,041 = 4,959. Avec un plus bas de 94 à la bougie t &#43; 3, la même transaction aurait compté comme une perte.
 
+À vous de déplacer les deux niveaux. Commencez par le premier prix et ramenez le stop de 5 % à 4 %.
+
+Un point d&#39;écart change le gain en perte, avec le même prix et le même objectif. Le deuxième prix montre la limite des bougies : une seule contient les deux réponses, et la bibliothèque retient la pire. C&#39;est le choix prudent pour un essai sur de vieux prix.
+
 ## Vérifier que la règle ne triche pas
 
 L&#39;erreur classique d&#39;un backtest est le *biais d&#39;anticipation* : une règle qui lit le futur sans le vouloir. `not_any_future_info()` prend jusqu&#39;à cinq transactions, coupe les données juste avant chaque entrée, recalcule le signal et vérifie que l&#39;entrée, l&#39;objectif et le stop n&#39;ont pas changé. L&#39;idée est simple et utile.
@@ -5940,6 +5992,10 @@ Les barres sont 80 petites formes, et chacune a sa propre ligne de CSS. Voici le
 La première paire de nombres règle le rebond. Le serveur en fait varier la durée au hasard, de 10 % au plus, et les voisines finissent par se décaler. La deuxième paire est une lente promenade dans les quatre couleurs de la pochette, longue de 45 secondes, que chaque barre commence un peu plus loin. Un délai négatif veut dire « comme si c&#39;était déjà commencé » : rien n&#39;attend quand l&#39;image apparaît.
 
 Le code suivrait le tempo de la chanson si Spotify le lui donnait. Dans cette réponse, le battement était de 500 millisecondes et l&#39;énergie de 0,6, exactement les valeurs que le code prend quand il n&#39;en a pas.
+
+Voici ce que feraient les barres avec un vrai tempo. Réglez votre chanson, puis arrêtez ou relancez le mouvement avec le bouton.
+
+L&#39;énergie change la vitesse, pas la hauteur. Une chanson intense rebondit une fois par battement, et une chanson calme prend jusqu&#39;à un battement et demi pour en faire autant.
 
 La réponse complète fait 155 273 caractères, dont 76 % pour la pochette, écrite deux fois dans l&#39;image : une fois nette, une fois pour un arrière-plan flou que cette version de la carte cache. La pochette doit voyager à l&#39;intérieur, parce qu&#39;un navigateur ne laisse pas un SVG utilisé comme image aller chercher d&#39;autres fichiers.
 
@@ -6675,6 +6731,10 @@ Chaque nombre est la valeur la plus claire de cette couleur. Entre parenthèses,
 
 Le test des noirs a le défaut inverse : un seul pixel au niveau 1 suffit à le déclencher. Dans `grid_15.raw`, il y en a 7 sur environ deux millions. Les pixels exactement à 0 sont ignorés, parce que le script se sert aussi du 0 pour dire « hors de la zone choisie ».
 
+Vous pouvez provoquer la même erreur ici. Montez l&#39;exposition à la lumière du jour et regardez quelle couleur touche le plafond en premier.
+
+À la lumière du jour, le vert y arrive bien avant le rouge : sur toute une plage d&#39;expositions, le programme se trompe. Sous l&#39;ampoule chaude, le rouge passe en premier et le même test semble bon. C&#39;est ainsi qu&#39;un tel bogue survit : tout dépend de la lampe essayée.
+
 ## Les autres outils
 
 | Script | Rôle |
@@ -6958,6 +7018,10 @@ Une page se retrouve déjà à côté de sa table. Mais les noms ne disent pas q
 
 ![Diff côte à côte de api/app.py dans le visualiseur. Une note dit que cette section révise 1 bloc sur 2 et que le reste est révisé dans Retire the local save button](https://antoineboucher.info/CV/blog/projects/notes/reviewhelper/images/hunk-split.webp &#34;Un fichier, deux raisons de changer. Chaque bloc de lignes, ou « hunk », appartient à une section.&#34;)
 
+Revoici le premier regroupement, sur un changement inventé, plus petit, que vous pouvez modifier.
+
+Dans la démo, un seul meilleur nom de fichier suffit à réunir les deux moitiés d&#39;une fonction. Des noms clairs aident la personne qui révise, et cette règle pour la même raison.
+
 ## Comment c&#39;est construit
 
 *Schéma : Un seul processus FastAPI sert le visualiseur, l&#39;API REST et le point d&#39;accès MCP, sur le même fichier SQLite.*
@@ -7180,6 +7244,10 @@ data[&#39;region&#39;].append(current_region)
 - Lignes 23-28 : Ajoute la rangée. Avec moins de trois fourchettes, les valeurs de la ligne précédente resservent.
 
 La ligne 17 a des conséquences. Pour l&#39;architecte infonuagique de Montréal, la fourchette débutant devient 99,1 à 143,1. Son milieu vaut 121,1 au lieu de 112,05, environ 8 % de trop.
+
+Essayez cette rangée, avec et sans l&#39;erreur. Enlevez ensuite une fourchette, ou mettez un chiffre dans le titre de l&#39;emploi.
+
+La plupart de ces erreurs sont muettes. Le script n&#39;affiche rien quand il saute une rangée ou répète la précédente, et le tableau a l&#39;air complet. Compter les fourchettes trouvées sur chaque ligne révélerait les deux cas.
 
 Le dépôt garde un résultat de chaque sorte, ce qui rend l&#39;erreur facile à voir :
 
@@ -8166,6 +8234,10 @@ Voici quatre champs d&#39;une spécification inventée, et ce que le code fait d
 
 Seule la troisième rangée demande une personne. Un outil qui comparerait les deux fichiers sans le point de départ devrait poser la question pour les quatre.
 
+Essayez avec un seul champ. Décochez la version de départ pour voir ce que l&#39;outil saurait sans elle.
+
+Le texte de départ n&#39;apparaît jamais dans le résultat quand quelque chose a changé. C&#39;est pourtant lui qui décide de tout, parce qu&#39;il est le seul témoin de qui a bougé.
+
 [packages/shared/src/domain.ts](https://github.com/antoinebou12/Spec-Driven-Helper/blob/abff462a7926e0ead1ddaa83ba40bdd62ade030d/packages/shared/src/domain.ts#L574-L600)
 
 ```typescript
@@ -8868,6 +8940,10 @@ Suivons une adresse. Le navigateur demande `/api/hello-world/es`, soit trois mor
 
 Il y a un petit piège à la fin, parfait pour une première séance de débogage. Quand la page demande avec `GET`, le script redéfinit `$langue` à partir de `?langue=` dans l&#39;adresse, et se rabat sur `fr` s&#39;il est absent. `/api/hello-world/es` répond donc « Bonjour le monde ». Le routeur a fait son travail, et le fichier suivant l&#39;a défait.
 
+Tapez une adresse et suivez-la. Commencez par le piège, puis ajoutez `?langue=es` à la fin.
+
+Essayez aussi `/login` en `POST`. La page existe, mais seulement pour `GET` : le routeur finit donc sur la page 404. Un cadriciel plus complet répondrait 405, « méthode non permise », ce qui dit quoi changer.
+
 ## Vérifier un mot de passe sans le conserver
 
 [api/utils/utils.php](https://github.com/antoinebou12/TCH099/blob/a7323c88b2ae6c12d89ef685c6a4cf4325218afc/api/utils/utils.php#L4-L23)
@@ -9458,6 +9534,10 @@ Quelques détails comptent. Un type inconnu n&#39;est pas un cul-de-sac : le se
 
 Sur le serveur hébergé, une demande en SVG reçoit le lien sans télécharger l&#39;image d&#39;abord. Une demande en PNG la télécharge pour que la conversation puisse l&#39;afficher.
 
+Avant de dessiner, le serveur peut aussi chercher des erreurs dans le texte. Essayez le contrôle strict sur un diagramme de séquence, et cherchez une erreur qu&#39;il laisse passer.
+
+Un nom mal écrit reste un nom valide : le contrôle l&#39;accepte, et le dessin gagne un inconnu. C&#39;est une bonne raison de regarder l&#39;image avant de la partager.
+
 ## Comment c&#39;est construit
 
 *Schéma : Suivez une ligne de gauche à droite. Seule la chaîne de rendu parle au monde extérieur.*
@@ -9759,6 +9839,10 @@ Prenons l&#39;arête d&#39;une boîte. Juste dessus, la direction arrondie se tr
 
 Ces blocs ont été rendus pour cette page dans Blender 5.0.1, avec un rayon de biseau fixe de 0,18. Regardez celui de gauche : ses arêtes n&#39;ont pas toutes la même clarté. Dans le fichier, le nombre ne va pas directement à la rampe. Il passe par un nœud Mix en même temps que la direction du biseau, si bien qu&#39;une arête pâlit ou fonce aussi selon le côté vers lequel elle regarde. Pour que toutes les arêtes s&#39;usent pareil, calculez 1 moins le produit scalaire avec un nœud Math et branchez le résultat dans la rampe.
 
+Tournez l&#39;arête vous-même et regardez le masque. C&#39;est la version simple du calcul, celle du bloc du centre.
+
+Sous environ 36 degrés, l&#39;arête reste noire, parce que l&#39;écart n&#39;atteint jamais 0,05. Un arrondi plus large étale la marque sans l&#39;éclaircir. Seuls l&#39;angle et le repère blanc le font.
+
 ## De l&#39;ouverture du fichier à l&#39;effet
 
 **Étudier une scène**
@@ -9966,6 +10050,10 @@ void runTest(float distanceMm) {
 
 Avec une course de 100 mm, `run 450` donne deux allers-retours complets (400 mm) et un dernier de 25 mm dans chaque sens.
 
+La distance ne vaut que ce que valent les deux nombres au début du fichier. Demandez une distance, puis changez le réglage du pilote du moteur sans prévenir le programme.
+
+L&#39;Arduino compte des impulsions et ne voit jamais le chariot : il ne peut pas s&#39;en rendre compte. C&#39;est pourquoi le premier essai se vérifie à la règle : demandez un passage, mesurez-le, et corrigez `PULSES_PER_REV` ou `LEAD_MM`.
+
 ## Vue 3D des pièces {#model}
 
 La visionneuse charge les fichiers STL du dépôt, convertis en un seul GLB pour le navigateur. Faites glisser pour tourner, faites défiler ou pincez pour zoomer. Les pièces du rail sont en bleu, les porte-poids en orange, les porte-échantillons GelSight en vert. Les pièces sont posées à plat, pas assemblées. L&#39;écrou T8 est laissé de côté : c&#39;est une pièce du commerce, et son STL pèse à lui seul 6,7 Mo.
@@ -10111,6 +10199,10 @@ On ne remet jamais un échantillon exactement au même endroit sous le capteur. 
 La solution est celle de vos yeux quand ils superposent deux photos : repérer des détails dans les deux, puis déplacer et tourner l&#39;une jusqu&#39;à ce que les détails coïncident.
 
 *Schéma : Seules les cartes de normales décident de l&#39;alignement. Les autres cartes subissent le même mouvement.*
+
+Voici le problème en petit. Une rayure se cache entre deux numérisations de la même surface bosselée. Faites glisser l&#39;une sur l&#39;autre jusqu&#39;à la voir.
+
+Avant l&#39;alignement, la soustraction montre chaque bosse deux fois, et la rayure s&#39;y perd. Cette démo ne fait que glisser. Un vrai échantillon revient aussi tourné : c&#39;est pourquoi le projet associe des détails au lieu d&#39;essayer toutes les positions.
 
 ## Retrouver deux fois la même bosse
 
@@ -10639,6 +10731,10 @@ Le fichier CSV sauvegardé fait survivre la leçon : sans clé, avec une clé e
 Une moyenne mobile exponentielle (EMA) est une moyenne courante qui fait davantage confiance aux jours récents. Avec une période de 20, chaque nouveau prix pèse 2 / 21, soit environ 0,095, et la moyenne précédente garde le reste. Si la moyenne valait 100 et que la clôture du jour est 110, la nouvelle moyenne vaut environ 100,95. Elle avance vers le prix, lentement. Avec une période de 200, encore plus lentement.
 
 Le projet trace les moyennes de 9, 12, 20, 26, 50, 100 et 200 jours pour qu&#39;on voie ce retard. Un croisement de deux courbes ne prouve pas qu&#39;une transaction rapporterait de l&#39;argent.
+
+Déplacez le curseur pour sentir le compromis. Une période courte réagit tout de suite, une longue prend son temps.
+
+Faites ensuite durer le saut un seul jour. La moyenne courte bondit et retombe, la longue le remarque à peine. Aucune période ne convient aux deux cas : chacune choisit entre réagir tôt et ignorer le bruit.
 
 ## La même action, une fois à l&#39;envers
 

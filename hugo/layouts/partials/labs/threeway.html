@@ -1,0 +1,21 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="threeway" hidden>
+  <p class="demo-ask">{{ if $fr }}Deux personnes ont touché au même texte. Faut-il déranger quelqu’un ?{{ else }}Two people touched the same text. Does anyone need to be asked?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Exemple{{ else }}Example{{ end }}
+      <select data-pick>
+        <option value="git">{{ if $fr }}Git a changé, pas le navigateur{{ else }}Git changed, the browser did not{{ end }}</option>
+        <option value="web">{{ if $fr }}Le navigateur a changé, pas Git{{ else }}The browser changed, Git did not{{ end }}</option>
+        <option value="both">{{ if $fr }}Les deux ont changé{{ else }}Both changed{{ end }}</option>
+        <option value="same">{{ if $fr }}La même correction des deux côtés{{ else }}The same fix on both sides{{ end }}</option>
+        <option value="">{{ if $fr }}Vos propres textes{{ else }}Your own texts{{ end }}</option>
+      </select></label>
+    <label class="demo-check"><input type="checkbox" data-in="known" checked> {{ if $fr }}Garder la version de départ{{ else }}Keep the starting version{{ end }}</label>
+    <label data-startbox>{{ if $fr }}Au départ{{ else }}At the start{{ end }}<input type="text" data-in="base" maxlength="80" autocomplete="off"></label>
+    <label>{{ if $fr }}Dans le navigateur{{ else }}In the browser{{ end }}<input type="text" data-in="web" maxlength="80" autocomplete="off"></label>
+    <label>{{ if $fr }}Dans Git{{ else }}In Git{{ end }}<input type="text" data-in="git" maxlength="80" autocomplete="off"></label>
+  </div>
+  <p class="threeway-result"><span data-tag></span> <strong data-result></strong></p>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Un seul champ, avec les trois règles de <code>domain.ts</code>. Le vrai outil les applique à chaque champ de la spécification. Rien n’est envoyé.{{ else }}One field, with the three rules of <code>domain.ts</code>. The real tool applies them to every field of the specification. Nothing is sent.{{ end }}</p>
+</div>

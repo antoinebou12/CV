@@ -1,0 +1,17 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="exits" hidden>
+  <p class="demo-ask">{{ if $fr }}Qui touche en premier : l’objectif ou le stop ?{{ else }}Which is touched first: the target or the stop?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Prix inventé{{ else }}Invented price{{ end }}
+      <select data-in="path">
+        <option value="dip">{{ if $fr }}Un creux, puis une montée{{ else }}A dip, then a climb{{ end }}</option>
+        <option value="wild">{{ if $fr }}Une bougie qui va partout{{ else }}One candle that goes everywhere{{ end }}</option>
+        <option value="flat">{{ if $fr }}Presque rien ne bouge{{ else }}Almost nothing moves{{ end }}</option>
+      </select></label>
+    <label>{{ if $fr }}Objectif au-dessus de l’achat :{{ else }}Target above the buy:{{ end }} <span class="val" data-up></span><input type="range" data-in="up" min="1" max="10" value="5"></label>
+    <label>{{ if $fr }}Stop sous l’achat :{{ else }}Stop below the buy:{{ end }} <span class="val" data-down></span><input type="range" data-in="down" min="1" max="10" value="5"></label>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Achat à 100, à l’ouverture de la première bougie, sans frais. Chaque trait va du plus bas au plus haut de la bougie. Comme dans le code, une bougie qui touche les deux compte comme une perte. Ce n’est pas un conseil de placement.{{ else }}Bought at 100, at the open of the first candle, without fees. Each line runs from the low to the high of its candle. As in the code, a candle that touches both counts as a loss. This is not investment advice.{{ end }}</p>
+</div>

@@ -1,0 +1,20 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="execroot" hidden>
+  <p class="demo-ask">{{ if $fr }}Quelles commandes la fonction exécute-t-elle comme vous les avez écrites ?{{ else }}Which commands does the function run the way you wrote them?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Commande{{ else }}Command{{ end }}
+      <select data-in="cmd">
+        <option value="0">{{ if $fr }}Mettre à jour la liste des paquets{{ else }}Refresh the package list{{ end }}</option>
+        <option value="1">{{ if $fr }}Copier « my notes.txt »{{ else }}Copy "my notes.txt"{{ end }}</option>
+        <option value="2">{{ if $fr }}Créer le compte udocker{{ else }}Create the udocker account{{ end }}</option>
+        <option value="3">{{ if $fr }}Ajouter le dépôt de Docker{{ else }}Add Docker’s repository{{ end }}</option>
+      </select></label>
+    <label class="demo-check"><input type="checkbox" data-in="root"> {{ if $fr }}Déjà administrateur (root){{ else }}Already the administrator (root){{ end }}</label>
+    <label class="demo-check"><input type="checkbox" data-in="fail"> {{ if $fr }}La commande échoue{{ else }}The command fails{{ end }}</label>
+  </div>
+  <p class="execroot-line"><code data-typed></code></p>
+  <p class="execroot-head">{{ if $fr }}Les morceaux que le système reçoit{{ else }}The pieces the system receives{{ end }}</p>
+  <ol class="execroot-parts" data-parts></ol>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Rien n’est exécuté. Le découpage suit <code>exec_root</code>, qui colle les arguments puis les recoupe à chaque espace. Seule la copie du fichier est inventée, les trois autres commandes sont dans le projet.{{ else }}Nothing is run. The cutting follows <code>exec_root</code>, which joins the arguments and then cuts them again at each space. Only the file copy is invented, the other three commands are in the project.{{ end }}</p>
+</div>

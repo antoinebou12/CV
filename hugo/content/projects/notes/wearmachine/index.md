@@ -1,7 +1,7 @@
 ---
 title: "WearMachine: a bench that wears samples in a measured way"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "CAD files, Arduino code and a wiring guide for a small rig that rubs samples on sandpaper so their wear can be scanned and measured."
 translationKey: repository-note-wearmachine
 repository_note: "WearMachine"
@@ -116,6 +116,12 @@ void runTest(float distanceMm) {
 {{< /walk >}}
 
 With a 100 mm stroke, `run 450` gives two full trips (400 mm) and a last one of 25 mm each way.
+
+The distance is only as good as the two numbers at the top of the file. Ask for a distance, then change the setting on the motor driver without telling the program.
+
+{{< try "strokes" >}}
+
+The Arduino counts pulses and never sees the carriage, so it cannot notice. That is why the first run should be checked with a ruler: ask for one pass, measure it, and correct `PULSES_PER_REV` or `LEAD_MM`.
 
 ## 3D view of the parts {#model}
 

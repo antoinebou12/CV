@@ -1,0 +1,23 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="fences" hidden>
+  <p class="demo-ask">{{ if $fr }}Quelle partie de la réponse est le diagramme ?{{ else }}Which part of the answer is the diagram?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Réponse du modèle{{ else }}Answer from the model{{ end }}
+      <select data-pick>
+        <option value="two">{{ if $fr }}Deux blocs de code{{ else }}Two blocks of code{{ end }}</option>
+        <option value="cut">{{ if $fr }}Réponse coupée avant la fin{{ else }}Answer cut off before the end{{ end }}</option>
+        <option value="wrong">{{ if $fr }}Un autre type que prévu{{ else }}Another type than expected{{ end }}</option>
+        <option value="plain">{{ if $fr }}Une phrase, sans bloc{{ else }}A sentence and no block{{ end }}</option>
+        <option value="">{{ if $fr }}Votre propre texte{{ else }}Your own text{{ end }}</option>
+      </select></label>
+    <label>{{ if $fr }}Type réglé dans le nœud{{ else }}Type set in the node{{ end }}
+      <select data-in="type"><option>mermaid</option><option>plantuml</option><option>graphviz</option><option>d2</option></select></label>
+    <label class="wide">{{ if $fr }}Texte reçu (modifiez-le){{ else }}Text received (edit it){{ end }}<textarea data-in="raw" rows="8" maxlength="900" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></label>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="fences-pair">
+    <div><p class="fences-head">{{ if $fr }}Ce que le nœud envoie à dessiner{{ else }}What the node sends to be drawn{{ end }}</p><p class="fences-text" data-node></p></div>
+    <div><p class="fences-head">{{ if $fr }}Avec la règle « prendre le premier bloc »{{ else }}With the rule "take the first block"{{ end }}</p><p class="fences-text" data-first></p></div>
+  </div>
+  <p class="demo-note">{{ if $fr }}Les réponses sont inventées. Les quatre règles et leur ordre sont ceux de <code>_extract_diagram_block</code>. Rien n’est envoyé.{{ else }}The answers are invented. The four rules and their order are those of <code>_extract_diagram_block</code>. Nothing is sent.{{ end }}</p>
+</div>

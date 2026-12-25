@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/nova-backtest/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/nova-backtest
@@ -129,6 +129,10 @@ Take an invented case. The rule says "buy", with a target 5% above and a stop 5%
 | t + 3 | 96 | 105.5 | High reaches 105, low stays above 95: exit at 105 |
 
 The move is +5%. The library counts on a notional of 100, with Binance's 0.02% *maker* fee: `100 × (2 + 0.05 − 0.0002) × 0.0002 = 0.041`, so the net figure is 5 − 0.041 = 4.959. Had the low of candle t + 3 been 94, the same trade would have counted as a loss.
+
+Now move the two levels yourself. Start with the first price and bring the stop from 5% to 4%.
+
+One point of difference turns the gain into a loss, on the same price and with the same target. The second price shows the limit of candles: one bar holds both answers, and the library picks the worse one. That is the careful choice for a test on old prices.
 
 ## Checking that the rule does not cheat
 

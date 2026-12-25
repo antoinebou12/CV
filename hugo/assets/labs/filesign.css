@@ -1,0 +1,2 @@
+[data-lab="filesign"] table { width: 100%; margin: 1.25rem 0 0; }
+[data-lab="filesign"] :is(th, td) { overflow-wrap: anywhere; }

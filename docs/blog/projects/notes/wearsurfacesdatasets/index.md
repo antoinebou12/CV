@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/wearsurfacesdatasets/index.md
 - Published: 2026-11-05
-- Updated: 2026-12-24
+- Updated: 2026-12-25
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/ETSim/WearSurfacesDatasets
@@ -67,6 +67,10 @@ You cannot put a sample back under the sensor in exactly the same place. It come
 The fix is the one your eyes use when lining up two photos: find recognisable details in both, then shift and turn one until the details sit on top of each other.
 
 *Diagram: Only the normal maps decide the alignment. The other maps receive the same movement.*
+
+Here is the problem in small. A scratch hides between two scans of the same bumpy surface. Slide one over the other until it shows.
+
+Before you line them up, the subtraction shows every bump twice and the scratch is lost among them. This demo only slides. A real sample also comes back turned, which is why the project matches details instead of trying every position.
 
 ## Finding the same bump twice
 

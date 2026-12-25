@@ -1,0 +1,18 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="rawlink" hidden>
+  <p class="demo-ask">{{ if $fr }}Fichier ou dossier ? L’extension devine d’après le lien.{{ else }}File or folder? The extension guesses from the link.{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Exemple{{ else }}Example{{ end }}
+      <select data-pick>
+        <option value="/antoinebou12/GithubSimpleFileDownloader/blob/master/manifest.json">manifest.json</option>
+        <option value="/antoinebou12/GithubSimpleFileDownloader/tree/master/src">{{ if $fr }}Le dossier src{{ else }}The src folder{{ end }}</option>
+        <option value="/antoinebou12/GithubSimpleFileDownloader/blob/master/LICENSE">LICENSE</option>
+        <option value="/someone/site.js/tree/main/src">{{ if $fr }}Un dossier du dépôt « site.js »{{ else }}A folder in the repository "site.js"{{ end }}</option>
+        <option value="">{{ if $fr }}Votre propre lien{{ else }}Your own link{{ end }}</option>
+      </select></label>
+    <label class="wide">{{ if $fr }}Lien dans la page (modifiez-le){{ else }}Link in the page (edit it){{ end }}<input type="text" data-in="link" maxlength="160" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+  </div>
+  <p class="rawlink-line"><span data-tag></span> <code data-result></code></p>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Rien n’est téléchargé. L’expression qui cherche une extension et le remplacement de <code>blob/</code> sont copiés du script.{{ else }}Nothing is downloaded. The expression that looks for an ending and the replacement of <code>blob/</code> are copied from the script.{{ end }}</p>
+</div>

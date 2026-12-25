@@ -1,7 +1,7 @@
 ---
 title: "nova-backtest: replay a trading rule on past candles"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "An archived fork of a Python library that replays a trading rule on past crypto prices, for readers curious about how backtests work."
 translationKey: repository-note-nova-backtest
 repository_note: "nova-backtest"
@@ -120,6 +120,12 @@ Take an invented case. The rule says "buy", with a target 5% above and a stop 5%
 | t + 3 | 96 | 105.5 | High reaches 105, low stays above 95: exit at 105 |
 
 The move is +5%. The library counts on a notional of 100, with Binance's 0.02% *maker* fee: `100 × (2 + 0.05 − 0.0002) × 0.0002 = 0.041`, so the net figure is 5 − 0.041 = 4.959. Had the low of candle t + 3 been 94, the same trade would have counted as a loss.
+
+Now move the two levels yourself. Start with the first price and bring the stop from 5% to 4%.
+
+{{< try "exits" >}}
+
+One point of difference turns the gain into a loss, on the same price and with the same target. The second price shows the limit of candles: one bar holds both answers, and the library picks the worse one. That is the careful choice for a test on old prices.
 
 ## Checking that the rule does not cheat
 

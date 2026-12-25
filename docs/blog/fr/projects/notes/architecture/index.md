@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/architecture/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/architecture
@@ -98,6 +98,10 @@ Deployment_Node(azure, "Azure", $tags="azure") {
 ```
 
 Le texte avait l'air juste et aucune erreur n'est apparue. Seule l'image le dit : il faut lire les deux.
+
+Montez et descendez la ligne, et regardez quelle boîte la prend.
+
+Lire les accolades n'aide pas ici. La bibliothèque ne regarde que l'ordre des lignes : une propriété se place juste au-dessus de ce qu'elle décrit, comme une étiquette sur une tablette.
 
 ## Le dessiner soi-même
 

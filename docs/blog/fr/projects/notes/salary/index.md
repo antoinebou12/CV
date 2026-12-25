@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/salary/index.md
 - Publié: 2026-11-05
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/AlgoETS/Salary
@@ -115,6 +115,10 @@ data['region'].append(current_region)
 - Lignes 23-28 : Ajoute la rangée. Avec moins de trois fourchettes, les valeurs de la ligne précédente resservent.
 
 La ligne 17 a des conséquences. Pour l'architecte infonuagique de Montréal, la fourchette débutant devient 99,1 à 143,1. Son milieu vaut 121,1 au lieu de 112,05, environ 8 % de trop.
+
+Essayez cette rangée, avec et sans l'erreur. Enlevez ensuite une fourchette, ou mettez un chiffre dans le titre de l'emploi.
+
+La plupart de ces erreurs sont muettes. Le script n'affiche rien quand il saute une rangée ou répète la précédente, et le tableau a l'air complet. Compter les fourchettes trouvées sur chaque ligne révélerait les deux cas.
 
 Le dépôt garde un résultat de chaque sorte, ce qui rend l'erreur facile à voir :
 

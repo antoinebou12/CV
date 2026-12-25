@@ -1,7 +1,7 @@
 ---
 title: "TCH099 : une petite application web pour comprendre un projet d'équipe"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "Matériel pour le cours TCH099 : une application PHP avec son routeur, une API de connexion, un client Android, Docker et un guide de déploiement Azure."
 translationKey: repository-note-tch099
 repository_note: "TCH099"
@@ -90,6 +90,12 @@ Suivons une adresse. Le navigateur demande `/api/hello-world/es`, soit trois mor
 | `/api/hello-world/$langue` | `api` = `api`, `hello-world` = `hello-world`, `$langue` prend `es` | Exécute `api/hello-world.php` |
 
 Il y a un petit piège à la fin, parfait pour une première séance de débogage. Quand la page demande avec `GET`, le script redéfinit `$langue` à partir de `?langue=` dans l'adresse, et se rabat sur `fr` s'il est absent. `/api/hello-world/es` répond donc « Bonjour le monde ». Le routeur a fait son travail, et le fichier suivant l'a défait.
+
+Tapez une adresse et suivez-la. Commencez par le piège, puis ajoutez `?langue=es` à la fin.
+
+{{< try "routes" >}}
+
+Essayez aussi `/login` en `POST`. La page existe, mais seulement pour `GET` : le routeur finit donc sur la page 404. Un cadriciel plus complet répondrait 405, « méthode non permise », ce qui dit quoi changer.
 
 ## Vérifier un mot de passe sans le conserver
 

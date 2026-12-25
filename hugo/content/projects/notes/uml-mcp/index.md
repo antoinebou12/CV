@@ -1,7 +1,7 @@
 ---
 title: "uml-mcp: diagrams for AI assistants"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "An MCP server that lets an AI assistant turn diagram source into a picture inside the chat, for developers who explain systems with drawings."
 translationKey: repository-note-uml-mcp
 repository_note: "uml-mcp"
@@ -92,6 +92,12 @@ The assistant shows the first link as an image and offers the second one for edi
 A few details matter. An unknown type is not a dead end: the server suggests the closest names, and in clients that can show a form it asks you to pick one. If you ask for PNG and the type only draws SVG, the server converts the SVG afterwards. The cache key is a SHA-256 of the type, source, format, theme, scale and renderer settings, so changing any of them draws again. The cache lives in memory, for 300 seconds and 128 entries by default, and calls that write a file skip it.
 
 On the hosted server, SVG requests get the link without downloading the picture first. PNG requests are fetched so the chat can show the image.
+
+Before drawing, the server can also check the text for mistakes. Try the strict check on a sequence diagram, and look for an error it lets through.
+
+{{< try "dangling" >}}
+
+A misspelled name is still a valid name, so a checker accepts it and the drawing gains a stranger. That is a good reason to look at the picture before sharing it.
 
 ## How it is put together
 

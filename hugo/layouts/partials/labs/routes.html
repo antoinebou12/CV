@@ -1,0 +1,16 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="routes" hidden>
+  <p class="demo-ask">{{ if $fr }}Quelle page répondra à cette adresse ?{{ else }}Which page will answer this address?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Adresse (modifiez-la){{ else }}Address (edit it){{ end }}<input type="text" data-in="url" value="/api/hello-world/es" maxlength="80" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+    <label>{{ if $fr }}Type de demande{{ else }}Kind of request{{ end }}
+      <select data-in="verb"><option>GET</option><option>POST</option></select></label>
+    <div class="demo-row"><button type="button" data-try="/api/hello-world/es?langue=es">?langue=es</button> <button type="button" data-try="/login">/login</button> <button type="button" data-try="/admin">/admin</button> <button type="button" data-try="/hello/world">/hello/world</button></div>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <table>
+    <thead><tr><th scope="col">{{ if $fr }}Route comparée{{ else }}Route compared{{ end }}</th><th scope="col">{{ if $fr }}Résultat{{ else }}Result{{ end }}</th></tr></thead>
+    <tbody data-rows></tbody>
+  </table>
+  <p class="demo-note">{{ if $fr }}Les routes et leur ordre sont ceux de <code>routes.php</code>. Rien n’est envoyé, et vous n’êtes pas connecté.{{ else }}The routes and their order are those of <code>routes.php</code>. Nothing is sent, and you are not signed in.{{ end }}</p>
+</div>

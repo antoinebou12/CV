@@ -1,0 +1,12 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="edgewear" hidden>
+  <p class="demo-ask">{{ if $fr }}À partir de quel angle une arête a-t-elle l’air usée ?{{ else }}How sharp must an edge be before it looks worn?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Virage de la surface à l’arête :{{ else }}Turn of the surface at the edge:{{ end }} <span class="val" data-turnout></span><input type="range" data-in="turn" min="0" max="150" value="90"></label>
+    <label>{{ if $fr }}Largeur de l’arrondi :{{ else }}Width of the rounding:{{ end }} <span class="val" data-widthout></span><input type="range" data-in="width" min="2" max="40" value="18"></label>
+    <label>{{ if $fr }}Blanc complet à partir de :{{ else }}Fully white from:{{ end }} <span class="val" data-whiteout></span><input type="range" data-in="white" min="0.1" max="0.6" step="0.001" value="0.318"></label>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Une coupe à travers deux faces, avec la différence simple « 1 moins le produit scalaire ». Les seuils de départ, 0,05 et 0,318, sont ceux du fichier. Le matériau du fichier ajoute un nœud Mix, qui rend les arêtes inégales.{{ else }}A cut across two faces, with the plain difference "1 minus the dot product". The starting stops, 0.05 and 0.318, are those of the file. The material in the file adds a Mix node, which makes the edges uneven.{{ end }}</p>
+</div>

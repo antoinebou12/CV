@@ -1,7 +1,7 @@
 ---
 title: "architecture: a home lab drawn as text"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-25
 description: "An archived snapshot of my home lab as diagrams: a text version in C4 PlantUML and a drawn version in draw.io, for anyone who documents servers."
 translationKey: repository-note-architecture
 repository_note: "architecture"
@@ -87,6 +87,12 @@ Deployment_Node(azure, "Azure", $tags="azure") {
 ```
 
 The text looked right and no error was raised. Only the picture tells, so read both.
+
+Move the line up and down, and watch which box picks it up.
+
+{{< try "nextbox" >}}
+
+Reading the braces does not help here. The library looks only at the order of the lines, so a property goes just above the thing it describes, like a label on a shelf.
 
 ## Draw it yourself
 

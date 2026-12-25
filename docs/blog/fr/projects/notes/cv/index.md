@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/cv/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-25
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/CV
@@ -53,6 +53,10 @@ Ensuite, ce sont des scripts qui la transportent :
 1. `build_resume.py` copie la moitié française dans `data/resume.fr.json` et la moitié anglaise dans `data/resume.en.json`.
 2. Le même script écrit chaque moitié dans un fichier LaTeX, sous forme de `\item`. Il place une barre oblique inverse devant des caractères comme `%` et `&`, que LaTeX prendrait sinon pour des commandes.
 3. `render_resume_md.py` transforme le JSON en `resume-fr.md` et `resume.md`.
+
+Écrivez votre propre ligne et voyez ce que chaque format demande.
+
+Du côté de LaTeX, la table n'a que huit entrées, celles dont mon texte a eu besoin jusqu'ici. Une accolade ou une barre oblique inverse passerait au travers, et je l'apprendrais quand le PDF ne se construirait plus.
 
 ![Le même emploi montré deux fois : une liste de cinq longs points sur la page Web, et quatre points courts dans le PDF](https://antoineboucher.info/CV/blog/projects/notes/cv/images/one-job.fr.webp "Le même emploi sur la page Web, en haut, et dans le PDF, en bas.")
 
