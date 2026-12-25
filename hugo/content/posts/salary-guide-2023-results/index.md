@@ -1,7 +1,7 @@
 ---
 title: "What a Canadian salary guide says once its tables are read right"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-25T12:00:00-05:00
 description: "My script turned company size into seniority and a receptionist into the best-paid job in Canada. What 14,305 clean rows say."
 translationKey: salary-guide-2023-results
 topic: ai-data
@@ -49,6 +49,12 @@ I started again from the 19,387 rows, with the column headers kept beside each o
 Of the 14,305 that remain, 1,242 are hourly and stay apart from the yearly ones, which cover 57 regions. Every figure below is a median of range midpoints, so a range of 75 to 90 counts as 82.5.
 
 A median is the value in the middle once everything is sorted. Take five salaries of 60, 70, 80, 90 and 713. Their average is 203, a figure nobody in the group earns. Their median is 80. With a median, one misplaced decimal point can no longer drag a whole province upward.
+
+Drag the wrong salary back toward the others and watch the two figures.
+
+{{< try "medianmean" >}}
+
+The median does not repair the mistake. It keeps one bad row from spreading into every figure, and the row still has to be found, which is what the last section is about.
 
 ## Technology pays best, and the steps are regular
 

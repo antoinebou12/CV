@@ -1,7 +1,7 @@
 ---
 title: "Choisir un clavardage pour une boutique en ligne bilingue"
 date: 2020-09-15T10:00:00-04:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-25T12:00:00-05:00
 description: "3CX, ManyChat, Kommunicate et Chatwoot ajoutent tous une bulle de clavardage à un site. Comment j’ai choisi pour une boutique bilingue."
 translationKey: livechat-platform-notes
 post_kind: article
@@ -69,3 +69,9 @@ Je poserais les mêmes quatre questions aujourd’hui, et une autre avant elles�
 {{< diagram "article-choice" "Une première direction seulement. Essayez le produit avec les personnes qui répondront avant de signer quoi que ce soit." >}}
 
 Pour une boutique comme celle-ci, mais sans système téléphonique, je commencerais par Chatwoot. Vérifiez les prix et les canaux sur le site de chaque fournisseur, parce que les deux changent souvent. Puis envoyez au clavardage une vraie question dans chaque langue, tard le soir. Ce que devient ce message jusqu’au matin vous en dira plus que la liste des fonctions.
+
+Voici ce test en petit. Déplacez l’heure, changez la question, puis désactivez le bot.
+
+{{< try "nightchat" >}}
+
+La dernière case coûte une phrase dans les réglages, et elle aide dans tous les cas où le bot ne peut rien. Elle mérite d’être écrite avant de configurer le moindre bot.

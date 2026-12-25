@@ -2,7 +2,7 @@
 post_kind: article
 title: "From Flash games to cloud platforms and graphics research"
 date: 2023-12-30T10:00:00-05:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-25T12:00:00-05:00
 description: "How I went from Flash games and a school makerspace to cloud platforms, teaching DevSecOps and a master's thesis in computer graphics."
 translationKey: software-engineering-journey
 topic: career
@@ -79,6 +79,12 @@ After the parser   code PUMP-7, price 24.95
 ```
 
 A comma for the decimals, a different name for the code, a price in cents: each one is trivial, and each one is a wrong price if nobody notices.
+
+Here are the three lines with a program that reads them too quickly. Tick the box to teach it each supplier's habits, or change the lines.
+
+{{< try "feeds" >}}
+
+A price that looks valid is the dangerous kind, because no error points to it. The rule about each supplier belongs in one place, at the door, and it needs a test.
 
 In the summer of 2023 I joined IONODES as a cloud developer on a video and IoT platform. I designed its three-tier subscription model with Auth0 and connected its C# logs to Sentry, a combination I still work on as an [open-source .NET package]({{< ref "/posts/serilog-sentrysdk-structured-errors/index.md" >}}).
 

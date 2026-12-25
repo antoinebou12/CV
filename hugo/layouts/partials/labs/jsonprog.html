@@ -1,0 +1,11 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="jsonprog" hidden>
+  <p class="demo-ask">{{ if $fr }}L’ouverture est en retard. Que faut-il changer dans la page ?{{ else }}The opening is late. How much of the page do you have to touch?{{ end }}</p>
+  <div class="demo-controls">
+    <label class="wide">{{ if $fr }}Le fichier du programme (modifiez-le){{ else }}The programme file (edit it){{ end }}<textarea data-in="file" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea></label>
+  </div>
+  <div class="demo-row"><button type="button" data-late>{{ if $fr }}Tout décaler de 10 minutes{{ else }}Move everything by 10 minutes{{ end }}</button><button type="button" data-comma>{{ if $fr }}Perdre une virgule{{ else }}Lose a comma{{ end }}</button><button type="button" data-again>{{ if $fr }}Recommencer{{ else }}Start again{{ end }}</button></div>
+  <table><thead><tr><th scope="col">{{ if $fr }}Heure{{ else }}Time{{ end }}</th><th scope="col">{{ if $fr }}Ce que la page montre{{ else }}What the page shows{{ end }}</th></tr></thead><tbody data-rows></tbody></table>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}La première ligne vient du vrai fichier. Les trois autres sont inventées, dans le même format.{{ else }}The first line is from the real file. The three others are invented, in the same format.{{ end }}</p>
+</div>

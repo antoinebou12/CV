@@ -1,7 +1,7 @@
 ---
 title: "Choosing a live chat for a bilingual online store"
 date: 2020-09-15T10:00:00-04:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-25T12:00:00-05:00
 description: "3CX, ManyChat, Kommunicate and Chatwoot all put a chat bubble on a website. How I chose between them for a store that sells in French and English."
 translationKey: livechat-platform-notes
 post_kind: article
@@ -69,3 +69,9 @@ I would ask the same four questions today, and one before them: what do you alre
 {{< diagram "article-choice" "A first direction only. Try the product with the people who will answer before you sign anything." >}}
 
 For a store like this one but with no phone system, I would start with Chatwoot. Check prices and channels on each vendor's site, because both change often. Then send the chat a real question in each language, late in the evening. What happens to that message until morning tells you more than the list of features.
+
+Here is that test in small. Move the hour, change the question, then turn the bot off.
+
+{{< try "nightchat" >}}
+
+The last box costs one sentence in the settings, and it helps in every case the bot cannot. It is worth writing before any bot is configured.

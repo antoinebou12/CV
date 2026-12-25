@@ -113,6 +113,13 @@ tries:
   - [oneline, "Turn one résumé line into three formats", "Changez une ligne de CV en trois formats"]
   - [barbeat, "Tune the bars of a music card to a song", "Réglez les barres d’une carte musicale"]
   - [strokes, "Check a wear machine that never looks", "Vérifiez une machine d’usure qui ne regarde jamais"]
+  - [kiosk, "Work out what $300 of olives means", "Voyez ce que représentent 300 $ d’olives"]
+  - [nightchat, "Write to a store in the middle of the night", "Écrivez à un magasin en pleine nuit"]
+  - [jsonprog, "Move a whole conference by ten minutes", "Décalez un colloque de dix minutes"]
+  - [tenant, "Interview a tenant with three questions", "Interrogez un locataire en trois questions"]
+  - [medianmean, "Watch one wrong salary pull the average", "Voyez un seul salaire faux tirer la moyenne"]
+  - [devtimer, "Let a TV’s six-week timer run out", "Laissez finir la minuterie d’une télé"]
+  - [feeds, "Read one price in three formats", "Lisez un même prix dans trois formats"]
 groups:
   - id: tools
     label: ["Developer tools", "Outils de développement"]

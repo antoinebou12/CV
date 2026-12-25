@@ -2,7 +2,7 @@
 post_kind: conference
 title: "Two days selling olives at Expo Manger Santé 2023"
 date: 2023-03-18T12:00:00-04:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-25T12:00:00-05:00
 description: "I spent two days behind an olive kiosk at Montréal's health-food show in March 2023, sold $300 worth and found a new breakfast."
 translationKey: expo-manger-sante-2023
 topic: maker
@@ -26,6 +26,12 @@ In March 2023 I left the keyboard at home and sold olives. Expo Manger Santé et
 I already liked olives, which helps, because the job is talking about them: how rich and savoury they are, and what they do for your health. The best part was the stories that came back across the table from people who love them as much as I do.
 
 After two days the total was $300. It will not finance a career change, but it was a good break from talking to computers.
+
+A total like that hides a lot of talking. Guess the three numbers nobody wrote down, and see what the two days look like.
+
+{{< try "kiosk" >}}
+
+Whatever you pick, most of the job is the conversation and very little of it is the sale.
 
 ## Never straight from the tree
 

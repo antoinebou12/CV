@@ -1,0 +1,11 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="medianmean" hidden>
+  <p class="demo-ask">{{ if $fr }}Un salaire est faux. Quel chiffre le remarque ?{{ else }}One salary is wrong. Which figure notices?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Le cinquième salaire, en milliers :{{ else }}The fifth salary, in thousands:{{ end }} <span class="val" data-v></span><input type="range" data-in="pay" min="50" max="713" step="1" value="713"></label>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="a">{{ if $fr }}Médiane{{ else }}Median{{ end }}</li><li class="b">{{ if $fr }}Moyenne{{ else }}Average{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Les quatre autres salaires sont 60, 70, 80 et 90, comme dans l’exemple ci-dessus. Le curseur s’arrête à 713, le chiffre imprimé pour la réceptionniste.{{ else }}The four other salaries are 60, 70, 80 and 90, as in the example above. The slider stops at 713, the figure printed for the receptionist.{{ end }}</p>
+</div>

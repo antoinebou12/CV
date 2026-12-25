@@ -2,7 +2,7 @@
 post_kind: article
 title: "Des jeux Flash à l'infonuagique et à la recherche en infographie"
 date: 2023-12-30T10:00:00-05:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-25T12:00:00-05:00
 description: "Des jeux Flash et d'un makerspace aux plateformes infonuagiques, à l'enseignement du DevSecOps et à un mémoire en infographie."
 translationKey: software-engineering-journey
 topic: career
@@ -79,6 +79,12 @@ Après l'analyseur     code PUMP-7, prix 24.95
 ```
 
 Une virgule pour les décimales, un autre nom pour le code, un prix en cents : chaque différence est banale, et chacune donne un mauvais prix si personne ne la remarque.
+
+Voici les trois lignes avec un programme qui les lit trop vite. Cochez la case pour lui apprendre les habitudes de chaque fournisseur, ou changez les lignes.
+
+{{< try "feeds" >}}
+
+Un prix qui a l'air valide est le plus dangereux, parce qu'aucune erreur ne le signale. La règle propre à chaque fournisseur a sa place à un seul endroit, à l'entrée, et elle mérite un test.
 
 À l'été 2023, j'ai rejoint IONODES comme développeur infonuagique sur une plateforme de vidéo et d'objets connectés. J'y ai conçu un modèle d'abonnement à trois niveaux avec Auth0 et relié les journaux C# à Sentry, une combinaison sur laquelle je travaille encore sous forme de [paquet .NET à code source ouvert]({{< ref "/posts/serilog-sentrysdk-structured-errors/index.fr.md" >}}).
 

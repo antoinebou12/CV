@@ -1,0 +1,5 @@
+[data-lab="tenant"] .tenant-asks { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: .75rem; margin: 1.25rem 0; }
+[data-lab="tenant"] .tenant-asks button { min-height: 44px; padding: .6rem .9rem; border: 1px solid var(--text-muted); border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+[data-lab="tenant"] .tenant-asks button[aria-pressed="true"] { border-color: var(--lab-a); box-shadow: inset 4px 0 0 var(--lab-a); }
+[data-lab="tenant"] .tenant-asks button[aria-disabled="true"] { border-style: dashed; cursor: default; }
+[data-lab="tenant"] .tenant-notes { margin: 1.25rem 0 0; }
