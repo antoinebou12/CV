@@ -3374,8 +3374,8 @@
     "GithubSimpleFileDownloader": {
       "repo": "GithubSimpleFileDownloader",
       "summary": [
-        "A Chrome extension that adds a download link and file size next to each file in GitHub, GitLab and Bitbucket listings.",
-        "Une extension Chrome qui ajoute un lien de téléchargement et la taille de chaque fichier dans GitHub, GitLab et Bitbucket."
+        "A Chrome extension that adds a download link next to each file in GitHub, GitLab and Bitbucket listings, with its size on the first two.",
+        "Une extension Chrome qui ajoute un lien de téléchargement à chaque fichier dans GitHub, GitLab et Bitbucket, avec sa taille sur les deux premiers."
       ],
       "actors": [
         {

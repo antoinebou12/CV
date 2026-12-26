@@ -1,0 +1,14 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="palette" hidden>
+  <p class="demo-ask">{{ if $fr }}Où cette palette invente-t-elle un bord ?{{ else }}Where does this palette invent an edge?{{ end }}</p>
+  <canvas data-strip width="600" height="1" aria-hidden="true"></canvas>
+  <div class="demo-plot" data-plot></div>
+  <p class="palette-pair"><i data-low></i><i data-high></i><span data-atout></span></p>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>Palette
+      <select data-in="palette"><option value="terrain">{{ if $fr }}Terrain, comme une carte{{ else }}Terrain, like a map{{ end }}</option><option value="heatmap">{{ if $fr }}Chaleur, du bleu au rouge{{ else }}Heat, blue to red{{ end }}</option><option value="contour">{{ if $fr }}Lignes de niveau{{ else }}Contour lines{{ end }}</option><option value="viridis">Viridis</option><option value="rainbow">{{ if $fr }}Arc-en-ciel{{ else }}Rainbow{{ end }}</option><option value="grayscale">{{ if $fr }}Gris{{ else }}Grey{{ end }}</option></select></label>
+    <label>{{ if $fr }}Hauteur sur la pente{{ else }}Height on the slope{{ end }}<input type="range" data-in="at" min="0" max="99" value="49"></label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Le ruban est une pente parfaitement régulière. La courbe mesure à quel point la couleur change à chaque pas de 1 %. Les six palettes sont recopiées du code de 2025.{{ else }}The ribbon is a perfectly even slope. The curve measures how much the colour changes at each 1% step. The six palettes are copied from the 2025 code.{{ end }}</p>
+</div>

@@ -1,8 +1,8 @@
 ---
 title: "GithubSimpleFileDownloader : un seul fichier d'un dépôt"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-25
-description: "Une extension de navigateur de 2019 qui ajoutait un bouton de téléchargement et la taille des fichiers aux listes de GitHub, GitLab et Bitbucket."
+lastmod: 2026-12-26
+description: "Une extension de 2019 qui ajoutait un bouton de téléchargement dans GitHub, GitLab et Bitbucket, et la taille des fichiers dans les deux premiers."
 translationKey: repository-note-githubsimplefiledownloader
 repository_note: "GithubSimpleFileDownloader"
 docs: true
@@ -36,6 +36,26 @@ Vous -> Page GitHub: Cliquez sur l'icône
 {{< /sequence >}}
 
 {{< diagram "architecture" "Un script par site, parce que chaque site dessine sa liste autrement." >}}
+
+## Trois sites, trois séries de règles
+
+L'idée est la même partout, mais chaque site dessine sa liste à sa façon. Voici ce que chaque script devait savoir :
+
+| | GitHub | GitLab | Bitbucket |
+| --- | --- | --- | --- |
+| Une rangée est | `td.content` | `td.tree-item-file-name` | `tr.iterable-item` |
+| C'est un dossier quand | Le lien n'a pas d'extension | Le lien n'a pas d'extension | Le site le dit, avec `dirname` |
+| Adresse brute | Un autre hôte, sans `blob/` | `blob/` devient `raw/` | Le premier `src` devient `raw` |
+| Montre la taille | Oui | Oui | Non |
+
+Bitbucket était le seul à donner une vraie réponse sur les dossiers : un fichier `LICENSE` fonctionnait donc là, et nulle part ailleurs. Il avait aussi son piège. Le script remplace le premier `src` rencontré dans le lien, et ce n'est pas toujours le bon :
+
+```text
+/team/src-tools/src/master/run.txt    le lien dans la page
+/team/raw-tools/src/master/run.txt    ce que le script demande
+```
+
+C'est le nom du projet qui a changé, donc la page n'existe pas. Le code pour lire une taille se trouve aussi dans le script de Bitbucket, mais rien ne l'appelle.
 
 ## Faire d'un lien un téléchargement
 
@@ -84,7 +104,13 @@ https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/master
 
 Cette adresse renvoie le fichier lui-même, sans la page de GitHub autour. On peut encore le faire à la main, et cela marche pour tout fichier public.
 
-Deux choix sont à remarquer. Chaque fichier de la liste est téléchargé dès le chargement de la page, même sans aucun clic, ce qui gaspille sur un gros dossier. Et le fichier est lu comme du texte : une image ou un programme en ressortirait probablement abîmé.
+Deux choix sont à remarquer. Chaque fichier de la liste est téléchargé dès le chargement de la page, même sans aucun clic, ce qui gaspille sur un gros dossier. Et le fichier est lu comme du texte, ce qui abîme tout ce qui n'en est pas.
+
+Je l'ai essayé sur l'icône de l'extension, une image de 8 190 octets. Lue comme du texte puis enregistrée, elle pèse 14 539 octets, et 3 226 caractères sont devenus la même marque « je n'ai pas pu lire ceci ». Voyez ce qui survit :
+
+{{< try "astext" >}}
+
+La réparation tient en un mot. `response.blob()` copie les octets sans les lire, et les lignes suivantes du script changeraient à peine, puisqu'elles fabriquent un Blob de toute façon.
 
 ## Pourquoi elle a cessé
 

@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/flashgames/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-26
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/FlashGames
@@ -30,9 +30,36 @@ The [collection](https://antoinebou12.github.io/FlashGames/) has three games:
 
 | Game | What you do | Controls |
 | --- | --- | --- |
-| [Tag](https://antoinebou12.github.io/FlashGames/#tag) | Chase, and do not get caught | Arrow keys and space |
-| [Ricochet Kill](https://antoinebou12.github.io/FlashGames/#ricochet_kill) | Bounce shots off walls to reach targets | Mouse |
-| [Ballon](https://antoinebou12.github.io/FlashGames/#ballon) | React in time with the balloons | Arrow keys |
+| [Tag](https://antoinebou12.github.io/FlashGames/#tag) | Two players on one keyboard: catch the other | Arrow keys for green, W A S D for grey |
+| [Ricochet Kill](https://antoinebou12.github.io/FlashGames/#ricochet_kill) | Bounce shots off walls to reach every zombie | Mouse |
+| [Ballon](https://antoinebou12.github.io/FlashGames/#ballon) | Pop the balloons before they get away | Mouse |
+
+![Four screens: a needle facing red balloons, two round monsters on a red background with a score each, a smiling figure shooting at zombies on beams, and an almost empty level with a beam and a zombie to place](https://antoineboucher.info/CV/blog/projects/notes/flashgames/images/playing.webp "Ballon, Tag, Ricochet Kill and its level editor, played with Ruffle in December 2026.")
+
+- **In Tag**, a yellow ring marks the one who chases. Touch the other and you score a point, then the ring changes sides. The clock runs for about 45 seconds.
+- **In Ballon**, your mouse holds a needle on the left edge. A balloon is worth 100 points and each one that escapes costs a life. You have five.
+- **In Ricochet Kill**, the shots bounce off the walls and the beams, and the counter in the corner shows how many you fired.
+
+The table of best scores in Ballon came already filled: "moi" (me) with 6,000 points, "toi" (you) with 4,000, and "t'est poche" (you're bad at this) with 2,000. To beat the 12-year-old, you need more than 60 balloons.
+
+The README lists arrow keys for Ballon. The game's code only listens to the mouse, so trust the table above.
+
+## The level editor hidden in the menu
+
+Ricochet Kill has fifteen levels and a button called "Create new Level!!". It opens an empty room with a beam and a zombie in the top left corner. You drag copies of them wherever you want.
+
+| Key | What the screen says it does |
+| --- | --- |
+| P | Play your level |
+| S | Save it |
+| L | Load one |
+| Q | Quit to the menu |
+
+Inside the file, the code gives a saved level the ending `.txt`: a level is a small text that you can send to a friend. Saving goes through Flash's own file window, and it has not been tested under Ruffle.
+
+For a first big project, that is a good idea to have had. Once the walls and zombies are data and not code, anyone can make a level, including the person who wrote the game.
+
+## What is inside the packages
 
 Two of the files still carry their birth certificate: they say they were made with Adobe Flash Professional CS5 in November 2010. The packages say a little more when you open them:
 
@@ -42,10 +69,12 @@ Two of the files still carry their birth certificate: they say they were made wi
 | Last saved | February 12, 2011 | Not written | December 13, 2010 |
 | File size | 238 KB | 4.6 MB | 44 KB |
 | Sounds | 2 | 6 | None |
+| What takes the most room | Sound, 86% | Sound, 96% | Letters, 76% |
+| Code | 7 KB | 13 KB | 5 KB |
 | Flash version it asks for | 10 | 21 | 10 |
 | Stage | 550 by 400 pixels, 24 images a second | Same | Same |
 
-The sizes tell a small story. Ricochet Kill weighs a hundred times more than Ballon, and it is not because of the drawings: about 96 percent of it, once unpacked, is sound. Shapes in Flash are stored as lines and curves, which take almost no room. Recorded sound does. The version numbers say something too: Flash 21 dates from 2016, so this copy of Ricochet Kill was exported years after the other two.
+The sizes tell a small story. Ricochet Kill weighs a hundred times more than Ballon, and it is not because of the drawings: about 96 percent of it, once unpacked, is sound. Shapes in Flash are stored as lines and curves, which take almost no room. Recorded sound does. Ballon has no sound at all, and most of its weight is the shape of the letters in its three fonts. In all three games, the code is a tiny part: 13 KB run all of Ricochet Kill, editor included. The version numbers say something too: Flash 21 dates from 2016, so this copy of Ricochet Kill was exported years after the other two.
 
 ## How an old file runs today
 

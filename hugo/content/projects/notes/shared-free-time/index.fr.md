@@ -2,7 +2,7 @@
 title: "Temps libre en commun : comparer deux horaires"
 linkTitle: "Temps libre en commun"
 date: 2026-12-24T09:00:00-05:00
-lastmod: 2026-12-24
+lastmod: 2026-12-26
 description: "Compare deux calendriers et donne les moments où les deux personnes sont libres, sur ordinateur, dans un navigateur ou un terminal."
 translationKey: private-shared-free-time
 private: true
@@ -55,6 +55,31 @@ Serveur -> Serveur: Réunit les cases voisines
 Serveur --> Page web: Lundi, 13 h à 15 h 30, et ainsi de suite
 Page web --> Vous: La liste du temps libre en commun
 {{< /sequence >}}
+
+## Une semaine dans le terminal
+
+J’ai inventé deux calendriers, celui de Sam et celui de Léa, et je les ai donnés à la commande. Chaque caractère vaut une demi-heure, de minuit à gauche jusqu’à minuit à droite. Un `#` veut dire qu’au moins une des deux personnes est occupée.
+
+```text
+compare sam.ics lea.ics --tz America/Montreal --grid
+
+Mon  ................########..########..............
+Tue  ................########....###.................
+Wed  ................########...#####................
+Thu  ................####################............
+Fri  ................########........................
+Sat  ................................................
+Sun  ................................................
+```
+
+Au-dessus de la grille, la commande écrit la même chose en mots. Pour le lundi, elle donne de 0 h à 8 h, de 12 h à 13 h et de 17 h à minuit.
+
+Regardez le mardi. Léa a un rendez-vous de 14 h 10 à 15 h 05, et les trois `#` couvrent de 14 h à 15 h 30. C’est l’arrondi de tantôt, sur un vrai essai.
+
+Deux choses surprennent la première fois :
+
+- **Les nuits comptent comme libres.** L’outil connaît vos calendriers, pas votre sommeil. C’est à vous de sauter les huit premières heures.
+- **Sans `--tz`, les heures sont en temps universel.** L’heure du dîner du lundi devient alors 17 h à 18 h, car Montréal a cinq heures de retard en hiver. Le moment est le même, seule son étiquette a changé. Qui la lit comme une heure locale manquera la rencontre.
 
 ## Ce qu’il lit et ce qu’il garde
 

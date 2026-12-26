@@ -2,7 +2,7 @@
 title: "Visionneuse de surfaces : la 3D dans le navigateur"
 linkTitle: "Visionneuse de surfaces"
 date: 2026-12-24T09:00:00-05:00
-lastmod: 2026-12-24
+lastmod: 2026-12-26
 description: "Un espace de travail web de 2025 pour créer des terrains, les colorer selon la hauteur et inspecter des modèles 3D."
 translationKey: private-surface-viewer
 private: true
@@ -17,7 +17,7 @@ C’était un prototype, et ses meilleures idées vivent maintenant dans la dém
 
 ## Ce qu’elle fait
 
-- **Crée des terrains** à partir de formules : un bruit doux comme des collines, des vagues, des marches, des cercles et même un ensemble de Mandelbrot.
+- **Crée des terrains** à partir de formules : un bruit doux comme des collines, des vagues, des marches, des cercles et une fractale qui porte le nom de Mandelbrot.
 - **Colore selon la hauteur** avec six palettes, de l’allure d’une carte aux lignes de niveau, ou en simple gris.
 - **Ouvre des modèles 3D** en STL et en PLY, deux formats courants en impression et en numérisation, et donne leur taille et leur nombre de triangles.
 - **Exporte** les modèles vers d’autres logiciels 3D.
@@ -40,6 +40,18 @@ Même à plat, la feuille garde ses couleurs, car elles sont choisies à partir 
 
 Un calcul le montre. Prenons une rayure de 5 micromètres sur un échantillon large de 10 mm, et dessinons l’échantillon sur 20 cm d’écran. Tout grandit 20 fois : la rayure a maintenant 0,1 mm de profondeur, moins d’un pixel sur un moniteur d’ordinateur ordinaire. Pour lui donner 1 cm, il faut étirer les hauteurs 100 fois plus que la largeur. L’image devient lisible, mais ses pentes ne sont plus vraies. C’est un bon échange pour regarder, pas pour mesurer.
 
+## Des bords qui ne sont pas dans la surface
+
+La couleur aide à lire une hauteur, et elle peut aussi mentir. Prenez une pente parfaitement régulière, sans aucune marche. Peignez-la avec la palette « terrain » : on voit trois zones séparées, comme si le sol avait deux falaises. La palette est faite de trois morceaux qui ne se rejoignent pas : bleu sous 20 % de la hauteur, vert jusqu’à 50 %, jaune au-dessus.
+
+Avancez sur la pente et comparez les palettes. Une courbe plate est honnête. Une pointe est un bord qui n’existe que dans les couleurs.
+
+{{< try "palette" >}}
+
+C’est pourquoi les logiciels de mesure offrent souvent viridis ou un simple gris : des pas égaux en hauteur y donnent des pas à peu près égaux en couleur. L’allure de carte convient à un paysage inventé pour le plaisir. Sur un vrai échantillon, quelqu’un pourrait prendre la frontière pour une rayure.
+
+## Ce qui se passe quand on bouge un curseur
+
 {{< sequence title="Changer le terrain" >}}
 actors: Vous | Panneau | Terrain | Carte graphique
 Vous -> Panneau: Choisir des vagues, bouger un curseur
@@ -55,6 +67,22 @@ Carte graphique --> Vous: Même forme, nouvel angle
 
 La dernière partie explique pourquoi tourner la vue semble si léger. La forme est déjà sur la carte graphique : seule la caméra bouge.
 
+## Trois formules qui ne dessinaient pas ce qu’elles disaient
+
+Le menu compte dix formules. En relisant le code pour cette page, je les ai toutes lancées et j’ai comparé les résultats :
+
+| Dans le menu | Ce qu’elle devait dessiner | Ce qu’elle dessinait |
+| --- | --- | --- |
+| Vague sinus orientée | Des vagues qu’on peut tourner | Les mêmes collines que l’entrée « mouvement brownien fractal » |
+| Vague carrée orientée | Des marches qu’on peut tourner | Encore les mêmes collines |
+| Fractale de Mandelbrot | Une surface rugueuse, détaillée à toutes les tailles | De la neige, comme sur une vieille télé |
+
+Les deux premières sont une seule erreur. Le programme met le nom choisi en minuscules avant de le chercher dans sa liste, mais ces deux noms ont une majuscule au milieu. Rien ne correspond, et le code se rabat sans bruit sur les collines. Aucun message, aucune erreur, et une image qui semble correcte.
+
+La troisième est plus discrète. La formule additionne beaucoup de vagues, chacune décalée au hasard. Ce décalage doit être tiré une fois par vague. Le code en tire un nouveau à chaque point, donc deux voisins n’ont rien en commun. Sur une échelle où 1 veut dire que les voisins bougent ensemble, des collines douces obtiennent 0,99 et cette « fractale », 0,01.
+
+La leçon que je garde : une valeur par défaut ne devrait jamais cacher un échec. Une ligne disant « formule inconnue » aurait montré la première erreur dès le premier jour.
+
 ## Comptes et fichiers
 
 {{< diagram "architecture" "La 3D reste dans le navigateur. Le serveur s’occupe seulement des comptes et des fichiers." >}}
@@ -63,7 +91,7 @@ Les pages qui appartiennent à une personne demandent une connexion. Les projets
 
 ## Ce qui n’était pas fini
 
-Autant le dire simplement. La visionneuse n’a jamais appris à lire les fichiers de mesure de TrueMap, et le panneau de rugosité montrait seulement des valeurs d’exemple. La vraie lecture et les vraies mesures sont venues plus tard, dans la bibliothèque TrueMapData et sa démo. Le code avait aussi deux versions de plusieurs écrans, signe que j’essayais des idées plus vite que je ne choisissais.
+Autant le dire simplement. La visionneuse n’a jamais appris à lire les fichiers de mesure de TrueMap, le panneau de rugosité montrait seulement des valeurs d’exemple, et les hauteurs allaient toujours de −100 à 1 000 mètres, peu importe le terrain. La vraie lecture et les vraies mesures sont venues plus tard, dans la bibliothèque TrueMapData et sa démo. Le code avait aussi deux versions de plusieurs écrans, signe que j’essayais des idées plus vite que je ne choisissais.
 
 Ce que j’en ai gardé : partir des données que les gens ont vraiment, et montrer une bonne vue avant de construire dix panneaux.
 
