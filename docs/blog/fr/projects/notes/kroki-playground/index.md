@@ -135,6 +135,19 @@ L'API reçoit des entrées d'inconnus : elle vérifie avant d'appeler Kroki.
 
 *Schéma : Chaque refus est un 400 avec un code qui nomme le champ fautif. Un échec de Kroki est un 502.*
 
+Chaque refus porte un code court, ce qui permet à un programme de réagir sans lire la phrase qui l'accompagne :
+
+| Code | Ce qui s'est passé | Quoi faire |
+| --- | --- | --- |
+| `MISSING_DIAGRAM_TYPE` | `selectedDiagram` est vide | Envoyer un type, comme `mermaid` |
+| `INVALID_DIAGRAM_TYPE` | Le type n'est pas dans la liste | Comparer l'orthographe avec le menu |
+| `SOURCE_TOO_LARGE` | Plus de 512 000 caractères | Diviser le diagramme |
+| `INVALID_OUTPUT_FORMAT` | Ce type ne produit pas ce format | En choisir un dans la liste `allowed` de la réponse |
+| `KROKI_UPSTREAM_ERROR` | Kroki a répondu par une erreur, souvent une faute dans le texte du diagramme | Ouvrir `attemptedUrl` pour lire le message de Kroki |
+| `INTERNAL_ERROR` | Kroki n'a pas pu être joint, par exemple | Lire `details`, puis réessayer |
+
+Sans format, la route prend le premier que le type accepte. Une source vide n'est pas refusée ici : elle part vers Kroki, qui décide.
+
 ## Le lancer et le déployer
 
 Il faut Node.js 22. Ces commandes sont celles du README ; je ne les ai pas lancées pour cette page.

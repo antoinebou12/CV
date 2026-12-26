@@ -21,7 +21,7 @@
     {{- $pic := "" -}}{{- $url := "" -}}
     {{- if $article }}{{ with partial "featured-image-resource.html" $p }}{{ if not (in (slice "svg" "gif") .MediaType.SubType) }}{{ $pic = . }}{{ end }}{{ end }}
     {{- else if $p.Params.lab }}{{ $pic = $p.Resources.GetMatch "cover.*" }}
-    {{- else }}{{ with index hugo.Data.project_catalog.pictures $name }}{{ $pic = $p.Resources.GetMatch . }}{{ if not $pic }}{{ $url = relURL . }}{{ end }}{{ end }}{{ end -}}
+    {{- else }}{{ with index hugo.Data.project_catalog.pictures $name }}{{ $pic = $p.Resources.GetMatch . }}{{ if not $pic }}{{ $url = relURL (replace . "{lang}" $.Lang) }}{{ end }}{{ end }}{{ end -}}
     {{- with $pic }}{{ $url = (.Fill (cond $article "640x400 webp q80" "640x400 top webp q80")).RelPermalink }}{{ end }}
     <li>
       {{ if $url }}<img class="onward-pic" src="{{ $url }}" width="640" height="400" alt="" loading="lazy" decoding="async">

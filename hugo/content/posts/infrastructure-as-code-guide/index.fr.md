@@ -12,7 +12,8 @@ tags:
   - Caddy
   - GitHub Actions
   - Docker
-show_hero: false
+images: ["images/cover.png"]
+image_alt: "Dessin de trois fichiers texte qui mènent à un serveur, puis à trois sites web munis d'un cadenas"
 ---
 
 Je pourrais supprimer aujourd’hui le serveur placé devant ce site et le retrouver avec une seule commande. Il est décrit dans une poignée de fichiers texte : quelle machine louer, quoi y installer, et quel site répond à quel nom. C’est ce qu’on appelle l’infrastructure en tant que code. Voici comment les pièces s’assemblent, puis une petite version à lancer sur votre ordinateur, sans rien louer.

@@ -8,7 +8,8 @@ project_docs: serilog-sinks-sentrysdk
 post_kind: article
 topic: platform
 tags: [".NET", "Serilog", "Sentry", "Observability"]
-cover_none: true
+images: ["images/cover.png"]
+image_alt: "Dessin d'une phrase où le nombre 512 se perd, transformée en une entrée où OrderId a son propre champ"
 ---
 
 En décembre 2026, les cinq paquets NuGet de Serilog.Sinks.SentrySDK totalisent 302 931 téléchargements. Le dépôt GitHub, lui, a deux étoiles. J’aime bien cet écart : c’est de la plomberie, le genre de code qu’on installe pour régler un problème et auquel on ne pense plus. Voici le problème qu’il règle et les décisions qu’il contient.

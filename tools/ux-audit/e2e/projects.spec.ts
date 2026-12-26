@@ -31,10 +31,11 @@ for (const lang of LANGS) test.describe(`projects ${lang}`, () => {
     expect(await rows.count()).toBeLessThan(all);
   });
 
-  test('list: every small demo is named and its link lands on it', async ({ page, request }) => {
+  test('list: no long list of demos, and the Demo link of each card lands on one', async ({ page, request }) => {
     await page.goto(blog(lang, 'projects/'));
-    const links = await page.locator('.catalog-tries a').evaluateAll(els => els.map(e => (e as HTMLAnchorElement).href));
-    expect(links.length).toBeGreaterThan(15);
+    await expect(page.locator('.catalog-tries')).toHaveCount(0);
+    const links = await page.locator('.card-links a[href*="#"]').evaluateAll(els => els.map(e => (e as HTMLAnchorElement).href));
+    expect(links.length).toBe(await page.locator('[data-kinds~=demo]').count());
     expect(new Set(links).size).toBe(links.length);
     for (const link of links) expect.soft(await (await request.get(link)).text(), link).toMatch(new RegExp(`id="?${link.split('#')[1]}["\\s>]`));
     await page.locator('[data-kind]').selectOption('demo');

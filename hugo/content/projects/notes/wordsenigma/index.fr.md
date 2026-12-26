@@ -112,6 +112,18 @@ Ci-dessous, un premier essai est déjà joué, coloré selon les mêmes règles.
 
 La page apporte son propre dictionnaire, un fichier de 4 629 entrées de cinq lettres sans accents. Sans les accents, des mots comme « abîme » et « abîmé » se confondent : le fichier compte donc 3 668 graphies différentes. Pour le joueur, cela change deux choses : on ne tape jamais d'accent, et un mot absent du fichier est refusé sans coûter d'essai.
 
+### Ce que la liste dit du premier essai
+
+J'ai compté les lettres de ces graphies. Les cinq qui apparaissent dans le plus de mots sont :
+
+| Lettre | E | A | R | I | S |
+| --- | --- | --- | --- | --- | --- |
+| Part des mots | 67 % | 42 % | 37 % | 36 % | 35 % |
+
+Quelques entrées utilisent exactement ces cinq lettres, comme RAIES et SERAI. L'une ou l'autre fait une bonne ouverture, parce que chaque lettre a de bonnes chances de se trouver quelque part dans la réponse.
+
+La liste montre aussi à quelle fréquence le bogue des lettres doubles peut frapper. Plus du tiers des graphies, 38 %, répètent une lettre. Quand un essai le fait, environ 19 % des réponses possibles donnent au moins un jaune de trop. Ce chiffre vient de la comparaison de chacun de ces essais avec une réponse sur sept, selon les deux règles.
+
 ## Le lancer
 
 Il faut Node 14.19 à 16, Yarn et une base PostgreSQL. Ces commandes suivent le README et les fichiers du projet, avec un mot de passe à choisir. Je ne les ai pas exécutées.

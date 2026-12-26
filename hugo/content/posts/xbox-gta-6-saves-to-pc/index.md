@@ -11,7 +11,8 @@ tags:
   - PowerShell
   - Open Source
   - Claude Code
-show_hero: false
+images: ["images/cover.png"]
+image_alt: "Drawing of four saves of two files each coming down from a cloud, each one ticked"
 ---
 
 I wanted to move my GTA 6 game from my Xbox to VODKA, an unofficial way to run it on a PC, and for that I needed my save. I pointed Claude Code at two open-source projects, [Save Garage](https://github.com/NotHGM/save-garage) and [GTA 6 Save to Anything](https://github.com/Noamb15/gta6-save-to-anything), and had it work out where my save was and download it. It took no USB stick and no console hacking: the saves were already in the Xbox cloud, and the Xbox app on my PC could reach them.

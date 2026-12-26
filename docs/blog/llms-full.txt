@@ -3030,6 +3030,31 @@ setupWebServer();
 - Lines 8-10: Nothing saved: first run, same fallback.
 - Lines 13-14: Only then does it start the display and the web server.
 
+## Driving it from a script
+
+The web page and the Android app have no special access. They call plain addresses on the board, and so can you:
+
+| Address | What it does |
+| --- | --- |
+| `GET /` | The control page, or the Wi-Fi setup page on first boot |
+| `POST /timer-action` | Starts, stops or pauses. Needs `action`, `mode`, `minutes` and `seconds` |
+| `POST /update-display` | Shows a time without counting |
+| `GET /current-time` | Where the timer is now |
+| `GET /device-info` | Signal strength, address, free memory and chip model |
+| `GET /scan` | Nearby Wi-Fi networks |
+| `POST /connect` | Joins a network, with `ssid` and `password` |
+| `POST /reset-wifi` | Forgets the saved network, without asking for confirmation |
+| `GET /docs` | The board&#39;s own help page |
+
+This would start a five-minute countdown from a computer. It is written from the source and I did not run it:
+
+```bash
+curl -X POST http://esptimer.local/timer-action \
+  -d action=start -d mode=countdown -d minutes=5 -d seconds=0
+```
+
+Send all four fields every time, even to stop. If one is missing, the code prepares the message &#34;Missing parameters&#34; and returns before sending it, so your command waits for an answer that never comes. And any mode other than `stopwatch` counts as a countdown, including a typing mistake.
+
 ## Build it
 
 You need an ESP32 board (the README uses a FireBeetle), an Adafruit 7-segment display with I2C backpack, wires, and PlatformIO.
@@ -4423,6 +4448,19 @@ The API accepts strangers&#39; input, so it checks before it calls Kroki.
 
 *Diagram: Every refusal is a 400 with a code that says which field is wrong. A failure from Kroki is a 502.*
 
+Each refusal carries a short code, so a program can react without reading the sentence next to it:
+
+| Code | What happened | What to do |
+| --- | --- | --- |
+| `MISSING_DIAGRAM_TYPE` | `selectedDiagram` is empty | Send a type, such as `mermaid` |
+| `INVALID_DIAGRAM_TYPE` | The type is not on the list | Check the spelling against the picker |
+| `SOURCE_TOO_LARGE` | More than 512,000 characters | Split the diagram |
+| `INVALID_OUTPUT_FORMAT` | This type cannot make that format | Pick one from the `allowed` list in the answer |
+| `KROKI_UPSTREAM_ERROR` | Kroki answered with an error, often a mistake in the diagram text | Open `attemptedUrl` to read Kroki&#39;s own message |
+| `INTERNAL_ERROR` | Kroki could not be reached, for example | Read `details`, then try again |
+
+Leave the format out and the route takes the first one the type supports. An empty source is not refused here: it goes to Kroki, which decides.
+
 ## Run it and deploy it
 
 You need Node.js 22. These commands are the README&#39;s; I did not run them for this page.
@@ -4852,6 +4890,33 @@ That second case is the most common one in the repository. I wrote the same chec
 | Larger than 10,000 bytes | 1 |
 
 Most of these are good drawings written in a slightly different style. A small cleaning step that rewrites `style=&#34;stop-color:...&#34;` as `stop-color=&#34;...&#34;` would bring eight of them back.
+
+## A red that isn&#39;t there
+
+`text_parser.py` looks for known words in a description: colours, shapes, materials and landscapes. The first example is &#34;a starlit night over snow-covered peaks&#34;. It mentions no colour, yet the parser finds one: red.
+
+The reason is a single line, `if color in description_lower`. It searches for letters, not for words, and &#34;covered&#34; ends with &#34;red&#34;. I ran the parser on the 30 descriptions in the repository, and 7 of them come back with something they never mention:
+
+| The description says | The parser also finds |
+| --- | --- |
+| a **star**lit night over snow-cove**red** peaks | a star and red |
+| black and white checke**red** pants | red |
+| crimson rec**tan**gles | tan |
+| magenta trapezoids laye**red** on a sheet | red |
+| a wine-colo**red** shape | red |
+| ch**arc**oal cashmere overcoat | an arc |
+| scarlet squares in a disorde**red** array | red |
+
+Looking for whole words removes all of them:
+
+```python
+import re
+
+def has_word(term, text):
+    return re.search(rf&#34;\b{re.escape(term)}s?\b&#34;, text) is not None
+```
+
+The `s?` keeps plurals such as &#34;prisms&#34;. One reasonable match is lost along the way: &#34;cloudy&#34; no longer counts as &#34;cloud&#34;. Nothing else in the repository uses this parser yet, so the mistake has no effect today. It would matter as soon as these words guided a model.
 
 ## Loading one example
 
@@ -9728,6 +9793,52 @@ uml-mcp --&gt; Agent: Link, or an error to fix
 Agent --&gt; You: Link and the source
 ```
 
+## What the agent writes
+
+For the login request above, the source could look like this. It is an example written for this page:
+
+```plantuml
+@startuml
+title Signing in
+actor Person
+participant &#34;Login page&#34; as Page
+participant API
+database Accounts
+
+Person -&gt; Page: Email and password
+Page -&gt; API: POST /login
+API -&gt; Accounts: Find the person
+Accounts --&gt; API: Password hash
+alt The password matches
+  API --&gt; Page: Session token
+  Page --&gt; Person: Home page
+else It does not
+  API --&gt; Page: 401
+  Page --&gt; Person: Try again
+end
+@enduml
+```
+
+It follows the skill&#39;s advice: every branch and every answer has a label, and there are four participants instead of twelve.
+
+## Which diagram for which question?
+
+`DIAGRAM-TYPES.md` starts from what you want to show and gives a type to draw it with. In short:
+
+| You want to show | Ask for | Watch out for |
+| --- | --- | --- |
+| Who talks to whom, and when | Sequence | Too many participants side by side |
+| What state something is in | State machine | An arrow to &#34;error&#34; from every state |
+| Decisions | Flowchart | A branch without a label |
+| Who does which step | Activity with lanes, or BPMN | |
+| Dates and milestones | Gantt | Equal spacing between unequal dates |
+| How data is linked | Entity diagram or class diagram | |
+| The parts of a system | C4, D2 or component | |
+| A hierarchy | Mind map or work breakdown | A tree too wide to read |
+| Sets that overlap | A table, if the drawing gets hard to read | Kroki has no Venn type |
+
+The last row is the useful kind of advice. The skill says when a diagram is the wrong tool.
+
 ## A diagram that fits in a link {#link}
 
 When uml-mcp is not connected, the skill falls back on a small script. [Kroki](https://kroki.io/) is a web service that draws text diagrams, and its links carry the whole source, compressed. Building one needs no server call at all.
@@ -10643,6 +10754,18 @@ Below, a first guess is already played, coloured by the same rules. Tick the box
 ## The French word list
 
 The page carries its own dictionary, a file of 4,629 five-letter entries without accents. Removing the accents merges words such as &#34;abîme&#34; and &#34;abîmé&#34;, so the file holds 3,668 different spellings. Two things follow for the player: you never type an accent, and a word missing from the file is refused before it costs a try.
+
+### What the list says about a first guess
+
+I counted the letters in those spellings. The five that appear in the most words are:
+
+| Letter | E | A | R | I | S |
+| --- | --- | --- | --- | --- | --- |
+| Share of the words | 67% | 42% | 37% | 36% | 35% |
+
+A few entries use exactly those five, such as RAIES and SERAI. Either one is a strong opening, because each letter has a good chance of being somewhere in the answer.
+
+The list also shows how often the double-letter bug can bite. More than a third of the spellings, 38%, repeat a letter. When a guess does, about 19% of the possible answers give at least one wrong yellow. That comes from comparing each of these guesses with one answer in seven, under both rules.
 
 ## Run it
 

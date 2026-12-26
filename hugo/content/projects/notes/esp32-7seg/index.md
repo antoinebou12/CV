@@ -126,6 +126,31 @@ setupWebServer();
 13-14 | Only then does it start the display and the web server.
 {{< /walk >}}
 
+## Driving it from a script
+
+The web page and the Android app have no special access. They call plain addresses on the board, and so can you:
+
+| Address | What it does |
+| --- | --- |
+| `GET /` | The control page, or the Wi-Fi setup page on first boot |
+| `POST /timer-action` | Starts, stops or pauses. Needs `action`, `mode`, `minutes` and `seconds` |
+| `POST /update-display` | Shows a time without counting |
+| `GET /current-time` | Where the timer is now |
+| `GET /device-info` | Signal strength, address, free memory and chip model |
+| `GET /scan` | Nearby Wi-Fi networks |
+| `POST /connect` | Joins a network, with `ssid` and `password` |
+| `POST /reset-wifi` | Forgets the saved network, without asking for confirmation |
+| `GET /docs` | The board's own help page |
+
+This would start a five-minute countdown from a computer. It is written from the source and I did not run it:
+
+```bash
+curl -X POST http://esptimer.local/timer-action \
+  -d action=start -d mode=countdown -d minutes=5 -d seconds=0
+```
+
+Send all four fields every time, even to stop. If one is missing, the code prepares the message "Missing parameters" and returns before sending it, so your command waits for an answer that never comes. And any mode other than `stopwatch` counts as a countdown, including a typing mistake.
+
 ## Build it
 
 You need an ESP32 board (the README uses a FireBeetle), an Adafruit 7-segment display with I2C backpack, wires, and PlatformIO.

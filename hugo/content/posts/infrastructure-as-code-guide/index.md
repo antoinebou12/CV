@@ -12,7 +12,8 @@ tags:
   - Caddy
   - GitHub Actions
   - Docker
-show_hero: false
+images: ["images/cover.png"]
+image_alt: "Drawing of three text files leading to a server, which leads to three websites with padlocks"
 ---
 
 I could delete the server in front of this site today and get it back with one command. It is described in a handful of text files: which machine to rent, what to install on it, and which site answers to which name. That is what people call infrastructure as code. Here is how the pieces fit together, followed by a small version you can run on your own computer, without renting anything.

@@ -100,6 +100,33 @@ That second case is the most common one in the repository. I wrote the same chec
 
 Most of these are good drawings written in a slightly different style. A small cleaning step that rewrites `style="stop-color:..."` as `stop-color="..."` would bring eight of them back.
 
+## A red that isn't there
+
+`text_parser.py` looks for known words in a description: colours, shapes, materials and landscapes. The first example is "a starlit night over snow-covered peaks". It mentions no colour, yet the parser finds one: red.
+
+The reason is a single line, `if color in description_lower`. It searches for letters, not for words, and "covered" ends with "red". I ran the parser on the 30 descriptions in the repository, and 7 of them come back with something they never mention:
+
+| The description says | The parser also finds |
+| --- | --- |
+| a **star**lit night over snow-cove**red** peaks | a star and red |
+| black and white checke**red** pants | red |
+| crimson rec**tan**gles | tan |
+| magenta trapezoids laye**red** on a sheet | red |
+| a wine-colo**red** shape | red |
+| ch**arc**oal cashmere overcoat | an arc |
+| scarlet squares in a disorde**red** array | red |
+
+Looking for whole words removes all of them:
+
+```python
+import re
+
+def has_word(term, text):
+    return re.search(rf"\b{re.escape(term)}s?\b", text) is not None
+```
+
+The `s?` keeps plurals such as "prisms". One reasonable match is lost along the way: "cloudy" no longer counts as "cloud". Nothing else in the repository uses this parser yet, so the mistake has no effect today. It would matter as soon as these words guided a model.
+
 ## Loading one example
 
 **Reading a training item**

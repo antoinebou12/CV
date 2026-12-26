@@ -3030,6 +3030,31 @@ setupWebServer();
 - Lignes 8-10 : Rien d&#39;enregistré : premier démarrage, même repli.
 - Lignes 13-14 : Ensuite seulement démarrent l&#39;afficheur et le serveur web.
 
+## La piloter depuis un script
+
+La page web et l&#39;application Android n&#39;ont aucun accès spécial. Elles appellent de simples adresses sur la carte, et vous pouvez faire pareil :
+
+| Adresse | Ce qu&#39;elle fait |
+| --- | --- |
+| `GET /` | La page de commande, ou la page de réglage du Wi-Fi au premier démarrage |
+| `POST /timer-action` | Démarre, arrête ou met en pause. Demande `action`, `mode`, `minutes` et `seconds` |
+| `POST /update-display` | Affiche une durée sans compter |
+| `GET /current-time` | Où en est la minuterie |
+| `GET /device-info` | Force du signal, adresse, mémoire libre et modèle de puce |
+| `GET /scan` | Les réseaux Wi-Fi à proximité |
+| `POST /connect` | Rejoint un réseau, avec `ssid` et `password` |
+| `POST /reset-wifi` | Oublie le réseau enregistré, sans demander de confirmation |
+| `GET /docs` | La page d&#39;aide de la carte |
+
+Ceci lancerait un décompte de cinq minutes depuis un ordinateur. La commande est écrite d&#39;après le code et je ne l&#39;ai pas exécutée :
+
+```bash
+curl -X POST http://esptimer.local/timer-action \
+  -d action=start -d mode=countdown -d minutes=5 -d seconds=0
+```
+
+Envoyez toujours les quatre champs, même pour arrêter. S&#39;il en manque un, le code prépare le message « Missing parameters » et sort avant de l&#39;envoyer : votre commande attend une réponse qui n&#39;arrive jamais. Et tout mode autre que `stopwatch` compte comme un décompte, y compris une faute de frappe.
+
 ## La construire
 
 Il faut une carte ESP32 (le README utilise une FireBeetle), un afficheur à 7 segments Adafruit avec module I2C, des fils et PlatformIO.
@@ -4423,6 +4448,19 @@ L&#39;API reçoit des entrées d&#39;inconnus : elle vérifie avant d&#39;appel
 
 *Schéma : Chaque refus est un 400 avec un code qui nomme le champ fautif. Un échec de Kroki est un 502.*
 
+Chaque refus porte un code court, ce qui permet à un programme de réagir sans lire la phrase qui l&#39;accompagne :
+
+| Code | Ce qui s&#39;est passé | Quoi faire |
+| --- | --- | --- |
+| `MISSING_DIAGRAM_TYPE` | `selectedDiagram` est vide | Envoyer un type, comme `mermaid` |
+| `INVALID_DIAGRAM_TYPE` | Le type n&#39;est pas dans la liste | Comparer l&#39;orthographe avec le menu |
+| `SOURCE_TOO_LARGE` | Plus de 512 000 caractères | Diviser le diagramme |
+| `INVALID_OUTPUT_FORMAT` | Ce type ne produit pas ce format | En choisir un dans la liste `allowed` de la réponse |
+| `KROKI_UPSTREAM_ERROR` | Kroki a répondu par une erreur, souvent une faute dans le texte du diagramme | Ouvrir `attemptedUrl` pour lire le message de Kroki |
+| `INTERNAL_ERROR` | Kroki n&#39;a pas pu être joint, par exemple | Lire `details`, puis réessayer |
+
+Sans format, la route prend le premier que le type accepte. Une source vide n&#39;est pas refusée ici : elle part vers Kroki, qui décide.
+
 ## Le lancer et le déployer
 
 Il faut Node.js 22. Ces commandes sont celles du README ; je ne les ai pas lancées pour cette page.
@@ -4852,6 +4890,33 @@ Ce deuxième cas est le plus courant dans le dépôt. J&#39;ai réécrit les mê
 | Plus de 10 000 octets | 1 |
 
 La plupart sont de bons dessins écrits d&#39;une manière un peu différente. Une petite étape de nettoyage qui réécrit `style=&#34;stop-color:...&#34;` en `stop-color=&#34;...&#34;` en récupérerait huit.
+
+## Un rouge qui n&#39;existe pas
+
+`text_parser.py` cherche des mots connus dans une description : couleurs, formes, matières et paysages. Le premier exemple est « a starlit night over snow-covered peaks », une nuit étoilée sur des sommets enneigés. Il ne nomme aucune couleur, mais le programme en trouve une : rouge.
+
+La cause tient en une ligne, `if color in description_lower`. Elle cherche des lettres, pas des mots, et « covered » finit par « red », rouge en anglais. J&#39;ai lancé le programme sur les 30 descriptions du dépôt, et 7 d&#39;entre elles reviennent avec quelque chose qu&#39;elles ne mentionnent jamais :
+
+| La description dit | Le programme trouve aussi |
+| --- | --- |
+| a **star**lit night over snow-cove**red** peaks | une étoile et du rouge |
+| black and white checke**red** pants | du rouge |
+| crimson rec**tan**gles | du beige (*tan*) |
+| magenta trapezoids laye**red** on a sheet | du rouge |
+| a wine-colo**red** shape | du rouge |
+| ch**arc**oal cashmere overcoat | un arc |
+| scarlet squares in a disorde**red** array | du rouge |
+
+Chercher des mots entiers les élimine tous :
+
+```python
+import re
+
+def has_word(term, text):
+    return re.search(rf&#34;\b{re.escape(term)}s?\b&#34;, text) is not None
+```
+
+Le `s?` garde les pluriels comme « prisms ». Une correspondance raisonnable se perd en chemin : « cloudy » ne compte plus comme « cloud ». Rien d&#39;autre dans le dépôt n&#39;utilise encore ce programme, donc l&#39;erreur n&#39;a aucun effet aujourd&#39;hui. Elle compterait dès que ces mots guideraient un modèle.
 
 ## Charger un exemple
 
@@ -9728,6 +9793,52 @@ uml-mcp --&gt; Agent: Un lien, ou une erreur à corriger
 Agent --&gt; Vous: Le lien et la source
 ```
 
+## Ce que l&#39;agent écrit
+
+Pour la demande de connexion ci-dessus, la source pourrait ressembler à ceci. C&#39;est un exemple écrit pour cette page :
+
+```plantuml
+@startuml
+title Se connecter
+actor Personne
+participant &#34;Page de connexion&#34; as Page
+participant API
+database Comptes
+
+Personne -&gt; Page: Courriel et mot de passe
+Page -&gt; API: POST /login
+API -&gt; Comptes: Cherche la personne
+Comptes --&gt; API: Empreinte du mot de passe
+alt Le mot de passe correspond
+  API --&gt; Page: Jeton de session
+  Page --&gt; Personne: Page d&#39;accueil
+else Il ne correspond pas
+  API --&gt; Page: 401
+  Page --&gt; Personne: Réessayer
+end
+@enduml
+```
+
+Il suit les conseils de la compétence : chaque branche et chaque réponse a une étiquette, et il y a quatre participants au lieu de douze.
+
+## Quel diagramme pour quelle question ?
+
+`DIAGRAM-TYPES.md` part de ce qu&#39;on veut montrer et donne un type pour le dessiner. En bref :
+
+| Vous voulez montrer | Demandez | Attention à |
+| --- | --- | --- |
+| Qui parle à qui, et quand | Une séquence | Trop de participants côte à côte |
+| L&#39;état dans lequel se trouve une chose | Une machine à états | Une flèche vers « erreur » depuis chaque état |
+| Des décisions | Un organigramme | Une branche sans étiquette |
+| Qui fait quelle étape | Une activité avec couloirs, ou BPMN | |
+| Des dates et des jalons | Un Gantt | Des espaces égaux entre des dates inégales |
+| Les liens entre des données | Un diagramme d&#39;entités ou de classes | |
+| Les parties d&#39;un système | C4, D2 ou des composants | |
+| Une hiérarchie | Une carte mentale ou un découpage du travail | Un arbre trop large pour être lu |
+| Des ensembles qui se recoupent | Un tableau, si le dessin devient difficile à lire | Kroki n&#39;a pas de type « Venn » |
+
+La dernière ligne est le genre de conseil utile. La compétence dit quand un diagramme est le mauvais outil.
+
 ## Un diagramme qui tient dans un lien {#link}
 
 Quand uml-mcp n&#39;est pas branché, le skill se rabat sur un petit script. [Kroki](https://kroki.io/) est un service web qui dessine des diagrammes écrits en texte, et ses liens portent toute la source, compressée. En construire un ne demande aucun appel au serveur.
@@ -10643,6 +10754,18 @@ Ci-dessous, un premier essai est déjà joué, coloré selon les mêmes règles.
 ## La liste de mots français
 
 La page apporte son propre dictionnaire, un fichier de 4 629 entrées de cinq lettres sans accents. Sans les accents, des mots comme « abîme » et « abîmé » se confondent : le fichier compte donc 3 668 graphies différentes. Pour le joueur, cela change deux choses : on ne tape jamais d&#39;accent, et un mot absent du fichier est refusé sans coûter d&#39;essai.
+
+### Ce que la liste dit du premier essai
+
+J&#39;ai compté les lettres de ces graphies. Les cinq qui apparaissent dans le plus de mots sont :
+
+| Lettre | E | A | R | I | S |
+| --- | --- | --- | --- | --- | --- |
+| Part des mots | 67 % | 42 % | 37 % | 36 % | 35 % |
+
+Quelques entrées utilisent exactement ces cinq lettres, comme RAIES et SERAI. L&#39;une ou l&#39;autre fait une bonne ouverture, parce que chaque lettre a de bonnes chances de se trouver quelque part dans la réponse.
+
+La liste montre aussi à quelle fréquence le bogue des lettres doubles peut frapper. Plus du tiers des graphies, 38 %, répètent une lettre. Quand un essai le fait, environ 19 % des réponses possibles donnent au moins un jaune de trop. Ce chiffre vient de la comparaison de chacun de ces essais avec une réponse sur sept, selon les deux règles.
 
 ## Le lancer
 

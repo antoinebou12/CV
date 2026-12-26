@@ -8,8 +8,8 @@ topic: ai-data
 post_kind: article
 project_docs: ainewstracker
 tags: ["Python", "AI", "Finance"]
-images: ["images/ainewstracker.svg"]
-image_alt: "AINewsTracker logo"
+images: ["images/cover.png"]
+image_alt: "Drawing of a news article scored on three bars, where the arrows for good and bad news have changed places"
 ---
 
 Financial news arrives faster than anyone can read it, and most of it does not matter. In May 2023 I started AINewsTracker at AlgoÉTS, the ÉTS trading club, to have a program do the first pass: fetch each article, say which company it is about, and guess whether the news is good or bad. The pipeline worked. One of its answers was upside down, and it stayed that way for three years.
