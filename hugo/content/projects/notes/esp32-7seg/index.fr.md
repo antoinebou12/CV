@@ -126,6 +126,31 @@ setupWebServer();
 13-14 | Ensuite seulement démarrent l'afficheur et le serveur web.
 {{< /walk >}}
 
+## La piloter depuis un script
+
+La page web et l'application Android n'ont aucun accès spécial. Elles appellent de simples adresses sur la carte, et vous pouvez faire pareil :
+
+| Adresse | Ce qu'elle fait |
+| --- | --- |
+| `GET /` | La page de commande, ou la page de réglage du Wi-Fi au premier démarrage |
+| `POST /timer-action` | Démarre, arrête ou met en pause. Demande `action`, `mode`, `minutes` et `seconds` |
+| `POST /update-display` | Affiche une durée sans compter |
+| `GET /current-time` | Où en est la minuterie |
+| `GET /device-info` | Force du signal, adresse, mémoire libre et modèle de puce |
+| `GET /scan` | Les réseaux Wi-Fi à proximité |
+| `POST /connect` | Rejoint un réseau, avec `ssid` et `password` |
+| `POST /reset-wifi` | Oublie le réseau enregistré, sans demander de confirmation |
+| `GET /docs` | La page d'aide de la carte |
+
+Ceci lancerait un décompte de cinq minutes depuis un ordinateur. La commande est écrite d'après le code et je ne l'ai pas exécutée :
+
+```bash
+curl -X POST http://esptimer.local/timer-action \
+  -d action=start -d mode=countdown -d minutes=5 -d seconds=0
+```
+
+Envoyez toujours les quatre champs, même pour arrêter. S'il en manque un, le code prépare le message « Missing parameters » et sort avant de l'envoyer : votre commande attend une réponse qui n'arrive jamais. Et tout mode autre que `stopwatch` compte comme un décompte, y compris une faute de frappe.
+
 ## La construire
 
 Il faut une carte ESP32 (le README utilise une FireBeetle), un afficheur à 7 segments Adafruit avec module I2C, des fils et PlatformIO.

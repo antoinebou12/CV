@@ -10,7 +10,8 @@ tags:
   - Réseau maillé
   - Réseau
   - Claude Code
-show_hero: false
+images: ["images/cover.png"]
+image_alt: "Dessin d'un appartement vu d'en haut : le signal est fort autour de deux boîtiers Wi-Fi et faiblit derrière chaque mur"
 ---
 
 Mon Wi-Fi coupait sans arrêt, sur tous les appareils en même temps, et j’étais certain que le réseau était surchargé. J’ai passé une journée à le mesurer avec Claude Code. Mes téléversements sont maintenant presque trois fois plus rapides, et je sais que les pannes viennent des boîtiers Wi-Fi et non de la ligne internet. Je n’ai pas encore réussi à les arrêter.
@@ -86,6 +87,40 @@ Sur un Mac, maintenez la touche Option, cliquez sur l’icône Wi-Fi et ouvrez [
 Une **carte du réseau** montre ce qui est connecté. L’application ou la page web du routeur en a souvent une, et [Nmap](https://nmap.org/) peut dresser la liste à partir d’un ordinateur. Elle sert à repérer un appareil que vous ne reconnaissez pas. N’analysez que votre propre réseau.
 
 Une **carte de chaleur** montre où le signal est bon. On charge un plan du logement dans une application comme [NetSpot](https://www.netspotapp.com/), on se promène, et on clique là où on se trouve. C’est la façon la plus claire de choisir l’emplacement du deuxième boîtier. Vérifiez quelle édition l’inclut avant de payer. Pour un petit logement, une feuille avec le signal noté dans chaque pièce fait l’affaire.
+
+### Mon logement, examiné avec NetLens
+
+[NetLens](https://play.google.com/store/apps/details?id=com.netlens) est une application Android qui se passe de plan. On tient le téléphone devant soi et on marche. La caméra suit le déplacement, donc chaque mesure tombe au bon endroit et la carte se remplit en chemin. Il faut un téléphone compatible avec ARCore, le service de réalité augmentée de Google.
+
+J’ai balayé deux endroits chez moi en août. L’application a pris 75 mesures et entendu 119 noms de réseaux différents. Voici ce qu’elles disent :
+
+| Ce que j’ai vérifié | Ce que montrent les balayages | Verdict |
+| --- | --- | --- |
+| Le téléphone entend-il toujours mon réseau ? | Oui, dans 75 mesures sur 75 | Bon |
+| Le 2,4 GHz est-il encombré ? | Deux autres réseaux atteignent −49 dBm, un niveau que NetLens juge excellent | Point faible |
+| Les voisins utilisent-ils les bons canaux ? | Deux des six mesures en 2,4 GHz sont sur les canaux 3 et 9, qui débordent sur les canaux habituels 1, 6 et 11 | Point faible |
+| Le 5 GHz est-il plus calme ? | Les quatre mesures disponibles sont entre −79 et −90 dBm, un signal faible ou mort selon NetLens | Bon |
+| Quelle est la force de mon propre signal ? | Absente de l’export gratuit. Mon PC la donne : −58 dBm sur le canal 36 | Suffisant pour un appel vidéo |
+
+Un voisin puissant est une mauvaise nouvelle et un voisin faible en est une bonne, parce que tout le monde partage le même air. Le plan est donc simple :
+
+1. Mettre le PC, la télé et la console sur le 5 GHz.
+2. Laisser le 2,4 GHz aux petits appareils, sur le canal 1, 6 ou 11, avec une largeur de 20 MHz.
+3. Parcourir chaque pièce avec l’application avant de déplacer un boîtier.
+
+Prenez votre temps pendant le balayage. Chacune de mes mesures a entendu entre 22 et 40 réseaux, et il en apparaissait encore de nouveaux après deux minutes :
+
+{{< try "scanlong" >}}
+
+Ces balayages ont une limite. La version gratuite de NetLens ne donne le signal que pour les dix premières lignes d’un export, et la version payante débloque le reste. C’est pourquoi les lignes sur le signal et les canaux reposent sur dix mesures. Un export contient aussi le nom des réseaux voisins : retirez-les avant de le partager ou de le confier à un assistant.
+
+### Lire le nombre, pas la couleur
+
+NetLens est livré avec la carte d’un étage d’environ 118 m², faite de 2 880 mesures. Elle est idéale pour s’exercer, parce que ses couleurs se lisent facilement de travers :
+
+{{< try "heatscale" >}}
+
+Les couleurs ont été étirées pour cette maison, donc tout ce qui est sous −51 dBm devient rouge. Son point le plus faible est à −60, ce qui reste mieux que les −67 nécessaires à un appel vidéo. Avant d’acheter un deuxième boîtier à cause d’un coin rouge, touchez-le et lisez le nombre.
 
 ## Quel boîtier s’est tu ?
 

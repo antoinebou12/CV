@@ -1,0 +1,12 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="scanlong" hidden>
+  <p class="demo-ask">{{ if $fr }}Combien de temps faut-il écouter ?{{ else }}How long do you need to listen?{{ end }}</p>
+  <div class="demo-plot" data-chart></div>
+  <ul class="demo-key"><li class="a">{{ if $fr }}Réseaux différents trouvés{{ else }}Different networks found{{ end }}</li><li class="b">{{ if $fr }}Entendus à ce moment{{ else }}Heard at that moment{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Balayage{{ else }}Scan{{ end }}<select data-in="scan"><option value="one" selected>{{ if $fr }}Premier endroit{{ else }}First spot{{ end }}</option><option value="two">{{ if $fr }}Deuxième endroit{{ else }}Second spot{{ end }}</option></select></label>
+    <label>{{ if $fr }}Temps d’écoute :{{ else }}Listening time:{{ end }} <span class="val" data-lookout></span><input type="range" data-in="look" min="1" max="45" value="1"></label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Deux balayages faits chez moi avec NetLens en août 2026. Seuls les nombres sont publiés, sans aucun nom de réseau.{{ else }}Two scans made at home with NetLens in August 2026. Only the counts are published, without any network name.{{ end }}</p>
+</div>

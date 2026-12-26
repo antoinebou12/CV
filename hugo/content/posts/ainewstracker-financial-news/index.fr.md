@@ -8,8 +8,8 @@ topic: ai-data
 post_kind: article
 project_docs: ainewstracker
 tags: ["Python", "IA", "Finance"]
-images: ["images/ainewstracker.svg"]
-image_alt: "Logo d'AINewsTracker"
+images: ["images/cover.png"]
+image_alt: "Dessin d'un article de presse noté sur trois barres, où les flèches des bonnes et des mauvaises nouvelles ont changé de place"
 ---
 
 L'actualité financière arrive plus vite qu'on ne peut la lire, et la plus grande partie n'a pas d'importance. En mai 2023, j'ai commencé AINewsTracker à AlgoÉTS, le club de trading de l'ÉTS, pour confier le premier tri à un programme : récupérer chaque article, dire de quelle entreprise il parle et deviner si la nouvelle est bonne ou mauvaise. La chaîne fonctionnait. Une de ses réponses était à l'envers, et elle l'est restée pendant trois ans.

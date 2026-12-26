@@ -25,6 +25,51 @@ pictures:
   legostracker: images/schema.webp
   similityvectorembedding: images/tsne-qdrant.png
   maestro: images/app.webp
+  flashgames: images/titles.webp
+  githubsimplefiledownloader: images/both-sites.webp
+  kroki-playground: images/editor.webp
+  linkshare: images/link-page.webp
+  llm2svg: images/one-sentence.webp
+  markokchainmontecarlo: images/version-3-replay.webp
+  rawanalyser: images/bayer-to-colour.webp
+  wearblender: images/edge-mask.webp
+  wearsurfacesdatasets: images/cardboard-scans.webp
+  workshop1: images/oldest-first.webp
+  # Drawings of the page's own demo, one per language (scripts/build/project_cards.mjs)
+  ainewstracker: images/projects/cards/ainewstracker.{lang}.webp
+  architecture: images/projects/cards/architecture.{lang}.webp
+  artemis-n3ds: images/projects/cards/artemis-n3ds.{lang}.webp
+  audiotranscript: images/projects/cards/audiotranscript.{lang}.webp
+  authlaravel: images/projects/cards/authlaravel.{lang}.webp
+  batchbacktesting: images/projects/cards/batchbacktesting.{lang}.webp
+  bloc: images/projects/cards/bloc.{lang}.webp
+  chitui: images/projects/cards/chitui.{lang}.webp
+  comfyui-uml: images/projects/cards/comfyui-uml.{lang}.webp
+  cv: images/projects/cards/cv.{lang}.webp
+  d2copenaiplugin: images/projects/cards/d2copenaiplugin.{lang}.webp
+  dashercontrol: images/projects/cards/dashercontrol.{lang}.webp
+  donneesqc-mcp: images/projects/cards/donneesqc-mcp.{lang}.webp
+  dotfiles: images/projects/cards/dotfiles.{lang}.webp
+  esp32-7seg: images/projects/cards/esp32-7seg.{lang}.webp
+  greenscreenvideotoalphapngs: images/projects/cards/greenscreenvideotoalphapngs.{lang}.webp
+  hass-renpho: images/projects/cards/hass-renpho.{lang}.webp
+  hdr-10bpp-display-test: images/projects/cards/hdr-10bpp-display-test.{lang}.webp
+  jsonresume-theme-kendall: images/projects/cards/jsonresume-theme-kendall.{lang}.webp
+  kelly-rm: images/projects/cards/kelly-rm.{lang}.webp
+  mediaboxdockercompose: images/projects/cards/mediaboxdockercompose.{lang}.webp
+  novatorem: images/projects/cards/novatorem.{lang}.webp
+  pan-tilt-controller: images/projects/cards/pan-tilt-controller.{lang}.webp
+  polyfemblenderplugin: images/projects/cards/polyfemblenderplugin.{lang}.webp
+  salary: images/projects/cards/salary.{lang}.webp
+  sm64coopdx-switch-n3ds: images/projects/cards/sm64coopdx-switch-n3ds.{lang}.webp
+  sport-arbitrage: images/projects/cards/sport-arbitrage.{lang}.webp
+  springbootfilesuploader: images/projects/cards/springbootfilesuploader.{lang}.webp
+  switch-wifi: images/projects/cards/switch-wifi.{lang}.webp
+  tch099: images/projects/cards/tch099.{lang}.webp
+  tradingviewbuilder: images/projects/cards/tradingviewbuilder.{lang}.webp
+  uml-skill: images/projects/cards/uml-skill.{lang}.webp
+  weartrailsexperiments: images/projects/cards/weartrailsexperiments.{lang}.webp
+  wordsenigma: images/projects/cards/wordsenigma.{lang}.webp
 
 # Demos inside project pages. `anchor` is the heading above the demo, per language.
 playable:
@@ -32,98 +77,6 @@ playable:
   - { slug: truemapdata, img: images/projects/play-truemapdata.webp, anchor: [turn-a-real-surface-in-your-browser, tournez-une-vraie-surface-dans-votre-navigateur], title: ["Turn a measured coin", "Tournez une pièce mesurée"], text: ["Real scanned surfaces to turn and cut open, with their roughness.", "De vraies surfaces numérisées à tourner et à couper, avec leur rugosité."] }
   - { slug: retroarch-web-games, img: images/projects/play-retroarch.webp, anchor: [play-it-here, jouez-ici], title: ["A Game Boy puzzle in RetroArch", "Un casse-tête Game Boy dans RetroArch"], text: ["The real emulator, running a free game. Works with a keyboard or by touch.", "Le vrai émulateur, avec un jeu libre. Au clavier ou au doigt."] }
 # Small demos, placed in a page with the `try` shortcode. The projects page finds them by itself and needs a name for each.
-tries:
-  - [deploy, "Deploy a website, or break it safely", "Déployez un site, ou cassez-le sans risque"]
-  - [sand, "Pour sand, water and lava", "Versez du sable, de l’eau et de la lave"]
-  - [wordgame, "Guess the word of the day", "Devinez le mot du jour"]
-  - [friction, "Push a block that slides more easily one way", "Poussez un bloc qui glisse mieux dans un sens"]
-  - [wear, "Drag a block and watch the floor wear down", "Traînez un bloc et regardez le sol s’user"]
-  - [greenscreen, "Cut out a green background", "Découpez un fond vert"]
-  - [trailer, "Find the liveliest moment of a film trailer", "Trouvez le moment le plus vivant d’une bande-annonce"]
-  - [silence, "Cut a recording at its silences", "Découpez un enregistrement à ses silences"]
-  - [banding, "See the steps hidden in a smooth gradient", "Voyez les marches cachées dans un dégradé"]
-  - [cosine, "Find a film close to the one you like", "Trouvez un film proche de celui que vous aimez"]
-  - [kroki, "Turn a few words into a diagram link", "Transformez quelques mots en lien de diagramme"]
-  - [svgtext, "Check whether text is a safe drawing", "Vérifiez si un texte est un dessin sans danger"]
-  - [logevent, "Follow one error from the code to Sentry", "Suivez une erreur du code jusqu’à Sentry"]
-  - [sevenseg, "Light up a clock digit, bit by bit", "Allumez un chiffre d’horloge, bit par bit"]
-  - [pacing, "See why a video stream stutters", "Voyez pourquoi une vidéo en direct saccade"]
-  - [freetime, "Find an hour when two people are free", "Trouvez une heure où deux personnes sont libres"]
-  - [kelly, "Choose how much to bet on a loaded coin", "Choisissez combien miser sur une pièce truquée"]
-  - [markov, "Let a share wander for a year", "Laissez une action errer pendant un an"]
-  - [simulateur, "Compare ways to imitate a share price", "Comparez des façons d’imiter le cours d’une action"]
-  - [crossing, "Test a trading rule, then test it again", "Testez une règle de bourse, puis retestez-la"]
-  - [arbitrage, "Look for a gap between two betting sites", "Cherchez un écart entre deux sites de paris"]
-  - [sentiment, "Turn a headline into three percentages", "Transformez un titre en trois pourcentages"]
-  - [sqlguard, "Try to get a dangerous query past the guard", "Essayez de déjouer le gardien des requêtes"]
-  - [stockorder, "Build a stock order line by line", "Construisez un ordre de bourse, ligne par ligne"]
-  - [signals, "Watch two trading rules disagree", "Regardez deux règles de bourse se contredire"]
-  - [neighbours, "Rate a few films and meet your twin", "Notez quelques films et trouvez votre jumeau"]
-  - [polling, "See how late a measurement arrives", "Voyez avec quel retard une mesure arrive"]
-  - [printqueue, "Send three prints to one printer", "Envoyez trois impressions à une seule imprimante"]
-  - [pantilt, "Steer a camera’s motorized neck", "Pilotez le cou motorisé d’une caméra"]
-  - [polyfem, "Fill in a panel and read the file it writes", "Remplissez un panneau et lisez le fichier produit"]
-  - [terrain, "Shape a landscape from numbers", "Façonnez un paysage à partir de nombres"]
-  - [hardlink, "Copy a film without using more disk", "Copiez un film sans prendre plus de place"]
-  - [heredoc, "Lose a colour to a missing pair of quotes", "Perdez une couleur pour deux guillemets"]
-  - [latency, "Read eight speed samples three ways", "Lisez huit mesures de trois façons"]
-  - [twoscreens, "Fit a wide picture on a small screen", "Placez une image large sur un petit écran"]
-  - [memory, "Give a game more room to stand", "Donnez plus de place à un jeu"]
-  - [ratelimit, "Guess a password until the door closes", "Devinez un mot de passe jusqu’à la porte fermée"]
-  - [roles, "Ask for a better role when you sign up", "Demandez un meilleur rôle à l'inscription"]
-  - [prefix, "Open folders that do not exist", "Ouvrez des dossiers qui n’existent pas"]
-  - [template, "Fill a résumé template with your words", "Remplissez un modèle de CV avec vos mots"]
-  - [readonly, "Copy a save without being able to change it", "Copiez une sauvegarde sans pouvoir la changer"]
-  - [token, "Send a token and see what really changes", "Envoyez un jeton et voyez ce qui change vraiment"]
-  - [cloudbill, "Leave a server on and watch the bill", "Laissez un serveur allumé et surveillez la facture"]
-  - [scanalign, "Line up two scans to find a scratch", "Alignez deux numérisations pour trouver une rayure"]
-  - [trend, "Draw a trend through a few prices", "Tracez une tendance à travers quelques prix"]
-  - [proxy, "Send visitors to the right service", "Envoyez les visiteurs au bon service"]
-  - [gpushare, "Share one graphics card between jobs", "Partagez une carte graphique entre plusieurs tâches"]
-  - [whichpython, "Find the package Blender cannot see", "Trouvez le paquet que Blender ne voit pas"]
-  - [homelab, "Fill a home server until something gives", "Remplissez un serveur maison jusqu’à ce qu’il cède"]
-  - [reach, "Knock on a home server from four places", "Frappez à un serveur maison depuis quatre endroits"]
-  - [skeleton, "Move a skeleton made of points", "Bougez un squelette fait de points"]
-  - [layers, "Slice a figurine before printing it", "Tranchez une figurine avant de l’imprimer"]
-  - [cutplan, "Fit every part of a rack on one board", "Placez toutes les pièces d’un support sur un panneau"]
-  - [luck, "See how far luck alone can go in a competition", "Voyez jusqu’où la chance seule peut mener"]
-  - [copies, "Run thirty copies of a trading bot at once", "Lancez trente copies d’un robot à la fois"]
-  - [split, "Give a forecast an easy exam or a fair one", "Donnez à une prévision un examen facile ou juste"]
-  - [dangling, "Find the mistakes a diagram check misses", "Trouvez les erreurs qu’un contrôle de diagramme rate"]
-  - [grain, "Clean a grainy picture, one light path at a time", "Nettoyez une image pleine de grain, un rayon à la fois"]
-  - [freeze, "Freeze a video stream with two sensible rules", "Figez une vidéo avec deux règles sensées"]
-  - [hill, "Walk a loop on a hill that cannot exist", "Faites le tour d’une colline impossible"]
-  - [clip, "Burn out a photo without a warning", "Brûlez une photo sans aucune alerte"]
-  - [fences, "Find the diagram inside a chatty answer", "Trouvez le diagramme dans une réponse bavarde"]
-  - [exits, "See which price level is touched first", "Voyez quel niveau de prix est touché en premier"]
-  - [payline, "Read three salaries from one line of text", "Lisez trois salaires dans une ligne de texte"]
-  - [slowline, "Watch an average catch up with a price", "Regardez une moyenne rattraper un prix"]
-  - [threeway, "Merge two people’s changes to one sentence", "Fusionnez les changements de deux personnes"]
-  - [pathwords, "Group changed files by their names", "Regroupez des fichiers d’après leurs noms"]
-  - [ownlinks, "Try to delete someone else’s comment", "Essayez d’effacer le commentaire de quelqu’un"]
-  - [edgewear, "Wear down an edge with one number", "Usez une arête avec un seul nombre"]
-  - [late, "Make two answers arrive in the wrong order", "Faites arriver deux réponses dans le mauvais ordre"]
-  - [nextbox, "Move a line until the right box gets it", "Déplacez une ligne jusqu’à la bonne boîte"]
-  - [execroot, "See how a script cuts a command into pieces", "Voyez comment un script découpe une commande"]
-  - [routes, "Follow an address through a small router", "Suivez une adresse dans un petit routeur"]
-  - [gridtile, "Shrink a dashboard tile to a phone", "Rétrécissez une tuile jusqu’au téléphone"]
-  - [filesign, "Try to fool a server by renaming a file", "Essayez de tromper un serveur en renommant un fichier"]
-  - [toolcall, "Send a diagram request the way ChatGPT does", "Envoyez une demande de diagramme comme ChatGPT"]
-  - [rawlink, "Guess file or folder from a link", "Devinez fichier ou dossier d’après un lien"]
-  - [oneline, "Turn one résumé line into three formats", "Changez une ligne de CV en trois formats"]
-  - [barbeat, "Tune the bars of a music card to a song", "Réglez les barres d’une carte musicale"]
-  - [strokes, "Check a wear machine that never looks", "Vérifiez une machine d’usure qui ne regarde jamais"]
-  - [courses, "Explore seven years of courses by subject", "Explorez sept ans de cours par sujet"]
-  - [raking, "Move a lamp until the scratches show", "Déplacez une lampe jusqu’à voir les rayures"]
-  - [kiosk, "Work out what $300 of olives means", "Voyez ce que représentent 300 $ d’olives"]
-  - [nightchat, "Write to a store in the middle of the night", "Écrivez à un magasin en pleine nuit"]
-  - [jsonprog, "Move a whole conference by ten minutes", "Décalez un colloque de dix minutes"]
-  - [tenant, "Interview a tenant with three questions", "Interrogez un locataire en trois questions"]
-  - [medianmean, "Watch one wrong salary pull the average", "Voyez un seul salaire faux tirer la moyenne"]
-  - [devtimer, "Let a TV’s six-week timer run out", "Laissez finir la minuterie d’une télé"]
-  - [feeds, "Read one price in three formats", "Lisez un même prix dans trois formats"]
-  - [doorfit, "Check a sofa against a blurry door", "Comparez un divan à une porte imprécise"]
-  - [ticks, "Hide a tab and make a countdown late", "Cachez un onglet et retardez un compte à rebours"]
 groups:
   - id: tools
     label: ["Developer tools", "Outils de développement"]

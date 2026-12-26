@@ -1,0 +1,12 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="heatscale" hidden>
+  <p class="demo-ask">{{ if $fr }}Cette maison a-t-elle besoin d’un deuxième boîtier ?{{ else }}Does this house need a second box?{{ end }}</p>
+  <canvas class="demo-canvas" data-canvas role="img" aria-label="{{ if $fr }}Carte du signal Wi-Fi d’un étage, vue de dessus{{ else }}Wi-Fi signal map of one floor, seen from above{{ end }}"></canvas>
+  <p class="heat-key"><span data-lo></span><i></i><span data-hi></span></p>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Couleurs{{ else }}Colours{{ end }}<select data-in="scale"><option value="own" selected>{{ if $fr }}Étirées pour cette maison{{ else }}Stretched to this house{{ end }}</option><option value="fixed">{{ if $fr }}Les mêmes pour toute maison{{ else }}The same for every house{{ end }}</option></select></label>
+    <label>{{ if $fr }}Signal voulu :{{ else }}Signal you want:{{ end }} <span class="val" data-needout></span><input type="range" data-in="need" min="-80" max="-40" value="-67"></label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Les nombres viennent de la carte d’exemple livrée avec NetLens, réduite à un point tous les 20 cm. Touchez la carte pour lire un point. Le gris marque les endroits sous le signal voulu.{{ else }}The numbers come from the example map that ships with NetLens, reduced to one point every 20 cm. Tap the map to read a point. Grey marks the places below the signal you want.{{ end }}</p>
+</div>

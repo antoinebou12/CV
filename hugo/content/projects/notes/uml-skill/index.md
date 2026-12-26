@@ -57,6 +57,52 @@ uml-mcp --> Agent: Link, or an error to fix
 Agent --> You: Link and the source
 {{< /sequence >}}
 
+## What the agent writes
+
+For the login request above, the source could look like this. It is an example written for this page:
+
+```plantuml
+@startuml
+title Signing in
+actor Person
+participant "Login page" as Page
+participant API
+database Accounts
+
+Person -> Page: Email and password
+Page -> API: POST /login
+API -> Accounts: Find the person
+Accounts --> API: Password hash
+alt The password matches
+  API --> Page: Session token
+  Page --> Person: Home page
+else It does not
+  API --> Page: 401
+  Page --> Person: Try again
+end
+@enduml
+```
+
+It follows the skill's advice: every branch and every answer has a label, and there are four participants instead of twelve.
+
+## Which diagram for which question?
+
+`DIAGRAM-TYPES.md` starts from what you want to show and gives a type to draw it with. In short:
+
+| You want to show | Ask for | Watch out for |
+| --- | --- | --- |
+| Who talks to whom, and when | Sequence | Too many participants side by side |
+| What state something is in | State machine | An arrow to "error" from every state |
+| Decisions | Flowchart | A branch without a label |
+| Who does which step | Activity with lanes, or BPMN | |
+| Dates and milestones | Gantt | Equal spacing between unequal dates |
+| How data is linked | Entity diagram or class diagram | |
+| The parts of a system | C4, D2 or component | |
+| A hierarchy | Mind map or work breakdown | A tree too wide to read |
+| Sets that overlap | A table, if the drawing gets hard to read | Kroki has no Venn type |
+
+The last row is the useful kind of advice. The skill says when a diagram is the wrong tool.
+
 ## A diagram that fits in a link {#link}
 
 When uml-mcp is not connected, the skill falls back on a small script. [Kroki](https://kroki.io/) is a web service that draws text diagrams, and its links carry the whole source, compressed. Building one needs no server call at all.

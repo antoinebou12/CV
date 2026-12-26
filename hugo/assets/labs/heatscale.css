@@ -1,0 +1,5 @@
+[data-lab="heatscale"] .demo-canvas { margin-top: 1rem; cursor: crosshair; touch-action: manipulation; }
+[data-lab="heatscale"] .heat-key span { white-space: nowrap; }
+[data-lab="heatscale"] .heat-key { display: flex; align-items: center; gap: .6rem; margin: .5rem 0 0 !important; }
+[data-lab="heatscale"] .heat-key i { flex: 0 1 12rem; height: .7rem; border-radius: 2px; background: linear-gradient(90deg, #b3452f, #e8b84a, #2f8f83); }
+.demo[data-lab="heatscale"] .demo-say { min-height: 5em; margin-top: 1rem !important; }

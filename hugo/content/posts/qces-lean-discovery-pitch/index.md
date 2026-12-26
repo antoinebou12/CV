@@ -11,10 +11,8 @@ tags:
   - Entrepreneurship
   - Lean Startup
   - Pitch
-cover_none: true
-cover_label: "Spring 2024"
-cover_code: "QcES"
-cover_note: "interview first, pitch later"
+images: ["images/cover.png"]
+image_alt: "Drawing of four washing machines, three busy and one free, under a speech bubble with a question mark"
 ---
 
 Give an engineer an idea for a product and we start building it. In the spring of 2024, during my master's degree, I joined QcES, a Québec program that introduces researchers to entrepreneurship, and was asked a different question: who has this problem, and have you talked to them? I finished it in June 2024. This is what I kept from it.

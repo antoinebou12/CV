@@ -11,7 +11,8 @@ tags:
   - PowerShell
   - Open Source
   - Claude Code
-show_hero: false
+images: ["images/cover.png"]
+image_alt: "Dessin de quatre sauvegardes de deux fichiers chacune qui descendent d'un nuage, chacune cochée"
 ---
 
 Je voulais faire passer ma partie de GTA 6 de ma Xbox à VODKA, une façon non officielle d’y jouer sur PC, et pour ça, il me fallait ma sauvegarde. J’ai dirigé Claude Code vers deux projets à code ouvert, [Save Garage](https://github.com/NotHGM/save-garage) et [GTA 6 Save to Anything](https://github.com/Noamb15/gta6-save-to-anything), pour qu’il trouve où était ma sauvegarde et la télécharge. Je n’ai eu besoin ni d’une clé USB ni d’une console modifiée : les sauvegardes étaient déjà dans le nuage Xbox, et l’application Xbox de mon PC pouvait les atteindre.

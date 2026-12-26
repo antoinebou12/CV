@@ -95,6 +95,33 @@ Ce deuxième cas est le plus courant dans le dépôt. J'ai réécrit les mêmes 
 
 La plupart sont de bons dessins écrits d'une manière un peu différente. Une petite étape de nettoyage qui réécrit `style="stop-color:..."` en `stop-color="..."` en récupérerait huit.
 
+## Un rouge qui n'existe pas
+
+`text_parser.py` cherche des mots connus dans une description : couleurs, formes, matières et paysages. Le premier exemple est « a starlit night over snow-covered peaks », une nuit étoilée sur des sommets enneigés. Il ne nomme aucune couleur, mais le programme en trouve une : rouge.
+
+La cause tient en une ligne, `if color in description_lower`. Elle cherche des lettres, pas des mots, et « covered » finit par « red », rouge en anglais. J'ai lancé le programme sur les 30 descriptions du dépôt, et 7 d'entre elles reviennent avec quelque chose qu'elles ne mentionnent jamais :
+
+| La description dit | Le programme trouve aussi |
+| --- | --- |
+| a **star**lit night over snow-cove**red** peaks | une étoile et du rouge |
+| black and white checke**red** pants | du rouge |
+| crimson rec**tan**gles | du beige (*tan*) |
+| magenta trapezoids laye**red** on a sheet | du rouge |
+| a wine-colo**red** shape | du rouge |
+| ch**arc**oal cashmere overcoat | un arc |
+| scarlet squares in a disorde**red** array | du rouge |
+
+Chercher des mots entiers les élimine tous :
+
+```python
+import re
+
+def has_word(term, text):
+    return re.search(rf"\b{re.escape(term)}s?\b", text) is not None
+```
+
+Le `s?` garde les pluriels comme « prisms ». Une correspondance raisonnable se perd en chemin : « cloudy » ne compte plus comme « cloud ». Rien d'autre dans le dépôt n'utilise encore ce programme, donc l'erreur n'a aucun effet aujourd'hui. Elle compterait dès que ces mots guideraient un modèle.
+
 ## Charger un exemple
 
 {{< sequence title="Lire un élément d'entraînement" >}}

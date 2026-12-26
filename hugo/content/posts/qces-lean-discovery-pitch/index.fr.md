@@ -11,10 +11,8 @@ tags:
   - Entrepreneurship
   - Lean Startup
   - Pitch
-cover_none: true
-cover_label: "Printemps 2024"
-cover_code: "QcES"
-cover_note: "questionner d'abord, pitcher ensuite"
+images: ["images/cover.png"]
+image_alt: "Dessin de quatre laveuses, trois occupées et une libre, sous une bulle avec un point d'interrogation"
 ---
 
 Donnez une idée de produit à un ingénieur et il commence à la construire. Au printemps 2024, pendant ma maîtrise, j'ai suivi QcES, un programme québécois qui initie les chercheurs à l'entrepreneuriat, et on m'y a posé une autre question : qui a ce problème, et leur as-tu parlé ? J'ai terminé en juin 2024. Voici ce que j'en ai gardé.
