@@ -6,3 +6,8 @@
 .demo[data-lab="courses"] .course-list li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 .75rem; margin: 0; padding: .3rem 0; border-top: 1px solid var(--surface-border); }
 [data-lab="courses"] .course-list span { color: var(--text-muted); }
 [data-lab="courses"] .course-list span::first-letter { text-transform: uppercase; }
+[data-lab="courses"] .course-list small { grid-column: 2; font-size: .95em; color: var(--text-muted); }
+@media (max-width: 40rem) {
+  .demo[data-lab="courses"] .course-list li { grid-template-columns: 1fr; }
+  [data-lab="courses"] .course-list small { grid-column: 1; }
+}

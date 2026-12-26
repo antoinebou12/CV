@@ -1,7 +1,7 @@
 {{- $fr := eq .Lang "fr" -}}{{- $n := cond $fr 1 0 -}}{{- $data := hugo.Data.ets_courses -}}
 {{- $list := slice -}}
 {{- range $data.courses -}}
-  {{- $list = $list | append (dict "term" (float .term) "code" .code "subject" (index . "in") "name" (index .name $n) "taught" (float (.taught | default 0))) -}}
+  {{- $list = $list | append (dict "term" (float .term) "code" .code "subject" (index . "in") "name" (index .name $n) "learn" (index .learn $n) "taught" (float (.taught | default 0))) -}}
 {{- end -}}
 <div class="demo mini" data-lab="courses" data-courses="{{ $list | jsonify }}" hidden>
   <p class="demo-ask">{{ if $fr }}J’étudiais quoi, et quand ?{{ else }}What was I studying, and when?{{ end }}</p>

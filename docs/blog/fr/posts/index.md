@@ -9,7 +9,7 @@
 Chaque entrée renvoie à la page HTML et à sa vue Markdown (`index.md` ajouté à l’URL).
 
 - [Sept ans de cours à l'ÉTS, dont deux que je suis revenu enseigner](https://antoineboucher.info/CV/blog/fr/posts/ets-courses-timeline/) — [Markdown](https://antoineboucher.info/CV/blog/fr/posts/ets-courses-timeline/index.md) · 2026-12-26
-  Les 49 cours, trois stages et un mémoire de mes années à l'ÉTS, session par session de 2017 à 2026, avec une carte pour les explorer par sujet.
+  Ce que j'ai appris dans les 49 cours, trois stages et un mémoire de mes années à l'ÉTS, session par session de 2017 à 2026, avec une carte par sujet.
 - [Auditer son réseau Wi-Fi avec Claude avant d’acheter un routeur](https://antoineboucher.info/CV/blog/fr/posts/home-wifi-audit-with-claude/) — [Markdown](https://antoineboucher.info/CV/blog/fr/posts/home-wifi-audit-with-claude/index.md) · 2026-12-24
   Modem, routeur, réseau maillé : à quoi ils servent, comment tester son Wi-Fi, une consigne à copier pour l’auditer avec Claude, et quoi acheter.
 - [Comment j’ai copié mes sauvegardes de GTA 6 de la Xbox à mon PC](https://antoineboucher.info/CV/blog/fr/posts/xbox-gta-6-saves-to-pc/) — [Markdown](https://antoineboucher.info/CV/blog/fr/posts/xbox-gta-6-saves-to-pc/index.md) · 2026-12-24

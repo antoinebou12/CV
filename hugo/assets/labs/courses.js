@@ -29,6 +29,8 @@ mini('courses', k => {
       const li = document.createElement('li'), when = document.createElement('span');
       when.textContent = term(c.term);
       li.append(when, ` ${c.name} (${c.code})${c.taught ? L(`, taught in ${term(c.taught)}`, `, enseigné à l’${term(c.taught)}`) : ''}`);
+      const learn = document.createElement('small');
+      learn.textContent = c.learn; li.append(learn);
       return li;
     }));
     const from = term(mine[0].term), to = term(mine[mine.length - 1].term);

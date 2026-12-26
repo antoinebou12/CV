@@ -43,11 +43,11 @@ for (const lang of LANGS)
     await page.goto(blog(lang, 'posts/ets-courses-timeline/'));
     const demo = page.locator('[data-lab="courses"]'), dots = demo.locator('circle.fa, circle.dim');
     await demo.scrollIntoViewIfNeeded();
-    const listed = (await page.locator('table').allInnerTexts()).join('\n').match(/\([A-Z]{3}\s\d{3}\)/g) || [];
+    const listed = (await page.locator('h3 + ul').allInnerTexts()).join('\n').match(/\([A-Z]{3}\s\d{3}\)/g) || [];
     await expect(dots).toHaveCount(new Set(listed).size);
     let rows = 0;
     for (const button of await demo.locator('[data-subject]:not([data-subject="taught"])').all()) { await button.click(); rows += await demo.locator('li').count(); }
     expect(rows).toBe(await dots.count());
     const courses = await demo.evaluate(d => JSON.parse((d as HTMLElement).dataset.courses!));
-    for (const course of courses) expect(Object.keys(course).sort()).toEqual(['code', 'name', 'subject', 'taught', 'term']);
+    for (const course of courses) expect(Object.keys(course).sort()).toEqual(['code', 'learn', 'name', 'subject', 'taught', 'term']);
   });

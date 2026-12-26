@@ -9,7 +9,7 @@
 Each entry links the HTML page and its Markdown view (append `index.md` to the URL).
 
 - [Seven years of courses at ÉTS, and two I came back to teach](https://antoineboucher.info/CV/blog/posts/ets-courses-timeline/) — [Markdown](https://antoineboucher.info/CV/blog/posts/ets-courses-timeline/index.md) · 2026-12-26
-  The 49 courses, three co-ops and one thesis of my years at ÉTS, term by term from 2017 to 2026, with a map to explore them by subject.
+  What I learned in the 49 courses, three co-ops and one thesis of my years at ÉTS, term by term from 2017 to 2026, with a map by subject.
 - [Audit your home Wi-Fi with Claude before you buy a new router](https://antoineboucher.info/CV/blog/posts/home-wifi-audit-with-claude/) — [Markdown](https://antoineboucher.info/CV/blog/posts/home-wifi-audit-with-claude/index.md) · 2026-12-24
   What a modem, router and mesh do, how to test speed, delay and noise, a prompt to audit your Wi-Fi with Claude, and what to buy if you must.
 - [How I copied my GTA 6 saves from Xbox to my PC](https://antoineboucher.info/CV/blog/posts/xbox-gta-6-saves-to-pc/) — [Markdown](https://antoineboucher.info/CV/blog/posts/xbox-gta-6-saves-to-pc/index.md) · 2026-12-24
