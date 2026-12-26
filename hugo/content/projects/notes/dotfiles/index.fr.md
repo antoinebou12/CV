@@ -1,7 +1,7 @@
 ---
 title: "dotfiles : préparer une nouvelle machine Linux"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-26
 description: "Des scripts shell qui installent Vim, Zsh, tmux et des outils de développement sur une machine neuve, pour ne plus le faire à la main."
 translationKey: repository-note-dotfiles
 repository_note: ".dotfiles"
@@ -90,7 +90,18 @@ La fonction `exec_root` qu'elle appelle n'ajoute `sudo` que si vous n'êtes pas 
 
 ## Des pièges à connaître
 
-Ils sont réels et faciles à comprendre. Le troisième de la liste est le plus difficile à voir, alors le voici au ralenti. Un document en ligne est le bloc de texte entre `<< EOF` et `EOF` qu'un script écrit dans un fichier. L'installateur écrit ainsi les couleurs de l'invite de commande :
+Ils sont réels et faciles à comprendre :
+
+- **Sourcer n'est pas exécuter.** Le README dit de `source` les scripts. Sourcer `install.sh` sans option affiche l'aide et ferme votre shell. Sourcer `uninstall.sh` lance toutes les suppressions d'un coup.
+- **Le désinstallateur est radical.** Exécuter `uninstall.sh` retire Java, Go, Rust, les outils infonuagiques et Node, en plus des réglages de l'éditeur. Seuls les fichiers de Vim et de tmux sont sauvegardés. Il appelle aussi `uninstall_oh_my_zsh`, que le fichier ne définit nulle part : Oh My Zsh reste donc en place.
+- **Des documents en ligne sans guillemets.** Le thème zsh et `.tmux.conf` sont écrits avec `<< EOF` : le shell remplace les `$variables` pendant l'écriture. `<< 'EOF'` les garderait en texte.
+- **Les réglages tmux supposent leur cadre.** La plupart des lignes suivent le format d'Oh my tmux!, que le script n'installe pas.
+- **`update.sh` ne fait que définir des fonctions** : l'exécuter ne fait rien ; il faut le sourcer et en appeler une.
+- **Des versions figées en 2021**, comme Go 1.16.5 et .NET 3.1, tous deux hors support.
+
+## Une couleur perdue en chemin {#colour}
+
+Le document en ligne sans guillemets est le plus difficile à voir, alors le voici au ralenti. Un document en ligne est le bloc de texte entre `<< EOF` et `EOF` qu'un script écrit dans un fichier. L'installateur écrit ainsi les couleurs de l'invite de commande :
 
 | Dans `install.sh` | Dans le fichier écrit |
 | --- | --- |
@@ -105,12 +116,21 @@ Ajoutez les apostrophes et regardez la couleur revenir. Revenez ensuite à `<< E
 
 Il y a au moins deux autres façons : une barre oblique inversée devant chaque `$`, ou `%F{green}`, un code de couleur de zsh sans aucun `$` à remplacer.
 
-- **Sourcer n'est pas exécuter.** Le README dit de `source` les scripts. Sourcer `install.sh` sans option affiche l'aide et ferme votre shell. Sourcer `uninstall.sh` lance toutes les suppressions d'un coup.
-- **Le désinstallateur est radical.** Exécuter `uninstall.sh` retire Java, Go, Rust, les outils infonuagiques et Node, en plus des réglages de l'éditeur. Seuls les fichiers de Vim et de tmux sont sauvegardés.
-- **Des documents en ligne sans guillemets.** Le thème zsh et `.tmux.conf` sont écrits avec `<< EOF` : le shell remplace les `$variables` pendant l'écriture. `<< 'EOF'` les garderait en texte.
-- **Les réglages tmux supposent leur cadre.** La plupart des lignes suivent le format d'Oh my tmux!, que le script n'installe pas.
-- **`update.sh` ne fait que définir des fonctions** : l'exécuter ne fait rien ; il faut le sourcer et en appeler une.
-- **Des versions figées en 2021**, comme Go 1.16.5 et .NET 3.1, tous deux hors support.
+## Une installation qui échoue et dit que tout va bien {#quiet}
+
+Une commande répond par un nombre quand elle se termine : 0 pour un succès, autre chose pour un échec. La suivante peut le lire et s'arrêter. Ici, `exec_root` lance la commande, puis répond toujours 0.
+
+J'ai repris ses lignes et remplacé `sudo` par une doublure qui échoue comme `apt-get` devant un paquet qui n'existe pas :
+
+| Qui répond | Avant | Réparé |
+| --- | --- | --- |
+| La commande d'installation | 100, un échec | 100, un échec |
+| `exec_root` | 0, un succès | 100, un échec |
+| `install_package` | 0, un succès | 1, un échec |
+
+Le message « Unable to locate package » passe quand même à l'écran, mais le script continue comme si de rien n'était. C'est un ami qui dit « tout est beau » sans avoir vérifié.
+
+La réparation tient en deux petits changements. `return $?` dans `exec_root` transmet la réponse de la dernière commande, et `|| return 1` après chaque appel dans `install_package` s'arrête au premier échec.
 
 ## Les accès nécessaires
 

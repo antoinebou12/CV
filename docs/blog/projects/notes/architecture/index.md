@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/architecture/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-25
+- Updated: 2026-12-26
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/architecture
@@ -103,6 +103,22 @@ Move the line up and down, and watch which box picks it up.
 
 Reading the braces does not help here. The library looks only at the order of the lines, so a property goes just above the thing it describes, like a label on a shelf.
 
+## Let the map check itself {#sums}
+
+A drawing can only be looked at. A text can also be read by a program. I wrote a short script that gives each property to the next box, as the library does, then adds up the memory that the guests of each machine ask for:
+
+| Machine on the map | Memory it has | Its guests ask for |
+| --- | --- | --- |
+| XCP-ng, the hypervisor at home | 4 GB | **8 GB** |
+| QNAP, the storage box | 8 GB | 4 GB |
+| Proxmox, the second hypervisor | 24 GB | 22 GB |
+
+The first line does not add up. Two guests of 4 GB do not fit in a machine of 4 GB, unless they share their memory or never run together. One of the numbers is probably wrong, and a snapshot cannot tell me which.
+
+The script found two more things. Thirteen boxes carry figures, and only one of them wears a figure meant for its neighbour. And Home Assistant is drawn twice, once on each hypervisor. In a picture of 47 boxes, neither is easy to see.
+
+Three sums are not much. But they can run each time the map changes, and nobody recounts a drawing by hand every month.
+
 ## Draw it yourself
 
 ```bash
@@ -120,7 +136,7 @@ A diagram of your own network tells a stranger what to look for. Leave out addre
 
 - It is a snapshot. Nothing checks it against the real machines.
 - The two versions do not show the same services.
-- Some properties sit on the wrong boxes in the text version, as shown above.
+- One property sits on the wrong box, and the memory of one machine does not add up, as shown above.
 - The README's first link points to an older account name and may not work.
 
 ## Sources {#sources}
