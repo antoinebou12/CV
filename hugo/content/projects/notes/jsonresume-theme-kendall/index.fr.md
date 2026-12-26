@@ -1,7 +1,7 @@
 ---
 title: "jsonresume-theme-kendall : un fichier de données, une page de CV"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-26
 description: "Un fork du thème Kendall pour JSON Resume, qui transforme un CV écrit sous forme de données en une page Web imprimable."
 translationKey: repository-note-jsonresume-theme-kendall
 repository_note: "jsonresume-theme-kendall"
@@ -108,6 +108,20 @@ La vérification n'est pas la même partout. Pour les emplois et le bénévolat,
 
 La même idée revient pour le bénévolat, les études, les prix et les publications. Cela répète un peu de code, et garde le gabarit facile à lire pour qui veut seulement changer l'apparence.
 
+## Mon propre CV, passé dans le thème {#own}
+
+Ce site garde mon CV dans le même format. En décembre 2026, j'ai donc donné ce fichier au code du thème. La partie qui prépare les données est la vraie. Pour ce qui s'affiche, j'ai lu le gabarit.
+
+| Dans mon fichier | Sur la page |
+| --- | --- |
+| 10 emplois, 2 diplômes, 5 groupes de compétences | Tout y est, chacun sous son titre |
+| GitHub et LinkedIn | Chacun trouve son icône d'après son nom |
+| 12 certifications | **Rien.** Le thème n'a pas de section pour elles, et ne le dit pas |
+| 5 projets, chacun avec un lien | Le nom et la description, sans le lien |
+| Du bénévolat sans dates | « – Present », même s'il est terminé depuis longtemps |
+
+Rien ici n'est un plantage. Un thème affiche ce qu'il connaît et se tait sur le reste : la page a donc l'air complète. Avant d'envoyer un CV fait de cette façon, comptez : la page a-t-elle autant de sections que votre fichier a de listes ?
+
 ## L'utiliser
 
 Il faut Node.js et l'outil en ligne de commande de JSON Resume. Ces commandes suivent le README ; je ne les ai pas exécutées.
@@ -131,5 +145,10 @@ Placez votre `resume.json` dans le dossier, ou créez-en un avec `resume init`. 
 | Deux réseaux de diffusion publics | Bootstrap et Font Awesome | Il faut Internet pour un bel affichage |
 
 ## Les limites
+
+- **Il faut un nom.** Sans `basics.name`, le code s'arrête sur une erreur, parce qu'il commence par mettre le nom en majuscules.
+- **Les résumés et les puces sont placés tels quels**, HTML compris. C'est pratique pour un mot en gras, et une raison de ne pas afficher le fichier d'un inconnu.
+- **Votre adresse et votre téléphone s'affichent** s'ils sont dans le fichier.
+- **Une année de fin dans le futur** reçoit « (expected) » dans la section des études, et nulle part ailleurs.
 
 Les noms de mois et des mots comme « Present » sont seulement en anglais. Le thème vise la version 1.0.0 du format de CV, et il n'y a aucun test.

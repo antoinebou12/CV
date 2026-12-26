@@ -102,7 +102,18 @@ The `exec_root` helper it calls adds `sudo` only when you are not already the ad
 
 ## Traps worth knowing
 
-These are real and easy to learn from. The third one in the list is the hardest to see, so here it is in slow motion. A here-document is the block of text between `&lt;&lt; EOF` and `EOF` that a script writes into a file. The installer writes the colours of the prompt that way:
+These are real and easy to learn from:
+
+- **Sourcing is not running.** The README says to `source` the scripts. Sourcing `install.sh` without an option shows the help and exits your shell. Sourcing `uninstall.sh` runs every removal at once.
+- **The uninstaller is drastic.** Running `uninstall.sh` removes Java, Go, Rust, cloud tools and Node, besides the editor settings. Only the Vim and tmux files are backed up. It also calls `uninstall_oh_my_zsh`, which the file never defines, so Oh My Zsh stays.
+- **Unquoted here-documents.** The zsh theme and `.tmux.conf` are written with `&lt;&lt; EOF`, so the shell replaces `$variables` while writing. Writing `&lt;&lt; &#39;EOF&#39;` would keep them as text.
+- **tmux settings need their framework.** Most lines follow the Oh my tmux! format, which the script does not install.
+- **`update.sh` only defines functions**, so running it does nothing; source it and call one.
+- **Versions are pinned to 2021**, such as Go 1.16.5 and .NET 3.1, both past their support.
+
+## A colour lost on the way {#colour}
+
+The unquoted here-document is the hardest of them to see, so here it is in slow motion. A here-document is the block of text between `&lt;&lt; EOF` and `EOF` that a script writes into a file. The installer writes the colours of the prompt that way:
 
 | In `install.sh` | In the file it writes |
 | --- | --- |
@@ -115,12 +126,21 @@ Add the quotes and watch the colour come back. Then go back to `&lt;&lt; EOF` an
 
 There are at least two other ways: a backslash before each `$`, or `%F{green}`, a zsh colour code that has no `$` for bash to replace.
 
-- **Sourcing is not running.** The README says to `source` the scripts. Sourcing `install.sh` without an option shows the help and exits your shell. Sourcing `uninstall.sh` runs every removal at once.
-- **The uninstaller is drastic.** Running `uninstall.sh` removes Java, Go, Rust, cloud tools and Node, besides the editor settings. Only the Vim and tmux files are backed up.
-- **Unquoted here-documents.** The zsh theme and `.tmux.conf` are written with `&lt;&lt; EOF`, so the shell replaces `$variables` while writing. Writing `&lt;&lt; &#39;EOF&#39;` would keep them as text.
-- **tmux settings need their framework.** Most lines follow the Oh my tmux! format, which the script does not install.
-- **`update.sh` only defines functions**, so running it does nothing; source it and call one.
-- **Versions are pinned to 2021**, such as Go 1.16.5 and .NET 3.1, both past their support.
+## An install that fails and says it worked {#quiet}
+
+A command answers with a number when it ends: 0 for success, anything else for failure. The next one can read it and stop. Here, `exec_root` runs the command, then always answers 0.
+
+I took its lines and replaced `sudo` with a stand-in that fails the way `apt-get` does when a package does not exist:
+
+| Who answers | Before | Repaired |
+| --- | --- | --- |
+| The install command | 100, a failure | 100, a failure |
+| `exec_root` | 0, success | 100, a failure |
+| `install_package` | 0, success | 1, a failure |
+
+The message “Unable to locate package” still goes by on the screen, but the script carries on as if nothing had happened. It is a friend who says “all good” without checking.
+
+The repair takes two small changes. `return $?` in `exec_root` passes on the answer of the last command, and `|| return 1` after each call in `install_package` stops at the first failure.
 
 ## Access it needs
 
@@ -612,6 +632,22 @@ Move the line up and down, and watch which box picks it up.
 
 Reading the braces does not help here. The library looks only at the order of the lines, so a property goes just above the thing it describes, like a label on a shelf.
 
+## Let the map check itself {#sums}
+
+A drawing can only be looked at. A text can also be read by a program. I wrote a short script that gives each property to the next box, as the library does, then adds up the memory that the guests of each machine ask for:
+
+| Machine on the map | Memory it has | Its guests ask for |
+| --- | --- | --- |
+| XCP-ng, the hypervisor at home | 4 GB | **8 GB** |
+| QNAP, the storage box | 8 GB | 4 GB |
+| Proxmox, the second hypervisor | 24 GB | 22 GB |
+
+The first line does not add up. Two guests of 4 GB do not fit in a machine of 4 GB, unless they share their memory or never run together. One of the numbers is probably wrong, and a snapshot cannot tell me which.
+
+The script found two more things. Thirteen boxes carry figures, and only one of them wears a figure meant for its neighbour. And Home Assistant is drawn twice, once on each hypervisor. In a picture of 47 boxes, neither is easy to see.
+
+Three sums are not much. But they can run each time the map changes, and nobody recounts a drawing by hand every month.
+
 ## Draw it yourself
 
 ```bash
@@ -629,7 +665,7 @@ A diagram of your own network tells a stranger what to look for. Leave out addre
 
 - It is a snapshot. Nothing checks it against the real machines.
 - The two versions do not show the same services.
-- Some properties sit on the wrong boxes in the text version, as shown above.
+- One property sits on the wrong box, and the memory of one machine does not add up, as shown above.
 - The README&#39;s first link points to an older account name and may not work.
 
 ## Sources {#sources}
@@ -3825,9 +3861,25 @@ Monitor --&gt; You: Smooth ramp, or bands
 
 `Viewer.py` shows the 10-bit gradient. It hides the mouse pointer and opens a 1280 by 720 window.
 
-`Viewer3.py` adds `--image-path` and `--video-path`, but two things are off. It drops the widening step shown above, so with 16-bit data NumPy keeps the shift inside 16 bits: red disappears and green is cut short. And video frames are usually 8-bit, which the 10-bit drawing does not rescale.
+`Viewer3.py` adds `--image-path` and `--video-path`, but two things are off. It drops the widening step shown above, which turns the gray picture blue, as the next section shows. And video frames are usually 8-bit, which the 10-bit drawing does not rescale.
 
 The 8-bit file is there for comparison, but no option selects 8 bits, and current NumPy refuses the 10-bit mask on 8-bit data. To compare, open it in another viewer.
+
+### The script that turns gray into blue {#blue}
+
+A gray pixel has the same level in red, green and blue. I ran the packing line of both scripts on the project&#39;s own gradient, with NumPy 2.5 and no screen, then read each colour back out of the packed number:
+
+| Level in the picture | `Viewer.py` sends (red, green, blue) | `Viewer3.py` sends |
+| --- | --- | --- |
+| 1 | 1, 1, 1 | 0, 1, 1 |
+| 512 | 512, 512, 512 | 0, 0, 512 |
+| 1000 | 1000, 1000, 1000 | 0, 40, 1000 |
+
+![Two ribbons: on top, a smooth gradient from black to white; below, the same gradient going from black to bright blue, in sixteen bands](https://antoineboucher.info/CV/blog/projects/notes/hdr-10bpp-display-test/images/gray-turned-blue.webp &#34;The same file, packed by Viewer.py on top and by Viewer3.py below. Drawn from the computed numbers, not photographed on a screen.&#34;)
+
+Picture a drawer with 16 slots. Blue sits in the first ten. Green has to move up ten places, so only its six lowest bits still fit, and they start again from zero every 64 levels. That makes the sixteen bands. Red moves up twenty places and falls out of the drawer.
+
+So if this test ever looks blue, do not return the monitor. Adding `.astype(np.uint32)` before the two shifts, as `Viewer.py` does, gives red and green their room back.
 
 This is also a test of precision, not of HDR as a whole. Brightness curves, colour space metadata and calibration are outside what these scripts touch. And your eyes are the measuring instrument.
 
@@ -3840,11 +3892,12 @@ git clone https://github.com/antoinebou12/HDR-10bpp-Display-Test
 cd HDR-10bpp-Display-Test
 sudo systemctl stop gdm    # or lightdm
 startx -- -depth 30
+# then, in a terminal inside the new session:
 xwininfo -root | grep Depth
 python3 Viewer.py
 ```
 
-The steps follow the README; I did not run them for this page. `Xdepth.sh` tries depth 30 and falls back to 24. `xorg.conf` shows the `Screen` section that makes depth 30 the default.
+The steps follow the README; I did not run them for this page. `Xdepth.sh` tries depth 30 and falls back to 24. It also means to print the depth, but `startx` keeps the terminal until the session closes, so the question comes when there is nothing left to measure. Ask from inside the session, as above. `xorg.conf` shows the `Screen` section that makes depth 30 the default.
 
 ## Access it needs
 
@@ -4187,6 +4240,20 @@ The checks are not the same everywhere. For jobs and volunteering, the code coun
 
 The same idea repeats for volunteering, education, awards and publications. It costs some repeated code, and it keeps the template easy to read for someone who only wants to change the look.
 
+## My own résumé, put through it {#own}
+
+This site keeps my résumé in the same format, so in December 2026 I gave that file to the theme&#39;s code. The part that prepares the data is the real one. For what gets printed, I read the template.
+
+| In my file | On the page |
+| --- | --- |
+| 10 jobs, 2 degrees, 5 groups of skills | All there, each under its title |
+| GitHub and LinkedIn | Each finds its icon from its name |
+| 12 certificates | **Nothing.** The theme has no section for them, and does not say so |
+| 5 projects, each with a link | The name and the description, without the link |
+| Volunteer work with no dates | “– Present”, even when it is long over |
+
+Nothing here is a crash. A theme prints what it knows and stays silent about the rest, so the page looks complete. Before you send a résumé made this way, count: does the page have as many sections as your file has lists?
+
 ## Use it
 
 You need Node.js and the JSON Resume command line tool. These commands follow the README; I did not run them.
@@ -4210,6 +4277,11 @@ Put your `resume.json` in the folder, or create one with `resume init`. Note tha
 | Two public CDNs | Bootstrap and Font Awesome | Needs internet to look right |
 
 ## Limits
+
+- **A name is required.** Without `basics.name`, the code stops with an error, because it writes the name in capitals first.
+- **Summaries and bullet points are placed as they are**, HTML included. That is handy for a word in bold, and a reason not to render a stranger&#39;s file.
+- **Your address and phone number are printed** if they are in the file.
+- **An end year in the future** gets “(expected)” in the education section, and nowhere else.
 
 Month names and words such as &#34;Present&#34; are in English only. The theme targets version 1.0.0 of the résumé format, and there are no tests.
 

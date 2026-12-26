@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/jsonresume-theme-kendall/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-26
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/jsonresume-theme-kendall
@@ -115,6 +115,20 @@ The checks are not the same everywhere. For jobs and volunteering, the code coun
 
 The same idea repeats for volunteering, education, awards and publications. It costs some repeated code, and it keeps the template easy to read for someone who only wants to change the look.
 
+## My own résumé, put through it {#own}
+
+This site keeps my résumé in the same format, so in December 2026 I gave that file to the theme's code. The part that prepares the data is the real one. For what gets printed, I read the template.
+
+| In my file | On the page |
+| --- | --- |
+| 10 jobs, 2 degrees, 5 groups of skills | All there, each under its title |
+| GitHub and LinkedIn | Each finds its icon from its name |
+| 12 certificates | **Nothing.** The theme has no section for them, and does not say so |
+| 5 projects, each with a link | The name and the description, without the link |
+| Volunteer work with no dates | “– Present”, even when it is long over |
+
+Nothing here is a crash. A theme prints what it knows and stays silent about the rest, so the page looks complete. Before you send a résumé made this way, count: does the page have as many sections as your file has lists?
+
 ## Use it
 
 You need Node.js and the JSON Resume command line tool. These commands follow the README; I did not run them.
@@ -138,6 +152,11 @@ Put your `resume.json` in the folder, or create one with `resume init`. Note tha
 | Two public CDNs | Bootstrap and Font Awesome | Needs internet to look right |
 
 ## Limits
+
+- **A name is required.** Without `basics.name`, the code stops with an error, because it writes the name in capitals first.
+- **Summaries and bullet points are placed as they are**, HTML included. That is handy for a word in bold, and a reason not to render a stranger's file.
+- **Your address and phone number are printed** if they are in the file.
+- **An end year in the future** gets “(expected)” in the education section, and nowhere else.
 
 Month names and words such as "Present" are in English only. The theme targets version 1.0.0 of the résumé format, and there are no tests.
 

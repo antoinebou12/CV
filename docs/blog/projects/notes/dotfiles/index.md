@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/dotfiles/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-26
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/.dotfiles
@@ -101,7 +101,18 @@ The `exec_root` helper it calls adds `sudo` only when you are not already the ad
 
 ## Traps worth knowing
 
-These are real and easy to learn from. The third one in the list is the hardest to see, so here it is in slow motion. A here-document is the block of text between `<< EOF` and `EOF` that a script writes into a file. The installer writes the colours of the prompt that way:
+These are real and easy to learn from:
+
+- **Sourcing is not running.** The README says to `source` the scripts. Sourcing `install.sh` without an option shows the help and exits your shell. Sourcing `uninstall.sh` runs every removal at once.
+- **The uninstaller is drastic.** Running `uninstall.sh` removes Java, Go, Rust, cloud tools and Node, besides the editor settings. Only the Vim and tmux files are backed up. It also calls `uninstall_oh_my_zsh`, which the file never defines, so Oh My Zsh stays.
+- **Unquoted here-documents.** The zsh theme and `.tmux.conf` are written with `<< EOF`, so the shell replaces `$variables` while writing. Writing `<< 'EOF'` would keep them as text.
+- **tmux settings need their framework.** Most lines follow the Oh my tmux! format, which the script does not install.
+- **`update.sh` only defines functions**, so running it does nothing; source it and call one.
+- **Versions are pinned to 2021**, such as Go 1.16.5 and .NET 3.1, both past their support.
+
+## A colour lost on the way {#colour}
+
+The unquoted here-document is the hardest of them to see, so here it is in slow motion. A here-document is the block of text between `<< EOF` and `EOF` that a script writes into a file. The installer writes the colours of the prompt that way:
 
 | In `install.sh` | In the file it writes |
 | --- | --- |
@@ -114,12 +125,21 @@ Add the quotes and watch the colour come back. Then go back to `<< EOF` and find
 
 There are at least two other ways: a backslash before each `$`, or `%F{green}`, a zsh colour code that has no `$` for bash to replace.
 
-- **Sourcing is not running.** The README says to `source` the scripts. Sourcing `install.sh` without an option shows the help and exits your shell. Sourcing `uninstall.sh` runs every removal at once.
-- **The uninstaller is drastic.** Running `uninstall.sh` removes Java, Go, Rust, cloud tools and Node, besides the editor settings. Only the Vim and tmux files are backed up.
-- **Unquoted here-documents.** The zsh theme and `.tmux.conf` are written with `<< EOF`, so the shell replaces `$variables` while writing. Writing `<< 'EOF'` would keep them as text.
-- **tmux settings need their framework.** Most lines follow the Oh my tmux! format, which the script does not install.
-- **`update.sh` only defines functions**, so running it does nothing; source it and call one.
-- **Versions are pinned to 2021**, such as Go 1.16.5 and .NET 3.1, both past their support.
+## An install that fails and says it worked {#quiet}
+
+A command answers with a number when it ends: 0 for success, anything else for failure. The next one can read it and stop. Here, `exec_root` runs the command, then always answers 0.
+
+I took its lines and replaced `sudo` with a stand-in that fails the way `apt-get` does when a package does not exist:
+
+| Who answers | Before | Repaired |
+| --- | --- | --- |
+| The install command | 100, a failure | 100, a failure |
+| `exec_root` | 0, success | 100, a failure |
+| `install_package` | 0, success | 1, a failure |
+
+The message “Unable to locate package” still goes by on the screen, but the script carries on as if nothing had happened. It is a friend who says “all good” without checking.
+
+The repair takes two small changes. `return $?` in `exec_root` passes on the answer of the last command, and `|| return 1` after each call in `install_package` stops at the first failure.
 
 ## Access it needs
 

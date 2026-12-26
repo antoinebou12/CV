@@ -1,7 +1,7 @@
 ---
 title: "architecture : un laboratoire maison dessiné en texte"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-25
+lastmod: 2026-12-26
 description: "Un instantané archivé de mon labo maison en schémas : une version texte en C4 PlantUML et une version dessinée dans draw.io, pour qui documente des serveurs."
 translationKey: repository-note-architecture
 repository_note: "architecture"
@@ -94,6 +94,22 @@ Montez et descendez la ligne, et regardez quelle boîte la prend.
 
 Lire les accolades n'aide pas ici. La bibliothèque ne regarde que l'ordre des lignes : une propriété se place juste au-dessus de ce qu'elle décrit, comme une étiquette sur une tablette.
 
+## Laisser la carte se vérifier {#sums}
+
+Un dessin ne peut qu'être regardé. Un texte peut aussi être lu par un programme. J'ai écrit un court script qui donne chaque propriété à la boîte suivante, comme le fait la bibliothèque, puis additionne la mémoire que demandent les invités de chaque machine :
+
+| Machine sur la carte | Mémoire qu'elle a | Ses invités demandent |
+| --- | --- | --- |
+| XCP-ng, l'hyperviseur à la maison | 4 Go | **8 Go** |
+| QNAP, la boîte de stockage | 8 Go | 4 Go |
+| Proxmox, le deuxième hyperviseur | 24 Go | 22 Go |
+
+La première ligne ne tient pas. Deux invités de 4 Go n'entrent pas dans une machine de 4 Go, sauf s'ils partagent leur mémoire ou ne roulent jamais ensemble. Un des nombres est sans doute faux, et un instantané ne peut pas me dire lequel.
+
+Le script a trouvé deux autres choses. Treize boîtes portent des chiffres, et une seule porte un chiffre destiné à sa voisine. Et Home Assistant est dessiné deux fois, une fois sur chaque hyperviseur. Dans une image de 47 boîtes, ni l'un ni l'autre ne saute aux yeux.
+
+Trois additions, c'est peu. Mais elles peuvent se refaire à chaque changement de la carte, et personne ne recompte un dessin à la main tous les mois.
+
 ## Le dessiner soi-même
 
 ```bash
@@ -111,7 +127,7 @@ Le schéma de votre propre réseau indique à un inconnu quoi chercher. Laissez 
 
 - C'est un instantané. Rien ne le compare aux vraies machines.
 - Les deux versions ne montrent pas les mêmes services.
-- Certaines propriétés tombent sur les mauvaises boîtes dans la version texte, comme on l'a vu.
+- Une propriété tombe sur la mauvaise boîte, et la mémoire d'une machine ne tient pas le compte, comme on l'a vu.
 - Le premier lien du README vise un ancien nom de compte et pourrait ne pas fonctionner.
 
 ## Sources {#sources}

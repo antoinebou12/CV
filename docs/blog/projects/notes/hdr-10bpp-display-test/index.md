@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/hdr-10bpp-display-test/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-26
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/HDR-10bpp-Display-Test
@@ -96,9 +96,25 @@ Monitor --> You: Smooth ramp, or bands
 
 `Viewer.py` shows the 10-bit gradient. It hides the mouse pointer and opens a 1280 by 720 window.
 
-`Viewer3.py` adds `--image-path` and `--video-path`, but two things are off. It drops the widening step shown above, so with 16-bit data NumPy keeps the shift inside 16 bits: red disappears and green is cut short. And video frames are usually 8-bit, which the 10-bit drawing does not rescale.
+`Viewer3.py` adds `--image-path` and `--video-path`, but two things are off. It drops the widening step shown above, which turns the gray picture blue, as the next section shows. And video frames are usually 8-bit, which the 10-bit drawing does not rescale.
 
 The 8-bit file is there for comparison, but no option selects 8 bits, and current NumPy refuses the 10-bit mask on 8-bit data. To compare, open it in another viewer.
+
+### The script that turns gray into blue {#blue}
+
+A gray pixel has the same level in red, green and blue. I ran the packing line of both scripts on the project's own gradient, with NumPy 2.5 and no screen, then read each colour back out of the packed number:
+
+| Level in the picture | `Viewer.py` sends (red, green, blue) | `Viewer3.py` sends |
+| --- | --- | --- |
+| 1 | 1, 1, 1 | 0, 1, 1 |
+| 512 | 512, 512, 512 | 0, 0, 512 |
+| 1000 | 1000, 1000, 1000 | 0, 40, 1000 |
+
+![Two ribbons: on top, a smooth gradient from black to white; below, the same gradient going from black to bright blue, in sixteen bands](https://antoineboucher.info/CV/blog/projects/notes/hdr-10bpp-display-test/images/gray-turned-blue.webp "The same file, packed by Viewer.py on top and by Viewer3.py below. Drawn from the computed numbers, not photographed on a screen.")
+
+Picture a drawer with 16 slots. Blue sits in the first ten. Green has to move up ten places, so only its six lowest bits still fit, and they start again from zero every 64 levels. That makes the sixteen bands. Red moves up twenty places and falls out of the drawer.
+
+So if this test ever looks blue, do not return the monitor. Adding `.astype(np.uint32)` before the two shifts, as `Viewer.py` does, gives red and green their room back.
 
 This is also a test of precision, not of HDR as a whole. Brightness curves, colour space metadata and calibration are outside what these scripts touch. And your eyes are the measuring instrument.
 
@@ -111,11 +127,12 @@ git clone https://github.com/antoinebou12/HDR-10bpp-Display-Test
 cd HDR-10bpp-Display-Test
 sudo systemctl stop gdm    # or lightdm
 startx -- -depth 30
+# then, in a terminal inside the new session:
 xwininfo -root | grep Depth
 python3 Viewer.py
 ```
 
-The steps follow the README; I did not run them for this page. `Xdepth.sh` tries depth 30 and falls back to 24. `xorg.conf` shows the `Screen` section that makes depth 30 the default.
+The steps follow the README; I did not run them for this page. `Xdepth.sh` tries depth 30 and falls back to 24. It also means to print the depth, but `startx` keeps the terminal until the session closes, so the question comes when there is nothing left to measure. Ask from inside the session, as above. `xorg.conf` shows the `Screen` section that makes depth 30 the default.
 
 ## Access it needs
 

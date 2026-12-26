@@ -102,7 +102,18 @@ La fonction `exec_root` qu&#39;elle appelle n&#39;ajoute `sudo` que si vous n&#3
 
 ## Des pièges à connaître
 
-Ils sont réels et faciles à comprendre. Le troisième de la liste est le plus difficile à voir, alors le voici au ralenti. Un document en ligne est le bloc de texte entre `&lt;&lt; EOF` et `EOF` qu&#39;un script écrit dans un fichier. L&#39;installateur écrit ainsi les couleurs de l&#39;invite de commande :
+Ils sont réels et faciles à comprendre :
+
+- **Sourcer n&#39;est pas exécuter.** Le README dit de `source` les scripts. Sourcer `install.sh` sans option affiche l&#39;aide et ferme votre shell. Sourcer `uninstall.sh` lance toutes les suppressions d&#39;un coup.
+- **Le désinstallateur est radical.** Exécuter `uninstall.sh` retire Java, Go, Rust, les outils infonuagiques et Node, en plus des réglages de l&#39;éditeur. Seuls les fichiers de Vim et de tmux sont sauvegardés. Il appelle aussi `uninstall_oh_my_zsh`, que le fichier ne définit nulle part : Oh My Zsh reste donc en place.
+- **Des documents en ligne sans guillemets.** Le thème zsh et `.tmux.conf` sont écrits avec `&lt;&lt; EOF` : le shell remplace les `$variables` pendant l&#39;écriture. `&lt;&lt; &#39;EOF&#39;` les garderait en texte.
+- **Les réglages tmux supposent leur cadre.** La plupart des lignes suivent le format d&#39;Oh my tmux!, que le script n&#39;installe pas.
+- **`update.sh` ne fait que définir des fonctions** : l&#39;exécuter ne fait rien ; il faut le sourcer et en appeler une.
+- **Des versions figées en 2021**, comme Go 1.16.5 et .NET 3.1, tous deux hors support.
+
+## Une couleur perdue en chemin {#colour}
+
+Le document en ligne sans guillemets est le plus difficile à voir, alors le voici au ralenti. Un document en ligne est le bloc de texte entre `&lt;&lt; EOF` et `EOF` qu&#39;un script écrit dans un fichier. L&#39;installateur écrit ainsi les couleurs de l&#39;invite de commande :
 
 | Dans `install.sh` | Dans le fichier écrit |
 | --- | --- |
@@ -115,12 +126,21 @@ Ajoutez les apostrophes et regardez la couleur revenir. Revenez ensuite à `&lt;
 
 Il y a au moins deux autres façons : une barre oblique inversée devant chaque `$`, ou `%F{green}`, un code de couleur de zsh sans aucun `$` à remplacer.
 
-- **Sourcer n&#39;est pas exécuter.** Le README dit de `source` les scripts. Sourcer `install.sh` sans option affiche l&#39;aide et ferme votre shell. Sourcer `uninstall.sh` lance toutes les suppressions d&#39;un coup.
-- **Le désinstallateur est radical.** Exécuter `uninstall.sh` retire Java, Go, Rust, les outils infonuagiques et Node, en plus des réglages de l&#39;éditeur. Seuls les fichiers de Vim et de tmux sont sauvegardés.
-- **Des documents en ligne sans guillemets.** Le thème zsh et `.tmux.conf` sont écrits avec `&lt;&lt; EOF` : le shell remplace les `$variables` pendant l&#39;écriture. `&lt;&lt; &#39;EOF&#39;` les garderait en texte.
-- **Les réglages tmux supposent leur cadre.** La plupart des lignes suivent le format d&#39;Oh my tmux!, que le script n&#39;installe pas.
-- **`update.sh` ne fait que définir des fonctions** : l&#39;exécuter ne fait rien ; il faut le sourcer et en appeler une.
-- **Des versions figées en 2021**, comme Go 1.16.5 et .NET 3.1, tous deux hors support.
+## Une installation qui échoue et dit que tout va bien {#quiet}
+
+Une commande répond par un nombre quand elle se termine : 0 pour un succès, autre chose pour un échec. La suivante peut le lire et s&#39;arrêter. Ici, `exec_root` lance la commande, puis répond toujours 0.
+
+J&#39;ai repris ses lignes et remplacé `sudo` par une doublure qui échoue comme `apt-get` devant un paquet qui n&#39;existe pas :
+
+| Qui répond | Avant | Réparé |
+| --- | --- | --- |
+| La commande d&#39;installation | 100, un échec | 100, un échec |
+| `exec_root` | 0, un succès | 100, un échec |
+| `install_package` | 0, un succès | 1, un échec |
+
+Le message « Unable to locate package » passe quand même à l&#39;écran, mais le script continue comme si de rien n&#39;était. C&#39;est un ami qui dit « tout est beau » sans avoir vérifié.
+
+La réparation tient en deux petits changements. `return $?` dans `exec_root` transmet la réponse de la dernière commande, et `|| return 1` après chaque appel dans `install_package` s&#39;arrête au premier échec.
 
 ## Les accès nécessaires
 
@@ -612,6 +632,22 @@ Montez et descendez la ligne, et regardez quelle boîte la prend.
 
 Lire les accolades n&#39;aide pas ici. La bibliothèque ne regarde que l&#39;ordre des lignes : une propriété se place juste au-dessus de ce qu&#39;elle décrit, comme une étiquette sur une tablette.
 
+## Laisser la carte se vérifier {#sums}
+
+Un dessin ne peut qu&#39;être regardé. Un texte peut aussi être lu par un programme. J&#39;ai écrit un court script qui donne chaque propriété à la boîte suivante, comme le fait la bibliothèque, puis additionne la mémoire que demandent les invités de chaque machine :
+
+| Machine sur la carte | Mémoire qu&#39;elle a | Ses invités demandent |
+| --- | --- | --- |
+| XCP-ng, l&#39;hyperviseur à la maison | 4 Go | **8 Go** |
+| QNAP, la boîte de stockage | 8 Go | 4 Go |
+| Proxmox, le deuxième hyperviseur | 24 Go | 22 Go |
+
+La première ligne ne tient pas. Deux invités de 4 Go n&#39;entrent pas dans une machine de 4 Go, sauf s&#39;ils partagent leur mémoire ou ne roulent jamais ensemble. Un des nombres est sans doute faux, et un instantané ne peut pas me dire lequel.
+
+Le script a trouvé deux autres choses. Treize boîtes portent des chiffres, et une seule porte un chiffre destiné à sa voisine. Et Home Assistant est dessiné deux fois, une fois sur chaque hyperviseur. Dans une image de 47 boîtes, ni l&#39;un ni l&#39;autre ne saute aux yeux.
+
+Trois additions, c&#39;est peu. Mais elles peuvent se refaire à chaque changement de la carte, et personne ne recompte un dessin à la main tous les mois.
+
 ## Le dessiner soi-même
 
 ```bash
@@ -629,7 +665,7 @@ Le schéma de votre propre réseau indique à un inconnu quoi chercher. Laissez 
 
 - C&#39;est un instantané. Rien ne le compare aux vraies machines.
 - Les deux versions ne montrent pas les mêmes services.
-- Certaines propriétés tombent sur les mauvaises boîtes dans la version texte, comme on l&#39;a vu.
+- Une propriété tombe sur la mauvaise boîte, et la mémoire d&#39;une machine ne tient pas le compte, comme on l&#39;a vu.
 - Le premier lien du README vise un ancien nom de compte et pourrait ne pas fonctionner.
 
 ## Sources {#sources}
@@ -3825,9 +3861,25 @@ Serveur X -&gt; Écran: Envoie l&#39;image
 
 `Viewer.py` affiche le dégradé à 10 bits. Il cache le pointeur et ouvre une fenêtre de 1280 sur 720.
 
-`Viewer3.py` ajoute `--image-path` et `--video-path`, mais deux choses clochent. Il a perdu l&#39;élargissement montré plus haut : avec des données de 16 bits, NumPy garde le décalage dans 16 bits, le rouge disparaît et le vert est tronqué. Et les images d&#39;une vidéo sont d&#39;habitude à 8 bits, que le dessin à 10 bits ne remet pas à l&#39;échelle.
+`Viewer3.py` ajoute `--image-path` et `--video-path`, mais deux choses clochent. Il a perdu l&#39;élargissement montré plus haut, ce qui rend bleue l&#39;image grise, comme le montre la section suivante. Et les images d&#39;une vidéo sont d&#39;habitude à 8 bits, que le dessin à 10 bits ne remet pas à l&#39;échelle.
 
 Le fichier à 8 bits sert à comparer, mais aucune option ne choisit 8 bits, et le NumPy actuel refuse le masque de 10 bits sur des données de 8 bits. Pour comparer, ouvrez-le dans une autre visionneuse.
+
+### Le script qui change le gris en bleu {#blue}
+
+Un pixel gris a le même niveau en rouge, en vert et en bleu. J&#39;ai exécuté la ligne de rangement des deux scripts sur le dégradé du projet, avec NumPy 2.5 et sans écran, puis j&#39;ai relu chaque couleur dans le nombre obtenu :
+
+| Niveau dans l&#39;image | `Viewer.py` envoie (rouge, vert, bleu) | `Viewer3.py` envoie |
+| --- | --- | --- |
+| 1 | 1, 1, 1 | 0, 1, 1 |
+| 512 | 512, 512, 512 | 0, 0, 512 |
+| 1000 | 1000, 1000, 1000 | 0, 40, 1000 |
+
+![Deux rubans : en haut, un dégradé doux du noir au blanc ; en bas, le même dégradé qui va du noir au bleu vif, en seize bandes](https://antoineboucher.info/CV/blog/projects/notes/hdr-10bpp-display-test/images/gray-turned-blue.webp &#34;Le même fichier, rangé par Viewer.py en haut et par Viewer3.py en bas. Dessiné à partir des nombres calculés, pas photographié sur un écran.&#34;)
+
+Imaginez un tiroir de 16 cases. Le bleu occupe les dix premières. Le vert doit avancer de dix places : seuls ses six plus petits bits entrent encore, et ils repartent de zéro tous les 64 niveaux. Voilà les seize bandes. Le rouge avance de vingt places et tombe du tiroir.
+
+Alors, si ce test paraît bleu un jour, ne rapportez pas l&#39;écran au magasin. Ajouter `.astype(np.uint32)` avant les deux décalages, comme dans `Viewer.py`, redonne leur place au rouge et au vert.
 
 C&#39;est aussi un test de précision, pas du HDR au complet. Les courbes de luminosité, les métadonnées d&#39;espace de couleur et l&#39;étalonnage sont hors de portée de ces scripts. Et l&#39;instrument de mesure, ce sont vos yeux.
 
@@ -3840,11 +3892,12 @@ git clone https://github.com/antoinebou12/HDR-10bpp-Display-Test
 cd HDR-10bpp-Display-Test
 sudo systemctl stop gdm    # or lightdm
 startx -- -depth 30
+# puis, dans un terminal de la nouvelle session :
 xwininfo -root | grep Depth
 python3 Viewer.py
 ```
 
-Ces étapes suivent le README ; je ne les ai pas exécutées pour cette page. `Xdepth.sh` essaie 30 bits et se rabat sur 24. `xorg.conf` montre la section `Screen` qui fait de 30 bits la valeur par défaut.
+Ces étapes suivent le README ; je ne les ai pas exécutées pour cette page. `Xdepth.sh` essaie 30 bits et se rabat sur 24. Il veut aussi afficher la profondeur, mais `startx` garde le terminal jusqu&#39;à la fermeture de la session : la question arrive quand il n&#39;y a plus rien à mesurer. Posez-la dans la session, comme ci-dessus. `xorg.conf` montre la section `Screen` qui fait de 30 bits la valeur par défaut.
 
 ## Les accès nécessaires
 
@@ -4187,6 +4240,20 @@ La vérification n&#39;est pas la même partout. Pour les emplois et le bénévo
 
 La même idée revient pour le bénévolat, les études, les prix et les publications. Cela répète un peu de code, et garde le gabarit facile à lire pour qui veut seulement changer l&#39;apparence.
 
+## Mon propre CV, passé dans le thème {#own}
+
+Ce site garde mon CV dans le même format. En décembre 2026, j&#39;ai donc donné ce fichier au code du thème. La partie qui prépare les données est la vraie. Pour ce qui s&#39;affiche, j&#39;ai lu le gabarit.
+
+| Dans mon fichier | Sur la page |
+| --- | --- |
+| 10 emplois, 2 diplômes, 5 groupes de compétences | Tout y est, chacun sous son titre |
+| GitHub et LinkedIn | Chacun trouve son icône d&#39;après son nom |
+| 12 certifications | **Rien.** Le thème n&#39;a pas de section pour elles, et ne le dit pas |
+| 5 projets, chacun avec un lien | Le nom et la description, sans le lien |
+| Du bénévolat sans dates | « – Present », même s&#39;il est terminé depuis longtemps |
+
+Rien ici n&#39;est un plantage. Un thème affiche ce qu&#39;il connaît et se tait sur le reste : la page a donc l&#39;air complète. Avant d&#39;envoyer un CV fait de cette façon, comptez : la page a-t-elle autant de sections que votre fichier a de listes ?
+
 ## L&#39;utiliser
 
 Il faut Node.js et l&#39;outil en ligne de commande de JSON Resume. Ces commandes suivent le README ; je ne les ai pas exécutées.
@@ -4210,6 +4277,11 @@ Placez votre `resume.json` dans le dossier, ou créez-en un avec `resume init`. 
 | Deux réseaux de diffusion publics | Bootstrap et Font Awesome | Il faut Internet pour un bel affichage |
 
 ## Les limites
+
+- **Il faut un nom.** Sans `basics.name`, le code s&#39;arrête sur une erreur, parce qu&#39;il commence par mettre le nom en majuscules.
+- **Les résumés et les puces sont placés tels quels**, HTML compris. C&#39;est pratique pour un mot en gras, et une raison de ne pas afficher le fichier d&#39;un inconnu.
+- **Votre adresse et votre téléphone s&#39;affichent** s&#39;ils sont dans le fichier.
+- **Une année de fin dans le futur** reçoit « (expected) » dans la section des études, et nulle part ailleurs.
 
 Les noms de mois et des mots comme « Present » sont seulement en anglais. Le thème vise la version 1.0.0 du format de CV, et il n&#39;y a aucun test.
 

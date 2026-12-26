@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/hdr-10bpp-display-test/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-26
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/HDR-10bpp-Display-Test
@@ -96,9 +96,25 @@ Serveur X -> Écran: Envoie l'image
 
 `Viewer.py` affiche le dégradé à 10 bits. Il cache le pointeur et ouvre une fenêtre de 1280 sur 720.
 
-`Viewer3.py` ajoute `--image-path` et `--video-path`, mais deux choses clochent. Il a perdu l'élargissement montré plus haut : avec des données de 16 bits, NumPy garde le décalage dans 16 bits, le rouge disparaît et le vert est tronqué. Et les images d'une vidéo sont d'habitude à 8 bits, que le dessin à 10 bits ne remet pas à l'échelle.
+`Viewer3.py` ajoute `--image-path` et `--video-path`, mais deux choses clochent. Il a perdu l'élargissement montré plus haut, ce qui rend bleue l'image grise, comme le montre la section suivante. Et les images d'une vidéo sont d'habitude à 8 bits, que le dessin à 10 bits ne remet pas à l'échelle.
 
 Le fichier à 8 bits sert à comparer, mais aucune option ne choisit 8 bits, et le NumPy actuel refuse le masque de 10 bits sur des données de 8 bits. Pour comparer, ouvrez-le dans une autre visionneuse.
+
+### Le script qui change le gris en bleu {#blue}
+
+Un pixel gris a le même niveau en rouge, en vert et en bleu. J'ai exécuté la ligne de rangement des deux scripts sur le dégradé du projet, avec NumPy 2.5 et sans écran, puis j'ai relu chaque couleur dans le nombre obtenu :
+
+| Niveau dans l'image | `Viewer.py` envoie (rouge, vert, bleu) | `Viewer3.py` envoie |
+| --- | --- | --- |
+| 1 | 1, 1, 1 | 0, 1, 1 |
+| 512 | 512, 512, 512 | 0, 0, 512 |
+| 1000 | 1000, 1000, 1000 | 0, 40, 1000 |
+
+![Deux rubans : en haut, un dégradé doux du noir au blanc ; en bas, le même dégradé qui va du noir au bleu vif, en seize bandes](https://antoineboucher.info/CV/blog/projects/notes/hdr-10bpp-display-test/images/gray-turned-blue.webp "Le même fichier, rangé par Viewer.py en haut et par Viewer3.py en bas. Dessiné à partir des nombres calculés, pas photographié sur un écran.")
+
+Imaginez un tiroir de 16 cases. Le bleu occupe les dix premières. Le vert doit avancer de dix places : seuls ses six plus petits bits entrent encore, et ils repartent de zéro tous les 64 niveaux. Voilà les seize bandes. Le rouge avance de vingt places et tombe du tiroir.
+
+Alors, si ce test paraît bleu un jour, ne rapportez pas l'écran au magasin. Ajouter `.astype(np.uint32)` avant les deux décalages, comme dans `Viewer.py`, redonne leur place au rouge et au vert.
 
 C'est aussi un test de précision, pas du HDR au complet. Les courbes de luminosité, les métadonnées d'espace de couleur et l'étalonnage sont hors de portée de ces scripts. Et l'instrument de mesure, ce sont vos yeux.
 
@@ -111,11 +127,12 @@ git clone https://github.com/antoinebou12/HDR-10bpp-Display-Test
 cd HDR-10bpp-Display-Test
 sudo systemctl stop gdm    # or lightdm
 startx -- -depth 30
+# puis, dans un terminal de la nouvelle session :
 xwininfo -root | grep Depth
 python3 Viewer.py
 ```
 
-Ces étapes suivent le README ; je ne les ai pas exécutées pour cette page. `Xdepth.sh` essaie 30 bits et se rabat sur 24. `xorg.conf` montre la section `Screen` qui fait de 30 bits la valeur par défaut.
+Ces étapes suivent le README ; je ne les ai pas exécutées pour cette page. `Xdepth.sh` essaie 30 bits et se rabat sur 24. Il veut aussi afficher la profondeur, mais `startx` garde le terminal jusqu'à la fermeture de la session : la question arrive quand il n'y a plus rien à mesurer. Posez-la dans la session, comme ci-dessus. `xorg.conf` montre la section `Screen` qui fait de 30 bits la valeur par défaut.
 
 ## Les accès nécessaires
 
