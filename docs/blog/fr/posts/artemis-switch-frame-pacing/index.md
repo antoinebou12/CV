@@ -30,7 +30,7 @@ Ma première contribution à ce projet était petite. En mars 2026, il ne compil
 
 Une image décodée ne va pas directement à l'écran. Elle entre dans une courte file, et le moteur de rendu en choisit une quand il est prêt à dessiner. Le panneau mesurait les deux côtés de cette file et rien de ce qui se passait dedans.
 
-Pourquoi une file ? Le Wi-Fi livre les images de façon irrégulière, alors que l'écran en veut une à un rythme constant. Une courte attente cache la différence, et c'est aussi un délai entre le pouce et l'image. Décider combien de temps retenir chaque image, c'est ce qu'on appelle la cadence.
+Pourquoi une file ? Le Wi-Fi livre les images de façon irrégulière, alors que l'écran en veut une à un rythme constant. Une courte attente cache la différence, et c'est aussi un délai entre le pouce et l'image. Décider combien de temps retenir chaque image, c'est ce qu'on appelle la cadence. Si le Wi-Fi lui-même est le maillon faible, il vaut mieux commencer par [le mesurer pièce par pièce](https://antoineboucher.info/CV/blog/fr/posts/home-wifi-audit-with-claude/).
 
 Le compromis se sent bien ci-dessous. Augmentez l'attente voulue jusqu'à ce que les marques orange disparaissent, puis regardez l'âge que l'image a pris. Allez-y lentement : pendant un moment rien ne change, parce qu'une attente ne compte que lorsqu'elle atteint le prochain battement de l'écran.
 
@@ -82,15 +82,23 @@ Si trop d'images s'accumulent, l'échéance est ignorée pour qu'un rendu bloqu�
 
 C'est avec la New Nintendo 3DS que les choses se corsent. [Artemis-N3DS](https://antoineboucher.info/CV/blog/fr/projects/notes/artemis-n3ds/) est mon fork de [moonlight-N3DS, de zoeyjodon](https://github.com/zoeyjodon/moonlight-N3DS), la version que la plupart des gens devraient regarder en premier. La New 3DS a un décodeur H.264 matériel. La 3DS d'origine doit décoder en logiciel et y perd des images.
 
-L'écran du haut fait 400 pixels sur 240. Le profil à faible latence demande donc exactement cette taille au PC, à 60 images par seconde et 1 Mbps. La capture de la Switch plus haut tournait à 12. Un menu dessiné par-dessus l'image en cacherait presque tout : la vidéo garde l'écran du haut et le reste descend sur celui du bas, soit la manette, la souris, le clavier, le zoom et les statistiques. Cet écran a aussi un coût. Redessiner du texte prend du temps à la vidéo, alors il est rafraîchi bien moins souvent que l'image. Quand la console prend du retard, les images périmées sont sautées, le même choix que sur la Switch.
+L'écran du haut fait 400 pixels sur 240. Le profil à faible latence demande donc exactement cette taille au PC, à 60 images par seconde et 1 Mbps. La capture de la Switch plus haut tournait à 12. Un menu dessiné par-dessus l'image en cacherait presque tout : la vidéo garde l'écran du haut et le reste descend sur celui du bas, soit la manette, la souris, le clavier, le zoom et les statistiques.
+
+Cet écran a aussi un coût. Redessiner du texte prend du temps à la vidéo, alors il est rafraîchi bien moins souvent que l'image. Quand la console prend du retard, les images périmées sont sautées, le même choix que sur la Switch.
 
 ## Quand le jeu tourne sur la console
 
 L'étape suivante était de se passer du PC. [sm64coopdx](https://github.com/coop-deluxe/sm64coopdx), de la Coop Deluxe Team, est une version coopérative en ligne du portage PC de Super Mario 64. Le moteur multijoueur et ses mods Lua sont leur travail. [Mon fork](https://antoineboucher.info/CV/blog/fr/projects/notes/sm64coopdx-switch-n3ds/) ajoute la couche qui parle à la console, pour la Switch puis la New 3DS : l'affichage, les commandes, le son et les fils d'exécution. Il ne contient aucune donnée du jeu : il faut votre propre copie légale de la ROM nord-américaine.
 
-Le plus beau bogue du projet était sur la 3DS. La version installée mourait au démarrage avec « Citro3D could not start », Citro3D étant la bibliothèque graphique. Les émulateurs la faisaient tourner. Le même programme lancé depuis le Homebrew Launcher aussi. La cause était un seul réglage du paquet, qui demandait la mémoire de la 3DS d'origine : 64 Mo, dont le jeu occupait déjà environ 63. Il ne restait rien pour le graphisme. Les émulateurs ignorent ce réglage et le lanceur fournit le sien, si bien que seule une vraie console pouvait montrer le problème. La version 0.0.3 demande la configuration de la New 3DS, 124 Mo, et un test vérifie maintenant le paquet.
+Le plus beau bogue du projet était sur la 3DS. La version installée mourait au démarrage avec « Citro3D could not start », Citro3D étant la bibliothèque graphique. Les émulateurs la faisaient tourner. Le même programme lancé depuis le Homebrew Launcher aussi.
+
+La cause était un seul réglage du paquet, qui demandait la mémoire de la 3DS d'origine : 64 Mo, dont le jeu occupait déjà environ 63. Il ne restait rien pour le graphisme. Les émulateurs ignorent ce réglage et le lanceur fournit le sien, si bien que seule une vraie console pouvait montrer le problème. La version 0.0.3 demande la configuration de la New 3DS, 124 Mo, et un test vérifie maintenant le paquet.
 
 Sur la plupart des puces graphiques, un jeu peut exécuter son propre petit programme pour colorer chaque pixel. Ce programme s'appelle un nuanceur de pixels, et beaucoup d'effets en dépendent.
 
 La puce graphique n'a pas de nuanceurs de pixels programmables. Le rendu traduit donc les effets courants du jeu vers les étages fixes de la puce, et compte les dessins qu'il ne peut pas reproduire au lieu de les cacher. La cible est de 30 images par seconde, stables. Mes propres notes de portage disent encore de ne pas le qualifier de jouable avant qu'il passe une liste de vérifications sur une vraie console, du son qui ne coupe jamais à une séance de 30 minutes sans que la mémoire grossisse.
+
+## Si votre diffusion semble en retard
+
+Un panneau qui affiche 12 Mbps et un signal complet peut encore cacher le délai qu'on sent dans le pouce. Regardez le temps entre *décodée* et *choisie* avant de toucher au débit. Un débit plus bas donne des images plus légères, et il ne change rien pour une image déjà rendue sur la console, qui attend son tour.
 

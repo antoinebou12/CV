@@ -77,13 +77,13 @@ Here are the 79 points behind my chart, sorted by where they seem to come from. 
 
 The calculation is right every time. All 79 points promise C$379 for 2030. The seven ordinary days alone promise C$500, and adding the three rows that repeat C$597 nearly doubles that, to C$989. None of these numbers is a forecast of anything except the rows I chose.
 
-The mixture set one more trap, further down in the notebook. The file lists the ordinary days first and the calendar after, so its rows are not in date order. A regression line doesn't mind, because it looks at each point alone. A simulation of future prices does mind: mine measured the step from each row to the next, and one step went from C$597.24 in 2023 back to C$8.31 in 1974. The [project page](https://antoineboucher.info/CV/blog/projects/notes/legostracker/) shows what that did to the chart.
+The mixture set one more trap, further down in the notebook. The file lists the ordinary days first and the calendar after, so its rows are not in date order. A regression line doesn't mind, because it looks at each point alone. [A simulation of future prices](https://antoineboucher.info/CV/blog/posts/predicting-stock-prices-monte-carlo/) does mind: mine measured the step from each row to the next, and one step went from C$597.24 in 2023 back to C$8.31 in 1974. The [project page](https://antoineboucher.info/CV/blog/projects/notes/legostracker/) shows what that did to the chart.
 
 The current value is just as fragile. My February file says C$597. On the page I captured for the article, the same sealed set is worth C$265. The set had not changed. The estimate had.
 
 ## If I did it again
 
-I would keep only the rows with irregular dates, the ones that look like sales, and accept having about ten points instead of eighty. That is too few to draw a line to 2030: on the seven ordinary days, it also says the set was worth minus C$1,442 in 1965. I would store the currency beside each amount, and scrape the same page every month, since the movement of the estimate tells more about the method than any single reading. And I would leave set 001-1 out of my retirement plans.
+I would keep only the rows with irregular dates, the ones that look like sales, and accept having about ten points instead of eighty. That is too few to draw a line to 2030: on the seven ordinary days, it also says the set was worth minus C$1,442 in 1965. I would store the currency beside each amount, and scrape the same page every month, since the movement of the estimate tells more about the method than any single reading. A few range checks, like the ones I ran on [a salary guide](https://antoineboucher.info/CV/blog/posts/salary-guide-2023-results/), would flag the odd rows first. And I would leave set 001-1 out of my retirement plans.
 
 *Diagram: Two questions to ask each row before it reaches the model.*
 

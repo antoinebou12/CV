@@ -236,5 +236,5 @@ I'm not buying anything yet. TP-Link has newer software for the X10, but its pag
 4. Start the recorder and leave it on until the next drop.
 5. Save the router's log if you can, before a restart erases it.
 
-After that, change one thing at a time. If you like this kind of tinkering, [my homelab story](https://antoineboucher.info/CV/blog/posts/home-networking-evolution/) is where mine started.
+After that, change one thing at a time. If you like this kind of tinkering, [my homelab story](https://antoineboucher.info/CV/blog/posts/home-networking-evolution/) is where mine started. I have also used Claude Code to [bring my TV's setup back](https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/) and to [copy my game saves from the Xbox cloud](https://antoineboucher.info/CV/blog/posts/xbox-gta-6-saves-to-pc/).
 

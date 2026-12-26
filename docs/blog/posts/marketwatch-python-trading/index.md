@@ -54,7 +54,7 @@ marketwatch --> Your script: An error
 
 ## A bot that woke up every five minutes
 
-A client is only interesting if something uses it. In the repository I added a GitHub Actions workflow scheduled every five minutes, meant to follow nine large stocks in a game created for the purpose and to buy or sell 100 shares whenever a 20-period moving average crossed an 80-period one. It was the same rule I had [run over the whole S&P 500](https://antoineboucher.info/CV/blog/posts/batchbacktesting-engine/) a few months earlier, this time placing orders instead of reading history.
+A client is only interesting if something uses it. In the repository I added a GitHub Actions workflow scheduled every five minutes. It was meant to follow nine large stocks in a game created for the purpose, and to buy or sell 100 shares whenever a 20-period moving average crossed an 80-period one. It was the same rule I had [run over the whole S&P 500](https://antoineboucher.info/CV/blog/posts/batchbacktesting-engine/) a few months earlier, this time placing orders instead of reading history.
 
 A moving average is the average of the latest prices, recalculated each time a new one arrives. Here a period is one price reading. The average over 20 readings turns quickly, the one over 80 turns slowly, and the rule takes the moment they cross as a sign that the direction has changed.
 

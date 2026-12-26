@@ -80,7 +80,7 @@ Applying the same average growth for 250 steps gives roughly $179 instead of $20
 
 I would keep the simulation and stop quoting its average. The useful output is the width: how far the price could drift if volatility stays what it was and nothing surprising happens. Both assumptions fail regularly, since volatility comes in clusters and earnings days make prices jump.
 
-I would also repeat the test over many start dates and count how often the real price falls inside the 5th to 95th percentile band. One year and two stocks cannot settle that. It is the same trap as [reading the top of a backtest leaderboard](https://antoineboucher.info/CV/blog/posts/batchbacktesting-engine/), and like that article, this one is about method and is no advice on buying either stock.
+I would check that the dates are in order before anything else, because [the same method went wrong on a LEGO set](https://antoineboucher.info/CV/blog/posts/economics-lego-data-science/) that way. I would also repeat the test over many start dates and count how often the real price falls inside the 5th to 95th percentile band. One year and two stocks cannot settle that. It is the same trap as [reading the top of a backtest leaderboard](https://antoineboucher.info/CV/blog/posts/batchbacktesting-engine/), and like that article, this one is about method and is no advice on buying either stock.
 
 That band is easy to picture. Sort the thousand simulated prices for one day, drop the 50 lowest and the 50 highest, and keep the 900 in the middle. If the model is honest about its uncertainty, the real price should fall inside the band about nine times out of ten.
 

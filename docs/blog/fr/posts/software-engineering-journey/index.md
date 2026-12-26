@@ -12,7 +12,7 @@
 
 
 
-Les premiers programmes auxquels j'ai vraiment tenu étaient de petits jeux Flash, écrits au secondaire vers 2010. En août 2026, j'ai soutenu un mémoire de maîtrise sur l'usure de surface en infographie temps réel et, le même mois, j'ai commencé un stage à La Caisse, où je participe au passage d'applications vers des conteneurs sur AWS. Voici la route entre les deux, y compris les arrêts qui ressemblaient à des détours : un makerspace, un hydroglisseur, un laboratoire d'imagerie et un club de trading.
+Les premiers programmes auxquels j'ai vraiment tenu étaient de petits jeux Flash, écrits au secondaire vers 2010. En août 2026, j'ai soutenu un mémoire de maîtrise sur l'usure de surface en infographie temps réel et, le même mois, j'ai commencé un stage à La Caisse, où je participe au passage d'applications vers des conteneurs sur AWS, deux ans après [une première certification AWS](https://antoineboucher.info/CV/blog/fr/posts/aws-certified-cloud-practitioner/). Voici la route entre les deux, y compris les arrêts qui ressemblaient à des détours : un makerspace, un hydroglisseur, un laboratoire d'imagerie et un club de trading.
 
 Les étapes se chevauchent, alors les voici dans l'ordre avant les histoires.
 
@@ -53,7 +53,9 @@ Je suis arrivé à l'École de technologie supérieure (ÉTS) par le cheminement
 
 ![Petit prototype d'hydroglisseur sur un plancher de gymnase, avec une jupe bleue, un ventilateur jaune et un anneau de mousse bleue autour de l'hélice arrière](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/images/ets-hydroglisseur-prototype.png "L'hydroglisseur de l'ÉTS : la sustentation au centre, l'électronique dans la boîte, du ruban partout ailleurs.")
 
-J'ai retrouvé le même problème en logiciel depuis. Pendant le baccalauréat (2018 à 2023, avec [tous les cours énumérés ici](https://antoineboucher.info/CV/blog/fr/posts/ets-courses-timeline/)), mes stages consistaient surtout à relier des systèmes qui n'avaient pas été conçus ensemble. Chez Wandrian, c'étaient les paiements et une nouvelle interface de réservation pour des billets de train italiens, avec les tests Selenium qui en repéraient les régressions. Chez Power Go, un analyseur pour des catalogues de fournisseurs reçus en XML, JSON, CSV ou Excel. Chez Intact, en 2022, un parcours d'inscription en six étapes et des services de connexion en Kotlin, sur des microservices comptant plus de 10 000 utilisateurs actifs.
+J'ai retrouvé le même problème en logiciel depuis. Pendant le baccalauréat (2018 à 2023, avec [tous les cours énumérés ici](https://antoineboucher.info/CV/blog/fr/posts/ets-courses-timeline/)), mes stages consistaient surtout à relier des systèmes qui n'avaient pas été conçus ensemble.
+
+Chez Wandrian, c'étaient les paiements et une nouvelle interface de réservation pour des billets de train italiens, avec les tests Selenium qui en repéraient les régressions. Chez Power Go, un analyseur pour des catalogues de fournisseurs reçus en XML, JSON, CSV ou Excel. Chez Intact, en 2022, un parcours d'inscription en six étapes et des services de connexion en Kotlin, sur des microservices comptant plus de 10 000 utilisateurs actifs.
 
 Les catalogues de fournisseurs montrent bien ce que relier veut dire. Un fournisseur envoie son prix dans une colonne Excel, un autre dans une balise XML, un troisième dans un champ JSON. L'analyseur lit chaque format à sa façon et remet au reste du programme une seule sorte de produit. Ensuite, plus personne n'a besoin de savoir d'où il venait.
 
@@ -83,7 +85,9 @@ Pendant ce temps, je m'occupais d'un club étudiant. J'ai présidé AlgoÉTS, le
 
 J'ai commencé à enseigner en février 2024, comme chargé de travaux pratiques à l'ÉTS, en développement mobile, en projet intégrateur et en bases de données. En septembre, j'ai pris un deuxième poste à Polytechnique Montréal, dans le cours de DevSecOps (LOG 8100).
 
-À Polytechnique, le travail tenait autant de la salle de classe que de l'exploitation. Une vingtaine d'équipes travaillaient en même temps dans un espace GitLab que j'avais monté et que je maintenais : les dépôts, les gabarits CI/CD et les exécuteurs qui les font tourner. Une erreur dans un gabarit se retrouve dans vingt projets d'un coup. Les exécuteurs doivent tenir pendant la semaine de remise, et un laboratoire qui ne marche que sur mon portable n'est pas un laboratoire. En classe, j'aidais à déboguer Docker et Kubernetes, et nous travaillions des scénarios de sécurité fondés sur les risques courants décrits par l'OWASP.
+À Polytechnique, le travail tenait autant de la salle de classe que de l'exploitation. Une vingtaine d'équipes travaillaient en même temps dans un espace GitLab que j'avais monté et que je maintenais : les dépôts, les gabarits CI/CD et les exécuteurs qui les font tourner. Une erreur dans un gabarit se retrouve dans vingt projets d'un coup. Les exécuteurs doivent tenir pendant la semaine de remise, et un laboratoire qui ne marche que sur mon portable n'est pas un laboratoire.
+
+En classe, j'aidais à déboguer Docker et Kubernetes, et nous travaillions des scénarios de sécurité fondés sur les risques courants décrits par l'OWASP.
 
 CI/CD veut dire qu'une machine construit, vérifie et livre le code chaque fois que quelqu'un le modifie. La liste des étapes est écrite dans un fichier, et un exécuteur est le programme qui les accomplit. La plupart de ces étapes sont les mêmes pour toutes les équipes. Elles vivent donc dans un seul gabarit, que chaque projet emprunte.
 

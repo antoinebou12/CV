@@ -67,7 +67,9 @@ Fil principal --> Vous: Dessine les dossiers
 
 ## Ce qu'il faut savoir avant de l'essayer
 
-Elle a les limites d'un projet de trois jours. Avec S3, elle demande une seule page de résultats au serveur, c'est-à-dire les 1 000 premiers objets. Les noms arrivent en ordre alphabétique : dans un compartiment de 2 500 fichiers, on voit les `chairs` et pas les `windows`, sans aucun message. La bibliothèque de MinIO, elle, redemande jusqu'à ce que la liste soit complète. Passer d'une connexion S3 à une autre peut continuer d'afficher la première jusqu'à ce qu'on télécharge un fichier ou qu'on redémarre Blender. J'ai aussi commencé une recherche tolérante aux fautes de frappe que le panneau n'utilise pas encore ; la boîte compare du texte simple.
+Elle a les limites d'un projet de trois jours. Avec S3, elle demande une seule page de résultats au serveur, c'est-à-dire les 1 000 premiers objets. Les noms arrivent en ordre alphabétique : dans un compartiment de 2 500 fichiers, on voit les `chairs` et pas les `windows`, sans aucun message. La bibliothèque de MinIO, elle, redemande jusqu'à ce que la liste soit complète.
+
+Passer d'une connexion S3 à une autre peut continuer d'afficher la première jusqu'à ce qu'on télécharge un fichier ou qu'on redémarre Blender. J'ai aussi commencé une recherche tolérante aux fautes de frappe que le panneau n'utilise pas encore ; la boîte compare du texte simple.
 
 Les clés d'accès sont enregistrées dans les préférences de Blender. Créez une clé qui donne accès à un seul compartiment et à rien d'autre, et ne partagez pas un dossier de préférences qui la contient.
 

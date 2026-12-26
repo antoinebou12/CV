@@ -63,7 +63,7 @@ I would ask the same four questions today, and one before them: what do you alre
 
 *Diagram: A first direction only. Try the product with the people who will answer before you sign anything.*
 
-For a store like this one but with no phone system, I would start with Chatwoot. Check prices and channels on each vendor's site, because both change often. Then send the chat a real question in each language, late in the evening. What happens to that message until morning tells you more than the list of features.
+For a store like this one but with no phone system, I would start with Chatwoot. Check prices and channels on each vendor's site, because both change often. If you do host it yourself, [a reverse proxy](https://antoineboucher.info/CV/blog/posts/reverse-proxy-infrastructure/) can give it an address and a certificate. Then send the chat a real question in each language, late in the evening. What happens to that message until morning tells you more than the list of features.
 
 Here is that test in small. Move the hour, change the question, then turn the bot off.
 

@@ -30,7 +30,7 @@ My first contribution was a small one to that project. In March 2026 it no longe
 
 A decoded frame does not go straight to the screen. It enters a short queue, and the renderer picks one when it is ready to draw. The panel measured both sides of that queue and nothing inside it.
 
-Why have a queue at all? Wi-Fi delivers frames unevenly, while the screen wants one at a steady beat. A short wait hides the difference, and it is also a delay between your thumb and the picture. Deciding how long to hold each frame is called frame pacing.
+Why have a queue at all? Wi-Fi delivers frames unevenly, while the screen wants one at a steady beat. A short wait hides the difference, and it is also a delay between your thumb and the picture. Deciding how long to hold each frame is called frame pacing. If the Wi-Fi itself is the weak part, [measuring it room by room](https://antoineboucher.info/CV/blog/posts/home-wifi-audit-with-claude/) comes first.
 
 You can feel the trade below. Raise the planned wait until the orange marks are gone, then look at how old the picture has become. Raise it slowly: for a while nothing changes, because a wait only counts once it reaches the next beat of the screen.
 
@@ -82,15 +82,23 @@ If too many frames pile up, the deadline is ignored so that a stalled renderer c
 
 The New Nintendo 3DS is where this stops being comfortable. [Artemis-N3DS](https://antoineboucher.info/CV/blog/projects/notes/artemis-n3ds/) is my fork of [zoeyjodon's moonlight-N3DS](https://github.com/zoeyjodon/moonlight-N3DS), which is the version most people should look at first. The New 3DS has a hardware H.264 decoder. The original 3DS has to decode in software and drops frames for it.
 
-The top screen is 400 by 240 pixels, so the low-latency profile asks the PC for exactly that, at 60 frames per second and 1 Mbps. The Switch capture above was running at 12. A menu drawn over the picture would hide most of it, so the video keeps the top screen and everything else moves to the bottom one: gamepad, mouse, keyboard, zoom and statistics. That screen has a cost too. Redrawing text takes time away from video, so it is refreshed far less often than the picture. When the console falls behind, stale frames are skipped, the same choice as on the Switch.
+The top screen is 400 by 240 pixels, so the low-latency profile asks the PC for exactly that, at 60 frames per second and 1 Mbps. The Switch capture above was running at 12. A menu drawn over the picture would hide most of it, so the video keeps the top screen and everything else moves to the bottom one: gamepad, mouse, keyboard, zoom and statistics.
+
+That screen has a cost too. Redrawing text takes time away from video, so it is refreshed far less often than the picture. When the console falls behind, stale frames are skipped, the same choice as on the Switch.
 
 ## When the game runs on the handheld
 
 The next step was to leave the PC out. [sm64coopdx](https://github.com/coop-deluxe/sm64coopdx), by the Coop Deluxe Team, is an online co-op version of the Super Mario 64 PC port. The multiplayer engine and its Lua mods are their work. [My fork](https://antoineboucher.info/CV/blog/projects/notes/sm64coopdx-switch-n3ds/) adds the layer that talks to the console, for the Switch and then the New 3DS: drawing, controls, sound and threads. It contains no game data, so you need your own legal copy of the North American ROM.
 
-The best bug of the project was on the 3DS. The installed version died at startup with "Citro3D could not start", Citro3D being the graphics library. The emulators ran it. So did the same program started from the Homebrew Launcher. The cause was one setting in the package, which asked for the memory layout of the original 3DS: 64 MB, of which the game already filled about 63. There was nothing left for graphics. Emulators ignore that setting and the launcher supplies its own, so only a real console could show the problem. Version 0.0.3 asks for the New 3DS layout, 124 MB, and a test now checks the package.
+The best bug of the project was on the 3DS. The installed version died at startup with "Citro3D could not start", Citro3D being the graphics library. The emulators ran it. So did the same program started from the Homebrew Launcher.
+
+The cause was one setting in the package, which asked for the memory layout of the original 3DS: 64 MB, of which the game already filled about 63. There was nothing left for graphics. Emulators ignore that setting and the launcher supplies its own, so only a real console could show the problem. Version 0.0.3 asks for the New 3DS layout, 124 MB, and a test now checks the package.
 
 On most graphics chips, a game can run a small program of its own to colour every pixel. That program is called a pixel shader, and many effects depend on it.
 
 The graphics chip has no programmable pixel shaders, so the renderer translates the game's common effects into the fixed stages the chip offers, and counts the draws it cannot reproduce instead of hiding them. The target is a steady 30 frames per second. My own port notes still say not to call it playable until it gets through a list of checks on a real console, from sound that never cuts out to a 30-minute session without memory growth.
+
+## If your stream feels late
+
+A panel that says 12 Mbps and full signal can still hide the delay you feel in your thumb. Look at the time between *decoded* and *picked* before you change the bitrate. A lower bitrate makes the frames smaller, and it does nothing for a frame that is already on the console, waiting its turn.
 

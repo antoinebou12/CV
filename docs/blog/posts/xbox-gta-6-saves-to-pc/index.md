@@ -107,3 +107,5 @@ You don't need my modified version: Save Garage has a download button of its own
 
 [Save Garage](https://github.com/NotHGM/save-garage) is free, open source (GPL-3.0) and made by NotHGM. Its Xbox cloud support [came from LotteWS](https://github.com/NotHGM/save-garage/pull/120). The zip follows the backup layout of [GTA 6 Save to Anything](https://github.com/Noamb15/gta6-save-to-anything) by Noamb15.
 
+For two other jobs done with Claude Code, see [how I measured my home Wi-Fi](https://antoineboucher.info/CV/blog/posts/home-wifi-audit-with-claude/) and [how I got my TV's setup back](https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/).
+

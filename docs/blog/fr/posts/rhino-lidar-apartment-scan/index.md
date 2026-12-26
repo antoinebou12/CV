@@ -12,7 +12,7 @@
 
 
 
-En janvier 2024, nous cherchions comment aménager notre appartement, et les distances se jugent mal à l'œil. J'en ai donc fait le tour avec un iPhone en laissant le capteur LiDAR mesurer à ma place. À la fin de la soirée, nous avions sur le téléphone un modèle 3D de tout le logement, avec ses dimensions, et un cercle rouge autour d'une porte.
+En janvier 2024, nous cherchions comment aménager notre appartement, et les distances se jugent mal à l'œil. J'en ai donc fait le tour avec un iPhone en laissant mesurer à ma place le capteur LiDAR, qui chronomètre le retour de la lumière. À la fin de la soirée, nous avions sur le téléphone un modèle 3D de tout le logement, avec ses dimensions, et un cercle rouge autour d'une porte.
 
 ![Modèle 3D d'un appartement dans iRhino, avec des murs blancs, des dimensions approximatives en mètres et des meubles en boîtes rouges, vertes et bleues](https://antoineboucher.info/CV/blog/posts/rhino-lidar-apartment-scan/images/irhino-room-model.jpg "La numérisation dans iRhino. Les boîtes de couleur sont les meubles reconnus par le téléphone.")
 

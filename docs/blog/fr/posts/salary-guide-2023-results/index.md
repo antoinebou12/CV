@@ -92,3 +92,5 @@ Une limite de trois laisse beaucoup de place au-dessus des fourchettes honnêtes
 
 J'ai laissé le guide 2024 de côté pour l'instant. Ses fourchettes de niveau débutant ne sont pas fiables dans les données enregistrées, et il est en français alors que l'édition 2023 est en anglais. Il faudra donc apparier les titres d'emploi avant de pouvoir dire comment la paie a bougé en un an.
 
+Trois tests courts suffisent à trouver les lignes qui auraient pu me tromper. La même prudence s'impose avec [l'historique de prix d'un ensemble LEGO](https://antoineboucher.info/CV/blog/fr/posts/economics-lego-data-science/), où deux sortes de lignes étaient mêlées dans un même fichier.
+

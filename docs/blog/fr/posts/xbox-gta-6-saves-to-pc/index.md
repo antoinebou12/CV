@@ -107,3 +107,5 @@ Vous n’avez pas besoin de ma version modifiée : Save Garage a son propre bou
 
 [Save Garage](https://github.com/NotHGM/save-garage) est gratuit, à code ouvert (GPL-3.0), et créé par NotHGM. Sa prise en charge du nuage Xbox [vient de LotteWS](https://github.com/NotHGM/save-garage/pull/120). Le fichier zip suit le format de sauvegarde de [GTA 6 Save to Anything](https://github.com/Noamb15/gta6-save-to-anything), de Noamb15.
 
+Pour deux autres travaux faits avec Claude Code, voyez [comment j’ai mesuré mon Wi-Fi](https://antoineboucher.info/CV/blog/fr/posts/home-wifi-audit-with-claude/) et [comment j’ai retrouvé les réglages de ma télé](https://antoineboucher.info/CV/blog/fr/posts/lg-tv-chromecast-setup/).
+
