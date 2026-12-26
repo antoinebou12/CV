@@ -57,6 +57,8 @@ Ces cours semblent loin d'un ordinateur. Pourtant, le frottement vient de la sta
 
 À l'ÉTS, un stage prend la place d'une session de cours. Les miens ont été trois sortes de logiciels : des billets de train, des inventaires de fournisseurs et l'inscription à une application d'assurance. [L'article sur mon parcours]({{< ref "/posts/software-engineering-journey/index.fr.md" >}}) raconte ce que j'y ai fait.
 
+Chaque stage compte aussi comme un court programme à part entière. L'ÉTS m'a décerné trois microprogrammes de 1er cycle en enseignement coopératif, en mars 2020, en juin 2021 et en juin 2022.
+
 | Session | Cours |
 |---|---|
 | Automne 2020 | Deuxième stage, chez Power Go |

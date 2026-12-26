@@ -48,6 +48,8 @@ These courses look far from a computer. Yet statics and dynamics is where fricti
 
 At ÉTS a co-op takes the place of a term of courses. Mine were three different kinds of software: train tickets, supplier inventories, and signing up for an insurance app. [The article about my path](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/) tells what I built there.
 
+Each co-op also counts as a short program of its own. ÉTS awarded me three undergraduate microprograms in cooperative education, in March 2020, June 2021 and June 2022.
+
 | Term | Courses |
 |---|---|
 | Autumn 2020 | Second co-op, at Power Go |
