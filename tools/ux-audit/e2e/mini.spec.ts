@@ -37,3 +37,17 @@ for (const lang of LANGS) for (const [name, path] of found)
     expect(await overflow(page)).toEqual([]);
     await checkAxe(page);
   });
+
+for (const lang of LANGS)
+  test(`the course map shows every listed course, and no result ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'posts/ets-courses-timeline/'));
+    const demo = page.locator('[data-lab="courses"]'), dots = demo.locator('circle.fa, circle.dim');
+    await demo.scrollIntoViewIfNeeded();
+    const listed = (await page.locator('table').allInnerTexts()).join('\n').match(/\([A-Z]{3}\s\d{3}\)/g) || [];
+    await expect(dots).toHaveCount(new Set(listed).size);
+    let rows = 0;
+    for (const button of await demo.locator('[data-subject]:not([data-subject="taught"])').all()) { await button.click(); rows += await demo.locator('li').count(); }
+    expect(rows).toBe(await dots.count());
+    const courses = await demo.evaluate(d => JSON.parse((d as HTMLElement).dataset.courses!));
+    for (const course of courses) expect(Object.keys(course).sort()).toEqual(['code', 'name', 'subject', 'taught', 'term']);
+  });

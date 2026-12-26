@@ -1,0 +1,13 @@
+rectangle "Real sample,\nrubbed on a bench" as a
+component "Sensor reads\nits relief" as b
+rectangle "Measured wear" as c
+rectangle "Simulated object,\nsliding on a floor" as x
+component "Contact writes\nin the texture" as y
+rectangle "Simulated wear" as z
+component "Compare" as k
+a -down-> b
+b -down-> c
+x -down-> y
+y -down-> z
+c -down-> k
+z -down-> k

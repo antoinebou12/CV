@@ -1,0 +1,60 @@
+# Courses completed at ÉTS, for the article posts/ets-courses-timeline and its demo. No results of any kind here.
+# term: year and season (1 winter, 2 summer, 3 autumn). taught: the term he taught the same course.
+subjects:
+  - { id: machines, name: ["Materials and machines", "Matériaux et machines"] }
+  - { id: science, name: ["Maths and physics", "Maths et physique"] }
+  - { id: code, name: ["Programming and design", "Programmation et conception"] }
+  - { id: data, name: ["Data, networks and systems", "Données, réseaux et systèmes"] }
+  - { id: ops, name: ["DevOps, cloud and security", "DevOps, infonuagique et sécurité"] }
+  - { id: media, name: ["Images, sound and games", "Images, son et jeux"] }
+  - { id: team, name: ["Projects, business and society", "Projets, affaires et société"] }
+courses:
+  - { term: 2017.3, code: TCH 001, in: science, name: ["Science and technology", "Science et technologie"] }
+  - { term: 2017.3, code: TCH 005, in: machines, name: ["Graphic communication", "Communication graphique"] }
+  - { term: 2017.3, code: TCH 006, in: machines, name: ["Materials", "Matériaux"] }
+  - { term: 2017.3, code: TCH 012, in: machines, name: ["Circuits", "Circuits"] }
+  - { term: 2017.3, code: TCH 015, in: machines, name: ["Programmable controllers and sequential logic", "Automates programmables et logique séquentielle"] }
+  - { term: 2017.3, code: TCH 096, in: machines, name: ["Environmental technologies", "Technologies environnementales"] }
+  - { term: 2018.1, code: INF 111, in: code, name: ["Object-oriented programming", "Programmation orientée objet"] }
+  - { term: 2018.1, code: TCH 052, in: data, name: ["Computer systems", "Systèmes informatiques"] }
+  - { term: 2018.1, code: TCH 054, in: data, name: ["Databases", "Bases de données"] }
+  - { term: 2018.1, code: TCH 098, in: team, name: ["Multidisciplinary project", "Projet multidisciplinaire"] }
+  - { term: 2018.3, code: CHM 131, in: science, name: ["Chemistry and materials", "Chimie et matériaux"] }
+  - { term: 2018.3, code: GTI 100, in: data, name: ["Programming and networking for IT engineering", "Programmation et réseautique en génie des TI"] }
+  - { term: 2018.3, code: GTI 210, in: team, name: ["Introduction to IT engineering", "Introduction au génie des TI"] }
+  - { term: 2018.3, code: PRE 011, in: team, name: ["Professional development, health and safety", "Développement professionnel, santé et sécurité"] }
+  - { term: 2019.1, code: COM 115, in: team, name: ["Intercultural communication", "Communication interculturelle"] }
+  - { term: 2019.1, code: LOG 121, in: code, name: ["Object-oriented design", "Conception orientée objet"] }
+  - { term: 2019.1, code: MAT 415, in: science, name: ["Mathematics for IT engineering", "Mathématiques du génie des TI"] }
+  - { term: 2019.3, code: GTI 311, in: media, name: ["Audiovisual signal processing", "Traitement des signaux audiovisuels"] }
+  - { term: 2019.3, code: LOG 210, in: code, name: ["Software analysis and design", "Analyse et conception de logiciels"] }
+  - { term: 2019.3, code: MAT 265, in: science, name: ["Differential equations", "Équations différentielles"] }
+  - { term: 2020.1, code: GTI 350, in: code, name: ["Design and evaluation of user interfaces", "Conception et évaluation des interfaces utilisateurs"] }
+  - { term: 2020.1, code: ING 150, in: science, name: ["Statics and dynamics", "Statique et dynamique"] }
+  - { term: 2020.1, code: MAT 350, in: science, name: ["Probability and statistics", "Probabilités et statistiques"] }
+  - { term: 2020.2, code: MAT 472, in: science, name: ["Linear algebra and geometry of space", "Algèbre linéaire et géométrie de l'espace"] }
+  - { term: 2020.2, code: PEP 110, in: team, name: ["Professional practice and ethics", "Encadrement de la profession et éthique professionnelle"] }
+  - { term: 2020.2, code: PHY 332, in: science, name: ["Electricity and magnetism", "Électricité et magnétisme"] }
+  - { term: 2021.2, code: GTI 411, in: media, name: ["Digital imaging", "Imagerie numérique"] }
+  - { term: 2021.2, code: GTI 510, in: team, name: ["Project management and quality assurance", "Gestion de projets et assurance de la qualité"] }
+  - { term: 2021.2, code: LOG 320, in: code, name: ["Data structures and algorithms", "Structures de données et algorithmes"] }
+  - { term: 2021.2, code: PHY 335, in: science, name: ["Physics of waves", "Physique des ondes"] }
+  - { term: 2021.3, code: ENT 202, in: team, name: ["Introduction to entrepreneurship", "Introduction à l'entrepreneuriat"] }
+  - { term: 2021.3, code: GIA 400, in: team, name: ["Project profitability analysis", "Analyse de rentabilité de projets"] }
+  - { term: 2021.3, code: GTI 780, in: data, name: ["Emerging topics in information technology", "Sujets émergents en technologies de l'information"] }
+  - { term: 2021.3, code: TIN 503, in: team, name: ["Environment, technology and society", "Environnement, technologie et société"] }
+  - { term: 2022.2, code: GTI 320, in: code, taught: 2026.1, name: ["Mathematical programming: patterns and efficient algorithms", "Programmation mathématique : patrons et algorithmes efficaces"] }
+  - { term: 2022.2, code: GTI 515, in: data, name: ["Information systems in companies", "Systèmes d'information dans les entreprises"] }
+  - { term: 2022.2, code: GTI 525, in: code, name: ["Web development technologies", "Technologies de développement Internet"] }
+  - { term: 2022.3, code: GTI 611, in: data, name: ["IP networks", "Réseaux de communication IP"] }
+  - { term: 2022.3, code: GTI 795, in: team, name: ["Final-year project in IT engineering", "Projet de fin d'études en génie des TI"] }
+  - { term: 2022.3, code: LOG 680, in: ops, name: ["Introduction to DevOps", "Introduction à l'approche DevOps"] }
+  - { term: 2023.1, code: GTI 619, in: ops, name: ["Systems security", "Sécurité des systèmes"] }
+  - { term: 2023.1, code: GTI 660, in: data, taught: 2024.2, name: ["Multimedia databases", "Bases de données multimédias"] }
+  - { term: 2023.1, code: GTI 778, in: ops, name: ["Cloud infrastructure and services", "Infrastructures et services infonuagiques"] }
+  - { term: 2023.3, code: ATE 800, in: team, name: ["Academic integrity workshop", "Atelier sur l'intégrité intellectuelle"] }
+  - { term: 2023.3, code: MTI 882, in: media, name: ["Special topics: photorealistic rendering", "Sujets spéciaux : rendu d'images photoréalistes"] }
+  - { term: 2024.2, code: GTS 840, in: data, name: ["Distributed systems in health care", "Systèmes répartis dans le domaine de la santé"] }
+  - { term: 2024.2, code: MGR 850, in: ops, name: ["Internet security", "Sécurité de l'Internet"] }
+  - { term: 2024.2, code: MTI 855, in: media, name: ["Physics of games", "Physique des jeux"] }
+  - { term: 2024.3, code: MTR 801, in: team, name: ["Planning a research project in engineering", "Planification d'un projet de recherche en ingénierie"] }

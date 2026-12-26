@@ -58,9 +58,9 @@ A cube or a torus on a plane runs at interactive speed. The cost climbs sharply 
 
 ## A poster, a defence, a lot of help
 
-The work was shown in pieces before it was a thesis. I presented it as [*Where to Wear?* at GraphQuon in Toronto](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/) in November 2025, then as a poster at CAÉC 2026, the annual congress of student researchers, where I placed second in the Optics category.
+The work was shown in pieces before it was a thesis. I presented it as [*Where to Wear?* at GraphQuon in Toronto](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/) in November 2025, then as [a poster at CAÉC 2026](https://antoineboucher.info/CV/blog/posts/caec-2026-optics-poster/), the annual congress of student researchers, where I placed second in the Optics category.
 
-I defended the thesis on 14 August 2026 and submitted it on 10 October 2026. Its title is *Couplage contact-apparence pour l'usure de surfaces microstructurées en simulation interactive*. The manuscript is not public.
+I defended the thesis on 14 August 2026, and the degree was awarded on 7 October 2026. Its title is *Couplage contact-apparence pour l'usure de surfaces microstructurées en simulation interactive*. The manuscript is not public.
 
 ![Four people standing in front of two screens showing the thesis title slide, beside an ÉTS lectern](https://antoineboucher.info/CV/blog/posts/thesis-wear-texture-space/images/thesis-title-slide-group.webp "At ÉTS, in front of the title slide.")
 

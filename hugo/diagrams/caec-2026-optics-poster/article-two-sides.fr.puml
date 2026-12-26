@@ -1,0 +1,13 @@
+rectangle "Vrai échantillon,\nfrotté sur un banc" as a
+component "Le capteur lit\nson relief" as b
+rectangle "Usure mesurée" as c
+rectangle "Objet simulé,\nqui glisse au sol" as x
+component "Le contact écrit\ndans la texture" as y
+rectangle "Usure simulée" as z
+component "Comparer" as k
+a -down-> b
+b -down-> c
+x -down-> y
+y -down-> z
+c -down-> k
+z -down-> k

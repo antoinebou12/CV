@@ -1,0 +1,22 @@
+rectangle "Statics and dynamics\n2020" as a0
+rectangle "Linear algebra\n2020" as a1
+rectangle "Digital imaging\n2021" as a2
+rectangle "Photorealistic rendering\n2023" as a3
+rectangle "Physics of games\n2024" as a4
+component "Thesis on\nsurface wear" as a5
+rectangle "Databases\n2018" as b0
+rectangle "IP networks\n2022" as b1
+rectangle "DevOps\n2022" as b2
+rectangle "Cloud services\n2023" as b3
+rectangle "Internet security\n2024" as b4
+component "Platform and\nDevOps jobs" as b5
+a0 -down-> a1
+a1 -down-> a2
+a2 -down-> a3
+a3 -down-> a4
+a4 -down-> a5
+b0 -down-> b1
+b1 -down-> b2
+b2 -down-> b3
+b3 -down-> b4
+b4 -down-> b5

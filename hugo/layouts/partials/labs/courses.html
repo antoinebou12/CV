@@ -1,0 +1,16 @@
+{{- $fr := eq .Lang "fr" -}}{{- $n := cond $fr 1 0 -}}{{- $data := hugo.Data.ets_courses -}}
+{{- $list := slice -}}
+{{- range $data.courses -}}
+  {{- $list = $list | append (dict "term" (float .term) "code" .code "subject" (index . "in") "name" (index .name $n) "taught" (float (.taught | default 0))) -}}
+{{- end -}}
+<div class="demo mini" data-lab="courses" data-courses="{{ $list | jsonify }}" hidden>
+  <p class="demo-ask">{{ if $fr }}J’étudiais quoi, et quand ?{{ else }}What was I studying, and when?{{ end }}</p>
+  <div class="demo-row course-pick" role="group" aria-label="{{ if $fr }}Sujets{{ else }}Subjects{{ end }}">
+    {{- range $data.subjects }}<button type="button" data-subject="{{ .id }}" aria-pressed="false">{{ index .name $n }}</button>{{ end -}}
+    <button type="button" data-subject="taught" aria-pressed="false">{{ if $fr }}Ceux que j’ai enseignés{{ else }}The ones I taught{{ end }}</button>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <p class="demo-say" data-out role="status"></p>
+  <ul class="course-list" data-list></ul>
+  <p class="demo-note">{{ if $fr }}Un point par cours, à la session où je l’ai terminé. Le classement par sujet est le mien. Les stages et le mémoire n’y sont pas.{{ else }}One dot for each course, in the term I finished it. The sorting by subject is mine. The co-ops and the thesis are left out.{{ end }}</p>
+</div>

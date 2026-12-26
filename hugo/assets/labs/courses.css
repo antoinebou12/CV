@@ -1,0 +1,8 @@
+[data-lab="courses"] .course-pick { display: flex; flex-wrap: wrap; gap: .5rem; }
+[data-lab="courses"] .dim { fill: var(--text-muted); opacity: .55; }
+[data-lab="courses"] .ring { fill: none; stroke: var(--lab-b); stroke-width: 2; }
+[data-lab="courses"] text.lane.on { fill: var(--lab-a); font-weight: 700; }
+.demo[data-lab="courses"] .course-list { margin: .75rem 0 0 !important; padding: 0 !important; list-style: none !important; }
+.demo[data-lab="courses"] .course-list li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0 .75rem; margin: 0; padding: .3rem 0; border-top: 1px solid var(--surface-border); }
+[data-lab="courses"] .course-list span { color: var(--text-muted); }
+[data-lab="courses"] .course-list span::first-letter { text-transform: uppercase; }
