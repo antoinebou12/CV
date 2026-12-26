@@ -293,7 +293,7 @@ education:
 # Newest first, like the rest of the page. `degree` is the position in `education`.
 path:
   - { degree: 0, year: ["Aug 2026", "août 2026"], text: ["Defended my thesis", "Soutenance de mon mémoire"] }
-  - { degree: 0, year: ["2026", "2026"], text: ["2nd place in Optics for my poster at the CAÉC research congress", "2e place en optique pour mon affiche au congrès de recherche CAÉC"] }
+  - { degree: 0, year: ["Mar 2026", "mars 2026"], text: ["2nd place in Optics for my poster at the CAÉC research congress", "2e place en optique pour mon affiche au congrès de recherche CAÉC"], post: caec-2026-optics-poster }
   - { degree: 0, year: ["Nov 2025", "nov. 2025"], text: ["Presented my research at the University of Toronto, at GraphQuon", "Présentation de ma recherche à l'Université de Toronto, à GraphQuon"], post: graphquon-2025-university-of-toronto, img: images/education/graphquon-2025.webp }
   - { degree: 0, year: ["Nov 2024", "nov. 2024"], text: ["Built the website of the GraphQuon conference and helped host it at ÉTS", "Création du site de la conférence GraphQuon et aide à son accueil à l'ÉTS"], post: graphquon-2025-university-of-toronto, img: images/education/ets-auditorium.webp }
   - { degree: 0, year: ["Feb 2024", "févr. 2024"], text: ["Started teaching labs at ÉTS", "Début comme chargé de travaux pratiques à l'ÉTS"], job: ets }
@@ -334,7 +334,7 @@ recommendation:
 events:
   presented:
     - { name: ["GraphQuon 2025, University of Toronto", "GraphQuon 2025, Université de Toronto"], text: ["Talk with Sheldon Andrews: \"Where to Wear?\", on simulating how surfaces wear.", "Conférence avec Sheldon Andrews : « Where to Wear? », sur la simulation de l'usure des surfaces."], date: ["Nov 2025", "nov. 2025"], post: graphquon-2025-university-of-toronto }
-    - { name: ["CAÉC 2026, student research congress", "CAÉC 2026, congrès de recherche étudiante"], text: ["Poster on real-time wear, 2nd place in Optics.", "Affiche sur l'usure en temps réel, 2e place en optique."], date: ["2026", "2026"] }
+    - { name: ["CAÉC 2026, student research congress", "CAÉC 2026, congrès de recherche étudiante"], text: ["Poster on real-time wear, 2nd place in Optics.", "Affiche sur l'usure en temps réel, 2e place en optique."], date: ["Mar 2026", "mars 2026"], post: caec-2026-optics-poster }
   attended:
     - { name: ["GraphQuon 2024, ÉTS", "GraphQuon 2024, ÉTS"], text: ["Helped host it and built its website.", "Aide à l'accueil et création du site web."], date: ["Nov 2024", "nov. 2024"], post: graphquon-2025-university-of-toronto }
     - { name: ["Ethereum workshop, Byzantium ÉTS", "Atelier Ethereum, Byzantium ÉTS"], text: ["Deployed a first token on a test network.", "Déploiement d'un premier jeton sur un réseau de test."], date: ["Mar 2024", "mars 2024"], post: byzantium-solidity-ethereum-workshop }

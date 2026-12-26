@@ -1,0 +1,12 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="raking" hidden>
+  <p class="demo-ask">{{ if $fr }}Cette surface est rayée. Où mettre la lampe pour le voir ?{{ else }}This surface is scratched. Where does the lamp have to be?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Hauteur de la lampe :{{ else }}Height of the lamp:{{ end }} <span class="val" data-highout></span><input type="range" data-in="high" min="8" max="90" value="90"></label>
+    <label>{{ if $fr }}Tour de la surface :{{ else }}Walk around the surface:{{ end }} <span class="val" data-turnout></span><input type="range" data-in="turn" min="0" max="355" step="5" value="120"></label>
+    <label class="demo-check"><input type="checkbox" data-in="paint"> {{ if $fr }}Des rayures peintes, sans creux{{ else }}Painted scratches, with no groove{{ end }}</label>
+  </div>
+  <canvas class="rake-view" width="600" height="300" role="img" aria-label="{{ if $fr }}Une surface grise vue de dessus, avec un petit cadran qui montre où est la lampe{{ else }}A grey surface from above, with a small dial that shows where the lamp is{{ end }}"></canvas>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Le relief est inventé, et la surface est mate : ni reflets, ni ombres portées. L’image garde la même clarté moyenne quand la lampe descend, comme un appareil photo qui règle son exposition. L’écart est la différence moyenne de clarté entre les rayures et la surface.{{ else }}The relief is invented and the surface is matte, without reflections or cast shadows. The picture keeps the same average brightness when the lamp comes down, like a camera setting its exposure. The difference is the average gap in brightness between the scratches and the surface.{{ end }}</p>
+</div>

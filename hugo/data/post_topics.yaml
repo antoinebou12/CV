@@ -1,7 +1,7 @@
 # Articles page: every folder in content/posts belongs to one topic (the build stops otherwise). [EN, FR] pairs.
 - id: graphics
   label: ["Graphics and simulation", "Infographie et simulation"]
-  posts: [thesis-wear-texture-space, ipc-toolkit-contact-library, truemapdata-height-maps, mistubavideo-rendered-video, dimension-rust-math-rendering, shadertoy-six-shaders, graphquon-2025-university-of-toronto, snapchat-lens-creator, bloc-blender-cloud-storage, blender-python-packages, kinectron-p5-sketch-gif]
+  posts: [thesis-wear-texture-space, ipc-toolkit-contact-library, truemapdata-height-maps, mistubavideo-rendered-video, dimension-rust-math-rendering, shadertoy-six-shaders, caec-2026-optics-poster, graphquon-2025-university-of-toronto, snapchat-lens-creator, bloc-blender-cloud-storage, blender-python-packages, kinectron-p5-sketch-gif]
 - id: software
   label: ["Software and platforms", "Logiciel et plateformes"]
   posts: [uml-mcp, serilog-sentrysdk-structured-errors, artemis-switch-frame-pacing, infrastructure-as-code-guide, reverse-proxy-infrastructure, home-networking-evolution, renpho-health-api-blueprint, portfolio-hugo-website-refonte, codepen-demos-antoinebou13, livechat-platform-notes, xbox-gta-6-saves-to-pc, lg-tv-chromecast-setup, home-wifi-audit-with-claude]
@@ -13,4 +13,4 @@
   posts: [ai-figurines-3d-printing, skate-rack-cad-to-object, rhino-lidar-apartment-scan]
 - id: career
   label: ["Career, study and events", "Parcours, études et événements"]
-  posts: [software-engineering-journey, algoets-markets-first-competition, aws-certified-cloud-practitioner, qces-lean-discovery-pitch, runai-aws-inference-webinar, byzantium-solidity-ethereum-workshop, expo-manger-sante-2023]
+  posts: [software-engineering-journey, ets-courses-timeline, algoets-markets-first-competition, aws-certified-cloud-practitioner, qces-lean-discovery-pitch, runai-aws-inference-webinar, byzantium-solidity-ethereum-workshop, expo-manger-sante-2023]

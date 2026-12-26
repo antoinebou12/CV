@@ -8,6 +8,8 @@
 
 Each entry links the HTML page and its Markdown view (append `index.md` to the URL).
 
+- [Seven years of courses at ÉTS, and two I came back to teach](https://antoineboucher.info/CV/blog/posts/ets-courses-timeline/) — [Markdown](https://antoineboucher.info/CV/blog/posts/ets-courses-timeline/index.md) · 2026-12-26
+  What I learned in the 49 courses, three co-ops and one thesis of my years at ÉTS, term by term from 2017 to 2026, with a map by subject.
 - [Audit your home Wi-Fi with Claude before you buy a new router](https://antoineboucher.info/CV/blog/posts/home-wifi-audit-with-claude/) — [Markdown](https://antoineboucher.info/CV/blog/posts/home-wifi-audit-with-claude/index.md) · 2026-12-24
   What a modem, router and mesh do, how to test speed, delay and noise, a prompt to audit your Wi-Fi with Claude, and what to buy if you must.
 - [How I copied my GTA 6 saves from Xbox to my PC](https://antoineboucher.info/CV/blog/posts/xbox-gta-6-saves-to-pc/) — [Markdown](https://antoineboucher.info/CV/blog/posts/xbox-gta-6-saves-to-pc/index.md) · 2026-12-24
@@ -46,6 +48,8 @@ Each entry links the HTML page and its Markdown view (append `index.md` to the U
   My ÉTS master's thesis: a real-time simulation where objects show wear where they rubbed, compared with real samples worn on a bench.
 - [From a photo to a resin figurine with AI tools](https://antoineboucher.info/CV/blog/posts/ai-figurines-3d-printing/) — [Markdown](https://antoineboucher.info/CV/blog/posts/ai-figurines-3d-printing/index.md) · 2026-05-22
   How I turn a photo into a small printed toy: a toy-style image first, then an AI mesh, then a resin print that costs about a dollar.
+- [Second place in Optics, with a poster about scratches](https://antoineboucher.info/CV/blog/posts/caec-2026-optics-poster/) — [Markdown](https://antoineboucher.info/CV/blog/posts/caec-2026-optics-poster/index.md) · 2026-03-30
+  My poster on real-time surface wear placed second in Optics at CAÉC 2026, the ÉTS student research congress. Move a lamp to see why scratches fit there.
 - [From Python evenings to a campus trading competition](https://antoineboucher.info/CV/blog/posts/algoets-markets-first-competition/) — [Markdown](https://antoineboucher.info/CV/blog/posts/algoets-markets-first-competition/index.md) · 2026-01-05
   AlgoÉTS, the ÉTS trading club, began with Python workshops. Its first MarkÉTS competition drew 170+ participants and 4,154 orders.
 - [Two years of GraphQuon, from the website to the podium](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/) — [Markdown](https://antoineboucher.info/CV/blog/posts/graphquon-2025-university-of-toronto/index.md) · 2025-11-15

@@ -8,7 +8,6 @@ topic: graphics
 post_kind: article
 aliases:
   - /posts/thesis-submitted-ets/
-  - /posts/caec-2026-optics-poster/
 tags:
   - Mémoire
   - ÉTS
@@ -71,9 +70,9 @@ Un cube ou un tore sur un plan tourne à une vitesse interactive. Le coût grimp
 
 ## Une affiche, une soutenance, beaucoup d'aide
 
-Le travail a été montré par morceaux avant d'être un mémoire. Je l'ai présenté sous le titre [*Where to Wear?* à GraphQuon, à Toronto]({{< ref "/posts/graphquon-2025-university-of-toronto/index.fr.md" >}}), en novembre 2025, puis sous forme d'affiche au CAÉC 2026, le congrès annuel des étudiantes et étudiants en recherche, où j'ai obtenu la deuxième place dans la catégorie Optique.
+Le travail a été montré par morceaux avant d'être un mémoire. Je l'ai présenté sous le titre [*Where to Wear?* à GraphQuon, à Toronto]({{< ref "/posts/graphquon-2025-university-of-toronto/index.fr.md" >}}), en novembre 2025, puis sous forme [d'affiche au CAÉC 2026]({{< ref "/posts/caec-2026-optics-poster/index.fr.md" >}}), le congrès annuel des étudiantes et étudiants en recherche, où j'ai obtenu la deuxième place dans la catégorie Optique.
 
-J'ai soutenu le mémoire le 14 août 2026 et je l'ai déposé le 10 octobre 2026. Son titre est *Couplage contact-apparence pour l'usure de surfaces microstructurées en simulation interactive*. Le manuscrit n'est pas public.
+J'ai soutenu le mémoire le 14 août 2026, et le diplôme a été décerné le 7 octobre 2026. Son titre est *Couplage contact-apparence pour l'usure de surfaces microstructurées en simulation interactive*. Le manuscrit n'est pas public.
 
 ![Quatre personnes devant deux écrans qui affichent la diapositive titre du mémoire, à côté d'un lutrin de l'ÉTS](images/thesis-title-slide-group.webp "À l'ÉTS, devant la diapositive titre.")
 

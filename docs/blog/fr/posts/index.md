@@ -8,6 +8,8 @@
 
 Chaque entrée renvoie à la page HTML et à sa vue Markdown (`index.md` ajouté à l’URL).
 
+- [Sept ans de cours à l'ÉTS, dont deux que je suis revenu enseigner](https://antoineboucher.info/CV/blog/fr/posts/ets-courses-timeline/) — [Markdown](https://antoineboucher.info/CV/blog/fr/posts/ets-courses-timeline/index.md) · 2026-12-26
+  Ce que j'ai appris dans les 49 cours, trois stages et un mémoire de mes années à l'ÉTS, session par session de 2017 à 2026, avec une carte par sujet.
 - [Auditer son réseau Wi-Fi avec Claude avant d’acheter un routeur](https://antoineboucher.info/CV/blog/fr/posts/home-wifi-audit-with-claude/) — [Markdown](https://antoineboucher.info/CV/blog/fr/posts/home-wifi-audit-with-claude/index.md) · 2026-12-24
   Modem, routeur, réseau maillé : à quoi ils servent, comment tester son Wi-Fi, une consigne à copier pour l’auditer avec Claude, et quoi acheter.
 - [Comment j’ai copié mes sauvegardes de GTA 6 de la Xbox à mon PC](https://antoineboucher.info/CV/blog/fr/posts/xbox-gta-6-saves-to-pc/) — [Markdown](https://antoineboucher.info/CV/blog/fr/posts/xbox-gta-6-saves-to-pc/index.md) · 2026-12-24
@@ -46,6 +48,8 @@ Chaque entrée renvoie à la page HTML et à sa vue Markdown (`index.md` ajouté
   Mon mémoire à l'ÉTS : une simulation en temps réel où l'usure apparaît là où les objets ont frotté, comparée à de vrais échantillons usés.
 - [D'une photo à une figurine en résine avec des outils d'IA](https://antoineboucher.info/CV/blog/fr/posts/ai-figurines-3d-printing/) — [Markdown](https://antoineboucher.info/CV/blog/fr/posts/ai-figurines-3d-printing/index.md) · 2026-05-22
   Comment je transforme une photo en petit jouet imprimé : une image de style jouet, un maillage généré par IA, puis une impression à environ un dollar.
+- [Deuxième en optique, avec une affiche sur les rayures](https://antoineboucher.info/CV/blog/fr/posts/caec-2026-optics-poster/) — [Markdown](https://antoineboucher.info/CV/blog/fr/posts/caec-2026-optics-poster/index.md) · 2026-03-30
+  Mon affiche sur l'usure en temps réel a pris la 2e place en optique au CAÉC 2026, à l'ÉTS. Déplacez une lampe pour voir pourquoi une rayure y a sa place.
 - [Des soirées Python à une compétition boursière sur le campus](https://antoineboucher.info/CV/blog/fr/posts/algoets-markets-first-competition/) — [Markdown](https://antoineboucher.info/CV/blog/fr/posts/algoets-markets-first-competition/index.md) · 2026-01-05
   AlgoÉTS, le club de trading de l'ÉTS, a commencé par des ateliers Python. Sa première compétition MarkÉTS a réuni plus de 170 participants.
 - [Deux ans de GraphQuon, du site web au podium](https://antoineboucher.info/CV/blog/fr/posts/graphquon-2025-university-of-toronto/) — [Markdown](https://antoineboucher.info/CV/blog/fr/posts/graphquon-2025-university-of-toronto/index.md) · 2025-11-15
