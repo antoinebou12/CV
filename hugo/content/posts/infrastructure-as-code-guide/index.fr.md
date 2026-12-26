@@ -27,7 +27,7 @@ Vous venez de faire ce trajet. Votre navigateur a demandé cette page, et la dem
 
 1. **Cloudflare** sait quelle adresse se cache derrière le nom du site. Il répond en premier, donc les visiteurs ne voient jamais l’adresse de mon serveur.
 2. **Caddy** tourne sur un petit serveur que je loue. Il travaille comme la réception d’un immeuble : il lit le nom demandé et vous envoie à la bonne porte.
-3. **GitHub Pages** garde ce site et le blogue. Caddy va y chercher la page et vous la remet. D’autres noms mènent à mes applications privées.
+3. **GitHub Pages** garde [ce site et le blogue]({{< ref "/posts/portfolio-hugo-website-refonte/index.fr.md" >}}). Caddy va y chercher la page et vous la remet. D’autres noms mènent à mes applications privées.
 
 Vous pouvez voir ce trajet dans un terminal. Demandez les en-têtes de la page d’accueil, ces notes qu’un serveur joint à sa réponse. Sous Windows, écrivez `curl.exe`.
 

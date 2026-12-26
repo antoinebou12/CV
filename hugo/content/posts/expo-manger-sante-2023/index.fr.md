@@ -62,4 +62,4 @@ J'ai aussi goûté à beaucoup de fruits et de légumes. Les laitues Gen V étai
 
 La découverte que je comptais garder, c'est le mélange à smoothie Wise, en vert et en rouge. Un matin pressé, quelque chose de rapide et de nourrissant, je n'en demande pas plus à un déjeuner.
 
-Je referais volontiers une édition, d'un côté ou de l'autre de la table.
+Je referais volontiers une édition, d'un côté ou de l'autre de la table. Trois ans plus tard, j'expliquais encore quelque chose aux passants, cette fois [à côté d'une affiche de recherche]({{< ref "/posts/caec-2026-optics-poster/index.fr.md" >}}).

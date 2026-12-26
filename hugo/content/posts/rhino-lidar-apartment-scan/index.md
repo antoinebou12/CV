@@ -18,7 +18,7 @@ image_alt: "3D model of an apartment in iRhino, with white walls, approximate di
 show_hero: false
 ---
 
-In January 2024 we were trying to decide how to arrange our apartment, and distances are hard to judge by eye. So I walked through it with an iPhone and let the LiDAR sensor do the measuring. By the end of the evening we had a 3D model of the whole place on the phone, with dimensions, and a red circle around one doorway.
+In January 2024 we were trying to decide how to arrange our apartment, and distances are hard to judge by eye. So I walked through it with an iPhone and let the LiDAR sensor, which times how long light takes to come back, do the measuring. By the end of the evening we had a 3D model of the whole place on the phone, with dimensions, and a red circle around one doorway.
 
 <!--more-->
 

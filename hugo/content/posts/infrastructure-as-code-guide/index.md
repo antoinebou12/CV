@@ -27,7 +27,7 @@ You have just made this trip. Your browser asked for this page, and the request 
 
 1. **Cloudflare** knows which address hides behind the name of the site. It answers first, so visitors never see the address of my server.
 2. **Caddy** runs on a small server I rent. It works like the front desk of a building: it reads the name you asked for and sends you to the right door.
-3. **GitHub Pages** keeps this site and the blog. Caddy fetches the page there and hands it back to you. Other names lead to private apps of mine.
+3. **GitHub Pages** keeps [this site and the blog]({{< ref "/posts/portfolio-hugo-website-refonte/index.md" >}}). Caddy fetches the page there and hands it back to you. Other names lead to private apps of mine.
 
 You can see the trip from a terminal. Ask for the headers of the home page, the notes a server attaches to its answer. On Windows, write `curl.exe`.
 

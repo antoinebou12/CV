@@ -116,4 +116,4 @@ The third one shows why the golden angle matters. A single number separates a fu
 
 Borrowed code fails quietly. An extra `pow` or a missing `out` does not crash anything. The picture is just a little worse, and you have no way to know unless you read it.
 
-And read the code, not its name. One of these shaders had a title for something it never drew. Another only works because of an error. I kept both.
+And read the code, not its name. One of these shaders had a title for something it never drew. Another only works because of an error. I kept both, and I did the same when I [rewrote my old CodePen demos]({{< ref "/posts/codepen-demos-antoinebou13/index.md" >}}): the first version stays online beside the new one.

@@ -91,8 +91,10 @@ Feedback followed a rule too. Name one thing that worked, then one thing that wo
 
 ## The smallest useful test
 
-The last thing I kept is a vocabulary. The program separates three things that engineers tend to mix up: a proof of concept shows that the approach can work, a prototype shows how people would use it, and a minimum viable product goes in front of real users to find out whether they care.
+The last thing I kept is a vocabulary. The program separates three things that engineers tend to mix up. A proof of concept shows that the approach can work. A prototype shows how people would use it. A minimum viable product goes in front of real users to find out whether they care.
 
 With the washing machines, a proof of concept is one sensor that can tell whether one machine is running. A prototype is a few screens on a phone that people can tap through, with nothing behind them. A minimum viable product might be one laundry room with a page that really updates, and a count of who comes back to it the next week.
 
 It is easy to use all three words for the same thing. Choosing one means saying what you are trying to learn, and that is a question worth asking before writing any code, company or not.
+
+The first question of all comes even earlier, and it was already part of the entrepreneurship course I took in 2021, listed with [the others at ÉTS]({{< ref "/posts/ets-courses-timeline/index.md" >}}): who needs this, and what is it worth to them?

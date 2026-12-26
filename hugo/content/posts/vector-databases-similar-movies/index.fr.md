@@ -116,6 +116,6 @@ J’ai laissé ces erreurs dans le notebook. Elles montrent que la récupératio
 
 ## Lire l’entrée avant le score
 
-Si je redonnais cet atelier, je commencerais par deux exercices : afficher le texte exact envoyé à l’encodeur, puis tracer l’histogramme de tous les scores. À eux deux, ils prennent quelques lignes de Python et auraient révélé autant les synopsis absents que le 0,8 vide de sens. La [page du projet]({{< ref "/projects/notes/similityvectorembedding/index.fr.md" >}}) détaille toute la chaîne, y compris les versions BM25 et Neo4j.
+Si je redonnais cet atelier, je commencerais par deux exercices : afficher le texte exact envoyé à l’encodeur, puis tracer l’histogramme de tous les scores. À eux deux, ils prennent quelques lignes de Python et auraient révélé autant les synopsis absents que le 0,8 vide de sens. Un nombre sûr de lui mais mal compris passe facilement inaperçu : [un de mes programmes de nouvelles]({{< ref "/posts/ainewstracker-financial-news/index.fr.md" >}}) en a gardé un pendant trois ans. La [page du projet]({{< ref "/projects/notes/similityvectorembedding/index.fr.md" >}}) détaille toute la chaîne, y compris les versions BM25 et Neo4j.
 
 Une version antérieure de la première partie a paru sur [Medium](https://medium.com/@antoine.boucher012/using-vector-databases-to-find-similar-movies-algorithm-part-1-f14a244bb23d), en anglais.

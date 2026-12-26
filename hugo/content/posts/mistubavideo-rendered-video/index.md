@@ -21,7 +21,7 @@ A simulation that runs in real time looks like it runs in real time. A paper or 
 
 The first version, in March 2025, did one job. It took a folder of numbered OBJ files, one per time step, rendered each of them with [Mitsuba 3](https://www.mitsuba-renderer.org/) and joined the images into a video with FFmpeg. (The repository name has had a typo in it since that first day. It is Mitsuba.)
 
-That works for shapes that move. It could not show the subject of [my thesis]({{< ref "/posts/thesis-wear-texture-space/index.md" >}}), where the shape stays the same and the surface changes. In October 2026 I added a second renderer that reads a different kind of input: one mesh per object, the position of each object at each frame, and a small image that says how worn each point of its surface is. For every frame, it places the objects, mixes a clean and a worn material according to that image, and lets Mitsuba trace the light.
+That works for shapes that move. It could not show the subject of [my thesis]({{< ref "/posts/thesis-wear-texture-space/index.md" >}}), where the shape stays the same and the surface changes. In October 2026 I added a second renderer that reads a different kind of input. It needs one mesh per object and the position of each object at each frame. With them comes a small image that says how worn each point of the surface is. For every frame, it places the objects, mixes a clean and a worn material according to that image, and lets Mitsuba trace the light.
 
 {{< diagram "article-record-once" "The physics runs once, at the top. Everything below the recording can be done again without it." >}}
 
