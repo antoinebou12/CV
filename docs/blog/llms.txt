@@ -37,7 +37,7 @@ Generated: 2026-12-26
 - [donneesqc-mcp](https://antoineboucher.info/CV/blog/projects/notes/donneesqc-mcp/index.md): An MCP server that lets AI agents search, query in SQL and map Québec and Montréal open data in conversation.
 - [ESP32-7SEG](https://antoineboucher.info/CV/blog/projects/notes/esp32-7seg/index.md): ESP32 firmware and an Android app that drive an I2C 7-segment display as a countdown or stopwatch over Wi-Fi.
 - [FlashGames](https://antoineboucher.info/CV/blog/projects/notes/flashgames/index.md): A browser page that replays three Flash games from 2010 through the Ruffle emulator, with no plugin needed.
-- [GithubSimpleFileDownloader](https://antoineboucher.info/CV/blog/projects/notes/githubsimplefiledownloader/index.md): A Chrome extension that adds a download link and file size next to each file in GitHub, GitLab and Bitbucket listings.
+- [GithubSimpleFileDownloader](https://antoineboucher.info/CV/blog/projects/notes/githubsimplefiledownloader/index.md): A Chrome extension that adds a download link next to each file in GitHub, GitLab and Bitbucket listings, with its size on the first two.
 - [GreenScreenVideotoAlphaPNGs](https://antoineboucher.info/CV/blog/projects/notes/greenscreenvideotoalphapngs/index.md): A Python CLI that turns green-screen video into transparent PNG frames, GIFs or alpha .mov files for Lens Studio.
 - [hass_renpho](https://antoineboucher.info/CV/blog/projects/notes/hass-renpho/index.md): A Home Assistant integration that polls the legacy Renpho cloud API and exposes scale measurements as sensors.
 - [HDR-10bpp-Display-Test](https://antoineboucher.info/CV/blog/projects/notes/hdr-10bpp-display-test/index.md): Linux scripts to check that an HDR display really shows 10 bits per channel under an X server at depth 30.

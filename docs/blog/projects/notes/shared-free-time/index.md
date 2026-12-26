@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/shared-free-time/index.md
 - Published: 2026-12-24
-- Updated: 2026-12-24
+- Updated: 2026-12-26
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 
@@ -57,6 +57,31 @@ Server -> Server: Joins neighbouring boxes
 Server --> Web page: Monday, 13:00 to 15:30, and so on
 Web page --> You: The list of shared free time
 ```
+
+## One week in the terminal
+
+I invented two calendars, Sam's and Léa's, and gave them to the command. Each character is half an hour, from midnight on the left to midnight on the right. A `#` means at least one of them is busy.
+
+```text
+compare sam.ics lea.ics --tz America/Montreal --grid
+
+Mon  ................########..########..............
+Tue  ................########....###.................
+Wed  ................########...#####................
+Thu  ................####################............
+Fri  ................########........................
+Sat  ................................................
+Sun  ................................................
+```
+
+Above the grid, the command writes the same thing in words. For Monday it gives 0:00 to 8:00, 12:00 to 13:00 and 17:00 to 24:00.
+
+Look at Tuesday. Léa has an appointment from 14:10 to 15:05, and the three `#` cover 14:00 to 15:30. That is the rounding from earlier, on a real run.
+
+Two things surprise people the first time:
+
+- **Nights count as free.** The tool knows your calendars, not your sleep. You skip the first eight hours yourself.
+- **Without `--tz`, the times are in universal time.** Monday's lunch hour then reads 17:00 to 18:00, because Montréal is five hours behind in winter. The moment is the same, only its label moved. Someone who reads it as local time will miss the meeting.
 
 ## What it reads and keeps
 

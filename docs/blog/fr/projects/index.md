@@ -109,7 +109,7 @@ Chaque entrée renvoie à la page HTML et à sa vue Markdown (`index.md` ajouté
 - [GreenScreenVideotoAlphaPNGs : découper le fond vert d'une vidéo](https://antoineboucher.info/CV/blog/fr/projects/notes/greenscreenvideotoalphapngs/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/greenscreenvideotoalphapngs/index.md) · 2026-10-23
   Une ligne de commande Python qui change une vidéo sur fond vert en images PNG transparentes, puis en GIF ou en vidéo, pour la réalité augmentée.
 - [GithubSimpleFileDownloader : un seul fichier d'un dépôt](https://antoineboucher.info/CV/blog/fr/projects/notes/githubsimplefiledownloader/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/githubsimplefiledownloader/index.md) · 2026-10-23
-  Une extension de navigateur de 2019 qui ajoutait un bouton de téléchargement et la taille des fichiers aux listes de GitHub, GitLab et Bitbucket.
+  Une extension de 2019 qui ajoutait un bouton de téléchargement dans GitHub, GitLab et Bitbucket, et la taille des fichiers dans les deux premiers.
 - [FlashGames : mes jeux faits à 12 ans, de nouveau jouables](https://antoineboucher.info/CV/blog/fr/projects/notes/flashgames/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/flashgames/index.md) · 2026-10-23
   Trois petits jeux Flash que j'ai faits vers 12 ans, ramenés à la vie dans les navigateurs d'aujourd'hui avec l'émulateur Ruffle. Aucun plugiciel requis.
 - [ESP32-7SEG : un décompte Wi-Fi sur quatre chiffres](https://antoineboucher.info/CV/blog/fr/projects/notes/esp32-7seg/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/esp32-7seg/index.md) · 2026-10-23

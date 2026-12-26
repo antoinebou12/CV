@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/flashgames/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-26
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/FlashGames
@@ -30,9 +30,36 @@ La [collection](https://antoinebou12.github.io/FlashGames/) compte trois jeux :
 
 | Jeu | Ce qu'on fait | Commandes |
 | --- | --- | --- |
-| [Tag](https://antoinebou12.github.io/FlashGames/#tag) | Poursuivre sans se faire toucher | Flèches et barre d'espace |
-| [Ricochet Kill](https://antoinebou12.github.io/FlashGames/#ricochet_kill) | Faire rebondir les tirs sur les murs jusqu'aux cibles | Souris |
-| [Ballon](https://antoinebou12.github.io/FlashGames/#ballon) | Réagir à temps avec les ballons | Flèches |
+| [Tag](https://antoinebou12.github.io/FlashGames/#tag) | À deux sur un clavier : attraper l'autre | Flèches pour le vert, W A S D pour le gris |
+| [Ricochet Kill](https://antoinebou12.github.io/FlashGames/#ricochet_kill) | Faire rebondir les tirs sur les murs jusqu'à chaque zombie | Souris |
+| [Ballon](https://antoinebou12.github.io/FlashGames/#ballon) | Crever les ballons avant qu'ils s'échappent | Souris |
+
+![Quatre écrans : une aiguille face à des ballons rouges, deux monstres ronds sur fond rouge avec chacun son score, un bonhomme souriant qui tire sur des zombies perchés, et un niveau presque vide avec une poutre et un zombie à placer](https://antoineboucher.info/CV/blog/projects/notes/flashgames/images/playing.webp "Ballon, Tag, Ricochet Kill et son éditeur de niveaux, joués avec Ruffle en décembre 2026.")
+
+- **Dans Tag**, un anneau jaune marque celui qui poursuit. Touchez l'autre et vous marquez un point, puis l'anneau change de camp. L'horloge tourne environ 45 secondes.
+- **Dans Ballon**, la souris tient une aiguille au bord gauche. Un ballon vaut 100 points et chaque ballon échappé coûte une vie. Vous en avez cinq.
+- **Dans Ricochet Kill**, les tirs rebondissent sur les murs et les poutres, et le compteur dans le coin montre combien vous en avez tiré.
+
+Le tableau des meilleurs scores de Ballon était déjà rempli : « moi » avec 6 000 points, « toi » avec 4 000, et « t'est poche » avec 2 000. Pour battre le moi de 12 ans, il faut plus de 60 ballons.
+
+Le README indique les flèches pour Ballon. Le code du jeu n'écoute que la souris : fiez-vous au tableau ci-dessus.
+
+## L'éditeur de niveaux caché dans le menu
+
+Ricochet Kill a quinze niveaux et un bouton « Create new Level!! ». Il ouvre une pièce vide, avec une poutre et un zombie dans le coin en haut à gauche. On en glisse des copies où l'on veut.
+
+| Touche | Ce que l'écran annonce |
+| --- | --- |
+| P | Jouer son niveau |
+| S | L'enregistrer |
+| L | En charger un |
+| Q | Revenir au menu |
+
+Dans le fichier, le code donne à un niveau enregistré l'extension `.txt` : un niveau est un petit texte qu'on peut envoyer à un ami. L'enregistrement passe par la fenêtre de fichiers de Flash, et il n'a pas été essayé sous Ruffle.
+
+Pour un premier gros projet, c'était une bonne idée. Une fois que les murs et les zombies sont des données et non du code, n'importe qui peut faire un niveau, y compris la personne qui a écrit le jeu.
+
+## Ce qu'il y a dans les paquets
 
 Deux des fichiers portent encore leur acte de naissance : ils disent avoir été faits avec Adobe Flash Professional CS5 en novembre 2010. Une fois ouverts, les paquets en disent un peu plus :
 
@@ -42,10 +69,12 @@ Deux des fichiers portent encore leur acte de naissance : ils disent avoir ét�
 | Dernier enregistrement | 12 février 2011 | Non inscrit | 13 décembre 2010 |
 | Taille du fichier | 238 Ko | 4,6 Mo | 44 Ko |
 | Sons | 2 | 6 | Aucun |
+| Ce qui prend le plus de place | Le son, 86 % | Le son, 96 % | Les lettres, 76 % |
+| Code | 7 Ko | 13 Ko | 5 Ko |
 | Version de Flash demandée | 10 | 21 | 10 |
 | Scène | 550 sur 400 pixels, 24 images par seconde | Pareil | Pareil |
 
-Ces tailles racontent une petite histoire. Ricochet Kill pèse cent fois plus que Ballon, et les dessins n'y sont pour rien : une fois le paquet ouvert, environ 96 pour cent du contenu est du son. Flash garde les formes sous forme de lignes et de courbes, qui ne prennent presque pas de place. Le son enregistré, lui, en prend. Les numéros de version parlent aussi : Flash 21 date de 2016, donc cette copie de Ricochet Kill a été exportée des années après les deux autres.
+Ces tailles racontent une petite histoire. Ricochet Kill pèse cent fois plus que Ballon, et les dessins n'y sont pour rien : une fois le paquet ouvert, environ 96 pour cent du contenu est du son. Flash garde les formes sous forme de lignes et de courbes, qui ne prennent presque pas de place. Le son enregistré, lui, en prend. Ballon n'a aucun son, et l'essentiel de son poids est la forme des lettres de ses trois polices. Dans les trois jeux, le code est une toute petite part : 13 Ko font tourner tout Ricochet Kill, éditeur compris. Les numéros de version parlent aussi : Flash 21 date de 2016, donc cette copie de Ricochet Kill a été exportée des années après les deux autres.
 
 ## Comment un vieux fichier fonctionne aujourd'hui
 

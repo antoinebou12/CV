@@ -1,0 +1,16 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="astext" hidden>
+  <p class="demo-ask">{{ if $fr }}Quel fichier survit à une lecture en texte ?{{ else }}Which file survives being read as text?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Fichier{{ else }}File{{ end }}
+      <select data-in="file"><option value="png">{{ if $fr }}L’icône de l’extension (PNG){{ else }}The extension’s icon, a PNG picture{{ end }}</option><option value="json">manifest.json</option><option value="old">{{ if $fr }}Un vieux fichier texte avec des accents{{ else }}An old text file with accents{{ end }}</option><option value="utf8">{{ if $fr }}Le même texte, enregistré en UTF-8{{ else }}The same text, saved as UTF-8{{ end }}</option></select></label>
+    <label>{{ if $fr }}Comment le lire{{ else }}How to read it{{ end }}
+      <select data-in="how"><option value="text">{{ if $fr }}Comme du texte, le choix du script{{ else }}As text, the script’s choice{{ end }}</option><option value="blob">{{ if $fr }}Octet par octet{{ else }}Byte for byte{{ end }}</option></select></label>
+  </div>
+  <table>
+    <tbody><tr><th scope="row">{{ if $fr }}Sur le site{{ else }}On the site{{ end }}</th><td data-before></td></tr><tr><th scope="row">{{ if $fr }}Enregistré{{ else }}Saved{{ end }}</th><td data-after></td></tr></tbody>
+  </table>
+  <p class="demo-note" data-size></p>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Le tableau montre les 16 premiers octets au plus. Votre navigateur fait la conversion ici, et rien n’est téléchargé.{{ else }}The table shows the first 16 bytes at most. Your browser does the conversion here, and nothing is downloaded.{{ end }}</p>
+</div>

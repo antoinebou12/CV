@@ -1,12 +1,12 @@
 # GithubSimpleFileDownloader: one file from a repository
 
-> A browser extension from 2019 that added a download button and the file size to GitHub, GitLab and Bitbucket file lists.
+> A browser extension from 2019 that added a download button to GitHub, GitLab and Bitbucket file lists, and the file size on the first two.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/githubsimplefiledownloader/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/githubsimplefiledownloader/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-25
+- Updated: 2026-12-26
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/GithubSimpleFileDownloader
@@ -43,6 +43,26 @@ You -> GitHub page: Click the icon
 ```
 
 *Diagram: One script per site, because each site draws its file list differently.*
+
+## Three sites, three sets of rules
+
+The idea is the same everywhere, but each site draws its list in its own way. Here is what each script had to know:
+
+| | GitHub | GitLab | Bitbucket |
+| --- | --- | --- | --- |
+| A row is | `td.content` | `td.tree-item-file-name` | `tr.iterable-item` |
+| It is a folder when | The link has no ending | The link has no ending | The site says so, with `dirname` |
+| Raw address | Another host, without `blob/` | `blob/` becomes `raw/` | The first `src` becomes `raw` |
+| Shows the size | Yes | Yes | No |
+
+Bitbucket was the only one to give a real answer about folders, so a file called `LICENSE` worked there and nowhere else. It also had its own trap. The script replaces the first `src` it meets in the link, and that can be the wrong one:
+
+```text
+/team/src-tools/src/master/run.txt    the link in the page
+/team/raw-tools/src/master/run.txt    what the script asks for
+```
+
+The project's name was changed, so the page does not exist. The code to read a size is in the Bitbucket script too, but nothing ever calls it.
 
 ## Turning a link into a download
 
@@ -93,7 +113,11 @@ https://raw.githubusercontent.com/antoinebou12/GithubSimpleFileDownloader/master
 
 That address returns the file itself, without GitHub's page around it. You can still do this by hand, and it works for any public file.
 
-Two choices are worth noticing. Every file in the list is fetched as soon as the page loads, even if you never click, which is wasteful on a big folder. And the file is read as text, so an image or a program would likely come out damaged.
+Two choices are worth noticing. Every file in the list is fetched as soon as the page loads, even if you never click, which is wasteful on a big folder. And the file is read as text, which breaks everything that is not text.
+
+I tried it on the extension's own icon, a picture of 8,190 bytes. Read as text and saved again, it weighs 14,539 bytes, and 3,226 characters became the same "I could not read this" mark. See what survives:
+
+The repair is one word. `response.blob()` copies the bytes without reading them, and the next lines of the script would not even need to change much, since they build a Blob anyway.
 
 ## Why it stopped
 

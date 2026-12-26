@@ -1,0 +1,1 @@
+[data-lab=palette] canvas{display:block;width:100%;height:3.5rem;margin-top:1.25rem;border-radius:3px}[data-lab=palette] .palette-pair{display:flex;align-items:center;gap:.75rem;margin:.75rem 0 0!important}[data-lab=palette] .palette-pair i{flex:0 0 5rem;height:2.25rem}[data-lab=palette] .palette-pair i+i{margin-left:-.75rem}.demo[data-lab=palette] .demo-say{min-height:5em}

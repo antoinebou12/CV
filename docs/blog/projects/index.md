@@ -109,7 +109,7 @@ Each entry links the HTML page and its Markdown view (append `index.md` to the U
 - [GreenScreenVideotoAlphaPNGs: cut a green screen out of a video](https://antoineboucher.info/CV/blog/projects/notes/greenscreenvideotoalphapngs/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/greenscreenvideotoalphapngs/index.md) · 2026-10-23
   A Python command line that turns green screen footage into transparent PNG frames, then into a GIF or a video, for AR lenses and editing.
 - [GithubSimpleFileDownloader: one file from a repository](https://antoineboucher.info/CV/blog/projects/notes/githubsimplefiledownloader/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/githubsimplefiledownloader/index.md) · 2026-10-23
-  A browser extension from 2019 that added a download button and the file size to GitHub, GitLab and Bitbucket file lists.
+  A browser extension from 2019 that added a download button to GitHub, GitLab and Bitbucket file lists, and the file size on the first two.
 - [FlashGames: the games I made at 12, playable again](https://antoineboucher.info/CV/blog/projects/notes/flashgames/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/flashgames/index.md) · 2026-10-23
   Three small Flash games I made around age 12, brought back to life in today's browsers with the Ruffle emulator. No plugin needed.
 - [ESP32-7SEG: a Wi-Fi countdown on four digits](https://antoineboucher.info/CV/blog/projects/notes/esp32-7seg/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/esp32-7seg/index.md) · 2026-10-23
