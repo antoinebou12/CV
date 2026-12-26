@@ -59,7 +59,9 @@ The runs go from April 2018 to April 2023, a window that includes the 2020 crash
 
 BTCBUSD came first at +293.78%, on a price history that only starts in June 2019. Behind it were Albemarle (ALB) at +205.97%, OMGUSD at +199.62%, Bath & Body Works (BBWI) at +196.82% and Garmin (GRMN) at +193.47%. It is tempting to stop there and write a victory post.
 
-The right-hand chart spoils it. Bitcoin and Albemarle also went up a lot on their own, so part of their score belongs to the period. OMGUSD is stranger: the token lost 82% over the five years while the rule tripled its money. Its [chart](https://algoets.github.io/BatchBacktesting/output/charts/EMA/OMGUSD-2018-04-05-2023-03-31.html) and trade log explain why. There were 17 trades in five years, the rule was in the market about 6% of the time, and eight short positions produced close to 80% of the gain. A backtest also lets you short a collapsing token without asking who would lend it to you, or at what price.
+The right-hand chart spoils it. Bitcoin and Albemarle also went up a lot on their own, so part of their score belongs to the period. OMGUSD is stranger: the token lost 82% over the five years while the rule tripled its money. Its [chart](https://algoets.github.io/BatchBacktesting/output/charts/EMA/OMGUSD-2018-04-05-2023-03-31.html) and trade log explain why. There were 17 trades in five years, the rule was in the market about 6% of the time, and eight short positions produced close to 80% of the gain.
+
+A backtest also lets you short a collapsing token without asking who would lend it to you, or at what price.
 
 A result built on 17 trades is an anecdote. I had sorted 500 anecdotes and admired the best ones.
 

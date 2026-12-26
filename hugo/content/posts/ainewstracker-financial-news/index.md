@@ -32,7 +32,7 @@ Using ready-made models meant accepting their limits. FinBERT reads 512 tokens a
 
 A *token* is a short word or a piece of a longer one. Models count their reading in tokens, and here everything after the 512th is dropped before FinBERT starts.
 
-The models also expected a graphics card. Getting CUDA to cooperate took a few rounds of fixes in June and July 2023, including a clear log message for when it is missing.
+The models also expected a graphics card, and [a card spends much of its day waiting]({{< ref "/posts/runai-aws-inference-webinar/index.md" >}}) when only one model uses it. Getting CUDA to cooperate took a few rounds of fixes in June and July 2023, including a clear log message for when it is missing.
 
 ## Good news filed as bad
 
@@ -82,7 +82,9 @@ The project's original ambition was larger. I wanted to replay past news against
 
 {{< diagram "article-signal" "The rule in the unfinished strategy class. With the first two labels swapped, a run of good news would have led to Sell." >}}
 
-That part was never finished. Its route is not connected to the application, and the class expects one signed number per article while the pipeline stores a label and a probability. A simple bridge would be the positive probability minus the negative one: 0.91 − 0.03 = +0.88 for the story above. With the names swapped, the same story scores −0.88, as far as possible from the truth and just as sure of itself. So I have no return to show, and with the labels swapped it would have meant nothing anyway. My [batch backtests]({{< ref "/posts/batchbacktesting-engine/index.md" >}}) had already shown me how convincing a wrong result can look.
+That part was never finished. Its route is not connected to the application, and the class expects one signed number per article while the pipeline stores a label and a probability. A simple bridge would be the positive probability minus the negative one: 0.91 − 0.03 = +0.88 for the story above. With the names swapped, the same story scores −0.88, as far as possible from the truth and just as sure of itself.
+
+So I have no return to show, and with the labels swapped it would have meant nothing anyway. My [batch backtests]({{< ref "/posts/batchbacktesting-engine/index.md" >}}) had already shown me how convincing a wrong result can look.
 
 What took its place is more modest and more useful. Since October 2026 the service has a feed that other programs can query by ticker and period, and each article in it carries the three probabilities and the name of the model behind them. A service called TickerTools is meant to read it to compute a daily mood for the S&P 500.
 

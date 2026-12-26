@@ -116,4 +116,4 @@ La troisième montre à quoi sert l'angle d'or. Un seul nombre sépare un disque
 
 Le code emprunté échoue en silence. Un `pow` de trop ou un `out` manquant ne fait rien planter. L'image est juste un peu moins belle, et on ne peut pas le savoir sans lire.
 
-Et il faut lire le code, pas son nom. Un de ces shaders portait le titre d'une chose qu'il ne dessinait pas. Un autre ne fonctionne que grâce à une erreur. J'ai gardé les deux.
+Et il faut lire le code, pas son nom. Un de ces shaders portait le titre d'une chose qu'il ne dessinait pas. Un autre ne fonctionne que grâce à une erreur. J'ai gardé les deux, et j'ai fait pareil en [réécrivant mes vieilles démos CodePen]({{< ref "/posts/codepen-demos-antoinebou13/index.fr.md" >}}) : la première version reste en ligne à côté de la nouvelle.

@@ -68,7 +68,7 @@ Je poserais les mêmes quatre questions aujourd’hui, et une autre avant elles�
 
 {{< diagram "article-choice" "Une première direction seulement. Essayez le produit avec les personnes qui répondront avant de signer quoi que ce soit." >}}
 
-Pour une boutique comme celle-ci, mais sans système téléphonique, je commencerais par Chatwoot. Vérifiez les prix et les canaux sur le site de chaque fournisseur, parce que les deux changent souvent. Puis envoyez au clavardage une vraie question dans chaque langue, tard le soir. Ce que devient ce message jusqu’au matin vous en dira plus que la liste des fonctions.
+Pour une boutique comme celle-ci, mais sans système téléphonique, je commencerais par Chatwoot. Vérifiez les prix et les canaux sur le site de chaque fournisseur, parce que les deux changent souvent. Si vous l’hébergez vous-même, [un proxy inverse]({{< ref "/posts/reverse-proxy-infrastructure/index.fr.md" >}}) peut lui donner une adresse et un certificat. Puis envoyez au clavardage une vraie question dans chaque langue, tard le soir. Ce que devient ce message jusqu’au matin vous en dira plus que la liste des fonctions.
 
 Voici ce test en petit. Déplacez l’heure, changez la question, puis désactivez le bot.
 

@@ -246,4 +246,4 @@ Pour l’instant, je n’achète rien. TP-Link a un logiciel plus récent pour l
 4. Lancez l’enregistreur et laissez-le tourner jusqu’à la prochaine coupure.
 5. Sauvegardez le journal du routeur si vous le pouvez, avant qu’un redémarrage l’efface.
 
-Ensuite, changez une seule chose à la fois. Si ce genre de bricolage vous plaît, [l’histoire de mon homelab]({{< ref "/posts/home-networking-evolution/index.fr.md" >}}) raconte où tout ça a commencé.
+Ensuite, changez une seule chose à la fois. Si ce genre de bricolage vous plaît, [l’histoire de mon homelab]({{< ref "/posts/home-networking-evolution/index.fr.md" >}}) raconte où tout ça a commencé. Je me suis aussi servi de Claude Code pour [retrouver les réglages de ma télé]({{< ref "/posts/lg-tv-chromecast-setup/index.fr.md" >}}) et pour [copier mes sauvegardes de jeu depuis le nuage Xbox]({{< ref "/posts/xbox-gta-6-saves-to-pc/index.fr.md" >}}).

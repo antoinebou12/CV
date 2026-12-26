@@ -92,3 +92,5 @@ A limit of three leaves plenty of room above the honest ranges and flags one ran
 
 I have left the 2024 guide aside for now. Its entry-level ranges are unreliable in the saved data, and it is in French while the 2023 edition is in English, so the job titles have to be matched before anyone can say how pay moved in a year.
 
+Three short tests are enough to find the rows that could have fooled me. The same care applies to [the price history of a LEGO set](https://antoineboucher.info/CV/blog/posts/economics-lego-data-science/), where two kinds of rows had been mixed in one file.
+

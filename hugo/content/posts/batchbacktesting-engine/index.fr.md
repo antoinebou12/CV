@@ -64,7 +64,9 @@ Les simulations vont d'avril 2018 à avril 2023, une fenêtre qui comprend le kr
 
 BTCBUSD arrive premier à +293,78 %, sur un historique qui ne commence qu'en juin 2019. Suivent Albemarle (ALB) à +205,97 %, OMGUSD à +199,62 %, Bath & Body Works (BBWI) à +196,82 % et Garmin (GRMN) à +193,47 %. La tentation est forte de s'arrêter là et d'écrire un article triomphal.
 
-Le graphique de droite gâche la fête. Le bitcoin et Albemarle ont aussi beaucoup monté tout seuls : une partie de leur score revient à la période. OMGUSD est plus étrange. Le jeton a perdu 82 % en cinq ans pendant que la règle triplait sa mise. Son [graphique](https://algoets.github.io/BatchBacktesting/output/charts/EMA/OMGUSD-2018-04-05-2023-03-31.html) et le journal des transactions l'expliquent : 17 transactions en cinq ans, environ 6 % du temps dans le marché, et huit ventes à découvert qui produisent près de 80 % du gain. Un backtest permet aussi de vendre à découvert un jeton qui s'effondre sans se demander qui accepterait de le prêter, ni à quel prix.
+Le graphique de droite gâche la fête. Le bitcoin et Albemarle ont aussi beaucoup monté tout seuls : une partie de leur score revient à la période. OMGUSD est plus étrange. Le jeton a perdu 82 % en cinq ans pendant que la règle triplait sa mise. Son [graphique](https://algoets.github.io/BatchBacktesting/output/charts/EMA/OMGUSD-2018-04-05-2023-03-31.html) et le journal des transactions l'expliquent : 17 transactions en cinq ans, environ 6 % du temps dans le marché, et huit ventes à découvert qui produisent près de 80 % du gain.
+
+Un backtest permet aussi de vendre à découvert un jeton qui s'effondre sans se demander qui accepterait de le prêter, ni à quel prix.
 
 Un résultat bâti sur 17 transactions reste une anecdote. J'avais trié 500 anecdotes et admiré les plus belles.
 

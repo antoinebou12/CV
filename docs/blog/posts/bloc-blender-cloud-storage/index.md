@@ -67,7 +67,9 @@ Main thread --> You: Draws the folders
 
 ## What to know before trying it
 
-It has the edges of a three-day project. With S3, it asks the server for a single page of results, which means the first 1,000 objects of a bucket. Names come back in alphabetical order, so in a bucket of 2,500 files the `chairs` show up and the `windows` do not, with no message to say so. MinIO's own library keeps asking until the list is complete. Switching between two S3 connections can keep listing the first one until you download a file or restart Blender. I also started a typo-tolerant search that the panel does not use yet; the box matches plain text.
+It has the edges of a three-day project. With S3, it asks the server for a single page of results, which means the first 1,000 objects of a bucket. Names come back in alphabetical order, so in a bucket of 2,500 files the `chairs` show up and the `windows` do not, with no message to say so. MinIO's own library keeps asking until the list is complete.
+
+Switching between two S3 connections can keep listing the first one until you download a file or restart Blender. I also started a typo-tolerant search that the panel does not use yet; the box matches plain text.
 
 The access keys are saved in Blender's preferences. Create a key that can reach one bucket and nothing else, and do not share a preferences folder that contains it.
 

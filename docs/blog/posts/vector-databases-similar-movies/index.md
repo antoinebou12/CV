@@ -107,7 +107,7 @@ I kept those errors in the notebook. They show students that retrieval can work 
 
 ## Read the input before the score
 
-If I taught this again, I would begin with two exercises: print the exact text sent to the encoder, then draw the histogram of all the scores. Together they take a few lines of Python and would have caught both the missing plots and the meaningless 0.8. The [project page](https://antoineboucher.info/CV/blog/projects/notes/similityvectorembedding/) goes through the pipeline in detail, including the BM25 and Neo4j versions.
+If I taught this again, I would begin with two exercises: print the exact text sent to the encoder, then draw the histogram of all the scores. Together they take a few lines of Python and would have caught both the missing plots and the meaningless 0.8. A confident number with the wrong meaning is easy to miss: [a news program of mine](https://antoineboucher.info/CV/blog/posts/ainewstracker-financial-news/) kept one for three years. The [project page](https://antoineboucher.info/CV/blog/projects/notes/similityvectorembedding/) goes through the pipeline in detail, including the BM25 and Neo4j versions.
 
 An earlier version of the first part ran on [Medium](https://medium.com/@antoine.boucher012/using-vector-databases-to-find-similar-movies-algorithm-part-1-f14a244bb23d).
 

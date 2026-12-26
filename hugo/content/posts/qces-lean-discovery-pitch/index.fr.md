@@ -91,8 +91,10 @@ Les commentaires suivaient aussi une règle. Nommer une chose qui a marché, pui
 
 ## Le plus petit test utile
 
-La dernière chose que j'ai gardée est un vocabulaire. Le programme sépare trois choses que les ingénieurs ont tendance à mélanger : la preuve de concept montre que l'approche peut fonctionner, le prototype montre comment les gens s'en serviraient, et le produit minimum viable se place devant de vrais utilisateurs pour savoir s'ils y tiennent.
+La dernière chose que j'ai gardée est un vocabulaire. Le programme sépare trois choses que les ingénieurs ont tendance à mélanger. La preuve de concept montre que l'approche peut fonctionner. Le prototype montre comment les gens s'en serviraient. Le produit minimum viable se place devant de vrais utilisateurs pour savoir s'ils y tiennent.
 
 Avec les laveuses, la preuve de concept serait un capteur capable de dire si une machine tourne. Le prototype, quelques écrans sur un téléphone où on peut appuyer, sans rien derrière. Le produit minimum viable pourrait être une seule buanderie, avec une page qui se met vraiment à jour et le compte des gens qui y reviennent la semaine suivante.
 
 Il est facile d'employer les trois mots pour la même chose. En choisir un oblige à dire ce qu'on cherche à apprendre, et la question mérite d'être posée avant d'écrire du code, entreprise ou pas.
+
+La toute première question vient encore avant, et elle faisait déjà partie du cours d'entrepreneuriat que j'ai suivi en 2021, à voir avec [les autres cours suivis à l'ÉTS]({{< ref "/posts/ets-courses-timeline/index.fr.md" >}}) : qui en a besoin, et qu'est-ce que ça vaut pour ces gens ?

@@ -53,5 +53,5 @@ I also tasted my way through a lot of fruit and vegetables. The Gen V lettuces w
 
 The discovery I meant to keep was the Wise smoothie mix, in green and in red. On a busy morning, something quick and nutritious is all I ask of a breakfast.
 
-I would gladly do another edition, on either side of the table.
+I would gladly do another edition, on either side of the table. Three years later I was explaining something to passers-by again, this time [beside a research poster](https://antoineboucher.info/CV/blog/posts/caec-2026-optics-poster/).
 

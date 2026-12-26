@@ -12,7 +12,7 @@
 
 
 
-The first programs I cared about were small Flash games, written in high school around 2010. In August 2026 I defended a master's thesis on surface wear in real-time graphics and, the same month, started an internship at La Caisse, where I help move applications to AWS containers. This is the road between the two, including the stops that looked like detours: a makerspace, a hovercraft, an imaging lab and a trading club.
+The first programs I cared about were small Flash games, written in high school around 2010. In August 2026 I defended a master's thesis on surface wear in real-time graphics and, the same month, started an internship at La Caisse, where I help move applications to AWS containers, two years after [a first AWS certification](https://antoineboucher.info/CV/blog/posts/aws-certified-cloud-practitioner/). This is the road between the two, including the stops that looked like detours: a makerspace, a hovercraft, an imaging lab and a trading club.
 
 The stops overlap, so here they are in order before the stories.
 
@@ -53,7 +53,9 @@ I came to École de technologie supérieure (ÉTS) through its technological pat
 
 ![Small hovercraft prototype on a gym floor, with a blue skirt, a yellow lift fan and a ring of blue foam around the rear propeller](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/images/ets-hydroglisseur-prototype.png "The ÉTS hovercraft: lift fan in the middle, electronics in the box, tape everywhere else.")
 
-I have met the same problem in software ever since. During the bachelor's degree (2018 to 2023, with [every course listed here](https://antoineboucher.info/CV/blog/posts/ets-courses-timeline/)), my co-ops were mostly about joining systems that had not been designed for each other. At Wandrian it was payments and a new booking interface for Italian train tickets, plus the Selenium tests that caught regressions in it. At Power Go it was a parser for supplier feeds arriving as XML, JSON, CSV or Excel. At Intact, in 2022, it was a six-step signup flow and login services in Kotlin, on microservices with more than 10,000 active users.
+I have met the same problem in software ever since. During the bachelor's degree (2018 to 2023, with [every course listed here](https://antoineboucher.info/CV/blog/posts/ets-courses-timeline/)), my co-ops were mostly about joining systems that had not been designed for each other.
+
+At Wandrian it was payments and a new booking interface for Italian train tickets, plus the Selenium tests that caught regressions in it. At Power Go it was a parser for supplier feeds arriving as XML, JSON, CSV or Excel. At Intact, in 2022, it was a six-step signup flow and login services in Kotlin, on microservices with more than 10,000 active users.
 
 The supplier feeds are a good example of what joining means. One supplier sends a price in an Excel column, another in an XML tag, a third in a JSON field. The parser reads each format in its own way and hands the rest of the program one kind of product. After that, nobody downstream needs to know where it came from.
 
