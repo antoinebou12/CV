@@ -135,6 +135,19 @@ The API accepts strangers' input, so it checks before it calls Kroki.
 
 *Diagram: Every refusal is a 400 with a code that says which field is wrong. A failure from Kroki is a 502.*
 
+Each refusal carries a short code, so a program can react without reading the sentence next to it:
+
+| Code | What happened | What to do |
+| --- | --- | --- |
+| `MISSING_DIAGRAM_TYPE` | `selectedDiagram` is empty | Send a type, such as `mermaid` |
+| `INVALID_DIAGRAM_TYPE` | The type is not on the list | Check the spelling against the picker |
+| `SOURCE_TOO_LARGE` | More than 512,000 characters | Split the diagram |
+| `INVALID_OUTPUT_FORMAT` | This type cannot make that format | Pick one from the `allowed` list in the answer |
+| `KROKI_UPSTREAM_ERROR` | Kroki answered with an error, often a mistake in the diagram text | Open `attemptedUrl` to read Kroki's own message |
+| `INTERNAL_ERROR` | Kroki could not be reached, for example | Read `details`, then try again |
+
+Leave the format out and the route takes the first one the type supports. An empty source is not refused here: it goes to Kroki, which decides.
+
 ## Run it and deploy it
 
 You need Node.js 22. These commands are the README's; I did not run them for this page.

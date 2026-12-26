@@ -119,6 +119,18 @@ Below, a first guess is already played, coloured by the same rules. Tick the box
 
 The page carries its own dictionary, a file of 4,629 five-letter entries without accents. Removing the accents merges words such as "abîme" and "abîmé", so the file holds 3,668 different spellings. Two things follow for the player: you never type an accent, and a word missing from the file is refused before it costs a try.
 
+### What the list says about a first guess
+
+I counted the letters in those spellings. The five that appear in the most words are:
+
+| Letter | E | A | R | I | S |
+| --- | --- | --- | --- | --- | --- |
+| Share of the words | 67% | 42% | 37% | 36% | 35% |
+
+A few entries use exactly those five, such as RAIES and SERAI. Either one is a strong opening, because each letter has a good chance of being somewhere in the answer.
+
+The list also shows how often the double-letter bug can bite. More than a third of the spellings, 38%, repeat a letter. When a guess does, about 19% of the possible answers give at least one wrong yellow. That comes from comparing each of these guesses with one answer in seven, under both rules.
+
 ## Run it
 
 You need Node 14.19 to 16, Yarn and a PostgreSQL database. These commands follow the README and the project files, with a password to choose. I did not run them.

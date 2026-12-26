@@ -84,6 +84,36 @@ A **network map** shows what is connected. Your router's app or web page usually
 
 A **heat map** shows where the signal is good. You load a floor plan in an app such as [NetSpot](https://www.netspotapp.com/), walk around, and click where you are standing. It is the clearest way to choose where the second box goes. Check which edition includes it before you pay. For a small home, a sheet of paper with the signal written in each room does the job.
 
+### My home, audited with NetLens
+
+[NetLens](https://play.google.com/store/apps/details?id=com.netlens) is an Android app that needs no floor plan. You hold the phone in front of you and walk. The camera follows your movement, so each reading lands in the right place and the map fills in as you go. It needs a phone that supports ARCore, Google's augmented reality service.
+
+I scanned two spots at home in August. The app took 75 readings and heard 119 different network names. This is what they say:
+
+| What I checked | What the scans show | Verdict |
+| --- | --- | --- |
+| Can the phone always hear my network? | Yes, in 75 readings out of 75 | Good |
+| Is 2.4 GHz crowded? | Two other networks reach −49 dBm, the level NetLens calls excellent | Weak point |
+| Do neighbours use tidy channels? | Two of the six 2.4 GHz readings are on channels 3 and 9, which overlap the usual 1, 6 and 11 | Weak point |
+| Is 5 GHz quieter? | The four readings I have are between −79 and −90 dBm, poor or dead for NetLens | Good |
+| How strong is my own signal? | Not in the free export. My PC gives it: −58 dBm on channel 36 | Fine for video calls |
+
+A strong neighbour is bad news and a weak one is good news, because everyone shares the same air. So the plan is simple:
+
+1. Put the PC, the TV and the console on 5 GHz.
+2. Leave 2.4 GHz to the small devices, on channel 1, 6 or 11 and 20 MHz wide.
+3. Walk through each room with the app before moving a box.
+
+Take your time when you scan. Each reading of mine heard between 22 and 40 networks, and new ones kept appearing for two minutes:
+
+These scans have a limit. The free version of NetLens gives the signal for the first ten lines of an export only, and the paid one unlocks the rest. That is why the signal and channel rows above rest on ten readings. An export also lists your neighbours' network names, so remove them before you share it or give it to an assistant.
+
+### Read the number, not the colour
+
+NetLens comes with an example map of a floor of about 118 m², built from 2,880 readings. It is a good one to practise on, because its colours are easy to misread:
+
+The colours were stretched to fit that house, so everything below −51 dBm turns red. Its weakest point is −60, which is still better than the −67 needed for a video call. Before you buy a second box because of a red corner, tap it and read the number.
+
 ## Which box went silent?
 
 This helped me more than anything else. Ping every step at the same time, and look for the first one that stops answering. Tick what still answers at your place:

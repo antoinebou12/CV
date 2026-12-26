@@ -62,6 +62,52 @@ uml-mcp --> Agent: Un lien, ou une erreur à corriger
 Agent --> Vous: Le lien et la source
 ```
 
+## Ce que l'agent écrit
+
+Pour la demande de connexion ci-dessus, la source pourrait ressembler à ceci. C'est un exemple écrit pour cette page :
+
+```plantuml
+@startuml
+title Se connecter
+actor Personne
+participant "Page de connexion" as Page
+participant API
+database Comptes
+
+Personne -> Page: Courriel et mot de passe
+Page -> API: POST /login
+API -> Comptes: Cherche la personne
+Comptes --> API: Empreinte du mot de passe
+alt Le mot de passe correspond
+  API --> Page: Jeton de session
+  Page --> Personne: Page d'accueil
+else Il ne correspond pas
+  API --> Page: 401
+  Page --> Personne: Réessayer
+end
+@enduml
+```
+
+Il suit les conseils de la compétence : chaque branche et chaque réponse a une étiquette, et il y a quatre participants au lieu de douze.
+
+## Quel diagramme pour quelle question ?
+
+`DIAGRAM-TYPES.md` part de ce qu'on veut montrer et donne un type pour le dessiner. En bref :
+
+| Vous voulez montrer | Demandez | Attention à |
+| --- | --- | --- |
+| Qui parle à qui, et quand | Une séquence | Trop de participants côte à côte |
+| L'état dans lequel se trouve une chose | Une machine à états | Une flèche vers « erreur » depuis chaque état |
+| Des décisions | Un organigramme | Une branche sans étiquette |
+| Qui fait quelle étape | Une activité avec couloirs, ou BPMN | |
+| Des dates et des jalons | Un Gantt | Des espaces égaux entre des dates inégales |
+| Les liens entre des données | Un diagramme d'entités ou de classes | |
+| Les parties d'un système | C4, D2 ou des composants | |
+| Une hiérarchie | Une carte mentale ou un découpage du travail | Un arbre trop large pour être lu |
+| Des ensembles qui se recoupent | Un tableau, si le dessin devient difficile à lire | Kroki n'a pas de type « Venn » |
+
+La dernière ligne est le genre de conseil utile. La compétence dit quand un diagramme est le mauvais outil.
+
 ## Un diagramme qui tient dans un lien {#link}
 
 Quand uml-mcp n'est pas branché, le skill se rabat sur un petit script. [Kroki](https://kroki.io/) est un service web qui dessine des diagrammes écrits en texte, et ses liens portent toute la source, compressée. En construire un ne demande aucun appel au serveur.
