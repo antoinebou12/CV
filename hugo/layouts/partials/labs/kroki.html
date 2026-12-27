@@ -8,6 +8,7 @@
         <option value="hello">{{ if $fr }}PlantUML : un seul message{{ else }}PlantUML: a single message{{ end }}</option>
         <option value="mermaid">{{ if $fr }}Mermaid : une décision{{ else }}Mermaid: a decision{{ end }}</option>
         <option value="graphviz">{{ if $fr }}Graphviz : trois boîtes{{ else }}Graphviz: three boxes{{ end }}</option>
+        <option value="huge">{{ if $fr }}Mermaid : 300 boîtes, trop pour un lien{{ else }}Mermaid: 300 boxes, too many for a link{{ end }}</option>
       </select></label>
     <label class="wide">{{ if $fr }}Source du diagramme (modifiez-la){{ else }}Diagram source (edit it){{ end }}<textarea data-in="code" rows="10" spellcheck="false" autocomplete="off" maxlength="4000"></textarea></label>
   </div>

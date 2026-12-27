@@ -1,0 +1,8 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="ripple" hidden>
+  <p class="demo-ask">{{ if $fr }}Une réponse change : combien de sections faut-il relire ?{{ else }}One answer changes: how many sections must be read again?{{ end }}</p>
+  <div class="rp-grid" data-sections></div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-row"><button type="button" data-reset>{{ if $fr }}Tout approuver{{ else }}Approve everything{{ end }}</button></p>
+  <p class="demo-note">{{ if $fr }}Les sections et leurs liens viennent du projet. J’ai comparé les 14 résultats avec ceux de son code.{{ else }}The sections and their links come from the project. I compared all 14 results with those of its code.{{ end }}</p>
+</div>

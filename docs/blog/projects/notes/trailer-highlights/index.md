@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/trailer-highlights/index.md
 - Published: 2026-12-24
-- Updated: 2026-12-24
+- Updated: 2026-12-26
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 
@@ -30,6 +30,21 @@ A video is a pile of still pictures, usually 24 or more per second. The tool com
 The speed comes from **optical flow**, a technique that follows small patches of the picture from one frame to the next. To keep it quick, the measuring happens on small black and white copies, at most 480 pixels wide. The final clip is still cut from the original video.
 
 *Diagram: The small copies are only used for measuring. The clip is always cut from the original.*
+
+### What the score rewards {#rewards}
+
+The weights suggest that speed matters most. In practice the three parts are not counted in the same unit: speed is in pixels, changed pixels in shades of gray, from 0 to 255. A small weight on a big number still counts. I ran the tool's own scoring on six invented scenes of 72 pictures:
+
+| Scene | Speed | Bursts | Changed pixels | Score per picture |
+| --- | --- | --- | --- | --- |
+| Camera moves 1 pixel per picture | 0.97 | 0 | 0.74 | 1.7 |
+| Still picture that fades to black and back | 0.03 | 0 | 2.00 | **2.0** |
+| Still pictures, a cut every half second | 0.96 | 0.96 | 1.08 | 3.0 |
+| Camera moves 6 pixels per picture | 5.80 | 0 | 3.35 | 9.2 |
+| Shaky camera, up to 4 pixels each way | 4.93 | 1.13 | 3.16 | 9.2 |
+| Nothing moves | 0 | 0 | 0 | 0 |
+
+A fade where nothing moves beats a slow camera move, and a shaky hand is worth as much as a chase. If fades win too often in your trailers, lower the weight of changed pixels first.
 
 ## Finding the best ten seconds
 
@@ -68,11 +83,39 @@ The tool --> You: The clip
 - The weight of speed, bursts and changed pixels.
 - The size of the small copies: smaller is faster and less precise.
 - The number of readers working at the same time.
-- A quick mode that skips optical flow and only compares pixels.
+- A quick mode that skips optical flow and only compares pixels. On my computer, following the movement takes about 20 milliseconds per pair of small pictures. That is nearly a minute of work for a two minute trailer. Comparing pixels takes almost nothing.
 
 ## What it needs
 
 It runs on your own computer from a command line. A video file needs no account and no connection. A link needs a connection, and the list of popular films needs a free key from The Movie Database. Trailers belong to their studios, so the clips are for personal experiments, not for publishing.
+
+## Give it a copy of your video {#copy}
+
+This is the one trap that can cost you something. The tool names its clip by replacing `.mp4` with `_action.mp4`. If the name does not contain `.mp4` in small letters, nothing is replaced, the clip gets the same name as your video, and it is written over it.
+
+I tried with copies of an invented 30 second video:
+
+| File given | Your video afterwards |
+| --- | --- |
+| `clip.mp4` | Untouched, and a new `clip_action.mp4` |
+| `clip.mov` | **Gone.** The 10 second clip took its place |
+| `clip.mkv` | **Gone**, the same way |
+| `CLIP.MP4`, in capitals | **Gone**, the same way |
+
+The clip is damaged too, since the tool erases the video while it is still reading it. In my test, three quarters of its pictures were frozen. The program ends normally and says the highlight was saved.
+
+**What happens to a .mov file**
+
+```text
+actors: You | The tool | clip.mov
+You -> The tool: Find the best moment in `clip.mov`
+The tool -> clip.mov: Reads it and scores it
+The tool -> The tool: Looks for `.mp4` in the name, finds none
+The tool -> clip.mov: Writes the clip under the same name
+The tool --> You: Saved
+```
+
+The repair is small: remove the extension, whatever it is, then add the ending. With that change, the three videos came out untouched. Until it is made, work on a copy. Trailers fetched from a link are safe, because the tool always saves them as `.mp4`.
 
 ## Its limits
 
@@ -82,6 +125,8 @@ The reading by parts, which makes the tool fast, sets two traps:
 
 - **Parts that are too short.** Each part has to be longer than the window, or it never fills one. With the 24 readers of the default setting and ten seconds, that takes a video of a little more than four minutes. On a shorter one no window is ever scored, and the tool quietly returns the first ten seconds. With eight readers, a two minute trailer works.
 - **A moment on the border.** If the best ten seconds begin in one part and end in the next, no reader sees them whole and a weaker moment wins. One reader avoids this, but takes longer.
+
+A smaller one: the tool drops the decimals of the picture rate. At 23.976 pictures per second, common for films, it scores windows of 9.6 seconds and then cuts ten.
 
 ## In short
 

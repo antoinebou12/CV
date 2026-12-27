@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/linkshare/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-25
+- Updated: 2026-12-26
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/linkshare
@@ -100,6 +100,59 @@ Play each visitor in turn. Change the number in the address, as someone curious 
 
 Hiding the delete button would not close the hole, because the number is in the address and anyone can type it. The fix is the line the links already have: look for the comment among those of the signed-in member.
 
+## A new link goes to the last page {#order}
+
+The feed shows five links per page, and the code never says in which order. The database then hands them over as it finds them: the oldest first. I ran the feed's query on a table with the same columns and twelve links:
+
+| Page | Links as they come out | With the repair |
+| --- | --- | --- |
+| 1 | 1, 2, 3, 4, 5 | 12, 11, 10, 9, 8 |
+| 2 | 6, 7, 8, 9, 10 | 7, 6, 5, 4, 3 |
+| 3 | 11, 12 | 2, 1 |
+
+You share a link, you go back to the feed, and it is not there. The more the site is used, the further away a new link lands.
+
+Share one below, with the address already typed in. Then switch the order.
+
+The repair is to ask for an order, in both branches of `index`:
+
+```ruby
+@links = Link.order(created_at: :desc).paginate(:page => params[:page], :per_page => 5)
+```
+
+The search has a similar surprise. It only looks at titles, so a word that is in the description finds nothing.
+
+## An address is kept as typed {#address}
+
+The model has no rule about the address, and the form uses a plain text field. Whatever a member types goes straight into the page as a link:
+
+| Typed | Where a click leads, from the page of link 3 |
+| --- | --- |
+| `https://example.com/page` | The right page |
+| `example.com` | `/links/example.com`, inside linkshare: an error |
+| Nothing, and no file | The same page again |
+| An address that starts with `javascript:` | It runs as code, with the account of the person who clicked |
+
+**A link without https://**
+
+```text
+actors: Alice | Rails app | Bob
+Alice -> Rails app: Shares `example.com`
+Rails app -> Rails app: Saves it, with no check
+Bob -> Rails app: Opens the link's page
+Rails app --> Bob: A link to `example.com`
+Bob -> Rails app: The browser asks for `/links/example.com`
+Rails app --> Bob: No link has that number
+```
+
+One rule in the model answers all four rows. The address may stay empty, because a shared file has none:
+
+```ruby
+validates :url, format: { with: /\Ahttps?:\/\/\S+\z/i }, allow_blank: true
+```
+
+The queries above ran in SQLite, and the addresses follow the rules every browser uses. I did not run the two Ruby lines, which would need the 2015 setup below.
+
 ## Running it today
 
 This is an archive of 2015 tools: Ruby 2.2.1, Rails 4.1.5, SQLite, and a Redis server for the online indicator. Expect to need an old Ruby in a container or a version manager. I did not run these commands.
@@ -121,6 +174,7 @@ The admin area lives at `/admin` and is open to members whose `admin` field is s
 | Redis on port 6379 | Who is online | Local in development |
 | Disk, `public/uploads` | Avatars and shared files | Publicly served, no file type limit in the file uploader |
 | Embedly | Link previews | The visitor's browser contacts a third party |
+| Members' email addresses | The signature under each comment | Shown to every visitor, even signed out. The `name` field is there and would do |
 
 Do not put this on the internet as it is. These library versions have long been without security fixes.
 

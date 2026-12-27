@@ -51,7 +51,7 @@
     },
     {
       "speaker": "A",
-      "text": "Tu peux lui donner un fichier ou un lien. Ou rien du tout : il parcourt alors une liste de films populaires, trouve leurs bandes-annonces et colle les meilleurs moments dans une seule vidéo."
+      "text": "Tu peux lui donner un fichier ou un lien. Mais donne-lui une copie du fichier. Si ce n’est pas un MP4, l’outil peut écrire l’extrait par-dessus ton original. Ou rien du tout : il parcourt alors une liste de films populaires, trouve leurs bandes-annonces et colle les meilleurs moments dans une seule vidéo."
     },
     {
       "speaker": "B",
@@ -63,6 +63,6 @@
     }
   ],
   "source_hash": "8a91d3bb88ba0cc7",
-  "audio_hash": "d5b8d56af88cce71",
-  "duration_seconds": 121
+  "audio_hash": "4ffcc3985ff36dfc",
+  "duration_seconds": 129
 }

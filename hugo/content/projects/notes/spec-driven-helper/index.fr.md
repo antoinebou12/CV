@@ -1,7 +1,7 @@
 ---
 title: "Spec-Driven-Helper : écrire la conception avant le code"
 date: 2026-12-23T12:00:00-04:00
-lastmod: 2026-12-25
+lastmod: 2026-12-26
 description: "SDD Studio est un espace auto-hébergé pour rédiger des documents de conception, où l'IA et les agents proposent et les personnes approuvent."
 translationKey: repository-note-spec-driven-helper
 repository_note: "Spec-Driven-Helper"
@@ -51,6 +51,52 @@ SDD Studio -> Base de données: Fusionne dans une nouvelle version
 {{< /sequence >}}
 
 C'est la règle principale du projet. Les spécifications ne changent que par des écritures qui vérifient la version, et les importations, l'IA et les agents produisent des propositions.
+
+## Ce que veut dire « prête » {#ready}
+
+Une spécification révisée peut être figée en version de référence, et le travail part de là. Le serveur refuse tant qu'une liste de blocages n'est pas vide. J'ai lancé ces règles, sans le reste de l'application, sur trois projets :
+
+| Projet | Réponses obligatoires | Ce qui bloque encore |
+| --- | --- | --- |
+| Neuf et vide | 0 sur 60 | 60 réponses, 14 sections à réviser et au moins une exigence |
+| Neuf et vide, au niveau allégé « essentials » | 0 sur 15 | 15 réponses, 9 sections à réviser et au moins une exigence |
+| L'exemple livré avec le projet | 60 sur 60 | 14 sections à réviser |
+
+La troisième rangée est la plus intéressante. Tout est répondu, la barre montre 100 %, et la spécification n'est toujours pas prête : personne ne l'a encore lue. Un texte écrit par une IA compte comme une réponse, jamais comme une révision.
+
+## Une réponse rouvre les autres {#ripple}
+
+Une approbation ne vaut que pour le texte qui a été lu. Les sections s'appuient les unes sur les autres : quand une réponse change, toutes celles qui en dépendent sont à relire.
+
+Choisissez une section ci-dessous. Commencez par la dernière, puis prenez la première.
+
+{{< try "ripple" >}}
+
+C'est une bonne raison de régler les deux premières sections avant de demander une révision des autres. Une nouvelle réponse dans « Métier et découverte » rouvre les 13 suivantes.
+
+Les exigences, les décisions et les tests suivent la même idée par leurs liens. Dans le projet d'exemple, tout étant approuvé, j'ai changé un titre à la fois avec le rôle Editor :
+
+| Ce qui change | À réviser de nouveau | Encore prête ? |
+| --- | --- | --- |
+| `REQ-001`, envoyer une demande | Son cas d'utilisation, son composant et son test | Non |
+| `ADR-002`, le choix de PostgreSQL | Elle-même et les deux composants qui en dépendent | Non |
+| `TEST-001`, le test de `REQ-001` | Rien | **Oui** |
+
+La dernière rangée demande de l'attention. Le test modifié redevient bien un brouillon, mais les règles ne cherchent des brouillons que parmi les décisions. J'ai remis toutes les exigences, tous les composants et tous les tests en brouillon, et la réponse était encore « prête ». Avant de figer une version, parcourez vous-même les brouillons.
+
+{{< sequence title="Changer une exigence approuvée" >}}
+actors: Rédaction | SDD Studio | Révision
+Rédaction -> SDD Studio: Nouveau titre pour `REQ-001`
+SDD Studio -> SDD Studio: `REQ-001` redevient un brouillon
+SDD Studio -> SDD Studio: Signale `UC-001`, `CMP-002`, `TEST-001`
+Révision -> SDD Studio: Demande de figer la version
+SDD Studio --> Révision: Pas prête, trois éléments à réviser
+Révision -> SDD Studio: Lit et valide les trois
+Révision -> SDD Studio: Redemande
+SDD Studio --> Révision: Version figée, `REQ-001` encore en brouillon
+{{< /sequence >}}
+
+Une autre vérification se trompe facilement. Des critères d'acceptation reçoivent un avertissement s'ils semblent impossibles à mesurer, c'est-à-dire sans chiffre et sans les mots étant donné, quand ou alors. « La page est rapide » le reçoit, et « La page est rapide quand on l'ouvre » y échappe. Une phrase qui commence par « Étant donné » n'est pas reconnue, parce que la recherche ne traite pas É comme une lettre.
 
 ## Comment c'est construit
 
@@ -170,6 +216,6 @@ Le mot de passe d'exemple de la base dans Compose sert à l'usage local ; chang
 
 ## Limites
 
-- Le projet en est à la version 0.1.0 ; je ne l'ai pas lancé.
+- Le projet en est à la version 0.1.0. J'ai lancé ses règles de fusion, de révision et de préparation, pas toute l'application.
 - Une fusion ne supprime jamais une réponse : les retraits demandent un coup d'œil.
 - Les petits modèles locaux reçoivent un contexte réduit et peuvent être lents sur un processeur.

@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/spec-driven-helper/index.md
 - Published: 2026-12-23
-- Updated: 2026-12-25
+- Updated: 2026-12-26
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/Spec-Driven-Helper
@@ -58,6 +58,52 @@ SDD Studio -> Database: Merges into a new revision
 ```
 
 This is the project's main rule. Specifications change only through revision-checked writes, and imports, AI runs and agents produce proposals.
+
+## What "ready" means {#ready}
+
+A reviewed specification can be frozen as a baseline, and work starts from there. The server refuses until a list of blockers is empty. I ran those rules, without the rest of the application, on three projects:
+
+| Project | Required answers | What still blocks it |
+| --- | --- | --- |
+| New and empty | 0 of 60 | 60 answers, 14 section reviews, and at least one requirement |
+| New and empty, at the lighter "essentials" level | 0 of 15 | 15 answers, 9 reviews, and at least one requirement |
+| The example that ships with the project | 60 of 60 | 14 section reviews |
+
+The third row is the interesting one. Everything is answered, the bar shows 100%, and the specification is still not ready: nobody has read it yet. Text written by an AI counts as an answer, never as a review.
+
+## One answer reopens the rest {#ripple}
+
+An approval is only good for the text that was read. The sections rely on one another, so when an answer changes, every section built on it has to be read again.
+
+Pick a section below. Start with the last one, then the first.
+
+That is a reason to settle the first two sections before asking anyone to review the others. A new answer in "Business and discovery" reopens all 13 that follow.
+
+Requirements, decisions and tests follow the same idea through their links. In the example project, with everything approved, I changed one title at a time as an editor:
+
+| Changed | Must be reviewed again | Still ready? |
+| --- | --- | --- |
+| `REQ-001`, submit a request | Its use case, its component and its test | No |
+| `ADR-002`, the choice of PostgreSQL | Itself and the two components that rely on it | No |
+| `TEST-001`, the test of `REQ-001` | Nothing | **Yes** |
+
+The last row deserves care. The changed test does go back to draft, but the rules only look for drafts among decisions. I put every requirement, component and test back to draft, and the answer was still "ready". Before you freeze a version, look through the drafts yourself.
+
+**Changing an approved requirement**
+
+```text
+actors: Editor | SDD Studio | Reviewer
+Editor -> SDD Studio: New title for `REQ-001`
+SDD Studio -> SDD Studio: `REQ-001` goes back to draft
+SDD Studio -> SDD Studio: Flags `UC-001`, `CMP-002`, `TEST-001`
+Reviewer -> SDD Studio: Asks to freeze the version
+SDD Studio --> Reviewer: Not ready, three items to review
+Reviewer -> SDD Studio: Reads and clears the three
+Reviewer -> SDD Studio: Asks again
+SDD Studio --> Reviewer: Baseline saved, `REQ-001` still a draft
+```
+
+One more check is easy to fool. Acceptance criteria get a warning when they look impossible to measure, which means no digit and none of the words given, when and then. "The page is fast" gets the warning and "The page is fast when opened" does not. In French, a sentence that starts with "Étant donné" is not recognized, because the search does not treat É as a letter.
 
 ## How it is put together
 
@@ -179,7 +225,7 @@ The example database password in Compose is for local use; change it anywhere el
 
 ## Limits
 
-- The project is at version 0.1.0; I have not run it.
+- The project is at version 0.1.0. I ran its rules for merging, reviews and readiness, not the whole application.
 - A merge never deletes an answer, so removals need a manual look.
 - Small local models get a shortened context and can be slow on a CPU.
 

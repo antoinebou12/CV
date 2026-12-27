@@ -5007,6 +5007,59 @@ Jouez chaque visiteur à tour de rôle. Changez le numéro dans l&#39;adresse, c
 
 Cacher le bouton pour supprimer ne fermerait pas la faille : le numéro est dans l&#39;adresse, et n&#39;importe qui peut le taper. La solution est la ligne que les liens ont déjà : chercher le commentaire parmi ceux du membre connecté.
 
+## Un nouveau lien va à la dernière page {#order}
+
+Le fil montre cinq liens par page, et le code ne dit jamais dans quel ordre. La base les donne alors comme elle les trouve : les plus vieux d&#39;abord. J&#39;ai lancé la requête du fil sur une table aux mêmes colonnes, avec douze liens :
+
+| Page | Les liens comme ils sortent | Après la réparation |
+| --- | --- | --- |
+| 1 | 1, 2, 3, 4, 5 | 12, 11, 10, 9, 8 |
+| 2 | 6, 7, 8, 9, 10 | 7, 6, 5, 4, 3 |
+| 3 | 11, 12 | 2, 1 |
+
+On partage un lien, on revient au fil, et il n&#39;y est pas. Plus le site sert, plus un nouveau lien atterrit loin.
+
+Partagez-en un ci-dessous, avec l&#39;adresse déjà tapée. Changez ensuite l&#39;ordre.
+
+La réparation consiste à demander un ordre, dans les deux branches de `index` :
+
+```ruby
+@links = Link.order(created_at: :desc).paginate(:page =&gt; params[:page], :per_page =&gt; 5)
+```
+
+La recherche réserve une surprise semblable. Elle ne regarde que les titres : un mot qui se trouve dans la description ne donne rien.
+
+## Une adresse est gardée comme on la tape {#address}
+
+Le modèle n&#39;a aucune règle sur l&#39;adresse, et le formulaire utilise un simple champ de texte. Ce qu&#39;un membre tape devient directement un lien dans la page :
+
+| Ce qu&#39;on tape | Où mène un clic, depuis la page du lien 3 |
+| --- | --- |
+| `https://example.com/page` | La bonne page |
+| `example.com` | `/links/example.com`, dans linkshare : une erreur |
+| Rien, et aucun fichier | La même page encore une fois |
+| Une adresse qui commence par `javascript:` | Elle s&#39;exécute comme du code, avec le compte de la personne qui a cliqué |
+
+**Un lien sans https://**
+
+```text
+actors: Alice | Application Rails | Bob
+Alice -&gt; Application Rails: Partage `example.com`
+Application Rails -&gt; Application Rails: L&#39;enregistre, sans vérification
+Bob -&gt; Application Rails: Ouvre la page du lien
+Application Rails --&gt; Bob: Un lien vers `example.com`
+Bob -&gt; Application Rails: Le navigateur demande `/links/example.com`
+Application Rails --&gt; Bob: Aucun lien n&#39;a ce numéro
+```
+
+Une seule règle dans le modèle répond aux quatre rangées. L&#39;adresse peut rester vide, parce qu&#39;un fichier partagé n&#39;en a pas :
+
+```ruby
+validates :url, format: { with: /\Ahttps?:\/\/\S&#43;\z/i }, allow_blank: true
+```
+
+Les requêtes ci-dessus ont tourné dans SQLite, et les adresses suivent les règles d&#39;un navigateur. Je n&#39;ai pas exécuté les deux lignes de Ruby : il faudrait l&#39;installation de 2015 décrite ci-dessous.
+
 ## La lancer aujourd&#39;hui
 
 C&#39;est une archive d&#39;outils de 2015 : Ruby 2.2.1, Rails 4.1.5, SQLite et un serveur Redis pour l&#39;indicateur de présence. Il faudra un vieux Ruby dans un conteneur ou un gestionnaire de versions. Je n&#39;ai pas exécuté ces commandes.
@@ -5028,6 +5081,7 @@ L&#39;administration se trouve à `/admin` et s&#39;ouvre aux membres dont le ch
 | Redis, port 6379 | Savoir qui est en ligne | Local en développement |
 | Le disque, `public/uploads` | Avatars et fichiers partagés | Servis publiquement, aucun type de fichier refusé |
 | Embedly | Aperçus des liens | Le navigateur du visiteur contacte un tiers |
+| Le courriel des membres | La signature sous chaque commentaire | Montré à tous les visiteurs, même non connectés. Le champ `name` existe et suffirait |
 
 Ne la mettez pas telle quelle sur Internet. Ces versions de bibliothèques ne reçoivent plus de correctifs de sécurité depuis longtemps.
 
@@ -8560,6 +8614,52 @@ SDD Studio -&gt; Base de données: Fusionne dans une nouvelle version
 
 C&#39;est la règle principale du projet. Les spécifications ne changent que par des écritures qui vérifient la version, et les importations, l&#39;IA et les agents produisent des propositions.
 
+## Ce que veut dire « prête » {#ready}
+
+Une spécification révisée peut être figée en version de référence, et le travail part de là. Le serveur refuse tant qu&#39;une liste de blocages n&#39;est pas vide. J&#39;ai lancé ces règles, sans le reste de l&#39;application, sur trois projets :
+
+| Projet | Réponses obligatoires | Ce qui bloque encore |
+| --- | --- | --- |
+| Neuf et vide | 0 sur 60 | 60 réponses, 14 sections à réviser et au moins une exigence |
+| Neuf et vide, au niveau allégé « essentials » | 0 sur 15 | 15 réponses, 9 sections à réviser et au moins une exigence |
+| L&#39;exemple livré avec le projet | 60 sur 60 | 14 sections à réviser |
+
+La troisième rangée est la plus intéressante. Tout est répondu, la barre montre 100 %, et la spécification n&#39;est toujours pas prête : personne ne l&#39;a encore lue. Un texte écrit par une IA compte comme une réponse, jamais comme une révision.
+
+## Une réponse rouvre les autres {#ripple}
+
+Une approbation ne vaut que pour le texte qui a été lu. Les sections s&#39;appuient les unes sur les autres : quand une réponse change, toutes celles qui en dépendent sont à relire.
+
+Choisissez une section ci-dessous. Commencez par la dernière, puis prenez la première.
+
+C&#39;est une bonne raison de régler les deux premières sections avant de demander une révision des autres. Une nouvelle réponse dans « Métier et découverte » rouvre les 13 suivantes.
+
+Les exigences, les décisions et les tests suivent la même idée par leurs liens. Dans le projet d&#39;exemple, tout étant approuvé, j&#39;ai changé un titre à la fois avec le rôle Editor :
+
+| Ce qui change | À réviser de nouveau | Encore prête ? |
+| --- | --- | --- |
+| `REQ-001`, envoyer une demande | Son cas d&#39;utilisation, son composant et son test | Non |
+| `ADR-002`, le choix de PostgreSQL | Elle-même et les deux composants qui en dépendent | Non |
+| `TEST-001`, le test de `REQ-001` | Rien | **Oui** |
+
+La dernière rangée demande de l&#39;attention. Le test modifié redevient bien un brouillon, mais les règles ne cherchent des brouillons que parmi les décisions. J&#39;ai remis toutes les exigences, tous les composants et tous les tests en brouillon, et la réponse était encore « prête ». Avant de figer une version, parcourez vous-même les brouillons.
+
+**Changer une exigence approuvée**
+
+```text
+actors: Rédaction | SDD Studio | Révision
+Rédaction -&gt; SDD Studio: Nouveau titre pour `REQ-001`
+SDD Studio -&gt; SDD Studio: `REQ-001` redevient un brouillon
+SDD Studio -&gt; SDD Studio: Signale `UC-001`, `CMP-002`, `TEST-001`
+Révision -&gt; SDD Studio: Demande de figer la version
+SDD Studio --&gt; Révision: Pas prête, trois éléments à réviser
+Révision -&gt; SDD Studio: Lit et valide les trois
+Révision -&gt; SDD Studio: Redemande
+SDD Studio --&gt; Révision: Version figée, `REQ-001` encore en brouillon
+```
+
+Une autre vérification se trompe facilement. Des critères d&#39;acceptation reçoivent un avertissement s&#39;ils semblent impossibles à mesurer, c&#39;est-à-dire sans chiffre et sans les mots étant donné, quand ou alors. « La page est rapide » le reçoit, et « La page est rapide quand on l&#39;ouvre » y échappe. Une phrase qui commence par « Étant donné » n&#39;est pas reconnue, parce que la recherche ne traite pas É comme une lettre.
+
 ## Comment c&#39;est construit
 
 *Schéma : L&#39;API est la partie qui modifie les spécifications ; le travailleur exécute les longues tâches d&#39;IA.*
@@ -8680,7 +8780,7 @@ Le mot de passe d&#39;exemple de la base dans Compose sert à l&#39;usage local�
 
 ## Limites
 
-- Le projet en est à la version 0.1.0 ; je ne l&#39;ai pas lancé.
+- Le projet en est à la version 0.1.0. J&#39;ai lancé ses règles de fusion, de révision et de préparation, pas toute l&#39;application.
 - Une fusion ne supprime jamais une réponse : les retraits demandent un coup d&#39;œil.
 - Les petits modèles locaux reçoivent un contexte réduit et peuvent être lents sur un processeur.
 
@@ -10153,9 +10253,45 @@ def kroki_url(
 - Lignes 8 : Ce remplacement ne change rien : la ligne 7 utilise déjà `-` et `_`.
 - Lignes 11-18 : Assemble le serveur, le type, le format et la source encodée.
 
-Ci-dessous, les mêmes étapes s&#39;exécutent dans votre navigateur. Choisissez d&#39;abord le message seul, puis la connexion, et voyez à partir de quand la compression devient payante.
+Ci-dessous, les mêmes étapes s&#39;exécutent dans votre navigateur. Choisissez d&#39;abord le message seul, puis la connexion, et voyez à partir de quand la compression devient payante. Le dernier exemple est trop gros exprès.
 
 La dernière étape coûte toujours un tiers de plus : base64 écrit trois octets avec quatre lettres. La compression doit regagner cette place, ce qu&#39;un texte court ne permet pas. Votre navigateur compresse à son niveau habituel et le script au niveau le plus fort : leurs liens peuvent différer de quelques caractères. Kroki ouvre les deux.
+
+## Quand le lien ne marche pas {#limits}
+
+Le script donne toujours un lien et ne le vérifie jamais. Deux choses peuvent mal tourner.
+
+**Le diagramme est trop gros.** Kroki refuse une adresse de plus de 4 096 caractères, sauf si son propriétaire relève la limite. J&#39;ai construit des organigrammes Mermaid inventés, de plus en plus gros, et mesuré leurs liens :
+
+| Boîtes | Source | Lien | Sur kroki.io |
+| --- | --- | --- | --- |
+| 25 | 1 376 caractères | Environ 690 | Dessiné |
+| 100 | 5 647 | Environ 1 940 | Sous la limite |
+| 225 | Non noté | 3 981 | Dessiné |
+| 300 | 17 624 | Environ 5 150 | Refusé, erreur 414 |
+
+Le skill demande environ 25 boîtes : un diagramme qui suit ce conseil utilise un sixième de la place. Les mots comptent autant que les boîtes : avec des étiquettes très courtes, 300 boîtes passent encore. S&#39;il en faut vraiment un énorme, Kroki accepte la source dans le corps d&#39;une requête, ou on peut enregistrer l&#39;image et partager celle-ci.
+
+**Les accents se brisent, sous Windows.** Le script lit un fichier en UTF-8, l&#39;encodage habituel du texte. Quand le texte arrive par un tube (`|`), Python prend l&#39;ancien encodage de Windows. J&#39;ai envoyé le mot « Élève » des deux façons avec Python 3.13 :
+
+| Comment le texte arrive | Ce que le lien contient |
+| --- | --- |
+| `kroki_url.py diagram.puml` | Élève |
+| `cat diagram.puml \| python kroki_url.py`, Git Bash | Ã‰lÃ¨ve |
+| Le même tube, Windows PowerShell 5.1 | ??l??ve |
+| Le même tube, PowerShell 7 | Élève |
+
+Donnez donc au script le nom d&#39;un fichier. S&#39;il vous faut le tube dans Git Bash, `PYTHONUTF8=1` devant `python` a aussi donné le bon mot.
+
+**Comment partager un diagramme**
+
+```text
+actors: Vous | Script | Kroki
+Vous -&gt; Script: Le nom du fichier
+Script --&gt; Vous: Un lien, quelle que soit sa longueur
+Vous -&gt; Kroki: Ouvrez le lien une fois
+Kroki --&gt; Vous: L&#39;image, ou l&#39;erreur 414
+```
 
 ## Installer et utiliser
 
@@ -10168,7 +10304,7 @@ npx @smithery/cli@latest skill add antoinebou12/uml
 Pour Cursor, on peut aussi copier le dossier dans `.cursor/skills/diagramming-uml/`. Le script ne demande que la bibliothèque standard de Python.
 
 ```bash
-cat diagram.puml | python scripts/kroki_url.py -t plantuml
+python scripts/kroki_url.py -t plantuml diagram.puml
 ```
 
 ## À surveiller
