@@ -1,7 +1,7 @@
 ---
 title: "uml-skill : apprendre à un agent à dessiner des diagrammes"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-26
 description: "Un skill qui montre aux agents de code comment planifier, écrire et rendre des diagrammes en texte, avec un petit script quand aucun serveur n'est là."
 translationKey: repository-note-uml-skill
 repository_note: "uml-skill"
@@ -134,11 +134,45 @@ def kroki_url(
 11-18 | Assemble le serveur, le type, le format et la source encodée.
 {{< /walk >}}
 
-Ci-dessous, les mêmes étapes s'exécutent dans votre navigateur. Choisissez d'abord le message seul, puis la connexion, et voyez à partir de quand la compression devient payante.
+Ci-dessous, les mêmes étapes s'exécutent dans votre navigateur. Choisissez d'abord le message seul, puis la connexion, et voyez à partir de quand la compression devient payante. Le dernier exemple est trop gros exprès.
 
 {{< try "kroki" >}}
 
 La dernière étape coûte toujours un tiers de plus : base64 écrit trois octets avec quatre lettres. La compression doit regagner cette place, ce qu'un texte court ne permet pas. Votre navigateur compresse à son niveau habituel et le script au niveau le plus fort : leurs liens peuvent différer de quelques caractères. Kroki ouvre les deux.
+
+## Quand le lien ne marche pas {#limits}
+
+Le script donne toujours un lien et ne le vérifie jamais. Deux choses peuvent mal tourner.
+
+**Le diagramme est trop gros.** Kroki refuse une adresse de plus de 4 096 caractères, sauf si son propriétaire relève la limite. J'ai construit des organigrammes Mermaid inventés, de plus en plus gros, et mesuré leurs liens :
+
+| Boîtes | Source | Lien | Sur kroki.io |
+| --- | --- | --- | --- |
+| 25 | 1 376 caractères | Environ 690 | Dessiné |
+| 100 | 5 647 | Environ 1 940 | Sous la limite |
+| 225 | Non noté | 3 981 | Dessiné |
+| 300 | 17 624 | Environ 5 150 | Refusé, erreur 414 |
+
+Le skill demande environ 25 boîtes : un diagramme qui suit ce conseil utilise un sixième de la place. Les mots comptent autant que les boîtes : avec des étiquettes très courtes, 300 boîtes passent encore. S'il en faut vraiment un énorme, Kroki accepte la source dans le corps d'une requête, ou on peut enregistrer l'image et partager celle-ci.
+
+**Les accents se brisent, sous Windows.** Le script lit un fichier en UTF-8, l'encodage habituel du texte. Quand le texte arrive par un tube (`|`), Python prend l'ancien encodage de Windows. J'ai envoyé le mot « Élève » des deux façons avec Python 3.13 :
+
+| Comment le texte arrive | Ce que le lien contient |
+| --- | --- |
+| `kroki_url.py diagram.puml` | Élève |
+| `cat diagram.puml \| python kroki_url.py`, Git Bash | Ã‰lÃ¨ve |
+| Le même tube, Windows PowerShell 5.1 | ??l??ve |
+| Le même tube, PowerShell 7 | Élève |
+
+Donnez donc au script le nom d'un fichier. S'il vous faut le tube dans Git Bash, `PYTHONUTF8=1` devant `python` a aussi donné le bon mot.
+
+{{< sequence title="Comment partager un diagramme" >}}
+actors: Vous | Script | Kroki
+Vous -> Script: Le nom du fichier
+Script --> Vous: Un lien, quelle que soit sa longueur
+Vous -> Kroki: Ouvrez le lien une fois
+Kroki --> Vous: L'image, ou l'erreur 414
+{{< /sequence >}}
 
 ## Installer et utiliser
 
@@ -151,7 +185,7 @@ npx @smithery/cli@latest skill add antoinebou12/uml
 Pour Cursor, on peut aussi copier le dossier dans `.cursor/skills/diagramming-uml/`. Le script ne demande que la bibliothèque standard de Python.
 
 ```bash
-cat diagram.puml | python scripts/kroki_url.py -t plantuml
+python scripts/kroki_url.py -t plantuml diagram.puml
 ```
 
 ## À surveiller

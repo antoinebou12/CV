@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/uml-skill/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-26
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/uml-skill
@@ -140,9 +140,45 @@ def kroki_url(
 - Lines 8: This replacement changes nothing: line 7 already uses `-` and `_`.
 - Lines 11-18: Assembles server, diagram type, format and encoded source.
 
-Below, the same steps run in your browser. Pick the single message first, then the login, and see when compression starts to pay.
+Below, the same steps run in your browser. Pick the single message first, then the login, and see when compression starts to pay. The last example is too big on purpose.
 
 The last step always costs a third: base64 writes three bytes as four letters. Compression has to win that back, which a short text cannot do. Your browser compresses at its usual level and the script at the strongest, so their links may differ by a few characters. Kroki opens both.
+
+## When the link does not work {#limits}
+
+The script always prints a link and never checks it. Two things can go wrong.
+
+**The diagram is too big.** Kroki refuses an address longer than 4,096 characters, unless its owner raises the limit. I built invented Mermaid flowcharts of growing size and measured their links:
+
+| Boxes | Source | Link | On kroki.io |
+| --- | --- | --- | --- |
+| 25 | 1,376 characters | About 690 | Drawn |
+| 100 | 5,647 | About 1,940 | Under the limit |
+| 225 | Not noted | 3,981 | Drawn |
+| 300 | 17,624 | About 5,150 | Refused, error 414 |
+
+The skill asks for about 25 boxes, so a diagram that follows its advice uses a sixth of the room. The words count as much as the boxes: with very short labels, 300 boxes still fit. If you do need a huge one, Kroki accepts the source in the body of a request instead, or you can save the picture and share that.
+
+**The accents break, on Windows.** The script reads a file as UTF-8, the usual encoding for text. When the text arrives through a pipe, Python uses the older Windows encoding. I sent the word "Élève" both ways with Python 3.13:
+
+| How the text arrives | What the link contains |
+| --- | --- |
+| `kroki_url.py diagram.puml` | Élève |
+| `cat diagram.puml \| python kroki_url.py`, Git Bash | Ã‰lÃ¨ve |
+| The same pipe, Windows PowerShell 5.1 | ??l??ve |
+| The same pipe, PowerShell 7 | Élève |
+
+So give the script a file name. If you need the pipe in Git Bash, `PYTHONUTF8=1` in front of `python` also gave the right word.
+
+**Which way to share a diagram**
+
+```text
+actors: You | Script | Kroki
+You -> Script: The file's name
+Script --> You: A link, however long
+You -> Kroki: Open the link once
+Kroki --> You: The picture, or error 414
+```
 
 ## Install and use
 
@@ -155,7 +191,7 @@ npx @smithery/cli@latest skill add antoinebou12/uml
 For Cursor, you can also copy the folder into `.cursor/skills/diagramming-uml/`. The script needs only Python's standard library.
 
 ```bash
-cat diagram.puml | python scripts/kroki_url.py -t plantuml
+python scripts/kroki_url.py -t plantuml diagram.puml
 ```
 
 ## What to watch

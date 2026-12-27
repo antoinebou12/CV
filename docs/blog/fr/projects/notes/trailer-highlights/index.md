@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/trailer-highlights/index.md
 - Publié: 2026-12-24
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-26
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 
@@ -30,6 +30,21 @@ Une vidéo est une pile d’images fixes, souvent 24 par seconde ou plus. L’ou
 La vitesse vient du **flot optique**, une technique qui suit de petits morceaux de l’image d’une photo à l’autre. Pour aller vite, la mesure se fait sur de petites copies en noir et blanc, d’au plus 480 pixels de côté. L’extrait final est tout de même découpé dans la vidéo d’origine.
 
 *Schéma : Les petites copies servent seulement à mesurer. L’extrait vient toujours de l’original.*
+
+### Ce que la note récompense {#rewards}
+
+Les poids laissent croire que la vitesse compte le plus. En pratique, les trois parties n’ont pas la même unité : la vitesse se compte en pixels, les pixels changés en nuances de gris, de 0 à 255. Un petit poids sur un grand nombre compte quand même. J’ai fait noter six scènes inventées de 72 images par le calcul de l’outil :
+
+| Scène | Vitesse | Sursauts | Pixels changés | Note par image |
+| --- | --- | --- | --- | --- |
+| La caméra avance de 1 pixel par image | 0,97 | 0 | 0,74 | 1,7 |
+| Image fixe en fondu au noir, puis retour | 0,03 | 0 | 2,00 | **2,0** |
+| Images fixes, une coupe par demi-seconde | 0,96 | 0,96 | 1,08 | 3,0 |
+| La caméra avance de 6 pixels par image | 5,80 | 0 | 3,35 | 9,2 |
+| Caméra qui tremble, jusqu’à 4 pixels de chaque côté | 4,93 | 1,13 | 3,16 | 9,2 |
+| Rien ne bouge | 0 | 0 | 0 | 0 |
+
+Un fondu où rien ne bouge bat un lent mouvement de caméra, et une main qui tremble vaut autant qu’une poursuite. Si les fondus gagnent trop souvent dans vos bandes-annonces, baissez d’abord le poids des pixels changés.
 
 ## Trouver les dix meilleures secondes
 
@@ -68,11 +83,39 @@ L’outil --> Vous: L’extrait
 - Le poids de la vitesse, des sursauts et des pixels changés.
 - La taille des petites copies : plus petites, c’est plus rapide et moins précis.
 - Le nombre de lecteurs qui travaillent en même temps.
-- Un mode rapide qui saute le flot optique et compare seulement les pixels.
+- Un mode rapide qui saute le flot optique et compare seulement les pixels. Sur mon ordinateur, suivre le mouvement prend environ 20 millisecondes par paire de petites images. C’est presque une minute de travail pour une bande-annonce de deux minutes. Comparer les pixels ne prend presque rien.
 
 ## Ce qu’il lui faut
 
 Il tourne sur votre ordinateur, en ligne de commande. Un fichier vidéo ne demande ni compte ni connexion. Un lien demande une connexion, et la liste des films populaires demande une clé gratuite de The Movie Database. Les bandes-annonces appartiennent à leurs studios : les extraits servent à des essais personnels, pas à être publiés.
+
+## Donnez-lui une copie de votre vidéo {#copy}
+
+C’est le seul piège qui peut vous coûter quelque chose. L’outil nomme son extrait en remplaçant `.mp4` par `_action.mp4`. Si le nom ne contient pas `.mp4` en minuscules, rien n’est remplacé : l’extrait reçoit le même nom que votre vidéo et s’écrit par-dessus.
+
+J’ai essayé avec des copies d’une vidéo inventée de 30 secondes :
+
+| Fichier donné | Votre vidéo ensuite |
+| --- | --- |
+| `clip.mp4` | Intacte, avec un nouveau `clip_action.mp4` |
+| `clip.mov` | **Perdue.** L’extrait de 10 secondes a pris sa place |
+| `clip.mkv` | **Perdue**, de la même façon |
+| `CLIP.MP4`, en majuscules | **Perdue**, de la même façon |
+
+L’extrait est abîmé lui aussi, puisque l’outil efface la vidéo pendant qu’il la lit encore. Dans mon essai, les trois quarts de ses images étaient figées. Le programme se termine normalement et annonce que l’extrait est enregistré.
+
+**Ce qui arrive à un fichier .mov**
+
+```text
+actors: Vous | L’outil | clip.mov
+Vous -> L’outil: Trouve le meilleur moment de `clip.mov`
+L’outil -> clip.mov: Le lit et le note
+L’outil -> L’outil: Cherche `.mp4` dans le nom, ne le trouve pas
+L’outil -> clip.mov: Écrit l’extrait sous le même nom
+L’outil --> Vous: Enregistré
+```
+
+La réparation est petite : enlever l’extension, quelle qu’elle soit, puis ajouter la fin du nom. Avec ce changement, les trois vidéos sont restées intactes. D’ici là, travaillez sur une copie. Les bandes-annonces récupérées par un lien ne risquent rien, parce que l’outil les enregistre toujours en `.mp4`.
 
 ## Ses limites
 
@@ -82,6 +125,8 @@ La lecture par parties, qui rend l’outil rapide, cache deux pièges :
 
 - **Des parties trop courtes.** Chaque partie doit être plus longue que la fenêtre, sinon elle n’en remplit jamais une. Avec les 24 lecteurs du réglage de départ et dix secondes, il faut une vidéo d’un peu plus de quatre minutes. Sur une vidéo plus courte, aucune fenêtre n’est notée et l’outil rend, sans rien dire, les dix premières secondes. Avec huit lecteurs, une bande-annonce de deux minutes passe.
 - **Un moment sur la frontière.** Si les dix meilleures secondes commencent dans une partie et finissent dans la suivante, aucun lecteur ne les voit en entier et un moment plus faible l’emporte. Un seul lecteur évite ce problème, mais prend plus de temps.
+
+Un plus petit : l’outil laisse tomber les décimales de la cadence. À 23,976 images par seconde, courant au cinéma, il note des fenêtres de 9,6 secondes puis en découpe dix.
 
 ## En bref
 

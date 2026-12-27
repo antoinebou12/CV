@@ -1,0 +1,13 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="linkfeed" hidden>
+  <p class="demo-ask">{{ if $fr }}Vous partagez un lien. Qui le voit, et où mène-t-il ?{{ else }}You share a link. Who sees it, and where does it lead?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Adresse{{ else }}Address{{ end }}<input type="text" data-in="address" value="example.com" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label>{{ if $fr }}Ordre de la liste{{ else }}Order of the list{{ end }}<select data-in="order"><option value="old">{{ if $fr }}Celui de linkshare{{ else }}As in linkshare{{ end }}</option><option value="new">{{ if $fr }}Réparé : le plus récent d’abord{{ else }}Repaired: newest first{{ end }}</option></select></label>
+  </div>
+  <p class="demo-row"><button type="button" class="demo-go" data-share>{{ if $fr }}Partager{{ else }}Share{{ end }}</button><button type="button" data-reset>{{ if $fr }}Retirer mon lien{{ else }}Remove my link{{ end }}</button></p>
+  <ol class="lf-list" data-list></ol>
+  <p class="demo-row"><button type="button" data-back>{{ if $fr }}Page précédente{{ else }}Previous page{{ end }}</button><span data-page></span><button type="button" data-next>{{ if $fr }}Page suivante{{ else }}Next page{{ end }}</button></p>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Les liens sont inventés, et rien n’est envoyé.{{ else }}The links are invented, and nothing is sent.{{ end }}</p>
+</div>

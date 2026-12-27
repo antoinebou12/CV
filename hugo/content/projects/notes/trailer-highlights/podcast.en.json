@@ -51,7 +51,7 @@
     },
     {
       "speaker": "A",
-      "text": "You can hand it a video file or a link. Or nothing at all, and it goes through a list of popular films, finds their trailers, and joins all the best moments into one video."
+      "text": "You can hand it a video file or a link. Make it a copy of your file, though. If it isn't an MP4, the tool can write the clip right over your original. Or nothing at all, and it goes through a list of popular films, finds their trailers, and joins all the best moments into one video."
     },
     {
       "speaker": "B",
@@ -63,6 +63,6 @@
     }
   ],
   "source_hash": "379b224d1bdacf57",
-  "audio_hash": "6468c6eb791de28b",
-  "duration_seconds": 107
+  "audio_hash": "bfe1b5b8316a1918",
+  "duration_seconds": 114
 }

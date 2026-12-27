@@ -5007,6 +5007,59 @@ Play each visitor in turn. Change the number in the address, as someone curious 
 
 Hiding the delete button would not close the hole, because the number is in the address and anyone can type it. The fix is the line the links already have: look for the comment among those of the signed-in member.
 
+## A new link goes to the last page {#order}
+
+The feed shows five links per page, and the code never says in which order. The database then hands them over as it finds them: the oldest first. I ran the feed&#39;s query on a table with the same columns and twelve links:
+
+| Page | Links as they come out | With the repair |
+| --- | --- | --- |
+| 1 | 1, 2, 3, 4, 5 | 12, 11, 10, 9, 8 |
+| 2 | 6, 7, 8, 9, 10 | 7, 6, 5, 4, 3 |
+| 3 | 11, 12 | 2, 1 |
+
+You share a link, you go back to the feed, and it is not there. The more the site is used, the further away a new link lands.
+
+Share one below, with the address already typed in. Then switch the order.
+
+The repair is to ask for an order, in both branches of `index`:
+
+```ruby
+@links = Link.order(created_at: :desc).paginate(:page =&gt; params[:page], :per_page =&gt; 5)
+```
+
+The search has a similar surprise. It only looks at titles, so a word that is in the description finds nothing.
+
+## An address is kept as typed {#address}
+
+The model has no rule about the address, and the form uses a plain text field. Whatever a member types goes straight into the page as a link:
+
+| Typed | Where a click leads, from the page of link 3 |
+| --- | --- |
+| `https://example.com/page` | The right page |
+| `example.com` | `/links/example.com`, inside linkshare: an error |
+| Nothing, and no file | The same page again |
+| An address that starts with `javascript:` | It runs as code, with the account of the person who clicked |
+
+**A link without https://**
+
+```text
+actors: Alice | Rails app | Bob
+Alice -&gt; Rails app: Shares `example.com`
+Rails app -&gt; Rails app: Saves it, with no check
+Bob -&gt; Rails app: Opens the link&#39;s page
+Rails app --&gt; Bob: A link to `example.com`
+Bob -&gt; Rails app: The browser asks for `/links/example.com`
+Rails app --&gt; Bob: No link has that number
+```
+
+One rule in the model answers all four rows. The address may stay empty, because a shared file has none:
+
+```ruby
+validates :url, format: { with: /\Ahttps?:\/\/\S&#43;\z/i }, allow_blank: true
+```
+
+The queries above ran in SQLite, and the addresses follow the rules every browser uses. I did not run the two Ruby lines, which would need the 2015 setup below.
+
 ## Running it today
 
 This is an archive of 2015 tools: Ruby 2.2.1, Rails 4.1.5, SQLite, and a Redis server for the online indicator. Expect to need an old Ruby in a container or a version manager. I did not run these commands.
@@ -5028,6 +5081,7 @@ The admin area lives at `/admin` and is open to members whose `admin` field is s
 | Redis on port 6379 | Who is online | Local in development |
 | Disk, `public/uploads` | Avatars and shared files | Publicly served, no file type limit in the file uploader |
 | Embedly | Link previews | The visitor&#39;s browser contacts a third party |
+| Members&#39; email addresses | The signature under each comment | Shown to every visitor, even signed out. The `name` field is there and would do |
 
 Do not put this on the internet as it is. These library versions have long been without security fixes.
 
@@ -8560,6 +8614,52 @@ SDD Studio -&gt; Database: Merges into a new revision
 
 This is the project&#39;s main rule. Specifications change only through revision-checked writes, and imports, AI runs and agents produce proposals.
 
+## What &#34;ready&#34; means {#ready}
+
+A reviewed specification can be frozen as a baseline, and work starts from there. The server refuses until a list of blockers is empty. I ran those rules, without the rest of the application, on three projects:
+
+| Project | Required answers | What still blocks it |
+| --- | --- | --- |
+| New and empty | 0 of 60 | 60 answers, 14 section reviews, and at least one requirement |
+| New and empty, at the lighter &#34;essentials&#34; level | 0 of 15 | 15 answers, 9 reviews, and at least one requirement |
+| The example that ships with the project | 60 of 60 | 14 section reviews |
+
+The third row is the interesting one. Everything is answered, the bar shows 100%, and the specification is still not ready: nobody has read it yet. Text written by an AI counts as an answer, never as a review.
+
+## One answer reopens the rest {#ripple}
+
+An approval is only good for the text that was read. The sections rely on one another, so when an answer changes, every section built on it has to be read again.
+
+Pick a section below. Start with the last one, then the first.
+
+That is a reason to settle the first two sections before asking anyone to review the others. A new answer in &#34;Business and discovery&#34; reopens all 13 that follow.
+
+Requirements, decisions and tests follow the same idea through their links. In the example project, with everything approved, I changed one title at a time as an editor:
+
+| Changed | Must be reviewed again | Still ready? |
+| --- | --- | --- |
+| `REQ-001`, submit a request | Its use case, its component and its test | No |
+| `ADR-002`, the choice of PostgreSQL | Itself and the two components that rely on it | No |
+| `TEST-001`, the test of `REQ-001` | Nothing | **Yes** |
+
+The last row deserves care. The changed test does go back to draft, but the rules only look for drafts among decisions. I put every requirement, component and test back to draft, and the answer was still &#34;ready&#34;. Before you freeze a version, look through the drafts yourself.
+
+**Changing an approved requirement**
+
+```text
+actors: Editor | SDD Studio | Reviewer
+Editor -&gt; SDD Studio: New title for `REQ-001`
+SDD Studio -&gt; SDD Studio: `REQ-001` goes back to draft
+SDD Studio -&gt; SDD Studio: Flags `UC-001`, `CMP-002`, `TEST-001`
+Reviewer -&gt; SDD Studio: Asks to freeze the version
+SDD Studio --&gt; Reviewer: Not ready, three items to review
+Reviewer -&gt; SDD Studio: Reads and clears the three
+Reviewer -&gt; SDD Studio: Asks again
+SDD Studio --&gt; Reviewer: Baseline saved, `REQ-001` still a draft
+```
+
+One more check is easy to fool. Acceptance criteria get a warning when they look impossible to measure, which means no digit and none of the words given, when and then. &#34;The page is fast&#34; gets the warning and &#34;The page is fast when opened&#34; does not. In French, a sentence that starts with &#34;Étant donné&#34; is not recognized, because the search does not treat É as a letter.
+
 ## How it is put together
 
 *Diagram: The API is the part that changes specifications; the worker runs the slow AI jobs.*
@@ -8680,7 +8780,7 @@ The example database password in Compose is for local use; change it anywhere el
 
 ## Limits
 
-- The project is at version 0.1.0; I have not run it.
+- The project is at version 0.1.0. I ran its rules for merging, reviews and readiness, not the whole application.
 - A merge never deletes an answer, so removals need a manual look.
 - Small local models get a shortened context and can be slow on a CPU.
 
@@ -10153,9 +10253,45 @@ def kroki_url(
 - Lines 8: This replacement changes nothing: line 7 already uses `-` and `_`.
 - Lines 11-18: Assembles server, diagram type, format and encoded source.
 
-Below, the same steps run in your browser. Pick the single message first, then the login, and see when compression starts to pay.
+Below, the same steps run in your browser. Pick the single message first, then the login, and see when compression starts to pay. The last example is too big on purpose.
 
 The last step always costs a third: base64 writes three bytes as four letters. Compression has to win that back, which a short text cannot do. Your browser compresses at its usual level and the script at the strongest, so their links may differ by a few characters. Kroki opens both.
+
+## When the link does not work {#limits}
+
+The script always prints a link and never checks it. Two things can go wrong.
+
+**The diagram is too big.** Kroki refuses an address longer than 4,096 characters, unless its owner raises the limit. I built invented Mermaid flowcharts of growing size and measured their links:
+
+| Boxes | Source | Link | On kroki.io |
+| --- | --- | --- | --- |
+| 25 | 1,376 characters | About 690 | Drawn |
+| 100 | 5,647 | About 1,940 | Under the limit |
+| 225 | Not noted | 3,981 | Drawn |
+| 300 | 17,624 | About 5,150 | Refused, error 414 |
+
+The skill asks for about 25 boxes, so a diagram that follows its advice uses a sixth of the room. The words count as much as the boxes: with very short labels, 300 boxes still fit. If you do need a huge one, Kroki accepts the source in the body of a request instead, or you can save the picture and share that.
+
+**The accents break, on Windows.** The script reads a file as UTF-8, the usual encoding for text. When the text arrives through a pipe, Python uses the older Windows encoding. I sent the word &#34;Élève&#34; both ways with Python 3.13:
+
+| How the text arrives | What the link contains |
+| --- | --- |
+| `kroki_url.py diagram.puml` | Élève |
+| `cat diagram.puml \| python kroki_url.py`, Git Bash | Ã‰lÃ¨ve |
+| The same pipe, Windows PowerShell 5.1 | ??l??ve |
+| The same pipe, PowerShell 7 | Élève |
+
+So give the script a file name. If you need the pipe in Git Bash, `PYTHONUTF8=1` in front of `python` also gave the right word.
+
+**Which way to share a diagram**
+
+```text
+actors: You | Script | Kroki
+You -&gt; Script: The file&#39;s name
+Script --&gt; You: A link, however long
+You -&gt; Kroki: Open the link once
+Kroki --&gt; You: The picture, or error 414
+```
 
 ## Install and use
 
@@ -10168,7 +10304,7 @@ npx @smithery/cli@latest skill add antoinebou12/uml
 For Cursor, you can also copy the folder into `.cursor/skills/diagramming-uml/`. The script needs only Python&#39;s standard library.
 
 ```bash
-cat diagram.puml | python scripts/kroki_url.py -t plantuml
+python scripts/kroki_url.py -t plantuml diagram.puml
 ```
 
 ## What to watch

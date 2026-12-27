@@ -86,4 +86,49 @@ for (const lang of LANGS) {
     await page.keyboard.press('ArrowRight');
     await expect(wire).toHaveText(/pp5\s+pp10$/);
   });
+
+  test(`a changed answer reopens the sections built on it ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/spec-driven-helper/'));
+    const demo = page.locator('[data-lab="ripple"]');
+    await demo.scrollIntoViewIfNeeded();
+    // What applySpecPatch() in the project gives for the example specification.
+    const expected: Record<string, number> = { discovery: 13, scope: 12, workflows: 10, architecture: 8, data: 2, quality: 5, security: 1, design: 0, technology: 3, conventions: 0, testing: 0, delivery: 1, operations: 0, governance: 0 };
+    for (const [id, count] of Object.entries(expected)) {
+      await demo.locator(`[data-id="${id}"]`).click();
+      await expect(demo.locator(`[data-id="${id}"]`)).toHaveAttribute('data-state', 'draft');
+      await expect(demo.locator('[data-state="again"]'), id).toHaveCount(count);
+    }
+    await demo.locator('[data-reset]').click();
+    await expect(demo.locator('[data-state="ok"]')).toHaveCount(14);
+  });
+
+  test(`a new link lands on the last page and keeps its address ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/linkshare/'));
+    const demo = page.locator('[data-lab="linkfeed"]'), mine = demo.locator('.mine'), out = demo.locator('[data-out]');
+    await demo.scrollIntoViewIfNeeded();
+    await demo.locator('[data-share]').click();
+    await expect(mine).toHaveCount(0);
+    await expect(out).toContainText('/links/example.com');
+    await demo.locator('[data-next]').click();
+    await demo.locator('[data-next]').click();
+    await expect(demo.locator('.lf-list li')).toHaveCount(3);
+    await expect(demo.locator('.lf-list li').last()).toHaveClass(/mine/);
+    await demo.locator('[data-in="order"]').selectOption('new');
+    await demo.locator('[data-back]').click();
+    await demo.locator('[data-back]').click();
+    await expect(demo.locator('.lf-list li').first()).toHaveClass(/mine/);
+    await demo.locator('[data-in="address"]').fill('<img src=x onerror=alert(1)>');
+    await expect(mine.locator('span')).toHaveText('<img src=x onerror=alert(1)>');
+    await expect(demo.locator('img, a')).toHaveCount(0);
+  });
+
+  test(`a diagram that is too big for a link is refused ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/uml-skill/'));
+    const demo = page.locator('[data-lab="kroki"]');
+    await demo.scrollIntoViewIfNeeded();
+    await expect(demo.locator('[data-open]')).toBeVisible();
+    await demo.locator('[data-pick]').selectOption('huge');
+    await expect(demo.locator('[data-out]')).toContainText(/4[,\s]096/);
+    await expect(demo.locator('[data-open]')).toBeHidden();
+  });
 }

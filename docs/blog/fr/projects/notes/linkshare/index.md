@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/linkshare/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-25
+- Mis à jour: 2026-12-26
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/linkshare
@@ -100,6 +100,59 @@ Jouez chaque visiteur à tour de rôle. Changez le numéro dans l'adresse, comme
 
 Cacher le bouton pour supprimer ne fermerait pas la faille : le numéro est dans l'adresse, et n'importe qui peut le taper. La solution est la ligne que les liens ont déjà : chercher le commentaire parmi ceux du membre connecté.
 
+## Un nouveau lien va à la dernière page {#order}
+
+Le fil montre cinq liens par page, et le code ne dit jamais dans quel ordre. La base les donne alors comme elle les trouve : les plus vieux d'abord. J'ai lancé la requête du fil sur une table aux mêmes colonnes, avec douze liens :
+
+| Page | Les liens comme ils sortent | Après la réparation |
+| --- | --- | --- |
+| 1 | 1, 2, 3, 4, 5 | 12, 11, 10, 9, 8 |
+| 2 | 6, 7, 8, 9, 10 | 7, 6, 5, 4, 3 |
+| 3 | 11, 12 | 2, 1 |
+
+On partage un lien, on revient au fil, et il n'y est pas. Plus le site sert, plus un nouveau lien atterrit loin.
+
+Partagez-en un ci-dessous, avec l'adresse déjà tapée. Changez ensuite l'ordre.
+
+La réparation consiste à demander un ordre, dans les deux branches de `index` :
+
+```ruby
+@links = Link.order(created_at: :desc).paginate(:page => params[:page], :per_page => 5)
+```
+
+La recherche réserve une surprise semblable. Elle ne regarde que les titres : un mot qui se trouve dans la description ne donne rien.
+
+## Une adresse est gardée comme on la tape {#address}
+
+Le modèle n'a aucune règle sur l'adresse, et le formulaire utilise un simple champ de texte. Ce qu'un membre tape devient directement un lien dans la page :
+
+| Ce qu'on tape | Où mène un clic, depuis la page du lien 3 |
+| --- | --- |
+| `https://example.com/page` | La bonne page |
+| `example.com` | `/links/example.com`, dans linkshare : une erreur |
+| Rien, et aucun fichier | La même page encore une fois |
+| Une adresse qui commence par `javascript:` | Elle s'exécute comme du code, avec le compte de la personne qui a cliqué |
+
+**Un lien sans https://**
+
+```text
+actors: Alice | Application Rails | Bob
+Alice -> Application Rails: Partage `example.com`
+Application Rails -> Application Rails: L'enregistre, sans vérification
+Bob -> Application Rails: Ouvre la page du lien
+Application Rails --> Bob: Un lien vers `example.com`
+Bob -> Application Rails: Le navigateur demande `/links/example.com`
+Application Rails --> Bob: Aucun lien n'a ce numéro
+```
+
+Une seule règle dans le modèle répond aux quatre rangées. L'adresse peut rester vide, parce qu'un fichier partagé n'en a pas :
+
+```ruby
+validates :url, format: { with: /\Ahttps?:\/\/\S+\z/i }, allow_blank: true
+```
+
+Les requêtes ci-dessus ont tourné dans SQLite, et les adresses suivent les règles d'un navigateur. Je n'ai pas exécuté les deux lignes de Ruby : il faudrait l'installation de 2015 décrite ci-dessous.
+
 ## La lancer aujourd'hui
 
 C'est une archive d'outils de 2015 : Ruby 2.2.1, Rails 4.1.5, SQLite et un serveur Redis pour l'indicateur de présence. Il faudra un vieux Ruby dans un conteneur ou un gestionnaire de versions. Je n'ai pas exécuté ces commandes.
@@ -121,6 +174,7 @@ L'administration se trouve à `/admin` et s'ouvre aux membres dont le champ `adm
 | Redis, port 6379 | Savoir qui est en ligne | Local en développement |
 | Le disque, `public/uploads` | Avatars et fichiers partagés | Servis publiquement, aucun type de fichier refusé |
 | Embedly | Aperçus des liens | Le navigateur du visiteur contacte un tiers |
+| Le courriel des membres | La signature sous chaque commentaire | Montré à tous les visiteurs, même non connectés. Le champ `name` existe et suffirait |
 
 Ne la mettez pas telle quelle sur Internet. Ces versions de bibliothèques ne reçoivent plus de correctifs de sécurité depuis longtemps.
 
