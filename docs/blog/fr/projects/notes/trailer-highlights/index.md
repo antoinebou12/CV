@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/trailer-highlights/index.md
 - Publié: 2026-12-24
-- Mis à jour: 2026-12-26
+- Mis à jour: 2026-12-27
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 
@@ -89,22 +89,22 @@ L’outil --> Vous: L’extrait
 
 Il tourne sur votre ordinateur, en ligne de commande. Un fichier vidéo ne demande ni compte ni connexion. Un lien demande une connexion, et la liste des films populaires demande une clé gratuite de The Movie Database. Les bandes-annonces appartiennent à leurs studios : les extraits servent à des essais personnels, pas à être publiés.
 
-## Donnez-lui une copie de votre vidéo {#copy}
+## Votre vidéo reste intacte {#original}
 
-C’est le seul piège qui peut vous coûter quelque chose. L’outil nomme son extrait en remplaçant `.mp4` par `_action.mp4`. Si le nom ne contient pas `.mp4` en minuscules, rien n’est remplacé : l’extrait reçoit le même nom que votre vidéo et s’écrit par-dessus.
+L’extrait est enregistré à côté de votre vidéo, sous un nouveau nom : `film.mov` donne `film_action.mp4`. L’original est seulement lu.
 
-J’ai essayé avec des copies d’une vidéo inventée de 30 secondes :
+Cela n’a pas toujours été vrai. Jusqu’en décembre 2026, l’outil trouvait le nom de l’extrait en remplaçant `.mp4` par `_action.mp4`. Quand le nom ne contenait pas `.mp4` en minuscules, rien n’était remplacé. L’extrait recevait le même nom que la vidéo et s’écrivait par-dessus.
 
-| Fichier donné | Votre vidéo ensuite |
-| --- | --- |
-| `clip.mp4` | Intacte, avec un nouveau `clip_action.mp4` |
-| `clip.mov` | **Perdue.** L’extrait de 10 secondes a pris sa place |
-| `clip.mkv` | **Perdue**, de la même façon |
-| `CLIP.MP4`, en majuscules | **Perdue**, de la même façon |
+| Ce qu’on donne | Avant | Maintenant |
+| --- | --- | --- |
+| `clip.mp4` | Gardée | Gardée |
+| `clip.mov`, `clip.mkv`, `clip.avi` | **Perdue**, l’extrait prenait sa place | Gardée |
+| `CLIP.MP4`, en majuscules | **Perdue**, de la même façon | Gardée |
+| Une vidéo, avec son propre nom pour le résultat | **Perdue**, l’extrait était copié par-dessus | Gardée, et l’outil s’arrête avec un message |
 
-L’extrait est abîmé lui aussi, puisque l’outil efface la vidéo pendant qu’il la lit encore. Dans mon essai, les trois quarts de ses images étaient figées. Le programme se termine normalement et annonce que l’extrait est enregistré.
+Le pire était la fin : le programme se terminait normalement et annonçait que l’extrait était enregistré.
 
-**Ce qui arrive à un fichier .mov**
+**Avant la réparation, avec un fichier .mov**
 
 ```text
 actors: Vous | L’outil | clip.mov
@@ -115,7 +115,16 @@ L’outil -> clip.mov: Écrit l’extrait sous le même nom
 L’outil --> Vous: Enregistré
 ```
 
-La réparation est petite : enlever l’extension, quelle qu’elle soit, puis ajouter la fin du nom. Avec ce changement, les trois vidéos sont restées intactes. D’ici là, travaillez sur une copie. Les bandes-annonces récupérées par un lien ne risquent rien, parce que l’outil les enregistre toujours en `.mp4`.
+La réparation tient en une ligne. Elle enlève l’extension, quelle qu’elle soit, puis ajoute la fin du nom :
+
+```python
+path.replace(".mp4", "_action.mp4")         # avant
+os.path.splitext(path)[0] + "_action.mp4"   # maintenant
+```
+
+La leçon : remplacer du texte ne signale rien quand il n’y a rien à remplacer. Trois tests font maintenant tourner tout l’outil sur de petites vidéos et comparent l’original, octet par octet, avant et après. Les trois échouent avec l’ancien code.
+
+Une chose à savoir : si vous relancez l’outil sur la même vidéo, le nouvel extrait remplace l’ancien.
 
 ## Ses limites
 
@@ -132,7 +141,7 @@ Un plus petit : l’outil laisse tomber les décimales de la cadence. À 23,976
 
 | | |
 | --- | --- |
-| Période | Août 2023, mis à jour jusqu’en avril 2026 |
+| Période | Août 2023, mis à jour jusqu’en décembre 2026 |
 | Langage | Python |
 | Outils principaux | OpenCV pour mesurer, MoviePy pour découper, yt-dlp pour récupérer une bande-annonce |
 | Où il tourne | Sur un ordinateur, en ligne de commande |
