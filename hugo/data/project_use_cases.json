@@ -6642,8 +6642,8 @@
             "Initialiser au démarrage"
           ],
           "detail": [
-            "On start, pantiltcontroller.py opens COM3 at 9600 baud and sends speed, acceleration, reset, home position and pan and tilt limit commands (pxu1500, pnu-1000, tnu-850, txu585).",
-            "Au lancement, pantiltcontroller.py ouvre COM3 à 9600 bauds et envoie les commandes de vitesse, d’accélération, de remise à zéro, de position d’origine et de limites (pxu1500, pnu-1000, tnu-850, txu585)."
+            "On start, pantiltcontroller.py opens COM3 at 9600 baud and sends speed, acceleration, home position and pan and tilt limit commands (pxu1500, pnu-1000, tnu-850, txu585).",
+            "Au lancement, pantiltcontroller.py ouvre COM3 à 9600 bauds et envoie les commandes de vitesse, d’accélération, de position d’origine et de limites (pxu1500, pnu-1000, tnu-850, txu585)."
           ],
           "evidence": [
             "pantiltcontroller.py"
@@ -6678,8 +6678,8 @@
             "Déplacer par flèches"
           ],
           "detail": [
-            "The Control menu (Ctrl+O) opens a dialog whose arrow buttons, and the keyboard arrow keys, move pan or tilt by 5 positions per press.",
-            "Le menu Control (Ctrl+O) ouvre une fenêtre dont les boutons fléchés, comme les flèches du clavier, déplacent le pan ou le tilt de 5 positions par appui."
+            "The Control menu (Ctrl+O) opens a dialog whose arrow buttons move pan or tilt by 5 positions per click. The keyboard arrow keys work too, and move further.",
+            "Le menu Control (Ctrl+O) ouvre une fenêtre dont les boutons fléchés déplacent le pan ou le tilt de 5 positions par clic. Les flèches du clavier marchent aussi, et vont plus loin."
           ],
           "evidence": [
             "pantiltcontroller.py"

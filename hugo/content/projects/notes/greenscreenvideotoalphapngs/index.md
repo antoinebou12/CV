@@ -1,7 +1,7 @@
 ---
 title: "GreenScreenVideotoAlphaPNGs: cut a green screen out of a video"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-26
 description: "A Python command line that turns green screen footage into transparent PNG frames, then into a GIF or a video, for AR lenses and editing."
 translationKey: repository-note-greenscreenvideotoalphapngs
 repository_note: "GreenScreenVideotoAlphaPNGs"
@@ -31,7 +31,7 @@ greenscreen -> ffmpeg: Encode
 greenscreen --> You: A GIF or a `.mov`
 {{< /sequence >}}
 
-The frames stay on disk between steps. You can open them, delete a bad one or retouch it, then encode again without repeating the rest.
+The frames stay on disk between steps. You can open and retouch them, then encode again without repeating the rest. Deleting one takes one more step, because [the numbers matter](#numbers).
 
 {{< diagram "pipeline" "Every output starts from the same folder of transparent frames." >}}
 
@@ -104,6 +104,39 @@ On a pure green, (0, 255, 0), white is at 137 and stays solid. The shadow become
 
 {{< try "greenscreen" >}}
 
+## The numbers are the timeline {#numbers}
+
+Nothing records the order of the frames, except their names: `1.png`, `2.png` and so on. The project has two ways of reading them, and each has a trap.
+
+- `video` and `gif --fast-ffmpeg` let ffmpeg count 1, 2, 3. It stops at the first missing number.
+- `gif` with no option sorts the names as text, letter by letter. That puts 10 before 2.
+
+I ran the project's code on a test clip of 24 frames:
+
+| What I did | What came out |
+| --- | --- |
+| `video`, or `gif --fast-ffmpeg`, on all the frames | 24 frames, in order |
+| Deleted `10.png`, then the same two commands | 9 frames, and the program still announces success |
+| Deleted `1.png` to `7.png`, then `video` | An error and no video |
+| Asked for the order that the default `gif` uses | 1, 10, 11, up to 19, then 2, 20, 21 |
+
+Delete frame 10 and watch the dog. Then put it back and change the command.
+
+{{< try "framelist" >}}
+
+To remove a frame safely, number the others again before encoding. This short script closes every gap. It starts at 0 so that no file ever takes the name of another one:
+
+```python
+from pathlib import Path
+
+folder = Path("clip_alpha")
+frames = sorted(folder.glob("*.png"), key=lambda p: int(p.stem))
+for number, frame in enumerate(frames):
+    frame.rename(folder / f"{number}.png")
+```
+
+For the order, use `--fast-ffmpeg`. The other way is to give `sorted` the same `key` in `gif_pipeline.py`.
+
 ## Install and run
 
 You need Python 3.12 or newer, and `ffmpeg` is strongly advised. From the README, with [uv](https://docs.astral.sh/uv/):
@@ -115,7 +148,7 @@ uv run greenscreen gif --fast-ffmpeg <folder>_alpha
 uv run greenscreen video <folder>_alpha --fps 30
 ```
 
-I did not run these for this page. The default GIF method uses APNGLib, a small C++ extension that needs libpng and zlib to compile. The install script skips it, so use `--fast-ffmpeg` unless you built it. The old script names, such as `GreenVideotoAlphaPNGs.py`, still work and call the same commands.
+For this page I called the project's functions directly, on Windows, and did not run the install script or a download. The default GIF method uses APNGLib, a small C++ extension that needs libpng and zlib to compile. The install script skips it, so use `--fast-ffmpeg` unless you built it. The old script names, such as `GreenVideotoAlphaPNGs.py`, still work and call the same commands.
 
 The video uses the QuickTime Animation codec, which keeps transparency, at the price of large files.
 

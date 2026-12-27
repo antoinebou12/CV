@@ -1,0 +1,11 @@
+[data-lab="framelist"] .fl-head { margin: 1.25rem 0 .5rem !important; }
+[data-lab="framelist"] .fl-files { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .35rem; margin-bottom: 1rem; }
+.demo[data-lab="framelist"] .fl-files button { min-height: 2.75rem; padding: 0; border: 1px solid var(--text-muted); border-radius: 4px; font-variant-numeric: tabular-nums; touch-action: manipulation; }
+.demo[data-lab="framelist"] .fl-files button[hidden] { display: none; }
+.demo[data-lab="framelist"] .fl-files button[aria-pressed="true"] { border-color: transparent; background: transparent; color: var(--text-muted); text-decoration: line-through; }
+.demo[data-lab="framelist"] [data-again]:disabled { border: 1px dashed var(--text-muted); background: transparent; color: var(--text-muted); cursor: default; }
+.demo[data-lab="framelist"] .fl-files button.unread { border: 2px dashed var(--lab-b); }
+[data-lab="framelist"] .dot { fill: var(--lab-a); }
+[data-lab="framelist"] .dog rect { fill: var(--text-strong); }
+[data-lab="framelist"] .dog path { fill: none; stroke: var(--text-strong); stroke-width: 2.5; stroke-linecap: round; }
+@media (min-width: 48rem) { [data-lab="framelist"] .fl-files { grid-template-columns: repeat(12, minmax(0, 1fr)); } }

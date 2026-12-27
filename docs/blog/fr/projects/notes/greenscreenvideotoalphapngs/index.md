@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/greenscreenvideotoalphapngs/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-26
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/GreenScreenVideotoAlphaPNGs
@@ -38,7 +38,7 @@ greenscreen -> ffmpeg: Encode
 greenscreen --> Vous: Un GIF ou un `.mov`
 ```
 
-Les images restent sur le disque entre les étapes. On peut les ouvrir, en supprimer une mauvaise ou la retoucher, puis encoder de nouveau sans refaire le reste.
+Les images restent sur le disque entre les étapes. On peut les ouvrir et les retoucher, puis encoder de nouveau sans refaire le reste. En supprimer une demande une étape de plus, car [les numéros comptent](#numbers).
 
 *Schéma : Toutes les sorties partent du même dossier d'images transparentes.*
 
@@ -113,9 +113,40 @@ Voici cinq pixels filmés devant un vert de studio courant, (0, 177, 64), avec l
 
 Devant un vert pur, (0, 255, 0), le blanc est à 137 et reste plein. C'est l'ombre qui pose alors problème : deux fois moins lumineuse, elle est à 68 et garde 22 % de son opacité. Baissez le deuxième curseur ci-dessous pour ravoir la chemise, puis remontez-le et changez de drap.
 
+## Les numéros font le montage {#numbers}
+
+Rien ne note l'ordre des images, sauf leur nom : `1.png`, `2.png` et ainsi de suite. Le projet a deux façons de les lire, et chacune a son piège.
+
+- `video` et `gif --fast-ffmpeg` laissent ffmpeg compter 1, 2, 3. Il s'arrête au premier numéro manquant.
+- `gif` sans option trie les noms comme du texte, lettre par lettre. Le 10 passe alors avant le 2.
+
+J'ai fait tourner le code du projet sur un essai de 24 images :
+
+| Ce que j'ai fait | Ce qui est sorti |
+| --- | --- |
+| `video`, ou `gif --fast-ffmpeg`, sur toutes les images | 24 images, dans l'ordre |
+| `10.png` supprimée, puis les deux mêmes commandes | 9 images, et le programme annonce quand même une réussite |
+| `1.png` à `7.png` supprimées, puis `video` | Une erreur et aucune vidéo |
+| L'ordre que suit `gif` par défaut | 1, 10, 11, jusqu'à 19, puis 2, 20, 21 |
+
+Supprimez l'image 10 et regardez le chien. Remettez-la ensuite et changez de commande.
+
+Pour retirer une image sans dégât, renumérotez les autres avant d'encoder. Ce petit script referme tous les trous. Il part de 0 pour qu'aucun fichier ne prenne le nom d'un autre :
+
+```python
+from pathlib import Path
+
+folder = Path("clip_alpha")
+frames = sorted(folder.glob("*.png"), key=lambda p: int(p.stem))
+for number, frame in enumerate(frames):
+    frame.rename(folder / f"{number}.png")
+```
+
+Pour l'ordre, prenez `--fast-ffmpeg`. L'autre solution est de donner la même `key` à `sorted` dans `gif_pipeline.py`.
+
 ## Installer et lancer
 
-Il faut Python 3.12 ou plus récent, et `ffmpeg` est fortement conseillé. D'après le README, avec [uv](https://docs.astral.sh/uv/) :
+Il faut Python 3.12 ou plus récent, et `ffmpeg` est fortement conseillé. D'après le README, avec [uv](https://docs.astral.sh/uv/) :
 
 ```bash
 bash install.sh                 # Windows: .\install.ps1
@@ -124,7 +155,7 @@ uv run greenscreen gif --fast-ffmpeg <folder>_alpha
 uv run greenscreen video <folder>_alpha --fps 30
 ```
 
-Je n'ai pas lancé ces commandes pour cette page. La méthode GIF par défaut utilise APNGLib, une petite extension C++ qui demande libpng et zlib à la compilation. Le script d'installation la saute : prenez `--fast-ffmpeg` sauf si vous l'avez compilée. Les anciens noms de scripts, comme `GreenVideotoAlphaPNGs.py`, fonctionnent encore et appellent les mêmes commandes.
+Pour cette page, j'ai appelé directement les fonctions du projet, sous Windows, sans lancer le script d'installation ni de téléchargement. La méthode GIF par défaut utilise APNGLib, une petite extension C++ qui demande libpng et zlib à la compilation. Le script d'installation la saute : prenez `--fast-ffmpeg` sauf si vous l'avez compilée. Les anciens noms de scripts, comme `GreenVideotoAlphaPNGs.py`, fonctionnent encore et appellent les mêmes commandes.
 
 La vidéo utilise le codec QuickTime Animation, qui conserve la transparence au prix de gros fichiers.
 

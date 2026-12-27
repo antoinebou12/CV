@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/artemis-n3ds/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-26
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/Artemis-N3DS
@@ -45,11 +45,60 @@ You -> 3DS app: Touches the bottom screen
 3DS app -> Sunshine PC: Sends mouse, keys or gamepad
 ```
 
-To find a PC without typing, the app tries the streaming port on addresses of your local network. Do that only on a network that is yours.
+## Finding your PC among 254 addresses {#scan}
+
+To save you from typing, the app can look for the PC by itself. On most home networks, only the last number of an address changes, from 1 to 254. The app knocks on every one, at the port where Sunshine listens, and notes who opens.
+
+An address with nobody behind it never answers, so waiting for each in turn would be slow. The app knocks on eight doors at once and gives the group 0.3 seconds. It also tries 13 common endings first, such as .1, .2 and .100.
+
+| Your PC's address ends in | Its group | Found within |
+| --- | --- | --- |
+| .100 | 1 of 32 | 0.3 s |
+| .37 | 6 | 1.8 s |
+| .128 | 17 | 5.1 s |
+| .253 | 32 | 9.6 s |
+
+I worked these out from the waits written in the code. A real console adds its own time.
+
+**One group of eight doors**
+
+```text
+actors: 3DS app | Eight addresses | Your PC
+3DS app -> Eight addresses: Knocks on all eight at once
+3DS app -> Your PC: One of them is your PC
+Your PC --> 3DS app: Opens the door
+3DS app -> 3DS app: Adds it to the list
+3DS app -> Eight addresses: Hangs up on the others
+3DS app -> 3DS app: Goes on to the next eight
+```
+
+The groups have a weak spot. The wait ends at the first answer, and the app then hangs up on the other seven. If a faster machine shares the group, your PC may be missed. I read that in the code and have not seen it on a console.
+
+The way round it is to type the address yourself. The app remembers the last PC you chose, and the next scan asks it first, alone, for up to half a second.
+
+Scan only a network that is yours.
 
 ## How it is put together
 
 *Diagram: The host is on the right. On the console, the video goes to the top screen and your touches go back from the bottom one.*
+
+## Five ready-made profiles {#profiles}
+
+A profile sets the size of the picture, how many are sent each second and how much data they may use. This is what the app's own list gives:
+
+| Profile | Picture | Per second | Data rate | One picture, on average |
+| --- | --- | --- | --- | --- |
+| Low Latency | 400 by 240 | 60 | 1,000 kbps | 2.1 KB |
+| Balanced | 800 by 480 | 30 | 1,500 kbps | 6.3 KB |
+| Quality | 800 by 480 | 60 | 3,000 kbps | 6.3 KB |
+| Desktop | 800 by 480 | 60 | 4,000 kbps | 8.3 KB |
+| Stereo SBS | 800 by 240 | 60 | 2,500 kbps | 5.2 KB |
+
+The last column shows how hard the video is squeezed. Drawn on the screen, a 400 by 240 picture takes 192 KB, about 90 times more than the 2.1 KB that travelled.
+
+It also shows that Balanced is not a poorer Quality. Each picture gets the same share of data, and there are half as many.
+
+On an original 3DS, the app recommends 400 by 240 at 30 pictures per second, and no profile is set that way. Pick Low Latency, then lower the frame rate to 30. The name changes to Custom, which is expected.
 
 ## Fitting a wide picture on a small screen
 
@@ -165,7 +214,7 @@ docker run --rm -it -v .:/moonlight-N3DS -w /moonlight-N3DS moonlight-n3ds:lates
 make
 ```
 
-The geometry code has no console dependency, so smoke tests check it on a computer.
+The geometry and profile code does not depend on the console, so a small test program checks it on a computer. I compiled and ran it on Windows, with a stand-in for one header file, and it passes.
 
 ## Access it needs
 

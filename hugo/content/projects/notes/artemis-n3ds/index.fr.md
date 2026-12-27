@@ -1,7 +1,7 @@
 ---
 title: "Artemis-N3DS : diffuser ses jeux PC sur une Nintendo 3DS"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-26
 description: "Un client de diffusion de jeux pour la famille 3DS : la vidéo en haut, les commandes tactiles, les réglages et les mesures sur l'écran du bas."
 translationKey: repository-note-artemis-n3ds
 repository_note: "Artemis-N3DS"
@@ -40,11 +40,58 @@ Vous -> App 3DS: Touche l'écran du bas
 App 3DS -> PC Sunshine: Envoie souris, touches ou manette
 {{< /sequence >}}
 
-Pour trouver un PC sans rien taper, l'application essaie le port de diffusion sur des adresses de votre réseau local. Faites-le seulement sur un réseau qui est le vôtre.
+## Trouver votre PC parmi 254 adresses {#scan}
+
+Pour vous éviter de taper, l'application peut chercher le PC toute seule. Sur la plupart des réseaux domestiques, seul le dernier nombre d'une adresse change, de 1 à 254. L'application frappe à chacune, au port où Sunshine écoute, et note qui ouvre.
+
+Une adresse où il n'y a personne ne répond jamais : attendre chacune à son tour serait long. L'application frappe donc à huit portes à la fois et laisse 0,3 seconde au groupe. Elle essaie aussi d'abord 13 fins d'adresse courantes, comme .1, .2 et .100.
+
+| L'adresse de votre PC finit par | Son groupe | Trouvé en moins de |
+| --- | --- | --- |
+| .100 | 1 sur 32 | 0,3 s |
+| .37 | 6 | 1,8 s |
+| .128 | 17 | 5,1 s |
+| .253 | 32 | 9,6 s |
+
+J'ai calculé ces durées d'après les attentes écrites dans le code. Une vraie console y ajoute les siennes.
+
+{{< sequence title="Un groupe de huit portes" >}}
+actors: App 3DS | Huit adresses | Votre PC
+App 3DS -> Huit adresses: Frappe aux huit en même temps
+App 3DS -> Votre PC: L'une d'elles est votre PC
+Votre PC --> App 3DS: Ouvre la porte
+App 3DS -> App 3DS: L'ajoute à la liste
+App 3DS -> Huit adresses: Raccroche avec les autres
+App 3DS -> App 3DS: Passe aux huit suivantes
+{{< /sequence >}}
+
+Ces groupes ont un point faible. L'attente finit à la première réponse, et l'application raccroche alors avec les sept autres. Si une machine plus rapide est dans le même groupe, votre PC peut être manqué. Je l'ai lu dans le code, sans l'avoir vu sur une console.
+
+Pour contourner ça, tapez l'adresse vous-même. L'application retient le dernier PC choisi, et la recherche suivante l'interroge en premier, seul, pendant une demi-seconde au plus.
+
+Ne cherchez que sur un réseau qui est le vôtre.
 
 ## Comment c'est construit
 
 {{< diagram "architecture" "L'hôte est à droite. Sur la console, la vidéo va à l'écran du haut et vos touchers repartent de celui du bas." >}}
+
+## Cinq profils tout prêts {#profiles}
+
+Un profil fixe la taille de l'image, le nombre d'images par seconde et la quantité de données permise. Voici ce que donne la liste de l'application :
+
+| Profil | Image | Par seconde | Débit | Une image, en moyenne |
+| --- | --- | --- | --- | --- |
+| Low Latency | 400 sur 240 | 60 | 1 000 kbit/s | 2,1 ko |
+| Balanced | 800 sur 480 | 30 | 1 500 kbit/s | 6,3 ko |
+| Quality | 800 sur 480 | 60 | 3 000 kbit/s | 6,3 ko |
+| Desktop | 800 sur 480 | 60 | 4 000 kbit/s | 8,3 ko |
+| Stereo SBS | 800 sur 240 | 60 | 2 500 kbit/s | 5,2 ko |
+
+La dernière colonne montre à quel point la vidéo est comprimée. Dessinée à l'écran, une image de 400 sur 240 occupe 192 ko, environ 90 fois plus que les 2,1 ko qui ont voyagé.
+
+Elle montre aussi que Balanced n'est pas un Quality au rabais. Chaque image reçoit la même part de données, et il y en a deux fois moins.
+
+Sur une 3DS d'origine, l'application recommande 400 sur 240 à 30 images par seconde, et aucun profil n'est réglé ainsi. Prenez Low Latency, puis baissez la cadence à 30. Le nom devient Custom, et c'est normal.
 
 ## Faire entrer une image large dans un petit écran
 
@@ -148,7 +195,7 @@ for (int iteration = 0; remaining > 0 && iteration < 64; ++iteration) {
 
 ## Installer et compiler
 
-Sur une 3DS qui exécute déjà du homebrew, le dépôt fournit deux paquets dans `dist/` : un `.cia` pour le menu d'accueil, installé avec un installateur de titres, et un `.3dsx` pour le Homebrew Launcher. Il faut aussi un PC avec Sunshine sur le même réseau.
+Sur une 3DS qui exécute déjà du homebrew, le dépôt fournit deux paquets dans `dist/` : un `.cia` pour le menu d'accueil, installé avec un installateur de titres, et un `.3dsx` pour le Homebrew Launcher. Il faut aussi un PC avec Sunshine sur le même réseau.
 
 Le README compile avec Docker. Je n'ai pas lancé ces commandes.
 
@@ -158,7 +205,7 @@ docker run --rm -it -v .:/moonlight-N3DS -w /moonlight-N3DS moonlight-n3ds:lates
 make
 ```
 
-Le code de géométrie ne dépend pas de la console ; des tests sommaires le vérifient sur ordinateur.
+Le code de géométrie et de profils ne dépend pas de la console : un petit programme de test le vérifie sur ordinateur. Je l'ai compilé et lancé sous Windows, avec un remplaçant pour un fichier d'en-tête, et il passe.
 
 ## Les accès demandés
 

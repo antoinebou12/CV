@@ -1,7 +1,7 @@
 ---
 title: "bloc : le stockage infonuagique dans la barre latérale de Blender"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-26
 description: "Une extension Blender pour lister, envoyer, télécharger et importer des fichiers d'Amazon S3 ou d'un serveur MinIO sans quitter la vue 3D."
 translationKey: repository-note-bloc
 repository_note: "bloc"
@@ -90,6 +90,43 @@ def execute(self, context):
 22-23 | On démarre le fil et on revient aussitôt : Blender reste utilisable.
 {{< /walk >}}
 
+## Un Delete qui ne supprime rien {#slash}
+
+Sous Windows, cet arbre cache un piège. L'extension coupe `chairs/model.obj` au `/` pour dessiner les dossiers, puis recolle les morceaux avec `os.path.join`, un outil fait pour les fichiers d'un disque. Les disques Windows utilisent `\`, et le bouton demande donc `chairs\model.obj`. Le compartiment n'a rien sous ce nom.
+
+Download signale un échec. Delete, non, car S3 répond aussi « c'est fait » pour un nom qu'il n'a pas.
+
+{{< sequence title="Delete sous Windows, pour un fichier rangé dans un dossier" >}}
+actors: Vous | Panneau | Compartiment
+Vous -> Panneau: Delete sur `model.obj` dans `chairs/`
+Panneau -> Panneau: Recolle le nom avec `\`
+Panneau -> Compartiment: Supprime `chairs\model.obj`
+Compartiment --> Panneau: Fait, mais rien ne portait ce nom
+Panneau --> Vous: « Deleted chairs\model.obj »
+Vous -> Panneau: Regarde la liste de nouveau
+Panneau --> Vous: `model.obj` est toujours là
+{{< /sequence >}}
+
+Une ligne répare les trois boutons :
+
+```python
+# dans draw_file_tree, à la place de os.path.join(path, key)
+current_path = f"{path}/{key}" if path else key
+```
+
+J'ai fait tourner le code de l'extension sous Windows avec un faux compartiment, avant et après. Avant, Delete affichait « Deleted » et le fichier restait. Après, il était parti. Sous macOS et Linux, la ligne d'origine donne déjà le bon nom.
+
+## Deux fichiers, un seul nom {#names}
+
+L'arbre se trompe d'un caractère. Les copies, elles, perdent tout le dossier, car elles ne gardent que la fin du nom.
+
+| Vous faites | Il vous reste |
+| --- | --- |
+| Télécharger `chairs/model.obj`, puis `lamps/model.obj` | Un seul `model.obj` dans le dossier temporaire : la lampe |
+| Envoyer `one/scene.blend`, puis `two/scene.blend` | Un seul `scene.blend` en haut du compartiment : le second |
+
+Rien ne vous demande votre avis avant de remplacer. Sortez un téléchargement du dossier temporaire avant le suivant, et donnez à chaque scène son propre nom. S3 peut aussi garder les anciennes versions d'un fichier, si vous activez les versions sur le compartiment.
+
 ## Un panneau, deux bibliothèques
 
 S3 et MinIO ont des bibliothèques Python différentes. L'extension lit la connexion active et construit le bon client ; le reste du code vérifie le même type.
@@ -120,7 +157,7 @@ def initialize_cloud_client():
         )
 ===
 2-6 | Sans connexion enregistrée, il n'y a rien à faire.
-8-15 | MinIO veut un nom d'hôte sans `http://` ; le préfixe décide seulement si le lien est chiffré.
+8-15 | MinIO veut un nom d'hôte sans `http://` ; le préfixe décide seulement si le lien est chiffré.
 16-23 | S3 veut les clés et une région, et trouve l'adresse tout seul.
 {{< /walk >}}
 
@@ -149,7 +186,7 @@ Ces cas viennent d'une lecture du code, pas d'un essai. Aucun ne demande de modi
 | --- | --- | --- |
 | L'envoi ou la suppression échoue juste après l'ouverture de Blender | Les deux utilisent un client que seuls la liste, le téléchargement et le chargement créent | Cliquez d'abord sur Refresh File List |
 | Vous avez changé de connexion et voyez encore l'ancien serveur | La liste garde le client qu'elle a déjà | Téléchargez un fichier une fois, ou redémarrez Blender |
-| Sous Windows, Download échoue pour un fichier rangé dans un dossier | L'arbre recolle le nom avec `\`, alors que le compartiment le connaît avec `/` | Tapez une partie du nom dans Search : ces boutons utilisent le nom d'origine |
+| Sous Windows, Download échoue et Delete ne fait rien pour un fichier rangé dans un dossier | [L'arbre recolle le nom](#slash) avec `\`, alors que le compartiment le connaît avec `/` | Tapez une partie du nom dans Search : ces boutons utilisent le nom d'origine |
 | Un gros compartiment S3 s'arrête à 1 000 noms | S3 répond une page à la fois, et le code ne demande pas la suivante | Gardez un plus petit compartiment pour Blender. Les connexions MinIO listent tout |
 
 ## Les limites

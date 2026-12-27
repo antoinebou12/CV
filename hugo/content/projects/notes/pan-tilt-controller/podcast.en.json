@@ -23,11 +23,11 @@
     },
     {
       "speaker": "B",
-      "text": "What happens when I press the right arrow?"
+      "text": "What happens when I click the right arrow button?"
     },
     {
       "speaker": "A",
-      "text": "The program keeps the target in memory. It adds five, builds the new message, and sends it down the cable. Press again, five more. It's a very short conversation, and a good first look at how software talks to hardware."
+      "text": "The program keeps the target in memory. It adds five, builds the new message, and sends it down the cable. Click again, five more. It's a very short conversation, and a good first look at how software talks to hardware."
     },
     {
       "speaker": "B",
@@ -54,7 +54,7 @@
       "text": "It's archived, it's for Windows, and it needs an old version of Python. Take it as a record of how to speak to this particular unit, and a starting point if you want to rewrite it."
     }
   ],
-  "audio_hash": "6bfc6882e2421ad7",
-  "duration_seconds": 87,
+  "audio_hash": "899127725add7dba",
+  "duration_seconds": 88,
   "source_hash": "58897f347d3aa8a6"
 }

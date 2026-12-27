@@ -1,6 +1,6 @@
 {{- $fr := eq .Lang "fr" -}}
 <div class="demo mini" data-lab="pantilt" hidden>
-  <p class="demo-ask">{{ if $fr }}Combien de pressions pour tourner la tête de 45 degrés ?{{ else }}How many presses to turn the head by 45 degrees?{{ end }}</p>
+  <p class="demo-ask">{{ if $fr }}Combien de clics pour tourner la tête de 45 degrés ?{{ else }}How many clicks to turn the head by 45 degrees?{{ end }}</p>
   <div class="pt-grid">
     <div class="demo-plot" data-plot></div>
     <div class="pt-pad" data-pad tabindex="0" role="group" aria-label="{{ if $fr }}Direction, avec les boutons ou les flèches du clavier{{ else }}Direction, with the buttons or the arrow keys{{ end }}">
