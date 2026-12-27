@@ -1,7 +1,7 @@
 ---
 title: "Pan-Tilt-Controller: aim a motorized mount from the keyboard"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-26
 description: "Small Python 2 tools that steer a PTU-46-17.5 pan-tilt unit over a serial port, from a window, the arrow keys or a text prompt."
 translationKey: repository-note-pan-tilt-controller
 repository_note: "Pan-Tilt-Controller"
@@ -27,13 +27,13 @@ Typing those by hand gets old quickly. This 2017 project wraps them in a small w
 
 {{< diagram "architecture" "All three programs end at the same serial port, and only one can hold it at a time." >}}
 
-## One press, one small move
+## One click, one small move
 
-{{< sequence title="Pressing the right arrow" >}}
+{{< sequence title="Clicking the ▶ button" >}}
 actors: You | Window | Serial port | Pan-tilt unit
 Window -> Serial port: Opens COM3 and sends setup commands
 Serial port -> Pan-tilt unit: Speeds, go to centre, limits
-You -> Window: Press the right arrow
+You -> Window: Click ▶ in the arrow dialog
 Window -> Window: Adds 5 to the pan target
 Window -> Serial port: `pp5`
 Serial port -> Pan-tilt unit: Turns to position 5
@@ -47,14 +47,14 @@ The unit counts in motor steps, not in degrees. This model turns by about 0.051 
 
 | Sent by the program | In degrees, about |
 | --- | --- |
-| One arrow press, 5 steps | 0.26 |
+| One click on an arrow button, 5 steps | 0.26 |
 | `pp100` | 5 |
 | `pxu1500` and `pnu-1000`, the pan limits | 77 one way, 51 the other |
 | `txu585` and `tnu-850`, the tilt limits | 30 one way, 44 the other |
 
-This explains the two ways of driving it. The arrows are for fine aim: turning 45 degrees with them takes about 175 presses. For anything bigger, you type the position.
+This explains the two ways of driving it. The arrows are for fine aim: turning 45 degrees with the buttons takes about 175 clicks. For anything bigger, you type the position.
 
-Try both. Press ▶ a few times, then send 875 with OK. After that, press an arrow again, and compare the ▲ button with the up key if you have a keyboard.
+Try both. Press ▶ a few times, then send 875 with OK. After that, press an arrow again. If you have a keyboard, compare the ▲ button with the up key: the key sends two commands, and [the reason is below](#twice).
 
 {{< try "pantilt" >}}
 
@@ -97,6 +97,42 @@ if event.type() == QEvent.KeyPress:
 
 One thing to watch: the on-screen buttons are wired the other way for tilt. The up button subtracts 5 while the up key adds 5. Test which way the unit moves before trusting either.
 
+## One key press, two commands or four {#twice}
+
+Reading that code, you would say that one key press sends one command. It sends more. The filter is installed on the whole application, and Qt shows it the same press again at each stop. The window gets it first, then the widget you are typing in. If that widget has no use for the key, Qt hands it to the parents, and the filter sees it there too.
+
+I rebuilt the window's layout with the same filter, then pressed each arrow once:
+
+| Where the cursor is | Key | Commands sent | Total move |
+| --- | --- | --- | --- |
+| In the Pan or Tilt box | Up or down | 4 | 20 steps, about 1 degree |
+| In the Pan or Tilt box | Left or right | 2 | 10 steps |
+| In the reply log, on a button or in the arrow dialog | Any arrow | 2 | 10 steps, about half a degree |
+
+A text box keeps left and right for its own cursor, so those keys stop there. It has no use for up and down, which is why they travel further.
+
+{{< sequence title="One press of the up key, in the Pan box" >}}
+actors: You | Window | Pan box | Form | Main window
+You -> Window: Press the up key once
+Window -> Window: Filter sends `tp5`
+Window -> Pan box: Passes the key on
+Pan box -> Pan box: Filter sends `tp10`
+Pan box -> Form: No use for it
+Form -> Form: Filter sends `tp15`
+Form -> Main window: No use for it
+Main window -> Main window: Filter sends `tp20`
+{{< /sequence >}}
+
+The repair is one more condition: act only when the key reaches the widget that has the cursor.
+
+```python
+if event.type() == QEvent.KeyPress and source is QApplication.focusWidget():
+```
+
+With that line, each of the 24 presses I tried sent exactly one command. The on-screen buttons never had the problem.
+
+I tested with Qt 6.10 and no motor, because the original needs Python 2.7. Qt 5, which the program uses, passes keys along in the same way, but I have not run it on that version.
+
 ## Typing a position
 
 {{< walk lang="python" file="pantiltcontroller.py" url="https://github.com/antoinebou12/Pan-Tilt-Controller/blob/b565efdf9d3fc83096d18c667b6d7a7e21383377/pantiltcontroller.py#L192-L204" >}}
@@ -129,7 +165,7 @@ python pantiltcontroller.py
 python PTC-command.py
 ```
 
-These are the README's commands. I did not run them, and the packaged download it mentions is not in the repository.
+These are the README's commands. I did not run the programs themselves, and the packaged download it mentions is not in the repository.
 
 ## Before you plug in motors
 

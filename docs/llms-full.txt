@@ -719,11 +719,60 @@ You -&gt; 3DS app: Touches the bottom screen
 3DS app -&gt; Sunshine PC: Sends mouse, keys or gamepad
 ```
 
-To find a PC without typing, the app tries the streaming port on addresses of your local network. Do that only on a network that is yours.
+## Finding your PC among 254 addresses {#scan}
+
+To save you from typing, the app can look for the PC by itself. On most home networks, only the last number of an address changes, from 1 to 254. The app knocks on every one, at the port where Sunshine listens, and notes who opens.
+
+An address with nobody behind it never answers, so waiting for each in turn would be slow. The app knocks on eight doors at once and gives the group 0.3 seconds. It also tries 13 common endings first, such as .1, .2 and .100.
+
+| Your PC&#39;s address ends in | Its group | Found within |
+| --- | --- | --- |
+| .100 | 1 of 32 | 0.3 s |
+| .37 | 6 | 1.8 s |
+| .128 | 17 | 5.1 s |
+| .253 | 32 | 9.6 s |
+
+I worked these out from the waits written in the code. A real console adds its own time.
+
+**One group of eight doors**
+
+```text
+actors: 3DS app | Eight addresses | Your PC
+3DS app -&gt; Eight addresses: Knocks on all eight at once
+3DS app -&gt; Your PC: One of them is your PC
+Your PC --&gt; 3DS app: Opens the door
+3DS app -&gt; 3DS app: Adds it to the list
+3DS app -&gt; Eight addresses: Hangs up on the others
+3DS app -&gt; 3DS app: Goes on to the next eight
+```
+
+The groups have a weak spot. The wait ends at the first answer, and the app then hangs up on the other seven. If a faster machine shares the group, your PC may be missed. I read that in the code and have not seen it on a console.
+
+The way round it is to type the address yourself. The app remembers the last PC you chose, and the next scan asks it first, alone, for up to half a second.
+
+Scan only a network that is yours.
 
 ## How it is put together
 
 *Diagram: The host is on the right. On the console, the video goes to the top screen and your touches go back from the bottom one.*
+
+## Five ready-made profiles {#profiles}
+
+A profile sets the size of the picture, how many are sent each second and how much data they may use. This is what the app&#39;s own list gives:
+
+| Profile | Picture | Per second | Data rate | One picture, on average |
+| --- | --- | --- | --- | --- |
+| Low Latency | 400 by 240 | 60 | 1,000 kbps | 2.1 KB |
+| Balanced | 800 by 480 | 30 | 1,500 kbps | 6.3 KB |
+| Quality | 800 by 480 | 60 | 3,000 kbps | 6.3 KB |
+| Desktop | 800 by 480 | 60 | 4,000 kbps | 8.3 KB |
+| Stereo SBS | 800 by 240 | 60 | 2,500 kbps | 5.2 KB |
+
+The last column shows how hard the video is squeezed. Drawn on the screen, a 400 by 240 picture takes 192 KB, about 90 times more than the 2.1 KB that travelled.
+
+It also shows that Balanced is not a poorer Quality. Each picture gets the same share of data, and there are half as many.
+
+On an original 3DS, the app recommends 400 by 240 at 30 pictures per second, and no profile is set that way. Pick Low Latency, then lower the frame rate to 30. The name changes to Custom, which is expected.
 
 ## Fitting a wide picture on a small screen
 
@@ -839,7 +888,7 @@ docker run --rm -it -v .:/moonlight-N3DS -w /moonlight-N3DS moonlight-n3ds:lates
 make
 ```
 
-The geometry code has no console dependency, so smoke tests check it on a computer.
+The geometry and profile code does not depend on the console, so a small test program checks it on a computer. I compiled and ran it on Windows, with a stand-in for one header file, and it passes.
 
 ## Access it needs
 
@@ -1642,6 +1691,45 @@ def execute(self, context):
 - Lines 20: A thread must not change Blender&#39;s data, so this hands the result to a timer on the main thread.
 - Lines 22-23: Start the thread and return at once: Blender stays usable.
 
+## A Delete that deletes nothing {#slash}
+
+On Windows, that tree has a trap. The add-on cuts `chairs/model.obj` at the `/` to draw the folders, then glues the pieces back with `os.path.join`, a tool made for files on a disk. Windows disks use `\`, so the button asks for `chairs\model.obj`. The bucket holds no such name.
+
+Download reports a failure. Delete does not, because S3 also answers &#34;done&#34; for a name it does not have.
+
+**Delete on Windows, for a file inside a folder**
+
+```text
+actors: You | Panel | Bucket
+You -&gt; Panel: Delete `model.obj` in `chairs/`
+Panel -&gt; Panel: Glues the name back with `\`
+Panel -&gt; Bucket: Delete `chairs\model.obj`
+Bucket --&gt; Panel: Done, though nothing had that name
+Panel --&gt; You: &#34;Deleted chairs\model.obj&#34;
+You -&gt; Panel: Look at the list again
+Panel --&gt; You: `model.obj` is still there
+```
+
+One line repairs all three buttons:
+
+```python
+# in draw_file_tree, instead of os.path.join(path, key)
+current_path = f&#34;{path}/{key}&#34; if path else key
+```
+
+I ran the add-on&#39;s code on Windows against a pretend bucket, before and after. Before, Delete said &#34;Deleted&#34; and the file stayed. After, it was gone. On macOS and Linux, the original line already gives the right name.
+
+## Two files, one name {#names}
+
+The tree gets one character wrong. Copies lose the whole folder, because they keep only the last part of the name.
+
+| You do | You end up with |
+| --- | --- |
+| Download `chairs/model.obj`, then `lamps/model.obj` | One `model.obj` in the temporary folder: the lamp |
+| Upload `one/scene.blend`, then `two/scene.blend` | One `scene.blend` at the top of the bucket: the second |
+
+Nothing asks before replacing. Move a download out of the temporary folder before the next one, and give each scene its own name. S3 can also keep older versions of a file, if you turn on versioning for the bucket.
+
 ## One panel, two libraries
 
 S3 and MinIO have different Python libraries. The add-on reads the active connection and builds the matching client; the rest of the code checks the same type.
@@ -1697,13 +1785,13 @@ Give the key access to one bucket only, and without delete rights if you just re
 
 ## If something does not work
 
-These come from reading the code, not from a test. None of them needs a change in the add-on.
+I saw each of these with the same pretend bucket, not in Blender with a real server. You can work around all of them without changing the add-on.
 
 | What you see | Why | What to do |
 | --- | --- | --- |
 | Upload or Delete fails right after Blender starts | Both use a client that only listing, downloading or loading creates | Press Refresh File List first |
 | You switched connection and still see the old bucket&#39;s server | Listing keeps the client it already has | Download any file once, or restart Blender |
-| On Windows, Download fails on a file inside a folder | The tree joins the name with `\`, and the bucket knows it with `/` | Type part of the name in Search: those buttons use the original name |
+| On Windows, Download fails and Delete does nothing for a file inside a folder | [The tree joins the name](#slash) with `\`, and the bucket knows it with `/` | Type part of the name in Search: those buttons use the original name |
 | A big S3 bucket stops at 1,000 names | S3 answers one page at a time, and the code does not ask for the next | Keep a smaller bucket for Blender. MinIO connections list everything |
 
 ## Limits
@@ -3452,7 +3540,7 @@ greenscreen -&gt; ffmpeg: Encode
 greenscreen --&gt; You: A GIF or a `.mov`
 ```
 
-The frames stay on disk between steps. You can open them, delete a bad one or retouch it, then encode again without repeating the rest.
+The frames stay on disk between steps. You can open and retouch them, then encode again without repeating the rest. Deleting one takes one more step, because [the numbers matter](#numbers).
 
 *Diagram: Every output starts from the same folder of transparent frames.*
 
@@ -3527,6 +3615,37 @@ Here are five pixels filmed on a common studio green, (0, 177, 64), with the pro
 
 On a pure green, (0, 255, 0), white is at 137 and stays solid. The shadow becomes the problem there: at half brightness it is at 68, so it keeps 22% of its opacity. Lower the second slider below to bring the shirt back, then raise it again and change the sheet.
 
+## The numbers are the timeline {#numbers}
+
+Nothing records the order of the frames, except their names: `1.png`, `2.png` and so on. The project has two ways of reading them, and each has a trap.
+
+- `video` and `gif --fast-ffmpeg` let ffmpeg count 1, 2, 3. It stops at the first missing number.
+- `gif` with no option sorts the names as text, letter by letter. That puts 10 before 2.
+
+I ran the project&#39;s code on a test clip of 24 frames:
+
+| What I did | What came out |
+| --- | --- |
+| `video`, or `gif --fast-ffmpeg`, on all the frames | 24 frames, in order |
+| Deleted `10.png`, then the same two commands | 9 frames, and the program still announces success |
+| Deleted `1.png` to `7.png`, then `video` | An error and no video |
+| Asked for the order that the default `gif` uses | 1, 10, 11, up to 19, then 2, 20, 21 |
+
+Delete frame 10 and watch the dog. Then put it back and change the command.
+
+To remove a frame safely, number the others again before encoding. This short script closes every gap. It starts at 0 so that no file ever takes the name of another one:
+
+```python
+from pathlib import Path
+
+folder = Path(&#34;clip_alpha&#34;)
+frames = sorted(folder.glob(&#34;*.png&#34;), key=lambda p: int(p.stem))
+for number, frame in enumerate(frames):
+    frame.rename(folder / f&#34;{number}.png&#34;)
+```
+
+For the order, use `--fast-ffmpeg`. The other way is to give `sorted` the same `key` in `gif_pipeline.py`.
+
 ## Install and run
 
 You need Python 3.12 or newer, and `ffmpeg` is strongly advised. From the README, with [uv](https://docs.astral.sh/uv/):
@@ -3538,7 +3657,7 @@ uv run greenscreen gif --fast-ffmpeg &lt;folder&gt;_alpha
 uv run greenscreen video &lt;folder&gt;_alpha --fps 30
 ```
 
-I did not run these for this page. The default GIF method uses APNGLib, a small C&#43;&#43; extension that needs libpng and zlib to compile. The install script skips it, so use `--fast-ffmpeg` unless you built it. The old script names, such as `GreenVideotoAlphaPNGs.py`, still work and call the same commands.
+For this page I called the project&#39;s functions directly, on Windows, and did not run the install script or a download. The default GIF method uses APNGLib, a small C&#43;&#43; extension that needs libpng and zlib to compile. The install script skips it, so use `--fast-ffmpeg` unless you built it. The old script names, such as `GreenVideotoAlphaPNGs.py`, still work and call the same commands.
 
 The video uses the QuickTime Animation codec, which keeps transparency, at the price of large files.
 
@@ -6467,15 +6586,15 @@ Typing those by hand gets old quickly. This 2017 project wraps them in a small w
 
 *Diagram: All three programs end at the same serial port, and only one can hold it at a time.*
 
-## One press, one small move
+## One click, one small move
 
-**Pressing the right arrow**
+**Clicking the ▶ button**
 
 ```text
 actors: You | Window | Serial port | Pan-tilt unit
 Window -&gt; Serial port: Opens COM3 and sends setup commands
 Serial port -&gt; Pan-tilt unit: Speeds, go to centre, limits
-You -&gt; Window: Press the right arrow
+You -&gt; Window: Click ▶ in the arrow dialog
 Window -&gt; Window: Adds 5 to the pan target
 Window -&gt; Serial port: `pp5`
 Serial port -&gt; Pan-tilt unit: Turns to position 5
@@ -6489,14 +6608,14 @@ The unit counts in motor steps, not in degrees. This model turns by about 0.051 
 
 | Sent by the program | In degrees, about |
 | --- | --- |
-| One arrow press, 5 steps | 0.26 |
+| One click on an arrow button, 5 steps | 0.26 |
 | `pp100` | 5 |
 | `pxu1500` and `pnu-1000`, the pan limits | 77 one way, 51 the other |
 | `txu585` and `tnu-850`, the tilt limits | 30 one way, 44 the other |
 
-This explains the two ways of driving it. The arrows are for fine aim: turning 45 degrees with them takes about 175 presses. For anything bigger, you type the position.
+This explains the two ways of driving it. The arrows are for fine aim: turning 45 degrees with the buttons takes about 175 clicks. For anything bigger, you type the position.
 
-Try both. Press ▶ a few times, then send 875 with OK. After that, press an arrow again, and compare the ▲ button with the up key if you have a keyboard.
+Try both. Press ▶ a few times, then send 875 with OK. After that, press an arrow again. If you have a keyboard, compare the ▲ button with the up key: the key sends two commands, and [the reason is below](#twice).
 
 The program keeps only the last number it asked for. Type a position and that number becomes text, so the arrows stop working until Reset. Ask for 1600 and the program believes it, whatever the unit did.
 
@@ -6539,6 +6658,44 @@ if event.type() == QEvent.KeyPress:
 
 One thing to watch: the on-screen buttons are wired the other way for tilt. The up button subtracts 5 while the up key adds 5. Test which way the unit moves before trusting either.
 
+## One key press, two commands or four {#twice}
+
+Reading that code, you would say that one key press sends one command. It sends more. The filter is installed on the whole application, and Qt shows it the same press again at each stop. The window gets it first, then the widget you are typing in. If that widget has no use for the key, Qt hands it to the parents, and the filter sees it there too.
+
+I rebuilt the window&#39;s layout with the same filter, then pressed each arrow once:
+
+| Where the cursor is | Key | Commands sent | Total move |
+| --- | --- | --- | --- |
+| In the Pan or Tilt box | Up or down | 4 | 20 steps, about 1 degree |
+| In the Pan or Tilt box | Left or right | 2 | 10 steps |
+| In the reply log, on a button or in the arrow dialog | Any arrow | 2 | 10 steps, about half a degree |
+
+A text box keeps left and right for its own cursor, so those keys stop there. It has no use for up and down, which is why they travel further.
+
+**One press of the up key, in the Pan box**
+
+```text
+actors: You | Window | Pan box | Form | Main window
+You -&gt; Window: Press the up key once
+Window -&gt; Window: Filter sends `tp5`
+Window -&gt; Pan box: Passes the key on
+Pan box -&gt; Pan box: Filter sends `tp10`
+Pan box -&gt; Form: No use for it
+Form -&gt; Form: Filter sends `tp15`
+Form -&gt; Main window: No use for it
+Main window -&gt; Main window: Filter sends `tp20`
+```
+
+The repair is one more condition: act only when the key reaches the widget that has the cursor.
+
+```python
+if event.type() == QEvent.KeyPress and source is QApplication.focusWidget():
+```
+
+With that line, each of the 24 presses I tried sent exactly one command. The on-screen buttons never had the problem.
+
+I tested with Qt 6.10 and no motor, because the original needs Python 2.7. Qt 5, which the program uses, passes keys along in the same way, but I have not run it on that version.
+
 ## Typing a position
 
 [pantiltcontroller.py](https://github.com/antoinebou12/Pan-Tilt-Controller/blob/b565efdf9d3fc83096d18c667b6d7a7e21383377/pantiltcontroller.py#L192-L204)
@@ -6573,7 +6730,7 @@ python pantiltcontroller.py
 python PTC-command.py
 ```
 
-These are the README&#39;s commands. I did not run them, and the packaged download it mentions is not in the repository.
+These are the README&#39;s commands. I did not run the programs themselves, and the packaged download it mentions is not in the repository.
 
 ## Before you plug in motors
 

@@ -51,3 +51,39 @@ for (const lang of LANGS)
     const courses = await demo.evaluate(d => JSON.parse((d as HTMLElement).dataset.courses!));
     for (const course of courses) expect(Object.keys(course).sort()).toEqual(['code', 'learn', 'name', 'subject', 'taught', 'term']);
   });
+
+// The numbers below were measured by running each project's own code.
+for (const lang of LANGS) {
+  test(`a missing picture stops the film ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/greenscreenvideotoalphapngs/'));
+    const demo = page.locator('[data-lab="framelist"]'), files = demo.locator('[data-files] button:visible'), dots = demo.locator('circle.dot'), out = demo.locator('[data-out]');
+    await demo.scrollIntoViewIfNeeded();
+    await expect(dots).toHaveCount(24);
+    await files.nth(9).click();
+    await expect(files.nth(9)).toHaveAttribute('aria-pressed', 'true');
+    await expect(dots).toHaveCount(9);
+    await expect(out).toContainText('10.png');
+    await demo.locator('[data-again]').click();
+    await expect(files).toHaveCount(23);
+    await expect(dots).toHaveCount(23);
+    await demo.locator('[data-reset]').click();
+    for (let i = 0; i < 7; i++) await files.nth(i).click();
+    await expect(dots).toHaveCount(0);
+    await demo.locator('[data-reset]').click();
+    await demo.locator('[data-in="how"]').selectOption('text');
+    await expect(dots).toHaveCount(24);
+    await expect(out).toContainText(/1\.png .*10\.png/);
+  });
+
+  test(`one arrow key sends two commands, one button sends one ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/pan-tilt-controller/'));
+    const demo = page.locator('[data-lab="pantilt"]'), wire = demo.locator('[data-wire]');
+    await demo.scrollIntoViewIfNeeded();
+    await demo.locator('[data-press="right"]').click();
+    await expect(wire).toHaveText(/pp0\s+tp0\s+pp5$/);
+    await demo.locator('[data-reset]').click();
+    await demo.locator('[data-pad]').focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(wire).toHaveText(/pp5\s+pp10$/);
+  });
+}

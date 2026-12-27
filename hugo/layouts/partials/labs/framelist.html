@@ -1,0 +1,14 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="framelist" hidden>
+  <p class="demo-ask">{{ if $fr }}Que devient le film quand une image manque ?{{ else }}What happens to the film when a picture is missing?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Commande{{ else }}Command{{ end }}
+      <select data-in="how"><option value="number">{{ if $fr }}video, ou gif --fast-ffmpeg{{ else }}video, or gif --fast-ffmpeg{{ end }}</option><option value="text">{{ if $fr }}gif, sans option{{ else }}gif, with no option{{ end }}</option></select></label>
+  </div>
+  <p class="fl-head">{{ if $fr }}Les images du dossier. Cliquez sur un numéro pour la supprimer ou la remettre.{{ else }}The pictures in the folder. Click a number to delete it or put it back.{{ end }}</p>
+  <div class="fl-files" data-files></div>
+  <div class="demo-plot" data-plot></div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-row"><button type="button" class="demo-go" data-again>{{ if $fr }}Renuméroter{{ else }}Number them again{{ end }}</button><button type="button" data-reset>{{ if $fr }}Tout remettre{{ else }}Put them all back{{ end }}</button><button type="button" data-pause>Pause</button></p>
+  <p class="demo-note">{{ if $fr }}Le chien traverse la pièce en 24 images. Un numéro en pointillé est dans le dossier, mais pas dans le film.{{ else }}The dog crosses the room in 24 pictures. A dashed number is in the folder but not in the film.{{ end }}</p>
+</div>

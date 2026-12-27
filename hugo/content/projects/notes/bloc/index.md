@@ -1,7 +1,7 @@
 ---
 title: "bloc: cloud storage in a Blender sidebar"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-26
 description: "A Blender add-on to list, upload, download and import files from Amazon S3 or a MinIO server without leaving the 3D viewport."
 translationKey: repository-note-bloc
 repository_note: "bloc"
@@ -90,6 +90,43 @@ def execute(self, context):
 22-23 | Start the thread and return at once: Blender stays usable.
 {{< /walk >}}
 
+## A Delete that deletes nothing {#slash}
+
+On Windows, that tree has a trap. The add-on cuts `chairs/model.obj` at the `/` to draw the folders, then glues the pieces back with `os.path.join`, a tool made for files on a disk. Windows disks use `\`, so the button asks for `chairs\model.obj`. The bucket holds no such name.
+
+Download reports a failure. Delete does not, because S3 also answers "done" for a name it does not have.
+
+{{< sequence title="Delete on Windows, for a file inside a folder" >}}
+actors: You | Panel | Bucket
+You -> Panel: Delete `model.obj` in `chairs/`
+Panel -> Panel: Glues the name back with `\`
+Panel -> Bucket: Delete `chairs\model.obj`
+Bucket --> Panel: Done, though nothing had that name
+Panel --> You: "Deleted chairs\model.obj"
+You -> Panel: Look at the list again
+Panel --> You: `model.obj` is still there
+{{< /sequence >}}
+
+One line repairs all three buttons:
+
+```python
+# in draw_file_tree, instead of os.path.join(path, key)
+current_path = f"{path}/{key}" if path else key
+```
+
+I ran the add-on's code on Windows against a pretend bucket, before and after. Before, Delete said "Deleted" and the file stayed. After, it was gone. On macOS and Linux, the original line already gives the right name.
+
+## Two files, one name {#names}
+
+The tree gets one character wrong. Copies lose the whole folder, because they keep only the last part of the name.
+
+| You do | You end up with |
+| --- | --- |
+| Download `chairs/model.obj`, then `lamps/model.obj` | One `model.obj` in the temporary folder: the lamp |
+| Upload `one/scene.blend`, then `two/scene.blend` | One `scene.blend` at the top of the bucket: the second |
+
+Nothing asks before replacing. Move a download out of the temporary folder before the next one, and give each scene its own name. S3 can also keep older versions of a file, if you turn on versioning for the bucket.
+
 ## One panel, two libraries
 
 S3 and MinIO have different Python libraries. The add-on reads the active connection and builds the matching client; the rest of the code checks the same type.
@@ -143,13 +180,13 @@ Give the key access to one bucket only, and without delete rights if you just re
 
 ## If something does not work
 
-These come from reading the code, not from a test. None of them needs a change in the add-on.
+I saw each of these with the same pretend bucket, not in Blender with a real server. You can work around all of them without changing the add-on.
 
 | What you see | Why | What to do |
 | --- | --- | --- |
 | Upload or Delete fails right after Blender starts | Both use a client that only listing, downloading or loading creates | Press Refresh File List first |
 | You switched connection and still see the old bucket's server | Listing keeps the client it already has | Download any file once, or restart Blender |
-| On Windows, Download fails on a file inside a folder | The tree joins the name with `\`, and the bucket knows it with `/` | Type part of the name in Search: those buttons use the original name |
+| On Windows, Download fails and Delete does nothing for a file inside a folder | [The tree joins the name](#slash) with `\`, and the bucket knows it with `/` | Type part of the name in Search: those buttons use the original name |
 | A big S3 bucket stops at 1,000 names | S3 answers one page at a time, and the code does not ask for the next | Keep a smaller bucket for Blender. MinIO connections list everything |
 
 ## Limits

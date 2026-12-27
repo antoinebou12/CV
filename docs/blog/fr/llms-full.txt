@@ -719,11 +719,60 @@ Vous -&gt; App 3DS: Touche l&#39;écran du bas
 App 3DS -&gt; PC Sunshine: Envoie souris, touches ou manette
 ```
 
-Pour trouver un PC sans rien taper, l&#39;application essaie le port de diffusion sur des adresses de votre réseau local. Faites-le seulement sur un réseau qui est le vôtre.
+## Trouver votre PC parmi 254 adresses {#scan}
+
+Pour vous éviter de taper, l&#39;application peut chercher le PC toute seule. Sur la plupart des réseaux domestiques, seul le dernier nombre d&#39;une adresse change, de 1 à 254. L&#39;application frappe à chacune, au port où Sunshine écoute, et note qui ouvre.
+
+Une adresse où il n&#39;y a personne ne répond jamais : attendre chacune à son tour serait long. L&#39;application frappe donc à huit portes à la fois et laisse 0,3 seconde au groupe. Elle essaie aussi d&#39;abord 13 fins d&#39;adresse courantes, comme .1, .2 et .100.
+
+| L&#39;adresse de votre PC finit par | Son groupe | Trouvé en moins de |
+| --- | --- | --- |
+| .100 | 1 sur 32 | 0,3 s |
+| .37 | 6 | 1,8 s |
+| .128 | 17 | 5,1 s |
+| .253 | 32 | 9,6 s |
+
+J&#39;ai calculé ces durées d&#39;après les attentes écrites dans le code. Une vraie console y ajoute les siennes.
+
+**Un groupe de huit portes**
+
+```text
+actors: App 3DS | Huit adresses | Votre PC
+App 3DS -&gt; Huit adresses: Frappe aux huit en même temps
+App 3DS -&gt; Votre PC: L&#39;une d&#39;elles est votre PC
+Votre PC --&gt; App 3DS: Ouvre la porte
+App 3DS -&gt; App 3DS: L&#39;ajoute à la liste
+App 3DS -&gt; Huit adresses: Raccroche avec les autres
+App 3DS -&gt; App 3DS: Passe aux huit suivantes
+```
+
+Ces groupes ont un point faible. L&#39;attente finit à la première réponse, et l&#39;application raccroche alors avec les sept autres. Si une machine plus rapide est dans le même groupe, votre PC peut être manqué. Je l&#39;ai lu dans le code, sans l&#39;avoir vu sur une console.
+
+Pour contourner ça, tapez l&#39;adresse vous-même. L&#39;application retient le dernier PC choisi, et la recherche suivante l&#39;interroge en premier, seul, pendant une demi-seconde au plus.
+
+Ne cherchez que sur un réseau qui est le vôtre.
 
 ## Comment c&#39;est construit
 
 *Schéma : L&#39;hôte est à droite. Sur la console, la vidéo va à l&#39;écran du haut et vos touchers repartent de celui du bas.*
+
+## Cinq profils tout prêts {#profiles}
+
+Un profil fixe la taille de l&#39;image, le nombre d&#39;images par seconde et la quantité de données permise. Voici ce que donne la liste de l&#39;application :
+
+| Profil | Image | Par seconde | Débit | Une image, en moyenne |
+| --- | --- | --- | --- | --- |
+| Low Latency | 400 sur 240 | 60 | 1 000 kbit/s | 2,1 ko |
+| Balanced | 800 sur 480 | 30 | 1 500 kbit/s | 6,3 ko |
+| Quality | 800 sur 480 | 60 | 3 000 kbit/s | 6,3 ko |
+| Desktop | 800 sur 480 | 60 | 4 000 kbit/s | 8,3 ko |
+| Stereo SBS | 800 sur 240 | 60 | 2 500 kbit/s | 5,2 ko |
+
+La dernière colonne montre à quel point la vidéo est comprimée. Dessinée à l&#39;écran, une image de 400 sur 240 occupe 192 ko, environ 90 fois plus que les 2,1 ko qui ont voyagé.
+
+Elle montre aussi que Balanced n&#39;est pas un Quality au rabais. Chaque image reçoit la même part de données, et il y en a deux fois moins.
+
+Sur une 3DS d&#39;origine, l&#39;application recommande 400 sur 240 à 30 images par seconde, et aucun profil n&#39;est réglé ainsi. Prenez Low Latency, puis baissez la cadence à 30. Le nom devient Custom, et c&#39;est normal.
 
 ## Faire entrer une image large dans un petit écran
 
@@ -829,7 +878,7 @@ for (int iteration = 0; remaining &gt; 0 &amp;&amp; iteration &lt; 64; &#43;&#43
 
 ## Installer et compiler
 
-Sur une 3DS qui exécute déjà du homebrew, le dépôt fournit deux paquets dans `dist/` : un `.cia` pour le menu d&#39;accueil, installé avec un installateur de titres, et un `.3dsx` pour le Homebrew Launcher. Il faut aussi un PC avec Sunshine sur le même réseau.
+Sur une 3DS qui exécute déjà du homebrew, le dépôt fournit deux paquets dans `dist/` : un `.cia` pour le menu d&#39;accueil, installé avec un installateur de titres, et un `.3dsx` pour le Homebrew Launcher. Il faut aussi un PC avec Sunshine sur le même réseau.
 
 Le README compile avec Docker. Je n&#39;ai pas lancé ces commandes.
 
@@ -839,7 +888,7 @@ docker run --rm -it -v .:/moonlight-N3DS -w /moonlight-N3DS moonlight-n3ds:lates
 make
 ```
 
-Le code de géométrie ne dépend pas de la console ; des tests sommaires le vérifient sur ordinateur.
+Le code de géométrie et de profils ne dépend pas de la console : un petit programme de test le vérifie sur ordinateur. Je l&#39;ai compilé et lancé sous Windows, avec un remplaçant pour un fichier d&#39;en-tête, et il passe.
 
 ## Les accès demandés
 
@@ -1642,6 +1691,45 @@ def execute(self, context):
 - Lignes 20 : Un fil ne doit pas modifier les données de Blender : le résultat passe par une minuterie du fil principal.
 - Lignes 22-23 : On démarre le fil et on revient aussitôt : Blender reste utilisable.
 
+## Un Delete qui ne supprime rien {#slash}
+
+Sous Windows, cet arbre cache un piège. L&#39;extension coupe `chairs/model.obj` au `/` pour dessiner les dossiers, puis recolle les morceaux avec `os.path.join`, un outil fait pour les fichiers d&#39;un disque. Les disques Windows utilisent `\`, et le bouton demande donc `chairs\model.obj`. Le compartiment n&#39;a rien sous ce nom.
+
+Download signale un échec. Delete, non, car S3 répond aussi « c&#39;est fait » pour un nom qu&#39;il n&#39;a pas.
+
+**Delete sous Windows, pour un fichier rangé dans un dossier**
+
+```text
+actors: Vous | Panneau | Compartiment
+Vous -&gt; Panneau: Delete sur `model.obj` dans `chairs/`
+Panneau -&gt; Panneau: Recolle le nom avec `\`
+Panneau -&gt; Compartiment: Supprime `chairs\model.obj`
+Compartiment --&gt; Panneau: Fait, mais rien ne portait ce nom
+Panneau --&gt; Vous: « Deleted chairs\model.obj »
+Vous -&gt; Panneau: Regarde la liste de nouveau
+Panneau --&gt; Vous: `model.obj` est toujours là
+```
+
+Une ligne répare les trois boutons :
+
+```python
+# dans draw_file_tree, à la place de os.path.join(path, key)
+current_path = f&#34;{path}/{key}&#34; if path else key
+```
+
+J&#39;ai fait tourner le code de l&#39;extension sous Windows avec un faux compartiment, avant et après. Avant, Delete affichait « Deleted » et le fichier restait. Après, il était parti. Sous macOS et Linux, la ligne d&#39;origine donne déjà le bon nom.
+
+## Deux fichiers, un seul nom {#names}
+
+L&#39;arbre se trompe d&#39;un caractère. Les copies, elles, perdent tout le dossier, car elles ne gardent que la fin du nom.
+
+| Vous faites | Il vous reste |
+| --- | --- |
+| Télécharger `chairs/model.obj`, puis `lamps/model.obj` | Un seul `model.obj` dans le dossier temporaire : la lampe |
+| Envoyer `one/scene.blend`, puis `two/scene.blend` | Un seul `scene.blend` en haut du compartiment : le second |
+
+Rien ne vous demande votre avis avant de remplacer. Sortez un téléchargement du dossier temporaire avant le suivant, et donnez à chaque scène son propre nom. S3 peut aussi garder les anciennes versions d&#39;un fichier, si vous activez les versions sur le compartiment.
+
 ## Un panneau, deux bibliothèques
 
 S3 et MinIO ont des bibliothèques Python différentes. L&#39;extension lit la connexion active et construit le bon client ; le reste du code vérifie le même type.
@@ -1675,7 +1763,7 @@ def initialize_cloud_client():
 ```
 
 - Lignes 2-6 : Sans connexion enregistrée, il n&#39;y a rien à faire.
-- Lignes 8-15 : MinIO veut un nom d&#39;hôte sans `http://` ; le préfixe décide seulement si le lien est chiffré.
+- Lignes 8-15 : MinIO veut un nom d&#39;hôte sans `http://` ; le préfixe décide seulement si le lien est chiffré.
 - Lignes 16-23 : S3 veut les clés et une région, et trouve l&#39;adresse tout seul.
 
 *Schéma : Le panneau passe par l&#39;un ou l&#39;autre client, selon la connexion active.*
@@ -1703,7 +1791,7 @@ Ces cas viennent d&#39;une lecture du code, pas d&#39;un essai. Aucun ne demande
 | --- | --- | --- |
 | L&#39;envoi ou la suppression échoue juste après l&#39;ouverture de Blender | Les deux utilisent un client que seuls la liste, le téléchargement et le chargement créent | Cliquez d&#39;abord sur Refresh File List |
 | Vous avez changé de connexion et voyez encore l&#39;ancien serveur | La liste garde le client qu&#39;elle a déjà | Téléchargez un fichier une fois, ou redémarrez Blender |
-| Sous Windows, Download échoue pour un fichier rangé dans un dossier | L&#39;arbre recolle le nom avec `\`, alors que le compartiment le connaît avec `/` | Tapez une partie du nom dans Search : ces boutons utilisent le nom d&#39;origine |
+| Sous Windows, Download échoue et Delete ne fait rien pour un fichier rangé dans un dossier | [L&#39;arbre recolle le nom](#slash) avec `\`, alors que le compartiment le connaît avec `/` | Tapez une partie du nom dans Search : ces boutons utilisent le nom d&#39;origine |
 | Un gros compartiment S3 s&#39;arrête à 1 000 noms | S3 répond une page à la fois, et le code ne demande pas la suivante | Gardez un plus petit compartiment pour Blender. Les connexions MinIO listent tout |
 
 ## Les limites
@@ -3452,7 +3540,7 @@ greenscreen -&gt; ffmpeg: Encode
 greenscreen --&gt; Vous: Un GIF ou un `.mov`
 ```
 
-Les images restent sur le disque entre les étapes. On peut les ouvrir, en supprimer une mauvaise ou la retoucher, puis encoder de nouveau sans refaire le reste.
+Les images restent sur le disque entre les étapes. On peut les ouvrir et les retoucher, puis encoder de nouveau sans refaire le reste. En supprimer une demande une étape de plus, car [les numéros comptent](#numbers).
 
 *Schéma : Toutes les sorties partent du même dossier d&#39;images transparentes.*
 
@@ -3527,9 +3615,40 @@ Voici cinq pixels filmés devant un vert de studio courant, (0, 177, 64), avec l
 
 Devant un vert pur, (0, 255, 0), le blanc est à 137 et reste plein. C&#39;est l&#39;ombre qui pose alors problème : deux fois moins lumineuse, elle est à 68 et garde 22 % de son opacité. Baissez le deuxième curseur ci-dessous pour ravoir la chemise, puis remontez-le et changez de drap.
 
+## Les numéros font le montage {#numbers}
+
+Rien ne note l&#39;ordre des images, sauf leur nom : `1.png`, `2.png` et ainsi de suite. Le projet a deux façons de les lire, et chacune a son piège.
+
+- `video` et `gif --fast-ffmpeg` laissent ffmpeg compter 1, 2, 3. Il s&#39;arrête au premier numéro manquant.
+- `gif` sans option trie les noms comme du texte, lettre par lettre. Le 10 passe alors avant le 2.
+
+J&#39;ai fait tourner le code du projet sur un essai de 24 images :
+
+| Ce que j&#39;ai fait | Ce qui est sorti |
+| --- | --- |
+| `video`, ou `gif --fast-ffmpeg`, sur toutes les images | 24 images, dans l&#39;ordre |
+| `10.png` supprimée, puis les deux mêmes commandes | 9 images, et le programme annonce quand même une réussite |
+| `1.png` à `7.png` supprimées, puis `video` | Une erreur et aucune vidéo |
+| L&#39;ordre que suit `gif` par défaut | 1, 10, 11, jusqu&#39;à 19, puis 2, 20, 21 |
+
+Supprimez l&#39;image 10 et regardez le chien. Remettez-la ensuite et changez de commande.
+
+Pour retirer une image sans dégât, renumérotez les autres avant d&#39;encoder. Ce petit script referme tous les trous. Il part de 0 pour qu&#39;aucun fichier ne prenne le nom d&#39;un autre :
+
+```python
+from pathlib import Path
+
+folder = Path(&#34;clip_alpha&#34;)
+frames = sorted(folder.glob(&#34;*.png&#34;), key=lambda p: int(p.stem))
+for number, frame in enumerate(frames):
+    frame.rename(folder / f&#34;{number}.png&#34;)
+```
+
+Pour l&#39;ordre, prenez `--fast-ffmpeg`. L&#39;autre solution est de donner la même `key` à `sorted` dans `gif_pipeline.py`.
+
 ## Installer et lancer
 
-Il faut Python 3.12 ou plus récent, et `ffmpeg` est fortement conseillé. D&#39;après le README, avec [uv](https://docs.astral.sh/uv/) :
+Il faut Python 3.12 ou plus récent, et `ffmpeg` est fortement conseillé. D&#39;après le README, avec [uv](https://docs.astral.sh/uv/) :
 
 ```bash
 bash install.sh                 # Windows: .\install.ps1
@@ -3538,7 +3657,7 @@ uv run greenscreen gif --fast-ffmpeg &lt;folder&gt;_alpha
 uv run greenscreen video &lt;folder&gt;_alpha --fps 30
 ```
 
-Je n&#39;ai pas lancé ces commandes pour cette page. La méthode GIF par défaut utilise APNGLib, une petite extension C&#43;&#43; qui demande libpng et zlib à la compilation. Le script d&#39;installation la saute : prenez `--fast-ffmpeg` sauf si vous l&#39;avez compilée. Les anciens noms de scripts, comme `GreenVideotoAlphaPNGs.py`, fonctionnent encore et appellent les mêmes commandes.
+Pour cette page, j&#39;ai appelé directement les fonctions du projet, sous Windows, sans lancer le script d&#39;installation ni de téléchargement. La méthode GIF par défaut utilise APNGLib, une petite extension C&#43;&#43; qui demande libpng et zlib à la compilation. Le script d&#39;installation la saute : prenez `--fast-ffmpeg` sauf si vous l&#39;avez compilée. Les anciens noms de scripts, comme `GreenVideotoAlphaPNGs.py`, fonctionnent encore et appellent les mêmes commandes.
 
 La vidéo utilise le codec QuickTime Animation, qui conserve la transparence au prix de gros fichiers.
 
@@ -6467,15 +6586,15 @@ Les taper à la main lasse vite. Ce projet de 2017 les enveloppe dans une petite
 
 *Schéma : Les trois programmes aboutissent au même port série, qu&#39;un seul peut occuper à la fois.*
 
-## Une pression, un petit mouvement
+## Un clic, un petit mouvement
 
-**Appuyer sur la flèche droite**
+**Cliquer sur le bouton ▶**
 
 ```text
 actors: Vous | Fenêtre | Port série | Tourelle
 Fenêtre -&gt; Port série: Ouvre COM3, envoie la préparation
 Port série -&gt; Tourelle: Vitesses, retour au centre, limites
-Vous -&gt; Fenêtre: Flèche droite
+Vous -&gt; Fenêtre: Clic sur ▶ dans la boîte à flèches
 Fenêtre -&gt; Fenêtre: Ajoute 5 à la cible horizontale
 Fenêtre -&gt; Port série: `pp5`
 Port série -&gt; Tourelle: Tourne à la position 5
@@ -6483,20 +6602,20 @@ Port série -&gt; Tourelle: Tourne à la position 5
 
 Le programme retient la position demandée. Il ne relit pas où la tourelle se trouve réellement.
 
-## « 100 », c&#39;est loin ?
+## « 100 », c&#39;est loin ?
 
 La tourelle compte en pas de moteur, pas en degrés. Ce modèle tourne d&#39;environ 0,051 degré par pas, ce qui permet de traduire en angles les nombres du code :
 
 | Envoyé par le programme | En degrés, environ |
 | --- | --- |
-| Une pression de flèche, 5 pas | 0,26 |
+| Un clic sur un bouton fléché, 5 pas | 0,26 |
 | `pp100` | 5 |
 | `pxu1500` et `pnu-1000`, les limites horizontales | 77 d&#39;un côté, 51 de l&#39;autre |
 | `txu585` et `tnu-850`, les limites verticales | 30 d&#39;un côté, 44 de l&#39;autre |
 
-On comprend mieux les deux façons de la conduire. Les flèches servent à viser finement : tourner de 45 degrés avec elles demande environ 175 pressions. Pour un plus grand mouvement, on tape la position.
+On comprend mieux les deux façons de la conduire. Les flèches servent à viser finement : tourner de 45 degrés avec les boutons demande environ 175 clics. Pour un plus grand mouvement, on tape la position.
 
-Essayez les deux. Pressez ▶ quelques fois, puis envoyez 875 avec OK. Pressez ensuite une flèche, et comparez le bouton ▲ à la touche haut si vous avez un clavier.
+Essayez les deux. Pressez ▶ quelques fois, puis envoyez 875 avec OK. Pressez ensuite une flèche. Si vous avez un clavier, comparez le bouton ▲ à la touche haut : la touche envoie deux commandes, et [la raison est plus bas](#twice).
 
 Le programme ne garde que le dernier nombre demandé. Quand on tape une position, ce nombre devient du texte, et les flèches ne marchent plus jusqu&#39;au Reset. Demandez 1600 et le programme y croit, quoi qu&#39;ait fait la tourelle.
 
@@ -6539,6 +6658,44 @@ if event.type() == QEvent.KeyPress:
 
 À surveiller : les boutons à l&#39;écran sont câblés à l&#39;envers pour le vertical. Le bouton haut retire 5 alors que la touche haut ajoute 5. Vérifiez le sens du mouvement avant de vous fier à l&#39;un ou à l&#39;autre.
 
+## Une touche, deux commandes ou quatre {#twice}
+
+À lire ce code, on dirait qu&#39;une touche envoie une commande. Elle en envoie plus. Le filtre est posé sur toute l&#39;application, et Qt lui montre la même touche à chaque étape. La fenêtre la reçoit d&#39;abord, puis le composant où se trouve le curseur. S&#39;il n&#39;en a pas l&#39;usage, Qt la passe à ses parents, et le filtre l&#39;y voit encore.
+
+J&#39;ai refait la disposition de la fenêtre avec le même filtre, puis pressé chaque flèche une fois :
+
+| Où est le curseur | Touche | Commandes envoyées | Déplacement total |
+| --- | --- | --- | --- |
+| Dans le champ Pan ou Tilt | Haut ou bas | 4 | 20 pas, environ 1 degré |
+| Dans le champ Pan ou Tilt | Gauche ou droite | 2 | 10 pas |
+| Dans le journal, sur un bouton ou dans la boîte à flèches | N&#39;importe laquelle | 2 | 10 pas, environ un demi-degré |
+
+Un champ de texte garde gauche et droite pour son propre curseur : ces touches s&#39;arrêtent là. Il n&#39;a pas l&#39;usage de haut et bas, qui vont donc plus loin.
+
+**Une pression sur la touche haut, dans le champ Pan**
+
+```text
+actors: Vous | Fenêtre | Champ Pan | Formulaire | Fenêtre principale
+Vous -&gt; Fenêtre: Une pression sur la touche haut
+Fenêtre -&gt; Fenêtre: Le filtre envoie `tp5`
+Fenêtre -&gt; Champ Pan: Transmet la touche
+Champ Pan -&gt; Champ Pan: Le filtre envoie `tp10`
+Champ Pan -&gt; Formulaire: Pas pour moi
+Formulaire -&gt; Formulaire: Le filtre envoie `tp15`
+Formulaire -&gt; Fenêtre principale: Pas pour moi
+Fenêtre principale -&gt; Fenêtre principale: Le filtre envoie `tp20`
+```
+
+La réparation tient en une condition de plus : agir seulement quand la touche atteint le composant qui a le curseur.
+
+```python
+if event.type() == QEvent.KeyPress and source is QApplication.focusWidget():
+```
+
+Avec cette ligne, chacune des 24 pressions essayées a envoyé une seule commande. Les boutons à l&#39;écran n&#39;ont jamais eu ce problème.
+
+J&#39;ai fait l&#39;essai avec Qt 6.10 et sans moteur, car l&#39;original demande Python 2.7. Qt 5, celui du programme, transmet les touches de la même façon, mais je ne l&#39;ai pas essayé sur cette version.
+
 ## Taper une position
 
 [pantiltcontroller.py](https://github.com/antoinebou12/Pan-Tilt-Controller/blob/b565efdf9d3fc83096d18c667b6d7a7e21383377/pantiltcontroller.py#L192-L204)
@@ -6573,7 +6730,7 @@ python pantiltcontroller.py
 python PTC-command.py
 ```
 
-Ce sont les commandes du README. Je ne les ai pas exécutées, et le téléchargement empaqueté qu&#39;il mentionne n&#39;est pas dans le dépôt.
+Ce sont les commandes du README. Je n&#39;ai pas lancé les programmes eux-mêmes, et le téléchargement empaqueté qu&#39;il mentionne n&#39;est pas dans le dépôt.
 
 ## Avant de brancher des moteurs
 
