@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/trailer-highlights/index.md
 - Published: 2026-12-24
-- Updated: 2026-12-26
+- Updated: 2026-12-27
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 
@@ -89,22 +89,22 @@ The tool --> You: The clip
 
 It runs on your own computer from a command line. A video file needs no account and no connection. A link needs a connection, and the list of popular films needs a free key from The Movie Database. Trailers belong to their studios, so the clips are for personal experiments, not for publishing.
 
-## Give it a copy of your video {#copy}
+## Your video stays as it was {#original}
 
-This is the one trap that can cost you something. The tool names its clip by replacing `.mp4` with `_action.mp4`. If the name does not contain `.mp4` in small letters, nothing is replaced, the clip gets the same name as your video, and it is written over it.
+The clip is saved beside your video under a new name: `film.mov` gives `film_action.mp4`. The original is only read.
 
-I tried with copies of an invented 30 second video:
+That was not always true. Until December 2026, the tool found the clip's name by replacing `.mp4` with `_action.mp4`. When the name did not contain `.mp4` in small letters, nothing was replaced. The clip got the same name as the video, and was written over it.
 
-| File given | Your video afterwards |
-| --- | --- |
-| `clip.mp4` | Untouched, and a new `clip_action.mp4` |
-| `clip.mov` | **Gone.** The 10 second clip took its place |
-| `clip.mkv` | **Gone**, the same way |
-| `CLIP.MP4`, in capitals | **Gone**, the same way |
+| What you give | Before | Now |
+| --- | --- | --- |
+| `clip.mp4` | Kept | Kept |
+| `clip.mov`, `clip.mkv`, `clip.avi` | **Lost**, the clip took its place | Kept |
+| `CLIP.MP4`, in capitals | **Lost**, the same way | Kept |
+| A video, with its own name for the result | **Lost**, the clip was copied over it | Kept, and the tool stops with a message |
 
-The clip is damaged too, since the tool erases the video while it is still reading it. In my test, three quarters of its pictures were frozen. The program ends normally and says the highlight was saved.
+The worst part was the ending: the program finished normally and said the highlight was saved.
 
-**What happens to a .mov file**
+**Before the repair, with a .mov file**
 
 ```text
 actors: You | The tool | clip.mov
@@ -115,7 +115,16 @@ The tool -> clip.mov: Writes the clip under the same name
 The tool --> You: Saved
 ```
 
-The repair is small: remove the extension, whatever it is, then add the ending. With that change, the three videos came out untouched. Until it is made, work on a copy. Trailers fetched from a link are safe, because the tool always saves them as `.mp4`.
+The repair is one line. It takes the extension off, whatever it is, and then adds the ending:
+
+```python
+path.replace(".mp4", "_action.mp4")         # before
+os.path.splitext(path)[0] + "_action.mp4"   # now
+```
+
+The lesson is that replacing text says nothing when there is nothing to replace. Three tests now run the whole tool on small videos and compare the original, byte for byte, before and after. All three fail on the old code.
+
+One thing to know: if you run the tool again on the same video, the new clip replaces the earlier clip.
 
 ## Its limits
 
@@ -132,7 +141,7 @@ A smaller one: the tool drops the decimals of the picture rate. At 23.976 pictur
 
 | | |
 | --- | --- |
-| Period | August 2023, updated until April 2026 |
+| Period | August 2023, updated until December 2026 |
 | Language | Python |
 | Main tools | OpenCV to measure, MoviePy to cut, yt-dlp to fetch a trailer |
 | Where it runs | On a computer, from the command line |
