@@ -2,7 +2,7 @@
 title: "Trailer highlights: the liveliest ten seconds"
 linkTitle: "Trailer highlights"
 date: 2026-12-24T09:00:00-05:00
-lastmod: 2026-12-27
+lastmod: 2026-12-29
 description: "A Python tool that measures how fast the picture moves in a film trailer, then cuts out its busiest ten seconds."
 translationKey: private-trailer-highlights
 private: true
@@ -57,9 +57,9 @@ Here is the idea on six seconds with a window of three. The scores are made up f
 | **Seconds 3 to 5** | 8 + 9 + 3 | **20** |
 | Seconds 4 to 6 | 9 + 3 + 1 | 13 |
 
-There is no need to add everything again at each step. When the window moves, the tool adds the score that enters and subtracts the one that leaves. That keeps the work the same for a window of one second or of thirty.
+There is no need to add everything again at each step. When the window moves, one score enters and one leaves, and the rest stays. That keeps the work the same for a window of one second or of thirty.
 
-Try it on an invented trailer. It has a white flash at 0:22, taller than anything else, and a chase later on. Slide your window over both, then change the number of readers, the parts of the program that share the video.
+Try it on an invented trailer. It has a white flash at 0:22, taller than anything else, and a chase later on. Slide your window over both. Then go back to the tool as it was before December 2026, and change the number of readers, the parts of the program that share the video.
 
 {{< try "trailer" >}}
 
@@ -68,19 +68,19 @@ actors: You | The tool | Several readers | Video file
 You -> The tool: One trailer
 The tool -> Several readers: One part of the video each
 Several readers -> Video file: Read the pictures, two by two
-Several readers -> Several readers: Score, then slide the window
-Several readers --> The tool: Best moment of each part
-The tool -> The tool: Keep the highest total
+Several readers -> Several readers: Score each pair
+Several readers --> The tool: The scores of each part
+The tool -> The tool: Slide one window over all the scores
 The tool -> Video file: Cut ten seconds, with the sound
 The tool --> You: The clip
 {{< /sequence >}}
 
 ## What you can change
 
-- The length of the clip, ten seconds at first.
+- The length of the window that gets scored, ten seconds at first. The saved clip stays at ten.
 - The weight of speed, bursts and changed pixels.
 - The size of the small copies: smaller is faster and less precise.
-- The number of readers working at the same time.
+- The number of readers working at the same time. It changes the speed, not the result.
 - A quick mode that skips optical flow and only compares pixels. On my computer, following the movement takes about 20 milliseconds per pair of small pictures. That is nearly a minute of work for a two minute trailer. Comparing pixels takes almost nothing.
 
 ## What it needs
@@ -122,16 +122,41 @@ The lesson is that replacing text says nothing when there is nothing to replace.
 
 One thing to know: if you run the tool again on the same video, the new clip replaces the earlier clip.
 
+## Short trailers work too {#short}
+
+To go faster, the tool shares the video between 24 readers that work at the same time. Until December 2026, each reader also looked for the best ten seconds, but only inside its own part. That set two traps:
+
+- **Parts that were too short.** In a two minute trailer, each reader holds five seconds, so none of them ever sees ten. The tool then gave back the first ten seconds, without a warning.
+- **A moment on the border.** When the best seconds began in one part and ended in the next, no reader saw them whole.
+
+Now the readers only give scores. The tool puts all the scores back in order, then slides one window over the whole video. Here are both versions, with the default settings, on three invented videos whose liveliest moment is known in advance:
+
+| Video | Liveliest moment | Before | Now |
+| --- | --- | --- | --- |
+| 30 seconds | 17 s | **0 s** | 17 s |
+| 2 minutes | 71 s | **0 s** | 71 s |
+| 5 minutes | 233.5 s | **237.5 s** | 233.5 s |
+
+The search over all the scores is short, because it adds nothing twice:
+
+```python
+totals = np.concatenate(([0.0], np.cumsum(scores)))
+start = np.argmax(totals[window:] - totals[:-window])
+```
+
+The first line keeps a running total along the video. The total of any window is then one subtraction: the running total at its end, minus the one at its start.
+
+The best test is a simple rule: one reader and sixty readers must give the same answer. It catches a mistake in the sharing without knowing the right answer first.
+
+Two smaller faults went away with it. A video of four seconds now gives a clip of four seconds, where it used to end on a frozen picture to reach ten. And at 23.976 pictures per second, common for films, the window covers ten full seconds instead of 9.6.
+
 ## Its limits
 
 Movement is not meaning. A shaky camera or a fast fade can beat a great line said in silence.
 
-The reading by parts, which makes the tool fast, sets two traps:
+The saved clip lasts ten seconds, unless the video is shorter. If you ask the tool to score windows of five seconds, it finds the best five, then keeps the five that follow too.
 
-- **Parts that are too short.** Each part has to be longer than the window, or it never fills one. With the 24 readers of the default setting and ten seconds, that takes a video of a little more than four minutes. On a shorter one no window is ever scored, and the tool quietly returns the first ten seconds. With eight readers, a two minute trailer works.
-- **A moment on the border.** If the best ten seconds begin in one part and end in the next, no reader sees them whole and a weaker moment wins. One reader avoids this, but takes longer.
-
-A smaller one: the tool drops the decimals of the picture rate. At 23.976 pictures per second, common for films, it scores windows of 9.6 seconds and then cuts ten.
+When two moments have nearly the same total, the tool still names only one. It doesn't tell you how close the other one was.
 
 ## In short
 

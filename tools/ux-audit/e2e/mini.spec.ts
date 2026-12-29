@@ -122,6 +122,25 @@ for (const lang of LANGS) {
     await expect(demo.locator('img, a')).toHaveCount(0);
   });
 
+  test(`the number of readers only mattered before the repair ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/trailer-highlights/'));
+    const demo = page.locator('[data-lab="trailer"]'), out = demo.locator('[data-out]'), pick = demo.locator('rect.win.a');
+    await demo.scrollIntoViewIfNeeded();
+    const readers = demo.locator('[data-in="readers"]'), places = async () => {
+      const found: (string | null)[] = [];
+      for (const n of ['1', '8', '24']) { await readers.selectOption(n); found.push(await pick.getAttribute('x')); }
+      return found;
+    };
+    const now = await places();
+    expect(new Set(now).size).toBe(1);
+    await expect(out).toContainText('1:10');
+    await demo.locator('[data-in="version"]').selectOption('old');
+    const before = await places();
+    expect(before[0]).toBe(now[0]);
+    expect(before[1]).not.toBe(now[0]);
+    await expect(out).toContainText('0:00');
+  });
+
   test(`a diagram that is too big for a link is refused ${lang}`, async ({ page }) => {
     await page.goto(blog(lang, 'projects/notes/uml-skill/'));
     const demo = page.locator('[data-lab="kroki"]');
