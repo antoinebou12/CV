@@ -2,7 +2,7 @@
 title: "Moments forts : les dix meilleures secondes"
 linkTitle: "Moments forts d’une bande-annonce"
 date: 2026-12-24T09:00:00-05:00
-lastmod: 2026-12-27
+lastmod: 2026-12-29
 description: "Un outil Python qui mesure le mouvement dans une bande-annonce, puis en découpe les dix secondes les plus animées."
 translationKey: private-trailer-highlights
 private: true
@@ -57,9 +57,9 @@ Voici l’idée sur six secondes, avec une fenêtre de trois. Les notes sont inv
 | **Secondes 3 à 5** | 8 + 9 + 3 | **20** |
 | Secondes 4 à 6 | 9 + 3 + 1 | 13 |
 
-Pas besoin de tout additionner à chaque pas. Quand la fenêtre avance, l’outil ajoute la note qui entre et retire celle qui sort. Le travail reste donc le même pour une fenêtre d’une seconde ou de trente.
+Pas besoin de tout additionner à chaque pas. Quand la fenêtre avance, une note entre, une autre sort, et le reste ne change pas. Le travail reste donc le même pour une fenêtre d’une seconde ou de trente.
 
-Essayez sur une bande-annonce inventée. Elle contient un éclair blanc à 0:22, plus haut que tout le reste, et une poursuite plus loin. Passez votre fenêtre sur les deux, puis changez le nombre de lecteurs, ces parties du programme qui se partagent la vidéo.
+Essayez sur une bande-annonce inventée. Elle contient un éclair blanc à 0:22, plus haut que tout le reste, et une poursuite plus loin. Passez votre fenêtre sur les deux. Revenez ensuite à l’outil d’avant décembre 2026, et changez le nombre de lecteurs, ces parties du programme qui se partagent la vidéo.
 
 {{< try "trailer" >}}
 
@@ -68,19 +68,19 @@ actors: Vous | L’outil | Plusieurs lecteurs | Fichier vidéo
 Vous -> L’outil: Une bande-annonce
 L’outil -> Plusieurs lecteurs: Une partie de la vidéo chacun
 Plusieurs lecteurs -> Fichier vidéo: Lisent les images, deux par deux
-Plusieurs lecteurs -> Plusieurs lecteurs: Notent, puis font glisser la fenêtre
-Plusieurs lecteurs --> L’outil: Meilleur moment de chaque partie
-L’outil -> L’outil: Garde le plus grand total
+Plusieurs lecteurs -> Plusieurs lecteurs: Notent chaque paire
+Plusieurs lecteurs --> L’outil: Les notes de chaque partie
+L’outil -> L’outil: Fait glisser une fenêtre sur toutes les notes
 L’outil -> Fichier vidéo: Découpe dix secondes, avec le son
 L’outil --> Vous: L’extrait
 {{< /sequence >}}
 
 ## Ce qu’on peut régler
 
-- La durée de l’extrait, dix secondes au départ.
+- La durée de la fenêtre qui est notée, dix secondes au départ. L’extrait enregistré reste à dix.
 - Le poids de la vitesse, des sursauts et des pixels changés.
 - La taille des petites copies : plus petites, c’est plus rapide et moins précis.
-- Le nombre de lecteurs qui travaillent en même temps.
+- Le nombre de lecteurs qui travaillent en même temps. Il change la vitesse, pas le résultat.
 - Un mode rapide qui saute le flot optique et compare seulement les pixels. Sur mon ordinateur, suivre le mouvement prend environ 20 millisecondes par paire de petites images. C’est presque une minute de travail pour une bande-annonce de deux minutes. Comparer les pixels ne prend presque rien.
 
 ## Ce qu’il lui faut
@@ -122,16 +122,41 @@ La leçon : remplacer du texte ne signale rien quand il n’y a rien à remplac
 
 Une chose à savoir : si vous relancez l’outil sur la même vidéo, le nouvel extrait remplace l’ancien.
 
+## Les vidéos courtes marchent aussi {#short}
+
+Pour aller plus vite, l’outil partage la vidéo entre 24 lecteurs qui travaillent en même temps. Jusqu’en décembre 2026, chaque lecteur cherchait aussi les dix meilleures secondes, mais seulement dans sa partie. Cela cachait deux pièges :
+
+- **Des parties trop courtes.** Dans une bande-annonce de deux minutes, chaque lecteur a cinq secondes : aucun n’en voit jamais dix. L’outil rendait alors les dix premières secondes, sans avertir.
+- **Un moment sur la frontière.** Quand les meilleures secondes commençaient dans une partie et finissaient dans la suivante, aucun lecteur ne les voyait en entier.
+
+Maintenant, les lecteurs donnent seulement des notes. L’outil remet toutes les notes dans l’ordre, puis fait glisser une seule fenêtre sur la vidéo entière. Voici les deux versions, avec les réglages de départ, sur trois vidéos inventées dont on connaît d’avance le moment le plus animé :
+
+| Vidéo | Moment le plus animé | Avant | Maintenant |
+| --- | --- | --- | --- |
+| 30 secondes | 17 s | **0 s** | 17 s |
+| 2 minutes | 71 s | **0 s** | 71 s |
+| 5 minutes | 233,5 s | **237,5 s** | 233,5 s |
+
+La recherche sur toutes les notes est courte, car elle n’additionne rien deux fois :
+
+```python
+totals = np.concatenate(([0.0], np.cumsum(scores)))
+start = np.argmax(totals[window:] - totals[:-window])
+```
+
+La première ligne garde un total qui grandit le long de la vidéo. Le total d’une fenêtre devient alors une simple soustraction : le total à sa fin, moins celui à son début.
+
+Le meilleur test est une règle simple : un lecteur et soixante lecteurs doivent donner la même réponse. Il repère une erreur de partage sans connaître la bonne réponse d’avance.
+
+Deux défauts plus petits ont disparu en même temps. Une vidéo de quatre secondes donne un extrait de quatre secondes, alors qu’il finissait avant sur une image figée pour atteindre dix. Et à 23,976 images par seconde, courant au cinéma, la fenêtre couvre dix secondes entières au lieu de 9,6.
+
 ## Ses limites
 
 Le mouvement n’est pas le sens. Une caméra qui tremble ou un fondu rapide peut battre une grande réplique dite en silence.
 
-La lecture par parties, qui rend l’outil rapide, cache deux pièges :
+L’extrait enregistré dure dix secondes, sauf si la vidéo est plus courte. Si on demande à l’outil de noter des fenêtres de cinq secondes, il trouve les cinq meilleures, puis garde aussi les cinq suivantes.
 
-- **Des parties trop courtes.** Chaque partie doit être plus longue que la fenêtre, sinon elle n’en remplit jamais une. Avec les 24 lecteurs du réglage de départ et dix secondes, il faut une vidéo d’un peu plus de quatre minutes. Sur une vidéo plus courte, aucune fenêtre n’est notée et l’outil rend, sans rien dire, les dix premières secondes. Avec huit lecteurs, une bande-annonce de deux minutes passe.
-- **Un moment sur la frontière.** Si les dix meilleures secondes commencent dans une partie et finissent dans la suivante, aucun lecteur ne les voit en entier et un moment plus faible l’emporte. Un seul lecteur évite ce problème, mais prend plus de temps.
-
-Un plus petit : l’outil laisse tomber les décimales de la cadence. À 23,976 images par seconde, courant au cinéma, il note des fenêtres de 9,6 secondes puis en découpe dix.
+Quand deux moments ont presque le même total, l’outil n’en nomme qu’un. Il ne dit pas que l’autre était tout près.
 
 ## En bref
 
