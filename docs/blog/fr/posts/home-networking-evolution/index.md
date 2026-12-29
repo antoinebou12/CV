@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/home-networking-evolution/index.md
 - Publié: 2023-07-09
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-29
 - Tags: Homelab, Docker, Proxmox, WireGuard, Rust
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -76,6 +76,22 @@ Voici la première de ces erreurs, avec l’installation qui l’évite. Essayez
 La page la plus sûre est celle qui n’a aucune adresse publique. Un mot de passe compte toujours, mais personne ne peut l’essayer.
 
 Le serveur de façade est devenu un projet en soi, que je raconte dans [l’histoire de mon proxy inverse](https://antoineboucher.info/CV/blog/fr/posts/reverse-proxy-infrastructure/).
+
+## Le plan complet, dehors et dedans {#map}
+
+À ce moment-là, le laboratoire avait trois couches, et presque toute ma confusion venait de leur mélange :
+
+| Couche | Ce qu’elle contient | De quoi elle dépend |
+| --- | --- | --- |
+| Dehors | Le serveur loué avec Caddy, les amis, et moi quand je suis absent | Le bâtiment de quelqu’un d’autre |
+| Les vraies machines, à la maison | Modem, routeur, commutateur, serveur, batterie | Le courant et la ligne Internet |
+| Le virtuel, dans le serveur | Proxmox, les machines virtuelles, les conteneurs | Un seul serveur |
+
+Deux sortes de liens tiennent le tout. Un câble ou un tunnel relie deux choses posées côte à côte. Une machine virtuelle, c’est autre chose : elle vit *dans* le serveur, et un conteneur vit dans une machine elle-même virtuelle. Coupez un câble et une route se ferme. Arrêtez le serveur et tout ce qu’il contient s’arrête aussi.
+
+Choisissez une chose à éteindre, puis regardez qui peut encore travailler.
+
+J’aime cet exercice parce que la réponse est rarement celle que j’attends. La ligne Internet peut être morte pendant que le film continue. Le serveur loué peut disparaître et j’atteins encore la maison. Et le petit routeur, auquel je ne pensais jamais, est la seule chose dont tout le monde a besoin.
 
 ## Dix onglets, puis un tableau de bord
 

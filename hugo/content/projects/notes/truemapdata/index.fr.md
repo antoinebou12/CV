@@ -1,7 +1,7 @@
 ---
 title: "TrueMapData : lire, mesurer et exporter des cartes de hauteur"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-29
 description: "Une bibliothèque Python et sa ligne de commande pour lire des cartes de hauteur TrueMap et GelSight, mesurer l'usure et les exporter en 3D."
 translationKey: repository-note-truemapdata
 repository_note: "TrueMapData"
@@ -22,6 +22,49 @@ TrueMapData transforme ce fichier en tableau NumPy, la grille de nombres ordinai
 Ce sont des surfaces mesurées du dépôt. Tournez-en une, glissez une coupe en travers et lisez ses valeurs de rugosité ; le panneau écrit aussi le Python correspondant pour la bibliothèque.
 
 {{< demo "heightmap" >}}
+
+## Six vraies mesures, et ce que chacune raconte {#real-scans}
+
+Le dépôt contient des fichiers venus de vrais instruments. En voici six, dessinés pour cette page directement à partir des hauteurs, avec une lumière rasante. Aucune photo n'a servi.
+
+![Six reliefs gris : une pièce de 50 centimes d'euro sur fond bleu, un grand 5 rayé, un dix cents américain avec son flambeau, une pyramide carrée enfoncée dans le métal, un cratère rond au bord éclaboussé et une surface plate coupée par une ligne droite](images/real-scans.webp "En haut : une pièce de 50 centimes d'euro, le milieu d'une pièce de 5 pfennigs et un dix cents américain. En bas : un essai de dureté, une marque laser sur du silicium et une toute petite marche. Le bleu marque les points sans mesure.")
+
+| Mesure | Largeur | Ce que j'ai trouvé dans le fichier |
+| --- | ---: | --- |
+| Pièce de 50 centimes d'euro | 24,6 mm | La pièce fait 23,5 mm de diamètre |
+| Pièce de 5 pfennigs, milieu | 12 mm | Le 5 dépasse du fond d'environ 0,04 mm |
+| Dix cents américain | 19 mm | Presque toutes les hauteurs tiennent dans 0,27 mm |
+| Essai de dureté (Vickers) | 0,027 mm | Un creux de 1,9 µm, large de 12,4 µm d'un coin à l'autre |
+| Marque laser sur du silicium | 0,114 mm | Un cratère de 2,4 µm, avec un bord qui monte jusqu'à 3 µm |
+| Marche | 0,49 mm | Un côté est plus haut que l'autre de 0,28 µm |
+
+Un cheveu fait environ 70 µm d'épaisseur. Tout l'essai de dureté y tiendrait plus de deux fois côte à côte.
+
+### Comparer une mesure à un fait connu
+
+Une carte de hauteur a toujours l'air convaincante, alors j'aime la comparer à un fait venu d'ailleurs.
+
+- **Le creux.** Un essai Vickers enfonce une pyramide de diamant dans le métal. La norme fixe la forme du diamant : le creux doit être 7 fois plus large, d'un coin à l'autre, que profond. Le fichier donne 12,4 / 1,87 = 6,6. C'est proche, et un peu bas, parce que le bord du creux est soulevé et difficile à situer.
+- **La pièce.** Une pièce de 50 centimes d'euro mesure 24,25 mm. Le fichier donne 23,5 mm. Soit le bord arrondi n'a rien renvoyé à l'instrument, soit l'échelle est fausse de 3 %. Le fichier seul ne permet pas de trancher.
+- **La marche.** Soustrayez la moyenne du côté gauche de celle du côté droit et vous obtenez 0,25 µm. Mais tout l'échantillon penche un peu. Donnez d'abord la même pente aux deux côtés, et la réponse devient 0,28 µm. L'inclinaison cachait un dixième de la marche.
+
+### Le piège des points manquants {#missing}
+
+Les instruments ne voient pas tout. Dans le fichier de la pièce, 120 436 points sur 416 016 n'ont aucune mesure : c'est la partie bleue de l'image. Le fichier ne les laisse pas vides. Il écrit −10 000 000 000.
+
+Demandez la hauteur moyenne de la grille, et la réponse est moins 2,9 milliards de millimètres. La bibliothèque rend les valeurs telles qu'elles sont dans le fichier : il faut donc les retirer avant tout le reste.
+
+```python
+import numpy as np
+from tmd import TMD
+
+coin = TMD.load("examples/v2/Euro coin.tmd")
+z = coin.height_map.astype(float)
+z[z < -1e9] = np.nan
+print(np.isnan(z).mean(), np.nanmin(z), np.nanmax(z))   # 0.289 -0.097 0.156
+```
+
+Le dix cents a été mesuré posé sur une table, et son fichier n'a pas de trou. Même genre d'objet, deux habitudes : regardez la plus petite valeur d'un nouveau fichier avant de croire sa moyenne.
 
 ## Ce que contient un fichier .tmd
 

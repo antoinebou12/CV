@@ -26,8 +26,10 @@ const LANGS = [['en', '', ''], ['fr', '.fr', 'fr/']];
 for (const slug of slugs.filter(s => !isPrivate(s))) test(slug, () => {
   const sources = LANGS.map(([, suffix]) => read(`${notesFolder}/${slug}/index${suffix}.md`));
   const [name, nameFr] = sources.map(text => text.match(/^repository_note:\s*["']?([^"'\n]+?)["']?\s*$/m)?.[1]);
-  assert.ok(name && repositories.has(name), 'names a public repository of the inventory');
-  assert.equal(nameFr, name, 'both languages describe the same repository');
+  // A page about a whole organization gives its address instead of one repository name.
+  const [org, orgFr] = sources.map(text => text.match(/^code_url:\s*"(https:\/\/github\.com\/[\w-]+)"$/m)?.[1]);
+  assert.ok(org || (name && repositories.has(name)), 'names a public repository of the inventory, or an organization');
+  assert.ok(nameFr === name && orgFr === org, 'both languages describe the same code');
   const keys = sources.map(text => text.match(/^translationKey:\s*(.+)$/m)?.[1]);
   assert.ok(keys[0] && keys[0] === keys[1], 'both languages share a translationKey');
   assert.equal(sources[0].includes('{{< repository-note'), sources[1].includes('{{< repository-note'), 'both languages use the same layout');
@@ -54,7 +56,7 @@ for (const slug of slugs.filter(s => !isPrivate(s))) test(slug, () => {
     assert.ok((html.match(/<h2\b/g) || []).length >= 4 && has('read-more'), `${lang}: sections`);
     assert.match(html, /class=["']?(?:uml|seq)\b/, `${lang}: a diagram`);
     if (sources[0].includes('{{< repository-note')) assert.ok(has('architecture'), `${lang}: architecture`);
-    assert.ok(html.includes(repositories.get(name).url), `${lang}: link to the code`);
+    assert.ok(html.includes(org || repositories.get(name).url), `${lang}: link to the code`);
     assert.doesNotMatch(html, /%25!|%!\w?\(|ZgotmplZ/, `${lang}: template errors`);
     assert.match(built(`${folder}projects/notes/${slug}/index.md`), /^# /, `${lang}: Markdown version`);
     assert.ok(built(`${folder}index.json`).includes(`/projects/notes/${slug}/`), `${lang}: in the search index`);

@@ -1,0 +1,19 @@
+start
+if (Which format did you ask for?) then (PNG or JPEG)
+  :The picture;
+  stop
+elseif () then (SVG)
+  if (Is cairosvg installed?) then (no)
+    :A black picture
+    of one pixel;
+    stop
+  else (yes)
+    :The node stops
+    with an error;
+    stop
+  endif
+else (PDF, text or base64)
+  :A PNG copy, when the
+  diagram type has one;
+  stop
+endif

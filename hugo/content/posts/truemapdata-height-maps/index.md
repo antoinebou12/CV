@@ -2,7 +2,7 @@
 project_docs: truemapdata
 title: "TrueMapData, a Python reader for measured surfaces"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-29T12:00:00-05:00
 description: "How a small reader for .tmd scans became a Python package that inspects surfaces, compares wear and exports textures at true scale."
 translationKey: truemapdata-height-maps
 topic: graphics
@@ -44,6 +44,10 @@ The most useful habit I took from this project is to look at the raw heights fir
 One of the sample files makes the case better than I can. `Euro coin.tmd` holds 416,016 points. Ask NumPy for their average and it answers about minus 2.9 billion millimetres. The coin is fine. In 120,436 places, 29% of the grid, the file stores -10,000,000,000, far below anything the instrument could reach, which reads as its way of saying *I could not see anything here*.
 
 Set those points aside and the remaining heights run from -0.10 to 0.16 mm, as you would expect from a coin. The loader gives you the numbers as they are, so this check is yours to make.
+
+![Six grey reliefs: a 50 euro cent coin on a blue background, a large scratched 5, a US dime with its torch, a square pyramid pressed into metal, a round crater with a splashed rim, and a flat surface cut by one straight line](images/real-scans.webp "Six sample files from the repository, drawn from their heights alone. The blue around the first coin marks the points with no measurement.")
+
+The pictures also give you something to check. The square pit was pressed into metal by a diamond whose shape is fixed by a standard: it should be 7 times wider than it is deep. The file says 6.6, which is a good sign for the scan and for the reader. The [project page]({{< ref "/projects/notes/truemapdata" >}}#real-scans) goes through all six.
 
 ![Line chart of height along 10 millimetres: a shallow valley near 3 mm and a peak near 6 mm](images/height-profile.webp "One row of the example surface. The horizontal axis is in millimetres because the file knows its own scale.")
 

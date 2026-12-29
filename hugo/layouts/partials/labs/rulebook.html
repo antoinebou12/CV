@@ -1,0 +1,15 @@
+{{- $fr := eq .Lang "fr" -}}
+{{- $waits := slice "BollingerBands" "EBSW" "StandardDeviation" "EMA" "AroonOscillator" "MACD" "SimpleMeanReversion" "RSI" "ALMA" "LinearRegression" "SMA" "DEMA" -}}
+{{- $daily := slice "RVGI" "TRIX" "ADX" "MOM" "OBV" "PercentageReturn" "FWMA" "MAD" "CDLZ" "AD" "Aberration" -}}
+<div class="demo mini" data-lab="rulebook" hidden>
+  <p class="demo-ask">{{ if $fr }}Laquelle de ces 23 règles aurait battu la patience ?{{ else }}Which of these 23 rules would have beaten patience?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Règle{{ else }}Rule{{ end }}<select data-in="rule"><optgroup label="{{ if $fr }}Attend un signal{{ else }}Waits for a signal{{ end }}">{{ range $waits }}<option{{ if eq . "EMA" }} selected{{ end }}>{{ . }}</option>{{ end }}</optgroup><optgroup label="{{ if $fr }}Décide chaque jour{{ else }}Decides every day{{ end }}">{{ range $daily }}<option>{{ . }}</option>{{ end }}</optgroup></select></label>
+    <label>{{ if $fr }}Titre à suivre{{ else }}Stock to follow{{ end }}<select data-in="stock"></select></label>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="b">{{ if $fr }}Titres, selon le résultat de la règle{{ else }}Stocks, by the rule’s result{{ end }}</li><li class="held">{{ if $fr }}Les mêmes, achetés et gardés{{ else }}The same stocks, bought and held{{ end }}</li><li class="a">{{ if $fr }}Le titre suivi{{ else }}The stock you follow{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <p data-one></p>
+  <p class="demo-note">{{ if $fr }}Vrais fichiers de résultats du dépôt, d’avril 2018 à avril 2023, pour les 502 titres présents dans les 23 fichiers. La hauteur des barres suit la racine carrée du nombre de titres, pour que les petits groupes se voient. Tout ce qui dépasse +300 % est dans la dernière barre. Ce n’est pas un conseil de placement.{{ else }}The repository’s real result files, April 2018 to April 2023, for the 502 stocks present in all 23 files. Bar height follows the square root of the number of stocks, so small groups can be seen. Everything above +300% is in the last bar. This is not investment advice.{{ end }}</p>
+</div>

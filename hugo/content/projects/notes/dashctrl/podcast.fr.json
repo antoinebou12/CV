@@ -1,0 +1,60 @@
+{
+  "title": "Deux crochets verts",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Deux crochets verts sur un déploiement. Dossier trouvé, fichiers valides. Et rien n'avait été vérifié."
+    },
+    {
+      "speaker": "B",
+      "text": "Comment on obtient un crochet vert pour rien ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Chaque étape d'un workflow GitHub ouvre une nouvelle fenêtre. La première est entrée dans le bon dossier, puis sa fenêtre s'est fermée. Les suivantes ont travaillé à la racine du dépôt, là où il n'y avait aucun fichier à critiquer."
+    },
+    {
+      "speaker": "B",
+      "text": "Un peu comme faire le ménage chez le voisin."
+    },
+    {
+      "speaker": "A",
+      "text": "Et très bien, en plus. C'est une des leçons de DashCTRL, l'organisation GitHub où Antoine gardait ses premiers serveurs maison, en 2023."
+    },
+    {
+      "speaker": "B",
+      "text": "Ses serveurs ? Il a combien d'ordinateurs ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Pour ça, un seul suffit. Un hyperviseur permet à un ordinateur d'en faire tourner plusieurs autres. Il en a essayé deux, Proxmox et XCP-ng, et il a écrit ses machines dans des fichiers au lieu de les créer à coups de clics."
+    },
+    {
+      "speaker": "B",
+      "text": "Et qu'est-ce qu'on y gagne ?"
+    },
+    {
+      "speaker": "A",
+      "text": "On peut se relire. Terraform compare le fichier à ce qui existe et comble seulement la différence. Lancez-le deux fois, vous avez toujours une machine. Son script pour XCP-ng, lui, en créerait une deuxième sans hésiter."
+    },
+    {
+      "speaker": "B",
+      "text": "Et les visites, dans tout ça ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Il y a un brouillon pour elles : une extension qui devait trouver le pays de chaque visite. Elle n'a jamais été terminée. La page le dit, et montre ce qu'il corrigerait."
+    },
+    {
+      "speaker": "B",
+      "text": "J'aime bien quand on montre aussi ce qui est cassé."
+    },
+    {
+      "speaker": "A",
+      "text": "Vous pouvez même réparer un petit déploiement, une case à la fois. Chaque réparation découvre le problème suivant. Et dans la vraie vie, c'est exactement comme ça."
+    }
+  ],
+  "audio_hash": "88cc8989a1b8bc8a",
+  "duration_seconds": 104,
+  "source_hash": "4d58b64efd8203b6"
+}

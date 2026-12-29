@@ -1,7 +1,7 @@
 ---
 title: "MistubaVideo: turn simulation results into rendered video"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-25
+lastmod: 2026-12-29
 description: "A Python tool that renders recorded shapes, motion and surface values with Mitsuba 3, frame by frame, and encodes them as a video."
 translationKey: repository-note-mistubavideo
 repository_note: "MistubaVideo"
@@ -17,7 +17,47 @@ MistubaVideo turns a recorded simulation into images and video with [Mitsuba 3](
 
 The repository also keeps an older batch program, `main.py`, for folders of OBJ files. New work goes through the `mitsuba-video` command. (Yes, two letters of Mitsuba traded places in the name.)
 
-![Four rendered frames of a blue cube tumbling onto a grey floor](images/cube-throw.webp "Four frames of the test scene, from the README.")
+## An example, from start to finish {#example}
+
+<video controls muted loop playsinline preload="metadata" width="960" height="540" poster="images/dominoes-fixed.webp" style="width:100%;height:auto" aria-label="Four-second video: a metal ball rolls into a curved row of 24 dominoes, blue to orange, and they fall one after the other">
+  <source src="videos/dominoes-fixed.mp4" type="video/mp4">
+</video>
+
+I made this video for this page. A small physics program, [MuJoCo](https://mujoco.org/), worked out how a ball and 24 dominoes move. That took 0.8 seconds. MistubaVideo then drew the 120 images in 3 minutes 23 seconds on an NVIDIA RTX 2080 Ti, with other programs running.
+
+Now the part I like. The camera should turn around the row instead? The physics does not run again. One option changes, and the same recording becomes another film:
+
+<video controls muted loop playsinline preload="metadata" width="960" height="540" poster="images/dominoes-orbit.webp" style="width:100%;height:auto" aria-label="The same fall of dominoes, filmed by a camera that turns around them">
+  <source src="videos/dominoes-orbit.mp4" type="video/mp4">
+</video>
+
+```bash
+mitsuba-video render dominoes --res 960x540 --spp 128 --look plain --zoom 1.9
+mitsuba-video render dominoes --res 960x540 --spp 128 --look plain --zoom 1.7 --camera orbit --orbit-degrees 150
+```
+
+## How one image is made {#one-image}
+
+{{< diagram "one-frame" "Image 50 of the dominoes. Only the first box comes from the physics." >}}
+
+1. **Place the objects.** For each of the 25 objects the recording gives three numbers for where it is and four for how it is turned. That is 175 numbers per image, and 171 KB for the whole film.
+2. **Add what a film set needs.** The tool brings a lamp, a floor and a camera. None of them exists in the recording.
+3. **Follow the light.** From each pixel, a path leaves the camera, hits something, bounces and goes on, eight bounces at most. If it finds light on the way, it brings some back, coloured by what it touched. This is why the metal ball shows the floor around it: nobody painted a reflection.
+4. **Average.** One path is a lucky or unlucky guess. The pixel gets the average of 128 of them.
+5. **Make the film.** FFmpeg joins the images at 30 a second.
+
+Step 4 decides both the quality and the wait. Here is the same corner of the same image:
+
+![The same dominoes drawn four times: very grainy with 1 path per pixel, grainy with 4, softer with 16, nearly smooth with 64](images/light-paths.webp "1 and 4 light paths per pixel above, 16 and 64 below.")
+
+| Light paths per pixel | Average distance from the image with 256 |
+| ---: | ---: |
+| 1 | 22.4 |
+| 4 | 10.6 |
+| 16 | 5.4 |
+| 64 | 2.9 |
+
+The distance is in steps of brightness, out of 255. Four times more paths, and four times more work, only halve the grain. That rule is the reason for a rough setting while you search and a clean one at the end.
 
 ## What it can read and show
 
@@ -38,6 +78,8 @@ The test scene shows how little a recording has to say. A program writes the cub
 | 0 s | -1.2 m | 0.55 m | 0° |
 | 0.3 s | 0 m | 0.99 m | 69° |
 | 0.6 s | 1.2 m | 0.55 m | 138° |
+
+![Four rendered frames of a blue cube tumbling onto a grey floor](images/cube-throw.webp "Four frames of the test scene, from the README.")
 
 That is a ball thrown to a friend: steady sideways, up and down in height. The command further down writes 24 such rows. No light, camera or image quality appears in them, and that is the point. Those choices belong to the render, so you can change them as often as you like.
 
@@ -142,7 +184,7 @@ def _update_tiles(self, value: np.ndarray, changed: np.ndarray) -> None:
 
 ## Install and try it
 
-The package asks for Python 3.10 or newer; the old `main.py` asks for 3.11. FFmpeg is needed to make videos. These commands come from the README; I did not run them for this page.
+The package asks for Python 3.10 or newer; the old `main.py` asks for 3.11. FFmpeg is needed to make videos. I ran the last three for this page, on Windows with Python 3.13 and Mitsuba 3.6.4; the first four come from the README.
 
 ```bash
 git clone https://github.com/ETSim/MistubaVideo.git
@@ -164,6 +206,49 @@ The fixture is a generated cube toss, so you can test the whole chain without an
 
 More samples mean less grain and longer renders.
 
+## Film something of your own {#your-own}
+
+You do not need a simulator. Any program that can write positions can make a film. This one makes an orange cube bounce for two seconds, and it only needs NumPy:
+
+```python
+import json
+from pathlib import Path
+import numpy as np
+
+out = Path("bounce")
+(out / "meshes").mkdir(parents=True, exist_ok=True)
+
+# A cube with 40 cm sides. Each face has its own four corners, so the edges stay sharp.
+corners = [(x, y, z) for x in (-.2, .2) for y in (-.2, .2) for z in (-.2, .2)]
+faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+lines = ["v {} {} {}".format(*corners[i]) for face in faces for i in face]
+lines += [f"f {n} {n + 1} {n + 2}\nf {n} {n + 2} {n + 3}" for n in range(1, 24, 4)]
+(out / "meshes/cube.obj").write_text("\n".join(lines))
+
+t = np.arange(60) / 30                                    # two seconds, 30 frames each
+position = np.zeros((60, 1, 3))
+position[:, 0, 0] = t - 1                                 # sideways
+position[:, 0, 1] = .3 + abs(np.cos(np.pi * t))           # up and down
+orientation = np.zeros((60, 1, 4))
+orientation[:, 0] = np.c_[np.cos(t), 0 * t, 0 * t, -np.sin(t)]   # turned around z
+
+np.savez(out / "poses.npz", index=np.arange(60), time=t, position=position, orientation=orientation)
+(out / "manifest.json").write_text(json.dumps({
+    "format": "mitsuba-video.manifest", "version": 1, "name": "Bounce", "up_axis": "y",
+    "units": {"length": "m", "time": "s"}, "fields": {}, "frames_file": "poses.npz",
+    "bodies": [{"id": 0, "name": "cube", "mesh": "meshes/cube.obj", "scale": 1.0, "fixed": False,
+                "material": {"base": {"albedo": [.8, .3, .05], "roughness": .3}}}]}))
+```
+
+```bash
+python bounce.py
+mitsuba-video render bounce -q preview --look plain
+```
+
+I ran it as it is written here. The file `poses.npz` holds three tables: the time of each image, a position (three numbers) and a rotation (four numbers, a quaternion) for each object. Change the two formulas in the middle, and you have your own film.
+
+Each face of the cube has its own corners for a reason. When faces share them, the renderer smooths the light across the edges, and my first cube looked like a cushion.
+
 ## Where it runs and what it needs
 
 It runs on your own computer or a render machine; there is no server or account. It reads the input folder and writes frames, settings and video to an output folder. Mitsuba picks an NVIDIA GPU (CUDA), Apple Metal or the processor. Blender is optional, as a second renderer.
@@ -175,6 +260,6 @@ Treat source plugins as code you install and run: use only ones you trust.
 - USD input covers meshes and rigid motion; it brings no surface fields.
 - A field measures what it covers on the surface, not what the camera sees.
 - Changing the colour range of a heatmap changes how the same data looks, so keep the render settings with the video.
-- Speed depends on the scene, the samples and the hardware. This page gives no timings.
+- Speed depends on the scene, the samples and the hardware. With 128 paths, an image of the dominoes took 1.5 seconds here. Starting the tool took about 30 seconds more, once per film.
 
 A [companion article]({{< ref "/posts/mistubavideo-rendered-video/index.md" >}}) introduces the project, and [TrueMapData]({{< ref "/projects/notes/truemapdata/index.md" >}}) reads measured surfaces.

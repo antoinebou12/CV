@@ -41,7 +41,7 @@ BANNED = re.compile(r"https?://|\b\d{3}[ .-]\d{3}[ .-]\d{4}\b|\b(?:\d{1,3}\.){3}
 
 def groups() -> dict[str, str]:
     cat = yaml.safe_load((ROOT / "hugo/data/project_catalog.yaml").read_text("utf-8"))
-    return {slug: g["id"] for g in cat["groups"] for slug in g["repos"]} | {p["page"]: "private" for p in cat["private"]}
+    return {slug: g["id"] for g in cat["groups"] for slug in g["repos"]} | {p["page"]: "home" for p in cat["organizations"]} | {p["page"]: "private" for p in cat["private"]}
 
 
 def repo_name(slug: str, lang: str = "en") -> str:

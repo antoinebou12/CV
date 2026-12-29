@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/batchbacktesting/index.md
 - Published: 2026-10-24
-- Updated: 2026-12-24
+- Updated: 2026-12-29
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/AlgoETS/BatchBacktesting
@@ -130,8 +130,56 @@ The file holds 23 strategies built on the same pattern, with indicators from [pa
 Reading the code teaches more than the result files here.
 
 - `RSI` builds three RSIs over 14, 30 and 70 days. It compares those curves, not the RSI against the 30 and 70 levels.
-- `StandardDeviation` and `EBSW` compare the price with a number on a completely different scale, so a cross is unlikely to happen.
+- `StandardDeviation` and `EBSW` compare the price with a number on a completely different scale, so a cross almost never happens. The [results](#idle) confirm it.
 - `BollingerBands` uses only the lower band.
+
+## Twenty-three rules, 502 stocks, real results {#all-rules}
+
+The repository keeps the results of every run, so nothing here is invented. Choose a rule and see where 502 American companies ended after five years. Then pick a stock and follow it from rule to rule.
+
+The rules fall into two families, and the gap between them is brutal.
+
+| Family | Rules | Trades on the middle stock | Its result |
+| --- | ---: | ---: | --- |
+| Waits for a signal | 12 | 0 to 331 | between −62% and +7% |
+| Decides every day | 11 | 1,219 to 1,256 | between −97% and −90% |
+| Buys once and waits | | 1 | +40% |
+
+### Killed by a fee of 0.2% {#fees}
+
+Eleven different ideas, on volume, momentum or the shape of candles, all lose nine tenths of the money. They cannot all be equally wrong. What they share is the last four lines. Here is ADX; the ten others compare today with yesterday instead of with 25:
+
+[src/strategies.py](https://github.com/AlgoETS/BatchBacktesting/blob/6aae4af0733c248ae4c4dec1b25affa942f8037d/src/strategies.py#L190-L200)
+
+```python
+class ADX(Strategy):
+    def init(self):
+        close = self.data.Close
+        self.adx = self.I(taPanda.adx, self.data.High.s, self.data.Low.s, close.s)
+
+    def next(self):
+        price = self.data.Close
+        if self.adx[-1] > 25:
+            self.buy()
+        elif self.adx[-1] < 25:
+            self.sell()
+```
+
+- Lines 1-4: ADX is a real indicator: it says how strong a trend is, from 0 to 100.
+- Lines 8-9: Above 25, buy. This is checked each day, even when the rule already owns the stock.
+- Lines 10-11: Below 25, sell short. There is no "do nothing", except on exactly 25.
+
+The run allows one position at a time, so each new order closes the one of the day before. The rule sells its shares and buys them again, every day, and pays 0.2% each time. Paid once, that is nothing. Paid 1,230 times, it leaves 0.998 multiplied by itself 1,230 times: 8.5% of the money. The fee alone takes 91.5%, and the results show −93%.
+
+So these eleven files say almost nothing about ADX or momentum. They measure the fee. Checking for an open position first would be a one-line change, and a different experiment.
+
+### Two rules that never play {#idle}
+
+`EBSW` sits at the top of the ranking with a median of 0%. It opened no position on 501 stocks out of 502. `StandardDeviation` did the same on 488. Both compare a price in dollars with a number on another scale, so the two lines never cross. Sort by median result and the winners are rules that stayed home.
+
+### Even picking the winner afterwards {#hindsight}
+
+Suppose you could look at the future and choose, for each stock, the best of the 23 rules. The middle stock would gain 51%, against 40% for doing nothing. And on 218 stocks out of 502, not one of the 23 rules beats holding. With perfect hindsight and no work to choose, the prize is 11 points.
 
 ## Comparing the results
 

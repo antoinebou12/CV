@@ -1,0 +1,19 @@
+start
+if (Quel format avez-vous demandé ?) then (PNG ou JPEG)
+  :L'image;
+  stop
+elseif () then (SVG)
+  if (cairosvg est-il installé ?) then (non)
+    :Une image noire
+    d'un seul pixel;
+    stop
+  else (oui)
+    :Le nœud s'arrête
+    sur une erreur;
+    stop
+  endif
+else (PDF, texte ou base64)
+  :Une copie PNG, quand ce type
+  de diagramme en a une;
+  stop
+endif

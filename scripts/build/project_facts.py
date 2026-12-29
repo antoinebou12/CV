@@ -14,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "hugo/data"
 ME = "antoinebou12"
 NEW = ("ReviewHelper", "Spec-Driven-Helper")  # newer than the inventory files
+BRANCH = {"ChitUI": "changes"}  # forks whose page describes a branch other than the default one
+KINDS = {".js": "JavaScript", ".html": "HTML", ".py": "Python", ".css": "CSS"}
+OUTSIDE = re.compile(r"(^|/)(vendor|node_modules|lib)/|\.min\.")  # libraries copied into the repository
 HELPERS = {"claude", "actions-user", "fossabot"}  # automation listed as people
 
 
@@ -32,6 +35,24 @@ def total(path: str) -> int:
     return int(last[1]) if last else len(json.loads(out[out.index("\n[") :] if "\n[" in out else "[]"))
 
 
+def branch_facts(full_name: str, branch: str) -> dict:
+    """GitHub describes the default branch only. These figures are read from another one."""
+    last = json.loads(gh(f"repos/{full_name}/commits/{branch}"))
+    tree = json.loads(gh(f"repos/{full_name}/git/trees/{branch}?recursive=1"))["tree"]
+    sizes: dict[str, int] = {}
+    for file in tree:
+        kind = KINDS.get(Path(file["path"]).suffix)
+        if kind and not OUTSIDE.search(file["path"]):
+            sizes[kind] = sizes.get(kind, 0) + file["size"]
+    whole = sum(sizes.values()) or 1
+    return {
+        "pushed": last["commit"]["committer"]["date"][:10],
+        "commits": total(f"repos/{full_name}/commits?sha={branch}"),
+        "my_commits": total(f"repos/{full_name}/commits?sha={branch}&author={ME}"),
+        "languages": [[k, round(100 * v / whole)] for k, v in sorted(sizes.items(), key=lambda kv: -kv[1])],
+    }
+
+
 def facts(full_name: str) -> dict:
     repo = json.loads(gh(f"repos/{full_name}"))
     if repo["private"]:
@@ -39,7 +60,7 @@ def facts(full_name: str) -> dict:
     sizes = json.loads(gh(f"repos/{full_name}/languages"))
     people = [p for p in json.loads(gh(f"repos/{full_name}/contributors?per_page=100")) if p["type"] == "User" and p["login"] not in HELPERS]
     whole = sum(sizes.values()) or 1
-    return {
+    found = {
         "url": repo["html_url"],
         "created": repo["created_at"][:10],
         "pushed": min(repo["pushed_at"][:10], date.today().isoformat()),  # GitHub answers in UTC
@@ -55,6 +76,10 @@ def facts(full_name: str) -> dict:
         "releases": total(f"repos/{full_name}/releases"),
         "languages": [[name, round(100 * size / whole)] for name, size in list(sizes.items())[:6] if size / whole >= 0.01],
     }
+    if branch := BRANCH.get(full_name.split("/")[-1]):
+        found |= branch_facts(full_name, branch)
+        found["people"] = len({*found["others"], ME}) if found["my_commits"] else found["people"]
+    return found
 
 
 def main() -> None:

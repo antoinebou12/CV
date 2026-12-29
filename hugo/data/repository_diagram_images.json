@@ -1152,66 +1152,6 @@
         "height": 176
       }
     },
-    "LLM2SVG": {
-      "types": {
-        "path": "repository-docs/llm2svg/code-types.png",
-        "sha256": "de9594083475b8fff23a115b58570622595a8bcdf59e9da5aa7ff67c34fecb2d",
-        "bytes": 50350,
-        "width": 1175,
-        "height": 428
-      },
-      "files": {
-        "path": "repository-docs/llm2svg/file-topology.png",
-        "sha256": "d4c70c99a386175e10c034397a0239dbcf5a9469e0b58ff012d1c0b60245fcc5",
-        "bytes": 23668,
-        "width": 1676,
-        "height": 212
-      },
-      "overview_en": {
-        "path": "repository-docs/llm2svg/overview-en.png",
-        "sha256": "cf05091087bd91a009e6b9c259abe0c3f8b80aa142dbba577d7fe0b78761536c",
-        "bytes": 18415,
-        "width": 360,
-        "height": 376
-      },
-      "overview_fr": {
-        "path": "repository-docs/llm2svg/overview-fr.png",
-        "sha256": "872e0bb78bee79e38899e053a0783916f91c8ba993c935d2765a9c8289cf0a18",
-        "bytes": 21612,
-        "width": 360,
-        "height": 424
-      }
-    },
-    "Maestro": {
-      "overview_fr": {
-        "path": "repository-docs/maestro/overview-fr.png",
-        "sha256": "7899947f9a91725f3534703489274caf54b221672b96cc3785fa2d1771f47306",
-        "bytes": 18288,
-        "width": 168,
-        "height": 512
-      },
-      "overview_en": {
-        "path": "repository-docs/maestro/overview-en.png",
-        "sha256": "cdf5455257a6c76833f92abe8f1e8bdc48867eb94f6ab24a4c185d4cf755f3c6",
-        "bytes": 18494,
-        "width": 168,
-        "height": 536
-      },
-      "types": {
-        "path": "repository-docs/maestro/code-types.png",
-        "sha256": "60e3121ba1d732e29100a1ab280c0f43ff1140f078a12de6ebcd44641b6da172",
-        "bytes": 117117,
-        "width": 3308,
-        "height": 452
-      },
-      "files": {
-        "path": "repository-docs/maestro/file-topology.png",
-        "sha256": "f8d22c42db61ce64f5dd70df9c86215974b73b3af63c8cbbc6eebca73b8aef23",
-        "bytes": 30035,
-        "width": 1904,
-        "height": 72
-      }
-    },
     "MediaBoxDockerCompose": {
       "overview_fr": {
         "path": "repository-docs/mediaboxdockercompose/overview-fr.png",

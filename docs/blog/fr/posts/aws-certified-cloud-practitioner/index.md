@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/aws-certified-cloud-practitioner/index.md
 - Publié: 2024-05-14
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-29
 - Tags: AWS, Certification, Cloud, Learning, Claude
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -50,6 +50,27 @@ L’Escape Room propose des questions de type examen contre la montre. Je l’ai
 Si vous faites les labs dans votre propre compte, configurez d’abord une alerte de budget. Apprenez ensuite ce qu’elle fait, parce que le mot « alerte » est à prendre au pied de la lettre. Voici un lab de deux heures sur un serveur loué, avec des prix inventés. Laissez le serveur allumé, arrêtez-le ou supprimez-le, et choisissez le jour où vous rouvrez votre compte.
 
 La surprise est dans le choix du milieu. Un serveur arrêté n’est plus facturé, mais [son disque l’est toujours](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html). Quant à l’alerte, AWS met ses budgets à jour [jusqu’à trois fois par jour](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html) : le courriel peut arriver des heures après le dépassement. Il vous dit d’agir. À moins d’avoir configuré une action à côté, rien ne s’éteint à votre place.
+
+## Le placard de la maison, redessiné dans le nuage {#map}
+
+Les noms sont restés quand je les ai comparés avec [le serveur dans mon placard](https://antoineboucher.info/CV/blog/fr/posts/home-networking-evolution/#map). Presque chaque pièce a une cousine :
+
+| Dans mon placard | Chez AWS | Ce que ça fait |
+| --- | --- | --- |
+| Le placard lui-même | Une zone de disponibilité | Un endroit, avec son courant et son réseau |
+| Le lien du routeur vers Internet | Internet gateway | La porte entre le réseau privé et le monde |
+| Le réseau de la maison | Un VPC, découpé en sous-réseaux | Un ensemble d’adresses privées |
+| Les règles du pare-feu | Security groups | Qui peut parler à quoi |
+| Caddy, à l’avant | Elastic Load Balancing | Reçoit les visites et les distribue |
+| Une machine virtuelle sur Proxmox | EC2 | Un ordinateur qui n’existe qu’en logiciel |
+| Un conteneur | ECS ou Fargate | Un programme avec ce qu’il lui faut |
+| Le dossier partagé sur le disque | S3 pour les fichiers, EBS pour le disque d’une machine | Garde les données quand on remplace le programme |
+| Le VPN | Client VPN | Me laisse entrer de l’extérieur |
+| Mon nom collé sur le serveur | IAM | Qui a le droit de faire quoi |
+
+La différence, c’est le placard. À la maison, il y en a un. Chez AWS, une **région** a plusieurs zones, assez éloignées pour tomber en panne séparément, et vous choisissez combien vous en payez. Brisez quelque chose ci-dessous, d’abord avec deux zones, puis avec une seule.
+
+Avec une seule zone, AWS est un placard très bien rangé : confortable, et tout aussi facile à perdre d’un coup. La deuxième zone est ce que le placard ne pouvait pas offrir. Elle n’est pas automatique, et elle n’est pas gratuite, puisque la copie de la base de données coûte à peu près autant que la base. Deux détails de la documentation expliquent ce que vous voyez : passer à la copie [prend en général de 60 à 120 secondes](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html), et S3 [garde déjà les fichiers dans au moins trois zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html), sauf si vous choisissez une classe à zone unique.
 
 ## Trente minutes de plus dans une seconde langue
 

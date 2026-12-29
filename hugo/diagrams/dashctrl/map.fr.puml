@@ -1,0 +1,20 @@
+left to right direction
+actor "Visite" as v
+rectangle "GitHub" as gh {
+  component "Fichiers qui\ndécrivent les machines" as files
+}
+rectangle "Terraform" as tf
+rectangle "Un ordinateur à la maison" {
+  rectangle "Proxmox ou XCP-ng" {
+    rectangle "Machine virtuelle\nUbuntu" as vm1 {
+      component "Caddy\nserveur web" as caddy
+      component "Docker\napplications" as docker
+    }
+    rectangle "Machine virtuelle\npour les essais" as vm2
+  }
+}
+files --> tf : lit
+tf --> vm1 : crée
+tf --> vm2 : crée
+v --> caddy : la seule porte
+caddy --> docker

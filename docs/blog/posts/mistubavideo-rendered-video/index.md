@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/mistubavideo-rendered-video/index.md
 - Published: 2026-10-24
-- Updated: 2026-12-24
+- Updated: 2026-12-29
 - Tags: Mitsuba, Video, Python, Computer Graphics
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -55,6 +55,22 @@ The first line generates a small example, a cube thrown through the air, so the 
 ![Four rendered frames of a blue cube tumbling through the air onto a grey floor](https://antoineboucher.info/CV/blog/posts/mistubavideo-rendered-video/images/cube-throw.webp "Four frames of that example, from the repository's README. The recording behind them is only a list of positions and rotations.")
 
 ![A white box and a smaller grey box in a dim room with a green wall and a red wall](https://antoineboucher.info/CV/blog/posts/mistubavideo-rendered-video/images/spotlight.png "A lighting test. Lights and cameras belong to the renderer, so they can change without touching the recording.")
+
+## The same fall, filmed twice {#two-films}
+
+Here is the whole idea in eight seconds. I simulated a ball and 24 dominoes once, which took 0.8 seconds. Then I filmed the recording with a camera that stays still:
+
+<video controls muted loop playsinline preload="metadata" width="960" height="540" poster="../../projects/notes/mistubavideo/images/dominoes-fixed.webp" style="width:100%;height:auto" aria-label="A metal ball rolls into a curved row of 24 dominoes, blue to orange, and they fall one after the other">
+  <source src="../../projects/notes/mistubavideo/videos/dominoes-fixed.mp4" type="video/mp4">
+</video>
+
+And I filmed it again with a camera that turns around the row:
+
+<video controls muted loop playsinline preload="metadata" width="960" height="540" poster="../../projects/notes/mistubavideo/images/dominoes-orbit.webp" style="width:100%;height:auto" aria-label="The same fall of dominoes, filmed by a camera that turns around them">
+  <source src="../../projects/notes/mistubavideo/videos/dominoes-orbit.mp4" type="video/mp4">
+</video>
+
+Every domino falls at the same instant in both, because nothing was simulated the second time. Each film took about three minutes to render, with 128 paths per pixel. The [project page](https://antoineboucher.info/CV/blog/projects/notes/mistubavideo/#one-image) follows one of these images step by step, and has a short script to film something of your own.
 
 ## The path tracer was innocent
 

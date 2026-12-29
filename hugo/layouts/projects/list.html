@@ -127,6 +127,13 @@
     </ul>
   </section>
 
+  {{ with $cat.organizations }}
+  <section class="catalog-group" aria-labelledby="organizations">
+    <h2 id="organizations">{{ if $fr }}Dans une autre organisation GitHub{{ else }}In another GitHub organization{{ end }}</h2>
+    <ul class="catalog-plain">{{ range . }}{{ $p := site.GetPage (printf "/projects/notes/%s" .page) }}<li><a href="{{ $p.RelPermalink }}">{{ index .name $i }}</a><p>{{ index .text $i }}</p></li>{{ end }}</ul>
+  </section>
+  {{ end }}
+
   {{ with $cat.private }}
   <section class="catalog-group" aria-labelledby="private">
     <h2 id="private">{{ if $fr }}Projets privés{{ else }}Private projects{{ end }}</h2>

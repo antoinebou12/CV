@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 7c7c6478e91f555e
+
+00:00:00.500 --> 00:00:02.367
+Des serveurs maison écrits dans des fichiers
+
+00:00:03.637 --> 00:00:08.933
+Un ordinateur à la maison peut en faire tourner plusieurs autres, chacun créé à coups de clics dans une page.
+
+00:00:09.253 --> 00:00:14.472
+DashCTRL, c'est là que j'ai appris à écrire ces machines, pour pouvoir refaire deux fois la même.
+
+00:00:15.742 --> 00:00:19.010
+Terraform lit ce qui doit exister et le compare à ce qui existe.
+
+00:00:19.330 --> 00:00:23.541
+L'hyperviseur, Proxmox ou XCP-ng, crée seulement ce qui manque.
+
+00:00:24.811 --> 00:00:28.406
+Préparez une machine complète, puis copiez-la quand il vous en faut une autre.
+
+00:00:28.726 --> 00:00:32.881
+Ou remettez ses instructions à une machine vide, qui les lit au premier démarrage.
+
+00:00:33.201 --> 00:00:37.229
+Dans la page, réparez un déploiement une case à la fois et voyez ce qu'il cachait.
+
+00:00:38.499 --> 00:00:42.829
+Certaines parties n'ont jamais fonctionné. Ce sont celles qui m'ont le plus appris.

@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/comfyui-uml/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-25
+- Updated: 2026-12-29
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/ComfyUI-UML
@@ -36,7 +36,7 @@ These five nodes add one. You type `graph LR; A --> B`, or ask a language model 
 
 UML Render knows 28 Kroki diagram types, and for each one which formats work: PNG, SVG, JPEG, PDF, text or base64. A `diagram_options` field passes settings such as a theme or a scale to the drawing engine.
 
-One thing to expect: ComfyUI shows images made of pixels. A PDF or text output still gives you the file, but the image socket gets a PNG copy when the type has one. An SVG is turned into an image only if the `cairosvg` package is installed, otherwise the socket gets a tiny black placeholder.
+ComfyUI shows images made of pixels, so the format you choose changes what the next node receives. [Use PNG](#formats) unless you only want the file.
 
 ## A diagram from a sentence
 
@@ -61,6 +61,46 @@ UML Render --> You: Image, saved file and link
 The nodes live in `nodes/`, and `kroki_client.py` does the drawing. A second part runs in the browser: a viewer page with zoom, a save button and a copy-link button. ComfyUI also gets three small routes: save a diagram, list Ollama models, and fetch a picture from kroki.io only, so the browser is not blocked by cross-origin rules.
 
 *Diagram: The local backend is a preference: anything it cannot draw still goes to Kroki.*
+
+## Which format to choose {#formats}
+
+I ran the UML Render node with every format, outside ComfyUI but with the real PyTorch library it uses. The file on disk is right every time. The picture passed to the next node is not:
+
+*Diagram: What leaves the image socket, for each format.*
+
+The SVG case has a surprise. Without the `cairosvg` package, which converts SVG to pixels, you get a black dot. Installing the package should fix that, and instead the node stops. The fault fits in one word:
+
+[nodes/uml_diagram.py](https://github.com/antoinebou12/ComfyUI-UML/blob/1f1411580e0db67efd7a4ad669e42ba8677f546a/nodes/uml_diagram.py#L237-L238)
+
+```python
+if output_format == "svg" and data.lstrip().startswith((b"<?xml", b"<svg")):
+    return _svg_bytes_to_tensor(data) or _placeholder_tensor()
+```
+
+- Lines 1: The answer from Kroki really is an SVG.
+- Lines 2: "The picture, or else the placeholder." To evaluate `or`, Python asks whether the picture is true or false. A picture is thousands of numbers, and PyTorch refuses to answer: "Boolean value of Tensor with more than one value is ambiguous".
+
+With no `cairosvg`, the function returns nothing, `or` works, and nobody sees the problem. It only appears once the conversion succeeds. Asking the exact question repairs it:
+
+```python
+picture = _svg_bytes_to_tensor(data)
+return picture if picture is not None else _placeholder_tensor()
+```
+
+The repository still has the first version at the time of writing. PNG is not affected.
+
+## Which examples work as they come {#examples}
+
+UML Render contains an example for every diagram type. I sent each one to kroki.io in each format the node offers, 71 combinations in all, in December 2026. 60 came back as a diagram. The other 11 come from four types:
+
+| Type | What fails | Why |
+| --- | --- | --- |
+| Structurizr | All 5 formats | Kroki cannot read the example |
+| TikZ | All 4 formats | The example lacks the `\begin{document}` that LaTeX needs |
+| D2 | PNG | Kroki draws D2 as SVG only, but the node offers PNG |
+| DBML | SVG | The example points to a column that does not exist |
+
+The other 24 types worked in every format. For these four, start from your own text rather than the example, and choose SVG for D2.
 
 ## Cleaning up what a model says
 
@@ -125,7 +165,7 @@ comfy node install comfyui-uml
 
 Or copy the repository into `ComfyUI/custom_nodes/` and run `pip install -r requirements.txt`. These commands come from the README; I did not run them for this page. Restart ComfyUI, add **UML Render** from the UML category, and press run. Five example workflows are in `workflows/`.
 
-To draw Mermaid without the internet, install Node.js, run `npm ci` in `web/js`, and set the backend to `local`. Graphviz works locally when the `graphviz` Python package is installed.
+To draw Mermaid without the internet, install Node.js, run `npm ci` in `web/js`, and set the backend to `local`. Graphviz works locally when the `graphviz` Python package is installed. If the local tool is missing, the node says nothing and sends your text to Kroki. For a private diagram, set `kroki_url` to your own server as well.
 
 ## What it needs, and what to watch
 

@@ -1146,7 +1146,7 @@ So when a cut looks wrong, these are the settings to touch:
 
 ## What works, and what does not
 
-| Item | State, from reading the code |
+| Item | State, from reading and running the code |
 | --- | --- |
 | Reading a WAV file and cutting at silences | Implemented with `pydub` |
 | Saving the pieces to `audio-chunks/` | Implemented; the files are left there afterwards |
@@ -1155,7 +1155,55 @@ So when a cut looks wrong, these are the settings to touch:
 | `--path` in the README | The file is a plain argument: `python main.py file.wav` |
 | `ai.py` | A separate Whisper demo on a sample sound, not connected to the command |
 
-There is a more serious gap. In the current source of the SpeechRecognition library, `recognize_amazon` starts a job and raises `TranscriptionNotReady` to say &#34;ask again later&#34;. The program only catches `UnknownValueError`, so I expect it to stop on the first piece. I did not run it, and the library version is not pinned.
+There is a more serious gap. In the SpeechRecognition library, `recognize_amazon` starts a job and raises `TranscriptionNotReady` to say &#34;ask again later&#34;. The program only catches `UnknownValueError`, so it stops on the first piece. The next section shows it happening.
+
+## What happened when I ran it {#run}
+
+I gave it a real recording: a podcast episode from this site, 111 seconds long, with two voices. First the cutting, with different settings:
+
+| Setting | Pieces | Shortest | Longest |
+| --- | --- | --- | --- |
+| Default: `-m 500 -s -14` | 39 | 0.9 s | 6.6 s |
+| `-m 300` | 54 | 0.9 s | 4.3 s |
+| `-m 900` | 15 | 1.7 s | 14.6 s |
+| `-s -10` | 46 | 0.9 s | 6.6 s |
+| `-s -30` | 19 | 1.3 s | 12.7 s |
+
+The promise about volume holds: with the same file 20 dB quieter, I got the same 39 pieces. Two other changes were less gentle:
+
+- **Steady noise.** With a hiss at −34 dBFS under the voices, 36 pieces. With a slightly louder one, at −30, a single piece: the whole file. The noise had passed the threshold, and no pause counted any more. `-s -10` brought back 42 pieces.
+- **A long silence at the end.** One minute of nothing after the voices lowers the average of the file, and so the threshold. The same speech then gives 36 pieces instead of 39.
+
+Then the sending. A stand-in answered in place of Amazon, so nothing was uploaded and no account was needed. The library itself was the real one, version 3.19.
+
+**What the program really does with the first piece**
+
+```text
+actors: main.py | SpeechRecognition | Storage | Transcribe
+main.py -&gt; SpeechRecognition: Piece 1
+SpeechRecognition -&gt; Storage: Uploads it
+SpeechRecognition -&gt; Storage: Makes it readable by everyone
+SpeechRecognition -&gt; Transcribe: Starts a job, in `en-US`
+SpeechRecognition --&gt; main.py: `TranscriptionNotReady`
+main.py -&gt; main.py: Stops, with 38 pieces left
+```
+
+The library deletes the upload when it hands over the finished text. The program never comes back for that text, so nothing deletes the file. On a real account that accepts public files, the start of your recording would stay there, open to anyone who has its address.
+
+### What a repair needs
+
+```python
+job, sound = f&#34;piece-{i}&#34;, audio_listened
+while True:
+    try:
+        text, confidence = r.recognize_amazon(sound, job_name=job, **aws)
+        break
+    except sr.exceptions.TranscriptionNotReady:
+        sound = None       # the job is running: only ask for its result
+        time.sleep(10)
+```
+
+Three things change: each piece gets its own job name, the program asks again without sending the sound twice, and it takes apart the pair that comes back, the text and its confidence. With the stand-in, the ten pieces of a 20 second extract all came back, and every upload was deleted. I have not tried it on a real account.
 
 ## What should happen
 
@@ -1230,7 +1278,7 @@ with console.status(&#34;[bold green]Transcribing...&#34;) as status:
 
 ## Run it
 
-These steps follow the repository; I did not run them.
+The first three lines follow the repository. I ran the last one on my own file, with the stand-in described above: it cuts, sends the first piece and stops.
 
 ```bash
 git clone https://github.com/antoinebou12/AudioTranscript.git
@@ -1255,7 +1303,7 @@ Do not send recordings of other people without their consent.
 
 ## Limits and lessons
 
-The library also sends `en-US` as the language, so the command&#39;s default of `es-co` has no effect. A library call is part of your program: reading it shows the upload, the public access request and the &#34;not ready&#34; answer that the small script does not mention. Recognition on your own machine, as `ai.py` begins to try, would keep the audio private.
+The library always sends `en-US` as the language, so the command&#39;s default of `es-co` has no effect. A library call is part of your program: reading it shows the upload, the public access request and the &#34;not ready&#34; answer that the small script does not mention. Recognition on your own machine, as `ai.py` begins to try, would keep the audio private.
 
 ## Where to look in the code
 
@@ -1551,8 +1599,56 @@ The file holds 23 strategies built on the same pattern, with indicators from [pa
 Reading the code teaches more than the result files here.
 
 - `RSI` builds three RSIs over 14, 30 and 70 days. It compares those curves, not the RSI against the 30 and 70 levels.
-- `StandardDeviation` and `EBSW` compare the price with a number on a completely different scale, so a cross is unlikely to happen.
+- `StandardDeviation` and `EBSW` compare the price with a number on a completely different scale, so a cross almost never happens. The [results](#idle) confirm it.
 - `BollingerBands` uses only the lower band.
+
+## Twenty-three rules, 502 stocks, real results {#all-rules}
+
+The repository keeps the results of every run, so nothing here is invented. Choose a rule and see where 502 American companies ended after five years. Then pick a stock and follow it from rule to rule.
+
+The rules fall into two families, and the gap between them is brutal.
+
+| Family | Rules | Trades on the middle stock | Its result |
+| --- | ---: | ---: | --- |
+| Waits for a signal | 12 | 0 to 331 | between −62% and &#43;7% |
+| Decides every day | 11 | 1,219 to 1,256 | between −97% and −90% |
+| Buys once and waits | | 1 | &#43;40% |
+
+### Killed by a fee of 0.2% {#fees}
+
+Eleven different ideas, on volume, momentum or the shape of candles, all lose nine tenths of the money. They cannot all be equally wrong. What they share is the last four lines. Here is ADX; the ten others compare today with yesterday instead of with 25:
+
+[src/strategies.py](https://github.com/AlgoETS/BatchBacktesting/blob/6aae4af0733c248ae4c4dec1b25affa942f8037d/src/strategies.py#L190-L200)
+
+```python
+class ADX(Strategy):
+    def init(self):
+        close = self.data.Close
+        self.adx = self.I(taPanda.adx, self.data.High.s, self.data.Low.s, close.s)
+
+    def next(self):
+        price = self.data.Close
+        if self.adx[-1] &gt; 25:
+            self.buy()
+        elif self.adx[-1] &lt; 25:
+            self.sell()
+```
+
+- Lines 1-4: ADX is a real indicator: it says how strong a trend is, from 0 to 100.
+- Lines 8-9: Above 25, buy. This is checked each day, even when the rule already owns the stock.
+- Lines 10-11: Below 25, sell short. There is no &#34;do nothing&#34;, except on exactly 25.
+
+The run allows one position at a time, so each new order closes the one of the day before. The rule sells its shares and buys them again, every day, and pays 0.2% each time. Paid once, that is nothing. Paid 1,230 times, it leaves 0.998 multiplied by itself 1,230 times: 8.5% of the money. The fee alone takes 91.5%, and the results show −93%.
+
+So these eleven files say almost nothing about ADX or momentum. They measure the fee. Checking for an open position first would be a one-line change, and a different experiment.
+
+### Two rules that never play {#idle}
+
+`EBSW` sits at the top of the ranking with a median of 0%. It opened no position on 501 stocks out of 502. `StandardDeviation` did the same on 488. Both compare a price in dollars with a number on another scale, so the two lines never cross. Sort by median result and the winners are rules that stayed home.
+
+### Even picking the winner afterwards {#hindsight}
+
+Suppose you could look at the future and choose, for each stock, the best of the 23 rules. The middle stock would gain 51%, against 40% for doing nothing. And on 218 stocks out of 502, not one of the 23 rules beats holding. With perfect hindsight and no work to choose, the prize is 11 points.
 
 ## Comparing the results
 
@@ -1805,15 +1901,15 @@ I saw each of these with the same pretend bucket, not in Blender with a real ser
 
 ---
 
-# ChitUI: a browser front end for resin printers
+# ChitUI: from an idea to a resin print, in the browser
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/chitui/
 - Markdown: https://antoineboucher.info/CV/blog/projects/notes/chitui/index.md
 
 - Repository: https://github.com/antoinebou12/ChitUI
-- Created: 2025-05-01. Last activity: 2025-05-04. Fork of jangrewe/ChitUI
-- Commits: 9. Stars: 0. License: -
-- Languages: JavaScript 49%, HTML 25%, Python 23%, CSS 4%
+- Created: 2025-05-01. Last activity: 2026-12-26. Fork of jangrewe/ChitUI
+- Commits: 23. Stars: 0. License: -
+- Languages: Python 74%, JavaScript 14%, HTML 7%, CSS 5%
 
 
 
@@ -1824,9 +1920,11 @@ A resin printer builds an object one thin layer at a time by shining light into 
 ChitUI is Jan Grewe&#39;s project, and this repository is a fork. Two things live in it:
 
 - The default branch, `master`, is the original code, unchanged.
-- The `changes` branch is where my work is. In May 2025 I rebuilt the app around user accounts and more printer controls. I proposed it to the original project as pull request 5, which was still open when this page was written.
+- The `changes` branch is my work. It began in May 2025 with accounts and more printer controls. In December 2026 it gained Studio, which makes the file to print, a new interface, and a way for an AI assistant to use it. I proposed it to the original project as pull request 5, still open when this page was updated.
 
-The rest of this page says which of the two it is talking about.
+![The Printers page: a printer at work with its layer, time left and temperatures, and the list of files with small pictures](https://antoineboucher.info/CV/blog/projects/notes/chitui/images/printers.webp &#34;The Printers page on the changes branch. The printer is the pretend one from the project&#39;s tests.&#34;)
+
+The figures at the top describe `changes`. The rest of this page says which of the two it is talking about.
 
 ## The original app
 
@@ -1834,14 +1932,86 @@ The rest of this page says which of the two it is talking about.
 
 | Area | `master` | `changes` |
 | --- | --- | --- |
+| Making the file | Done in another program | Studio: find or make a model, prepare it, slice it |
 | Sign in | None | Accounts with admin and user roles, admin page |
 | Print control | Start | Start, pause, resume, stop, and a waiting queue (through the web API only) |
 | Finding printers | Broadcast at start | Per network interface, LAN scan, add by address |
-| Camera | None | Passes the video of camera-equipped models through |
-| Extra | | Scheduled jobs, database backups, API description page, `.goo` file viewer |
+| Files | Names | A picture, the layers, the time and the resin of files sent from ChitUI |
+| Follow-up | Status | Past prints with the reason of a failure, wear of the release film and the screen, time-lapses |
+| Camera | None | One connection to the printer, shared between everyone watching |
+| AI assistants | None | 19 tools, with a question to you before a print starts or stops |
 | Storage | Memory only | SQLite by default |
 
-These are features present in the code. I did not run either branch or test them against a printer, and the branch is one weekend of fast work, so expect rough edges.
+## Studio: four steps to a file that prints {#studio}
+
+A printer does not read a 3D model. It reads a stack of black and white pictures, one per layer. Turning one into the other is called slicing, and it usually happens in a separate program. Studio does it on the page.
+
+*Diagram: From an idea to a print. Sending the file and starting the print are two separate decisions.*
+
+**1. Model.** There are several ways to start:
+
+- Your own file: STL, OBJ, 3MF, GLB, PLY or a ZIP that contains one.
+- A picture turned into a relief, or into a thin plate that shows the picture when light shines through it. This needs no graphics card.
+- A picture turned into a figure by an AI model that runs on your computer. This needs an NVIDIA card, and the model&#39;s licence excludes the European Union, the United Kingdom and South Korea.
+- A search in model libraries. The Smithsonian works with nothing to set up. Others need a key, and some only open their own search page.
+
+**2. Prepare.** Studio repairs small holes, then says what could go wrong: open edges, thin walls, and surfaces that lean more than 45° and have nothing under them. Supports are thin pillars that hold those surfaces. You can also resize the model and print several copies.
+
+![Studio&#39;s Prepare step: a penguin on the build plate, its size and volume, and the warnings](https://antoineboucher.info/CV/blog/projects/notes/chitui/images/studio-prepare.webp &#34;Prepare. The leaning surfaces that need support can be coloured on the model.&#34;)
+
+**3. Slice.** Choose one of ten Elegoo printers and a layer height. Studio writes the `.goo` file, then shows any layer as the printer will light it.
+
+![Studio&#39;s Slice step: the finished file with its time, layers and resin, and one lit layer](https://antoineboucher.info/CV/blog/projects/notes/chitui/images/studio-slicing.webp &#34;Slice. The panel on the right shows the light of one layer.&#34;)
+
+**4. Print.** Before sending, ChitUI checks that the file was made for the resolution of this printer&#39;s screen. Sending copies the file. Starting is another button.
+
+## What the resin sees {#layers}
+
+Move through the layers of a pawn. The lower strip follows a single row of pixels and counts outlines: plus one going in, minus one coming out. Light is on wherever the count is not zero.
+
+That count solves a real nuisance. A pawn is a base, a cone, a collar and a ball pushed into each other. A slicer that only alternates in, out, in, out would leave holes where they overlap. With a count, two overlapping parts give 2, which is still not zero, so the inside stays solid.
+
+Here is that count in ChitUI, for every row of a layer at once:
+
+[app/studio/slicing.py](https://github.com/antoinebou12/ChitUI/blob/c3c024f9c7be5cd08b6dd70e8924fc67e105f8ee/app/studio/slicing.py#L123-L136)
+
+```python
+        order = np.lexsort((cross, row))
+        row, cross, sign = row[order], cross[order], sign[order]
+        if self.even_odd:
+            sign = np.ones_like(sign)
+        total = np.cumsum(sign)
+        new_row = np.empty(len(row), dtype=bool)
+        new_row[0] = True
+        new_row[1:] = row[1:] != row[:-1]
+        # Restart the count on each row so a hole in the mesh cannot smear downwards.
+        base = np.maximum.accumulate(np.where(new_row, np.arange(len(row)), 0))
+        winding = total - (total[base] - sign[base])
+        inside = (winding % 2 != 0) if self.even_odd else (winding != 0)
+        inside[:-1] &amp;= ~new_row[1:]
+        inside[-1] = False
+```
+
+- Lines 1-2: Sort the crossings: by row first, then from left to right.
+- Lines 3-4: If the model&#39;s faces point in random directions, the signs mean nothing. The code then falls back to in, out, in, out.
+- Lines 5: A running total of the plus and minus ones.
+- Lines 6-11: Start again from zero on every row. Without this, one missing triangle would light everything below it.
+- Lines 12: Not zero means solid.
+- Lines 13-14: The space after the last crossing of a row is always outside.
+
+No picture is ever drawn. A layer for a 12K screen has 58,982,400 pixels, but this file only needs where each run of light starts and how long it lasts.
+
+### What takes time, and what does not {#time}
+
+I sliced the same pawn three ways for an Elegoo Saturn 4 Ultra 12K, with layers of 0.05 mm. The pawn is 24 mm wide and 38.5 mm tall. The times are ChitUI&#39;s estimates, not prints.
+
+| On the plate | Layers | Print time | Resin | File | Slicing took |
+| --- | --- | --- | --- | --- | --- |
+| One pawn | 770 | 2 h 41 | 6.8 ml | 2.6 MB | 0.8 s |
+| One pawn on 70 supports | 870 | 3 h 01 | 7.2 ml | 3.6 MB | 2.5 s |
+| Twelve pawns | 770 | 2 h 41 | 82.1 ml | 24.2 MB | 5.3 s |
+
+Twelve pawns take exactly as long as one. The screen lights the whole plate at once, so only the number of layers costs time. Supports lift the model by 5 mm, which adds 100 layers and 20 minutes.
 
 ## Sending a file and printing it
 
@@ -1856,14 +2026,12 @@ Browser -&gt; ChitUI: Uploads the file
 ChitUI -&gt; Printer: Sends it in parts, with a checksum
 ChitUI --&gt; Browser: Progress
 You -&gt; Browser: Press print
-Browser -&gt; ChitUI: `action_print`
+Browser -&gt; ChitUI: Start this file
 ChitUI -&gt; Printer: Start command over the WebSocket
 Printer --&gt; ChitUI: Status and layer number
 ```
 
-*Diagram: ChitUI sits between the two: the browser never talks to the printer itself.*
-
-The camera follows the same rule. ChitUI fetches the video from the printer and forwards it.
+*Diagram: ChitUI sits in the middle: neither the browser nor an assistant talks to the printer itself.*
 
 ### What the start command looks like
 
@@ -1886,36 +2054,41 @@ A press on print becomes one small JSON message. This is the shape both branches
 
 `Cmd` is the order: 128 starts a print, 129 pauses, 130 stops and 131 resumes. `StartLayer` 0 means from the bottom. The printer answers on `sdcp/response/`, and from then on it reports its progress on `sdcp/status/` without being asked again.
 
-## Refusing strangers on the live channel
+## Letting an assistant help, without handing it the printer {#assistant}
 
-Protecting web pages is not enough when buttons also send messages over Socket.IO, a live two-way connection. The branch checks the login there too.
+`chitui_mcp.py` gives an AI assistant 19 tools: list printers and files, search for a model, prepare it, slice it, look at a layer or at the camera, send the file. You can ask &#34;find me a small penguin and tell me how long it takes to print&#34; and follow along on the Studio page.
 
-[app/socket_handlers.py](https://github.com/antoinebou12/ChitUI/blob/6c9c7301b5794da23fc3d94b4f095a96d3fe32ba/app/socket_handlers.py#L21-L33)
+Two tools are different. Starting and stopping a print ask you first:
+
+[chitui_mcp.py](https://github.com/antoinebou12/ChitUI/blob/c3c024f9c7be5cd08b6dd70e8924fc67e105f8ee/chitui_mcp.py#L243-L252)
 
 ```python
-@socketio.on(&#39;connect&#39;)
-def handle_connect():
-    &#34;&#34;&#34;Handle client connection event.&#34;&#34;&#34;
-    if not current_user.is_authenticated:
-        return False  # Reject connection
-
-    logger.info(f&#34;Client connected: {current_user.username}&#34;)
-    emit(&#39;printers&#39;, printers)
-
-    # Send active uploads
-    for task_id, task in upload_progress.items():
-        if task[&#39;status&#39;] not in [&#39;complete&#39;, &#39;error&#39;] or task[&#39;progress&#39;] &lt; 100:
-            emit(&#39;upload_progress&#39;, task)
+@mcp.tool(annotations=CAREFUL)
+async def start_print(file: Annotated[str, Field(description=&#34;File name as list_files or send_to_printer gives it&#34;)],
+                      ctx: Context, printer: PrinterName = &#34;&#34;) -&gt; Any:
+    &#34;&#34;&#34;Start printing a file that is in the printer&#39;s own memory. The user is asked to confirm first.&#34;&#34;&#34;
+    found = await find_printer(printer)
+    question = await agreed(ctx, f&#34;Print {file} on {found[&#39;name&#39;]}?&#34;, &#34;The build plate is empty and there is enough resin&#34;)
+    if question:
+        return question
+    await chitui(&#34;POST&#34;, &#34;/api/studio/print&#34;, json={&#34;printer_id&#34;: found[&#34;id&#34;], &#34;filename&#34;: file})
+    return f&#34;{found[&#39;name&#39;]} is printing {file}. Follow it with list_printers.&#34;
 ```
 
-- Lines 1-2: Runs when a browser opens the live connection.
-- Lines 4-5: No signed-in user, no connection. Every later command travels over this connection.
-- Lines 8: A newcomer immediately receives the known printers.
-- Lines 10-13: Uploads already running are replayed, so a reloaded page picks up the progress bar.
+- Lines 1: Marks the tool as one that needs care, for the app that shows it.
+- Lines 6: The question goes to the person, not to the assistant. The box to tick is a promise about the real world: the plate is empty and there is enough resin.
+- Lines 7-8: Newer apps show the question, then call the tool again with the answer.
+- Lines 9: Only after a yes does the order leave.
+
+*Diagram: An app that cannot show the question cannot start a print.*
+
+The assistant signs in with a key you create on the page. It is shown once, only its fingerprint is stored, and it opens the printer and Studio functions but not the admin page.
+
+This has a limit. The question lives in this small program, not in ChitUI. Another program holding the same key could start a print without asking, so treat the key like a password. Pausing and resuming do not ask either.
 
 ## A queue, one file after another
 
-[app/printer_manager.py](https://github.com/antoinebou12/ChitUI/blob/6c9c7301b5794da23fc3d94b4f095a96d3fe32ba/app/printer_manager.py#L641-L664)
+[app/printer_manager.py](https://github.com/antoinebou12/ChitUI/blob/c3c024f9c7be5cd08b6dd70e8924fc67e105f8ee/app/printer_manager.py#L760-L783)
 
 ```python
 def queue_print(pid: str, filename: str):
@@ -1949,7 +2122,7 @@ def _start_next(pid: str):
 - Lines 13: Tells every open page what is waiting.
 - Lines 16-22: Called when the printer goes from printing to idle, it starts the oldest waiting file.
 
-The Print button on the page does not use this queue: it sends the start order right away, even if the printer is busy. Only the web API can queue a file, with `&#34;queue&#34;: true` in the request to `/api/printer/&lt;id&gt;/print`.
+The Print button on the page does not use this queue. Only the web API can queue a file, with `&#34;queue&#34;: true` in the request to `/api/printer/&lt;id&gt;/print`.
 
 The queue lives in memory, so restarting ChitUI empties it. A resin printer also needs a person between jobs, to remove the part and check the tank. I would not queue prints without standing next to the machine.
 
@@ -1965,7 +2138,7 @@ The queue never knows why a print ended. It only compares the last two reports, 
 
 ## Run it
 
-For the branch with accounts, its README gives a Python setup (3.10 or newer):
+For the `changes` branch:
 
 ```bash
 git clone -b changes https://github.com/antoinebou12/ChitUI.git
@@ -1973,26 +2146,37 @@ cd ChitUI
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python main.py run
+python main.py
 ```
 
-I took these from the repository and did not run them. The page is on port 54780. There is also a Dockerfile and a Compose file. Discovery works by broadcasting on the local network, so the container needs host networking, which means it shares the computer&#39;s network with no separation.
+The page is on port 54780. Use Python 3.12: the README says 3.10 or newer, but on 3.13 one of the pinned libraries, gevent 24.2.1, failed to install on my Windows computer.
+
+There is also a Dockerfile, which I did not try. Discovery works by broadcasting on the local network, so the container needs host networking, which means it shares the computer&#39;s network with no separation.
+
+### What I checked {#checked}
+
+The project has 61 tests. They open the real pages in a browser and talk to a pretend printer. On Windows with Python 3.12, 59 passed in one run. Two waited too long for the page on a busy computer, and passed when I ran them again on their own. I did not test this version with a real printer for this page.
+
+![The Printers page on a phone, with the progress of the print at the top](https://antoineboucher.info/CV/blog/projects/notes/chitui/images/phone.webp &#34;The same page on a phone.&#34;)
 
 ## Access and safety
 
 | What | Detail |
 | --- | --- |
-| Network | UDP broadcast on port 3000 to find printers; HTTP and WebSocket to each printer on port 3030; camera on port 8899 |
+| Network | UDP broadcast on port 3000 to find printers; HTTP and WebSocket to each printer on port 3030; the camera |
+| Internet | Only for model libraries and for the first download of the AI model |
 | Listening | All network interfaces, port 54780, plain HTTP |
 | `master` | No login at all. Anyone who reaches the page can print and delete files |
 | `changes` default login | `admin` / `admin` unless you set `ADMIN_PASSWORD`. Change it first |
-| `changes` roles | Adding users is admin only, but printer actions and the log are open to any signed-in user |
+| `changes` roles | The admin page is for admins. Printer actions are open to any signed-in user |
 | Session key | Random at each start unless `SECRET_KEY` is set |
-| Hardening missing | No protection against forged cross-site form posts |
+| Hardening missing | I found no protection against forged cross-site form posts |
 
 Whoever controls this page controls a machine that heats, moves and uses a chemical resin. Keep it on your home network, do not expose it to the Internet, and use a VPN if you need it from elsewhere.
 
 The branch declares a licence in its README but includes no licence file, and the original has none that GitHub detects.
+
+The article [AI figurines and 3D printing](https://antoineboucher.info/CV/blog/posts/ai-figurines-3d-printing/) tells what happens before and after this page: from a photo to a painted object.
 
 
 
@@ -2030,7 +2214,7 @@ These five nodes add one. You type `graph LR; A --&gt; B`, or ask a language mod
 
 UML Render knows 28 Kroki diagram types, and for each one which formats work: PNG, SVG, JPEG, PDF, text or base64. A `diagram_options` field passes settings such as a theme or a scale to the drawing engine.
 
-One thing to expect: ComfyUI shows images made of pixels. A PDF or text output still gives you the file, but the image socket gets a PNG copy when the type has one. An SVG is turned into an image only if the `cairosvg` package is installed, otherwise the socket gets a tiny black placeholder.
+ComfyUI shows images made of pixels, so the format you choose changes what the next node receives. [Use PNG](#formats) unless you only want the file.
 
 ## A diagram from a sentence
 
@@ -2055,6 +2239,46 @@ UML Render --&gt; You: Image, saved file and link
 The nodes live in `nodes/`, and `kroki_client.py` does the drawing. A second part runs in the browser: a viewer page with zoom, a save button and a copy-link button. ComfyUI also gets three small routes: save a diagram, list Ollama models, and fetch a picture from kroki.io only, so the browser is not blocked by cross-origin rules.
 
 *Diagram: The local backend is a preference: anything it cannot draw still goes to Kroki.*
+
+## Which format to choose {#formats}
+
+I ran the UML Render node with every format, outside ComfyUI but with the real PyTorch library it uses. The file on disk is right every time. The picture passed to the next node is not:
+
+*Diagram: What leaves the image socket, for each format.*
+
+The SVG case has a surprise. Without the `cairosvg` package, which converts SVG to pixels, you get a black dot. Installing the package should fix that, and instead the node stops. The fault fits in one word:
+
+[nodes/uml_diagram.py](https://github.com/antoinebou12/ComfyUI-UML/blob/1f1411580e0db67efd7a4ad669e42ba8677f546a/nodes/uml_diagram.py#L237-L238)
+
+```python
+if output_format == &#34;svg&#34; and data.lstrip().startswith((b&#34;&lt;?xml&#34;, b&#34;&lt;svg&#34;)):
+    return _svg_bytes_to_tensor(data) or _placeholder_tensor()
+```
+
+- Lines 1: The answer from Kroki really is an SVG.
+- Lines 2: &#34;The picture, or else the placeholder.&#34; To evaluate `or`, Python asks whether the picture is true or false. A picture is thousands of numbers, and PyTorch refuses to answer: &#34;Boolean value of Tensor with more than one value is ambiguous&#34;.
+
+With no `cairosvg`, the function returns nothing, `or` works, and nobody sees the problem. It only appears once the conversion succeeds. Asking the exact question repairs it:
+
+```python
+picture = _svg_bytes_to_tensor(data)
+return picture if picture is not None else _placeholder_tensor()
+```
+
+The repository still has the first version at the time of writing. PNG is not affected.
+
+## Which examples work as they come {#examples}
+
+UML Render contains an example for every diagram type. I sent each one to kroki.io in each format the node offers, 71 combinations in all, in December 2026. 60 came back as a diagram. The other 11 come from four types:
+
+| Type | What fails | Why |
+| --- | --- | --- |
+| Structurizr | All 5 formats | Kroki cannot read the example |
+| TikZ | All 4 formats | The example lacks the `\begin{document}` that LaTeX needs |
+| D2 | PNG | Kroki draws D2 as SVG only, but the node offers PNG |
+| DBML | SVG | The example points to a column that does not exist |
+
+The other 24 types worked in every format. For these four, start from your own text rather than the example, and choose SVG for D2.
 
 ## Cleaning up what a model says
 
@@ -2119,7 +2343,7 @@ comfy node install comfyui-uml
 
 Or copy the repository into `ComfyUI/custom_nodes/` and run `pip install -r requirements.txt`. These commands come from the README; I did not run them for this page. Restart ComfyUI, add **UML Render** from the UML category, and press run. Five example workflows are in `workflows/`.
 
-To draw Mermaid without the internet, install Node.js, run `npm ci` in `web/js`, and set the backend to `local`. Graphviz works locally when the `graphviz` Python package is installed.
+To draw Mermaid without the internet, install Node.js, run `npm ci` in `web/js`, and set the backend to `local`. Graphviz works locally when the `graphviz` Python package is installed. If the local tool is missing, the node says nothing and sends your text to Kroki. For a private diagram, set `kroki_url` to your own server as well.
 
 ## What it needs, and what to watch
 
@@ -4765,7 +4989,41 @@ A LEGO set leaves the store and keeps a price. Some sets cost more on the second
 
 LegosTracker is a data project from [AlgoÉTS](https://github.com/AlgoETS), the student algorithmic trading club at ÉTS, which I led. It takes the list from the Rebrickable catalog exports and the prices from the BrickEconomy website, then explores them in notebooks. It is for collectors and for people learning data science on a friendly subject. The article [Economics of LEGO Sets with Data Science](https://antoineboucher.info/CV/blog/posts/economics-lego-data-science/) tells the story with charts. Nothing here says what a set will be worth.
 
-![Database tables for LEGO sets, inventories, parts, colours, minifigures and themes, joined by lines](https://antoineboucher.info/CV/blog/projects/notes/legostracker/images/schema.webp &#34;How the Rebrickable tables fit together.&#34;)
+## The catalogue, table by table {#catalog}
+
+The catalogue is a real database: 12 tables and more than a million rows. Nine of them answer most questions.
+
+*Diagram: The nine main tables, with their number of rows. A line that ends in a fork means many rows on that side.*
+
+A set does not list its bricks directly. It has an **inventory**, and the inventory has one line per kind of part and colour. The detour exists because LEGO sometimes changes what is in the box: 1,057 sets have more than one inventory.
+
+### One question, followed through the tables
+
+Which colours make the Galaxy Explorer, the blue spaceship of 1979? Start at `sets`, go through `inventories` to `inventory_parts`, then look up the names in `colors`:
+
+```sql
+SELECT c.name, SUM(p.quantity) AS pieces
+FROM sets s
+JOIN inventories i     ON i.set_num = s.set_num AND i.version = &#39;1&#39;
+JOIN inventory_parts p ON p.inventory_id = i.id AND p.is_spare = &#39;f&#39;
+JOIN colors c          ON c.id = p.color_id
+WHERE s.set_num = &#39;497-1&#39;
+GROUP BY c.name
+ORDER BY pieces DESC;
+```
+
+I asked the same question for the 2022 version of the ship, set 10497:
+
+| | 1979, set 497 | 2022, set 10497 |
+| --- | ---: | ---: |
+| Most common colour | Light grey, 136 | Light bluish grey, 515 |
+| Second | Blue, 134 | Blue, 285 |
+| Third | Transparent red, 17 | White, 124 |
+| Loose parts | 322 | 1,234 |
+| Astronauts | 4, of 5 parts each | 4, of 5 parts each |
+| Total | **342** | **1,254** |
+
+The totals are the numbers printed in the catalogue for the two sets, 342 and 1,254. They only match once you add the figures, which live in another table. Forget them and every set with people in it looks incomplete.
 
 ## Following a price: a small example
 
@@ -4805,11 +5063,25 @@ Scraper -&gt; CSV files: Appends the set details
 CSV files --&gt; You: Data for the notebooks
 ```
 
+The happy path is short. The full one has three other exits, and two of them surprise:
+
+*Diagram: What the script does for each set number. One missing link ends the whole run.*
+
+- A search with **no link** stops everything. The sets already read are saved, and the ones after it are never tried.
+- A link to **another set** is skipped without a message, so a missing file can mean a wrong number.
+- Only some pages have the **second block** of prices. Of the nine sets in the repository, one does.
+
 ## How it is put together
 
 *Diagram: Prices come from a website and the catalog from a download. The two meet only in the notebooks.*
 
 `brickeconomy.ipynb` holds the same scraper as the script, with the install commands.
+
+One class does the work, and four small ones describe what it brings back:
+
+*Diagram: The five classes of brickeconomy.py.*
+
+`HistoryEntry` and `NewEntry` become rows in the price files. `LegoSet` becomes one line in `lego_sets.csv`, with its panels packed inside as lists of names and values. Keeping them as names and values means a new line on the website needs no new code, but it also means every price in those panels stays a piece of text until a notebook cleans it.
 
 ## Reading the data behind a chart
 
@@ -5088,351 +5360,6 @@ Do not put this on the internet as it is. These library versions have long been 
 ## What it teaches
 
 It is a compact example of how a social feature is assembled from parts: a relation between two models gives ownership, a library adds votes, a script from another company draws previews. The tests are mostly the empty ones Rails generates.
-
-
-
----
-
-# LLM2SVG: tools to study drawings written by language models
-
-- HTML page: https://antoineboucher.info/CV/blog/projects/notes/llm2svg/
-- Markdown: https://antoineboucher.info/CV/blog/projects/notes/llm2svg/index.md
-
-- Repository: https://github.com/antoinebou12/LLM2SVG
-- Created: 2025-03-07. Last activity: 2025-03-08. Fork of pranavAL/LLM2SVG
-- Commits: 5. Stars: 0. License: -
-- Languages: Python 100%
-
-
-
-## The problem
-
-SVG is a picture written as text: `&lt;circle cx=&#34;50&#34; cy=&#34;50&#34; r=&#34;40&#34;/&gt;` draws a circle. A language model writes text, so it can draw. Doing it well is harder: the file can be invalid, too large, or look nothing like the request.
-
-The task here is to turn a short description, such as &#34;a starlit night over snow-covered peaks&#34;, into SVG. It comes with contest rules: at most 10,000 bytes, only listed elements, no embedded or outside images, and a score based on how close the rendered picture is to the text.
-
-The task description comes from [pranavAL/LLM2SVG](https://github.com/pranavAL/LLM2SVG). My fork adds the data folder and the Python utilities. It does not contain a model.
-
-## What is in it
-
-| Part | Job |
-| --- | --- |
-| `data/train` | 15 descriptions with 52 example drawings made with several models |
-| `svg_constraints.py` | Rejects a file that breaks the rules |
-| `data_loader.py`, `svg_dataset.py` | Pair each description with its drawings, ready for PyTorch |
-| `svg_analyzer.py` | Counts sizes and elements, and reports by source model |
-| `text_parser.py` | Picks out colours, shapes and materials from a description |
-| `svg_utils.py` | Builds simple shapes and renders SVG to PNG with cairosvg |
-
-Several models drew the same sentence, so the folder lets you compare them side by side:
-
-![Nine drawings of a starlit night over snow-covered peaks, in a grid labelled with the model names: some have layered mountains and a moon, others a few triangles and dots](https://antoineboucher.info/CV/blog/projects/notes/llm2svg/images/one-sentence.webp &#34;One description, a starlit night over snow-covered peaks, drawn by nine of the files in the repository. Labels are the file names.&#34;)
-
-*Diagram: Solid boxes exist in the repository. The dashed ones, the model and the scorer, are still to be written.*
-
-## The gatekeeper
-
-A generated file cannot be trusted. It could hold a script, fetch a web address or hide an image inside. The validator first checks the size, parses the XML with `defusedxml`, which refuses known XML attacks, then inspects every element against an allow list: anything not named is refused.
-
-[utils/svg_constraints.py](https://github.com/antoinebou12/LLM2SVG/blob/a8337761b49bbdcbac24f58c6adc5f17d1ac2a07/utils/svg_constraints.py#L193-L221)
-
-```python
-# Check elements and attributes
-for element in tree.iter():
-    # Check for disallowed elements
-    tag_name = element.tag.split(&#39;}&#39;)[-1]
-    if tag_name not in elements:
-        raise ValueError(f&#39;Disallowed element: {tag_name}&#39;)
-
-    # Check attributes
-    for attr, attr_value in element.attrib.items():
-        # Check for disallowed attributes
-        attr_name = attr.split(&#39;}&#39;)[-1]
-        if (
-            attr_name not in self.allowed_elements[tag_name]
-            and attr_name not in self.allowed_elements[&#39;common&#39;]
-        ):
-            raise ValueError(f&#39;Disallowed attribute: {attr_name}&#39;)
-
-        # Check for embedded data
-        if &#39;data:&#39; in attr_value.lower():
-            raise ValueError(&#39;Embedded data not allowed&#39;)
-        if &#39;;base64&#39; in attr_value:
-            raise ValueError(&#39;Base64 encoded content not allowed&#39;)
-
-        # Check that href attributes are internal references
-        if attr_name == &#39;href&#39;:
-            if not attr_value.startswith(&#39;#&#39;):
-                raise ValueError(
-                    f&#39;Invalid href attribute in &lt;{tag_name}&gt;. Only internal references (starting with &#34;#&#34;) are allowed. Found: &#34;{attr_value}&#34;&#39;
-                )
-```
-
-- Lines 2: Walk through every element of the drawing.
-- Lines 4-6: Drop the XML namespace, then refuse any tag that is not on the list.
-- Lines 9-16: Each attribute must be allowed for this tag or for all tags.
-- Lines 18-22: No data hidden in a value.
-- Lines 24-29: A link may only point inside the same file.
-
-### Try the gatekeeper {#try}
-
-Edit the drawing and watch both the picture and the verdict. Then pick the second example: the same picture, refused for one word.
-
-That second case is the most common one in the repository. I wrote the same checks separately and ran them over the 49 example drawings that the loader finds: 36 pass and 13 are refused.
-
-| Reason | Drawings |
-| --- | --- |
-| A `style` attribute on a gradient&#39;s `&lt;stop&gt;` | 8 |
-| An element that is not on the list (`feDropShadow`, `feDisplacementMap`, `style`) | 3 |
-| A `version` attribute on `&lt;svg&gt;` | 1 |
-| Larger than 10,000 bytes | 1 |
-
-Most of these are good drawings written in a slightly different style. A small cleaning step that rewrites `style=&#34;stop-color:...&#34;` as `stop-color=&#34;...&#34;` would bring eight of them back.
-
-## A red that isn&#39;t there
-
-`text_parser.py` looks for known words in a description: colours, shapes, materials and landscapes. The first example is &#34;a starlit night over snow-covered peaks&#34;. It mentions no colour, yet the parser finds one: red.
-
-The reason is a single line, `if color in description_lower`. It searches for letters, not for words, and &#34;covered&#34; ends with &#34;red&#34;. I ran the parser on the 30 descriptions in the repository, and 7 of them come back with something they never mention:
-
-| The description says | The parser also finds |
-| --- | --- |
-| a **star**lit night over snow-cove**red** peaks | a star and red |
-| black and white checke**red** pants | red |
-| crimson rec**tan**gles | tan |
-| magenta trapezoids laye**red** on a sheet | red |
-| a wine-colo**red** shape | red |
-| ch**arc**oal cashmere overcoat | an arc |
-| scarlet squares in a disorde**red** array | red |
-
-Looking for whole words removes all of them:
-
-```python
-import re
-
-def has_word(term, text):
-    return re.search(rf&#34;\b{re.escape(term)}s?\b&#34;, text) is not None
-```
-
-The `s?` keeps plurals such as &#34;prisms&#34;. One reasonable match is lost along the way: &#34;cloudy&#34; no longer counts as &#34;cloud&#34;. Nothing else in the repository uses this parser yet, so the mistake has no effect today. It would matter as soon as these words guided a model.
-
-## Loading one example
-
-**Reading a training item**
-
-```text
-actors: Your code | SVGDataset | Data loader | Validator
-Your code -&gt; SVGDataset: Give me item 0
-SVGDataset -&gt; Data loader: Description and drawing path
-Data loader --&gt; SVGDataset: Both
-SVGDataset -&gt; Validator: Does this SVG follow the rules?
-Validator --&gt; SVGDataset: Yes, or an error
-SVGDataset --&gt; Your code: Description and SVG
-```
-
-When a drawing fails, the dataset prints why and returns an empty `&lt;svg&gt;&lt;/svg&gt;`. With the counts above, about one example in four would be an empty picture paired with a real description, which teaches a model to draw nothing. Filter them out before training.
-
-## Running it
-
-There is no requirements file. The code imports PyTorch, pandas, matplotlib, `defusedxml` and `cairosvg`. The default data path in the loader classes points to my own computer, so pass yours.
-
-```python
-from utils.svg_dataset import SVGDataset
-
-dataset = SVGDataset(split=&#34;train&#34;, data_dir=&#34;data&#34;)
-print(len(dataset), dataset[0][&#34;description&#34;])
-```
-
-I wrote this from the class signatures and did not run it. It works on local files, with no account, key or network.
-
-## Limits
-
-- The loader looks for drawings in a folder named `svg` under each description. The three files of `f9edd5` sit in folders with other names, so they are never loaded.
-- The README shows `from model import Model`, but there is no `model.py`.
-- The similarity score it describes, with a SigLIP model, is not implemented.
-- The built-in check for an oversized file uses 6,000 characters, below the 10,000-byte limit, so that example does not fail as announced.
-- The repository has no licence file.
-
-
-
----
-
-# Maestro: from a page of sheet music to a MIDI file
-
-- HTML page: https://antoineboucher.info/CV/blog/projects/notes/maestro/
-- Markdown: https://antoineboucher.info/CV/blog/projects/notes/maestro/index.md
-
-- Repository: https://github.com/antoinebou12/Maestro
-- Created: 2024-08-14. Last activity: 2024-08-19. Fork of MaestroETS/PFE008
-- Commits: 147. Stars: 0. License: AGPL-3.0
-- Languages: Java 47%, TypeScript 32%, Python 16%, Dockerfile 3%, HTML 1%
-
-
-
-## Hearing a score you cannot play
-
-A picture of sheet music is silent. To hear it, someone has to read the notes and type them into a music program. Maestro tries to do that reading for you: upload a PDF, PNG or JPG, say how fast it should go, and get back a MIDI file, which is a list of notes and timings that music software can play.
-
-It is meant for a musician or a student with a printed or scanned page and no patience for retyping. The hard part is optical music recognition, the reading of symbols from an image. The project does not invent it. It calls [Audiveris](https://github.com/Audiveris/audiveris), an existing open source engine, and builds a web application around it.
-
-![Maestro web page: a box to drop a music sheet, and options for tempo and measure](https://antoineboucher.info/CV/blog/projects/notes/maestro/images/app.webp &#34;The app: drop a music sheet, choose the tempo, get a MIDI file.&#34;)
-
-## Who made what
-
-Maestro started as a final-year project at ÉTS, in the [team repository](https://github.com/MaestroETS/PFE008), by JereDacosta, Alfech, CharliePoncsak, PrimePhil and XJeanson. This page describes their application.
-
-My fork adds commits from August 2024: separate container images for the frontend and the backend, a Compose file, a CI workflow, and changes to the upload controller, its tests, the MIDI script, the browser client and the backend guide.
-
-## From picture to notes
-
-**One conversion**
-
-```text
-actors: Musician | Web page | Server | Audiveris | music21
-Musician -&gt; Web page: Drops a score and sets tempos
-Web page -&gt; Server: Sends file and tempos
-Server -&gt; Server: Checks size and real file type
-Server -&gt; Audiveris: Reads the picture
-Audiveris --&gt; Server: MusicXML, the score as data
-Server -&gt; music21: Turns it into MIDI, adds tempos
-music21 --&gt; Server: MIDI file
-Server --&gt; Web page: File download
-```
-
-*Diagram: The browser page only talks to the server. The server runs two other programs and passes files between them.*
-
-| Part | Built with |
-| --- | --- |
-| Web page | React and TypeScript, in English and French |
-| Server | Java 22 and Spring Boot, built with Gradle |
-| Score reading | Audiveris, run as a command |
-| MIDI writing | Python 3.12 and [music21](https://www.music21.org/) |
-
-## Do not trust the file name
-
-[backend/src/main/java/PFE008/backend/ConvertController.java](https://github.com/antoinebou12/Maestro/blob/6dca488e6e0e6bc444d3e57d6d3d62bad4ca4783/backend/src/main/java/PFE008/backend/ConvertController.java#L57-L71)
-
-```java
-// Check file size (under 10MB)
-if (multipartFile.getSize() &gt; 10485760) { // 10MB
-    return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-            .body(&#34;File is too large. The maximum allowed file size is 10MB.&#34;);
-}
-
-// Check the file signature
-if (!FileUtil.isValidFile(multipartFile)) {
-    return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-            .body(&#34;Invalid file type. Accepted file types are: PDF, JPG, JPEG, PNG.&#34;);
-}
-
-// Save input file
-String fileExtension = &#34;.&#34; &#43; StringUtils.getFilenameExtension(multipartFile.getOriginalFilename());
-Path filePath = FileUtil.saveFile(fileExtension, multipartFile, &#34;In&#34;);
-```
-
-- Lines 1-5: Files over 10 MB are refused before any heavy work.
-- Lines 7-11: The type is read from the first bytes of the file, so renaming a file does not fool the check.
-- Lines 13-15: The file is saved under a random eight-character name, so two uploads do not collide.
-
-Try to get a file past these checks. Change what it contains, then change its name.
-
-The content decides who gets in, but line 14 still trusts the name for the ending. A PNG called `sonata.pdf` is saved as a PDF, and a file without an ending is saved as `.null`. Using the type found on line 8 would settle both. I found this by reading the code, not by sending files to the app.
-
-## Tempo without overwriting the composer
-
-A score often prints its own speed. The script adds yours only where a measure has none.
-
-[backend/src/main/MxlToMidi.py](https://github.com/antoinebou12/Maestro/blob/6dca488e6e0e6bc444d3e57d6d3d62bad4ca4783/backend/src/main/MxlToMidi.py#L20-L40)
-
-```python
-def apply_tempo_to_part(part, measure_number, metronome_mark):
-    measure = part.measure(measure_number)
-    if measure and not measure.getElementsByClass(tempo.MetronomeMark):
-        measure.insert(0, metronome_mark)
-        print(f&#34;Inserted custom tempo {metronome_mark.number} at measure {measure_number} in part {part.id}&#34;)
-
-def apply_custom_tempos(score, custom_tempos):
-    try:
-        tempo_marks = json.loads(custom_tempos)
-    except json.JSONDecodeError as e:
-        print(f&#34;Error parsing custom tempos JSON: {e}&#34;)
-        sys.exit(1)
-
-    with ThreadPoolExecutor() as executor:
-        for mark in tempo_marks:
-            measure_number = mark.get(&#39;measure&#39;)
-            tempo_value = mark.get(&#39;tempo&#39;)
-            if measure_number is not None and tempo_value is not None:
-                metronome_mark = tempo.MetronomeMark(number=tempo_value)
-                for part in score.parts:
-                    executor.submit(apply_tempo_to_part, part, measure_number, metronome_mark)
-```
-
-- Lines 1-5: Insert a tempo mark in one measure of one instrument, unless a mark is already there.
-- Lines 7-12: The page sends a JSON list; a broken list stops the script.
-- Lines 14-21: Each entry is a measure and a speed in beats per minute, applied to every part.
-
-## What the reader makes of a real line
-
-The team drew ten small scores to test the reader. This is the first line of the fifth, which is about speed.
-
-![Four measures of music on two staves, marked in order: dotted eighth note equals 200, dotted eighth equals quarter, Swing, Allegretto](https://antoineboucher.info/CV/blog/projects/notes/maestro/images/test-score.webp &#34;The first line of the team&#39;s test score 05.&#34;)
-
-The repository also keeps what Audiveris read from it. The script then looks for a speed in that text, either a number after an equals sign or an Italian word it knows:
-
-| Printed | What Audiveris wrote down | Speed the script keeps |
-| --- | --- | --- |
-| Dotted eighth = 200 | `= 200` | 200 |
-| Dotted eighth = quarter | `= J` | None, `J` is not a number |
-| Swing | `Swing` | None, not a speed |
-| Allegretto | `Allegretto` | 120, from its table |
-
-The first row hides a mistake that is easy to miss. The little note before the equals sign is lost. The script therefore counts 200 quarter notes a minute, where the composer asked for 200 dotted eighths, which is 150 quarters. That measure would play a third too fast, and no error message would say so. This table comes from reading the file and the script, not from running them.
-
-## Where the fork stands {#limits}
-
-I checked this by reading the code; I did not build or run it.
-
-- At its current head, my fork does not build: the controller calls `getFileAsResource` as a static method, but it is not one.
-- The MIDI script calls a function, `mxl_to_midi`, that was removed during my cleanup, so conversion would stop there.
-- The Compose file mounts the local `backend` folder over the one built inside the image, which hides the build.
-- The original team repository has neither of the first two changes. Start there.
-
-Other limits apply to both:
-
-- The server builds shell commands from values sent by the browser, and accepts requests from any web page. Keep it on your own computer and never expose it to the Internet.
-- Temporary files are removed with Windows-style paths, so they stay behind on Linux.
-- The page expects errors as JSON, but the server answers in plain text.
-- The form&#39;s force option for tempos is not used by the script.
-- Recognition depends on the scan. A crooked or handwritten page can give wrong notes, so listen before trusting it.
-
-## Try the original
-
-The team&#39;s Dockerfile gives this route. I did not run it, and its downloads may have moved since 2024.
-
-```bash
-git clone https://github.com/MaestroETS/PFE008.git
-cd PFE008
-docker build -t maestro .
-docker run -p 127.0.0.1:3000:3000 -p 127.0.0.1:8080:8080 maestro
-```
-
-Then open `http://localhost:3000`. The addresses above keep both ports on your machine.
-
-| Needed | Why |
-| --- | --- |
-| Docker and several gigabytes of disk | Java, Node, Python and Audiveris go into the image |
-| Internet during the build | Downloads those tools |
-| Ports 3000 and 8080 | Web page and server |
-
-No account or key is needed. The license is AGPL: if you change the program and offer it to others over a network, you must share your source.
-
-## Sources {#sources}
-
-- [My fork](https://github.com/antoinebou12/Maestro)
-- [Team repository](https://github.com/MaestroETS/PFE008)
-- [My changes compared with the team&#39;s](https://github.com/antoinebou12/Maestro/compare/MaestroETS:main...antoinebou12:main)
-- [Backend guide](https://github.com/antoinebou12/Maestro/blob/main/backend/README.md)
 
 
 
@@ -5952,7 +5879,47 @@ MistubaVideo turns a recorded simulation into images and video with [Mitsuba 3](
 
 The repository also keeps an older batch program, `main.py`, for folders of OBJ files. New work goes through the `mitsuba-video` command. (Yes, two letters of Mitsuba traded places in the name.)
 
-![Four rendered frames of a blue cube tumbling onto a grey floor](https://antoineboucher.info/CV/blog/projects/notes/mistubavideo/images/cube-throw.webp &#34;Four frames of the test scene, from the README.&#34;)
+## An example, from start to finish {#example}
+
+&lt;video controls muted loop playsinline preload=&#34;metadata&#34; width=&#34;960&#34; height=&#34;540&#34; poster=&#34;images/dominoes-fixed.webp&#34; style=&#34;width:100%;height:auto&#34; aria-label=&#34;Four-second video: a metal ball rolls into a curved row of 24 dominoes, blue to orange, and they fall one after the other&#34;&gt;
+  &lt;source src=&#34;videos/dominoes-fixed.mp4&#34; type=&#34;video/mp4&#34;&gt;
+&lt;/video&gt;
+
+I made this video for this page. A small physics program, [MuJoCo](https://mujoco.org/), worked out how a ball and 24 dominoes move. That took 0.8 seconds. MistubaVideo then drew the 120 images in 3 minutes 23 seconds on an NVIDIA RTX 2080 Ti, with other programs running.
+
+Now the part I like. The camera should turn around the row instead? The physics does not run again. One option changes, and the same recording becomes another film:
+
+&lt;video controls muted loop playsinline preload=&#34;metadata&#34; width=&#34;960&#34; height=&#34;540&#34; poster=&#34;images/dominoes-orbit.webp&#34; style=&#34;width:100%;height:auto&#34; aria-label=&#34;The same fall of dominoes, filmed by a camera that turns around them&#34;&gt;
+  &lt;source src=&#34;videos/dominoes-orbit.mp4&#34; type=&#34;video/mp4&#34;&gt;
+&lt;/video&gt;
+
+```bash
+mitsuba-video render dominoes --res 960x540 --spp 128 --look plain --zoom 1.9
+mitsuba-video render dominoes --res 960x540 --spp 128 --look plain --zoom 1.7 --camera orbit --orbit-degrees 150
+```
+
+## How one image is made {#one-image}
+
+*Diagram: Image 50 of the dominoes. Only the first box comes from the physics.*
+
+1. **Place the objects.** For each of the 25 objects the recording gives three numbers for where it is and four for how it is turned. That is 175 numbers per image, and 171 KB for the whole film.
+2. **Add what a film set needs.** The tool brings a lamp, a floor and a camera. None of them exists in the recording.
+3. **Follow the light.** From each pixel, a path leaves the camera, hits something, bounces and goes on, eight bounces at most. If it finds light on the way, it brings some back, coloured by what it touched. This is why the metal ball shows the floor around it: nobody painted a reflection.
+4. **Average.** One path is a lucky or unlucky guess. The pixel gets the average of 128 of them.
+5. **Make the film.** FFmpeg joins the images at 30 a second.
+
+Step 4 decides both the quality and the wait. Here is the same corner of the same image:
+
+![The same dominoes drawn four times: very grainy with 1 path per pixel, grainy with 4, softer with 16, nearly smooth with 64](https://antoineboucher.info/CV/blog/projects/notes/mistubavideo/images/light-paths.webp &#34;1 and 4 light paths per pixel above, 16 and 64 below.&#34;)
+
+| Light paths per pixel | Average distance from the image with 256 |
+| ---: | ---: |
+| 1 | 22.4 |
+| 4 | 10.6 |
+| 16 | 5.4 |
+| 64 | 2.9 |
+
+The distance is in steps of brightness, out of 255. Four times more paths, and four times more work, only halve the grain. That rule is the reason for a rough setting while you search and a clean one at the end.
 
 ## What it can read and show
 
@@ -5973,6 +5940,8 @@ The test scene shows how little a recording has to say. A program writes the cub
 | 0 s | -1.2 m | 0.55 m | 0° |
 | 0.3 s | 0 m | 0.99 m | 69° |
 | 0.6 s | 1.2 m | 0.55 m | 138° |
+
+![Four rendered frames of a blue cube tumbling onto a grey floor](https://antoineboucher.info/CV/blog/projects/notes/mistubavideo/images/cube-throw.webp &#34;Four frames of the test scene, from the README.&#34;)
 
 That is a ball thrown to a friend: steady sideways, up and down in height. The command further down writes 24 such rows. No light, camera or image quality appears in them, and that is the point. Those choices belong to the render, so you can change them as often as you like.
 
@@ -6081,7 +6050,7 @@ def _update_tiles(self, value: np.ndarray, changed: np.ndarray) -&gt; None:
 
 ## Install and try it
 
-The package asks for Python 3.10 or newer; the old `main.py` asks for 3.11. FFmpeg is needed to make videos. These commands come from the README; I did not run them for this page.
+The package asks for Python 3.10 or newer; the old `main.py` asks for 3.11. FFmpeg is needed to make videos. I ran the last three for this page, on Windows with Python 3.13 and Mitsuba 3.6.4; the first four come from the README.
 
 ```bash
 git clone https://github.com/ETSim/MistubaVideo.git
@@ -6103,6 +6072,49 @@ The fixture is a generated cube toss, so you can test the whole chain without an
 
 More samples mean less grain and longer renders.
 
+## Film something of your own {#your-own}
+
+You do not need a simulator. Any program that can write positions can make a film. This one makes an orange cube bounce for two seconds, and it only needs NumPy:
+
+```python
+import json
+from pathlib import Path
+import numpy as np
+
+out = Path(&#34;bounce&#34;)
+(out / &#34;meshes&#34;).mkdir(parents=True, exist_ok=True)
+
+# A cube with 40 cm sides. Each face has its own four corners, so the edges stay sharp.
+corners = [(x, y, z) for x in (-.2, .2) for y in (-.2, .2) for z in (-.2, .2)]
+faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+lines = [&#34;v {} {} {}&#34;.format(*corners[i]) for face in faces for i in face]
+lines &#43;= [f&#34;f {n} {n &#43; 1} {n &#43; 2}\nf {n} {n &#43; 2} {n &#43; 3}&#34; for n in range(1, 24, 4)]
+(out / &#34;meshes/cube.obj&#34;).write_text(&#34;\n&#34;.join(lines))
+
+t = np.arange(60) / 30                                    # two seconds, 30 frames each
+position = np.zeros((60, 1, 3))
+position[:, 0, 0] = t - 1                                 # sideways
+position[:, 0, 1] = .3 &#43; abs(np.cos(np.pi * t))           # up and down
+orientation = np.zeros((60, 1, 4))
+orientation[:, 0] = np.c_[np.cos(t), 0 * t, 0 * t, -np.sin(t)]   # turned around z
+
+np.savez(out / &#34;poses.npz&#34;, index=np.arange(60), time=t, position=position, orientation=orientation)
+(out / &#34;manifest.json&#34;).write_text(json.dumps({
+    &#34;format&#34;: &#34;mitsuba-video.manifest&#34;, &#34;version&#34;: 1, &#34;name&#34;: &#34;Bounce&#34;, &#34;up_axis&#34;: &#34;y&#34;,
+    &#34;units&#34;: {&#34;length&#34;: &#34;m&#34;, &#34;time&#34;: &#34;s&#34;}, &#34;fields&#34;: {}, &#34;frames_file&#34;: &#34;poses.npz&#34;,
+    &#34;bodies&#34;: [{&#34;id&#34;: 0, &#34;name&#34;: &#34;cube&#34;, &#34;mesh&#34;: &#34;meshes/cube.obj&#34;, &#34;scale&#34;: 1.0, &#34;fixed&#34;: False,
+                &#34;material&#34;: {&#34;base&#34;: {&#34;albedo&#34;: [.8, .3, .05], &#34;roughness&#34;: .3}}}]}))
+```
+
+```bash
+python bounce.py
+mitsuba-video render bounce -q preview --look plain
+```
+
+I ran it as it is written here. The file `poses.npz` holds three tables: the time of each image, a position (three numbers) and a rotation (four numbers, a quaternion) for each object. Change the two formulas in the middle, and you have your own film.
+
+Each face of the cube has its own corners for a reason. When faces share them, the renderer smooths the light across the edges, and my first cube looked like a cushion.
+
 ## Where it runs and what it needs
 
 It runs on your own computer or a render machine; there is no server or account. It reads the input folder and writes frames, settings and video to an output folder. Mitsuba picks an NVIDIA GPU (CUDA), Apple Metal or the processor. Blender is optional, as a second renderer.
@@ -6114,7 +6126,7 @@ Treat source plugins as code you install and run: use only ones you trust.
 - USD input covers meshes and rigid motion; it brings no surface fields.
 - A field measures what it covers on the surface, not what the camera sees.
 - Changing the colour range of a heatmap changes how the same data looks, so keep the render settings with the video.
-- Speed depends on the scene, the samples and the hardware. This page gives no timings.
+- Speed depends on the scene, the samples and the hardware. With 128 paths, an image of the dominoes took 1.5 seconds here. Starting the tool took about 30 seconds more, once per film.
 
 A [companion article](https://antoineboucher.info/CV/blog/posts/mistubavideo-rendered-video/) introduces the project, and [TrueMapData](https://antoineboucher.info/CV/blog/projects/notes/truemapdata/) reads measured surfaces.
 
@@ -6330,7 +6342,7 @@ actors: Profile page | Flask app | Spotify | Last.fm
 Profile page -&gt; Flask app: Asks for the image
 Flask app -&gt; Spotify: Trades the refresh token for access
 Flask app -&gt; Spotify: What is playing now?
-Spotify --&gt; Flask app: Track, or the last one played
+Spotify --&gt; Flask app: Track, or a recent one
 Flask app -&gt; Last.fm: Only if Spotify refuses the sign-in
 Flask app -&gt; Flask app: Takes colours from the album art
 Flask app --&gt; Profile page: An SVG card, cached one second
@@ -6405,7 +6417,24 @@ def get_now_playing() -&gt; dict[str, Any]:
 - Lines 15-18: If the sign-in fails and Last.fm is set up, use it. Otherwise pass the error on, so the card can say what is wrong.
 - Lines 20-23: With no Spotify, use Last.fm. With neither, say so.
 
-Only sign-in errors trigger the fallback. A network failure elsewhere still shows as an error card.
+Only sign-in errors trigger the fallback. A failure elsewhere still shows as an error card.
+
+## What the card shows, case by case {#cases}
+
+I ran the server on my computer with invented answers in place of Spotify and Last.fm, and asked it for a card in each situation:
+
+| What happens | With Spotify only | With Last.fm as well |
+| --- | --- | --- |
+| A song is playing | The song | The song |
+| Nothing is playing | One of the last ten songs, at random | The same |
+| Nothing is playing, and the history is empty | **No picture at all** | The same |
+| The refresh token has expired | A message that says how to renew it | The song from Last.fm |
+| Spotify cannot be reached at sign-in | A message | The song from Last.fm |
+| Spotify answers &#34;error 500&#34; | A message | The same message |
+
+Two of these surprised me. When nothing plays, the card does not show the last song but any of the last ten: 40 requests gave me 10 different songs. Add `show_status=true` to the address and the card says &#34;Recently played&#34;, which makes it honest.
+
+The empty history is a real gap. The server prepares a message, &#34;No tracks available&#34;, then sends it with code 204. That code means &#34;there is no content&#34;, so the message is dropped on the way and the browser shows a broken picture. Code 200 would let it through. The expired token goes out with code 401, and a browser still draws that one.
 
 ## Run or host it
 
@@ -6415,7 +6444,7 @@ Copy `.env.example` to `.env`, fill one of the two services, then:
 python start.py
 ```
 
-The script makes a virtual environment, installs the requirements and opens a preview on `http://127.0.0.1:5000/preview`. To host it, the fork deploys to Vercel, where `/api/spotify` leads to the app. A `Procfile` and a Dockerfile are also there; reading the code, the Dockerfile&#39;s start command does not match the package&#39;s relative imports, so expect to fix it. These steps come from the repository; I did not run them.
+The script makes a virtual environment, installs the requirements and opens a preview on `http://127.0.0.1:5000/preview`. To host it, the fork deploys to Vercel, where `/api/spotify` leads to the app. A `Procfile` and a Dockerfile are also there. The Dockerfile&#39;s version does not start: I loaded the app the way it does, and Python stopped with `attempted relative import with no known parent package`. It copies the content of `api/` instead of the folder. The `Procfile` names the app as `api.orchestrator:app`, and that way it loads.
 
 Colours and layout are set in the address: `background_color`, `border_color`, `background_type`, `show_status` and `compact`.
 
@@ -6431,6 +6460,11 @@ Colours and layout are set in the address: `background_color`, `border_color`, `
 ## Limits
 
 The card is public: anyone with the address sees what you play. Image caches, such as GitHub&#39;s, can also make the card lag behind your music.
+
+Two settings deserve a change before you host a copy:
+
+- **The certificate check is off.** Every call to Spotify is made with `verify=False`, including the one that carries your secret and your refresh token. The traffic is still encrypted, but nothing proves that Spotify is at the other end. Removing that option is enough.
+- **The local preview is open to your network.** It listens on every address of your computer, with Flask&#39;s debug mode on. Use it on a network you trust.
 
 
 
@@ -7033,6 +7067,15 @@ Each pixel sits under a tiny red, green or blue filter, arranged in repeating sq
 ![Three views of the same patch: a gray checkerboard of pixels, the same pixels tinted red, green and blue, and the colours of the chart](https://antoineboucher.info/CV/blog/projects/notes/rawanalyser/images/bayer-to-colour.webp &#34;48 by 36 pixels of a colour chart from the repository, where four squares meet. Left, what the sensor stores. Centre, the filter over each pixel. Right, one colour made from each group of four.&#34;)
 
 On the left, the pink square at the top looks like a chequered cloth: its red pixels are bright and its blue ones dark. That pattern is the colour.
+
+Follow one pixel through the whole trip. Pick it on the picture, then move from step to step.
+
+Two things surprise most people here:
+
+- **A camera guesses most of the colour.** A sensor of 1928 by 1088 stores 2.1 million numbers, and the finished picture needs 6.3 million: a red, a green and a blue for each pixel. The other two thirds come from the neighbours. Fine stripes can fool that guess, which is why a striped shirt sometimes shows false colours in a photo.
+- **White is a decision.** The white square of this chart sends back 392 in red, 555 in green and 230 in blue, because the lamp was warm and the green filter lets more light through. The camera has to be told that this mix means white.
+
+RawAnalyser does the first two steps, the numbers and the sorting. It needs no pretty picture, because its questions are about the numbers. Here is the sorting in its code:
 
 [RawAnalyser.py](https://github.com/antoinebou12/RawAnalyser/blob/ff745802fe293ebba44bf54389509dbb95d0fe5f/RawAnalyser.py#L127-L145)
 
@@ -9675,6 +9718,49 @@ TrueMapData turns such a file into a NumPy array, the everyday grid of numbers i
 ## Turn a real surface in your browser
 
 These are measured surfaces from the repository. Turn one, drag a cross-section across it and read its roughness values; the panel also writes the matching Python for the library.
+
+## Six real scans, and what each one says {#real-scans}
+
+The repository comes with files from real instruments. Here are six of them, drawn for this page straight from the heights and lit from a low angle. No photo was used.
+
+![Six grey reliefs: a 50 euro cent coin on a blue background, a large scratched 5, a US dime with its torch, a square pyramid pressed into metal, a round crater with a splashed rim, and a flat surface cut by one straight line](https://antoineboucher.info/CV/blog/projects/notes/truemapdata/images/real-scans.webp &#34;Above: a 50 euro cent coin, the middle of a 5 pfennig coin and a US dime. Below: a hardness test, a laser mark on silicon and a very small step. Blue marks points with no measurement.&#34;)
+
+| Scan | Width | What I measured in the file |
+| --- | ---: | --- |
+| 50 euro cent coin | 24.6 mm | The coin is 23.5 mm across |
+| 5 pfennig coin, middle | 12 mm | The 5 stands about 0.04 mm above the field |
+| US dime | 19 mm | Almost all heights fit within 0.27 mm |
+| Hardness test (Vickers) | 0.027 mm | A pit 1.9 µm deep and 12.4 µm from corner to corner |
+| Laser mark on silicon | 0.114 mm | A crater 2.4 µm deep, with a rim up to 3 µm high |
+| Step | 0.49 mm | One side is 0.28 µm higher than the other |
+
+A hair is about 70 µm thick. The whole hardness test would fit across it more than twice.
+
+### Check a scan against something you know
+
+A height map always looks convincing, so I like to compare it with a fact from elsewhere.
+
+- **The pit.** A Vickers test presses a diamond pyramid into metal. The shape of the diamond is fixed by the standard: the pit should be 7 times wider, corner to corner, than it is deep. The file gives 12.4 / 1.87 = 6.6. Close, and a little low, because the edge of the pit is raised and hard to place.
+- **The coin.** A 50 euro cent coin is 24.25 mm wide. The file gives 23.5 mm. Either the rounded rim sent nothing back to the instrument, or the scale is 3% off. The file alone cannot say which.
+- **The step.** Subtract the average of the left side from the average of the right side and you get 0.25 µm. But the whole sample leans a little. Give both sides the same slope first, and the answer becomes 0.28 µm. The lean had hidden a tenth of the step.
+
+### The trap of the missing points {#missing}
+
+Instruments do not see everything. In the coin&#39;s file, 120,436 points out of 416,016 have no measurement: the blue part of the picture. The file does not leave them empty. It writes −10,000,000,000.
+
+Ask for the average height of the grid, and the answer is minus 2.9 billion millimetres. The library returns the values as they are in the file, so remove them before anything else:
+
+```python
+import numpy as np
+from tmd import TMD
+
+coin = TMD.load(&#34;examples/v2/Euro coin.tmd&#34;)
+z = coin.height_map.astype(float)
+z[z &lt; -1e9] = np.nan
+print(np.isnan(z).mean(), np.nanmin(z), np.nanmax(z))   # 0.289 -0.097 0.156
+```
+
+The dime was scanned lying on a table, so its file has no gap. Same kind of object, two habits: look at the smallest value of a new file before you trust its average.
 
 ## What a .tmd file holds
 

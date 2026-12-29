@@ -1,0 +1,69 @@
+hide circle
+entity "themes (459)" as themes {
+  id
+  --
+  name
+  parent_id
+}
+entity "sets (22 340)" as sets {
+  set_num
+  --
+  name
+  year
+  theme_id
+  num_parts
+}
+entity "inventories (38 164)" as inventories {
+  id
+  --
+  version
+  set_num
+}
+entity "inventory_parts (1 216 997)" as inventory_parts {
+  inventory_id
+  part_num
+  color_id
+  --
+  quantity
+  is_spare
+}
+entity "inventory_minifigs (21 478)" as inventory_minifigs {
+  inventory_id
+  fig_num
+  --
+  quantity
+}
+entity "minifigs (14 146)" as minifigs {
+  fig_num
+  --
+  name
+  num_parts
+}
+entity "parts (53 911)" as parts {
+  part_num
+  --
+  name
+  part_cat_id
+  part_material
+}
+entity "part_categories (67)" as part_categories {
+  id
+  --
+  name
+}
+entity "colors (266)" as colors {
+  id
+  --
+  name
+  rgb
+  is_trans
+}
+themes ||--o{ sets
+themes |o--o{ themes : parent
+sets ||--o{ inventories
+inventories ||--o{ inventory_parts
+inventories ||--o{ inventory_minifigs
+minifigs ||--o{ inventory_minifigs
+parts ||--o{ inventory_parts
+colors ||--o{ inventory_parts
+part_categories ||--o{ parts

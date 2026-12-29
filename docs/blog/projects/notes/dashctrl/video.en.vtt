@@ -1,0 +1,30 @@
+WEBVTT
+
+NOTE script 7bfcc24b2018078c
+
+00:00:00.500 --> 00:00:02.202
+Home servers written as files
+
+00:00:03.472 --> 00:00:08.853
+One computer at home can run several others inside it, each created by clicking through a page.
+
+00:00:09.173 --> 00:00:14.576
+DashCTRL is where I learned to write those machines down, so the same one can be made twice.
+
+00:00:15.846 --> 00:00:19.647
+Terraform reads what should exist and compares it with what does.
+
+00:00:19.967 --> 00:00:24.579
+The hypervisor, Proxmox or XCP-ng, creates only what is missing.
+
+00:00:25.849 --> 00:00:29.989
+Prepare one machine with everything inside, then copy it when you need another.
+
+00:00:30.309 --> 00:00:34.224
+Or hand a blank machine its instructions, read once at the first start.
+
+00:00:34.544 --> 00:00:39.164
+On the page, fix a broken deployment one tick at a time and see what it was hiding.
+
+00:00:40.434 --> 00:00:43.538
+Some of it never worked. Those are the parts that taught me the most.

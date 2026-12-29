@@ -278,17 +278,6 @@
         "Préparation d'assets d'animation 2D pour la réalité augmentée."
       ]
     },
-    "LLM2SVG": {
-      "category": "web-design",
-      "why_good": [
-        "Structured prompt engineering framework and Python validator generating crisp, valid SVG illustrations from LLM responses.",
-        "Générateur et validateur Python d'illustrations vectorielles SVG à partir de descriptions en langage naturel."
-      ],
-      "use_case": [
-        "Automated vector icon and diagram generation for design systems.",
-        "Génération automatisée d'icônes et d'illustrations vectorielles pour systèmes de design."
-      ]
-    },
     "architecture": {
       "category": "web-design",
       "why_good": [
@@ -478,17 +467,6 @@
       "use_case": [
         "Nonlinear continuous contact mechanics in 3D physics engines.",
         "Mécanique du contact continu non linéaire pour moteurs physiques."
-      ]
-    },
-    "Maestro": {
-      "category": "algorithms-tools",
-      "why_good": [
-        "Optical Music Recognition (OMR) pipeline translating sheet music scans into MIDI score sequences.",
-        "Pipeline de reconnaissance optique de partitions musicales (OMR) convertissant des images en fichiers MIDI."
-      ],
-      "use_case": [
-        "Digitization of physical sheet music for playback and editing.",
-        "Numérisation de partitions musicales physiques pour écoute et arrangement."
       ]
     },
     "RawAnalyser": {

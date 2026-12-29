@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/novatorem/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-25
+- Mis à jour: 2026-12-29
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/novatorem
@@ -40,7 +40,7 @@ actors: Page de profil | Application Flask | Spotify | Last.fm
 Page de profil -> Application Flask: Demande l'image
 Application Flask -> Spotify: Échange le jeton contre un accès
 Application Flask -> Spotify: Qu'est-ce qui joue ?
-Spotify --> Application Flask: Le morceau, ou le dernier écouté
+Spotify --> Application Flask: Le morceau, ou un récent
 Application Flask -> Last.fm: Seulement si Spotify refuse la connexion
 Application Flask -> Application Flask: Tire les couleurs de la pochette
 Application Flask --> Page de profil: Une carte SVG, en cache une seconde
@@ -115,7 +115,24 @@ def get_now_playing() -> dict[str, Any]:
 - Lignes 15-18 : Si la connexion échoue et que Last.fm est prêt, on l'utilise. Sinon l'erreur remonte, pour que la carte dise ce qui ne va pas.
 - Lignes 20-23 : Sans Spotify, on prend Last.fm. Sans aucun des deux, on le dit.
 
-Seules les erreurs de connexion déclenchent le repli. Une panne réseau ailleurs donne toujours une carte d'erreur.
+Seules les erreurs de connexion au compte déclenchent le repli. Une panne ailleurs donne toujours une carte d'erreur.
+
+## Ce que montre la carte, cas par cas {#cases}
+
+J'ai lancé le serveur sur mon ordinateur, avec des réponses inventées à la place de Spotify et de Last.fm, et je lui ai demandé une carte dans chaque situation :
+
+| Ce qui arrive | Avec Spotify seulement | Avec Last.fm en plus |
+| --- | --- | --- |
+| Une chanson joue | La chanson | La chanson |
+| Rien ne joue | Une des dix dernières, au hasard | Pareil |
+| Rien ne joue, et l'historique est vide | **Aucune image** | Pareil |
+| Le jeton de renouvellement est expiré | Un message qui dit comment le renouveler | La chanson de Last.fm |
+| Spotify est injoignable à la connexion | Un message | La chanson de Last.fm |
+| Spotify répond « erreur 500 » | Un message | Le même message |
+
+Deux de ces cas m'ont surpris. Quand rien ne joue, la carte ne montre pas la dernière chanson, mais n'importe laquelle des dix dernières : 40 demandes m'ont donné 10 chansons différentes. Ajoutez `show_status=true` à l'adresse et la carte dit « Recently played », ce qui la rend honnête.
+
+L'historique vide est un vrai trou. Le serveur prépare un message, « No tracks available », puis l'envoie avec le code 204. Ce code veut dire « il n'y a pas de contenu » : le message se perd en route et le navigateur montre une image brisée. Le code 200 le laisserait passer. Le jeton expiré part avec le code 401, et celui-là, un navigateur l'affiche quand même.
 
 ## Le lancer ou l'héberger
 
@@ -125,7 +142,7 @@ Copiez `.env.example` vers `.env`, remplissez l'un des deux services, puis :
 python start.py
 ```
 
-Le script crée un environnement virtuel, installe les dépendances et ouvre un aperçu à `http://127.0.0.1:5000/preview`. Pour l'héberger, ce fork se déploie sur Vercel, où `/api/spotify` mène à l'application. Il y a aussi un `Procfile` et un Dockerfile ; à la lecture du code, la commande de démarrage du Dockerfile ne convient pas aux importations relatives du paquet, attendez-vous à la corriger. Ces étapes viennent du dépôt ; je ne les ai pas exécutées.
+Le script crée un environnement virtuel, installe les dépendances et ouvre un aperçu à `http://127.0.0.1:5000/preview`. Pour l'héberger, ce fork se déploie sur Vercel, où `/api/spotify` mène à l'application. Il y a aussi un `Procfile` et un Dockerfile. La version du Dockerfile ne démarre pas : j'ai chargé l'application comme il le fait, et Python s'est arrêté avec `attempted relative import with no known parent package`. Il copie le contenu de `api/` au lieu du dossier. Le `Procfile` nomme l'application `api.orchestrator:app`, et de cette façon elle se charge.
 
 Les couleurs et la mise en page se règlent dans l'adresse : `background_color`, `border_color`, `background_type`, `show_status` et `compact`.
 
@@ -141,5 +158,10 @@ Les couleurs et la mise en page se règlent dans l'adresse : `background_color`
 ## Les limites
 
 La carte est publique : quiconque a l'adresse voit ce que vous écoutez. Les caches d'images, comme celui de GitHub, peuvent aussi mettre la carte en retard sur votre musique.
+
+Deux réglages méritent un changement avant d'héberger une copie :
+
+- **La vérification du certificat est coupée.** Chaque appel à Spotify se fait avec `verify=False`, y compris celui qui porte votre secret et votre jeton de renouvellement. Le trafic reste chiffré, mais rien ne prouve que Spotify est au bout. Il suffit de retirer cette option.
+- **L'aperçu local est ouvert à votre réseau.** Il écoute sur toutes les adresses de votre ordinateur, avec le mode de débogage de Flask. Servez-vous-en sur un réseau de confiance.
 
 
