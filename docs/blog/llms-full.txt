@@ -648,6 +648,30 @@ The script found two more things. Thirteen boxes carry figures, and only one of 
 
 Three sums are not much. But they can run each time the map changes, and nobody recounts a drawing by hand every month.
 
+## If one machine dies {#failover}
+
+The same numbers answer a question a drawing never raises. If a machine stops, can the two others take its guests?
+
+*Diagram: The three machines at home and the memory promised to each guest, as the text file gives them.*
+
+With every guest using all its memory, losing Proxmox leaves five guests with nowhere to go. Losing the storage box leaves two, and losing the small hypervisor leaves one. Nothing is spare, because one machine holds two thirds of the memory.
+
+Lower the slider and the answer changes. A virtual machine rarely uses all it was promised. Still, Proxmox can only be replaced when the guests use 30% of their share or less.
+
+For a home lab, that is acceptable. What the exercise gives you is an order: decide today which two guests must come back first, and write it next to the map.
+
+## Two maps, a year apart {#year}
+
+The drawn version was last saved in August 2022. The text version entered the repository in July 2023. I read the names in both files and compared them:
+
+| Services | Which ones |
+| --- | --- |
+| On both maps (12) | Caddy, Teleport, Uptime Kuma, Jellyfin, Deluge, Jackett, Radarr, Sonarr, Bazarr, NZBHydra2, Portainer, Minecraft |
+| Only drawn, in 2022 (2) | FileStash, WordsEnigma |
+| Only in the text, in 2023 (14) | OpenVPN, Home Assistant, Go2RTC, Plex, Netdata, Prometheus, Grafana, JupyterNotebook, AI News Tracker, Marketwatch, Freqtrade, Parsec, Steam, Blob Storage |
+
+In a year, the lab learned to run the house, watch itself and host the trading bots of a student club. No single picture tells that story. Two dated ones do, so keep the old map when you draw the next.
+
 ## Draw it yourself
 
 ```bash
@@ -664,7 +688,7 @@ A diagram of your own network tells a stranger what to look for. Leave out addre
 ## Limits {#limits}
 
 - It is a snapshot. Nothing checks it against the real machines.
-- The two versions do not show the same services.
+- The two versions show the lab at two dates, so [they do not list the same services](#year).
 - One property sits on the wrong box, and the memory of one machine does not add up, as shown above.
 - The README&#39;s first link points to an older account name and may not work.
 
@@ -3600,7 +3624,7 @@ It asks for no account and no data. One thing to know if you reuse the code: it 
 
 You want one file from a project, and the site offers the whole repository as a ZIP, or several clicks through to the raw view. This Chrome extension put a small icon next to each name in the file list. Click it on a file and it downloads; click it on a folder and it opens the folder.
 
-It no longer works. The README says so, and the repository is archived. It is kept here as a short lesson in what a browser extension can do, and why it can stop doing it.
+It no longer works. The README says so, and the repository is archived. It is kept here as a short lesson in what a browser extension can do, and why it can stop doing it. The page ends with [a small version that works today](#rebuilt).
 
 ![Two file lists with a small icon beside each name and a size beside each file: GitLab behind, GitHub in front](https://antoineboucher.info/CV/blog/projects/notes/githubsimplefiledownloader/images/both-sites.webp &#34;The extension in 2019, on GitLab and on GitHub. Folders get the icon but no size.&#34;)
 
@@ -3709,22 +3733,114 @@ Give the script a few links and see where the guess goes wrong. Try the reposito
 
 The page already held a better clue. GitHub writes `blob` in the link of a file and `tree` in the link of a folder, so one look at that word would have been enough.
 
-## Looking at it today
+## Rebuilt for today, in two files {#rebuilt}
 
-To read the code or repair it, load the folder as an unpacked extension. The README does not give these steps; they are Chrome&#39;s usual ones for developers, and a current Chrome will refuse the old format until `manifest.json` is updated to version 3.
+In December 2026 I wrote the idea again, for GitHub only, with the lessons above. It fits in two small files.
+
+![Today&#39;s GitHub file list, with a small arrow button after .gitignore, README.md and manifest.json, and none after the two folders](https://antoineboucher.info/CV/blog/projects/notes/githubsimplefiledownloader/images/rebuilt.webp &#34;The new version on the old project&#39;s own page. Folders get no button.&#34;)
+
+`manifest.json` says where the script may run:
+
+```json
+{
+  &#34;manifest_version&#34;: 3,
+  &#34;name&#34;: &#34;One file from GitHub&#34;,
+  &#34;version&#34;: &#34;2.0&#34;,
+  &#34;content_scripts&#34;: [
+    { &#34;matches&#34;: [&#34;https://github.com/*&#34;], &#34;js&#34;: [&#34;add.js&#34;] }
+  ]
+}
+```
+
+`add.js` does the work:
+
+```javascript
+const LIST = &#39;table[aria-labelledby=&#34;folders-and-files&#34;]&#39;;
+const IS_FILE = /^\/[^/]&#43;\/[^/]&#43;\/blob\//;
+
+async function save(path) {
+  const answer = await fetch(&#34;https://raw.githubusercontent.com&#34; &#43; path.replace(&#34;/blob/&#34;, &#34;/&#34;));
+  if (!answer.ok) return alert(&#34;GitHub answered &#34; &#43; answer.status);
+  const link = document.createElement(&#34;a&#34;);
+  const bytes = await answer.arrayBuffer();
+  link.href = URL.createObjectURL(new Blob([bytes], { type: &#34;application/octet-stream&#34; }));
+  link.download = decodeURIComponent(path.split(&#34;/&#34;).pop());
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+function addButtons() {
+  for (const link of document.querySelectorAll(LIST &#43; &#34; a[href]:not([data-seen])&#34;)) {
+    link.dataset.seen = &#34;yes&#34;;
+    const path = link.getAttribute(&#34;href&#34;).split(/[?#]/)[0];
+    if (!IS_FILE.test(path)) continue;
+    const button = document.createElement(&#34;button&#34;);
+    button.textContent = &#34;↓&#34;;
+    button.title = &#34;Download &#34; &#43; link.textContent;
+    button.onclick = () =&gt; save(path);
+    link.after(button);
+  }
+}
+
+addButtons();
+new MutationObserver(addButtons).observe(document.body, { childList: true, subtree: true });
+```
+
+Three decisions separate it from the version of 2019:
+
+| In 2019 | Now | Why |
+| --- | --- | --- |
+| Looks for `td.content`, a class name | Looks for `/blob/` in the link | Addresses are shared and bookmarked, so GitHub changes them far less often than its style names |
+| Downloads every file when the page opens | Downloads one file, on a click | A folder of 200 files no longer means 200 requests |
+| Reads the file as text | Copies the bytes | A picture stays a picture |
+
+**One click, one file**
+
+```text
+actors: You | Extension | GitHub page | Raw file host
+Extension -&gt; GitHub page: Finds the links that contain blob
+Extension -&gt; GitHub page: Adds an arrow after each one
+You -&gt; GitHub page: Click an arrow
+Extension -&gt; Raw file host: Asks for that one file
+Raw file host --&gt; Extension: Its bytes
+Extension --&gt; You: Saves them under the same name
+```
+
+The last line of the script watches the page. GitHub changes the list without reloading when you open a folder, so the arrows must be added again each time.
+
+### What I checked
+
+I loaded it in a clean Chromium and let a script do the clicking:
+
+- The old script would find nothing: today&#39;s page has no `td.content` at all.
+- `manifest.json` and a picture of 8,190 bytes arrived identical to the originals. Git names each file by a fingerprint of its content, and the fingerprints matched.
+- The arrows come back after opening a folder.
+- My first try saved `LICENSE` as `LICENSE.txt`. The browser saw text and added an ending. Calling the bytes `octet-stream`, which means &#34;just bytes&#34;, stopped it.
+
+It has limits. It shows no sizes, it leaves GitLab and Bitbucket out, and it is made for public projects. It will also break one day, if GitHub renames its list. There is only one line to repair.
+
+### Try it
+
+1. Put the two files above in an empty folder.
+2. Open `chrome://extensions` and turn on Developer mode.
+3. Choose &#34;Load unpacked&#34; and pick the folder.
+4. Open any public project on GitHub.
+
+The old code is still there to read. A current Chrome refuses to load it, because its `manifest.json` declares version 2 of the format.
 
 ```bash
 git clone https://github.com/antoinebou12/GithubSimpleFileDownloader.git
-# then: chrome://extensions, Developer mode, &#34;Load unpacked&#34;
 ```
 
-## Access it needs
+## Access the old one asked for
 
 | It asks for | For | What to know |
 | --- | --- | --- |
 | Pages on github.com, gitlab.com and bitbucket.org | Adding the icons | It runs on every page of those sites |
 | `contentSettings` permission | Declared in the manifest | I found no code that uses it |
 | Network | Fetching files and their pages | With your signed-in session on the same site |
+
+The rebuilt one asks for a single thing, the pages of github.com.
 
 
 
@@ -4565,7 +4681,7 @@ Take this invented file, with one job and one school:
 }
 ```
 
-I followed it through the code by hand, without running the theme:
+I added a name, which the theme requires, and ran it:
 
 | In the file | What the code leaves for the template | What the page prints |
 | --- | --- | --- |
@@ -4585,7 +4701,9 @@ The same idea repeats for volunteering, education, awards and publications. It c
 
 ## My own résumé, put through it {#own}
 
-This site keeps my résumé in the same format, so in December 2026 I gave that file to the theme&#39;s code. The part that prepares the data is the real one. For what gets printed, I read the template.
+This site keeps my résumé in the same format, so in December 2026 I gave that file to the theme and opened the result.
+
+![A résumé page with a round photo at the top, the About and Work Experience boxes on the left, and Contact and Education on the right](https://antoineboucher.info/CV/blog/projects/notes/jsonresume-theme-kendall/images/my-resume.webp &#34;My résumé in the Kendall theme. In the education box, the end year comes first: that is the one line my copy changes.&#34;)
 
 | In my file | On the page |
 | --- | --- |
@@ -4597,19 +4715,56 @@ This site keeps my résumé in the same format, so in December 2026 I gave that 
 
 Nothing here is a crash. A theme prints what it knows and stays silent about the rest, so the page looks complete. Before you send a résumé made this way, count: does the page have as many sections as your file has lists?
 
+## Give the certificates back {#certificates}
+
+The missing section takes eleven lines in `resume.template`, placed just before the skills. Mustache can ask a list for its length, so the JavaScript needs no change:
+
+```html
+{{#certificates.length}}
+&lt;!-- CERTIFICATES --&gt;
+&lt;div class=&#34;box&#34;&gt;
+  &lt;h2&gt;&lt;i class=&#34;fas fa-certificate ico&#34;&gt;&lt;/i&gt; Certificates&lt;/h2&gt;
+  &lt;ul class=&#34;list-group&#34;&gt;
+    {{#certificates}}
+    &lt;li class=&#34;list-group-item&#34;&gt;&lt;b&gt;{{name}}&lt;/b&gt;, {{issuer}} {{date}}&lt;/li&gt;
+    {{/certificates}}
+  &lt;/ul&gt;
+&lt;/div&gt;
+{{/certificates.length}}
+```
+
+I ran my file through the theme again: the 12 certificates are there, between Education and Skills. With an empty list, or with no list at all, no title appears.
+
+I have not proposed it to the original project, and my copy does not contain it. It shows where to add a section of your own.
+
 ## Use it
 
-You need Node.js and the JSON Resume command line tool. These commands follow the README; I did not run them.
+The shortest way needs only Node.js. Copy the project, put your `resume.json` in its folder, and let the theme write one page. That is how I made the picture above:
 
 ```bash
 git clone https://github.com/antoinebou12/jsonresume-theme-kendall.git
 cd jsonresume-theme-kendall
 npm install
+```
+
+```bash
+node -e &#39;
+const fs = require(&#34;fs&#34;), theme = require(&#34;./index.js&#34;);
+const resume = JSON.parse(fs.readFileSync(&#34;resume.json&#34;, &#34;utf8&#34;));
+fs.writeFileSync(&#34;resume.html&#34;, theme.render(resume));
+&#39;
+```
+
+Those last quotes are for a Unix style terminal. In PowerShell, put the three lines in a file named `make.js` and run `node make.js`.
+
+The README uses the JSON Resume command line tool instead, which also shows a preview while you write. I did not run these:
+
+```bash
 npm install -g resume-cli
 resume serve --theme .
 ```
 
-Put your `resume.json` in the folder, or create one with `resume init`. Note that `--theme kendall` would load the published theme, not this copy. To keep a PDF, print the page from your browser: a second style sheet hides the photo and the link addresses.
+You can create a first file with `resume init`. Note that `--theme kendall` would load the published theme, not this copy. To keep a PDF, print the page from your browser: a second style sheet hides the photo and the link addresses. My ten jobs take four Letter pages, so shorten the file before you print it for an employer.
 
 ## Access it needs
 

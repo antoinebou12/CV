@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/jsonresume-theme-kendall/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-26
+- Updated: 2026-12-30
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/jsonresume-theme-kendall
@@ -97,7 +97,7 @@ Take this invented file, with one job and one school:
 }
 ```
 
-I followed it through the code by hand, without running the theme:
+I added a name, which the theme requires, and ran it:
 
 | In the file | What the code leaves for the template | What the page prints |
 | --- | --- | --- |
@@ -117,7 +117,9 @@ The same idea repeats for volunteering, education, awards and publications. It c
 
 ## My own résumé, put through it {#own}
 
-This site keeps my résumé in the same format, so in December 2026 I gave that file to the theme's code. The part that prepares the data is the real one. For what gets printed, I read the template.
+This site keeps my résumé in the same format, so in December 2026 I gave that file to the theme and opened the result.
+
+![A résumé page with a round photo at the top, the About and Work Experience boxes on the left, and Contact and Education on the right](https://antoineboucher.info/CV/blog/projects/notes/jsonresume-theme-kendall/images/my-resume.webp "My résumé in the Kendall theme. In the education box, the end year comes first: that is the one line my copy changes.")
 
 | In my file | On the page |
 | --- | --- |
@@ -129,19 +131,56 @@ This site keeps my résumé in the same format, so in December 2026 I gave that 
 
 Nothing here is a crash. A theme prints what it knows and stays silent about the rest, so the page looks complete. Before you send a résumé made this way, count: does the page have as many sections as your file has lists?
 
+## Give the certificates back {#certificates}
+
+The missing section takes eleven lines in `resume.template`, placed just before the skills. Mustache can ask a list for its length, so the JavaScript needs no change:
+
+```html
+{{#certificates.length}}
+<!-- CERTIFICATES -->
+<div class="box">
+  <h2><i class="fas fa-certificate ico"></i> Certificates</h2>
+  <ul class="list-group">
+    {{#certificates}}
+    <li class="list-group-item"><b>{{name}}</b>, {{issuer}} {{date}}</li>
+    {{/certificates}}
+  </ul>
+</div>
+{{/certificates.length}}
+```
+
+I ran my file through the theme again: the 12 certificates are there, between Education and Skills. With an empty list, or with no list at all, no title appears.
+
+I have not proposed it to the original project, and my copy does not contain it. It shows where to add a section of your own.
+
 ## Use it
 
-You need Node.js and the JSON Resume command line tool. These commands follow the README; I did not run them.
+The shortest way needs only Node.js. Copy the project, put your `resume.json` in its folder, and let the theme write one page. That is how I made the picture above:
 
 ```bash
 git clone https://github.com/antoinebou12/jsonresume-theme-kendall.git
 cd jsonresume-theme-kendall
 npm install
+```
+
+```bash
+node -e '
+const fs = require("fs"), theme = require("./index.js");
+const resume = JSON.parse(fs.readFileSync("resume.json", "utf8"));
+fs.writeFileSync("resume.html", theme.render(resume));
+'
+```
+
+Those last quotes are for a Unix style terminal. In PowerShell, put the three lines in a file named `make.js` and run `node make.js`.
+
+The README uses the JSON Resume command line tool instead, which also shows a preview while you write. I did not run these:
+
+```bash
 npm install -g resume-cli
 resume serve --theme .
 ```
 
-Put your `resume.json` in the folder, or create one with `resume init`. Note that `--theme kendall` would load the published theme, not this copy. To keep a PDF, print the page from your browser: a second style sheet hides the photo and the link addresses.
+You can create a first file with `resume init`. Note that `--theme kendall` would load the published theme, not this copy. To keep a PDF, print the page from your browser: a second style sheet hides the photo and the link addresses. My ten jobs take four Letter pages, so shorten the file before you print it for an employer.
 
 ## Access it needs
 

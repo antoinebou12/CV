@@ -1,7 +1,7 @@
 ---
 title: "GithubSimpleFileDownloader : un seul fichier d'un dépôt"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-26
+lastmod: 2026-12-30
 description: "Une extension de 2019 qui ajoutait un bouton de téléchargement dans GitHub, GitLab et Bitbucket, et la taille des fichiers dans les deux premiers."
 translationKey: repository-note-githubsimplefiledownloader
 repository_note: "GithubSimpleFileDownloader"
@@ -124,19 +124,109 @@ Donnez quelques liens au script et voyez où il se trompe. Essayez le dépôt qu
 
 La page donnait déjà un meilleur indice. GitHub écrit `blob` dans le lien d'un fichier et `tree` dans celui d'un dossier : regarder ce mot aurait suffi.
 
-## La regarder aujourd'hui
+## Refaite pour aujourd'hui, en deux fichiers {#rebuilt}
 
-Pour lire le code ou le réparer, chargez le dossier comme extension non empaquetée. Le README ne donne pas ces étapes ; ce sont les étapes habituelles de Chrome pour les développeurs, et un Chrome actuel refusera l'ancien format tant que `manifest.json` n'est pas porté à la version 3.
+En décembre 2026, j'ai réécrit l'idée, pour GitHub seulement, avec les leçons qui précèdent. Elle tient dans deux petits fichiers.
+
+![La liste de fichiers de GitHub aujourd'hui, avec un petit bouton en forme de flèche après .gitignore, README.md et manifest.json, et aucun après les deux dossiers](images/rebuilt.webp "La nouvelle version, sur la page de l'ancien projet. Les dossiers n'ont pas de bouton.")
+
+`manifest.json` dit où le script a le droit de s'exécuter :
+
+```json
+{
+  "manifest_version": 3,
+  "name": "One file from GitHub",
+  "version": "2.0",
+  "content_scripts": [
+    { "matches": ["https://github.com/*"], "js": ["add.js"] }
+  ]
+}
+```
+
+`add.js` fait le travail :
+
+```javascript
+const LIST = 'table[aria-labelledby="folders-and-files"]';
+const IS_FILE = /^\/[^/]+\/[^/]+\/blob\//;
+
+async function save(path) {
+  const answer = await fetch("https://raw.githubusercontent.com" + path.replace("/blob/", "/"));
+  if (!answer.ok) return alert("GitHub answered " + answer.status);
+  const link = document.createElement("a");
+  const bytes = await answer.arrayBuffer();
+  link.href = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
+  link.download = decodeURIComponent(path.split("/").pop());
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+function addButtons() {
+  for (const link of document.querySelectorAll(LIST + " a[href]:not([data-seen])")) {
+    link.dataset.seen = "yes";
+    const path = link.getAttribute("href").split(/[?#]/)[0];
+    if (!IS_FILE.test(path)) continue;
+    const button = document.createElement("button");
+    button.textContent = "↓";
+    button.title = "Download " + link.textContent;
+    button.onclick = () => save(path);
+    link.after(button);
+  }
+}
+
+addButtons();
+new MutationObserver(addButtons).observe(document.body, { childList: true, subtree: true });
+```
+
+Trois décisions la séparent de la version de 2019 :
+
+| En 2019 | Maintenant | Pourquoi |
+| --- | --- | --- |
+| Cherche `td.content`, un nom de classe | Cherche `/blob/` dans le lien | Les adresses se partagent et se gardent en favori, alors GitHub les change bien moins souvent que ses noms de style |
+| Télécharge tous les fichiers à l'ouverture | Télécharge un fichier, sur un clic | Un dossier de 200 fichiers ne veut plus dire 200 requêtes |
+| Lit le fichier comme du texte | Copie les octets | Une image reste une image |
+
+{{< sequence title="Un clic, un fichier" >}}
+actors: Vous | Extension | Page GitHub | Fichiers bruts
+Extension -> Page GitHub: Trouve les liens qui contiennent blob
+Extension -> Page GitHub: Ajoute une flèche après chacun
+Vous -> Page GitHub: Cliquez sur une flèche
+Extension -> Fichiers bruts: Demande ce fichier seulement
+Fichiers bruts --> Extension: Ses octets
+Extension --> Vous: Les enregistre sous le même nom
+{{< /sequence >}}
+
+La dernière ligne du script surveille la page. GitHub change la liste sans tout recharger quand on ouvre un dossier : il faut donc remettre les flèches chaque fois.
+
+### Ce que j'ai vérifié
+
+Je l'ai chargée dans un Chromium tout neuf, et un script a fait les clics :
+
+- L'ancien script ne trouverait rien : la page d'aujourd'hui n'a aucun `td.content`.
+- `manifest.json` et une image de 8 190 octets sont arrivés identiques aux originaux. Git nomme chaque fichier d'après une empreinte de son contenu, et les empreintes concordaient.
+- Les flèches reviennent quand on ouvre un dossier.
+- Mon premier essai enregistrait `LICENSE` sous le nom `LICENSE.txt`. Le navigateur voyait du texte et ajoutait une terminaison. Annoncer les octets comme `octet-stream`, c'est-à-dire « juste des octets », a réglé la question.
+
+Elle a ses limites. Elle ne montre pas les tailles, elle laisse de côté GitLab et Bitbucket, et elle est faite pour les projets publics. Elle cassera aussi un jour, si GitHub renomme sa liste. Il n'y aura qu'une ligne à réparer.
+
+### L'essayer
+
+1. Placez les deux fichiers ci-dessus dans un dossier vide.
+2. Ouvrez `chrome://extensions` et activez le mode développeur.
+3. Choisissez « Charger l'extension non empaquetée », puis le dossier.
+4. Ouvrez n'importe quel projet public sur GitHub.
+
+L'ancien code se lit encore. Un Chrome actuel refuse de le charger, parce que son `manifest.json` déclare la version 2 du format.
 
 ```bash
 git clone https://github.com/antoinebou12/GithubSimpleFileDownloader.git
-# then: chrome://extensions, Developer mode, "Load unpacked"
 ```
 
-## Les accès nécessaires
+## Les accès que l'ancienne demandait
 
 | Elle demande | Pour | À savoir |
 | --- | --- | --- |
 | Les pages de github.com, gitlab.com et bitbucket.org | Ajouter les icônes | Elle s'exécute sur toutes les pages de ces sites |
 | La permission `contentSettings` | Déclarée dans le manifeste | Je n'ai trouvé aucun code qui l'utilise |
 | Le réseau | Aller chercher les fichiers et leurs pages | Avec votre session ouverte sur le même site |
+
+La nouvelle ne demande qu'une chose, les pages de github.com.

@@ -207,4 +207,37 @@ for (const lang of LANGS) {
     await demo.locator('[data-in="rule"]').selectOption('MOM');
     await expect(out).toContainText(lang === 'fr' ? 'Aucun titre' : 'No stock');
   });
+
+  test(`only one pair of settings treats every visitor correctly ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/infrastructure/'));
+    const demo = page.locator('[data-lab="guard"]'), good = demo.locator('.ok');
+    await demo.scrollIntoViewIfNeeded();
+    for (const [rule, who, right] of [['yes', 'last', 1], ['yes', 'any', 1], ['yes', 'relay', 0], ['no', 'last', 2], ['no', 'any', 2], ['no', 'relay', 3]] as const) {
+      await demo.locator('[data-in="rule"]').selectOption(rule);
+      await demo.locator('[data-in="who"]').selectOption(who);
+      await expect(good).toHaveCount(right);
+    }
+  });
+
+  test(`the log report flags a backup article and lets a plain page through ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/infrastructure/'));
+    const demo = page.locator('[data-lab="suspect"]'), out = demo.locator('[data-out]');
+    await demo.scrollIntoViewIfNeeded();
+    await demo.locator('[data-pick]').selectOption('/posts/backup-plan/');
+    await expect(out).toContainText(lang === 'fr' ? 'fausse alerte' : 'false alarm');
+    await demo.locator('[data-in="uri"]').fill('/projects/');
+    await expect(out).toContainText(lang === 'fr' ? 'Rien n’est signalé' : 'Nothing flagged');
+  });
+
+  test(`losing Proxmox leaves five guests outside, and none at 30% ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/architecture/'));
+    const demo = page.locator('[data-lab="failover"]'), out = demo.locator('[data-out]');
+    await demo.scrollIntoViewIfNeeded();
+    await demo.locator('[data-in="off"]').selectOption('0');
+    await expect(out).toContainText('5 ');
+    await demo.locator('[data-in="use"]').fill('35');
+    await expect(out).toContainText('1 ');
+    await demo.locator('[data-in="use"]').fill('30');
+    await expect(out).toContainText(lang === 'fr' ? 'Tout entre' : 'Everything fits');
+  });
 }

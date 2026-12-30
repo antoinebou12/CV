@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/githubsimplefiledownloader/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-26
+- Updated: 2026-12-30
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/GithubSimpleFileDownloader
@@ -20,7 +20,7 @@
 
 You want one file from a project, and the site offers the whole repository as a ZIP, or several clicks through to the raw view. This Chrome extension put a small icon next to each name in the file list. Click it on a file and it downloads; click it on a folder and it opens the folder.
 
-It no longer works. The README says so, and the repository is archived. It is kept here as a short lesson in what a browser extension can do, and why it can stop doing it.
+It no longer works. The README says so, and the repository is archived. It is kept here as a short lesson in what a browser extension can do, and why it can stop doing it. The page ends with [a small version that works today](#rebuilt).
 
 ![Two file lists with a small icon beside each name and a size beside each file: GitLab behind, GitHub in front](https://antoineboucher.info/CV/blog/projects/notes/githubsimplefiledownloader/images/both-sites.webp "The extension in 2019, on GitLab and on GitHub. Folders get the icon but no size.")
 
@@ -129,21 +129,113 @@ Give the script a few links and see where the guess goes wrong. Try the reposito
 
 The page already held a better clue. GitHub writes `blob` in the link of a file and `tree` in the link of a folder, so one look at that word would have been enough.
 
-## Looking at it today
+## Rebuilt for today, in two files {#rebuilt}
 
-To read the code or repair it, load the folder as an unpacked extension. The README does not give these steps; they are Chrome's usual ones for developers, and a current Chrome will refuse the old format until `manifest.json` is updated to version 3.
+In December 2026 I wrote the idea again, for GitHub only, with the lessons above. It fits in two small files.
+
+![Today's GitHub file list, with a small arrow button after .gitignore, README.md and manifest.json, and none after the two folders](https://antoineboucher.info/CV/blog/projects/notes/githubsimplefiledownloader/images/rebuilt.webp "The new version on the old project's own page. Folders get no button.")
+
+`manifest.json` says where the script may run:
+
+```json
+{
+  "manifest_version": 3,
+  "name": "One file from GitHub",
+  "version": "2.0",
+  "content_scripts": [
+    { "matches": ["https://github.com/*"], "js": ["add.js"] }
+  ]
+}
+```
+
+`add.js` does the work:
+
+```javascript
+const LIST = 'table[aria-labelledby="folders-and-files"]';
+const IS_FILE = /^\/[^/]+\/[^/]+\/blob\//;
+
+async function save(path) {
+  const answer = await fetch("https://raw.githubusercontent.com" + path.replace("/blob/", "/"));
+  if (!answer.ok) return alert("GitHub answered " + answer.status);
+  const link = document.createElement("a");
+  const bytes = await answer.arrayBuffer();
+  link.href = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
+  link.download = decodeURIComponent(path.split("/").pop());
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
+
+function addButtons() {
+  for (const link of document.querySelectorAll(LIST + " a[href]:not([data-seen])")) {
+    link.dataset.seen = "yes";
+    const path = link.getAttribute("href").split(/[?#]/)[0];
+    if (!IS_FILE.test(path)) continue;
+    const button = document.createElement("button");
+    button.textContent = "↓";
+    button.title = "Download " + link.textContent;
+    button.onclick = () => save(path);
+    link.after(button);
+  }
+}
+
+addButtons();
+new MutationObserver(addButtons).observe(document.body, { childList: true, subtree: true });
+```
+
+Three decisions separate it from the version of 2019:
+
+| In 2019 | Now | Why |
+| --- | --- | --- |
+| Looks for `td.content`, a class name | Looks for `/blob/` in the link | Addresses are shared and bookmarked, so GitHub changes them far less often than its style names |
+| Downloads every file when the page opens | Downloads one file, on a click | A folder of 200 files no longer means 200 requests |
+| Reads the file as text | Copies the bytes | A picture stays a picture |
+
+**One click, one file**
+
+```text
+actors: You | Extension | GitHub page | Raw file host
+Extension -> GitHub page: Finds the links that contain blob
+Extension -> GitHub page: Adds an arrow after each one
+You -> GitHub page: Click an arrow
+Extension -> Raw file host: Asks for that one file
+Raw file host --> Extension: Its bytes
+Extension --> You: Saves them under the same name
+```
+
+The last line of the script watches the page. GitHub changes the list without reloading when you open a folder, so the arrows must be added again each time.
+
+### What I checked
+
+I loaded it in a clean Chromium and let a script do the clicking:
+
+- The old script would find nothing: today's page has no `td.content` at all.
+- `manifest.json` and a picture of 8,190 bytes arrived identical to the originals. Git names each file by a fingerprint of its content, and the fingerprints matched.
+- The arrows come back after opening a folder.
+- My first try saved `LICENSE` as `LICENSE.txt`. The browser saw text and added an ending. Calling the bytes `octet-stream`, which means "just bytes", stopped it.
+
+It has limits. It shows no sizes, it leaves GitLab and Bitbucket out, and it is made for public projects. It will also break one day, if GitHub renames its list. There is only one line to repair.
+
+### Try it
+
+1. Put the two files above in an empty folder.
+2. Open `chrome://extensions` and turn on Developer mode.
+3. Choose "Load unpacked" and pick the folder.
+4. Open any public project on GitHub.
+
+The old code is still there to read. A current Chrome refuses to load it, because its `manifest.json` declares version 2 of the format.
 
 ```bash
 git clone https://github.com/antoinebou12/GithubSimpleFileDownloader.git
-# then: chrome://extensions, Developer mode, "Load unpacked"
 ```
 
-## Access it needs
+## Access the old one asked for
 
 | It asks for | For | What to know |
 | --- | --- | --- |
 | Pages on github.com, gitlab.com and bitbucket.org | Adding the icons | It runs on every page of those sites |
 | `contentSettings` permission | Declared in the manifest | I found no code that uses it |
 | Network | Fetching files and their pages | With your signed-in session on the same site |
+
+The rebuilt one asks for a single thing, the pages of github.com.
 
 

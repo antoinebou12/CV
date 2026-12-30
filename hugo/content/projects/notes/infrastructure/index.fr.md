@@ -2,7 +2,7 @@
 title: "Infrastructure du site, décrite dans des fichiers"
 linkTitle: "Infrastructure du site"
 date: 2026-12-24T12:30:00-05:00
-lastmod: 2026-12-24
+lastmod: 2026-12-30
 description: "Des fichiers Terraform, Ansible et Caddy qui créent, configurent et testent le serveur devant mes sites, avec une seule commande."
 translationKey: private-infrastructure
 private: true
@@ -89,6 +89,50 @@ Elles sont écrites dans un `justfile`, un menu de noms courts pour de longues c
 Terraform et Ansible peuvent tous deux modifier les noms du site. Pour éviter qu’ils se les disputent, Terraform laisse un petit drapeau qui dit « je gère les noms principaux ». Ansible le lit, vérifie que ces noms existent et n’y touche pas.
 
 La même idée vaut ailleurs. L’adresse du serveur n’est écrite nulle part à la main : Terraform l’apprend, et Ansible la lit à cet endroit.
+
+## Les questions que Caddy pose d’abord {#checks}
+
+Avant de servir une page, Caddy pose jusqu’à trois questions, toujours dans le même ordre. Chaque site choisit celles qu’il veut.
+
+{{< diagram "checks" "Un seul oui suffit pour arrêter une demande. Une page que seuls les robots demandent, c’est par exemple la page de connexion d’un outil que je n’utilise pas." >}}
+
+## Le gardien qui tenait sa liste à l’envers {#guard}
+
+C’est un filtre qui répond à la deuxième question, par oui ou par non. Son mode d’emploi donne toujours le même genre d’exemple : servir la page quand le filtre dit oui. Son oui veut donc dire « cette personne peut entrer ».
+
+J’avais écrit ma règle comme une interdiction : quand le filtre dit oui, refuser. Ça se lit bien. Ça refuse aussi toutes les visites ordinaires, et ça laisse entrer les rares personnes qu’il fallait arrêter. Aucun outil ne s’est plaint, parce que le fichier ne contient aucune faute d’orthographe. Caddy a démarré, il a répondu, et mes vérifications ne regardaient rien d’autre.
+
+Il y a un deuxième piège, commun à tous les sites placés derrière un relais comme Cloudflare. Caddy voit l’adresse du relais, pas celle de la personne. Le relais écrit la vraie sur une note jointe à la demande, et n’importe qui peut écrire une telle note. Il faut dire à Caddy de ne la croire que si elle vient du relais.
+
+Réglez le gardien vous-même. Une seule combinaison sur six traite bien tout le monde.
+
+{{< try "guard" >}}
+
+Le premier piège se répare avec un mot, `not` :
+
+```text
+@outside {
+    not {
+        maxmind_geolocation {
+            db_path /etc/caddy/GeoLite2-Country.mmdb
+            deny_countries XX
+        }
+    }
+}
+respond @outside "Access denied" 403
+```
+
+Ce que j’en retiens : après avoir touché à une règle qui peut refuser des gens, il faut ouvrir le site comme le ferait n’importe qui. Un déploiement qui finit en vert dit seulement que la machine tourne.
+
+## Ce que le rapport des journaux attrape {#suspects}
+
+Le rapport produit par `just analyze-logs` classe les demandes étranges en huit familles, en cherchant des motifs connus dans chaque adresse. Essayez un exemple, puis écrivez la vôtre.
+
+{{< try "suspect" >}}
+
+Pour savoir s’il se trompe souvent, je lui ai donné les 547 adresses du plan de ce site. Il n’en a signalé aucune. Les fausses alertes viennent d’ailleurs : le mot « backup », une apostrophe dans une recherche, deux tirets de suite.
+
+Je lis donc le rapport comme une liste de choses à regarder, pas comme un verdict. Et il regarde le passé. Quand une demande y apparaît, Caddy a déjà répondu.
 
 ## Les permissions nécessaires
 

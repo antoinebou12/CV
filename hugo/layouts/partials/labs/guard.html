@@ -1,0 +1,20 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="guard" hidden>
+  <p class="demo-ask">{{ if $fr }}Quels réglages traitent bien les trois visiteurs ?{{ else }}Which settings treat all three visitors correctly?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Le gardien refuse{{ else }}The guard refuses{{ end }}
+      <select data-in="rule">
+        <option value="yes">{{ if $fr }}quand le filtre dit oui{{ else }}when the filter says yes{{ end }}</option>
+        <option value="no">{{ if $fr }}quand le filtre dit non{{ else }}when the filter says no{{ end }}</option>
+      </select></label>
+    <label>{{ if $fr }}L’adresse qu’il regarde{{ else }}The address it looks at{{ end }}
+      <select data-in="who">
+        <option value="last">{{ if $fr }}celle de la dernière machine{{ else }}that of the last machine{{ end }}</option>
+        <option value="any">{{ if $fr }}celle qui est écrite, par n’importe qui{{ else }}the one written down, by anybody{{ end }}</option>
+        <option value="relay">{{ if $fr }}celle écrite par le relais seulement{{ else }}the one written by the relay only{{ end }}</option>
+      </select></label>
+  </div>
+  <ul class="guard-list" data-list></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Visiteurs et adresses inventés. Le filtre dit oui quand l’adresse ne vient pas d’un pays refusé, comme le module <code>maxmind_geolocation</code> de Caddy avec <code>deny_countries</code>.{{ else }}The visitors and addresses are invented. The filter says yes when the address is not from a refused country, like Caddy’s <code>maxmind_geolocation</code> module with <code>deny_countries</code>.{{ end }}</p>
+</div>
