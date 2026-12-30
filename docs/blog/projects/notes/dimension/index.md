@@ -1,32 +1,75 @@
 # Dimension: a graphics and physics workspace in Rust
 
-> A Rust workspace for learning graphics from the matrix up: linear algebra, rendering, kinematics and physics you can run in a browser.
+> Build a physics scene in Dimension Studio, or open one of 200 live demos. Everything runs on math, collision and physics code I wrote in Rust.
 
 - HTML page: https://antoineboucher.info/CV/blog/projects/notes/dimension/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/dimension/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-30
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/Dimension
-- Created: 2026-02-02. Last activity: 2026-12-20
-- Commits: 15. Stars: 0. License: MIT
-- Languages: Rust 64%, JavaScript 32%, HTML 3%
+- Created: 2026-02-02. Last activity: 2026-12-30
+- Commits: 192. Stars: 0. License: MIT
+- Languages: Rust 75%, JavaScript 17%, TypeScript 4%, HTML 2%
 
 
 
 ## Why it exists
 
-A graphics program leans on code that most people never open: matrix libraries, renderers, physics solvers. Dimension is a place to write those pieces and see how they fit. It starts with how a matrix sits in memory and ends with robot arms that reach for a ball.
+A graphics program leans on code that most people never open: matrix libraries, renderers, physics solvers. Dimension is a place to write those pieces and see how they fit. It starts with how a matrix sits in memory and ends with a studio where boxes, water and robot arms move in one scene.
 
 It suits a student or a Rust developer who wants to read a whole path from numbers to pixels, and change any step of it. It is a learning workspace. Established libraries do each of these jobs with more users behind them.
 
-## Try it here
+## Dimension Studio
+
+Dimension now has its own editor, with a 3D space and a 2D space. You put things in a scene, press Play, and the physics code of this project moves them. You can also cut them, break them or send them along a path. It opens in a browser tab, with no account and nothing to install.
+
+![Dimension Studio: a marble column and a pane of glass breaking on a tiled floor, with the list of objects and the physics settings on the right and a timeline below](https://antoineboucher.info/CV/blog/projects/notes/dimension/images/dimension-studio.webp "A steel ball has just gone through a pane of glass and a marble column. The red marks on the timeline show when each one broke.")
+
+**[Open Dimension Studio](https://antoinebou12.github.io/Dimension/editor/)**
+
+Making a scene goes like this:
+
+1. **Add things.** Boxes, balls, water, cloth, ropes, joints or lights. You can also drop in a 3D file (glTF, OBJ, STL, USD) or a robot (URDF).
+2. **Set how they behave.** Each object has a weight, a friction and a bounce, and can break when something hits it hard. The World tab changes gravity and the method that computes the motion.
+3. **Press Play.** Step moves one instant forward, and Reset puts everything back at the start. The timeline records the run, so you can return to any moment and go on from there.
+4. **Keep it.** Save the scene as a file, copy a link that contains all of it, or export it with its motion as glTF or USD.
+
+*Diagram: A scene is one description. The physics reads it, and the same text becomes the file or the link.*
+
+## Try a ramp, then open it in the Studio
+
+Here is the smallest useful experiment: one block on one slope. Tilt it, change the grip, and see if you can guess when it lets go.
+
+The slope pulls harder as it gets steeper, and friction can only hold back so much. The block lets go when the tangent of the tilt passes the grip. Its weight plays no part: a heavier block is pulled harder and also held harder, by the same factor.
+
+The demo above uses the school formula. The Studio works the same ramp out step by step, with collisions. Over 121 combinations of tilt and grip, the two agreed every time on whether the block slides, and after one second their answers were never more than 12 cm apart.
+
+## Six scenes to open
+
+Each picture opens the real Studio with that scene ready. Press Play and watch. Change anything you like: you work on a copy, so nothing breaks.
+
+The Studio comes with 33 scenes like these, 22 in 3D and 11 in 2D. To send one of your own to somebody, use Copy link. The whole scene is inside the link, so nothing is stored on a server.
+
+An AI assistant can use the Studio too. The repository has a small local program, `dimension-studio-mcp`, with 16 tools to build a scene, run it, measure what happened and return a picture.
+
+## Four toys in this page {#try-it-here}
 
 This is my Rust code running in the page, converted to JavaScript so there is nothing to install. Pick one of the small demos: robot arms, jellies, blocks to break or a route across mountains.
 
 The motion, the collisions and the route come from my library. The drawing, and a little damping that keeps the jellies calm, were added for this page.
+
+## One page per algorithm
+
+The Studio puts everything together. The [demo site](https://antoinebou12.github.io/Dimension/) takes it apart: more than 200 pages, each about one idea, with something to drag or go through step by step. These are good places to start.
+
+Physics playground | https://antoinebou12.github.io/Dimension/demos/playground/ | Water, jelly and crates in one world
+Rigid solvers | https://antoinebou12.github.io/Dimension/demos/solvers/ | Three methods hold up the same tower with a heavy box on top
+Robot arms | https://antoinebou12.github.io/Dimension/demos/ik/ | Several ways to reach a target, compared on one arm
+Boxes in a tree | https://antoinebou12.github.io/Dimension/demos/bvh/ | How to skip most of the collision tests
+Cut and join | https://antoinebou12.github.io/Dimension/demos/csg/ | Add two shapes, or take one out of the other
 
 ## What is in the box
 
@@ -34,18 +77,22 @@ The repository is one Cargo workspace. Each folder is a crate, which is Rust's w
 
 | Crate | Job |
 | --- | --- |
+| `editor` | Dimension Studio, in the browser |
+| `exchange` | Whole scenes written and read as glTF, USD, OBJ or STL |
 | `mathlib` | Dense and sparse matrices, decompositions, solvers, graphs, noise, 3D transforms |
+| `algorithms` | Short classics that need no library: cloth, fluids, compression, JPEG, a small language model |
 | `collision` | Boxes, spheres, capsules, rays, and trees that speed up the search |
-| `render` | A scene tree drawn with wgpu, in a window or a web canvas |
-| `kinematics` | Jointed arms and several ways to make their tip reach a target |
-| `physics` | Particles, rigid and soft bodies with position-based dynamics |
+| `physics` | Rigid bodies, soft bodies and water, with three solvers for the rigid ones and three for the soft ones |
 | `geometry` | Meshes: voxels, tetrahedra, boolean operations, remeshing, smoothing |
+| `kinematics` | Jointed arms and six ways to make their tip reach a target |
+| `render` | 3D scenes drawn with wgpu, in a window or a web canvas |
 | `parse` | Readers for OBJ, glTF, PLY, BVH, JSON and other formats |
 | `network`, `neural` | Server messages (gRPC, HTTP, WebSocket) and embeddings of text or images |
+| `python` | The same algorithms, called from Python |
 
-The workspace holds about 900 tests. I did not run them for this page, so I make no claim about how many pass or how fast anything is. The root README still describes only `mathlib`; `AGENTS.md` and the `docs` folder are closer to the code.
+The workspace holds about 3,100 tests. I did not run them for this page, so I make no claim about how many pass or how fast anything is.
 
-*Diagram: Arrows point to what a crate is built on. Everything rests on mathlib.*
+*Diagram: The main crates. Arrows point to what a crate is built on, and mathlib is under almost everything.*
 
 ## A matrix is a list with a rule
 
@@ -158,7 +205,7 @@ Graphics card --> You: The new picture
 == Next frame
 ```
 
-The repository has its own demo site too, built from the same crates as WebAssembly and published with GitHub Pages on each push to `main`.
+The Studio and the [demo site](https://antoinebou12.github.io/Dimension/) are built from the same crates as WebAssembly, and published with GitHub Pages on each push to `main`.
 
 *Diagram: Two ways out of the same Rust source: the repository's demo site and the demo on this page.*
 
@@ -178,7 +225,7 @@ The demo site is then a folder of static files, usually served on port 3000. Any
 
 ## What it needs
 
-- A browser with WebAssembly for the repository's demos; the GPU parts need WebGPU.
+- A browser with WebAssembly for the Studio and the demos. The Studio draws with WebGPU, or with WebGL 2 where that is missing. A few demos need WebGPU.
 - A graphics card for the native `render` window.
 - The network to download crates, and models if you use the downloader in the `neural` crate.
 - No account or token. The `network` crate opens ports only when you start its server.

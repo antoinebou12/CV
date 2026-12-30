@@ -295,3 +295,36 @@ for (const lang of LANGS) {
     await expect(out).toContainText(lang === 'fr' ? '8,02' : '8.02');
   });
 }
+
+// Dimension Studio reads ?scene= as base64url JSON and ?start= as the name of a ready-made scene. The hosted Studio is not opened here: only what the page hands over is checked.
+const sceneOf = (href: string) => JSON.parse(Buffer.from(new URL(href).searchParams.get('scene')!, 'base64url').toString('utf8'));
+for (const lang of LANGS) {
+  test(`the ramp says when the block slides and carries its settings to the Studio ${lang}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(blog(lang, 'projects/notes/dimension/'));
+    const demo = page.locator('[data-lab="ramp"]'), out = demo.locator('[data-out]'), open = demo.locator('[data-open]'), drop = demo.locator('[data-drop]');
+    const set = (tilt: number, grip: number) => demo.evaluate((d, v) => { for (const [name, value] of Object.entries(v)) { const i = d.querySelector<HTMLInputElement>(`[data-in="${name}"]`)!; i.value = String(value); i.dispatchEvent(new Event('input', { bubbles: true })); } }, { tilt, grip });
+    await demo.scrollIntoViewIfNeeded();
+    await set(30, 0.3); // 9.81 (sin 30° - 0.3 cos 30°) / 2 = 1.18 m
+    await expect(out).toHaveText(lang === 'fr' ? /0,58.*1,18/ : /0\.58.*1\.18/);
+    const block = demo.locator('.block').locator('..'), before = await block.getAttribute('transform');
+    await drop.click();
+    expect(await block.getAttribute('transform'), 'the block has moved').not.toBe(before);
+    const scene = sceneOf((await open.getAttribute('href'))!), [, ramp, box] = scene.nodes;
+    expect([ramp.rotation_deg[2], box.rotation_deg[2], ramp.physics.friction, box.physics.friction, scene.sim.global_friction]).toEqual([-30, -30, 0.3, 0.3, 1]);
+    await set(16, 0.3); // atan 0.3 = 16.7°
+    await expect(out).toHaveText(lang === 'fr' ? /tient.*16,6/ : /holds.*16\.6/);
+    await expect(drop).toBeDisabled();
+  });
+
+  test(`the six Studio scenes have their own link and a picture ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/dimension/'));
+    const links = page.locator('.studio-scenes a');
+    await expect(links).toHaveCount(6);
+    for (const link of await links.all()) {
+      expect(await link.getAttribute('href')).toMatch(/\/Dimension\/editor\/\?start=[a-z-]+$/);
+      await link.scrollIntoViewIfNeeded();
+      await expect.poll(() => link.locator('img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(720);
+    }
+  });
+}
