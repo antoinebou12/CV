@@ -2341,6 +2341,14 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/posts/codepen-demos-antoinebou13/" />
   </url>
   <url>
+    <loc>https://antoineboucher.info/CV/blog/travels/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/travels/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/travels/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/travels/" />
+  </url>
+  <url>
     <loc>https://antoineboucher.info/CV/blog/search/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -4723,6 +4731,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/posts/codepen-demos-antoinebou13/" />
     <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/posts/codepen-demos-antoinebou13/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/posts/codepen-demos-antoinebou13/" />
+  </url>
+  <url>
+    <loc>https://antoineboucher.info/CV/blog/fr/travels/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://antoineboucher.info/CV/blog/travels/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://antoineboucher.info/CV/blog/fr/travels/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://antoineboucher.info/CV/blog/travels/" />
   </url>
   <url>
     <loc>https://antoineboucher.info/CV/blog/fr/search/</loc>
