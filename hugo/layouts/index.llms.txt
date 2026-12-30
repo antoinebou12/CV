@@ -38,6 +38,7 @@
 ## {{ if $fr }}Autres sections{{ else }}Other sections{{ end }}
 
 {{ with site.GetPage "/recipes" }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description | plainify }}
+{{ end }}{{ with site.GetPage "/travels" }}- [{{ .Title }}]({{ .Permalink }}index.md): {{ .Description | plainify }}
 {{ end }}{{ with site.GetPage "/search" }}- [{{ .Title }}]({{ .Permalink }}): {{ if $fr }}recherche et navigation par étiquette{{ else }}search and tag browsing{{ end }}
 {{ end }}- [{{ if $fr }}Flux RSS{{ else }}RSS feed{{ end }}]({{ "index.xml" | absURL }})
 - [{{ if $fr }}Index de recherche (JSON){{ else }}Search index (JSON){{ end }}]({{ "index.json" | absURL }})

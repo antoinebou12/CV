@@ -98,6 +98,9 @@ jobs:
           python scripts/build/generate_podcasts.py --check
           python scripts/build/generate_project_videos.py --check
 
+      - name: Travels page gives no exact place or date
+        run: python scripts/build/travel_photos.py --check
+
       - name: Script tests
         run: |
           pip install pytest

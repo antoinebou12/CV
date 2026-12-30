@@ -17,7 +17,7 @@ if ($LASTEXITCODE -ne 0) { throw 'test_render_resume_md failed' }
 python scripts/tests/test_spellcheck.py
 if ($LASTEXITCODE -ne 0) { throw 'test_spellcheck failed' }
 
-foreach ($script in @('build_cv_page.py', 'build_resume.py', 'generate_cv.py', 'build_agent_home.py', 'generate_podcasts.py', 'generate_project_videos.py')) {
+foreach ($script in @('build_cv_page.py', 'build_resume.py', 'generate_cv.py', 'build_agent_home.py', 'generate_podcasts.py', 'generate_project_videos.py', 'travel_photos.py')) {
     python "scripts/build/$script" --check
     if ($LASTEXITCODE -ne 0) { throw "$script --check failed (run it without --check, then commit the result)" }
 }

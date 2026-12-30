@@ -39,6 +39,11 @@ pageRef = "/recipes"
 weight = 15
 
 [[languages.en.menus.main]]
+name = "Travels"
+pageRef = "/travels"
+weight = 16
+
+[[languages.en.menus.main]]
 name = "Search"
 pageRef = "/search"
 weight = 20
@@ -72,6 +77,11 @@ weight = 12
 name = "Recettes"
 pageRef = "/recipes"
 weight = 15
+
+[[languages.fr.menus.main]]
+name = "Voyages"
+pageRef = "/travels"
+weight = 16
 
 [[languages.fr.menus.main]]
 name = "Recherche"
