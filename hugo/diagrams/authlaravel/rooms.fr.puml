@@ -1,0 +1,12 @@
+start
+:Quelqu'un demande /admin;
+if (Connecté ?) then (non)
+  :Refus, erreur 403;
+  stop
+endif
+if (Rôle administrateur ?) then (non)
+  :Retour au tableau de bord;
+  stop
+endif
+:La liste des comptes;
+stop

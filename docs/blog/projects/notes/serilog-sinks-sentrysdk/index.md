@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/serilog-sinks-sentrysdk/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-30
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/Serilog.Sinks.SentrySDK
@@ -24,7 +24,7 @@ A sink is Serilog's word for a destination: a file, the console, or here Sentry.
 
 ## What it does
 
-| Feature | State, from reading the code |
+| Feature | State, from the code and my trials |
 | --- | --- |
 | Send messages and exceptions | Works. Levels are translated to Sentry levels |
 | Turn log properties into extras and tags | Works. Names listed in `tags` become tags |
@@ -110,6 +110,26 @@ Change 512 to another number and compare the two sides. Then set the level to De
 
 The message on the right keeps its braces. That is on purpose: Sentry groups events that share a message, so a thousand failed orders become one problem with a thousand occurrences, and the order number stays a field you can filter.
 
+## One fault, one problem
+
+Sentry's main screen is a list of problems, and each problem gathers the events that look alike. That grouping is what makes it readable. With this sink's default settings the grouping breaks: every event carries its own stamp, called a fingerprint, so a fault that happens 40 times fills 40 lines.
+
+*Diagram: The same failed order, three times. Only the tracing setting changes.*
+
+Move the sliders, then change the two boxes one after the other.
+
+To be sure, I ran the published package, version 1.0.7.2, against a small program that stands in for Sentry and writes down what it receives:
+
+| Trial | What arrived |
+| --- | --- |
+| The same error three times, default settings | 3 events with 3 different fingerprints, and 3 performance records |
+| The same error three times, tracing off | 3 events without a fingerprint, so Sentry groups them by their message |
+| 100 `Information` lines, default settings | 100 events and 100 performance records |
+| A value missing, or one name used twice | Nothing |
+| `$"Order {id} failed"` instead of a template | A different message each time, and no order number to filter on |
+
+The last row is a habit to lose. The dollar sign fills the sentence in before Serilog sees it, so the order number is no longer a field.
+
 ## Install and run
 
 ```bash
@@ -117,14 +137,25 @@ dotnet add package Serilog.Sinks.SentrySDK
 ```
 
 ```csharp
+using Serilog;
+using Serilog.Sinks.SentrySDK;
+
 var log = new LoggerConfiguration()
-    .WriteTo.Sentry("Sentry DSN", enableTracing: false)
+    .WriteTo.Sentry("Sentry DSN",
+        enableTracing: false,
+        restrictedToMinimumLevel: "Error",
+        sendDefaultPii: false,
+        debug: false)
     .CreateLogger();
 
-log.Error("This error goes to Sentry.");
+log.Error("Order {OrderId} failed", 512);
 ```
 
-The DSN is the address and key of your Sentry project. These lines follow the README; I did not build them for this page. The same settings can go in the `Serilog` section of `appsettings.json`.
+The DSN is the address and key of your Sentry project. I built and ran these settings with version 1.0.7.2: one event per error, no private stamp, and no name of the person logged in to the machine.
+
+Keep both `using` lines, and keep at least one named setting such as `enableTracing`. The package brings two other Sentry sinks along with it, and each has its own `WriteTo.Sentry`. The short form in the README, with the DSN alone, does not compile with this version, because the compiler cannot tell which one you mean.
+
+The same settings can go in the `Serilog` section of `appsettings.json`.
 
 By default the sink forwards `Information` and above. The README says that only errors are captured by default, but the code passes `Information`; set `restrictedToMinimumLevel: "Error"` if errors are all you want.
 
@@ -135,9 +166,10 @@ For a web app, add the companion package and `app.AddSentryContext()`. Two demos
 | Setting or data | Default | What to know |
 | --- | --- | --- |
 | `dsn` | Required | The sink refuses to start without it. Keep it out of the repository |
-| `sendDefaultPii` | `true` | Lets the SDK include personal information. Turn it off unless you need it |
-| `isEnvironmentUser` | `true` | Reports the operating system user name |
-| `debug` | `true` | The SDK writes its own diagnostic messages |
+| `sendDefaultPii` | `true` | Lets the SDK include personal information. In my trials, turning it off was enough to keep the user name out |
+| `isEnvironmentUser` | `true` | Reports the operating system user name with every event |
+| `serverName` | The machine's name | Sent with every event. Set it to a name you are willing to share |
+| `debug` | `true` | The SDK writes its own diagnostic messages, and advises against it in production |
 | `enableTracing` | `true` | Every log creates a transaction, at a sample rate of 1.0 |
 | Network | Outbound HTTPS | To the Sentry server named by the DSN |
 
@@ -145,12 +177,12 @@ The sink calls `SentrySdk.Init` itself. Do not also initialize the SDK elsewhere
 
 ## Limits
 
-These come from reading the code, not from a run against Sentry.
+The first, second and fourth showed up in my trials. The others come from reading the code. I did not test against the real Sentry service.
 
-- With tracing on, each event gets a fingerprint made of the template and the new span's id. The id is different every time, so Sentry would treat repeats of one error as separate issues. Turning tracing off avoids it.
+- With tracing on, each event gets a fingerprint made of the template and the new span's id. The id is different every time, so repeats of one error arrive as separate issues. Turning tracing off avoids it.
 - A transaction per log line uses up performance quota quickly on a busy service.
 - The ASP.NET middleware attaches the request as a property named `SinkHttpContext`. The sink has no code that reads it back into Sentry's request and user fields, although factory classes for that exist.
-- A name in the template needs exactly one value. If a value is missing, or the same name appears twice and is not a tag, the code that builds the extras throws, and that event is not captured. Serilog's other sinks still write the line.
+- A name in the template needs exactly one value. If a value is missing, or the same name appears twice and is not a tag, the code that builds the extras throws, and that event is not captured. Serilog's other sinks still write the line. The loss is easy to miss, so test your templates.
 - Without the `HttpContextDestructingPolicy`, Serilog would copy the request's public properties, headers and cookies included, into that property. Check what reaches Sentry before you use it with real users.
 
 

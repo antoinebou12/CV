@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/another-install-script/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-25
+- Updated: 2026-12-30
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/another-install-script
@@ -35,7 +35,7 @@ You pick what you want in a text window that works over SSH, and the script does
 | Remove Container | Stops and removes the chosen ones |
 | Uninstall, Backup | Both run `uninstall.sh`; the backup code is not wired to the menu yet |
 
-There are about 80 service folders: password manager, Git servers, notes, media players, monitoring, chat and more. The README calls the project a work in progress, tested only on Ubuntu 18.04.
+The menu offers 82 services: password manager, Git servers, notes, media players, monitoring, chat and more. The README calls the project a work in progress, tested only on Ubuntu 18.04.
 
 ## The first run
 
@@ -100,6 +100,26 @@ Say you want `whoami`, a tiny web server that answers with details about the req
 
 The script can be a copy of `containers/sonarr/sonarr.sh` with the name and the port changed. Forget the last row and nothing complains: the service is simply missing from the menu, because the menu skips anything not marked `implemented: yes`. This recipe comes from reading the code. I did not run it.
 
+## Do the services get along?
+
+Each folder was written on its own, and a server has only one port 8080. Tick the services you would like and see who arrives first.
+
+Two separate things can go wrong. Two services may ask for the same port, and then the second one does not start. Or `config.yml`, which the firewall step reads, may list another port than the one the Compose file opens. Gitea answers on 3000, but the firewall is told about 8008.
+
+I went through the whole menu with a script, and asked today's Docker Compose to read every file. No service was started.
+
+*Diagram: What becomes of the 82 services offered by the menu. Passing these checks does not prove that a service works.*
+
+| Check | Services | An example |
+| --- | --- | --- |
+| The menu finds no script or function of that name | 8 | `traefik` is offered, but has no folder |
+| Docker Compose refuses the file | 17 | Minecraft mixes two ways of writing its variables |
+| No fault found so far | 57 | Jellyfin, Sonarr, FreshRSS |
+
+Among those 57, two groups still collide: DailyNotes and DashMachine both want port 5000, while Heimdall, Mailcow and OpenLDAP all want 8080. For eleven of the 57, the firewall list does not match the Compose file.
+
+The repair is to change the number on the left in `ports`, for example `8081:8080`, and to write the same number in `config.yml`. A better design would read the ports from the Compose file, so the two lists could not drift apart.
+
 ## Running as root only when needed
 
 Installing packages needs administrator rights. Most of the script asks for them one command at a time.
@@ -159,7 +179,7 @@ A warning about the firewall. Docker writes its own network rules, so a publishe
 
 ## What I expect to break
 
-The code targets an Ubuntu release that is now old. The Ubuntu branch of the Docker step points at Docker's Debian repository, and Compose 1.25.0 is long outdated. The reverse proxy menu functions only print their name.
+The 25 services above come first. The code also targets an Ubuntu release that is now old. The Ubuntu branch of the Docker step points at Docker's Debian repository, and Compose 1.25.0 is long outdated. Most images have no fixed version either, so what you install today is not what was tested then. The reverse proxy menu functions only print their name.
 
 The roadmap in the README lists Traefik with a subdomain per container, automatic updates and backups, better tests and a rewrite in Python. The README also names [DasherControl](https://github.com/antoinebou12/DasherControl) as the successor.
 

@@ -1,0 +1,13 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="passrule" hidden>
+  <p class="demo-ask">{{ if $fr }}Quelle règle est vraiment appliquée ?{{ else }}Which rule is really applied?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Un mot de passe inventé{{ else }}A made-up password{{ end }}<input type="text" data-in="word" value="password" maxlength="60" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+  </div>
+  <table class="passrule-table">
+    <thead><tr><th scope="col">{{ if $fr }}Règle{{ else }}Rule{{ end }}</th><th scope="col">{{ if $fr }}Votre mot{{ else }}Your word{{ end }}</th><th scope="col">{{ if $fr }}Vérifiée par le labo&nbsp;?{{ else }}Checked by the lab?{{ end }}</th></tr></thead>
+    <tbody data-rows></tbody>
+  </table>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Les règles sont celles de Laravel. Rien n’est envoyé ni gardé, mais n’écrivez pas un vrai mot de passe ici. La recherche dans les listes de mots de passe volés est laissée de côté.{{ else }}The rules are Laravel’s. Nothing is sent or kept, but do not type a real password here. The lookup in lists of stolen passwords is left out.{{ end }}</p>
+</div>

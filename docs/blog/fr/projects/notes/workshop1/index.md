@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/workshop1/index.md
 - Publié: 2026-10-24
-- Mis à jour: 2026-12-25
+- Mis à jour: 2026-12-30
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/AlgoETS/Workshop1
@@ -64,6 +64,26 @@ Le projet trace les moyennes de 9, 12, 20, 26, 50, 100 et 200 jours pour qu'on v
 Déplacez le curseur pour sentir le compromis. Une période courte réagit tout de suite, une longue prend son temps.
 
 Faites ensuite durer le saut un seul jour. La moyenne courte bondit et retombe, la longue le remarque à peine. Aucune période ne convient aux deux cas : chacune choisit entre réagir tôt et ignorer le bruit.
+
+## Suivre le croisement, est-ce payant ?
+
+Le graphique pose une question que l'atelier laisse ouverte. Quand la moyenne rapide passe au-dessus de la lente, on aime dire « acheter », et « vendre » quand elle repasse dessous. Le fichier du projet contient 1 257 jours de prix d'Apple : on peut donc essayer.
+
+Avec 9 et 20 jours, la règle change un dollar en 3,89 $ en cinq ans, contre 3,38 $ pour qui achète une fois et attend. Cela ressemble à une découverte. Bougez maintenant un curseur. J'ai essayé 402 paires de moyennes, de 5 et 10 jours jusqu'à 60 et 200, et seulement 6 font mieux que l'attente. Les six emploient des moyennes très courtes. Un résultat qui disparaît dès qu'on change un peu un nombre est le plus souvent de la chance.
+
+Cochez ensuite la dernière case, de nouveau avec 9 et 20 jours. La même règle donne maintenant 8,02 $, parce qu'elle se sert du prix de ce soir pour décider quoi faire ce matin.
+
+*Schéma : Une moyenne qui contient la clôture du jour n'est connue qu'une fois la journée finie.*
+
+C'est un piège courant quand on teste une idée de placement, et on y tombe facilement. Avec pandas, la différence tient dans un seul `.shift(1)` :
+
+```python
+signal = df['EMA_9'] > df['EMA_20']
+held = signal.shift(1, fill_value=False)   # décidé hier soir, détenu aujourd'hui
+growth = (1 + df['close'].pct_change().where(held, 0)).cumprod()
+```
+
+Une dernière prudence. Apple a été choisie parce que tout le monde la connaît, et son cours a beaucoup monté pendant ces années. Le même essai sur une action qui a chuté raconterait autre chose.
 
 ## La même action, une fois à l'envers
 

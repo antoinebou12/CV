@@ -1,0 +1,6 @@
+[data-lab="passrule"] .passrule-table { display: table; width: 100%; margin: 1.25rem 0 0; }
+[data-lab="passrule"] .passrule-table :is(th, td) { text-align: left; vertical-align: top; }
+[data-lab="passrule"] .passrule-table tbody th { font-weight: 400; }
+[data-lab="passrule"] .passrule-table .pass { color: var(--lab-a); font-weight: 600; }
+[data-lab="passrule"] .passrule-table .fail { color: var(--lab-b); font-weight: 600; }
+[data-lab="passrule"] .demo-say { min-height: 3.4em; }

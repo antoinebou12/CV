@@ -1,0 +1,13 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="peek" hidden>
+  <p class="demo-ask">{{ if $fr }}Suivre le croisement fait-il mieux que ne rien faire ?{{ else }}Does following the crossing beat doing nothing?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Moyenne rapide, en jours&nbsp;:{{ else }}Fast average, in days:{{ end }} <span class="val" data-fastout></span><input type="range" data-in="fast" min="5" max="60" value="9"></label>
+    <label>{{ if $fr }}Moyenne lente, en jours&nbsp;:{{ else }}Slow average, in days:{{ end }} <span class="val" data-slowout></span><input type="range" data-in="slow" min="10" max="200" step="5" value="20"></label>
+    <label class="demo-check"><input type="checkbox" data-in="peek"> {{ if $fr }}Tricher : décider avec le prix du soir même{{ else }}Cheat: decide with tonight’s price{{ end }}</label>
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="a">{{ if $fr }}Suivre le croisement{{ else }}Follow the crossing{{ end }}</li><li class="c">{{ if $fr }}Acheter et attendre{{ else }}Buy and wait{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Apple, du 20 septembre 2018 au 19 septembre 2023, avec les prix enregistrés dans l’atelier (dividendes compris). Sans frais ni impôts. Ce n’est pas un conseil de placement.{{ else }}Apple, 20 September 2018 to 19 September 2023, with the prices saved in the workshop (dividends included). No fees and no taxes. This is not investment advice.{{ end }}</p>
+</div>

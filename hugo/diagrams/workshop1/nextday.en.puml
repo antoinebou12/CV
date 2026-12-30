@@ -1,0 +1,10 @@
+start
+:Monday evening: the market closes;
+:The averages are computed;
+if (Fast above slow?) then (yes)
+  :Tuesday: hold the share;
+else (no)
+  :Tuesday: stay out;
+endif
+:Tuesday evening: a new price, and the question again;
+stop

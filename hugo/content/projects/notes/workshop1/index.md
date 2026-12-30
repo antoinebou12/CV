@@ -1,7 +1,7 @@
 ---
 title: "Workshop1: from first Python line to a price chart"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-25
+lastmod: 2026-12-30
 description: "Nine French Jupyter notebooks for AlgoÉTS that take a beginner from Python basics through APIs and pandas to stock price charts."
 translationKey: repository-note-workshop1
 repository_note: "Workshop1"
@@ -57,6 +57,28 @@ Move the slider to feel the trade-off. A short span reacts at once, a long one t
 {{< try "slowline" >}}
 
 Then make the jump last a single day. The short average leaps and falls back, while the long one barely notices. No span is right for both cases: each one chooses between reacting early and ignoring noise.
+
+## Does following the crossing pay?
+
+The chart raises a question the workshop leaves open. When the fast average passes above the slow one, people like to say "buy", and "sell" when it falls back below. The project's own file has 1,257 days of Apple prices, so we can try it.
+
+{{< try "peek" >}}
+
+With 9 and 20 days, the rule turns one dollar into $3.89 in five years, against $3.38 for buying once and waiting. That looks like a discovery. Now move a slider. I tried 402 pairs of averages, from 5 and 10 days up to 60 and 200, and only 6 of them beat waiting. All six use very short averages. A result that disappears when you change a number a little is usually luck.
+
+Then tick the last box, with 9 and 20 days again. The same rule now makes $8.02, because it uses tonight's closing price to decide what to do this morning.
+
+{{< diagram "nextday" "An average that includes today's close is only known once the day is over." >}}
+
+This is a common trap in testing a trading idea, and it is easy to fall into. In pandas the difference is a single `.shift(1)`:
+
+```python
+signal = df['EMA_9'] > df['EMA_20']
+held = signal.shift(1, fill_value=False)   # decided last night, held today
+growth = (1 + df['close'].pct_change().where(held, 0)).cumprod()
+```
+
+One more caution. Apple was chosen because everybody knows it, and it rose a lot over these years. The same test on a share that fell would tell another story.
 
 ## The same share, once backwards
 

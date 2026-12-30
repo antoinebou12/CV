@@ -1,0 +1,12 @@
+start
+:82 services au menu;
+if (Script et fonction trouvés ?) then (non)
+  :8 services, le menu ne peut les lancer;
+  stop
+endif
+if (Compose accepte le fichier ?) then (non)
+  :17 services, rien ne démarre;
+  stop
+endif
+:57 services, aucun défaut trouvé;
+stop
