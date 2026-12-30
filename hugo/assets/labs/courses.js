@@ -1,43 +1,85 @@
-// One lane for each subject, one dot for each course. The list comes from data/ets_courses.yaml through data-courses.
+// The rows are already in the page. This draws a line for each prerequisite and follows them both ways from a chosen course.
 mini('courses', k => {
-  const { L, el } = k, all = JSON.parse(k.root.dataset.courses), buttons = k.$$('[data-subject]'), lanes = buttons.slice(0, -1), list = k.$('[data-list]');
-  const season = [L('winter', 'hiver'), L('summer', 'été'), L('autumn', 'automne')], year = t => Math.floor(t), part = t => Math.round((t - year(t)) * 10);
-  const term = t => `${season[part(t) - 1]} ${year(t)}`, slot = t => (year(t) - 2017) * 3 + part(t) - 3, LAST = slot(2024.3);
-  let picked = 'media';
-  const draw = () => {
-    const stack = {}, seen = all.map(c => { const key = c.subject + c.term; stack[key] = (stack[key] || 0) + 1; return { ...c, level: stack[key] - 1 }; });
-    const deep = lanes.map(b => 1 + Math.max(...seen.filter(c => c.subject === b.dataset.subject).map(c => c.level))), STEP = 12;
-    const h = deep.reduce((s, d) => s + d * STEP + 32, 34), g = k.svg(k.$('[data-plot]'), h), X = i => 12 + (g.w - 24) * i / LAST;
-    for (let y = 2018; y < 2025; y++) {
-      const x = X(slot(y + .1)) - (g.w - 24) / LAST / 2;
-      g.s.append(el('line', { x1: x, x2: x, y1: 4, y2: h - 24, class: 'grid' }), el('text', { x: x + 4, y: h - 6 }, g.w < 480 ? `’${y - 2000}` : y));
+  const { L, el } = k, info = JSON.parse(k.root.dataset.info), flow = k.$('.flow'), out = k.$('[data-out]');
+  const nodes = k.$$('[data-id]'), at = Object.fromEntries(nodes.map(n => [n.dataset.id, n])), picks = k.$$('[data-show]');
+  const split = s => (s ? s.split('|') : []);
+  const links = nodes.flatMap(n => [
+    ...split(n.dataset.needs).map(from => ({ from, to: n.dataset.id })),
+    ...split(n.dataset.again).map(from => ({ from, to: n.dataset.id, again: true })),
+  ]);
+  const lines = el('svg', { class: 'flow-lines', 'aria-hidden': 'true' });
+  flow.prepend(lines);
+  let shown = [], say = '';
+
+  // Everything reached from `ids`, going back ('to' to 'from') or forward.
+  const reach = (ids, a, b) => {
+    const seen = new Set(), todo = [...ids];
+    while (todo.length) {
+      const id = todo.shift();
+      for (const l of links) if (l[a] === id && !seen.has(l[b])) { seen.add(l[b]); todo.push(l[b]); }
     }
-    let top = 0;
-    lanes.forEach((b, i) => {
-      const id = b.dataset.subject, base = top + 32 + deep[i] * STEP - 8, on = id === picked;
-      g.s.append(el('text', { x: 4, y: top + 16, class: on ? 'lane on' : 'lane' }, b.textContent));
-      for (const c of seen.filter(c => c.subject === id)) {
-        const lit = picked === 'taught' ? c.taught : on, at = { cx: X(slot(c.term)), cy: base - 4 - c.level * STEP };
-        g.s.append(el('circle', { ...at, r: 4.5, class: lit ? 'fa' : 'dim' }));
-        if (c.taught) g.s.append(el('circle', { ...at, r: 8, class: 'ring' }));
-      }
-      top += deep[i] * STEP + 32;
-    });
-    const mine = all.filter(c => (picked === 'taught' ? c.taught : c.subject === picked)), name = buttons.find(b => b.dataset.subject === picked).textContent;
-    for (const b of buttons) b.setAttribute('aria-pressed', b.dataset.subject === picked);
-    list.replaceChildren(...mine.map(c => {
-      const li = document.createElement('li'), when = document.createElement('span');
-      when.textContent = term(c.term);
-      li.append(when, ` ${c.name} (${c.code})${c.taught ? L(`, taught in ${term(c.taught)}`, `, enseigné à l’${term(c.taught)}`) : ''}`);
-      const learn = document.createElement('small');
-      learn.textContent = c.learn; li.append(learn);
-      return li;
-    }));
-    const from = term(mine[0].term), to = term(mine[mine.length - 1].term);
-    k.say(picked === 'taught' ? L('Two courses, first as a student and later as a teaching assistant.', 'Deux cours, d’abord comme étudiant, plus tard comme chargé de travaux pratiques.')
-      : from === to ? L(`${name}: ${mine.length} courses, all in ${from}.`, `${name}\u00a0: ${mine.length} cours, tous à l’${from}.`)
-        : L(`${name}: ${mine.length} courses, from ${from} to ${to}.`, `${name}\u00a0: ${mine.length} cours, de l’${from} à l’${to}.`));
+    return seen;
   };
-  for (const b of buttons) b.addEventListener('click', () => { picked = b.dataset.subject; draw(); });
+
+  // Lines run down the gaps between columns and cross over between two rows, so no course hides them.
+  const lane = Object.fromEntries([...new Set(links.map(l => l.from))].map((id, i) => [id, i % 3 - 1]));
+  const path = ({ from, to }) => {
+    const box = flow.getBoundingClientRect(), a = at[from].getBoundingClientRect(), b = at[to].getBoundingClientRect();
+    const gap = parseFloat(getComputedStyle(at[to].closest('.flow-row')).columnGap), shift = lane[from] * gap / 5;
+    const wide = r => r.width > box.width / 2, left = r => r.left - box.left, right = r => r.right - box.left;
+    const y = r => r.top - box.top + r.height / 2, top = at[to].closest('.flow-row').getBoundingClientRect().top - box.top;
+    const corner = 5, turn = (x, y, dx, dy) => `Q${x} ${y} ${x + dx} ${y + dy}`;
+    if (wide(b)) return `M${left(a) + a.width / 2} ${a.bottom - box.top}V${b.top - box.top}`;
+    const ahead = !wide(a) && left(b) > left(a), side = left(b), x2 = side - gap / 2 + shift, y2 = y(b);
+    const enter = `V${y2 - corner}${turn(x2, y2, corner - 2, 0)}H${side}`;
+    if (wide(a)) return `M${x2} ${a.bottom - box.top}${enter}`;
+    const out = ahead ? right(a) : left(a), x1 = out + (ahead ? 1 : -1) * gap / 2 + shift, y1 = y(a), way = Math.sign(x1 - out);
+    const start = `M${out} ${y1}H${x1 - way * (corner - 2)}${turn(x1, y1, 0, corner)}`;
+    if (Math.abs(x1 - x2) < gap) return start + enter;
+    const cross = top + shift, dir = Math.sign(x2 - x1);
+    return `${start}V${cross - corner}${turn(x1, cross, dir * corner, 0)}H${x2 - dir * corner}${turn(x2, cross, 0, corner)}${enter}`;
+  };
+
+  const names = set => nodes.map(n => n.dataset.id).filter(id => set.has(id)).map(id => info[id].code || info[id].name);
+  const list = a => new Intl.ListFormat(k.fr ? 'fr-CA' : 'en-CA').format(a);
+  const low = s => (/^\p{Lu}\p{Ll}+\p{Lu}/u.test(s) ? s : s[0].toLowerCase() + s.slice(1));
+  const p = (text, cls) => { const n = document.createElement('p'); n.textContent = text; if (cls) n.className = cls; return n; };
+  const direct = (id, a, b) => new Set(links.filter(l => l[a] === id && !l.again).map(l => l[b]));
+
+  const describe = id => {
+    const c = info[id], needs = names(direct(id, 'to', 'from')), opens = names(direct(id, 'from', 'to'));
+    const taken = links.find(l => l.to === id && l.again), later = links.find(l => l.from === id && l.again), facts = [];
+    if (needs.length) facts.push(L(`Needs ${list(needs)}.`, `Demande ${list(needs)}.`));
+    if (opens.length) facts.push(L(`Opens ${list(opens)}.`, `Ouvre ${list(opens)}.`));
+    if (taken) facts.push(L(`Taken as a student in ${info[taken.from].when.toLowerCase()}.`, `Suivi comme étudiant\u00a0: ${info[taken.from].when.toLowerCase()}.`));
+    if (later) facts.push(L(`Taught in ${info[later.to].when.toLowerCase()}.`, `Enseigné\u00a0: ${info[later.to].when.toLowerCase()}.`));
+    return [
+      p(`${c.name}${c.code ? ` (${c.code})` : ''}, ${c.taught ? L('taught in ', 'enseigné, ') : ''}${c.when.toLowerCase()}`, 'flow-name'),
+      p(c.text + (c.made ? L(` What came out of it: ${low(c.made)}`, ` Ce qui en est sorti\u00a0: ${low(c.made)}`) : '')),
+      ...(facts.length ? [p(facts.join(' '), 'flow-facts')] : []),
+    ];
+  };
+
+  const draw = () => {
+    const back = reach(shown, 'to', 'from'), ahead = reach(shown, 'from', 'to'), on = new Set([...shown, ...back, ...ahead]);
+    for (const n of nodes) {
+      const id = n.dataset.id;
+      n.classList.toggle('near', on.has(id));
+      n.setAttribute('aria-pressed', shown.includes(id));
+    }
+    for (const b of picks) b.setAttribute('aria-pressed', b.dataset.show === shown.join('|'));
+    const lit = l => (shown.includes(l.to) || back.has(l.to)) && on.has(l.from) && (back.has(l.from) || shown.includes(l.from))
+      || (shown.includes(l.from) || ahead.has(l.from)) && ahead.has(l.to);
+    lines.replaceChildren(...[...links].sort((a, b) => lit(a) - lit(b)).map(l => el('path', { d: path(l), class: `${lit(l) ? 'lit' : ''}${l.again ? ' again' : ''}` })));
+    out.replaceChildren(...(say ? [p(say, 'flow-name')] : []), ...(shown.length === 1 ? describe(shown[0]).slice(say ? 1 : 0) : []));
+  };
+  const show = (ids, text = '') => { shown = ids; say = text; draw(); };
+  for (const n of nodes) n.addEventListener('click', () => show([n.dataset.id]));
+  for (const b of picks) b.addEventListener('click', () => show(split(b.dataset.show), b.dataset.say));
+  shown = split(picks[0].dataset.show); say = picks[0].dataset.say;
   k.live(draw);
+  // The column names stay under the site's own bar, whatever its height.
+  const bar = document.querySelector('.site-header, header');
+  if (bar) k.root.style.setProperty('--flow-top', `${/sticky|fixed/.test(getComputedStyle(bar).position) ? bar.offsetHeight : 0}px`);
+  document.fonts?.ready.then(draw);
 });

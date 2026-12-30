@@ -1,9 +1,57 @@
 {
-  "title": "The other side of the desk",
+  "title": "The course that opens ten others",
   "lines": [
     {
       "speaker": "A",
-      "text": "Winter 2023. Antoine sits in a course on multimedia databases, as a student. Summer 2024, same course, same school, and he's the one helping in the lab."
+      "text": "Autumn 2018. Antoine takes a course called programming and networking. The next one in the chain is object-oriented design. Then data structures, then networks, then cloud services. He reaches the end of it in the winter of 2023."
+    },
+    {
+      "speaker": "B",
+      "text": "Four and a half years for five courses? That sounds slow."
+    },
+    {
+      "speaker": "A",
+      "text": "He took plenty of others along the way. But those five had to come in that order, because each one opens the next. That's what his article about ÉTS is really about. ÉTS is an engineering school in Montréal, and he studied software engineering there."
+    },
+    {
+      "speaker": "B",
+      "text": "So it isn't just a list of classes."
+    },
+    {
+      "speaker": "A",
+      "text": "There are forty-nine, so a list would be hard going. He drew a chart instead. Time runs down the page, courses sit in five columns, and lines join each course to the ones it opens."
+    },
+    {
+      "speaker": "B",
+      "text": "And which one has the most lines?"
+    },
+    {
+      "speaker": "A",
+      "text": "Object-oriented design. It opens seven courses directly, and those open three more. It's where writing programs turns into designing them."
+    },
+    {
+      "speaker": "B",
+      "text": "What are the wide bars that cut right across the chart?"
+    },
+    {
+      "speaker": "A",
+      "text": "The internships. He did three during the bachelor's degree: train tickets, supplier inventories, and signing up for an insurance app. At ÉTS, an internship takes the place of a term of courses. And here's the part I like. Two courses, project management and DevOps, ask for the second internship first."
+    },
+    {
+      "speaker": "B",
+      "text": "You can't take the class until you've done the job."
+    },
+    {
+      "speaker": "A",
+      "text": "Exactly. It makes more sense once you've watched a real team ship something."
+    },
+    {
+      "speaker": "B",
+      "text": "There's one more column, in orange."
+    },
+    {
+      "speaker": "A",
+      "text": "That's what he taught. From 2024 on, he was a teaching assistant in five courses at ÉTS and one at Polytechnique Montréal. Mobile apps, databases, team projects, DevSecOps. Two of them he had taken himself, as a student."
     },
     {
       "speaker": "B",
@@ -11,66 +59,18 @@
     },
     {
       "speaker": "A",
-      "text": "He did it twice. And it's one of the things you notice when you lay out every course he completed at ÉTS, an engineering school in Montréal. There are forty-nine, plus three co-ops and a thesis."
+      "text": "And the same exercise looks different from there. A student needs one path to the answer. The person helping has to recognize the wrong ones, and find the question that gets somebody moving again."
     },
     {
       "speaker": "B",
-      "text": "Forty-nine courses on one page. Convince me that isn't a phone book."
+      "text": "Where does it all end up?"
     },
     {
       "speaker": "A",
-      "text": "Picture a chart. One dot for each course, one row for each subject, and the years running from left to right. The first term, in 2017, is a little stack of dots on the left: materials, circuits, the controllers that run factory machines."
-    },
-    {
-      "speaker": "B",
-      "text": "That's a long way from computer graphics."
-    },
-    {
-      "speaker": "A",
-      "text": "It looks that way. Then you reach statics and dynamics, which is about forces on things that stay still or move. That's where friction comes from. And friction is at the centre of his master's thesis, on how surfaces wear in a simulation."
-    },
-    {
-      "speaker": "B",
-      "text": "So the course that looked like a detour was holding up the ending."
-    },
-    {
-      "speaker": "A",
-      "text": "Linear algebra too. Without it, a three-D scene never becomes a picture."
-    },
-    {
-      "speaker": "B",
-      "text": "And the rest of the dots?"
-    },
-    {
-      "speaker": "A",
-      "text": "Two threads show up. One goes from digital imaging to photorealistic rendering to the physics of games, where he simulated cloth and fluids. The other goes from databases to networks, DevOps, cloud and security. That second one lands almost all at once, near the end of the bachelor's degree."
-    },
-    {
-      "speaker": "B",
-      "text": "What about the gaps, where there are no dots at all?"
-    },
-    {
-      "speaker": "A",
-      "text": "Most of those are the co-ops. At ÉTS, a work term takes the place of a term of courses. His were about train tickets, supplier inventories and signing up for an insurance app. Each one also earned him a microprogram in cooperative education."
-    },
-    {
-      "speaker": "B",
-      "text": "And the second course he went back to teach?"
-    },
-    {
-      "speaker": "A",
-      "text": "Mathematical programming. He took it in the summer of 2022 and led its labs in the winter of 2026. A student needs one path to the answer. The person helping has to recognize the wrong ones, and find the question that gets somebody moving again."
-    },
-    {
-      "speaker": "B",
-      "text": "Which is a different course entirely."
-    },
-    {
-      "speaker": "A",
-      "text": "The article has the chart, and you can pick a subject and watch its dots light up. Every course is there too, term by term, with what it teaches and what came out of it."
+      "text": "With a thesis about surfaces that wear in a simulation, defended in August 2026. In the article you can pick any course and see what it asked for and what it opened. Every course is there too, with what it teaches."
     }
   ],
-  "source_hash": "4d983a6656caa30e",
-  "audio_hash": "c2e950221d9429ef",
-  "duration_seconds": 143
+  "audio_hash": "2c6b02d56ec638cf",
+  "duration_seconds": 137,
+  "source_hash": "d824538e4c888c4a"
 }
