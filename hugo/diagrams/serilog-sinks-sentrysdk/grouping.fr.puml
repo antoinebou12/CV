@@ -1,0 +1,15 @@
+start
+split
+  :Traçage actif, comme à l'origine;
+  :Échec de 512, cachet A;
+  :Échec de 513, cachet B;
+  :Échec de 514, cachet C;
+  :3 problèmes, vus une fois chacun;
+split again
+  :Sans traçage;
+  :Échec de 512, sans cachet;
+  :Échec de 513, sans cachet;
+  :Échec de 514, sans cachet;
+  :1 problème, vu 3 fois;
+end split
+stop

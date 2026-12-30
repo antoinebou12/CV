@@ -1,0 +1,19 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="portclash" hidden>
+  <p class="demo-ask">{{ if $fr }}Ces services peuvent-ils vivre ensemble ?{{ else }}Can these services live together?{{ end }}</p>
+  <div class="demo-controls portclash-boxes">
+    <label class="demo-check"><input type="checkbox" data-in="heimdall" checked> Heimdall</label>
+    <label class="demo-check"><input type="checkbox" data-in="openldap" checked> OpenLDAP</label>
+    <label class="demo-check"><input type="checkbox" data-in="dashmachine"> DashMachine</label>
+    <label class="demo-check"><input type="checkbox" data-in="dailynotes"> DailyNotes</label>
+    <label class="demo-check"><input type="checkbox" data-in="gitea" checked> Gitea</label>
+    <label class="demo-check"><input type="checkbox" data-in="nextcloud"> Nextcloud</label>
+    <label class="demo-check"><input type="checkbox" data-in="portainer"> Portainer</label>
+    <label class="demo-check"><input type="checkbox" data-in="deluge"> Deluge</label>
+    <label class="demo-check"><input type="checkbox" data-in="jellyfin"> Jellyfin</label>
+    <label class="demo-check"><input type="checkbox" data-in="sonarr"> Sonarr</label>
+  </div>
+  <ul class="portclash-list" data-list></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Dix des services du menu, lancés de haut en bas. Les ports viennent de leurs fichiers Compose et de <code>config.yml</code>.{{ else }}Ten of the services in the menu, started from top to bottom. The ports come from their Compose files and from <code>config.yml</code>.{{ end }}</p>
+</div>

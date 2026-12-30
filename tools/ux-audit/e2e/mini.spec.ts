@@ -240,4 +240,45 @@ for (const lang of LANGS) {
     await demo.locator('[data-in="use"]').fill('30');
     await expect(out).toContainText(lang === 'fr' ? 'Tout entre' : 'Everything fits');
   });
+
+  test(`one fault is forty problems with tracing on, and one without ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/serilog-sinks-sentrysdk/'));
+    const demo = page.locator('[data-lab="issues"]'), cells = demo.locator('td');
+    await demo.scrollIntoViewIfNeeded();
+    await demo.locator('[data-in="only"]').check();
+    await expect(cells).toHaveText(['40', '40', '40']);
+    await demo.locator('[data-in="tracing"]').uncheck();
+    await expect(cells).toHaveText(['40', '0', '1']);
+  });
+
+  test(`the lab accepts a weak password and refuses a short one ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/authlaravel/'));
+    const demo = page.locator('[data-lab="passrule"]'), out = demo.locator('[data-out]'), word = demo.locator('[data-in="word"]');
+    await demo.scrollIntoViewIfNeeded();
+    for (const [typed, fails, answer] of [['password', 3, ['Accepted', 'Accepté']], ['Password1', 1, ['Accepted', 'Accepté']], ['Aa1!aaaa', 0, ['Accepted', 'Accepté']], ['short', 4, ['Refused', 'Refusé']]] as const) {
+      await word.fill(typed);
+      await expect(demo.locator('.fail')).toHaveCount(fails);
+      await expect(out).toContainText(answer[lang === 'fr' ? 1 : 0]);
+    }
+  });
+
+  test(`two services cannot share port 8080 ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/another-install-script/'));
+    const demo = page.locator('[data-lab="portclash"]'), stopped = demo.locator('.stop');
+    await demo.scrollIntoViewIfNeeded();
+    await expect(stopped).toHaveCount(1);
+    await expect(stopped).toContainText('8080');
+    await demo.locator('[data-in="heimdall"]').uncheck();
+    await expect(stopped).toHaveCount(0);
+  });
+
+  test(`the crossing gives 3.89, and 8.02 when it cheats ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/workshop1/'));
+    const demo = page.locator('[data-lab="peek"]'), out = demo.locator('[data-out]');
+    await demo.scrollIntoViewIfNeeded();
+    await expect(out).toContainText(lang === 'fr' ? '3,89' : '3.89');
+    await expect(out).toContainText(lang === 'fr' ? '3,38' : '3.38');
+    await demo.locator('[data-in="peek"]').check();
+    await expect(out).toContainText(lang === 'fr' ? '8,02' : '8.02');
+  });
 }

@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/serilog-sinks-sentrysdk/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-30
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/Serilog.Sinks.SentrySDK
@@ -24,7 +24,7 @@ Un puits (« sink ») est, chez Serilog, une destination : un fichier, la con
 
 ## Ce qu'il fait
 
-| Fonction | État, d'après le code |
+| Fonction | État, d'après le code et mes essais |
 | --- | --- |
 | Envoyer messages et exceptions | Fonctionne. Les niveaux sont traduits en niveaux Sentry |
 | Transformer les propriétés en extras et en étiquettes | Fonctionne. Les noms listés dans `tags` deviennent des étiquettes |
@@ -110,6 +110,26 @@ Remplacez 512 par un autre nombre et comparez les deux côtés. Réglez ensuite 
 
 Le message de droite garde ses accolades. C'est voulu : Sentry regroupe les événements qui ont le même message. Mille commandes refusées deviennent un seul problème avec mille occurrences, et le numéro de commande reste un champ à filtrer.
 
+## Une panne, un problème
+
+L'écran principal de Sentry est une liste de problèmes, et chaque problème réunit les événements qui se ressemblent. C'est ce regroupement qui le rend lisible. Avec les réglages d'origine de ce puits, il se brise : chaque événement porte son propre cachet, appelé empreinte, et une panne qui arrive 40 fois remplit 40 lignes.
+
+*Schéma : La même commande refusée, trois fois. Seul le réglage du traçage change.*
+
+Déplacez les curseurs, puis changez les deux cases l'une après l'autre.
+
+Pour en avoir le cœur net, j'ai fait tourner le paquet publié, version 1.0.7.2, face à un petit programme qui joue le rôle de Sentry et note ce qu'il reçoit :
+
+| Essai | Ce qui est arrivé |
+| --- | --- |
+| La même erreur trois fois, réglages d'origine | 3 événements avec 3 empreintes différentes, et 3 mesures de performance |
+| La même erreur trois fois, sans traçage | 3 événements sans empreinte, que Sentry regroupe selon leur message |
+| 100 lignes `Information`, réglages d'origine | 100 événements et 100 mesures de performance |
+| Une valeur manquante, ou un nom employé deux fois | Rien |
+| `$"Order {id} failed"` au lieu d'un gabarit | Un message différent à chaque fois, et aucun numéro de commande à filtrer |
+
+La dernière rangée est une habitude à perdre. Le signe de dollar remplit la phrase avant que Serilog la voie, et le numéro de commande n'est plus un champ.
+
 ## Installer et lancer
 
 ```bash
@@ -117,14 +137,25 @@ dotnet add package Serilog.Sinks.SentrySDK
 ```
 
 ```csharp
+using Serilog;
+using Serilog.Sinks.SentrySDK;
+
 var log = new LoggerConfiguration()
-    .WriteTo.Sentry("Sentry DSN", enableTracing: false)
+    .WriteTo.Sentry("Sentry DSN",
+        enableTracing: false,
+        restrictedToMinimumLevel: "Error",
+        sendDefaultPii: false,
+        debug: false)
     .CreateLogger();
 
-log.Error("This error goes to Sentry.");
+log.Error("Order {OrderId} failed", 512);
 ```
 
-Le DSN est l'adresse et la clé de votre projet Sentry. Ces lignes suivent le README ; je ne les ai pas compilées pour cette page. Les mêmes réglages peuvent aller dans la section `Serilog` de `appsettings.json`.
+Le DSN est l'adresse et la clé de votre projet Sentry. J'ai compilé et exécuté ces réglages avec la version 1.0.7.2 : un événement par erreur, sans cachet particulier, et sans le nom de la personne connectée à la machine.
+
+Gardez les deux lignes `using`, et au moins un réglage nommé comme `enableTracing`. Le paquet amène avec lui deux autres puits Sentry, et chacun a son propre `WriteTo.Sentry`. La forme courte du README, avec le DSN seul, ne compile pas avec cette version, car le compilateur ne sait pas lequel vous voulez.
+
+Les mêmes réglages peuvent aller dans la section `Serilog` de `appsettings.json`.
 
 Par défaut, le puits transmet `Information` et plus. Le README dit que seules les erreurs sont capturées par défaut, mais le code passe `Information` ; réglez `restrictedToMinimumLevel: "Error"` si vous ne voulez que les erreurs.
 
@@ -135,9 +166,10 @@ Pour une application web, ajoutez le paquet compagnon et `app.AddSentryContext()
 | Réglage ou donnée | Par défaut | À savoir |
 | --- | --- | --- |
 | `dsn` | Obligatoire | Le puits refuse de démarrer sans lui. Gardez-le hors du dépôt |
-| `sendDefaultPii` | `true` | Permet au SDK d'inclure des renseignements personnels. Désactivez-le si vous n'en avez pas besoin |
-| `isEnvironmentUser` | `true` | Signale le nom d'utilisateur du système |
-| `debug` | `true` | Le SDK écrit ses propres messages de diagnostic |
+| `sendDefaultPii` | `true` | Permet au SDK d'inclure des renseignements personnels. Dans mes essais, le désactiver a suffi pour retirer le nom d'utilisateur |
+| `isEnvironmentUser` | `true` | Signale le nom d'utilisateur du système avec chaque événement |
+| `serverName` | Le nom de la machine | Envoyé avec chaque événement. Donnez-lui un nom que vous acceptez de partager |
+| `debug` | `true` | Le SDK écrit ses propres messages de diagnostic, et le déconseille en production |
 | `enableTracing` | `true` | Chaque journal crée une transaction, avec un échantillonnage de 1,0 |
 | Réseau | HTTPS sortant | Vers le serveur Sentry nommé par le DSN |
 
@@ -145,12 +177,12 @@ Le puits appelle lui-même `SentrySdk.Init`. N'initialisez pas aussi le SDK aill
 
 ## Limites
 
-Elles viennent de la lecture du code, pas d'un essai avec Sentry.
+La première, la deuxième et la quatrième sont apparues dans mes essais. Les autres viennent de la lecture du code. Je n'ai pas fait d'essai avec le vrai service Sentry.
 
-- Avec le traçage actif, chaque événement reçoit une empreinte faite du gabarit et de l'identifiant de la nouvelle étendue. Cet identifiant change à chaque fois : Sentry verrait les répétitions d'une même erreur comme des problèmes distincts. Désactiver le traçage évite cela.
+- Avec le traçage actif, chaque événement reçoit une empreinte faite du gabarit et de l'identifiant de la nouvelle étendue. Cet identifiant change à chaque fois : les répétitions d'une même erreur arrivent comme des problèmes distincts. Désactiver le traçage évite cela.
 - Une transaction par ligne de journal épuise vite le quota de performance d'un service occupé.
 - L'intergiciel ASP.NET joint la requête comme une propriété nommée `SinkHttpContext`. Le puits n'a pas de code qui la relit vers les champs de requête et d'utilisateur de Sentry, même si des classes fabriques existent pour cela.
-- Chaque nom du gabarit a besoin d'exactement une valeur. S'il en manque une, ou si le même nom revient deux fois sans être une étiquette, le code qui bâtit les extras lève une exception, et cet événement n'est pas capturé. Les autres puits de Serilog écrivent quand même la ligne.
+- Chaque nom du gabarit a besoin d'exactement une valeur. S'il en manque une, ou si le même nom revient deux fois sans être une étiquette, le code qui bâtit les extras lève une exception, et cet événement n'est pas capturé. Les autres puits de Serilog écrivent quand même la ligne. La perte passe facilement inaperçue : testez vos gabarits.
 - Sans la `HttpContextDestructingPolicy`, Serilog copierait les propriétés publiques de la requête, en-têtes et témoins compris, dans cette propriété. Vérifiez ce qui parvient à Sentry avant de vous en servir avec de vraies personnes.
 
 

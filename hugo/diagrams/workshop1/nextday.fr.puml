@@ -1,0 +1,10 @@
+start
+:Lundi soir : le marché ferme;
+:On calcule les moyennes;
+if (Rapide au-dessus de la lente ?) then (oui)
+  :Mardi : on garde l'action;
+else (non)
+  :Mardi : on reste dehors;
+endif
+:Mardi soir : un nouveau prix, et la même question;
+stop

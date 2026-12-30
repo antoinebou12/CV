@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/another-install-script/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-25
+- Mis à jour: 2026-12-30
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/another-install-script
@@ -35,7 +35,7 @@ On choisit dans une fenêtre texte qui fonctionne par SSH, et le script tape les
 | Remove Container | Arrête et retire ceux qu'on choisit |
 | Uninstall, Backup | Les deux lancent `uninstall.sh` ; le code de sauvegarde n'est pas encore relié au menu |
 
-Il y a environ 80 dossiers de services : gestionnaire de mots de passe, serveurs Git, notes, lecteurs multimédias, surveillance, clavardage et plus. Le README présente le projet comme un travail en cours, testé seulement sur Ubuntu 18.04.
+Le menu propose 82 services : gestionnaire de mots de passe, serveurs Git, notes, lecteurs multimédias, surveillance, clavardage et plus. Le README présente le projet comme un travail en cours, testé seulement sur Ubuntu 18.04.
 
 ## La première utilisation
 
@@ -100,6 +100,26 @@ Disons que vous voulez `whoami`, un minuscule serveur web qui répond avec les d
 
 Le script peut être une copie de `containers/sonarr/sonarr.sh` avec le nom et le port changés. Oubliez la dernière rangée et rien ne proteste : le service manque simplement au menu, qui saute tout ce qui n'est pas marqué `implemented: yes`. Cette recette vient de la lecture du code. Je ne l'ai pas exécutée.
 
+## Les services s'entendent-ils ?
+
+Chaque dossier a été écrit de son côté, et un serveur n'a qu'un seul port 8080. Cochez les services qui vous tentent et regardez qui arrive le premier.
+
+Deux choses distinctes peuvent mal tourner. Deux services demandent parfois le même port, et le deuxième ne démarre pas. Ou bien `config.yml`, que lit l'étape du pare-feu, indique un autre port que celui ouvert par le fichier Compose. Gitea répond sur 3000, mais on annonce 8008 au pare-feu.
+
+J'ai passé tout le menu en revue avec un script, et demandé au Docker Compose d'aujourd'hui de lire chaque fichier. Aucun service n'a été démarré.
+
+*Schéma : Ce que deviennent les 82 services offerts par le menu. Passer ces contrôles ne prouve pas qu'un service fonctionne.*
+
+| Contrôle | Services | Un exemple |
+| --- | --- | --- |
+| Le menu ne trouve ni script ni fonction de ce nom | 8 | `traefik` est offert, mais n'a pas de dossier |
+| Docker Compose refuse le fichier | 17 | Minecraft mélange deux façons d'écrire ses variables |
+| Aucun défaut trouvé jusqu'ici | 57 | Jellyfin, Sonarr, FreshRSS |
+
+Parmi ces 57, deux groupes se gênent encore : DailyNotes et DashMachine veulent tous deux le port 5000, tandis que Heimdall, Mailcow et OpenLDAP veulent tous le 8080. Pour onze des 57, la liste du pare-feu ne correspond pas au fichier Compose.
+
+La réparation consiste à changer le nombre de gauche dans `ports`, par exemple `8081:8080`, et à écrire le même nombre dans `config.yml`. Une meilleure conception lirait les ports dans le fichier Compose, et les deux listes ne pourraient plus s'écarter.
+
 ## N'être root qu'au besoin
 
 Installer des paquets demande les droits d'administrateur. La plus grande partie du script les demande une commande à la fois.
@@ -159,7 +179,7 @@ Une mise en garde sur le pare-feu. Docker écrit ses propres règles réseau : 
 
 ## Ce qui risque de casser
 
-Le code vise une version d'Ubuntu maintenant ancienne. La branche Ubuntu de l'étape Docker pointe vers le dépôt Debian de Docker, et Compose 1.25.0 est dépassé depuis longtemps. Les fonctions de mandataire inverse ne font qu'afficher leur nom.
+D'abord les 25 services ci-dessus. Le code vise aussi une version d'Ubuntu maintenant ancienne. La branche Ubuntu de l'étape Docker pointe vers le dépôt Debian de Docker, et Compose 1.25.0 est dépassé depuis longtemps. La plupart des images n'ont pas de version fixée non plus : ce qu'on installe aujourd'hui n'est pas ce qui a été testé alors. Les fonctions de mandataire inverse ne font qu'afficher leur nom.
 
 La feuille de route du README mentionne Traefik avec un sous-domaine par conteneur, des mises à jour et sauvegardes automatiques, de meilleurs tests et une réécriture en Python. Le README désigne aussi [DasherControl](https://github.com/antoinebou12/DasherControl) comme successeur.
 

@@ -1,0 +1,13 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="issues" hidden>
+  <p class="demo-ask">{{ if $fr }}Une seule panne. Combien de problèmes dans Sentry ?{{ else }}One fault. How many problems in Sentry?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Fois où la même erreur arrive&nbsp;:{{ else }}Times the same error happens:{{ end }} <span class="val" data-errorsout></span><input type="range" data-in="errors" min="1" max="500" value="40"></label>
+    <label>{{ if $fr }}Lignes d’information ordinaires&nbsp;:{{ else }}Ordinary information lines:{{ end }} <span class="val" data-linesout></span><input type="range" data-in="lines" min="0" max="5000" step="100" value="1000"></label>
+    <label class="demo-check"><input type="checkbox" data-in="tracing" checked> {{ if $fr }}Suivi des performances (réglage d’origine){{ else }}Tracing (on by default){{ end }}</label>
+    <label class="demo-check"><input type="checkbox" data-in="only"> {{ if $fr }}Envoyer seulement les erreurs{{ else }}Send errors only{{ end }}</label>
+  </div>
+  <table class="issues-table"><tbody data-rows></tbody></table>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Les lignes ordinaires viennent toutes du même modèle, « Page {N} served ». Les règles suivent ce que la bibliothèque a envoyé à un faux Sentry pendant mes essais.{{ else }}The ordinary lines all come from one template, “Page {N} served”. The rules follow what the library sent to a stand-in for Sentry in my trials.{{ end }}</p>
+</div>

@@ -401,7 +401,7 @@ On choisit dans une fenêtre texte qui fonctionne par SSH, et le script tape les
 | Remove Container | Arrête et retire ceux qu&#39;on choisit |
 | Uninstall, Backup | Les deux lancent `uninstall.sh` ; le code de sauvegarde n&#39;est pas encore relié au menu |
 
-Il y a environ 80 dossiers de services : gestionnaire de mots de passe, serveurs Git, notes, lecteurs multimédias, surveillance, clavardage et plus. Le README présente le projet comme un travail en cours, testé seulement sur Ubuntu 18.04.
+Le menu propose 82 services : gestionnaire de mots de passe, serveurs Git, notes, lecteurs multimédias, surveillance, clavardage et plus. Le README présente le projet comme un travail en cours, testé seulement sur Ubuntu 18.04.
 
 ## La première utilisation
 
@@ -466,6 +466,26 @@ Disons que vous voulez `whoami`, un minuscule serveur web qui répond avec les d
 
 Le script peut être une copie de `containers/sonarr/sonarr.sh` avec le nom et le port changés. Oubliez la dernière rangée et rien ne proteste : le service manque simplement au menu, qui saute tout ce qui n&#39;est pas marqué `implemented: yes`. Cette recette vient de la lecture du code. Je ne l&#39;ai pas exécutée.
 
+## Les services s&#39;entendent-ils ?
+
+Chaque dossier a été écrit de son côté, et un serveur n&#39;a qu&#39;un seul port 8080. Cochez les services qui vous tentent et regardez qui arrive le premier.
+
+Deux choses distinctes peuvent mal tourner. Deux services demandent parfois le même port, et le deuxième ne démarre pas. Ou bien `config.yml`, que lit l&#39;étape du pare-feu, indique un autre port que celui ouvert par le fichier Compose. Gitea répond sur 3000, mais on annonce 8008 au pare-feu.
+
+J&#39;ai passé tout le menu en revue avec un script, et demandé au Docker Compose d&#39;aujourd&#39;hui de lire chaque fichier. Aucun service n&#39;a été démarré.
+
+*Schéma : Ce que deviennent les 82 services offerts par le menu. Passer ces contrôles ne prouve pas qu&#39;un service fonctionne.*
+
+| Contrôle | Services | Un exemple |
+| --- | --- | --- |
+| Le menu ne trouve ni script ni fonction de ce nom | 8 | `traefik` est offert, mais n&#39;a pas de dossier |
+| Docker Compose refuse le fichier | 17 | Minecraft mélange deux façons d&#39;écrire ses variables |
+| Aucun défaut trouvé jusqu&#39;ici | 57 | Jellyfin, Sonarr, FreshRSS |
+
+Parmi ces 57, deux groupes se gênent encore : DailyNotes et DashMachine veulent tous deux le port 5000, tandis que Heimdall, Mailcow et OpenLDAP veulent tous le 8080. Pour onze des 57, la liste du pare-feu ne correspond pas au fichier Compose.
+
+La réparation consiste à changer le nombre de gauche dans `ports`, par exemple `8081:8080`, et à écrire le même nombre dans `config.yml`. Une meilleure conception lirait les ports dans le fichier Compose, et les deux listes ne pourraient plus s&#39;écarter.
+
 ## N&#39;être root qu&#39;au besoin
 
 Installer des paquets demande les droits d&#39;administrateur. La plus grande partie du script les demande une commande à la fois.
@@ -525,7 +545,7 @@ Une mise en garde sur le pare-feu. Docker écrit ses propres règles réseau : 
 
 ## Ce qui risque de casser
 
-Le code vise une version d&#39;Ubuntu maintenant ancienne. La branche Ubuntu de l&#39;étape Docker pointe vers le dépôt Debian de Docker, et Compose 1.25.0 est dépassé depuis longtemps. Les fonctions de mandataire inverse ne font qu&#39;afficher leur nom.
+D&#39;abord les 25 services ci-dessus. Le code vise aussi une version d&#39;Ubuntu maintenant ancienne. La branche Ubuntu de l&#39;étape Docker pointe vers le dépôt Debian de Docker, et Compose 1.25.0 est dépassé depuis longtemps. La plupart des images n&#39;ont pas de version fixée non plus : ce qu&#39;on installe aujourd&#39;hui n&#39;est pas ce qui a été testé alors. Les fonctions de mandataire inverse ne font qu&#39;afficher leur nom.
 
 La feuille de route du README mentionne Traefik avec un sous-domaine par conteneur, des mises à jour et sauvegardes automatiques, de meilleurs tests et une réécriture en Python. Le README désigne aussi [DasherControl](https://github.com/antoinebou12/DasherControl) comme successeur.
 
@@ -1372,7 +1392,18 @@ Le point de départ est Laravel Breeze, la trousse officielle de connexion, avec
 | Règles de mot de passe (majuscules, chiffres, symboles) | Écrites, mais pas appliquées |
 | reCAPTCHA sur le formulaire d&#39;inscription | Affiché dans la page, non vérifié par le serveur |
 
-La ligne sur les mots de passe mérite un arrêt. Les réglages sont renvoyés comme une simple liste, alors que Laravel attend ici un objet de règle et ignore le reste. Seul son minimum par défaut de 8 caractères s&#39;applique. Un réglage de sécurité peut avoir l&#39;air correct et ne rien faire : il faut un test qui essaie un mot de passe faible.
+## Une règle qui a l&#39;air correcte et ne fait rien
+
+La ligne sur les mots de passe mérite un arrêt. Les réglages sont renvoyés comme une simple liste, alors que Laravel attend ici un objet de règle et ignore le reste. Seul son minimum par défaut de 8 caractères s&#39;applique. Essayez quelques mots et comparez les deux colonnes.
+
+J&#39;ai ensuite envoyé des mots du même genre au vrai formulaire d&#39;inscription. Il a ouvert un compte pour `password`, `12345678` et `aaaaaaaa`. La réparation est courte. Dans `AppServiceProvider`, à l&#39;intérieur de `boot` :
+
+```php
+Password::defaults(fn () =&gt; Password::min(8)
+    -&gt;letters()-&gt;mixedCase()-&gt;numbers()-&gt;symbols());
+```
+
+Avec cette règle, ces trois mots sont refusés et `Aa1!aaaa` passe encore. Cela aussi fait réfléchir : la longue phrase `correct horse battery staple` est refusée faute de majuscule et de chiffre, alors qu&#39;une longue phrase est bien plus difficile à deviner que huit caractères. La leçon vaut pour tout projet : gardez un test qui essaie un mot de passe faible, pour remarquer une règle qui cesse d&#39;agir.
 
 ## Se connecter
 
@@ -1397,6 +1428,20 @@ Le nouvel identifiant de session compte. Sans lui, une personne qui aurait plac�
 Laravel décide qui voit quoi, puis remet à React les données d&#39;une page. Il n&#39;y a pas d&#39;API publique distincte entre les deux.
 
 *Schéma : Chaque requête passe par les routes et les intergiciels avant d&#39;atteindre un contrôleur ou une page.*
+
+### Quelle porte s&#39;ouvre pour qui
+
+Le code connaît quatre noms de rôles, en comptant l&#39;utilisateur simple. Voici ce qui s&#39;est passé quand j&#39;ai frappé à chaque porte avec chacun d&#39;eux.
+
+*Schéma : La question vient avant la page. Une personne non connectée est refusée, et une personne connectée sans le bon rôle retourne au tableau de bord.*
+
+| Connexion | `/admin` | `/dashboard` |
+| --- | --- | --- |
+| Aucune | Refus (403) | Non essayé |
+| Utilisateur, résidentiel ou affaires | Retour au tableau de bord | Son tableau de bord |
+| Administrateur | La liste des comptes | La même liste |
+
+J&#39;ai aussi essayé de m&#39;inscrire comme administrateur en changeant le rôle dans la requête. Le serveur refuse, car le formulaire n&#39;accepte que les trois autres noms. Il est important de le vérifier sur le serveur : cacher un choix dans la page n&#39;arrête personne.
 
 ## Ralentir les essais répétés
 
@@ -1461,11 +1506,23 @@ Cinq essais par minute, c&#39;est généreux pour une personne distraite. Pour u
 
 Un détail : l&#39;heure est enregistrée dans `last_login` même quand le mot de passe est mauvais. Cela note le dernier essai, ce qui n&#39;est pas la même chose.
 
-Un autre se joue avant le limiteur. Un courriel sans compte est refusé tout de suite, avec une réponse différente et sans toucher à un compteur. Un inconnu peut s&#39;en servir pour savoir quels courriels sont inscrits : un vrai site donne donc la même réponse vague dans les deux cas. Le formulaire accepte aussi un nom d&#39;utilisateur, mais je m&#39;attends à ce que ce chemin échoue : le serveur exige toujours un courriel qui existe. Je l&#39;ai lu dans le code, sans l&#39;exécuter.
+Un autre se joue avant le limiteur. Un courriel sans compte est refusé tout de suite, avec une réponse différente et sans toucher à un compteur. Un inconnu peut s&#39;en servir pour savoir quels courriels sont inscrits : un vrai site donne donc la même réponse vague dans les deux cas. Le formulaire propose aussi de se connecter avec un nom d&#39;utilisateur, mais ce chemin ne marche pas : le serveur exige toujours un courriel valide, et mon essai avec un nom et un mot de passe corrects a été refusé.
+
+### Ce que j&#39;ai essayé
+
+J&#39;ai fait tourner le laboratoire dans un conteneur, avec une petite base de test, et je lui ai envoyé de vraies requêtes :
+
+| Requête | Réponse |
+| --- | --- |
+| Cinq mauvais mots de passe, puis un sixième essai | Le sixième est refusé, avec 59 secondes à attendre |
+| Le bon mot de passe pendant le blocage | Refusé aussi |
+| Le bon mot de passe depuis une autre adresse | Connexion immédiate |
+| Le bon mot de passe 61 secondes plus tard | Connexion, et le compteur revient à 0 |
+| Une connexion réussie | Le numéro de session change, comme il se doit |
 
 ## Le lancer
 
-L&#39;application se trouve dans le sous-dossier `AuthLaravel/`. Il faut PHP 8.1 ou plus récent, Composer, Node et Docker. Les commandes suivent le README et les fichiers du projet ; je ne les ai pas exécutées pour cette page.
+L&#39;application se trouve dans le sous-dossier `AuthLaravel/`. Il faut PHP 8.1 ou plus récent, Composer, Node et Docker. Les commandes suivent le README et les fichiers du projet. Pour mes essais, j&#39;ai pris un chemin plus court, avec PHP et SQLite seulement : je n&#39;ai donc pas exécuté cette liste exacte.
 
 ```bash
 cd AuthLaravel
@@ -1491,7 +1548,7 @@ Le script de données crée un compte de démonstration par rôle, tous avec le 
 
 ## Avant de le réutiliser
 
-C&#39;est un travail de cours, pas une base pour un vrai site. En plus des manques ci-dessus, il faudrait retirer le code de débogage, et la page d&#39;administration ne devrait envoyer que les champs qu&#39;elle montre.
+C&#39;est un travail de cours, pas une base pour un vrai site. En plus des manques ci-dessus, deux choses devraient changer en premier. Une ligne de débogage restée dans le code de connexion écrit le courriel et le mot de passe saisis dans la réponse du serveur. Et la page d&#39;administration reçoit presque tous les champs de chaque compte, jusqu&#39;à la dernière adresse et au navigateur, alors qu&#39;elle ne devrait recevoir que ceux qu&#39;elle montre.
 
 
 
@@ -7954,7 +8011,7 @@ Un puits (« sink ») est, chez Serilog, une destination : un fichier, la con
 
 ## Ce qu&#39;il fait
 
-| Fonction | État, d&#39;après le code |
+| Fonction | État, d&#39;après le code et mes essais |
 | --- | --- |
 | Envoyer messages et exceptions | Fonctionne. Les niveaux sont traduits en niveaux Sentry |
 | Transformer les propriétés en extras et en étiquettes | Fonctionne. Les noms listés dans `tags` deviennent des étiquettes |
@@ -8040,6 +8097,26 @@ Remplacez 512 par un autre nombre et comparez les deux côtés. Réglez ensuite 
 
 Le message de droite garde ses accolades. C&#39;est voulu : Sentry regroupe les événements qui ont le même message. Mille commandes refusées deviennent un seul problème avec mille occurrences, et le numéro de commande reste un champ à filtrer.
 
+## Une panne, un problème
+
+L&#39;écran principal de Sentry est une liste de problèmes, et chaque problème réunit les événements qui se ressemblent. C&#39;est ce regroupement qui le rend lisible. Avec les réglages d&#39;origine de ce puits, il se brise : chaque événement porte son propre cachet, appelé empreinte, et une panne qui arrive 40 fois remplit 40 lignes.
+
+*Schéma : La même commande refusée, trois fois. Seul le réglage du traçage change.*
+
+Déplacez les curseurs, puis changez les deux cases l&#39;une après l&#39;autre.
+
+Pour en avoir le cœur net, j&#39;ai fait tourner le paquet publié, version 1.0.7.2, face à un petit programme qui joue le rôle de Sentry et note ce qu&#39;il reçoit :
+
+| Essai | Ce qui est arrivé |
+| --- | --- |
+| La même erreur trois fois, réglages d&#39;origine | 3 événements avec 3 empreintes différentes, et 3 mesures de performance |
+| La même erreur trois fois, sans traçage | 3 événements sans empreinte, que Sentry regroupe selon leur message |
+| 100 lignes `Information`, réglages d&#39;origine | 100 événements et 100 mesures de performance |
+| Une valeur manquante, ou un nom employé deux fois | Rien |
+| `$&#34;Order {id} failed&#34;` au lieu d&#39;un gabarit | Un message différent à chaque fois, et aucun numéro de commande à filtrer |
+
+La dernière rangée est une habitude à perdre. Le signe de dollar remplit la phrase avant que Serilog la voie, et le numéro de commande n&#39;est plus un champ.
+
 ## Installer et lancer
 
 ```bash
@@ -8047,14 +8124,25 @@ dotnet add package Serilog.Sinks.SentrySDK
 ```
 
 ```csharp
+using Serilog;
+using Serilog.Sinks.SentrySDK;
+
 var log = new LoggerConfiguration()
-    .WriteTo.Sentry(&#34;Sentry DSN&#34;, enableTracing: false)
+    .WriteTo.Sentry(&#34;Sentry DSN&#34;,
+        enableTracing: false,
+        restrictedToMinimumLevel: &#34;Error&#34;,
+        sendDefaultPii: false,
+        debug: false)
     .CreateLogger();
 
-log.Error(&#34;This error goes to Sentry.&#34;);
+log.Error(&#34;Order {OrderId} failed&#34;, 512);
 ```
 
-Le DSN est l&#39;adresse et la clé de votre projet Sentry. Ces lignes suivent le README ; je ne les ai pas compilées pour cette page. Les mêmes réglages peuvent aller dans la section `Serilog` de `appsettings.json`.
+Le DSN est l&#39;adresse et la clé de votre projet Sentry. J&#39;ai compilé et exécuté ces réglages avec la version 1.0.7.2 : un événement par erreur, sans cachet particulier, et sans le nom de la personne connectée à la machine.
+
+Gardez les deux lignes `using`, et au moins un réglage nommé comme `enableTracing`. Le paquet amène avec lui deux autres puits Sentry, et chacun a son propre `WriteTo.Sentry`. La forme courte du README, avec le DSN seul, ne compile pas avec cette version, car le compilateur ne sait pas lequel vous voulez.
+
+Les mêmes réglages peuvent aller dans la section `Serilog` de `appsettings.json`.
 
 Par défaut, le puits transmet `Information` et plus. Le README dit que seules les erreurs sont capturées par défaut, mais le code passe `Information` ; réglez `restrictedToMinimumLevel: &#34;Error&#34;` si vous ne voulez que les erreurs.
 
@@ -8065,9 +8153,10 @@ Pour une application web, ajoutez le paquet compagnon et `app.AddSentryContext()
 | Réglage ou donnée | Par défaut | À savoir |
 | --- | --- | --- |
 | `dsn` | Obligatoire | Le puits refuse de démarrer sans lui. Gardez-le hors du dépôt |
-| `sendDefaultPii` | `true` | Permet au SDK d&#39;inclure des renseignements personnels. Désactivez-le si vous n&#39;en avez pas besoin |
-| `isEnvironmentUser` | `true` | Signale le nom d&#39;utilisateur du système |
-| `debug` | `true` | Le SDK écrit ses propres messages de diagnostic |
+| `sendDefaultPii` | `true` | Permet au SDK d&#39;inclure des renseignements personnels. Dans mes essais, le désactiver a suffi pour retirer le nom d&#39;utilisateur |
+| `isEnvironmentUser` | `true` | Signale le nom d&#39;utilisateur du système avec chaque événement |
+| `serverName` | Le nom de la machine | Envoyé avec chaque événement. Donnez-lui un nom que vous acceptez de partager |
+| `debug` | `true` | Le SDK écrit ses propres messages de diagnostic, et le déconseille en production |
 | `enableTracing` | `true` | Chaque journal crée une transaction, avec un échantillonnage de 1,0 |
 | Réseau | HTTPS sortant | Vers le serveur Sentry nommé par le DSN |
 
@@ -8075,12 +8164,12 @@ Le puits appelle lui-même `SentrySdk.Init`. N&#39;initialisez pas aussi le SDK 
 
 ## Limites
 
-Elles viennent de la lecture du code, pas d&#39;un essai avec Sentry.
+La première, la deuxième et la quatrième sont apparues dans mes essais. Les autres viennent de la lecture du code. Je n&#39;ai pas fait d&#39;essai avec le vrai service Sentry.
 
-- Avec le traçage actif, chaque événement reçoit une empreinte faite du gabarit et de l&#39;identifiant de la nouvelle étendue. Cet identifiant change à chaque fois : Sentry verrait les répétitions d&#39;une même erreur comme des problèmes distincts. Désactiver le traçage évite cela.
+- Avec le traçage actif, chaque événement reçoit une empreinte faite du gabarit et de l&#39;identifiant de la nouvelle étendue. Cet identifiant change à chaque fois : les répétitions d&#39;une même erreur arrivent comme des problèmes distincts. Désactiver le traçage évite cela.
 - Une transaction par ligne de journal épuise vite le quota de performance d&#39;un service occupé.
 - L&#39;intergiciel ASP.NET joint la requête comme une propriété nommée `SinkHttpContext`. Le puits n&#39;a pas de code qui la relit vers les champs de requête et d&#39;utilisateur de Sentry, même si des classes fabriques existent pour cela.
-- Chaque nom du gabarit a besoin d&#39;exactement une valeur. S&#39;il en manque une, ou si le même nom revient deux fois sans être une étiquette, le code qui bâtit les extras lève une exception, et cet événement n&#39;est pas capturé. Les autres puits de Serilog écrivent quand même la ligne.
+- Chaque nom du gabarit a besoin d&#39;exactement une valeur. S&#39;il en manque une, ou si le même nom revient deux fois sans être une étiquette, le code qui bâtit les extras lève une exception, et cet événement n&#39;est pas capturé. Les autres puits de Serilog écrivent quand même la ligne. La perte passe facilement inaperçue : testez vos gabarits.
 - Sans la `HttpContextDestructingPolicy`, Serilog copierait les propriétés publiques de la requête, en-têtes et témoins compris, dans cette propriété. Vérifiez ce qui parvient à Sentry avant de vous en servir avec de vraies personnes.
 
 
@@ -11517,6 +11606,26 @@ Le projet trace les moyennes de 9, 12, 20, 26, 50, 100 et 200 jours pour qu&#39;
 Déplacez le curseur pour sentir le compromis. Une période courte réagit tout de suite, une longue prend son temps.
 
 Faites ensuite durer le saut un seul jour. La moyenne courte bondit et retombe, la longue le remarque à peine. Aucune période ne convient aux deux cas : chacune choisit entre réagir tôt et ignorer le bruit.
+
+## Suivre le croisement, est-ce payant ?
+
+Le graphique pose une question que l&#39;atelier laisse ouverte. Quand la moyenne rapide passe au-dessus de la lente, on aime dire « acheter », et « vendre » quand elle repasse dessous. Le fichier du projet contient 1 257 jours de prix d&#39;Apple : on peut donc essayer.
+
+Avec 9 et 20 jours, la règle change un dollar en 3,89 $ en cinq ans, contre 3,38 $ pour qui achète une fois et attend. Cela ressemble à une découverte. Bougez maintenant un curseur. J&#39;ai essayé 402 paires de moyennes, de 5 et 10 jours jusqu&#39;à 60 et 200, et seulement 6 font mieux que l&#39;attente. Les six emploient des moyennes très courtes. Un résultat qui disparaît dès qu&#39;on change un peu un nombre est le plus souvent de la chance.
+
+Cochez ensuite la dernière case, de nouveau avec 9 et 20 jours. La même règle donne maintenant 8,02 $, parce qu&#39;elle se sert du prix de ce soir pour décider quoi faire ce matin.
+
+*Schéma : Une moyenne qui contient la clôture du jour n&#39;est connue qu&#39;une fois la journée finie.*
+
+C&#39;est un piège courant quand on teste une idée de placement, et on y tombe facilement. Avec pandas, la différence tient dans un seul `.shift(1)` :
+
+```python
+signal = df[&#39;EMA_9&#39;] &gt; df[&#39;EMA_20&#39;]
+held = signal.shift(1, fill_value=False)   # décidé hier soir, détenu aujourd&#39;hui
+growth = (1 &#43; df[&#39;close&#39;].pct_change().where(held, 0)).cumprod()
+```
+
+Une dernière prudence. Apple a été choisie parce que tout le monde la connaît, et son cours a beaucoup monté pendant ces années. Le même essai sur une action qui a chuté raconterait autre chose.
 
 ## La même action, une fois à l&#39;envers
 

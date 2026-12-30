@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/authlaravel/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-30
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/AuthLaravel
@@ -37,7 +37,18 @@ Le point de départ est Laravel Breeze, la trousse officielle de connexion, avec
 | Règles de mot de passe (majuscules, chiffres, symboles) | Écrites, mais pas appliquées |
 | reCAPTCHA sur le formulaire d'inscription | Affiché dans la page, non vérifié par le serveur |
 
-La ligne sur les mots de passe mérite un arrêt. Les réglages sont renvoyés comme une simple liste, alors que Laravel attend ici un objet de règle et ignore le reste. Seul son minimum par défaut de 8 caractères s'applique. Un réglage de sécurité peut avoir l'air correct et ne rien faire : il faut un test qui essaie un mot de passe faible.
+## Une règle qui a l'air correcte et ne fait rien
+
+La ligne sur les mots de passe mérite un arrêt. Les réglages sont renvoyés comme une simple liste, alors que Laravel attend ici un objet de règle et ignore le reste. Seul son minimum par défaut de 8 caractères s'applique. Essayez quelques mots et comparez les deux colonnes.
+
+J'ai ensuite envoyé des mots du même genre au vrai formulaire d'inscription. Il a ouvert un compte pour `password`, `12345678` et `aaaaaaaa`. La réparation est courte. Dans `AppServiceProvider`, à l'intérieur de `boot` :
+
+```php
+Password::defaults(fn () => Password::min(8)
+    ->letters()->mixedCase()->numbers()->symbols());
+```
+
+Avec cette règle, ces trois mots sont refusés et `Aa1!aaaa` passe encore. Cela aussi fait réfléchir : la longue phrase `correct horse battery staple` est refusée faute de majuscule et de chiffre, alors qu'une longue phrase est bien plus difficile à deviner que huit caractères. La leçon vaut pour tout projet : gardez un test qui essaie un mot de passe faible, pour remarquer une règle qui cesse d'agir.
 
 ## Se connecter
 
@@ -62,6 +73,20 @@ Le nouvel identifiant de session compte. Sans lui, une personne qui aurait plac�
 Laravel décide qui voit quoi, puis remet à React les données d'une page. Il n'y a pas d'API publique distincte entre les deux.
 
 *Schéma : Chaque requête passe par les routes et les intergiciels avant d'atteindre un contrôleur ou une page.*
+
+### Quelle porte s'ouvre pour qui
+
+Le code connaît quatre noms de rôles, en comptant l'utilisateur simple. Voici ce qui s'est passé quand j'ai frappé à chaque porte avec chacun d'eux.
+
+*Schéma : La question vient avant la page. Une personne non connectée est refusée, et une personne connectée sans le bon rôle retourne au tableau de bord.*
+
+| Connexion | `/admin` | `/dashboard` |
+| --- | --- | --- |
+| Aucune | Refus (403) | Non essayé |
+| Utilisateur, résidentiel ou affaires | Retour au tableau de bord | Son tableau de bord |
+| Administrateur | La liste des comptes | La même liste |
+
+J'ai aussi essayé de m'inscrire comme administrateur en changeant le rôle dans la requête. Le serveur refuse, car le formulaire n'accepte que les trois autres noms. Il est important de le vérifier sur le serveur : cacher un choix dans la page n'arrête personne.
 
 ## Ralentir les essais répétés
 
@@ -126,11 +151,23 @@ Cinq essais par minute, c'est généreux pour une personne distraite. Pour un pr
 
 Un détail : l'heure est enregistrée dans `last_login` même quand le mot de passe est mauvais. Cela note le dernier essai, ce qui n'est pas la même chose.
 
-Un autre se joue avant le limiteur. Un courriel sans compte est refusé tout de suite, avec une réponse différente et sans toucher à un compteur. Un inconnu peut s'en servir pour savoir quels courriels sont inscrits : un vrai site donne donc la même réponse vague dans les deux cas. Le formulaire accepte aussi un nom d'utilisateur, mais je m'attends à ce que ce chemin échoue : le serveur exige toujours un courriel qui existe. Je l'ai lu dans le code, sans l'exécuter.
+Un autre se joue avant le limiteur. Un courriel sans compte est refusé tout de suite, avec une réponse différente et sans toucher à un compteur. Un inconnu peut s'en servir pour savoir quels courriels sont inscrits : un vrai site donne donc la même réponse vague dans les deux cas. Le formulaire propose aussi de se connecter avec un nom d'utilisateur, mais ce chemin ne marche pas : le serveur exige toujours un courriel valide, et mon essai avec un nom et un mot de passe corrects a été refusé.
+
+### Ce que j'ai essayé
+
+J'ai fait tourner le laboratoire dans un conteneur, avec une petite base de test, et je lui ai envoyé de vraies requêtes :
+
+| Requête | Réponse |
+| --- | --- |
+| Cinq mauvais mots de passe, puis un sixième essai | Le sixième est refusé, avec 59 secondes à attendre |
+| Le bon mot de passe pendant le blocage | Refusé aussi |
+| Le bon mot de passe depuis une autre adresse | Connexion immédiate |
+| Le bon mot de passe 61 secondes plus tard | Connexion, et le compteur revient à 0 |
+| Une connexion réussie | Le numéro de session change, comme il se doit |
 
 ## Le lancer
 
-L'application se trouve dans le sous-dossier `AuthLaravel/`. Il faut PHP 8.1 ou plus récent, Composer, Node et Docker. Les commandes suivent le README et les fichiers du projet ; je ne les ai pas exécutées pour cette page.
+L'application se trouve dans le sous-dossier `AuthLaravel/`. Il faut PHP 8.1 ou plus récent, Composer, Node et Docker. Les commandes suivent le README et les fichiers du projet. Pour mes essais, j'ai pris un chemin plus court, avec PHP et SQLite seulement : je n'ai donc pas exécuté cette liste exacte.
 
 ```bash
 cd AuthLaravel
@@ -156,6 +193,6 @@ Le script de données crée un compte de démonstration par rôle, tous avec le 
 
 ## Avant de le réutiliser
 
-C'est un travail de cours, pas une base pour un vrai site. En plus des manques ci-dessus, il faudrait retirer le code de débogage, et la page d'administration ne devrait envoyer que les champs qu'elle montre.
+C'est un travail de cours, pas une base pour un vrai site. En plus des manques ci-dessus, deux choses devraient changer en premier. Une ligne de débogage restée dans le code de connexion écrit le courriel et le mot de passe saisis dans la réponse du serveur. Et la page d'administration reçoit presque tous les champs de chaque compte, jusqu'à la dernière adresse et au navigateur, alors qu'elle ne devrait recevoir que ceux qu'elle montre.
 
 

@@ -1,0 +1,12 @@
+start
+:Someone asks for /admin;
+if (Signed in?) then (no)
+  :Refused, error 403;
+  stop
+endif
+if (Role is administrator?) then (no)
+  :Sent back to the dashboard;
+  stop
+endif
+:The list of accounts;
+stop

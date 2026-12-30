@@ -1,0 +1,12 @@
+start
+:82 services in the menu;
+if (Script and function found?) then (no)
+  :8 services, the menu cannot run them;
+  stop
+endif
+if (Compose accepts the file?) then (no)
+  :17 services, nothing starts;
+  stop
+endif
+:57 services, no fault found yet;
+stop

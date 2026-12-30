@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/authlaravel/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-24
+- Updated: 2026-12-30
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/AuthLaravel
@@ -37,7 +37,18 @@ It started from Laravel Breeze, the official sign-in starter, with React pages w
 | Password rules (capitals, digits, symbols) | Written, but not applied |
 | reCAPTCHA on the registration form | Shown in the page, not checked by the server |
 
-The password line is worth a look. The settings are returned as a plain list, while Laravel expects a rule object there and ignores anything else. Only its default minimum of 8 characters applies. A security setting can look right and do nothing, so it needs a test that tries a weak password.
+## A rule that looks right and does nothing
+
+The password line is worth a look. The settings are returned as a plain list, while Laravel expects a rule object there and ignores anything else. Only its default minimum of 8 characters applies. Try a few words and compare the two columns.
+
+I then sent the same kind of words to the real registration form. It opened an account for `password`, `12345678` and `aaaaaaaa`. The repair is short. In `AppServiceProvider`, inside `boot`:
+
+```php
+Password::defaults(fn () => Password::min(8)
+    ->letters()->mixedCase()->numbers()->symbols());
+```
+
+With this rule in place, those three words are refused and `Aa1!aaaa` still passes. That is worth thinking about too: the long phrase `correct horse battery staple` is refused for lacking a capital and a digit, although a long phrase is much harder to guess than eight characters. The lesson for any project is to keep a test that tries a weak password, so a rule that stops working gets noticed.
 
 ## Signing in
 
@@ -62,6 +73,20 @@ The new session ID matters. Without it, someone who planted a known session befo
 Laravel decides who may see what, then hands React the data for one page. There is no separate public API between them.
 
 *Diagram: Every request passes through routes and middleware before any controller or page.*
+
+### Which door opens for whom
+
+There are four role names in the code, counting the plain user. Here is what happened when I knocked on each door with each of them.
+
+*Diagram: The question comes before the page. A visitor who has not signed in is refused, and a signed-in person without the role is sent back to the dashboard.*
+
+| Signed in as | `/admin` | `/dashboard` |
+| --- | --- | --- |
+| Nobody | Refused (403) | Not tried |
+| User, residential or business | Sent back to the dashboard | Their dashboard |
+| Administrator | The list of accounts | The same list |
+
+I also tried to register as an administrator by changing the role in the request. The server refuses it, because the form only accepts the three other names. Checking this on the server matters: hiding a choice in the page stops nobody.
 
 ## Slowing down guessing
 
@@ -126,11 +151,23 @@ Five tries a minute is generous for a person with a bad memory. For a program it
 
 One detail: the time is stored as `last_login` even when the password turns out to be wrong. It records the last attempt, which is a different thing.
 
-Another happens before the limiter runs. An email with no account is refused at once, with a different answer and without touching a counter. A stranger can use that to learn which emails are registered, so a real site gives the same vague answer in both cases. The form also accepts a username, but I expect that path to fail: the server always asks for an email that exists. I read this in the code and did not run it.
+Another happens before the limiter runs. An email with no account is refused at once, with a different answer and without touching a counter. A stranger can use that to learn which emails are registered, so a real site gives the same vague answer in both cases. The form also offers to sign in with a username, but that path does not work: the server always asks for a valid email, and my trial with a correct username and password was refused.
+
+### What I tried
+
+I ran the lab in a container with a small test database and sent it real requests:
+
+| Request | Answer |
+| --- | --- |
+| Five wrong passwords, then a sixth try | The sixth is refused, with 59 seconds to wait |
+| The right password while locked out | Refused as well |
+| The right password from another address | Signed in at once |
+| The right password 61 seconds later | Signed in, and the counter is back to 0 |
+| Signing in | The session number changes, as it should |
 
 ## Run it
 
-The repository has the application in the `AuthLaravel/` subfolder. You need PHP 8.1 or newer, Composer, Node and Docker. The commands below follow the README and the project files; I did not run them for this page.
+The repository has the application in the `AuthLaravel/` subfolder. You need PHP 8.1 or newer, Composer, Node and Docker. The commands below follow the README and the project files. For my trials I took a shorter road, with PHP and SQLite only, so I did not run this exact list.
 
 ```bash
 cd AuthLaravel
@@ -156,6 +193,6 @@ The seeder creates one demo account per role with the same weak password. Keep i
 
 ## Before anyone reuses it
 
-This is coursework, not a base for a real site. Besides the gaps above, debug code should come out and the admin page should send only the fields it shows.
+This is coursework, not a base for a real site. Besides the gaps above, two things should change first. A debugging line left in the sign-in code writes the typed email and password into the server's answer. And the admin page receives nearly every field of every account, down to the last address and browser, when it should send only the fields it shows.
 
 

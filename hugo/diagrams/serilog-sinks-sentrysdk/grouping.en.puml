@@ -1,0 +1,15 @@
+start
+split
+  :Tracing on, the default;
+  :Order 512 fails, stamp A;
+  :Order 513 fails, stamp B;
+  :Order 514 fails, stamp C;
+  :3 problems, seen once each;
+split again
+  :Tracing off;
+  :Order 512 fails, no stamp;
+  :Order 513 fails, no stamp;
+  :Order 514 fails, no stamp;
+  :1 problem, seen 3 times;
+end split
+stop
