@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/batchbacktesting-engine/index.md
 - Publié: 2024-05-30
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-29
 - Tags: Python, Trading, Backtesting, Crypto, Stocks
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -84,6 +84,18 @@ Côte à côte, les trois simulations se lisent ainsi :
 | EMA sur les titres du S&P 500 | 502 | −17 % | 99 |
 | MACD sur les titres du S&P 500 | 503 | −20 % | 93 |
 | EMA sur les paires crypto | 21 | +47 % | 15 |
+
+## Puis j'ai regardé les autres règles {#other-rules}
+
+Le croisement du MACD est une règle parmi vingt-trois, et le dépôt garde les résultats de toutes. Je m'attendais à un classement. J'ai trouvé deux groupes, et rien entre les deux.
+
+Douze règles attendent un signal. Sur le titre du milieu, elles finissent entre −62 % et +7 %, alors qu'acheter et attendre donne +40 %. Les onze autres perdent plus de 90 % de l'argent, quelle que soit leur idée.
+
+Onze idées ne peuvent pas toutes échouer de la même façon, alors j'ai ouvert le code. Dix disent « plus haut qu’hier, acheter ; plus bas, vendre », et la onzième compare avec un niveau fixe. Aucune ne vérifie si elle possède déjà le titre. Elle change d'avis, ou se répète, tous les jours pendant cinq ans. Cela fait environ 1 230 transactions, chacune avec des frais de 0,2 %. Les frais à eux seuls prennent 91,5 % de l'argent.
+
+Le lot n'avait pas mesuré onze stratégies. Il avait mesuré onze fois les mêmes frais.
+
+Le haut du classement a aussi son piège. Une règle finit avec une médiane de 0 % exactement, mieux que vingt autres. Elle n'a jamais rien acheté sur 501 titres sur 502. La [page du projet](https://antoineboucher.info/CV/blog/fr/projects/notes/batchbacktesting/#all-rules) parcourt le code.
 
 ## Comment je lis un lot maintenant
 

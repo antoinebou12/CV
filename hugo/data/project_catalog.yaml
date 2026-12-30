@@ -24,12 +24,10 @@ pictures:
   nova-backtest: images/profits.webp
   legostracker: images/schema.webp
   similityvectorembedding: images/tsne-qdrant.png
-  maestro: images/app.webp
   flashgames: images/titles.webp
   githubsimplefiledownloader: images/both-sites.webp
   kroki-playground: images/editor.webp
   linkshare: images/link-page.webp
-  llm2svg: images/one-sentence.webp
   markokchainmontecarlo: images/version-3-replay.webp
   rawanalyser: images/bayer-to-colour.webp
   wearblender: images/edge-mask.webp
@@ -43,7 +41,7 @@ pictures:
   authlaravel: images/projects/cards/authlaravel.{lang}.webp
   batchbacktesting: images/projects/cards/batchbacktesting.{lang}.webp
   bloc: images/projects/cards/bloc.{lang}.webp
-  chitui: images/projects/cards/chitui.{lang}.webp
+  chitui: images/studio-prepare.webp
   comfyui-uml: images/projects/cards/comfyui-uml.{lang}.webp
   cv: images/projects/cards/cv.{lang}.webp
   d2copenaiplugin: images/projects/cards/d2copenaiplugin.{lang}.webp
@@ -83,7 +81,7 @@ groups:
     repos: [uml-mcp, serilog-sinks-sentrysdk, comfyui-uml, d2copenaiplugin, kroki-playground, uml-skill, donneesqc-mcp, reviewhelper, spec-driven-helper, githubsimplefiledownloader, dotfiles]
   - id: graphics
     label: ["Graphics and simulation", "Infographie et simulation"]
-    repos: [ipc-toolkit, dimension, truemapdata, polyfemblenderplugin, mistubavideo, bloc, greenscreenvideotoalphapngs, llm2svg]
+    repos: [ipc-toolkit, dimension, truemapdata, polyfemblenderplugin, mistubavideo, bloc, greenscreenvideotoalphapngs]
   - id: wear
     label: ["Surface wear research", "Recherche sur l’usure"]
     repos: [weartrailsexperiments, wearsurfacesdatasets, wearmachine, wearblender]
@@ -101,13 +99,16 @@ groups:
     repos: [workshop1, tch099, architecture]
   - id: web
     label: ["Web apps", "Applications web"]
-    repos: [cv, authlaravel, springbootfilesuploader, linkshare, wordsenigma, maestro, novatorem, jsonresume-theme-kendall]
+    repos: [cv, authlaravel, springbootfilesuploader, linkshare, wordsenigma, novatorem, jsonresume-theme-kendall]
 # Pull requests by antoinebou12 that maintainers of other projects merged (checked with the GitHub API).
 upstream:
   - { repo: ipc-toolkit, url: "https://github.com/ipc-sim/ipc-toolkit", prs: [210, 208, 144, 136, 123], what: ["Anisotropic friction, GPU collision fixes, adhesion docs and a dev container", "Frottement anisotrope, correctifs de collision sur GPU, documentation de l’adhésion et conteneur de développement"] }
   - { repo: Scalable-CCD, url: "https://github.com/Continuous-Collision-Detection/Scalable-CCD", prs: [5], what: ["CUDA build fix on Windows", "Correctif de compilation CUDA sous Windows"] }
   - { repo: Moonlight-Switch, url: "https://github.com/XITRIX/Moonlight-Switch", prs: [286], what: ["Support for Switch system version 21.2.0", "Prise en charge du système 21.2.0 de la Switch"] }
   - { repo: surfalize, url: "https://github.com/fredericjs/surfalize", prs: [20], what: ["Reads TrueMap height maps", "Lecture des cartes de hauteur TrueMap"] }
+# Pages about several public repositories of another GitHub organization.
+organizations:
+  - { page: dashctrl, name: ["DashCTRL, home servers as files", "DashCTRL, des serveurs maison en fichiers"], text: ["Virtual machines on Proxmox and XCP-ng, described in files instead of clicks. With a deployment to repair.", "Des machines virtuelles sur Proxmox et XCP-ng, décrites dans des fichiers plutôt qu’à coups de clics. Avec un déploiement à réparer."] }
 # These repositories are not public. Their pages explain the idea and how it works, without names, links or code.
 private:
   - { page: infrastructure, name: ["Website infrastructure", "Infrastructure du site"], text: ["The files that build and configure the server in front of this site, with one command.", "Les fichiers qui créent et configurent le serveur placé devant ce site, avec une seule commande."] }

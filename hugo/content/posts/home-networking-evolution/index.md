@@ -1,7 +1,7 @@
 ---
 title: "The homelab that grew until it needed its own dashboard"
 date: 2023-07-09T17:00:00-04:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-29T12:00:00-05:00
 description: "A cheap rack server on a closet shelf, Docker services in one compose file, and the Rust and Vue dashboard I wrote when the tabs piled up."
 translationKey: home-networking-evolution
 post_kind: article
@@ -91,6 +91,24 @@ Here is the first of those mistakes, along with the setup that prevents it. Try 
 The safest page is the one that has no public address at all. A password still matters, but nobody gets to try it.
 
 The front server eventually became a project of its own, which I tell in [the story of my reverse proxy]({{< ref "/posts/reverse-proxy-infrastructure/index.md" >}}).
+
+## The whole map, outside and inside {#map}
+
+By then the lab had three layers, and most of my confusion came from mixing them up:
+
+| Layer | What is in it | What it depends on |
+| --- | --- | --- |
+| Outside | The rented server with Caddy, friends, and me when I am away | Somebody else's building |
+| Real machines at home | Modem, router, switch, rack server, battery | The power and the Internet line |
+| Virtual, inside the server | Proxmox, the virtual machines, the containers | One rack server |
+
+Two kinds of links hold this together. A cable or a tunnel connects two things that stand side by side. A virtual machine is different: it lives *inside* the server, and a container lives inside a machine that is itself virtual. Cut a cable and a road closes. Stop the server and everything it contains stops too.
+
+Pick something to switch off, then look at who can still work.
+
+{{< try "netmap" >}}
+
+I like this exercise because the answer is rarely the one I expect. The Internet line can be dead while the film plays on. The rented server can disappear and I still reach the house. And the small router, which I never thought about, is the one thing everybody needs.
 
 ## Ten tabs, then a dashboard
 

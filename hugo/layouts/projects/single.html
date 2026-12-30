@@ -14,6 +14,7 @@
     <p class="proj-lede">{{ $page.Description }}</p>
     <p class="proj-actions">
       {{ with index hugo.Data.project_facts.repositories $repo }}<a class="proj-btn" href="{{ .url }}">{{ if $fr }}Code sur GitHub{{ else }}Code on GitHub{{ end }}</a>{{ end }}
+      {{ with .Params.code_url }}<a class="proj-btn" href="{{ . }}">{{ if $fr }}Code sur GitHub{{ else }}Code on GitHub{{ end }}</a>{{ end }}
       {{ with $demo }}<a href="{{ .url }}">{{ index .label $i }}</a>{{ end }}
       {{ range (index hugo.Data.repository_guides.repositories $repo | default dict).links }}{{ if not (and $demo (eq .url $demo.url)) }}<a href="{{ .url }}">{{ index .label $i }}</a>{{ end }}{{ end }}
     </p>

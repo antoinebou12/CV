@@ -1,0 +1,19 @@
+{{- /* One map, two places: the home lab, or an example site on AWS when the page is the AWS article. */ -}}
+{{- $fr := eq .Lang "fr" -}}{{- $aws := in (string .Params.translationKey) "aws" -}}
+<div class="demo mini" data-lab="netmap" data-map="{{ if $aws }}aws{{ else }}home{{ end }}" hidden>
+  <p class="demo-ask">{{ if $fr }}Éteignez une chose. Qui ne peut plus rien ouvrir ?{{ else }}Switch one thing off. Who can no longer open anything?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}En panne{{ else }}Out of order{{ end }}<select data-in="off"></select></label>
+    <label>{{ if $fr }}Montrer le chemin de{{ else }}Show the road of{{ end }}<select data-in="goal"></select></label>
+    {{- if $aws }}
+    <label class="demo-check"><input type="checkbox" data-in="second" checked> {{ if $fr }}Une deuxième zone, avec sa copie{{ else }}A second zone, with its own copy{{ end }}</label>
+    {{- end }}
+  </div>
+  <div class="demo-plot" data-plot></div>
+  <p class="demo-say" data-out role="status"></p>
+  <ul class="net-goals" data-goals></ul>
+  <p class="demo-note">
+    {{- if $aws }}{{ if $fr }}Un petit site d’exemple, pas un des miens. Un vrai répartiteur a lui aussi une partie dans chaque zone.{{ else }}A small example site, not one of mine. A real load balancer also has a part of itself in each zone.{{ end }}
+    {{- else }}{{ if $fr }}Un plan simplifié de mon installation, sans adresses ni noms de machines. Le club et le conteneur isolé sont des exemples de ce qui y tournait.{{ else }}A simplified map of my setup, with no addresses or machine names. The club and the isolated container are examples of what ran there.{{ end }}{{ end -}}
+  </p>
+</div>

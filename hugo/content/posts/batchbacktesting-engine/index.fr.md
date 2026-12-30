@@ -1,7 +1,7 @@
 ---
 title: "Mon palmarès de backtests brillait, la médiane beaucoup moins"
 date: 2024-05-30T15:00:00-04:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-29T12:00:00-05:00
 description: "Une règle EMA sur 502 titres du S&P 500 et des cryptos : un top 5 autour de +200 % et un titre médian qui perd 17 %."
 translationKey: batchbacktesting-engine
 topic: ai-data
@@ -89,6 +89,20 @@ Côte à côte, les trois simulations se lisent ainsi :
 | EMA sur les titres du S&P 500 | 502 | −17 % | 99 |
 | MACD sur les titres du S&P 500 | 503 | −20 % | 93 |
 | EMA sur les paires crypto | 21 | +47 % | 15 |
+
+## Puis j'ai regardé les autres règles {#other-rules}
+
+Le croisement du MACD est une règle parmi vingt-trois, et le dépôt garde les résultats de toutes. Je m'attendais à un classement. J'ai trouvé deux groupes, et rien entre les deux.
+
+{{< try "rulebook" >}}
+
+Douze règles attendent un signal. Sur le titre du milieu, elles finissent entre −62 % et +7 %, alors qu'acheter et attendre donne +40 %. Les onze autres perdent plus de 90 % de l'argent, quelle que soit leur idée.
+
+Onze idées ne peuvent pas toutes échouer de la même façon, alors j'ai ouvert le code. Dix disent « plus haut qu’hier, acheter ; plus bas, vendre », et la onzième compare avec un niveau fixe. Aucune ne vérifie si elle possède déjà le titre. Elle change d'avis, ou se répète, tous les jours pendant cinq ans. Cela fait environ 1 230 transactions, chacune avec des frais de 0,2 %. Les frais à eux seuls prennent 91,5 % de l'argent.
+
+Le lot n'avait pas mesuré onze stratégies. Il avait mesuré onze fois les mêmes frais.
+
+Le haut du classement a aussi son piège. Une règle finit avec une médiane de 0 % exactement, mieux que vingt autres. Elle n'a jamais rien acheté sur 501 titres sur 502. La [page du projet]({{< ref "/projects/notes/batchbacktesting" >}}#all-rules) parcourt le code.
 
 ## Comment je lis un lot maintenant
 

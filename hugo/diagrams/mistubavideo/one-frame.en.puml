@@ -1,0 +1,14 @@
+left to right direction
+file "Recording\n175 numbers for this frame" as rec
+rectangle "1. Place the 25 objects" as place
+rectangle "2. Add a lamp, a floor\nand a camera" as scene
+rectangle "3. Send 128 light paths\nthrough each pixel" as paths
+rectangle "4. Average them" as mean
+file "frame_000050.png" as png
+file "Video\n120 frames, 30 a second" as mp4
+rec --> place
+place --> scene
+scene --> paths
+paths --> mean
+mean --> png
+png --> mp4 : 5. FFmpeg

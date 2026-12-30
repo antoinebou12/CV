@@ -8,6 +8,8 @@
 
 Each entry links the HTML page and its Markdown view (append `index.md` to the URL).
 
+- [DashCTRL: my first home servers, written as files](https://antoineboucher.info/CV/blog/projects/notes/dashctrl/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/dashctrl/index.md) · 2026-12-29
+  Three public repositories from 2023 that turn a computer at home into virtual machines: Proxmox, XCP-ng and a Caddy plugin, with what I would fix today.
 - [Website infrastructure: a server described in files](https://antoineboucher.info/CV/blog/projects/notes/infrastructure/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/infrastructure/index.md) · 2026-12-24
   Terraform, Ansible and Caddy files that create, configure and test the server in front of my sites, started with one command.
 - [Trailer highlights: the liveliest ten seconds](https://antoineboucher.info/CV/blog/projects/notes/trailer-highlights/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/trailer-highlights/index.md) · 2026-12-24
@@ -90,10 +92,6 @@ Each entry links the HTML page and its Markdown view (append `index.md` to the U
   A Docker Compose file that starts a home media server with library managers, players and admin tools, for someone running it on their own machine.
 - [marketwatch: trade a virtual portfolio from Python](https://antoineboucher.info/CV/blog/projects/notes/marketwatch/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/marketwatch/index.md) · 2026-10-23
   A Python library that plays the MarketWatch stock market game for you: read prices, place virtual orders and follow your portfolio from a script.
-- [Maestro: from a page of sheet music to a MIDI file](https://antoineboucher.info/CV/blog/projects/notes/maestro/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/maestro/index.md) · 2026-10-23
-  A team web app that reads a scanned score with Audiveris and returns a MIDI file, with my fork's work on containers, CI and the backend.
-- [LLM2SVG: tools to study drawings written by language models](https://antoineboucher.info/CV/blog/projects/notes/llm2svg/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/llm2svg/index.md) · 2026-10-23
-  Python utilities that load text descriptions and SVG drawings, check them against strict rules and study them, ahead of training a model.
 - [linkshare: a small social network for links](https://antoineboucher.info/CV/blog/projects/notes/linkshare/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/linkshare/index.md) · 2026-10-23
   A Ruby on Rails app from 2015 where members share links and files, preview them, vote and comment.
 - [kroki-playground: write a diagram and see it live](https://antoineboucher.info/CV/blog/projects/notes/kroki-playground/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/kroki-playground/index.md) · 2026-10-23
@@ -128,8 +126,8 @@ Each entry links the HTML page and its Markdown view (append `index.md` to the U
   The source of this website: a bilingual résumé as web pages, PDFs and JSON, plus a Hugo blog that documents my public repositories.
 - [ComfyUI-UML: draw diagrams inside ComfyUI](https://antoineboucher.info/CV/blog/projects/notes/comfyui-uml/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/comfyui-uml/index.md) · 2026-10-23
   Custom ComfyUI nodes that turn Mermaid, PlantUML and other diagram text into images in a workflow, with an optional language model to write it.
-- [ChitUI: a browser front end for resin printers](https://antoineboucher.info/CV/blog/projects/notes/chitui/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/chitui/index.md) · 2026-10-23
-  A web page on your own network that finds SDCP resin 3D printers, sends them files and starts prints, with a forked branch that adds accounts.
+- [ChitUI: from an idea to a resin print, in the browser](https://antoineboucher.info/CV/blog/projects/notes/chitui/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/chitui/index.md) · 2026-10-23
+  A web page on your own network that finds a 3D model, prepares and slices it, then sends it to an SDCP resin printer and follows the print.
 - [bloc: cloud storage in a Blender sidebar](https://antoineboucher.info/CV/blog/projects/notes/bloc/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/bloc/index.md) · 2026-10-23
   A Blender add-on to list, upload, download and import files from Amazon S3 or a MinIO server without leaving the 3D viewport.
 - [AuthLaravel: a lab on logins, roles and sessions](https://antoineboucher.info/CV/blog/projects/notes/authlaravel/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/authlaravel/index.md) · 2026-10-23

@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/mistubavideo-rendered-video/index.md
 - Publié: 2026-10-24
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-29
 - Tags: Mitsuba, Vidéo, Python, Infographie
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -55,6 +55,22 @@ La première ligne génère un petit exemple, un cube lancé dans les airs, pour
 ![Quatre images rendues d'un cube bleu qui tournoie dans les airs au-dessus d'un sol gris](https://antoineboucher.info/CV/blog/posts/mistubavideo-rendered-video/images/cube-throw.webp "Quatre images de cet exemple, tirées du README du dépôt. L'enregistrement derrière n'est qu'une liste de positions et de rotations.")
 
 ![Une boîte blanche et une plus petite boîte grise dans une pièce sombre, entre un mur vert et un mur rouge](https://antoineboucher.info/CV/blog/posts/mistubavideo-rendered-video/images/spotlight.png "Un essai d'éclairage. Les lumières et les caméras appartiennent au moteur de rendu : on peut les changer sans toucher à l'enregistrement.")
+
+## La même chute, filmée deux fois {#two-films}
+
+Voici toute l'idée en huit secondes. J'ai simulé une bille et 24 dominos une seule fois, en 0,8 seconde. J'ai ensuite filmé l'enregistrement avec une caméra immobile :
+
+<video controls muted loop playsinline preload="metadata" width="960" height="540" poster="../../../projects/notes/mistubavideo/images/dominoes-fixed.webp" style="width:100%;height:auto" aria-label="Une bille de métal roule vers une rangée courbe de 24 dominos, du bleu à l’orange, qui tombent l’un après l’autre">
+  <source src="../../../projects/notes/mistubavideo/videos/dominoes-fixed.mp4" type="video/mp4">
+</video>
+
+Puis je l'ai filmé de nouveau, avec une caméra qui tourne autour de la rangée :
+
+<video controls muted loop playsinline preload="metadata" width="960" height="540" poster="../../../projects/notes/mistubavideo/images/dominoes-orbit.webp" style="width:100%;height:auto" aria-label="La même chute de dominos, filmée par une caméra qui tourne autour">
+  <source src="../../../projects/notes/mistubavideo/videos/dominoes-orbit.mp4" type="video/mp4">
+</video>
+
+Chaque domino tombe au même instant dans les deux films, parce que rien n'a été simulé la seconde fois. Chaque film a demandé environ trois minutes de rendu, avec 128 rayons par pixel. La [page du projet](https://antoineboucher.info/CV/blog/fr/projects/notes/mistubavideo/#one-image) suit une de ces images étape par étape, et donne un court script pour filmer quelque chose à vous.
 
 ## Le calcul de la lumière était innocent
 

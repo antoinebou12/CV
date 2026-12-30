@@ -1,0 +1,21 @@
+start
+:Model
+your file, a picture, or a search;
+:Prepare
+repair, size, supports, copies;
+:Slice
+one lit picture per layer;
+if (Made for this printer's screen?) then (yes)
+  :Send
+  copy the file to the printer;
+  if (Plate empty, enough resin?) then (yes)
+    :Print;
+    stop
+  else (no)
+    :Nothing moves;
+    stop
+  endif
+else (no)
+  :Refused before sending;
+  stop
+endif

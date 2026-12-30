@@ -1,0 +1,20 @@
+start
+:L'assistant demande
+de lancer une impression;
+if (Cette application peut-elle vous poser une question ?) then (oui)
+  :Vous lisez
+  « Print penguin.goo on Saturn? »;
+  if (Votre réponse) then (oui)
+    :ChitUI envoie l'ordre;
+    stop
+  else (non, ou fenêtre fermée)
+    :Rien n'est fait
+    et l'assistant est prié
+    de ne pas réessayer;
+    stop
+  endif
+else (non)
+  :Refusé. À lancer vous-même
+  dans la page;
+  stop
+endif

@@ -307,15 +307,15 @@
   "ChitUI": {
    "url": "https://github.com/antoinebou12/ChitUI",
    "created": "2025-05-01",
-   "pushed": "2025-05-04",
+   "pushed": "2026-12-26",
    "stars": 0,
    "forks": 0,
    "archived": false,
    "fork_of": "jangrewe/ChitUI",
    "license": null,
-   "commits": 9,
-   "my_commits": 0,
-   "people": 2,
+   "commits": 23,
+   "my_commits": 9,
+   "people": 3,
    "others": [
     "jangrewe",
     "hanimayahi"
@@ -323,20 +323,20 @@
    "releases": 0,
    "languages": [
     [
+     "Python",
+     74
+    ],
+    [
      "JavaScript",
-     49
+     14
     ],
     [
      "HTML",
-     25
-    ],
-    [
-     "Python",
-     23
+     7
     ],
     [
      "CSS",
-     4
+     5
     ]
    ]
   },
@@ -851,72 +851,6 @@
     [
      "JavaScript",
      12
-    ]
-   ]
-  },
-  "LLM2SVG": {
-   "url": "https://github.com/antoinebou12/LLM2SVG",
-   "created": "2025-03-07",
-   "pushed": "2025-03-08",
-   "stars": 0,
-   "forks": 0,
-   "archived": false,
-   "fork_of": "pranavAL/LLM2SVG",
-   "license": null,
-   "commits": 5,
-   "my_commits": 2,
-   "people": 2,
-   "others": [
-    "pranavAL"
-   ],
-   "releases": 0,
-   "languages": [
-    [
-     "Python",
-     100
-    ]
-   ]
-  },
-  "Maestro": {
-   "url": "https://github.com/antoinebou12/Maestro",
-   "created": "2024-08-14",
-   "pushed": "2024-08-19",
-   "stars": 0,
-   "forks": 0,
-   "archived": false,
-   "fork_of": "MaestroETS/PFE008",
-   "license": "AGPL-3.0",
-   "commits": 147,
-   "my_commits": 62,
-   "people": 6,
-   "others": [
-    "JereDacosta",
-    "Alfech",
-    "CharliePoncsak",
-    "PrimePhil",
-    "XJeanson"
-   ],
-   "releases": 0,
-   "languages": [
-    [
-     "Java",
-     47
-    ],
-    [
-     "TypeScript",
-     32
-    ],
-    [
-     "Python",
-     16
-    ],
-    [
-     "Dockerfile",
-     3
-    ],
-    [
-     "HTML",
-     1
     ]
    ]
   },

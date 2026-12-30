@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/home-networking-evolution/index.md
 - Published: 2023-07-09
-- Updated: 2026-12-24
+- Updated: 2026-12-29
 - Tags: Homelab, Docker, Proxmox, WireGuard, Rust
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -76,6 +76,22 @@ Here is the first of those mistakes, along with the setup that prevents it. Try 
 The safest page is the one that has no public address at all. A password still matters, but nobody gets to try it.
 
 The front server eventually became a project of its own, which I tell in [the story of my reverse proxy](https://antoineboucher.info/CV/blog/posts/reverse-proxy-infrastructure/).
+
+## The whole map, outside and inside {#map}
+
+By then the lab had three layers, and most of my confusion came from mixing them up:
+
+| Layer | What is in it | What it depends on |
+| --- | --- | --- |
+| Outside | The rented server with Caddy, friends, and me when I am away | Somebody else's building |
+| Real machines at home | Modem, router, switch, rack server, battery | The power and the Internet line |
+| Virtual, inside the server | Proxmox, the virtual machines, the containers | One rack server |
+
+Two kinds of links hold this together. A cable or a tunnel connects two things that stand side by side. A virtual machine is different: it lives *inside* the server, and a container lives inside a machine that is itself virtual. Cut a cable and a road closes. Stop the server and everything it contains stops too.
+
+Pick something to switch off, then look at who can still work.
+
+I like this exercise because the answer is rarely the one I expect. The Internet line can be dead while the film plays on. The rented server can disappear and I still reach the house. And the small router, which I never thought about, is the one thing everybody needs.
 
 ## Ten tabs, then a dashboard
 

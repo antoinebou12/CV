@@ -35,26 +35,26 @@
     },
     {
       "speaker": "A",
-      "text": "En partie. ChitUI est le projet de Jan Grewe, et ce dépôt est un fork. La branche principale est restée telle quelle. Dans une autre branche, Antoine a reconstruit l'application avec des comptes, une pause, une reprise, un arrêt et une file d'attente. Il l'a proposée au projet d'origine."
+      "text": "En partie. ChitUI est le projet de Jan Grewe, et ce dépôt est un fork. La branche principale est restée telle quelle. Dans une autre branche, Antoine a ajouté des comptes, une file d'attente et Studio, qui trouve un modèle 3D, le prépare et le découpe en couches que l'imprimante peut lire. Il l'a proposée au projet d'origine."
     },
     {
       "speaker": "B",
-      "text": "Une file d'attente ? Je lance dix pièces et je vais me coucher !"
+      "text": "Donc je pars d'une idée et j'imprime, sans quitter la page ?"
     },
     {
       "speaker": "A",
-      "text": "Surtout pas. Avec la résine, il faut quelqu'un entre deux impressions pour retirer la pièce et vérifier le bac. Antoine, lui, resterait à côté de la machine."
+      "text": "Oui, avec un arrêt en chemin. Envoyer le fichier et lancer l'impression sont deux gestes séparés. Si un assistant IA veut en lancer une, la question vous revient : le plateau est-il vide, et reste-t-il assez de résine ? Sans réponse, rien ne part."
     },
     {
       "speaker": "B",
-      "text": "Bon, j'irai me coucher plus tard. Sa branche est solide ?"
+      "text": "Et douze petits pions, ça prend la semaine ?"
     },
     {
       "speaker": "A",
-      "text": "C'est le fruit d'une fin de semaine de travail rapide, et il ne l'a pas essayée avec une imprimante pour écrire la page. Il y aura des aspérités. Et on garde ça sur le réseau de la maison."
+      "text": "Exactement le même temps qu'un seul. L'écran éclaire tout le plateau d'un coup, donc seule la hauteur compte. C'est l'estimation de ChitUI. Pour la page, Antoine a lancé les essais du projet avec une imprimante factice, pas une vraie. Et on garde ça sur le réseau de la maison."
     }
   ],
-  "audio_hash": "2365d98b55cd5e31",
-  "duration_seconds": 99,
-  "source_hash": "7daa1b9e321548e5"
+  "audio_hash": "3621c07580f63c02",
+  "duration_seconds": 109,
+  "source_hash": "7ac19063347f2ef8"
 }

@@ -1,0 +1,18 @@
+left to right direction
+rectangle "Avant : fabriquer un modèle" as a {
+  component "Installateur Ubuntu\nqui se répond seul" as iso
+  component "Modèle avec\nDocker dedans" as model
+}
+rectangle "À la création : cloner" as b {
+  component "Copie complète\ndu modèle" as copy
+}
+rectangle "Au premier démarrage : cloud-init" as c {
+  component "Image Ubuntu\nordinaire" as img
+  component "Liste d'instructions\ncompte, clé, paquets" as list
+}
+component "Machine\nprête à servir" as vm
+iso --> model
+model --> copy
+copy --> vm
+img --> vm
+list --> vm : lue une fois

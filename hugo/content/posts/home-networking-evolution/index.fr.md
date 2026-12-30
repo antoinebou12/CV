@@ -1,7 +1,7 @@
 ---
 title: "Le homelab qui a fini par avoir besoin de son tableau de bord"
 date: 2023-07-09T17:00:00-04:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-29T12:00:00-05:00
 description: "Un serveur rack sur une tablette de placard, des services Docker dans un seul fichier compose, puis un tableau de bord écrit en Rust et Vue."
 translationKey: home-networking-evolution
 post_kind: article
@@ -91,6 +91,24 @@ Voici la première de ces erreurs, avec l’installation qui l’évite. Essayez
 La page la plus sûre est celle qui n’a aucune adresse publique. Un mot de passe compte toujours, mais personne ne peut l’essayer.
 
 Le serveur de façade est devenu un projet en soi, que je raconte dans [l’histoire de mon proxy inverse]({{< ref "/posts/reverse-proxy-infrastructure/index.fr.md" >}}).
+
+## Le plan complet, dehors et dedans {#map}
+
+À ce moment-là, le laboratoire avait trois couches, et presque toute ma confusion venait de leur mélange :
+
+| Couche | Ce qu’elle contient | De quoi elle dépend |
+| --- | --- | --- |
+| Dehors | Le serveur loué avec Caddy, les amis, et moi quand je suis absent | Le bâtiment de quelqu’un d’autre |
+| Les vraies machines, à la maison | Modem, routeur, commutateur, serveur, batterie | Le courant et la ligne Internet |
+| Le virtuel, dans le serveur | Proxmox, les machines virtuelles, les conteneurs | Un seul serveur |
+
+Deux sortes de liens tiennent le tout. Un câble ou un tunnel relie deux choses posées côte à côte. Une machine virtuelle, c’est autre chose : elle vit *dans* le serveur, et un conteneur vit dans une machine elle-même virtuelle. Coupez un câble et une route se ferme. Arrêtez le serveur et tout ce qu’il contient s’arrête aussi.
+
+Choisissez une chose à éteindre, puis regardez qui peut encore travailler.
+
+{{< try "netmap" >}}
+
+J’aime cet exercice parce que la réponse est rarement celle que j’attends. La ligne Internet peut être morte pendant que le film continue. Le serveur loué peut disparaître et j’atteins encore la maison. Et le petit routeur, auquel je ne pensais jamais, est la seule chose dont tout le monde a besoin.
 
 ## Dix onglets, puis un tableau de bord
 

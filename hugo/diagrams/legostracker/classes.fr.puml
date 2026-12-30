@@ -1,0 +1,32 @@
+class LegoAPI {
+  +root_url
+  +set_list
+  +output_file
+  +start()
+  +parse_history(page, set_num)
+  +parse_set(page, set_details)
+  +write_to_csv(lego_set)
+}
+class HistoryEntry {
+  date : datetime
+  number : float
+  tooltip : texte, facultatif
+  annotation : texte, facultatif
+  annotationText : texte, facultatif
+}
+class NewEntry {
+  date : datetime
+  value1 à value4 : float
+  description : texte, facultatif
+}
+class LegoSet {
+  set_facts : texte
+}
+class SetDetails {
+  name : texte
+  value : texte
+}
+LegoAPI ..> HistoryEntry : un par date
+LegoAPI ..> NewEntry : un par date
+LegoAPI ..> LegoSet : un par ensemble
+LegoSet *-- "plusieurs" SetDetails : details, pricing,\nquick_buy, set_predictions,\nsubtheme_analysis

@@ -1,0 +1,20 @@
+[data-lab="netmap"] .zone-name { paint-order: stroke; stroke: var(--surface-1); stroke-width: 6px; stroke-linejoin: round; }
+[data-lab="netmap"] .zone { fill: color-mix(in srgb, var(--lab-c) 9%, transparent); stroke: var(--surface-border); }
+[data-lab="netmap"] .z2 { fill: color-mix(in srgb, var(--lab-a) 11%, transparent); }
+[data-lab="netmap"] .z3 { fill: var(--surface-1); }
+[data-lab="netmap"] .wire { fill: none; stroke: var(--lab-c); stroke-width: 2; }
+[data-lab="netmap"] .wire.cut { stroke-dasharray: 3 8; }
+[data-lab="netmap"] .wire.used { stroke: var(--lab-a); stroke-width: 4; }
+[data-lab="netmap"] .wire.used.bad { stroke: var(--lab-b); }
+[data-lab="netmap"] .box { fill: var(--surface-1); stroke: var(--lab-c); stroke-width: 1.5; }
+[data-lab="netmap"] .box.on { stroke: var(--lab-a); stroke-width: 3; }
+[data-lab="netmap"] .box.dead { stroke-dasharray: 4 5; }
+[data-lab="netmap"] .box.off { stroke: var(--lab-b); stroke-width: 3; }
+[data-lab="netmap"] .label { fill: var(--text-strong); }
+[data-lab="netmap"] .label:is(.dead, .off) { text-decoration: line-through; }
+[data-lab="netmap"] .demo-say { min-height: 6.8em; }
+.demo .net-goals { display: grid; gap: .5rem; margin: 1rem 0 0 !important; padding: 0 !important; list-style: none !important; }
+.demo .net-goals li { margin: 0 !important; padding: 0 0 0 .8rem !important; border-left: 4px solid var(--lab-a); }
+.demo .net-goals .no { border-color: var(--lab-b); }
+.demo .net-goals strong { display: inline-block; min-width: 8.5rem; }
+@media (min-width: 48rem) { [data-lab="netmap"] .demo-say { min-height: 3.4em; } }

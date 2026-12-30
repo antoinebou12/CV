@@ -1,6 +1,6 @@
 WEBVTT
 
-NOTE script aeee9de1f648eb58
+NOTE script 6f371cd30c9a3df4
 
 00:00:00.500 --> 00:00:02.618
 Votre imprimante résine dans le navigateur
@@ -17,14 +17,14 @@ Chaque clic dans le navigateur se rend à un petit serveur en Python, sur votre 
 00:00:21.022 --> 00:00:24.803
 Le serveur le traduit pour l'imprimante, puis renvoie ses réponses à la page.
 
-00:00:26.073 --> 00:00:29.601
-Téléversez un modèle déjà tranché et regardez le pourcentage monter.
+00:00:26.073 --> 00:00:31.090
+Studio ouvre un modèle 3D, ajoute des supports et le découpe en couches que l'imprimante peut lire.
 
-00:00:29.921 --> 00:00:34.288
+00:00:31.410 --> 00:00:35.777
 Choisissez le fichier dans la liste de l'imprimante et lancez l'impression depuis votre chaise.
 
-00:00:34.608 --> 00:00:38.753
+00:00:36.097 --> 00:00:40.241
 Voyez où en est l'imprimante, et effacez les vieux fichiers quand la liste s'allonge.
 
-00:00:40.023 --> 00:00:49.204
+00:00:41.511 --> 00:00:50.693
 C'est une version dérivée du projet de quelqu'un d'autre, pour les imprimantes qui parlent le protocole réseau de Chitubox. Le lavage, lui, se fait encore à la main.

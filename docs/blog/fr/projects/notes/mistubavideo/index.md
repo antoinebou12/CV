@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/mistubavideo/index.md
 - Publié: 2026-10-24
-- Mis à jour: 2026-12-25
+- Mis à jour: 2026-12-29
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/ETSim/MistubaVideo
@@ -24,7 +24,47 @@ MistubaVideo transforme une simulation enregistrée en images et en vidéo avec 
 
 Le dépôt garde aussi un ancien programme par lots, `main.py`, pour des dossiers de fichiers OBJ. Le nouveau travail passe par la commande `mitsuba-video`. (Oui, deux lettres de Mitsuba ont changé de place dans le nom.)
 
-![Quatre images rendues d'un cube bleu qui roule sur un sol gris](https://antoineboucher.info/CV/blog/projects/notes/mistubavideo/images/cube-throw.webp "Quatre images de la scène d'essai, tirées du README.")
+## Un exemple, du début à la fin {#example}
+
+<video controls muted loop playsinline preload="metadata" width="960" height="540" poster="../../../../projects/notes/mistubavideo/images/dominoes-fixed.webp" style="width:100%;height:auto" aria-label="Vidéo de quatre secondes : une bille de métal roule vers une rangée courbe de 24 dominos, du bleu à l’orange, qui tombent l’un après l’autre">
+  <source src="../../../../projects/notes/mistubavideo/videos/dominoes-fixed.mp4" type="video/mp4">
+</video>
+
+J'ai fait cette vidéo pour cette page. Un petit programme de physique, [MuJoCo](https://mujoco.org/), a calculé le mouvement d'une bille et de 24 dominos. Cela a pris 0,8 seconde. MistubaVideo a ensuite dessiné les 120 images en 3 minutes 23 secondes sur une NVIDIA RTX 2080 Ti, avec d'autres programmes ouverts.
+
+Voici la partie que j'aime. Et si la caméra tournait autour de la rangée ? La physique ne repart pas. Une option change, et le même enregistrement devient un autre film :
+
+<video controls muted loop playsinline preload="metadata" width="960" height="540" poster="../../../../projects/notes/mistubavideo/images/dominoes-orbit.webp" style="width:100%;height:auto" aria-label="La même chute de dominos, filmée par une caméra qui tourne autour">
+  <source src="../../../../projects/notes/mistubavideo/videos/dominoes-orbit.mp4" type="video/mp4">
+</video>
+
+```bash
+mitsuba-video render dominoes --res 960x540 --spp 128 --look plain --zoom 1.9
+mitsuba-video render dominoes --res 960x540 --spp 128 --look plain --zoom 1.7 --camera orbit --orbit-degrees 150
+```
+
+## Comment naît une image {#one-image}
+
+*Schéma : L'image 50 des dominos. Seule la première case vient de la physique.*
+
+1. **Placer les objets.** Pour chacun des 25 objets, l'enregistrement donne trois nombres pour sa position et quatre pour sa rotation. Cela fait 175 nombres par image, et 171 Ko pour tout le film.
+2. **Ajouter le plateau de tournage.** L'outil apporte une lampe, un sol et une caméra. Rien de cela n'existe dans l'enregistrement.
+3. **Suivre la lumière.** Un rayon part de la caméra par chaque pixel, frappe quelque chose, rebondit et continue, huit rebonds au plus. S'il trouve de la lumière en route, il en rapporte, colorée par ce qu'il a touché. C'est pourquoi la bille de métal montre le sol autour d'elle : personne n'a peint de reflet.
+4. **Faire la moyenne.** Un seul rayon est un coup de chance ou de malchance. Le pixel reçoit la moyenne de 128 rayons.
+5. **Monter le film.** FFmpeg enchaîne les images, 30 par seconde.
+
+L'étape 4 décide de la qualité et de l'attente. Voici le même coin de la même image :
+
+![Les mêmes dominos dessinés quatre fois : très granuleux avec 1 rayon par pixel, granuleux avec 4, plus doux avec 16, presque lisses avec 64](https://antoineboucher.info/CV/blog/projects/notes/mistubavideo/images/light-paths.webp "1 et 4 rayons par pixel en haut, 16 et 64 en bas.")
+
+| Rayons par pixel | Écart moyen avec l'image à 256 rayons |
+| ---: | ---: |
+| 1 | 22,4 |
+| 4 | 10,6 |
+| 16 | 5,4 |
+| 64 | 2,9 |
+
+L'écart est en niveaux de luminosité, sur 255. Quatre fois plus de rayons, donc quatre fois plus de travail, ne réduisent le grain que de moitié. Cette règle explique le réglage grossier pour chercher et le réglage propre pour la fin.
 
 ## Ce qu'il lit et ce qu'il montre
 
@@ -45,6 +85,8 @@ La scène d'essai montre à quel point un enregistrement a peu de choses à dire
 | 0 s | -1,2 m | 0,55 m | 0° |
 | 0,3 s | 0 m | 0,99 m | 69° |
 | 0,6 s | 1,2 m | 0,55 m | 138° |
+
+![Quatre images rendues d'un cube bleu qui roule sur un sol gris](https://antoineboucher.info/CV/blog/projects/notes/mistubavideo/images/cube-throw.webp "Quatre images de la scène d'essai, tirées du README.")
 
 C'est une balle lancée à un ami : régulière de côté, montante puis descendante en hauteur. La commande donnée plus bas écrit 24 lignes comme celles-là. On n'y trouve ni lumière, ni caméra, ni qualité d'image, et c'est voulu. Ces choix appartiennent au rendu : on peut les changer aussi souvent qu'on veut.
 
@@ -153,7 +195,7 @@ def _update_tiles(self, value: np.ndarray, changed: np.ndarray) -> None:
 
 ## Installer et essayer
 
-Le paquet demande Python 3.10 ou plus récent ; l'ancien `main.py` demande 3.11. Il faut FFmpeg pour produire les vidéos. Ces commandes viennent du README ; je ne les ai pas lancées pour cette page.
+Le paquet demande Python 3.10 ou plus récent ; l'ancien `main.py` demande 3.11. Il faut FFmpeg pour produire les vidéos. J'ai lancé les trois dernières pour cette page, sous Windows avec Python 3.13 et Mitsuba 3.6.4 ; les quatre premières viennent du README.
 
 ```bash
 git clone https://github.com/ETSim/MistubaVideo.git
@@ -175,6 +217,49 @@ La scène d'essai est un lancer de cube généré : on peut tester toute la cha
 
 Plus d'échantillons donnent moins de grain et des rendus plus longs.
 
+## Filmer quelque chose à vous {#your-own}
+
+Pas besoin d'un simulateur. Tout programme capable d'écrire des positions peut faire un film. Celui-ci fait rebondir un cube orange pendant deux secondes, et il ne demande que NumPy :
+
+```python
+import json
+from pathlib import Path
+import numpy as np
+
+out = Path("bounce")
+(out / "meshes").mkdir(parents=True, exist_ok=True)
+
+# A cube with 40 cm sides. Each face has its own four corners, so the edges stay sharp.
+corners = [(x, y, z) for x in (-.2, .2) for y in (-.2, .2) for z in (-.2, .2)]
+faces = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
+lines = ["v {} {} {}".format(*corners[i]) for face in faces for i in face]
+lines += [f"f {n} {n + 1} {n + 2}\nf {n} {n + 2} {n + 3}" for n in range(1, 24, 4)]
+(out / "meshes/cube.obj").write_text("\n".join(lines))
+
+t = np.arange(60) / 30                                    # two seconds, 30 frames each
+position = np.zeros((60, 1, 3))
+position[:, 0, 0] = t - 1                                 # sideways
+position[:, 0, 1] = .3 + abs(np.cos(np.pi * t))           # up and down
+orientation = np.zeros((60, 1, 4))
+orientation[:, 0] = np.c_[np.cos(t), 0 * t, 0 * t, -np.sin(t)]   # turned around z
+
+np.savez(out / "poses.npz", index=np.arange(60), time=t, position=position, orientation=orientation)
+(out / "manifest.json").write_text(json.dumps({
+    "format": "mitsuba-video.manifest", "version": 1, "name": "Bounce", "up_axis": "y",
+    "units": {"length": "m", "time": "s"}, "fields": {}, "frames_file": "poses.npz",
+    "bodies": [{"id": 0, "name": "cube", "mesh": "meshes/cube.obj", "scale": 1.0, "fixed": False,
+                "material": {"base": {"albedo": [.8, .3, .05], "roughness": .3}}}]}))
+```
+
+```bash
+python bounce.py
+mitsuba-video render bounce -q preview --look plain
+```
+
+Je l'ai lancé tel qu'il est écrit ici. Le fichier `poses.npz` contient trois tableaux : le temps de chaque image, puis une position (trois nombres) et une rotation (quatre nombres, un quaternion) pour chaque objet. Changez les deux formules du milieu, et vous avez votre propre film.
+
+Chaque face du cube a ses propres coins, et ce n'est pas un hasard. Quand les faces les partagent, le moteur adoucit la lumière d'une arête à l'autre, et mon premier cube avait l'air d'un coussin.
+
 ## Où il tourne et ce qu'il lui faut
 
 Il tourne sur votre ordinateur ou sur une machine de rendu ; il n'y a ni serveur ni compte. Il lit le dossier d'entrée et écrit images, réglages et vidéo dans un dossier de sortie. Mitsuba choisit un GPU NVIDIA (CUDA), Metal d'Apple ou le processeur. Blender est facultatif, comme second moteur de rendu.
@@ -186,7 +271,7 @@ Un greffon de source est du code que vous installez et exécutez : ne prenez qu
 - L'entrée USD couvre les maillages et les mouvements rigides ; elle n'apporte aucun champ de surface.
 - Un champ mesure ce qu'il couvre sur la surface, pas ce que la caméra voit.
 - Changer l'échelle de couleurs change l'allure des mêmes données : gardez les réglages avec la vidéo.
-- La vitesse dépend de la scène, des échantillons et du matériel. Cette page ne donne aucun temps.
+- La vitesse dépend de la scène, des échantillons et du matériel. Avec 128 rayons, une image des dominos a pris 1,5 seconde ici. Le démarrage de l'outil ajoute environ 30 secondes, une fois par film.
 
 Un [article d'accompagnement](https://antoineboucher.info/CV/blog/fr/posts/mistubavideo-rendered-video/) présente le projet, et [TrueMapData](https://antoineboucher.info/CV/blog/fr/projects/notes/truemapdata/) lit des surfaces mesurées.
 

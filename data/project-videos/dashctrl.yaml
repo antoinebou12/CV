@@ -1,0 +1,30 @@
+# Script of the short project video. Rendered by scripts/build/generate_project_videos.py.
+# Every sentence is read aloud and used as a caption. No links, no Markdown.
+en:
+  tagline: Home servers written as files
+  goal:
+    - "One computer at home can run several others inside it, each created by clicking through a page."
+    - "DashCTRL is where I learned to write those machines down, so the same one can be made twice."
+  parts: [Text files, Terraform, Hypervisor, Virtual machines]
+  how:
+    - "Terraform reads what should exist and compares it with what does."
+    - "The hypervisor, Proxmox or XCP-ng, creates only what is missing."
+  uses:
+    - { label: Copy a model, say: "Prepare one machine with everything inside, then copy it when you need another." }
+    - { label: Start from a list, say: "Or hand a blank machine its instructions, read once at the first start." }
+    - { label: Repair a deployment, say: "On the page, fix a broken deployment one tick at a time and see what it was hiding." }
+  close: "Some of it never worked. Those are the parts that taught me the most."
+fr:
+  tagline: Des serveurs maison écrits dans des fichiers
+  goal:
+    - "Un ordinateur à la maison peut en faire tourner plusieurs autres, chacun créé à coups de clics dans une page."
+    - "DashCTRL, c'est là que j'ai appris à écrire ces machines, pour pouvoir refaire deux fois la même."
+  parts: [Fichiers texte, Terraform, Hyperviseur, Machines virtuelles]
+  how:
+    - "Terraform lit ce qui doit exister et le compare à ce qui existe."
+    - "L'hyperviseur, Proxmox ou XCP-ng, crée seulement ce qui manque."
+  uses:
+    - { label: Copier un modèle, say: "Préparez une machine complète, puis copiez-la quand il vous en faut une autre." }
+    - { label: Partir d'une liste, say: "Ou remettez ses instructions à une machine vide, qui les lit au premier démarrage." }
+    - { label: Réparer un déploiement, say: "Dans la page, réparez un déploiement une case à la fois et voyez ce qu'il cachait." }
+  close: "Certaines parties n'ont jamais fonctionné. Ce sont celles qui m'ont le plus appris."

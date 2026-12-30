@@ -1,7 +1,7 @@
 ---
 title: "The backtest leaderboard looked great until I read the median"
 date: 2024-05-30T15:00:00-04:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-29T12:00:00-05:00
 description: "One EMA rule, 502 S&P 500 stocks and a set of crypto pairs: a top five near +200%, and a median stock that lost 17%."
 translationKey: batchbacktesting-engine
 topic: ai-data
@@ -89,6 +89,20 @@ Side by side, the three runs read like this:
 | EMA on S&P 500 stocks | 502 | −17% | 99 |
 | MACD on S&P 500 stocks | 503 | −20% | 93 |
 | EMA on crypto pairs | 21 | +47% | 15 |
+
+## Then I looked at the other rules {#other-rules}
+
+The MACD cross is one rule out of twenty-three, and the repository keeps the results of all of them. I expected a ranking. I found two groups with nothing in between.
+
+{{< try "rulebook" >}}
+
+Twelve rules wait for a signal. On the middle stock they end between −62% and +7%, while buying and holding gives +40%. The other eleven lose more than 90% of the money, whatever their idea was.
+
+Eleven ideas cannot all fail in the same way, so I opened the code. Ten of them say "higher than yesterday, buy; lower, sell", and the eleventh compares with a fixed level. None checks whether it already owns the stock. It changes its mind, or simply repeats itself, every day for five years. That makes about 1,230 trades, each with a fee of 0.2%. The fee alone takes 91.5% of the money.
+
+The batch had not measured eleven strategies. It had measured the same fee eleven times.
+
+The top of the ranking has a trap too. One rule finishes with a median of exactly 0%, better than twenty others. It never bought anything on 501 stocks out of 502. The [project page]({{< ref "/projects/notes/batchbacktesting" >}}#all-rules) goes through the code.
 
 ## How I read a batch now
 

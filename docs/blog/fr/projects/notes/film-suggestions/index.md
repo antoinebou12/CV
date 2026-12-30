@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/film-suggestions/index.md
 - Publié: 2026-12-24
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-29
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 
@@ -54,7 +54,40 @@ La même erreur tient dans un groupe de huit personnes. Vous avez adoré *Titani
 
 Le calcul est juste dans les deux cas. Seul le sens du 1 change : « j’ai détesté » devient « un point de plus ».
 
-## Deuxième façon : des titres au sens proche
+## Que valent les suggestions ? {#measured}
+
+Avoir l’air crédible n’est pas une mesure. Le fichier de MovieLens en permet une : on peut mettre de côté dix notes de chaque personne. J’ai donné tout le reste aux mêmes calculs, demandé cinq films par personne, puis compté combien se trouvaient parmi les films cachés que cette personne avait aimés, avec 4 ou 5 étoiles. Cela fait 943 personnes et 4 715 suggestions.
+
+| Comment les cinq films sont choisis | Films cachés et aimés | Personnes avec au moins un |
+| --- | --- | --- |
+| Le hasard | 0,3 % | 1 % |
+| Les mêmes films très aimés pour tout le monde | 8,9 % | 35 % |
+| L’application telle qu’elle est écrite | 12,4 % | 48 % |
+| Avec l’erreur d’échelle corrigée | 12,2 % | 46 % |
+| Corrigée, et chaque liste divisée par sa longueur | **18,5 %** | **61 %** |
+
+Ces nombres semblent bas parce que chaque personne cache seulement dix films. Une suggestion en dehors de ces dix peut quand même être bonne, mais personne ne peut le dire. Les lignes servent à se comparer entre elles.
+
+Elles m’ont réservé deux surprises :
+
+- **L’erreur se voit à peine.** Seulement 17 % des notes du fichier sont un 1 ou un 2 : en moyenne, peu de gens en souffrent. Elle donne quand même les mauvais voisins à qui dit ce qu’il déteste, comme le montre la démo.
+- **La vraie faiblesse était ailleurs.** L’application compare des sommes, et une personne qui a noté 500 films a plus à additionner. Les gens choisis avaient noté 287 films en moyenne, contre 96 pour l’ensemble. Une personne très active était la « voisine » de 847 autres sur 942. Diviser chaque liste par sa longueur, ce que fait la **similarité cosinus**, donne plus de poids aux goûts qu’à l’activité : les gens choisis ont alors noté 119 films en moyenne.
+
+### Trop peu de films, trop de voisins
+
+Avec un seul film, « les 20 personnes les plus proches » ne veut presque rien dire. Voici combien de gens partagent la meilleure note possible, quand un visiteur adore ces films l’un après l’autre :
+
+| Films adorés jusqu’ici | Personnes à égalité en tête |
+| --- | --- |
+| *Star Wars* | 325 |
+| + *Fargo* | 103 |
+| + *Titanic* | 25 |
+| + *Alien* | 9 |
+| + *Toy Story* | 6 |
+
+L’application en garde 20. Jusqu’au troisième film, le choix entre égaux revient à la base de données, pas à vos goûts. Demander cinq films avant de suggérer quoi que ce soit coûterait peu et aiderait beaucoup.
+
+## Deuxième façon : des titres au sens proche
 
 Vous tapez un titre ou quelques mots. Un modèle de langage transforme le texte en 384 nombres qui résument son sens, puis l’application cherche les films aux nombres les plus proches. Les mots n’ont pas à être les mêmes, seul leur sens compte.
 
@@ -82,7 +115,7 @@ On crée un compte et on peut garder une liste de films. Il faut être connecté
 - Sur MovieLens, la recherche par le sens connaît seulement le titre et la date de sortie, pas l’histoire. Elle trouve des titres semblables plus que des histoires semblables. Ajouter des résumés serait la première amélioration.
 - La première façon additionne des notes : un film vu par beaucoup de monde part donc avec un avantage. *Star Wars* et *Pulp Fiction* reviennent pour des goûts très différents.
 - Un film que personne n’a noté ne peut jamais sortir de la première façon. C’est le problème classique du **démarrage à froid**.
-- C’était un projet d’apprentissage de quelques jours, pas un service. Il n’est pas en ligne, et je n’ai pas mesuré la qualité de ses suggestions.
+- C’était un projet d’apprentissage de quelques jours, pas un service. Il n’est pas en ligne. Les mesures plus haut viennent d’un petit script qui fait les mêmes calculs, pas de l’application, et ne couvrent pas la recherche par le sens.
 
 Je raconte ce que j’ai appris sur ce type de recherche dans [Trouver des films similaires, et ce que cache un score](https://antoineboucher.info/CV/blog/fr/posts/vector-databases-similar-movies/).
 

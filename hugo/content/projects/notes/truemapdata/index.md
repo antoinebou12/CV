@@ -1,7 +1,7 @@
 ---
 title: "TrueMapData: read, measure and export surface height maps"
 date: 2026-10-24T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-29
 description: "A Python library and command line that reads TrueMap and GelSight height maps, measures wear and exports them for 3D graphics."
 translationKey: repository-note-truemapdata
 repository_note: "TrueMapData"
@@ -22,6 +22,49 @@ TrueMapData turns such a file into a NumPy array, the everyday grid of numbers i
 These are measured surfaces from the repository. Turn one, drag a cross-section across it and read its roughness values; the panel also writes the matching Python for the library.
 
 {{< demo "heightmap" >}}
+
+## Six real scans, and what each one says {#real-scans}
+
+The repository comes with files from real instruments. Here are six of them, drawn for this page straight from the heights and lit from a low angle. No photo was used.
+
+![Six grey reliefs: a 50 euro cent coin on a blue background, a large scratched 5, a US dime with its torch, a square pyramid pressed into metal, a round crater with a splashed rim, and a flat surface cut by one straight line](images/real-scans.webp "Above: a 50 euro cent coin, the middle of a 5 pfennig coin and a US dime. Below: a hardness test, a laser mark on silicon and a very small step. Blue marks points with no measurement.")
+
+| Scan | Width | What I measured in the file |
+| --- | ---: | --- |
+| 50 euro cent coin | 24.6 mm | The coin is 23.5 mm across |
+| 5 pfennig coin, middle | 12 mm | The 5 stands about 0.04 mm above the field |
+| US dime | 19 mm | Almost all heights fit within 0.27 mm |
+| Hardness test (Vickers) | 0.027 mm | A pit 1.9 µm deep and 12.4 µm from corner to corner |
+| Laser mark on silicon | 0.114 mm | A crater 2.4 µm deep, with a rim up to 3 µm high |
+| Step | 0.49 mm | One side is 0.28 µm higher than the other |
+
+A hair is about 70 µm thick. The whole hardness test would fit across it more than twice.
+
+### Check a scan against something you know
+
+A height map always looks convincing, so I like to compare it with a fact from elsewhere.
+
+- **The pit.** A Vickers test presses a diamond pyramid into metal. The shape of the diamond is fixed by the standard: the pit should be 7 times wider, corner to corner, than it is deep. The file gives 12.4 / 1.87 = 6.6. Close, and a little low, because the edge of the pit is raised and hard to place.
+- **The coin.** A 50 euro cent coin is 24.25 mm wide. The file gives 23.5 mm. Either the rounded rim sent nothing back to the instrument, or the scale is 3% off. The file alone cannot say which.
+- **The step.** Subtract the average of the left side from the average of the right side and you get 0.25 µm. But the whole sample leans a little. Give both sides the same slope first, and the answer becomes 0.28 µm. The lean had hidden a tenth of the step.
+
+### The trap of the missing points {#missing}
+
+Instruments do not see everything. In the coin's file, 120,436 points out of 416,016 have no measurement: the blue part of the picture. The file does not leave them empty. It writes −10,000,000,000.
+
+Ask for the average height of the grid, and the answer is minus 2.9 billion millimetres. The library returns the values as they are in the file, so remove them before anything else:
+
+```python
+import numpy as np
+from tmd import TMD
+
+coin = TMD.load("examples/v2/Euro coin.tmd")
+z = coin.height_map.astype(float)
+z[z < -1e9] = np.nan
+print(np.isnan(z).mean(), np.nanmin(z), np.nanmax(z))   # 0.289 -0.097 0.156
+```
+
+The dime was scanned lying on a table, so its file has no gap. Same kind of object, two habits: look at the smallest value of a new file before you trust its average.
 
 ## What a .tmd file holds
 

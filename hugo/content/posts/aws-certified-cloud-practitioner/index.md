@@ -1,7 +1,7 @@
 ---
 title: "How I studied for AWS Cloud Practitioner, then for Claude"
 date: 2024-05-14T16:00:00-04:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-29T12:00:00-05:00
 description: "About 60 hours for AWS Cloud Practitioner in 2024, three Claude Academy courses in 2026, and the study habits I kept between the two."
 translationKey: aws-certified-cloud-practitioner
 post_kind: article
@@ -60,6 +60,29 @@ If you do the labs in your own account, set a budget alert first. Then learn wha
 {{< try "cloudbill" >}}
 
 The middle choice is the surprise. A stopped server is no longer charged for, but [its disk still is](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/how-ec2-instance-stop-start-works.html). As for the alert, AWS refreshes its budgets [up to three times a day](https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html), so the email can come hours after the limit is passed. It tells you to act. Unless you set up an action beside it, nothing is switched off for you.
+
+## The closet at home, redrawn in the cloud {#map}
+
+The names stuck once I compared them with [the server in my closet]({{< ref "/posts/home-networking-evolution/index.md" >}}#map). Nearly every part has a cousin:
+
+| In my closet | On AWS | What it does |
+| --- | --- | --- |
+| The closet itself | An Availability Zone | One place, with its own power and network |
+| The router's link to the Internet | Internet gateway | The door between the private network and the world |
+| The home network | VPC, cut into subnets | A private set of addresses |
+| The firewall rules | Security groups | Who may talk to what |
+| Caddy, at the front | Elastic Load Balancing | Receives visits and hands them out |
+| A virtual machine on Proxmox | EC2 | A computer that exists only in software |
+| A container | ECS or Fargate | One program with what it needs |
+| The shared folder on disk | S3 for files, EBS for a machine's disk | Keeps the data when the program is replaced |
+| The VPN | Client VPN | Lets me in from outside |
+| My name taped on the server | IAM | Who is allowed to do what |
+
+The difference is the closet. At home there is one. On AWS a **region** has several zones, far enough apart to fail separately, and you choose how many you pay for. Break something below, first with two zones, then with one.
+
+{{< try "netmap" >}}
+
+With one zone, AWS is a very tidy closet: comfortable, and just as easy to lose in one go. The second zone is what the closet could never offer. It is not automatic, and it is not free, since the copy of the database costs about as much as the database. Two details from the documentation explain what you see: switching to the copy [typically takes 60 to 120 seconds](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html), and S3 already [keeps files in at least three zones](https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html) unless you choose a one-zone class.
 
 ## Thirty extra minutes for a second language
 

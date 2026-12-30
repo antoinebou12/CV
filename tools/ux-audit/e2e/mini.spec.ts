@@ -150,4 +150,61 @@ for (const lang of LANGS) {
     await expect(demo.locator('[data-out]')).toContainText(/4[,\s]096/);
     await expect(demo.locator('[data-open]')).toBeHidden();
   });
+
+  test(`switching off the Internet line keeps the film playing at home ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'posts/home-networking-evolution/'));
+    const demo = page.locator('[data-lab="netmap"]'), goals = demo.locator('[data-goals] li'), off = demo.locator('[data-in="off"]');
+    await demo.scrollIntoViewIfNeeded();
+    await expect(demo.locator('[data-goals] li.ok')).toHaveCount(4);
+    await off.selectOption('modem');
+    await expect(goals.nth(0)).toHaveClass('no');
+    await expect(goals.nth(1)).toHaveClass('ok');
+    await off.selectOption('front');
+    await expect(goals.nth(2)).toHaveClass('ok');
+    await off.selectOption('docker');
+    await expect(goals.nth(3)).toHaveClass('ok');
+  });
+
+  test(`a second zone saves the site when the first one fails ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'posts/aws-certified-cloud-practitioner/'));
+    const demo = page.locator('[data-lab="netmap"]'), works = demo.locator('[data-goals] li.ok');
+    await demo.scrollIntoViewIfNeeded();
+    await demo.locator('[data-in="off"]').selectOption('zoneA');
+    await expect(works).toHaveCount(3);
+    await demo.locator('[data-in="second"]').uncheck();
+    await expect(works).toHaveCount(1);
+  });
+
+  test(`supports add 100 layers to the pawn ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/chitui/'));
+    const demo = page.locator('[data-lab="resinslice"]'), layer = demo.locator('[data-layerout]');
+    await demo.scrollIntoViewIfNeeded();
+    await expect(layer).toContainText('870');
+    await demo.locator('[data-in="supports"]').uncheck();
+    await expect(layer).toContainText('770');
+  });
+
+  test(`each repair of the deployment uncovers the next problem ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/dashctrl/'));
+    const demo = page.locator('[data-lab="deployfix"]'), steps = demo.locator('[data-steps] li');
+    await demo.scrollIntoViewIfNeeded();
+    await demo.locator('[data-in="key"]').check();
+    await expect(steps.nth(3)).toHaveClass('df-bad');
+    await demo.locator('[data-in="key"]').uncheck();
+    for (const [repair, blocked] of [['folder', 2], ['key', 3], ['names', 3], ['reach', 4]] as const) {
+      await demo.locator(`[data-in="${repair}"]`).check();
+      await expect(steps.nth(blocked)).toHaveClass('df-bad');
+      await expect(demo.locator('.df-bad')).toHaveCount(1);
+    }
+    await demo.locator('[data-in="address"]').check();
+    await expect(demo.locator('.df-ok')).toHaveCount(5);
+  });
+
+  test(`a rule that trades every day beats holding on no stock ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/batchbacktesting/'));
+    const demo = page.locator('[data-lab="rulebook"]'), out = demo.locator('[data-out]');
+    await demo.scrollIntoViewIfNeeded();
+    await demo.locator('[data-in="rule"]').selectOption('MOM');
+    await expect(out).toContainText(lang === 'fr' ? 'Aucun titre' : 'No stock');
+  });
 }

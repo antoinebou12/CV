@@ -1,0 +1,20 @@
+left to right direction
+actor "Visitor" as v
+rectangle "GitHub" as gh {
+  component "Files that\ndescribe the machines" as files
+}
+rectangle "Terraform" as tf
+rectangle "One computer at home" {
+  rectangle "Proxmox or XCP-ng" {
+    rectangle "Virtual machine\nUbuntu" as vm1 {
+      component "Caddy\nweb server" as caddy
+      component "Docker\napplications" as docker
+    }
+    rectangle "Virtual machine\nto try things" as vm2
+  }
+}
+files --> tf : reads
+tf --> vm1 : creates
+tf --> vm2 : creates
+v --> caddy : the only door
+caddy --> docker

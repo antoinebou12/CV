@@ -1037,6 +1037,66 @@
       "url": "https://antoineboucher.info/CV/blog/projects/notes/d2copenaiplugin/"
     }
   ],
+  "projects/notes/dashctrl/index.fr.md": [
+    {
+      "title": "proxmox-infra",
+      "url": "https://github.com/DashCTRL/proxmox-infra",
+      "author": "DashCTRL",
+      "type": "Software repository",
+      "publisher": "github.com"
+    },
+    {
+      "title": "xcp-ng-infra",
+      "url": "https://github.com/DashCTRL/xcp-ng-infra",
+      "author": "DashCTRL",
+      "type": "Software repository",
+      "publisher": "github.com"
+    },
+    {
+      "title": "caddy-tracker",
+      "url": "https://github.com/DashCTRL/caddy-tracker",
+      "author": "DashCTRL",
+      "type": "Software repository",
+      "publisher": "github.com"
+    },
+    {
+      "title": "script",
+      "url": "https://github.com/DashCTRL/xcp-ng-infra/blob/75735004eadbd24d321c1da6b6cadd3be945363f/create_vm.sh",
+      "author": "DashCTRL",
+      "type": "Source file or documentation",
+      "publisher": "github.com"
+    }
+  ],
+  "projects/notes/dashctrl/index.md": [
+    {
+      "title": "proxmox-infra",
+      "url": "https://github.com/DashCTRL/proxmox-infra",
+      "author": "DashCTRL",
+      "type": "Software repository",
+      "publisher": "github.com"
+    },
+    {
+      "title": "xcp-ng-infra",
+      "url": "https://github.com/DashCTRL/xcp-ng-infra",
+      "author": "DashCTRL",
+      "type": "Software repository",
+      "publisher": "github.com"
+    },
+    {
+      "title": "caddy-tracker",
+      "url": "https://github.com/DashCTRL/caddy-tracker",
+      "author": "DashCTRL",
+      "type": "Software repository",
+      "publisher": "github.com"
+    },
+    {
+      "title": "script",
+      "url": "https://github.com/DashCTRL/xcp-ng-infra/blob/75735004eadbd24d321c1da6b6cadd3be945363f/create_vm.sh",
+      "author": "DashCTRL",
+      "type": "Source file or documentation",
+      "publisher": "github.com"
+    }
+  ],
   "projects/notes/dashercontrol/index.fr.md": [
     {
       "author": "antoinebou12",
@@ -2375,168 +2435,6 @@
       "url": "https://github.com/antoinebou12/linkshare/blob/master/README.md"
     }
   ],
-  "projects/notes/llm2svg/index.fr.md": [
-    {
-      "author": "antoinebou12",
-      "title": "LLM2SVG",
-      "type": "Software repository",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/LLM2SVG"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "LLM2SVG: README",
-      "type": "Repository documentation",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/LLM2SVG#readme"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "utils/svg_analyzer.py",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/LLM2SVG/blob/main/utils/svg_analyzer.py"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "utils/data_loader.py",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/LLM2SVG/blob/main/utils/data_loader.py"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "utils/svg_constraints.py",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/LLM2SVG/blob/main/utils/svg_constraints.py"
-    }
-  ],
-  "projects/notes/llm2svg/index.md": [
-    {
-      "author": "antoinebou12",
-      "title": "LLM2SVG",
-      "type": "Software repository",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/LLM2SVG"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "LLM2SVG: README",
-      "type": "Repository documentation",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/LLM2SVG#readme"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "utils/svg_analyzer.py",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/LLM2SVG/blob/main/utils/svg_analyzer.py"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "utils/data_loader.py",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/LLM2SVG/blob/main/utils/data_loader.py"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "utils/svg_constraints.py",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/LLM2SVG/blob/main/utils/svg_constraints.py"
-    }
-  ],
-  "projects/notes/maestro/index.fr.md": [
-    {
-      "author": "antoinebou12",
-      "title": "Maestro",
-      "type": "Software repository",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/Maestro"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "Maestro: README",
-      "type": "Repository documentation",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/Maestro#readme"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "backend/src/main/java/PFE008/backend/ConvertController.java",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/Maestro/blob/main/backend/src/main/java/PFE008/backend/ConvertController.java"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "backend/src/main/java/PFE008/backend/AudiverisController.java",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/Maestro/blob/main/backend/src/main/java/PFE008/backend/AudiverisController.java"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "backend/src/main/MxlToMidi.py",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/Maestro/blob/main/backend/src/main/MxlToMidi.py"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "maestro-app/package.json",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/Maestro/blob/main/maestro-app/package.json"
-    }
-  ],
-  "projects/notes/maestro/index.md": [
-    {
-      "author": "antoinebou12",
-      "title": "Maestro",
-      "type": "Software repository",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/Maestro"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "Maestro: README",
-      "type": "Repository documentation",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/Maestro#readme"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "backend/src/main/java/PFE008/backend/ConvertController.java",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/Maestro/blob/main/backend/src/main/java/PFE008/backend/ConvertController.java"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "backend/src/main/java/PFE008/backend/AudiverisController.java",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/Maestro/blob/main/backend/src/main/java/PFE008/backend/AudiverisController.java"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "backend/src/main/MxlToMidi.py",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/Maestro/blob/main/backend/src/main/MxlToMidi.py"
-    },
-    {
-      "author": "antoinebou12",
-      "title": "maestro-app/package.json",
-      "type": "Source file",
-      "publisher": "github.com",
-      "url": "https://github.com/antoinebou12/Maestro/blob/main/maestro-app/package.json"
-    }
-  ],
   "projects/notes/marketwatch/index.fr.md": [
     {
       "author": "antoinebou12",
@@ -2746,6 +2644,13 @@
       "publisher": "www.mitsuba-renderer.org"
     },
     {
+      "title": "MuJoCo",
+      "url": "https://mujoco.org/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "mujoco.org"
+    },
+    {
       "title": "l'animation obtenue",
       "url": "https://github.com/ETSim/MistubaVideo/blob/main/docs/images/cube-throw.gif",
       "author": "ETSim",
@@ -2760,6 +2665,13 @@
       "author": "",
       "type": "Web page",
       "publisher": "www.mitsuba-renderer.org"
+    },
+    {
+      "title": "MuJoCo",
+      "url": "https://mujoco.org/",
+      "author": "",
+      "type": "Web page",
+      "publisher": "mujoco.org"
     },
     {
       "title": "resulting animation",

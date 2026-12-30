@@ -1,0 +1,60 @@
+{
+  "title": "Two green ticks",
+  "lines": [
+    {
+      "speaker": "A",
+      "text": "Two green ticks on a deployment. Folder found, files valid. And nothing had been checked at all."
+    },
+    {
+      "speaker": "B",
+      "text": "How do you get a green tick for nothing?"
+    },
+    {
+      "speaker": "A",
+      "text": "Every step of a GitHub workflow opens a fresh window. The first step walked into the right folder, then its window closed. The next ones ran at the top of the repository, in a place with no files to complain about."
+    },
+    {
+      "speaker": "B",
+      "text": "Like tidying the wrong room."
+    },
+    {
+      "speaker": "A",
+      "text": "Very thoroughly. That's one of the lessons in DashCTRL, the GitHub organization where Antoine kept his first home servers in 2023."
+    },
+    {
+      "speaker": "B",
+      "text": "Servers, plural? How many computers does he have?"
+    },
+    {
+      "speaker": "A",
+      "text": "For this, one is enough. A hypervisor lets a single computer run several others inside it. He tried two of them, Proxmox and XCP-ng, and wrote the machines down as files instead of clicking them into existence."
+    },
+    {
+      "speaker": "B",
+      "text": "Why is a file better than a click?"
+    },
+    {
+      "speaker": "A",
+      "text": "You can read it again. Terraform compares the file with what really exists, and only makes the difference. Run it twice and you still have one machine. His XCP-ng script, on the other hand, would happily make a second one."
+    },
+    {
+      "speaker": "B",
+      "text": "And did visitors ever see any of this?"
+    },
+    {
+      "speaker": "A",
+      "text": "There's a draft for that too, a plugin to know which country a visit comes from. It was never finished. The page says so, and shows what he would fix."
+    },
+    {
+      "speaker": "B",
+      "text": "I like a page that shows the broken bits."
+    },
+    {
+      "speaker": "A",
+      "text": "There's a little deployment you can repair yourself, one tick at a time. Each fix uncovers the next problem. Which, honestly, is how it feels."
+    }
+  ],
+  "audio_hash": "4726b3a2a6579a99",
+  "duration_seconds": 89,
+  "source_hash": "d450e2ae54fbc9c3"
+}

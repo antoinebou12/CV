@@ -1,0 +1,22 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="bayer" hidden>
+  <p class="demo-ask">{{ if $fr }}D’où viennent les couleurs, si chaque pixel n’en voit qu’une ?{{ else }}Where do the colours come from, if each pixel sees only one?{{ end }}</p>
+  <fieldset>
+    <legend>{{ if $fr }}Avancez d’une étape à la fois{{ else }}Move one step at a time{{ end }}</legend>
+    <label class="demo-check"><input type="radio" name="bayer-step" data-in="step" value="raw" checked> {{ if $fr }}Les nombres{{ else }}The numbers{{ end }}</label>
+    <label class="demo-check"><input type="radio" name="bayer-step" data-in="step" value="filter"> {{ if $fr }}Les filtres{{ else }}The filters{{ end }}</label>
+    <label class="demo-check"><input type="radio" name="bayer-step" data-in="step" value="layers"> {{ if $fr }}Les trois couches{{ else }}The three layers{{ end }}</label>
+    <label class="demo-check"><input type="radio" name="bayer-step" data-in="step" value="fill"> {{ if $fr }}Les trous remplis{{ else }}The gaps filled{{ end }}</label>
+    <label class="demo-check"><input type="radio" name="bayer-step" data-in="step" value="white"> {{ if $fr }}Le blanc corrigé{{ else }}The white corrected{{ end }}</label>
+  </fieldset>
+  <div class="bayer-view">
+    <canvas width="768" height="544" role="img" aria-label="{{ if $fr }}Mire de 24 couleurs photographiée, réduite à 48 pixels sur 34{{ else }}A photographed chart of 24 colours, reduced to 48 by 34 pixels{{ end }}"></canvas>
+    <div class="demo-plot" data-plot></div>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Colonne :{{ else }}Column:{{ end }} <span class="val" data-colout></span><input type="range" data-in="col" min="1" max="48" step="1" value="16"></label>
+    <label>{{ if $fr }}Rangée :{{ else }}Row:{{ end }} <span class="val" data-rowout></span><input type="range" data-in="row" min="1" max="34" step="1" value="13"></label>
+  </div>
+  <p class="demo-note">{{ if $fr }}Vraie capture du dépôt (OV2740_CC_3000K_80lux). Pour que chaque pixel se voie, la photo est réduite : chaque nombre est la moyenne de 64 pixels voisins de la même couleur, sur l’échelle de 0 à 1023 du capteur. Touchez l’image pour choisir un pixel.{{ else }}A real capture from the repository (OV2740_CC_3000K_80lux). The photo is reduced so each pixel can be seen: every number is the average of 64 neighbouring pixels of the same colour, on the sensor’s scale from 0 to 1023. Tap the picture to choose a pixel.{{ end }}</p>
+</div>
