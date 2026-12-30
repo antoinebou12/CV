@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/architecture/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-26
+- Mis à jour: 2026-12-30
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/architecture
@@ -119,6 +119,30 @@ Le script a trouvé deux autres choses. Treize boîtes portent des chiffres, et 
 
 Trois additions, c'est peu. Mais elles peuvent se refaire à chaque changement de la carte, et personne ne recompte un dessin à la main tous les mois.
 
+## Si une machine tombe en panne {#failover}
+
+Les mêmes nombres répondent à une question qu'un dessin ne pose jamais. Si une machine s'arrête, les deux autres peuvent-elles prendre ses invités ?
+
+*Schéma : Les trois machines de la maison et la mémoire promise à chaque invité, telles que le fichier texte les donne.*
+
+Quand chaque invité utilise toute sa mémoire, perdre Proxmox en laisse cinq sans place. Perdre la boîte de stockage en laisse deux, et perdre le petit hyperviseur en laisse un. Il n'y a rien en réserve, parce qu'une seule machine porte les deux tiers de la mémoire.
+
+Baissez le curseur et la réponse change. Une machine virtuelle utilise rarement tout ce qu'on lui a promis. Malgré cela, Proxmox n'est remplaçable que si les invités se contentent de 30 % de leur part ou moins.
+
+Pour un labo maison, c'est acceptable. Ce que l'exercice donne, c'est un ordre : décidez aujourd'hui quels deux invités doivent revenir en premier, et écrivez-le à côté de la carte.
+
+## Deux cartes, à un an d'écart {#year}
+
+La version dessinée a été enregistrée pour la dernière fois en août 2022. La version texte est entrée dans le dépôt en juillet 2023. J'ai lu les noms dans les deux fichiers et je les ai comparés :
+
+| Services | Lesquels |
+| --- | --- |
+| Sur les deux cartes (12) | Caddy, Teleport, Uptime Kuma, Jellyfin, Deluge, Jackett, Radarr, Sonarr, Bazarr, NZBHydra2, Portainer, Minecraft |
+| Seulement dessinés, en 2022 (2) | FileStash, WordsEnigma |
+| Seulement dans le texte, en 2023 (14) | OpenVPN, Home Assistant, Go2RTC, Plex, Netdata, Prometheus, Grafana, JupyterNotebook, AI News Tracker, Marketwatch, Freqtrade, Parsec, Steam, Blob Storage |
+
+En un an, le labo a appris à gérer la maison, à se surveiller et à héberger les robots boursiers d'un club étudiant. Aucune image seule ne raconte cette histoire. Deux images datées, oui : gardez l'ancienne carte quand vous dessinez la suivante.
+
 ## Le dessiner soi-même
 
 ```bash
@@ -135,7 +159,7 @@ Le schéma de votre propre réseau indique à un inconnu quoi chercher. Laissez 
 ## Limites {#limits}
 
 - C'est un instantané. Rien ne le compare aux vraies machines.
-- Les deux versions ne montrent pas les mêmes services.
+- Les deux versions montrent le labo à deux dates, alors [elles n'ont pas les mêmes services](#year).
 - Une propriété tombe sur la mauvaise boîte, et la mémoire d'une machine ne tient pas le compte, comme on l'a vu.
 - Le premier lien du README vise un ancien nom de compte et pourrait ne pas fonctionner.
 

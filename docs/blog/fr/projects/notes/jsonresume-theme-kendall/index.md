@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/jsonresume-theme-kendall/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-26
+- Mis à jour: 2026-12-30
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/antoinebou12/jsonresume-theme-kendall
@@ -97,7 +97,7 @@ Prenons ce fichier inventé, avec un emploi et une école :
 }
 ```
 
-Je l'ai suivi à la main dans le code, sans lancer le thème :
+J'ai ajouté un nom, que le thème exige, et je l'ai lancé :
 
 | Dans le fichier | Ce que le code prépare pour le gabarit | Ce que la page affiche |
 | --- | --- | --- |
@@ -117,7 +117,9 @@ La même idée revient pour le bénévolat, les études, les prix et les publica
 
 ## Mon propre CV, passé dans le thème {#own}
 
-Ce site garde mon CV dans le même format. En décembre 2026, j'ai donc donné ce fichier au code du thème. La partie qui prépare les données est la vraie. Pour ce qui s'affiche, j'ai lu le gabarit.
+Ce site garde mon CV dans le même format. En décembre 2026, j'ai donc donné ce fichier au thème et ouvert le résultat.
+
+![Une page de CV avec une photo ronde en haut, les boîtes du profil et des emplois à gauche, le contact et les études à droite](https://antoineboucher.info/CV/blog/projects/notes/jsonresume-theme-kendall/images/my-resume.webp "Mon CV dans le thème Kendall. Dans la boîte des études, l'année de fin vient en premier : c'est la seule ligne que change ma copie.")
 
 | Dans mon fichier | Sur la page |
 | --- | --- |
@@ -129,19 +131,56 @@ Ce site garde mon CV dans le même format. En décembre 2026, j'ai donc donné c
 
 Rien ici n'est un plantage. Un thème affiche ce qu'il connaît et se tait sur le reste : la page a donc l'air complète. Avant d'envoyer un CV fait de cette façon, comptez : la page a-t-elle autant de sections que votre fichier a de listes ?
 
+## Rendre leur place aux certifications {#certificates}
+
+La section manquante tient en onze lignes dans `resume.template`, juste avant les compétences. Mustache sait demander sa longueur à une liste, alors le JavaScript n'a pas à changer :
+
+```html
+{{#certificates.length}}
+<!-- CERTIFICATES -->
+<div class="box">
+  <h2><i class="fas fa-certificate ico"></i> Certificates</h2>
+  <ul class="list-group">
+    {{#certificates}}
+    <li class="list-group-item"><b>{{name}}</b>, {{issuer}} {{date}}</li>
+    {{/certificates}}
+  </ul>
+</div>
+{{/certificates.length}}
+```
+
+J'ai repassé mon fichier dans le thème : les 12 certifications y sont, entre les études et les compétences. Avec une liste vide, ou sans liste du tout, aucun titre n'apparaît.
+
+Je ne l'ai pas proposée au projet d'origine, et ma copie ne la contient pas. Elle montre où ajouter une section à vous.
+
 ## L'utiliser
 
-Il faut Node.js et l'outil en ligne de commande de JSON Resume. Ces commandes suivent le README ; je ne les ai pas exécutées.
+Le chemin le plus court ne demande que Node.js. Copiez le projet, placez votre `resume.json` dans son dossier, et laissez le thème écrire une page. C'est ainsi que j'ai fait l'image plus haut :
 
 ```bash
 git clone https://github.com/antoinebou12/jsonresume-theme-kendall.git
 cd jsonresume-theme-kendall
 npm install
+```
+
+```bash
+node -e '
+const fs = require("fs"), theme = require("./index.js");
+const resume = JSON.parse(fs.readFileSync("resume.json", "utf8"));
+fs.writeFileSync("resume.html", theme.render(resume));
+'
+```
+
+Ces apostrophes conviennent à un terminal de type Unix. Dans PowerShell, mettez les trois lignes dans un fichier nommé `make.js` et lancez `node make.js`.
+
+Le README utilise plutôt l'outil en ligne de commande de JSON Resume, qui montre aussi un aperçu pendant que vous écrivez. Je n'ai pas exécuté ces commandes :
+
+```bash
 npm install -g resume-cli
 resume serve --theme .
 ```
 
-Placez votre `resume.json` dans le dossier, ou créez-en un avec `resume init`. Attention : `--theme kendall` chargerait le thème publié, pas cette copie. Pour garder un PDF, imprimez la page depuis le navigateur : une deuxième feuille de style cache la photo et les adresses des liens.
+Vous pouvez créer un premier fichier avec `resume init`. Attention : `--theme kendall` chargerait le thème publié, pas cette copie. Pour garder un PDF, imprimez la page depuis le navigateur : une deuxième feuille de style cache la photo et les adresses des liens. Mes dix emplois prennent quatre pages au format lettre : raccourcissez le fichier avant de l'imprimer pour un employeur.
 
 ## Les accès nécessaires
 

@@ -1,0 +1,15 @@
+left to right direction
+rectangle "Proxmox, 24 Go" as p {
+  component "Minecraft\n8 Go" as p1
+  component "Ubuntu Server\n4 Go" as p2
+  component "Talos OS\n4 Go" as p3
+  component "Home Assistant\ndeuxième copie, 4 Go" as p4
+  component "Caddy\n2 Go" as p5
+}
+rectangle "QNAP, 8 Go" as q {
+  component "MediaManager\n4 Go" as q1
+}
+rectangle "XCP-ng, 4 Go" as x {
+  component "OpenVPN\n4 Go" as x1
+  component "Home Assistant\n4 Go" as x2
+}

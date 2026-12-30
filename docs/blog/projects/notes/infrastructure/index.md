@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/infrastructure/index.md
 - Published: 2026-12-24
-- Updated: 2026-12-24
+- Updated: 2026-12-30
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 
@@ -91,6 +91,46 @@ They are written in a `justfile`, a menu of short names for long commands.
 Terraform and Ansible can both edit the site's names. To avoid a tug of war, Terraform leaves a small flag that says "I manage the main names". Ansible reads it, checks that they exist and does not touch them.
 
 The same idea holds elsewhere. The server's address is written nowhere by hand: Terraform learns it, and Ansible reads it from there.
+
+## The questions Caddy asks first {#checks}
+
+Before it serves a page, Caddy asks up to three questions, always in the same order. Each site chooses the ones it wants.
+
+*Diagram: One yes is enough to stop a request. A page only robots ask for is, for example, the login page of a tool I do not use.*
+
+## The guard who held his list upside down {#guard}
+
+The second question is answered by a filter that says yes or no. Its manual gives one kind of example: serve the page when the filter says yes. So its yes means "this person may enter".
+
+I had written my rule as a ban: when the filter says yes, refuse. It reads well. It also refuses every ordinary visitor and lets in the few it was meant to stop. No tool complained, because the file has no spelling mistake. Caddy started, it answered, and that was all my checks looked at.
+
+There is a second trap, common to every site behind a relay such as Cloudflare. Caddy sees the relay's address, not the visitor's. The relay writes the real one in a note attached to the request, and anybody can write such a note. Caddy must be told to believe it only when it comes from the relay.
+
+Set the guard yourself. One combination out of six treats everyone correctly.
+
+The first trap is repaired with one word, `not`:
+
+```text
+@outside {
+    not {
+        maxmind_geolocation {
+            db_path /etc/caddy/GeoLite2-Country.mmdb
+            deny_countries XX
+        }
+    }
+}
+respond @outside "Access denied" 403
+```
+
+What I keep from it: after touching a rule that can refuse people, open the site as an ordinary visitor. A deployment that ends in green only says that the machine is running.
+
+## What the log report catches {#suspects}
+
+The report made by `just analyze-logs` sorts strange requests into eight families, by looking for known patterns in each address. Try an example, then write your own.
+
+To see how often it is wrong, I gave it the 547 addresses in this website's own site map. It flagged none of them. The false alarms come from elsewhere: the word "backup", an apostrophe in a search, two dashes in a row.
+
+So I read the report as a list of things to look at, not as a verdict. And it looks at the past. By the time a request appears in it, Caddy has already answered.
 
 ## The permissions it needs
 

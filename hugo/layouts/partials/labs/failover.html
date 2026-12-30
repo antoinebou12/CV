@@ -1,0 +1,17 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="failover" hidden>
+  <p class="demo-ask">{{ if $fr }}Une machine tombe en panne. Les autres peuvent-elles prendre ses invités ?{{ else }}One machine dies. Can the others take its guests?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}En panne{{ else }}Out of order{{ end }}
+      <select data-in="off">
+        <option value="">{{ if $fr }}Aucune{{ else }}None{{ end }}</option>
+        <option value="0">Proxmox</option>
+        <option value="1">QNAP</option>
+        <option value="2">XCP-ng</option>
+      </select></label>
+    <label>{{ if $fr }}Mémoire vraiment utilisée par les invités&nbsp;:{{ else }}Memory the guests really use:{{ end }} <span class="val" data-useout></span><input type="range" data-in="use" min="20" max="100" step="5" value="100"></label>
+  </div>
+  <ul class="fo-hosts" data-hosts></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Les machines, les invités et leur mémoire viennent de <code>architecture.plantuml</code>. Les invités sans place sont replacés du plus gros au plus petit. Le calcul ignore le disque, le processeur et la mémoire que l’hyperviseur garde pour lui.{{ else }}The machines, the guests and their memory come from <code>architecture.plantuml</code>. Guests without a place are moved from the largest to the smallest. Disk, processor and the memory the hypervisor keeps for itself are left out.{{ end }}</p>
+</div>

@@ -1,0 +1,19 @@
+start
+:Une demande arrive à Caddy;
+if (Cette adresse est-elle\nsur la liste de blocage ?) then (oui)
+  :Refusée;
+  stop
+else (non)
+endif
+if (Vient-elle d’un\npays refusé ?) then (oui)
+  :Refusée;
+  stop
+else (non)
+endif
+if (Est-ce une page que seuls\nles robots demandent ?) then (oui)
+  :Introuvable;
+  stop
+else (non)
+endif
+:Transmise au bon site;
+stop

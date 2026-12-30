@@ -1,0 +1,18 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="suspect" hidden>
+  <p class="demo-ask">{{ if $fr }}Cette demande est-elle une attaque ?{{ else }}Is this request an attack?{{ end }}</p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Un exemple{{ else }}An example{{ end }}
+      <select data-pick>
+        <option value="/.env">{{ if $fr }}Un robot qui cherche des mots de passe{{ else }}A robot looking for passwords{{ end }}</option>
+        <option value="/wp-login.php">{{ if $fr }}Un robot qui cherche WordPress{{ else }}A robot looking for WordPress{{ end }}</option>
+        <option value="/?id=1 union select password">{{ if $fr }}Une vraie tentative sur une base de données{{ else }}A real attempt on a database{{ end }}</option>
+        <option value="/posts/backup-plan/">{{ if $fr }}Un article sur les sauvegardes{{ else }}An article about backups{{ end }}</option>
+        <option value="/search?q=l%27orage">{{ if $fr }}Une recherche avec une apostrophe{{ else }}A search with an apostrophe{{ end }}</option>
+        <option value="">{{ if $fr }}Votre propre adresse{{ else }}Your own address{{ end }}</option>
+      </select></label>
+    <label>{{ if $fr }}Adresse demandée (modifiez-la){{ else }}Address asked for (edit it){{ end }}<input type="text" data-in="uri" maxlength="120" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+  </div>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Ce sont les huit familles de motifs du script de rapport. Rien n’est envoyé.{{ else }}These are the eight families of patterns from the report script. Nothing is sent.{{ end }}</p>
+</div>

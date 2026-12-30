@@ -1,0 +1,19 @@
+start
+:A request reaches Caddy;
+if (Is this address on\nthe block list?) then (yes)
+  :Refused;
+  stop
+else (no)
+endif
+if (Does it come from\na refused country?) then (yes)
+  :Refused;
+  stop
+else (no)
+endif
+if (Is it a page that\nonly robots ask for?) then (yes)
+  :Not found;
+  stop
+else (no)
+endif
+:Passed to the right site;
+stop

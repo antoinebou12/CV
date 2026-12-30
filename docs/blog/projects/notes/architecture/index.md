@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/architecture/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-26
+- Updated: 2026-12-30
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/architecture
@@ -119,6 +119,30 @@ The script found two more things. Thirteen boxes carry figures, and only one of 
 
 Three sums are not much. But they can run each time the map changes, and nobody recounts a drawing by hand every month.
 
+## If one machine dies {#failover}
+
+The same numbers answer a question a drawing never raises. If a machine stops, can the two others take its guests?
+
+*Diagram: The three machines at home and the memory promised to each guest, as the text file gives them.*
+
+With every guest using all its memory, losing Proxmox leaves five guests with nowhere to go. Losing the storage box leaves two, and losing the small hypervisor leaves one. Nothing is spare, because one machine holds two thirds of the memory.
+
+Lower the slider and the answer changes. A virtual machine rarely uses all it was promised. Still, Proxmox can only be replaced when the guests use 30% of their share or less.
+
+For a home lab, that is acceptable. What the exercise gives you is an order: decide today which two guests must come back first, and write it next to the map.
+
+## Two maps, a year apart {#year}
+
+The drawn version was last saved in August 2022. The text version entered the repository in July 2023. I read the names in both files and compared them:
+
+| Services | Which ones |
+| --- | --- |
+| On both maps (12) | Caddy, Teleport, Uptime Kuma, Jellyfin, Deluge, Jackett, Radarr, Sonarr, Bazarr, NZBHydra2, Portainer, Minecraft |
+| Only drawn, in 2022 (2) | FileStash, WordsEnigma |
+| Only in the text, in 2023 (14) | OpenVPN, Home Assistant, Go2RTC, Plex, Netdata, Prometheus, Grafana, JupyterNotebook, AI News Tracker, Marketwatch, Freqtrade, Parsec, Steam, Blob Storage |
+
+In a year, the lab learned to run the house, watch itself and host the trading bots of a student club. No single picture tells that story. Two dated ones do, so keep the old map when you draw the next.
+
 ## Draw it yourself
 
 ```bash
@@ -135,7 +159,7 @@ A diagram of your own network tells a stranger what to look for. Leave out addre
 ## Limits {#limits}
 
 - It is a snapshot. Nothing checks it against the real machines.
-- The two versions do not show the same services.
+- The two versions show the lab at two dates, so [they do not list the same services](#year).
 - One property sits on the wrong box, and the memory of one machine does not add up, as shown above.
 - The README's first link points to an older account name and may not work.
 
