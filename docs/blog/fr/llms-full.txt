@@ -4434,7 +4434,7 @@ Les scripts eux-mêmes roulent avec votre compte normal.
 - Page HTML: https://antoineboucher.info/CV/blog/fr/projects/notes/ipc-toolkit/
 - Markdown: https://antoineboucher.info/CV/blog/fr/projects/notes/ipc-toolkit/index.md
 
-- Dépôt: https://github.com/antoinebou12/ipc-toolkit
+- Dépôt: https://github.com/ipc-sim/ipc-toolkit
 - Créé: 2024-09-24. Dernière activité: 2026-04-16. Fork de ipc-sim/ipc-toolkit
 - Commits : 756. Étoiles : 0. Licence : MIT
 - Langages : C&#43;&#43; 94%, CMake 3%, Python 2%
@@ -4447,7 +4447,7 @@ Faites tomber un tissu sur une table dans un programme de physique. Rien dans le
 
 IPC Toolkit fournit cette règle. C&#39;est la version bibliothèque de l&#39;Incremental Potential Contact (IPC), une méthode publiée en 2020. Vous lui donnez des maillages de triangles et la position des sommets. Elle indique à votre solveur quelles parties sont proches, avec quelle force elles doivent se repousser, combien le frottement résiste au glissement et jusqu&#39;où un pas peut aller avant que quelque chose se traverse.
 
-La bibliothèque appartient à [ipc-sim](https://github.com/ipc-sim/ipc-toolkit) et à ses auteurs, avec Zachary Ferguson comme mainteneur. Elle n&#39;est pas de moi. Ma copie est un fork qui m&#39;a servi à préparer des changements, et cinq de mes demandes de fusion ont été acceptées dans l&#39;original.
+La bibliothèque appartient à [ipc-sim](https://github.com/ipc-sim/ipc-toolkit) et à ses auteurs, avec Zachary Ferguson comme mainteneur. Elle n&#39;est pas de moi. Ma copie était un fork qui m&#39;a servi à préparer des changements, et cinq de mes demandes de fusion ont été acceptées dans l&#39;original.
 
 ## Ma part
 

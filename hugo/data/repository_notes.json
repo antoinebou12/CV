@@ -3615,21 +3615,21 @@
       "reviewed": "2026-10-23",
       "fork": true,
       "archived": false,
-      "url": "https://github.com/antoinebou12/ipc-toolkit",
+      "url": "https://github.com/ipc-sim/ipc-toolkit",
       "sources": [
         {
           "path": "src/ipc/ipc.hpp",
-          "url": "https://github.com/antoinebou12/ipc-toolkit/blob/main/src/ipc/ipc.hpp",
+          "url": "https://github.com/ipc-sim/ipc-toolkit/blob/main/src/ipc/ipc.hpp",
           "blob_sha": "6b7d0ccfb746cba21b5b1202609bf8ea98220519"
         },
         {
           "path": "src/ipc/ipc.cpp",
-          "url": "https://github.com/antoinebou12/ipc-toolkit/blob/main/src/ipc/ipc.cpp",
+          "url": "https://github.com/ipc-sim/ipc-toolkit/blob/main/src/ipc/ipc.cpp",
           "blob_sha": "b34c09238e04182c29e6bac1382d60f4e7fb8050"
         },
         {
           "path": "CMakeLists.txt",
-          "url": "https://github.com/antoinebou12/ipc-toolkit/blob/main/CMakeLists.txt",
+          "url": "https://github.com/ipc-sim/ipc-toolkit/blob/main/CMakeLists.txt",
           "blob_sha": "d52d551341b98138ea641f15895d9c8fe5bf517e"
         }
       ]
