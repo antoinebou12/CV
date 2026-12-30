@@ -1,0 +1,131 @@
+{
+ "url": "https://antoinebou12.github.io/Dimension/editor/",
+ "ramp": {
+  "name": "Ramp",
+  "sim": {
+   "global_friction": 1,
+   "global_restitution": 0,
+   "damping": 0
+  },
+  "nodes": [
+   {
+    "id": 1,
+    "name": "Floor",
+    "kind": {
+     "type": "ground",
+     "y": 0
+    },
+    "color": "#dfe6f0",
+    "physics": {
+     "dynamic": false,
+     "friction": 0.6
+    },
+    "role": "ground"
+   },
+   {
+    "id": 2,
+    "name": "Ramp",
+    "kind": {
+     "type": "box",
+     "half": [
+      2.6,
+      0.16,
+      1.2
+     ]
+    },
+    "color": "#7c8ea6",
+    "physics": {
+     "dynamic": false,
+     "restitution": 0
+    },
+    "role": "ramp"
+   },
+   {
+    "id": 3,
+    "name": "Block",
+    "kind": {
+     "type": "box",
+     "half": [
+      0.36,
+      0.24,
+      0.36
+     ]
+    },
+    "color": "#f5a65b",
+    "texture": "wood",
+    "physics": {
+     "mass": 1.5,
+     "restitution": 0
+    }
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "id": "wrecking-ball",
+   "title": [
+    "Knock down a brick wall",
+    "Abattre un mur de briques"
+   ],
+   "text": [
+    "A ball on a chain swings into it. Make the ball heavier and play it again.",
+    "Une boule au bout d’une chaîne le percute. Alourdissez la boule et recommencez."
+   ]
+  },
+  {
+   "id": "shatter",
+   "title": [
+    "Break glass and marble",
+    "Briser du verre et du marbre"
+   ],
+   "text": [
+    "A steel ball goes through both, and every piece falls on its own.",
+    "Une boule d’acier traverse les deux, et chaque morceau tombe de son côté."
+   ]
+  },
+  {
+   "id": "railway",
+   "title": [
+    "Follow a train",
+    "Suivre un train"
+   ],
+   "text": [
+    "The train, a lantern and the camera each follow a curve.",
+    "Le train, une lanterne et la caméra suivent chacun une courbe."
+   ]
+  },
+  {
+   "id": "robot-arm",
+   "title": [
+    "Move a robot arm",
+    "Bouger un bras robotisé"
+   ],
+   "text": [
+    "The arm comes from a robot file, and its hand follows a path.",
+    "Le bras vient d’un fichier de robot, et sa main suit un chemin."
+   ]
+  },
+  {
+   "id": "harbor",
+   "title": [
+    "Float a boat in 2D",
+    "Faire flotter un bateau en 2D"
+   ],
+   "text": [
+    "The boat and the crates float. The iron sinks.",
+    "Le bateau et les caisses flottent. Le fer coule."
+   ]
+  },
+  {
+   "id": "slice",
+   "title": [
+    "Slice some fruit in 2D",
+    "Trancher des fruits en 2D"
+   ],
+   "text": [
+    "Take the Cut tool and go all the way through, or stop halfway.",
+    "Prenez l’outil Cut et tranchez d’un bout à l’autre, ou arrêtez-vous à mi-chemin."
+   ]
+  }
+ ]
+}

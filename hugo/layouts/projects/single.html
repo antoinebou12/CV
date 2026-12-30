@@ -41,7 +41,7 @@
   {{ partial "mermaid.html" . }}
   {{ with .Scratch.Get "labs" }}{{ range uniq . }}
   {{ with resources.Get (printf "labs/%s.css" .) }}{{ with . | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">{{ end }}{{ end }}
-  {{ with resources.Get (printf "labs/%s.js" .) | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
+  {{ with resources.Get (printf "labs/%s.js" .) }}{{ with . | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}{{ end }}
   {{ end }}{{ end }}
   {{ with resources.Get "project.js" | minify | fingerprint }}<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>{{ end }}
 </article>

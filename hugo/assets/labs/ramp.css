@@ -1,0 +1,10 @@
+[data-lab="ramp"] .slope { fill: var(--lab-c); opacity: .35; }
+[data-lab="ramp"] .block { fill: var(--text-strong); }
+[data-lab="ramp"] .after:not(li) { fill: none; stroke: var(--text-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+[data-lab="ramp"] .arrow { stroke: var(--lab-b); stroke-width: 5; }
+[data-lab="ramp"] .arrow.a { stroke: var(--lab-a); }
+[data-lab="ramp"] .head { fill: var(--lab-b); }
+[data-lab="ramp"] .head.a { fill: var(--lab-a); }
+[data-lab="ramp"] .demo-key .after::before { height: 0; border-top: 2px dashed var(--text-muted); border-radius: 0; background: none; }
+.proj-prose [data-lab="ramp"] a.demo-go { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem 1.2rem; border-radius: 22px; color: var(--surface-1); line-height: 1.3; text-decoration: none; }
+.proj-prose [data-lab="ramp"] a.demo-go:hover { text-decoration: underline; }

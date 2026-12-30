@@ -1,0 +1,13 @@
+{{- $fr := eq .Lang "fr" -}}{{- $data := hugo.Data.dimension_studio -}}
+<div class="demo mini" data-lab="ramp" data-url="{{ $data.url }}" data-scene="{{ $data.ramp | jsonify }}" hidden>
+  <p class="demo-ask">{{ if $fr }}Le bloc tient-il, ou glisse-t-il ?{{ else }}Does the block hold, or does it slide?{{ end }}</p>
+  <div class="demo-plot" data-plot></div>
+  <ul class="demo-key"><li class="b">{{ if $fr }}La pente tire{{ else }}The slope pulls{{ end }}</li><li class="a">{{ if $fr }}Le frottement retient{{ else }}Friction holds back{{ end }}</li><li class="after">{{ if $fr }}Position après une seconde{{ else }}Where it is after one second{{ end }}</li></ul>
+  <p class="demo-say" data-out role="status"></p>
+  <div class="demo-controls">
+    <label>{{ if $fr }}Inclinaison :{{ else }}Tilt:{{ end }} <span class="val" data-tiltout></span><input type="range" data-in="tilt" min="0" max="40" step="1" value="21"></label>
+    <label>{{ if $fr }}Adhérence entre le bloc et la rampe :{{ else }}Grip between block and ramp:{{ end }} <span class="val" data-gripout></span><input type="range" data-in="grip" min="0" max="1" step="0.05" value="0.3"></label>
+  </div>
+  <p class="demo-row"><button type="button" data-drop>{{ if $fr }}Lâcher le bloc{{ else }}Let go of the block{{ end }}</button><a class="demo-go" data-open href="{{ $data.url }}" target="_blank" rel="noopener">{{ if $fr }}Ouvrir cette rampe dans Dimension Studio{{ else }}Open this ramp in Dimension Studio{{ end }}<span class="sr-only"> ({{ if $fr }}nouvel onglet{{ else }}new tab{{ end }})</span></a></p>
+  <p class="demo-note">{{ if $fr }}Le lien emporte vos deux réglages. Dans le Studio, <span lang="en">Play</span> lâche le bloc et <span lang="en">Reset</span> le remet en haut. Choisissez <span lang="en">Block</span> ou <span lang="en">Ramp</span> dans la liste pour les changer.{{ else }}The link carries your two settings. In the Studio, Play lets go of the block and Reset puts it back at the top. Pick Block or Ramp in the list to change them.{{ end }}</p>
+</div>

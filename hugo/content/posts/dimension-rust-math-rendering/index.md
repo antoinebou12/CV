@@ -3,7 +3,7 @@ project_docs: dimension
 post_kind: article
 title: "Dimension, a graphics stack in Rust built from the matrix up"
 date: 2026-10-23T10:00:00-04:00
-lastmod: 2026-12-24T12:00:00-05:00
+lastmod: 2026-12-30T12:00:00-05:00
 description: "My Rust workspace for learning graphics from the ground up: a math library, a wgpu renderer, physics and kinematics that run in the browser."
 translationKey: dimension-rust-math-rendering
 topic: graphics
@@ -45,7 +45,7 @@ These arms run the real Rust code, converted to JavaScript. Drag the ball away f
 
 {{< demo "dimension" >}}
 
-The `physics` crate follows the same idea with particles, rigid bodies and soft bodies, all handled by a single position-based solver called XPBD.
+The `physics` crate follows the same idea with particles, rigid bodies and soft bodies. It began with a single position-based solver called XPBD. Others have joined it since, so that they can be compared on the same scene.
 
 *Position-based* means that the solver lets things move first and repairs the result after. Say two particles are tied by a rod of length 1, and after gravity had its way they are 1.2 apart. The error is 0.2, so the solver pulls them together by 0.2 in total. The lighter one moves more: if it weighs 1 and the other weighs 3, it travels 0.15 and its partner 0.05.
 
@@ -68,6 +68,12 @@ Embeddings | https://antoinebou12.github.io/Dimension/mathlib/recommendation/ | 
 The [physics demo](https://antoinebou12.github.io/Dimension/physics/), where you can drop spheres, boxes and a block of jelly, opens better in its own tab.
 
 Keeping the platform code apart from the scene and the math is what makes this possible. The same scene opens in a native window or a web canvas, and only a thin layer knows which.
+
+## From separate demos to one studio
+
+Each of those pages shows one idea. In December 2026 they got a common place: [Dimension Studio](https://antoinebou12.github.io/Dimension/editor/), an editor where boxes, water, soft shapes and a robot arm share one scene. You add objects, change their friction or the solver, press Play, and send the result to someone as a link.
+
+The [project page]({{< ref "/projects/notes/dimension/index.md" >}}#dimension-studio) explains how it works, with a small ramp to tilt and six scenes that open in the Studio.
 
 ## What I would do next
 
