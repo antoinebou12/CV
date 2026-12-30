@@ -8,6 +8,8 @@
 
 Chaque entrée renvoie à la page HTML et à sa vue Markdown (`index.md` ajouté à l’URL).
 
+- [DashCTRL : mes premiers serveurs maison, écrits dans des fichiers](https://antoineboucher.info/CV/blog/fr/projects/notes/dashctrl/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/dashctrl/index.md) · 2026-12-29
+  Trois dépôts publics de 2023 qui changent un ordinateur à la maison en machines virtuelles : Proxmox, XCP-ng et une extension Caddy, et ce que je corrigerais.
 - [Infrastructure du site, décrite dans des fichiers](https://antoineboucher.info/CV/blog/fr/projects/notes/infrastructure/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/infrastructure/index.md) · 2026-12-24
   Des fichiers Terraform, Ansible et Caddy qui créent, configurent et testent le serveur devant mes sites, avec une seule commande.
 - [Visionneuse de surfaces : la 3D dans le navigateur](https://antoineboucher.info/CV/blog/fr/projects/notes/surface-viewer/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/surface-viewer/index.md) · 2026-12-24
@@ -90,10 +92,6 @@ Chaque entrée renvoie à la page HTML et à sa vue Markdown (`index.md` ajouté
   Un fichier Docker Compose qui démarre un serveur multimédia maison avec gestionnaires, lecteurs et outils d'administration, sur sa propre machine.
 - [marketwatch : gérer un portefeuille virtuel en Python](https://antoineboucher.info/CV/blog/fr/projects/notes/marketwatch/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/marketwatch/index.md) · 2026-10-23
   Une bibliothèque Python qui joue au jeu boursier de MarketWatch à votre place : lire un cours, passer un ordre virtuel et suivre son portefeuille.
-- [Maestro : d'une page de partition à un fichier MIDI](https://antoineboucher.info/CV/blog/fr/projects/notes/maestro/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/maestro/index.md) · 2026-10-23
-  Une application web d'équipe qui lit une partition numérisée avec Audiveris et rend un fichier MIDI, avec mon travail sur les conteneurs, la CI et le serveur.
-- [LLM2SVG : des outils pour étudier des dessins écrits par des modèles](https://antoineboucher.info/CV/blog/fr/projects/notes/llm2svg/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/llm2svg/index.md) · 2026-10-23
-  Des utilitaires Python qui chargent des descriptions et des dessins SVG, les vérifient selon des règles strictes et les analysent avant l'entraînement.
 - [linkshare : un petit réseau social de liens](https://antoineboucher.info/CV/blog/fr/projects/notes/linkshare/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/linkshare/index.md) · 2026-10-23
   Une application Ruby on Rails de 2015 où les membres partagent des liens et des fichiers, les prévisualisent, votent et commentent.
 - [kroki-playground : écrire un diagramme et le voir en direct](https://antoineboucher.info/CV/blog/fr/projects/notes/kroki-playground/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/kroki-playground/index.md) · 2026-10-23
@@ -128,8 +126,8 @@ Chaque entrée renvoie à la page HTML et à sa vue Markdown (`index.md` ajouté
   Le code de ce site : un CV bilingue en pages Web, en PDF et en JSON, et un blogue Hugo qui documente mes dépôts publics.
 - [ComfyUI-UML : dessiner des diagrammes dans ComfyUI](https://antoineboucher.info/CV/blog/fr/projects/notes/comfyui-uml/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/comfyui-uml/index.md) · 2026-10-23
   Des nœuds ComfyUI qui changent du Mermaid, du PlantUML et d'autres textes en images dans un flux, avec un modèle de langage optionnel pour les écrire.
-- [ChitUI : piloter des imprimantes résine depuis le navigateur](https://antoineboucher.info/CV/blog/fr/projects/notes/chitui/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/chitui/index.md) · 2026-10-23
-  Une page sur votre réseau qui trouve les imprimantes 3D résine SDCP, leur envoie des fichiers et lance les impressions, avec une branche à comptes.
+- [ChitUI : d'une idée à une impression résine, dans le navigateur](https://antoineboucher.info/CV/blog/fr/projects/notes/chitui/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/chitui/index.md) · 2026-10-23
+  Une page sur votre réseau qui trouve un modèle 3D, le prépare et le tranche, puis l'envoie à une imprimante résine SDCP et suit l'impression.
 - [bloc : le stockage infonuagique dans la barre latérale de Blender](https://antoineboucher.info/CV/blog/fr/projects/notes/bloc/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/bloc/index.md) · 2026-10-23
   Une extension Blender pour lister, envoyer, télécharger et importer des fichiers d'Amazon S3 ou d'un serveur MinIO sans quitter la vue 3D.
 - [AuthLaravel : un laboratoire sur la connexion, les rôles et les sessions](https://antoineboucher.info/CV/blog/fr/projects/notes/authlaravel/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/authlaravel/index.md) · 2026-10-23

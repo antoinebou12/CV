@@ -1,0 +1,26 @@
+start
+:Lire set_list.txt;
+:Ouvrir une fenêtre Chromium;
+while (Un autre numéro ?) is (oui)
+  :Chercher le numéro sur BrickEconomy;
+  if (La première ligne a-t-elle un lien ?) then (non)
+    :Tout arrêter sur une erreur;
+    end
+  else (oui)
+  endif
+  if (Le même numéro dans le lien ?) then (oui)
+    :Ouvrir la page de l'ensemble;
+    :Trouver le script qui contient data.addRows;
+    :Écrire NUMERO_history.csv;
+    if (Y a-t-il un second bloc ?) then (oui)
+      :Écrire NUMERO_new.csv;
+    else (non)
+    endif
+    :Lire les cinq panneaux et les faits;
+    :Les ajouter à lego_sets.csv;
+  else (non)
+    :Passer cet ensemble sans rien dire;
+  endif
+endwhile (non)
+:Fermer le navigateur;
+stop

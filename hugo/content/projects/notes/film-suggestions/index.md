@@ -2,7 +2,7 @@
 title: "Film suggestions, by taste and by meaning"
 linkTitle: "Film suggestions"
 date: 2026-12-24T09:00:00-05:00
-lastmod: 2026-12-24
+lastmod: 2026-12-29
 description: "A small web app that suggests films in two ways: from people who rated like you, or from titles close in meaning."
 translationKey: private-film-suggestions
 private: true
@@ -54,6 +54,39 @@ The same mistake fits in eight people. You loved *Titanic* and hated *Alien*. Lo
 
 The sum is right in both cases. Only the meaning of a 1 changes, from "I hated it" to "one more point".
 
+## How good are the suggestions? {#measured}
+
+Looking sensible is not a measure. The MovieLens file offers one: ten ratings of each person can be set aside. I gave the same sums everything else, asked for five films per person, and counted how many were among the hidden films that this person had liked, with 4 or 5 stars. That makes 943 people and 4,715 suggestions.
+
+| How the five films are chosen | Hidden films they liked | People with at least one |
+| --- | --- | --- |
+| Chance | 0.3% | 1% |
+| The same well-loved films for everyone | 8.9% | 35% |
+| The app as it is written | 12.4% | 48% |
+| With the scale mistake fixed | 12.2% | 46% |
+| Fixed, and each list divided by its length | **18.5%** | **61%** |
+
+These numbers look low because each person hides only ten films. A suggestion outside those ten may still be a good one, but nobody can tell. The rows are useful to compare with each other.
+
+They held two surprises for me:
+
+- **The mistake barely shows.** Only 17% of the ratings in the file are a 1 or a 2, so few people are hurt by it on average. It still gives the wrong neighbours to anyone who says what they hate, as the demo shows.
+- **The real weakness was elsewhere.** The app compares sums, and a person who rated 500 films has more to add up. The people it picks had rated 287 films on average, against 96 for everyone. One very active person was a "neighbour" of 847 others out of 942. Dividing each list by its length, which is what **cosine similarity** does, makes taste count more than activity: the people picked then have 119 films on average.
+
+### Too few films, too many neighbours
+
+With one film, "the 20 closest people" means very little. Here is how many people share the best possible score, when a visitor loves these films one after the other:
+
+| Films loved so far | People tied for first place |
+| --- | --- |
+| *Star Wars* | 325 |
+| + *Fargo* | 103 |
+| + *Titanic* | 25 |
+| + *Alien* | 9 |
+| + *Toy Story* | 6 |
+
+The app keeps 20 of them. Until the third film, the choice between equals is left to the database, not to your taste. Asking for five films before suggesting anything would cost little and help a lot.
+
 ## Second way: titles with the same meaning
 
 You type a title or a few words. A language model turns the text into 384 numbers that sum up its meaning, and the app looks for the films whose numbers are closest. Words do not need to match, only their sense.
@@ -80,7 +113,7 @@ Visitors create an account and can keep a list of films. The recommendations nee
 - The meaning search on MovieLens only knows the title and the release date, not the plot. It finds similar titles more than similar stories. Adding plot summaries would be the first improvement.
 - The first way adds up ratings, so a film that many people have seen starts with an advantage. *Star Wars* and *Pulp Fiction* come back for very different tastes.
 - A film that nobody rated can never come from the first way. This is the classic **cold start** problem.
-- It was a learning project of a few days, not a service. It is not online, and I have not measured how good its suggestions are.
+- It was a learning project of a few days, not a service. It is not online. The measures above come from a small script that does the same sums, not from the app itself, and they do not cover the search by meaning.
 
 I tell what I learned about this kind of search in [Finding similar movies, and what a similarity score hides]({{< ref "/posts/vector-databases-similar-movies/index.md" >}}).
 

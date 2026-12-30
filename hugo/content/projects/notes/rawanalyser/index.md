@@ -1,7 +1,7 @@
 ---
 title: "RawAnalyser: health checks for raw camera frames"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-25
+lastmod: 2026-12-29
 description: "Python 2 scripts that check raw camera sensor captures for clipped blacks and whites, tone response and darkened corners."
 translationKey: repository-note-rawanalyser
 repository_note: "RawAnalyser"
@@ -24,6 +24,17 @@ Each pixel sits under a tiny red, green or blue filter, arranged in repeating sq
 ![Three views of the same patch: a gray checkerboard of pixels, the same pixels tinted red, green and blue, and the colours of the chart](images/bayer-to-colour.webp "48 by 36 pixels of a colour chart from the repository, where four squares meet. Left, what the sensor stores. Centre, the filter over each pixel. Right, one colour made from each group of four.")
 
 On the left, the pink square at the top looks like a chequered cloth: its red pixels are bright and its blue ones dark. That pattern is the colour.
+
+Follow one pixel through the whole trip. Pick it on the picture, then move from step to step.
+
+{{< try "bayer" >}}
+
+Two things surprise most people here:
+
+- **A camera guesses most of the colour.** A sensor of 1928 by 1088 stores 2.1 million numbers, and the finished picture needs 6.3 million: a red, a green and a blue for each pixel. The other two thirds come from the neighbours. Fine stripes can fool that guess, which is why a striped shirt sometimes shows false colours in a photo.
+- **White is a decision.** The white square of this chart sends back 392 in red, 555 in green and 230 in blue, because the lamp was warm and the green filter lets more light through. The camera has to be told that this mix means white.
+
+RawAnalyser does the first two steps, the numbers and the sorting. It needs no pretty picture, because its questions are about the numbers. Here is the sorting in its code:
 
 {{< walk lang="python" file="RawAnalyser.py" url="https://github.com/antoinebou12/RawAnalyser/blob/ff745802fe293ebba44bf54389509dbb95d0fe5f/RawAnalyser.py#L127-L145" >}}
 for i in range(0, 1928, 2):

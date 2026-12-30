@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/legostracker/index.md
 - Published: 2026-11-05
-- Updated: 2026-12-25
+- Updated: 2026-12-29
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/AlgoETS/LegosTracker
@@ -22,7 +22,41 @@ A LEGO set leaves the store and keeps a price. Some sets cost more on the second
 
 LegosTracker is a data project from [AlgoÉTS](https://github.com/AlgoETS), the student algorithmic trading club at ÉTS, which I led. It takes the list from the Rebrickable catalog exports and the prices from the BrickEconomy website, then explores them in notebooks. It is for collectors and for people learning data science on a friendly subject. The article [Economics of LEGO Sets with Data Science](https://antoineboucher.info/CV/blog/posts/economics-lego-data-science/) tells the story with charts. Nothing here says what a set will be worth.
 
-![Database tables for LEGO sets, inventories, parts, colours, minifigures and themes, joined by lines](https://antoineboucher.info/CV/blog/projects/notes/legostracker/images/schema.webp "How the Rebrickable tables fit together.")
+## The catalogue, table by table {#catalog}
+
+The catalogue is a real database: 12 tables and more than a million rows. Nine of them answer most questions.
+
+*Diagram: The nine main tables, with their number of rows. A line that ends in a fork means many rows on that side.*
+
+A set does not list its bricks directly. It has an **inventory**, and the inventory has one line per kind of part and colour. The detour exists because LEGO sometimes changes what is in the box: 1,057 sets have more than one inventory.
+
+### One question, followed through the tables
+
+Which colours make the Galaxy Explorer, the blue spaceship of 1979? Start at `sets`, go through `inventories` to `inventory_parts`, then look up the names in `colors`:
+
+```sql
+SELECT c.name, SUM(p.quantity) AS pieces
+FROM sets s
+JOIN inventories i     ON i.set_num = s.set_num AND i.version = '1'
+JOIN inventory_parts p ON p.inventory_id = i.id AND p.is_spare = 'f'
+JOIN colors c          ON c.id = p.color_id
+WHERE s.set_num = '497-1'
+GROUP BY c.name
+ORDER BY pieces DESC;
+```
+
+I asked the same question for the 2022 version of the ship, set 10497:
+
+| | 1979, set 497 | 2022, set 10497 |
+| --- | ---: | ---: |
+| Most common colour | Light grey, 136 | Light bluish grey, 515 |
+| Second | Blue, 134 | Blue, 285 |
+| Third | Transparent red, 17 | White, 124 |
+| Loose parts | 322 | 1,234 |
+| Astronauts | 4, of 5 parts each | 4, of 5 parts each |
+| Total | **342** | **1,254** |
+
+The totals are the numbers printed in the catalogue for the two sets, 342 and 1,254. They only match once you add the figures, which live in another table. Forget them and every set with people in it looks incomplete.
 
 ## Following a price: a small example
 
@@ -62,11 +96,25 @@ Scraper -> CSV files: Appends the set details
 CSV files --> You: Data for the notebooks
 ```
 
+The happy path is short. The full one has three other exits, and two of them surprise:
+
+*Diagram: What the script does for each set number. One missing link ends the whole run.*
+
+- A search with **no link** stops everything. The sets already read are saved, and the ones after it are never tried.
+- A link to **another set** is skipped without a message, so a missing file can mean a wrong number.
+- Only some pages have the **second block** of prices. Of the nine sets in the repository, one does.
+
 ## How it is put together
 
 *Diagram: Prices come from a website and the catalog from a download. The two meet only in the notebooks.*
 
 `brickeconomy.ipynb` holds the same scraper as the script, with the install commands.
+
+One class does the work, and four small ones describe what it brings back:
+
+*Diagram: The five classes of brickeconomy.py.*
+
+`HistoryEntry` and `NewEntry` become rows in the price files. `LegoSet` becomes one line in `lego_sets.csv`, with its panels packed inside as lists of names and values. Keeping them as names and values means a new line on the website needs no new code, but it also means every price in those panels stays a piece of text until a notebook cleans it.
 
 ## Reading the data behind a chart
 

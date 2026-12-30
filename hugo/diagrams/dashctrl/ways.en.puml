@@ -1,0 +1,18 @@
+left to right direction
+rectangle "Before: build a model" as a {
+  component "Ubuntu installer\nthat answers itself" as iso
+  component "Model with\nDocker inside" as model
+}
+rectangle "At creation: clone" as b {
+  component "Full copy\nof the model" as copy
+}
+rectangle "At first start: cloud-init" as c {
+  component "Generic\nUbuntu image" as img
+  component "List of instructions\naccount, key, packages" as list
+}
+component "Machine\nready to use" as vm
+iso --> model
+model --> copy
+copy --> vm
+img --> vm
+list --> vm : read once

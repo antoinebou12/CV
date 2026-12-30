@@ -1,7 +1,7 @@
 ---
 title: "AudioTranscript: split a recording and turn it into text"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-29
 description: "A small Python command that cuts a WAV recording at the silences and sends each piece to a speech service, for people curious about transcription."
 translationKey: repository-note-audiotranscript
 repository_note: "AudioTranscript"
@@ -42,7 +42,7 @@ So when a cut looks wrong, these are the settings to touch:
 
 ## What works, and what does not
 
-| Item | State, from reading the code |
+| Item | State, from reading and running the code |
 | --- | --- |
 | Reading a WAV file and cutting at silences | Implemented with `pydub` |
 | Saving the pieces to `audio-chunks/` | Implemented; the files are left there afterwards |
@@ -51,7 +51,53 @@ So when a cut looks wrong, these are the settings to touch:
 | `--path` in the README | The file is a plain argument: `python main.py file.wav` |
 | `ai.py` | A separate Whisper demo on a sample sound, not connected to the command |
 
-There is a more serious gap. In the current source of the SpeechRecognition library, `recognize_amazon` starts a job and raises `TranscriptionNotReady` to say "ask again later". The program only catches `UnknownValueError`, so I expect it to stop on the first piece. I did not run it, and the library version is not pinned.
+There is a more serious gap. In the SpeechRecognition library, `recognize_amazon` starts a job and raises `TranscriptionNotReady` to say "ask again later". The program only catches `UnknownValueError`, so it stops on the first piece. The next section shows it happening.
+
+## What happened when I ran it {#run}
+
+I gave it a real recording: a podcast episode from this site, 111 seconds long, with two voices. First the cutting, with different settings:
+
+| Setting | Pieces | Shortest | Longest |
+| --- | --- | --- | --- |
+| Default: `-m 500 -s -14` | 39 | 0.9 s | 6.6 s |
+| `-m 300` | 54 | 0.9 s | 4.3 s |
+| `-m 900` | 15 | 1.7 s | 14.6 s |
+| `-s -10` | 46 | 0.9 s | 6.6 s |
+| `-s -30` | 19 | 1.3 s | 12.7 s |
+
+The promise about volume holds: with the same file 20 dB quieter, I got the same 39 pieces. Two other changes were less gentle:
+
+- **Steady noise.** With a hiss at −34 dBFS under the voices, 36 pieces. With a slightly louder one, at −30, a single piece: the whole file. The noise had passed the threshold, and no pause counted any more. `-s -10` brought back 42 pieces.
+- **A long silence at the end.** One minute of nothing after the voices lowers the average of the file, and so the threshold. The same speech then gives 36 pieces instead of 39.
+
+Then the sending. A stand-in answered in place of Amazon, so nothing was uploaded and no account was needed. The library itself was the real one, version 3.19.
+
+{{< sequence title="What the program really does with the first piece" >}}
+actors: main.py | SpeechRecognition | Storage | Transcribe
+main.py -> SpeechRecognition: Piece 1
+SpeechRecognition -> Storage: Uploads it
+SpeechRecognition -> Storage: Makes it readable by everyone
+SpeechRecognition -> Transcribe: Starts a job, in `en-US`
+SpeechRecognition --> main.py: `TranscriptionNotReady`
+main.py -> main.py: Stops, with 38 pieces left
+{{< /sequence >}}
+
+The library deletes the upload when it hands over the finished text. The program never comes back for that text, so nothing deletes the file. On a real account that accepts public files, the start of your recording would stay there, open to anyone who has its address.
+
+### What a repair needs
+
+```python
+job, sound = f"piece-{i}", audio_listened
+while True:
+    try:
+        text, confidence = r.recognize_amazon(sound, job_name=job, **aws)
+        break
+    except sr.exceptions.TranscriptionNotReady:
+        sound = None       # the job is running: only ask for its result
+        time.sleep(10)
+```
+
+Three things change: each piece gets its own job name, the program asks again without sending the sound twice, and it takes apart the pair that comes back, the text and its confidence. With the stand-in, the ten pieces of a 20 second extract all came back, and every upload was deleted. I have not tried it on a real account.
 
 ## What should happen
 
@@ -122,7 +168,7 @@ with console.status("[bold green]Transcribing...") as status:
 
 ## Run it
 
-These steps follow the repository; I did not run them.
+The first three lines follow the repository. I ran the last one on my own file, with the stand-in described above: it cuts, sends the first piece and stops.
 
 ```bash
 git clone https://github.com/antoinebou12/AudioTranscript.git
@@ -147,7 +193,7 @@ Do not send recordings of other people without their consent.
 
 ## Limits and lessons
 
-The library also sends `en-US` as the language, so the command's default of `es-co` has no effect. A library call is part of your program: reading it shows the upload, the public access request and the "not ready" answer that the small script does not mention. Recognition on your own machine, as `ai.py` begins to try, would keep the audio private.
+The library always sends `en-US` as the language, so the command's default of `es-co` has no effect. A library call is part of your program: reading it shows the upload, the public access request and the "not ready" answer that the small script does not mention. Recognition on your own machine, as `ai.py` begins to try, would keep the audio private.
 
 ## Where to look in the code
 

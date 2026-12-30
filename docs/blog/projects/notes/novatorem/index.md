@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/projects/notes/novatorem/index.md
 - Published: 2026-10-23
-- Updated: 2026-12-25
+- Updated: 2026-12-29
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Repository: https://github.com/antoinebou12/novatorem
@@ -40,7 +40,7 @@ actors: Profile page | Flask app | Spotify | Last.fm
 Profile page -> Flask app: Asks for the image
 Flask app -> Spotify: Trades the refresh token for access
 Flask app -> Spotify: What is playing now?
-Spotify --> Flask app: Track, or the last one played
+Spotify --> Flask app: Track, or a recent one
 Flask app -> Last.fm: Only if Spotify refuses the sign-in
 Flask app -> Flask app: Takes colours from the album art
 Flask app --> Profile page: An SVG card, cached one second
@@ -115,7 +115,24 @@ def get_now_playing() -> dict[str, Any]:
 - Lines 15-18: If the sign-in fails and Last.fm is set up, use it. Otherwise pass the error on, so the card can say what is wrong.
 - Lines 20-23: With no Spotify, use Last.fm. With neither, say so.
 
-Only sign-in errors trigger the fallback. A network failure elsewhere still shows as an error card.
+Only sign-in errors trigger the fallback. A failure elsewhere still shows as an error card.
+
+## What the card shows, case by case {#cases}
+
+I ran the server on my computer with invented answers in place of Spotify and Last.fm, and asked it for a card in each situation:
+
+| What happens | With Spotify only | With Last.fm as well |
+| --- | --- | --- |
+| A song is playing | The song | The song |
+| Nothing is playing | One of the last ten songs, at random | The same |
+| Nothing is playing, and the history is empty | **No picture at all** | The same |
+| The refresh token has expired | A message that says how to renew it | The song from Last.fm |
+| Spotify cannot be reached at sign-in | A message | The song from Last.fm |
+| Spotify answers "error 500" | A message | The same message |
+
+Two of these surprised me. When nothing plays, the card does not show the last song but any of the last ten: 40 requests gave me 10 different songs. Add `show_status=true` to the address and the card says "Recently played", which makes it honest.
+
+The empty history is a real gap. The server prepares a message, "No tracks available", then sends it with code 204. That code means "there is no content", so the message is dropped on the way and the browser shows a broken picture. Code 200 would let it through. The expired token goes out with code 401, and a browser still draws that one.
 
 ## Run or host it
 
@@ -125,7 +142,7 @@ Copy `.env.example` to `.env`, fill one of the two services, then:
 python start.py
 ```
 
-The script makes a virtual environment, installs the requirements and opens a preview on `http://127.0.0.1:5000/preview`. To host it, the fork deploys to Vercel, where `/api/spotify` leads to the app. A `Procfile` and a Dockerfile are also there; reading the code, the Dockerfile's start command does not match the package's relative imports, so expect to fix it. These steps come from the repository; I did not run them.
+The script makes a virtual environment, installs the requirements and opens a preview on `http://127.0.0.1:5000/preview`. To host it, the fork deploys to Vercel, where `/api/spotify` leads to the app. A `Procfile` and a Dockerfile are also there. The Dockerfile's version does not start: I loaded the app the way it does, and Python stopped with `attempted relative import with no known parent package`. It copies the content of `api/` instead of the folder. The `Procfile` names the app as `api.orchestrator:app`, and that way it loads.
 
 Colours and layout are set in the address: `background_color`, `border_color`, `background_type`, `show_status` and `compact`.
 
@@ -141,5 +158,10 @@ Colours and layout are set in the address: `background_color`, `border_color`, `
 ## Limits
 
 The card is public: anyone with the address sees what you play. Image caches, such as GitHub's, can also make the card lag behind your music.
+
+Two settings deserve a change before you host a copy:
+
+- **The certificate check is off.** Every call to Spotify is made with `verify=False`, including the one that carries your secret and your refresh token. The traffic is still encrypted, but nothing proves that Spotify is at the other end. Removing that option is enough.
+- **The local preview is open to your network.** It listens on every address of your computer, with Flask's debug mode on. Use it on a network you trust.
 
 

@@ -1,0 +1,21 @@
+start
+:Modèle
+votre fichier, une image ou une recherche;
+:Préparer
+réparation, taille, supports, copies;
+:Trancher
+une image de lumière par couche;
+if (Fait pour l'écran de cette imprimante ?) then (oui)
+  :Envoyer
+  copier le fichier dans l'imprimante;
+  if (Plateau vide, assez de résine ?) then (oui)
+    :Imprimer;
+    stop
+  else (non)
+    :Rien ne bouge;
+    stop
+  endif
+else (non)
+  :Refusé avant l'envoi;
+  stop
+endif

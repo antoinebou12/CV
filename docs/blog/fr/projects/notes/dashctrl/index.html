@@ -1,0 +1,530 @@
+<!doctype html><html class="not-ready lg:text-base" style=--bg:#faf8f1;--page-bg:#faf8f1 lang=fr dir=ltr><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no"><title>DashCTRL : mes premiers serveurs maison, écrits dans des fichiers - Antoine Boucher</title><meta name=theme-color><meta name=description content="Trois dépôts publics de 2023 qui changent un ordinateur à la maison en machines virtuelles : Proxmox, XCP-ng et une extension Caddy, et ce que je …"><meta name=author content="Antoine Boucher"><link rel=preload as=font type=font/woff2 crossorigin href=/CV/blog/fonts/fraunces-latin.woff2><link rel=preload as=font type=font/woff2 crossorigin href=/CV/blog/fonts/open-sans-latin.woff2><link rel=preload as=style href=/CV/blog/main-notes-bundle.min.168cea42840870e5d0fba14cfb85902ae80f9a6105faf69c551188aba22883ec.css integrity="sha256-FozqQoQIcOXQ+6FM+4WQKugPmmEF+vacVRGIq6Iog+w="><link rel=stylesheet href=/CV/blog/main-notes-bundle.min.168cea42840870e5d0fba14cfb85902ae80f9a6105faf69c551188aba22883ec.css integrity="sha256-FozqQoQIcOXQ+6FM+4WQKugPmmEF+vacVRGIq6Iog+w="><link rel=stylesheet href=/CV/blog/repository-notes.min.141778834d8e61e4daf431d86abb69f26c1fd7386ca0b9477b67c76991b5ee14.css integrity="sha256-FBd4g02OYeTa9DHYartp8mwf1zhsoLlHe2fHaZG17hQ="><link rel=stylesheet href=/CV/blog/project-bundle.min.754e698e7a246fb9fff2119d8c5bb2b9eb86459fee58bdf5f091e26422532478.css integrity="sha256-dU5pjnokb7n/8hGdjFuyueuGRZ/uWL318JHiZCJTJHg="><link rel=stylesheet href=/CV/blog/desktop-layout.min.6054d56d930c78e7e8dbc5869f6de5e330dc0a0d9c92f30d75411c00b81f6512.css><script>(function(e){e.classList.add("js");function t(){e.classList.add("page-loaded")}document.readyState==="complete"?t():addEventListener("load",t,{once:!0}),document.addEventListener("DOMContentLoaded",function(){e.classList.add("page-parsed")},{once:!0})})(document.documentElement)</script><script defer src=/CV/blog/motion.min.df7a35296d9cb7305ad3980b6124d06d025a7b281cfd5197c3801477ad67d8dd.js integrity="sha256-33o1KW2ctzBa05gLYSTQbQJaeygc/VGXw4AUd61n2N0="></script><script defer src=/CV/blog/site-webmcp.min.028878ee259bc889c7e272c6e4ebfca1bf1e62746fcefc932d571b3cb5e9f0c7.js integrity="sha256-Aoh47iWbyInH4nLG5Ov8ob8eYnRvzvyTLVcbPLXp8Mc="></script><link rel=preload as=image href=/CV/blog/theme.svg><link rel=preload as=image href=/CV/blog/github.svg><link rel=preload as=image href=/CV/blog/linkedin.svg><link rel=preload as=image href=/CV/blog/rss.svg><script defer src=/CV/blog/highlight.min.js onload=hljs.initHighlightingOnLoad()></script><link rel=icon type=image/x-icon href=/CV/favicon.ico><link rel=apple-touch-icon href=/CV/favicon.ico><meta name=generator content="Hugo 0.160.1"><meta itemprop=name content="DashCTRL : mes premiers serveurs maison, écrits dans des fichiers"><meta itemprop=description content="Trois dépôts publics de 2023 qui changent un ordinateur à la maison en machines virtuelles : Proxmox, XCP-ng et une extension Caddy, et ce que je corrigerais."><meta itemprop=datePublished content="2026-12-29T12:00:00-05:00"><meta itemprop=dateModified content="2026-12-29T00:00:00-05:00"><meta itemprop=wordCount content="1601"><meta itemprop=image content="https://antoineboucher.info/CV/images/og-card-fr.jpg"><script type=application/ld+json>{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://antoineboucher.info/CV/blog/fr/","name":"Antoine Boucher","position":1},{"@type":"ListItem","item":"https://antoineboucher.info/CV/blog/fr/projects/","name":"Projets","position":2},{"@type":"ListItem","item":"https://antoineboucher.info/CV/blog/fr/projects/notes/dashctrl/","name":"DashCTRL : mes premiers serveurs maison, écrits dans des fichiers","position":3}]}</script><script type=application/ld+json>{"@context":"https://schema.org","@id":"https://antoineboucher.info/CV/blog/fr/projects/notes/dashctrl/#article","@type":"Article","author":{"@id":"https://antoineboucher.info/CV/#person","@type":"Person","name":"Antoine Boucher","sameAs":["https://github.com/antoinebou12","https://www.linkedin.com/in/antoineboucher12"],"url":"https://antoineboucher.info/CV/"},"dateModified":"2026-12-29T00:00:00-05:00","datePublished":"2026-12-29T12:00:00-05:00","description":"Trois dépôts publics de 2023 qui changent un ordinateur à la maison en machines virtuelles : Proxmox, XCP-ng et une extension Caddy, et ce que je …","headline":"DashCTRL : mes premiers serveurs maison, écrits dans des fichiers","image":["https://antoineboucher.info/CV/blog/fr/projects/notes/dashctrl/video.fr.webp"],"inLanguage":"fr","isAccessibleForFree":true,"mainEntityOfPage":{"@id":"https://antoineboucher.info/CV/blog/fr/projects/notes/dashctrl/","@type":"WebPage"},"publisher":{"@id":"https://antoineboucher.info/CV/#person","@type":"Person","name":"Antoine Boucher","sameAs":["https://github.com/antoinebou12","https://www.linkedin.com/in/antoineboucher12"],"url":"https://antoineboucher.info/CV/"},"url":"https://antoineboucher.info/CV/blog/fr/projects/notes/dashctrl/","video":{"@type":"VideoObject","contentUrl":"https://antoineboucher.info/CV/blog/fr/projects/notes/dashctrl/video.fr.mp4","description":"Trois dépôts publics de 2023 qui changent un ordinateur à la maison en machines virtuelles : Proxmox, XCP-ng et une extension Caddy, et ce que je …","duration":"PT0M42S","inLanguage":"fr","name":"DashCTRL : mes premiers serveurs maison, écrits dans des fichiers","thumbnailUrl":"https://antoineboucher.info/CV/blog/fr/projects/notes/dashctrl/video.fr.webp","transcript":"Des serveurs maison écrits dans des fichiers Un ordinateur à la maison peut en faire tourner plusieurs autres, chacun créé à coups de clics dans une page. DashCTRL, c'est là que j'ai appris à écrire ces machines, pour pouvoir refaire deux fois la même. Terraform lit ce qui doit exister et le compare à ce qui existe. L'hyperviseur, Proxmox ou XCP-ng, crée seulement ce qui manque. Préparez une machine complète, puis copiez-la quand il vous en faut une autre. Ou remettez ses instructions à une machine vide, qui les lit au premier démarrage. Dans la page, réparez un déploiement une case à la fois et voyez ce qu'il cachait. Certaines parties n'ont jamais fonctionné. Ce sont celles qui m'ont le plus appris.","uploadDate":"2026-12-29T00:00:00-05:00"},"wordCount":1601,"workTranslation":[{"@id":"https://antoineboucher.info/CV/blog/projects/notes/dashctrl/#article","@type":"Article","inLanguage":"en","url":"https://antoineboucher.info/CV/blog/projects/notes/dashctrl/"}]}</script><meta property="og:url" content="https://antoineboucher.info/CV/blog/fr/projects/notes/dashctrl/"><meta property="og:site_name" content="Antoine Boucher"><meta property="og:title" content="DashCTRL : mes premiers serveurs maison, écrits dans des fichiers"><meta property="og:description" content="Trois dépôts publics de 2023 qui changent un ordinateur à la maison en machines virtuelles : Proxmox, XCP-ng et une extension Caddy, et ce que je …"><meta property="og:locale" content="fr"><meta property="og:type" content="article"><meta property="article:section" content="projects"><meta property="article:published_time" content="2026-12-29T12:00:00-05:00"><meta property="article:modified_time" content="2026-12-29T00:00:00-05:00"><meta property="og:image" content="https://antoineboucher.info/CV/blog/fr/projects/notes/dashctrl/video.fr.webp"><meta name=twitter:card content="summary_large_image"><meta name=twitter:image content="https://antoineboucher.info/CV/blog/fr/projects/notes/dashctrl/video.fr.webp"><meta name=twitter:title content="DashCTRL : mes premiers serveurs maison, écrits dans des fichiers"><meta name=twitter:description content="Trois dépôts publics de 2023 qui changent un ordinateur à la maison en machines virtuelles : Proxmox, XCP-ng et une extension Caddy, et ce que je …"><link rel=alternate type=text/markdown href=https://antoineboucher.info/CV/blog/fr/projects/notes/dashctrl/index.md title="Antoine Boucher"><link rel=canonical href=https://antoineboucher.info/CV/blog/fr/projects/notes/dashctrl/><link rel=alternate hreflang=en href=https://antoineboucher.info/CV/blog/projects/notes/dashctrl/><link rel=alternate hreflang=fr href=https://antoineboucher.info/CV/blog/fr/projects/notes/dashctrl/><link rel=alternate hreflang=x-default href=https://antoineboucher.info/CV/blog/projects/notes/dashctrl/></head><body class="blog-site bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"><div class=page-load aria-hidden=true><span></span></div><a class=site-skip-link href=#main-content>Aller au contenu</a><header class=site-header data-site-header><div class=site-bar><a class=site-brand href=https://antoineboucher.info/CV/blog/fr/>Antoine Boucher</a><div id=site-nav-panel class=nav-wrapper><nav class=site-nav-main aria-label="Sections du site"><a href=/CV/blog/fr/posts/>Articles</a><a href=/CV/blog/fr/projects/ aria-current=true>Projets</a><a href=/CV/blog/fr/tags/conference/>Conférences</a><a href=/CV/blog/fr/recipes/>Recettes</a><a href=/CV/blog/fr/search/>Recherche</a><a class=site-cv href=https://antoineboucher.info/CV/index-fr.html>CV</a></nav><nav class=site-lang-switch aria-label=Langue><a href=https://antoineboucher.info/CV/blog/projects/notes/dashctrl/ lang=en hreflang=en>EN</a><span aria-current=true lang=fr>FR</span></nav></div><div class=site-header-tools><button type=button class=btn-dark aria-pressed=false data-theme-switch aria-label="Thème sombre"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"/></svg></button>
+<button type=button class=btn-menu aria-label="Ouvrir le menu" aria-expanded=false aria-controls=site-nav-panel data-menu-open="Ouvrir le menu" data-menu-close="Fermer le menu"><span class=site-menu-bars aria-hidden=true><i></i><i></i></span></button></div></div><script>const htmlClass=document.documentElement.classList;setTimeout(()=>{htmlClass.remove("not-ready")},10);const btnMenu=document.querySelector(".btn-menu"),navPanel=document.getElementById("site-nav-panel");if(btnMenu){const s=btnMenu.dataset.menuOpen,o=btnMenu.dataset.menuClose,e=e=>{e?htmlClass.add("open"):htmlClass.remove("open"),btnMenu.setAttribute("aria-expanded",e?"true":"false"),btnMenu.setAttribute("aria-label",e?o:s),navPanel&&(navPanel.inert=!e&&!window.matchMedia("(min-width: 1024px)").matches),document.querySelector("main")?.toggleAttribute("inert",e),document.querySelector("footer")?.toggleAttribute("inert",e)};btnMenu.addEventListener("click",()=>{e(!htmlClass.contains("open"))}),document.addEventListener("keydown",t=>{if(t.key==="Escape"&&htmlClass.contains("open")&&(e(!1),btnMenu.focus()),t.key==="Tab"&&htmlClass.contains("open")){const e=[...document.querySelectorAll(".site-header a[href], .site-header button:not([disabled])")].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=="hidden"&&!e.closest("[inert]")),n=e[0],s=e[e.length-1];t.shiftKey&&document.activeElement===n?(t.preventDefault(),s?.focus()):!t.shiftKey&&document.activeElement===s&&(t.preventDefault(),n?.focus())}}),navPanel&&navPanel.addEventListener("click",t=>{if(t.target===navPanel){e(!1),btnMenu.focus();return}t.target.closest("a")&&e(!1)});const t=window.matchMedia("(min-width: 1024px)"),n=()=>{e(!1)};n(t),typeof t.addEventListener=="function"?t.addEventListener("change",n):typeof t.addListener=="function"&&t.addListener(n)}const metaTheme=document.querySelector('meta[name="theme-color"]'),lightBg="#faf8f1".replace(/"/g,""),themeSwitches=document.querySelectorAll("[data-theme-switch]"),setDark=e=>{metaTheme.setAttribute("content",e?"rgb(0 0 0 / 85%)":lightBg),htmlClass[e?"add":"remove"]("dark"),localStorage.setItem("dark",e),themeSwitches.forEach(t=>t.setAttribute("aria-pressed",String(e)))},darkScheme=window.matchMedia("(prefers-color-scheme: dark)");if(htmlClass.contains("dark"))setDark(!0);else{const e=localStorage.getItem("dark");setDark(e?e==="true":darkScheme.matches)}darkScheme.addEventListener("change",e=>{setDark(e.matches)}),themeSwitches.forEach(e=>{e.addEventListener("click",()=>{setDark(localStorage.getItem("dark")!=="true")})})</script></header><main id=main-content tabindex=-1 class="site-main prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) pt-14 pb-16"><article class="proj proj--docs" data-repo-shell><nav class=proj-back aria-label="Fil d’Ariane"><a href=/CV/blog/fr/projects/>Tous les projets</a></nav><header class=proj-head><div class=proj-title><span class=proj-icon aria-hidden=true><svg viewBox="0 0 64 64"><path d="M9 11h46v34H9zM25 54h14m-7-9v9"/><path class="a" d="M15.5 18h14v20h-14zm19 0h14v20h-14z"/><path d="M20 24h5m14 0h5"/></svg></span><h1 id=single-post-title>DashCTRL</h1></div><p class=proj-lede>Trois dépôts publics de 2023 qui changent un ordinateur à la maison en machines virtuelles : Proxmox, XCP-ng et une extension Caddy, et ce que je corrigerais.</p><p class=proj-actions><a class=proj-btn href=https://github.com/DashCTRL>Code sur GitHub</a></p></header><figure class=proj-video><video controls playsinline preload=none width=1280 height=720 poster=/CV/blog/fr/projects/notes/dashctrl/video.fr.webp aria-label="Vidéo de présentation">
+<source src=/CV/blog/fr/projects/notes/dashctrl/video.fr.mp4 type=video/mp4><track kind=captions src=/CV/blog/fr/projects/notes/dashctrl/video.fr.vtt srclang=fr label=Français></video></figure><details class="podcast-player not-prose"><summary>Écouter <span>1 min 44, voix synthétiques</span></summary><p class=podcast-player__title>Deux crochets verts</p><audio class=podcast-player__audio controls preload=none src=/CV/blog/fr/projects/notes/dashctrl/podcast.fr.mp3><a href=/CV/blog/fr/projects/notes/dashctrl/podcast.fr.mp3>Télécharger l’audio</a></audio><div class=podcast-player__tools><button type=button class=podcast-player__speed data-podcast-speed aria-label="Vitesse de lecture" hidden>1×</button>
+<a class=podcast-player__download href=/CV/blog/fr/projects/notes/dashctrl/podcast.fr.mp3 download>Télécharger le MP3</a>
+<span class=podcast-player__meta>Script rédigé avec l’IA.</span></div><details class=podcast-player__transcript><summary>Transcription</summary><p><strong>Sylvie&nbsp;:</strong> Deux crochets verts sur un déploiement. Dossier trouvé, fichiers valides. Et rien n'avait été vérifié.</p><p><strong>Thierry&nbsp;:</strong> Comment on obtient un crochet vert pour rien ?</p><p><strong>Sylvie&nbsp;:</strong> Chaque étape d'un workflow GitHub ouvre une nouvelle fenêtre. La première est entrée dans le bon dossier, puis sa fenêtre s'est fermée. Les suivantes ont travaillé à la racine du dépôt, là où il n'y avait aucun fichier à critiquer.</p><p><strong>Thierry&nbsp;:</strong> Un peu comme faire le ménage chez le voisin.</p><p><strong>Sylvie&nbsp;:</strong> Et très bien, en plus. C'est une des leçons de DashCTRL, l'organisation GitHub où Antoine gardait ses premiers serveurs maison, en 2023.</p><p><strong>Thierry&nbsp;:</strong> Ses serveurs ? Il a combien d'ordinateurs ?</p><p><strong>Sylvie&nbsp;:</strong> Pour ça, un seul suffit. Un hyperviseur permet à un ordinateur d'en faire tourner plusieurs autres. Il en a essayé deux, Proxmox et XCP-ng, et il a écrit ses machines dans des fichiers au lieu de les créer à coups de clics.</p><p><strong>Thierry&nbsp;:</strong> Et qu'est-ce qu'on y gagne ?</p><p><strong>Sylvie&nbsp;:</strong> On peut se relire. Terraform compare le fichier à ce qui existe et comble seulement la différence. Lancez-le deux fois, vous avez toujours une machine. Son script pour XCP-ng, lui, en créerait une deuxième sans hésiter.</p><p><strong>Thierry&nbsp;:</strong> Et les visites, dans tout ça ?</p><p><strong>Sylvie&nbsp;:</strong> Il y a un brouillon pour elles : une extension qui devait trouver le pays de chaque visite. Elle n'a jamais été terminée. La page le dit, et montre ce qu'il corrigerait.</p><p><strong>Thierry&nbsp;:</strong> J'aime bien quand on montre aussi ce qui est cassé.</p><p><strong>Sylvie&nbsp;:</strong> Vous pouvez même réparer un petit déploiement, une case à la fois. Chaque réparation découvre le problème suivant. Et dans la vraie vie, c'est exactement comme ça.</p></details></details><script defer src=/CV/blog/podcast-player.min.886e59367e54ba2feaa721707dc124c6b753cf425c516bb481f1b3ba0d3c3bc8.js integrity="sha256-iG5ZNn5Uui/qpyFwfcEkxrdTz0JcUWu0gfGzug08O8g="></script><nav class=proj-toc aria-label="Sur cette page"><ul><li><a href=#pourquoi-ce-projet>Pourquoi ce projet</a></li><li><a href=#map>Comment les pièces s&rsquo;assemblent</a></li><li><a href=#ways>Trois façons d&rsquo;obtenir une machine</a></li><li><a href=#deploy>Un crochet vert qui ne prouvait rien</a></li><li><a href=#xcp>La même idée avec XCP-ng</a></li><li><a href=#tracker>Savoir d&rsquo;où viennent les visites</a></li><li><a href=#run>Pour essayer la partie Proxmox</a></li><li><a href=#access>Ce qu&rsquo;il peut toucher</a></li><li><a href=#la-suite>La suite</a></li></ul></nav><div class=proj-prose><h2 id=pourquoi-ce-projet>Pourquoi ce projet</h2><p>En 2023, j&rsquo;avais à la maison un ordinateur qui en faisait tourner plusieurs autres à l&rsquo;intérieur. Je créais chacun à coups de clics dans une page web, et je n&rsquo;arrivais jamais à refaire deux fois le même.</p><p>DashCTRL est l&rsquo;organisation GitHub où j&rsquo;ai appris à écrire ces machines plutôt qu&rsquo;à les cliquer. Cette page présente ses trois dépôts publics d&rsquo;infrastructure. Le reste de l&rsquo;organisation est privé et n&rsquo;est pas décrit ici.</p><div class="post-table-scroll is-wide"><table><thead><tr><th>Dépôt</th><th>Ce qu&rsquo;il contient</th><th>Quand</th></tr></thead><tbody><tr><td data-label=Dépôt><a href=https://github.com/DashCTRL/proxmox-infra>proxmox-infra</a></td><td data-label="Ce qu&rsquo;il contient">Des fichiers Terraform qui créent des machines virtuelles sur Proxmox, et des noms de domaine</td><td data-label=Quand>Avril 2023</td></tr><tr><td data-label=Dépôt><a href=https://github.com/DashCTRL/xcp-ng-infra>xcp-ng-infra</a></td><td data-label="Ce qu&rsquo;il contient">Un guide, un script et deux fichiers Terraform pour XCP-ng</td><td data-label=Quand>Juillet 2023</td></tr><tr><td data-label=Dépôt><a href=https://github.com/DashCTRL/caddy-tracker>caddy-tracker</a></td><td data-label="Ce qu&rsquo;il contient">Une extension du serveur web Caddy, pour savoir d&rsquo;où viennent les visites</td><td data-label=Quand>Septembre 2023</td></tr></tbody></table></div><p>Voyez-y un cahier d&rsquo;exercices plutôt qu&rsquo;un produit. Certaines parties n&rsquo;ont jamais fonctionné, et ce sont elles qui apprennent le plus. Ce que j&rsquo;ai construit ensuite se trouve dans la page <a href=https://antoineboucher.info/CV/blog/fr/projects/notes/infrastructure/>Infrastructure du site</a>.</p><h2 id=map>Comment les pièces s&rsquo;assemblent</h2><figure class=uml style=--w:991px><div class=uml-view tabindex=0 role=img aria-label="Un vrai ordinateur, plusieurs virtuels, et une seule porte pour les visites."><svg width="991" height="387" aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 991 387"><g lengthAdjust="spacing"><g class="cluster"><rect x="7" y="233" width="222.67" height="110" fill="none" style="stroke:#b0c2d3;stroke-width:1" rx="5" ry="5"/><text x="92.944" y="247.067" fill="#000" font-size="13" textLength="50.781" font-weight="700">GitHub</text></g><g class="cluster"><rect x="511.8" y="7" width="465.56" height="366" fill="none" style="stroke:#b0c2d3;stroke-width:1" rx="5" ry="5"/><text x="649.359" y="21.067" fill="#000" font-size="13" textLength="190.442" font-weight="700">Un ordinateur à la maison</text></g><g class="cluster"><rect x="535.8" y="49" width="417.56" height="300" fill="none" style="stroke:#b0c2d3;stroke-width:1" rx="5" ry="5"/><text x="672.379" y="63.067" fill="#000" font-size="13" textLength="144.403" font-weight="700">Proxmox ou XCP-ng</text></g><g class="cluster"><rect x="567.8" y="157" width="353.56" height="160" fill="none" style="stroke:#b0c2d3;stroke-width:1" rx="5" ry="5"/><text x="681.04" y="171.067" fill="#000" font-size="13" textLength="127.08" font-weight="700">Machine virtuelle</text><text x="717.66" y="186.2" fill="#000" font-size="13" textLength="53.841" font-weight="700">Ubuntu</text></g><g class="entity"><rect x="23" y="266.87" width="190.668" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="193.668" y="271.87" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="191.668" y="273.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="191.668" y="277.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="38" y="298.937" fill="#000" font-size="13" textLength="74.439">Fichiers qui</text><text x="38" y="314.07" fill="#000" font-size="13" textLength="150.668">décrivent les machines</text></g><g class="entity"><rect x="586.13" y="82.87" width="131.757" height="50.266" fill="#F1F1F1" style="stroke:#b0c2d3;stroke-width:.5" rx="5" ry="5"/><text x="596.13" y="104.937" fill="#000" font-size="13" textLength="111.757">Machine virtuelle</text><text x="596.13" y="120.07" fill="#000" font-size="13" textLength="96.332">pour les essais</text></g><g class="entity"><rect x="591.8" y="213.87" width="120.406" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="692.206" y="218.87" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="690.206" y="220.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="690.206" y="224.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="606.8" y="245.937" fill="#000" font-size="13" textLength="41.241">Caddy</text><text x="606.8" y="261.07" fill="#000" font-size="13" textLength="80.406">serveur web</text></g><g class="entity"><rect x="778.88" y="213.87" width="118.482" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="877.362" y="218.87" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="875.362" y="220.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="875.362" y="224.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="793.88" y="245.937" fill="#000" font-size="13" textLength="45.982">Docker</text><text x="793.88" y="261.07" fill="#000" font-size="13" textLength="78.482">applications</text></g><g class="entity"><ellipse cx="332.232" cy="165.93" rx="8" ry="8" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><path d="M332.232 173.93v27m-13-19h26m-13 19-13 15m13-15 13 15" style="stroke:#006a62;stroke-width:.5" fill="none"/><text x="314.24" y="229.497" fill="#000" font-size="13" textLength="35.985">Visite</text></g><g class="entity"><rect x="289.67" y="279.43" width="85.133" height="35.133" fill="#F1F1F1" style="stroke:#b0c2d3;stroke-width:.5" rx="5" ry="5"/><text x="299.67" y="301.497" fill="#000" font-size="13" textLength="65.133">Terraform</text></g><g class="link"><path d="M214.13 297c26.33.0 48.6.0 70.19.0" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="289.32,297,280.32,293,284.32,297,280.32,301,289.32,297" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><text x="246.67" y="293.067" fill="#3D4F5F" font-size="13" textLength="12.321">lit</text></g><g class="link"><path d="M375.01 307.27C384.73 309.23 395.08 310.99 404.8 312 458.375 317.555 518.855 316.915 566.464 314.833 566.836 314.816 562.212 315.022 562.582 315.005" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="567.577,314.783,558.409,311.187,562.582,315.005,558.763,319.179,567.577,314.783" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><text x="436.3" y="308.067" fill="#3D4F5F" font-size="13" textLength="28.488">crée</text></g><g class="link"><path d="M375.11 295c37.32-4.13 90.56-16.22 120.69-51C509.39 228.32 492.13 215.16 503.8 198 523.59 168.89 551.737 149.764 581.257 135.184" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="585.74,132.97,575.899,133.369,581.257,135.184,579.442,140.542,585.74,132.97" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><text x="436.3" y="240.067" fill="#3D4F5F" font-size="13" textLength="28.488">crée</text></g><g class="link"><path d="M350.32 197.63C395.05 204.53 512.318 222.618 586.448 234.048" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="591.39,234.81,583.105,229.485,586.448,234.048,581.886,237.392,591.39,234.81" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><text x="405.8" y="202.907" fill="#3D4F5F" font-size="13" textLength="89.108">la seule porte</text></g><g class="link"><path d="M712.53 244c21.12.0 39.86.0 60.9.0" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="778.43,244,769.43,240,773.43,244,769.43,248,778.43,244" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g></g></svg></div><figcaption>Un vrai ordinateur, plusieurs virtuels, et une seule porte pour les visites.</figcaption></figure><p>Quatre mots suffisent pour suivre :</p><div class=post-table-scroll><table><thead><tr><th>Mot</th><th>Ce qu&rsquo;il veut dire</th></tr></thead><tbody><tr><td data-label=Mot>Hyperviseur</td><td data-label="Ce qu&rsquo;il veut dire">Le programme qui permet à un ordinateur d&rsquo;en faire tourner plusieurs autres. Proxmox et XCP-ng en sont deux</td></tr><tr><td data-label=Mot>Machine virtuelle</td><td data-label="Ce qu&rsquo;il veut dire">Un de ces ordinateurs. Elle a son propre système et se croit seule</td></tr><tr><td data-label=Mot>Modèle</td><td data-label="Ce qu&rsquo;il veut dire">Une machine préparée une fois et gardée pour être copiée</td></tr><tr><td data-label=Mot>Terraform</td><td data-label="Ce qu&rsquo;il veut dire">Un outil qui lit la description de ce qui doit exister, la compare à ce qui existe et comble la différence</td></tr></tbody></table></div><p>On utilise un hyperviseur ou l&rsquo;autre. J&rsquo;ai essayé Proxmox d&rsquo;abord, puis XCP-ng trois mois plus tard.</p><h2 id=ways>Trois façons d&rsquo;obtenir une machine</h2><p>Le dépôt Proxmox essaie le même travail de plusieurs manières, avec un dossier pour chacune. Elles montrent le vrai choix derrière toute machine virtuelle : à quel moment fait-on le travail ?</p><figure class=uml style=--w:965px><div class=uml-view tabindex=0 role=img aria-label="Le même résultat, avec un travail fait à trois moments différents."><svg width="965" height="360" aria-hidden="true" focusable="false" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 965 360"><g lengthAdjust="spacing"><g class="cluster"><rect x="7" y="7" width="396.09" height="110" fill="none" style="stroke:#b0c2d3;stroke-width:1" rx="5" ry="5"/><text x="101.619" y="21.067" fill="#000" font-size="13" textLength="206.851" font-weight="700">Avant : fabriquer un modèle</text></g><g class="cluster"><rect x="481.22" y="7" width="173.74" height="110" fill="none" style="stroke:#b0c2d3;stroke-width:1" rx="5" ry="5"/><text x="491.725" y="21.067" fill="#000" font-size="13" textLength="152.731" font-weight="700">À la création : cloner</text></g><g class="cluster"><rect x="436.09" y="141" width="265" height="205" fill="none" style="stroke:#b0c2d3;stroke-width:1" rx="5" ry="5"/><text x="443.605" y="155.067" fill="#000" font-size="13" textLength="249.971" font-weight="700">Au premier démarrage : cloud-init</text></g><g class="entity"><rect x="23" y="40.87" width="165.493" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="168.493" y="45.87" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="166.493" y="47.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="166.493" y="51.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="38" y="72.937" fill="#000" font-size="13" textLength="125.493">Installateur Ubuntu</text><text x="38" y="88.07" fill="#000" font-size="13" textLength="119.933">qui se répond seul</text></g><g class="entity"><rect x="249.49" y="40.87" width="137.595" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="367.085" y="45.87" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="365.085" y="47.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="365.085" y="51.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="264.49" y="72.937" fill="#000" font-size="13" textLength="81.967">Modèle avec</text><text x="264.49" y="88.07" fill="#000" font-size="13" textLength="97.595">Docker dedans</text></g><g class="entity"><rect x="497.22" y="40.87" width="141.747" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="618.967" y="45.87" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="616.967" y="47.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="616.967" y="51.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="512.22" y="72.937" fill="#000" font-size="13" textLength="101.747">Copie complète</text><text x="512.22" y="88.07" fill="#000" font-size="13" textLength="69.101">du modèle</text></g><g class="entity"><rect x="501.87" y="174.87" width="132.428" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="614.298" y="179.87" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="612.298" y="181.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="612.298" y="185.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="516.87" y="206.937" fill="#000" font-size="13" textLength="92.428">Image Ubuntu</text><text x="516.87" y="222.07" fill="#000" font-size="13" textLength="58.322">ordinaire</text></g><g class="entity"><rect x="479.6" y="269.87" width="176.976" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="636.576" y="274.87" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="634.576" y="276.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="634.576" y="280.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="494.6" y="301.937" fill="#000" font-size="13" textLength="122.808">Liste d'instructions</text><text x="494.6" y="317.07" fill="#000" font-size="13" textLength="136.976">compte, clé, paquets</text></g><g class="entity"><rect x="824.09" y="174.87" width="127.687" height="60.266" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5" rx="5" ry="5"/><rect x="931.777" y="179.87" width="15" height="10" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="929.777" y="181.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><rect x="929.777" y="185.87" width="4" height="2" fill="#E9F3F4" style="stroke:#006a62;stroke-width:.5"/><text x="839.09" y="206.937" fill="#000" font-size="13" textLength="54.418">Machine</text><text x="839.09" y="222.07" fill="#000" font-size="13" textLength="87.687">prête à servir</text></g><g class="link"><path d="M188.75 71c19.98.0 36.13.0 55.38.0" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="249.13,71,240.13,67,244.13,71,240.13,75,249.13,71" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M387.33 71c34.1.0 70.34.0 104.71.0" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="497.04,71,488.04,67,492.04,71,488.04,75,497.04,71" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M639.23 100.57c55.12 23.24 126.613 53.378 179.863 75.828" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="823.7,178.34,816.961,171.158,819.093,176.398,813.853,178.529,823.7,178.34" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M634.56 205C689.99 205 763.94 205 818.71 205" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="823.71,205,814.71,201,818.71,205,814.71,209,823.71,205" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/></g><g class="link"><path d="M656.78 273.79C709.7 257.97 771.119 239.611 818.919 225.331" style="stroke:#4e6070;stroke-width:1" fill="none"/><polygon points="823.71,223.9,813.942,222.644,818.919,225.331,816.232,230.309,823.71,223.9" fill="#4E6070" style="stroke:#4e6070;stroke-width:1;stroke-linejoin:miter;stroke-miterlimit:10"/><text x="718.09" y="229.137" fill="#3D4F5F" font-size="13" textLength="75.505">lue une fois</text></g></g></svg></div><figcaption>Le même résultat, avec un travail fait à trois moments différents.</figcaption></figure><ul><li><code>createclone</code> fabrique le modèle. Il réemballe l&rsquo;installateur d&rsquo;Ubuntu pour qu&rsquo;il réponde seul à ses propres questions, puis installe Docker. La dernière étape, garder le résultat comme modèle, se fait encore à la main.</li><li><code>clone</code> copie ce genre de modèle. Le travail a été fait une fois, donc la copie démarre prête.</li><li><code>cloud-init</code> part d&rsquo;une image Ubuntu ordinaire et lui remet une liste d&rsquo;instructions, lue au premier démarrage.</li></ul><p>Un quatrième dossier, <code>no-cloud-init</code>, se passe de cette liste.</p><p>Copier est le plus rapide à l&rsquo;usage, mais un modèle vieillit : il garde les versions du jour où on l&rsquo;a fait. Les instructions au premier démarrage prennent plus de temps chaque fois, et vont toujours chercher ce qui est à jour.</p><p>Voici la machine que décrit <code>clone</code> :</p><div class=walk data-walk><div class=walk-code tabindex=0 role=region aria-label="terraform/proxmox/clone/clone.tf, lignes 34 à 49"><p class=walk-file><a href=https://github.com/DashCTRL/proxmox-infra/blob/e2bcf6d81e7f2e7d43e0e586518537deec43b1c7/terraform/proxmox/clone/clone.tf#L34-L49>terraform/proxmox/clone/clone.tf</a></p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-hcl data-lang=hcl><span style=display:flex><span><span style=color:#66d9ef>resource</span> <span style=color:#e6db74>&#34;proxmox_vm_qemu&#34; &#34;vm&#34;</span> {
+</span></span><span style=display:flex><span>    name        <span style=color:#f92672>=</span> <span style=color:#66d9ef>local</span>.<span style=color:#66d9ef>vm_name</span>
+</span></span><span style=display:flex><span>    target_node <span style=color:#f92672>=</span> <span style=color:#66d9ef>local</span>.<span style=color:#66d9ef>node_name</span>
+</span></span><span style=display:flex><span>    count <span style=color:#f92672>=</span> <span style=color:#ae81ff>1</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span>    clone            <span style=color:#f92672>=</span> <span style=color:#e6db74>&#34;ubuntu-cloud&#34;</span>
+</span></span><span style=display:flex><span>    full_clone       <span style=color:#f92672>=</span> <span style=color:#66d9ef>true</span>
+</span></span><span style=display:flex><span>    onboot           <span style=color:#f92672>=</span> <span style=color:#66d9ef>true</span>
+</span></span><span style=display:flex><span>    agent            <span style=color:#f92672>=</span> <span style=color:#ae81ff>1</span>
+</span></span><span style=display:flex><span>    scsihw           <span style=color:#f92672>=</span> <span style=color:#e6db74>&#34;virtio-scsi-pci&#34;</span>
+</span></span><span style=display:flex><span>    memory           <span style=color:#f92672>=</span> <span style=color:#ae81ff>2048</span>
+</span></span><span style=display:flex><span>    cores            <span style=color:#f92672>=</span> <span style=color:#ae81ff>2</span>
+</span></span><span style=display:flex><span>    sockets          <span style=color:#f92672>=</span> <span style=color:#ae81ff>1</span>
+</span></span><span style=display:flex><span>    cpu              <span style=color:#f92672>=</span> <span style=color:#e6db74>&#34;host&#34;</span>
+</span></span><span style=display:flex><span>    ipconfig0        <span style=color:#f92672>=</span> &#34;ip<span style=color:#f92672>=</span><span style=color:#66d9ef>dhcp</span><span style=color:#960050;background-color:#1e0010>&#34;</span>
+</span></span><span style=display:flex><span>    sshkeys          <span style=color:#f92672>=</span> <span style=color:#66d9ef>local</span>.<span style=color:#66d9ef>ssh_pub_key</span></span></span></code></pre></div></div><ol class=walk-notes><li data-from=1 data-to=1><button type=button>Ligne 1</button> « Il doit y avoir une machine », et non « crée une machine ». Lancez-le deux fois, vous en aurez toujours une.</li><li data-from=4 data-to=4><button type=button>Ligne 4</button> Remplacez 1 par 3 pour avoir trois machines.</li><li data-from=6 data-to=7><button type=button>Lignes 6 à 7</button> Le modèle à copier. Une copie complète continue de fonctionner si le modèle est effacé.</li><li data-from=8 data-to=8><button type=button>Ligne 8</button> Redémarre seule après une panne de courant.</li><li data-from=11 data-to=13><button type=button>Lignes 11 à 13</button> 2 Go de mémoire et deux cœurs.</li><li data-from=15 data-to=15><button type=button>Ligne 15</button> Le réseau choisit l&rsquo;adresse. Cette ligne revient dans la section suivante.</li><li data-from=16 data-to=16><button type=button>Ligne 16</button> La moitié publique d&rsquo;une clé, pour me connecter sans mot de passe.</li></ol></div><h2 id=deploy>Un crochet vert qui ne prouvait rien</h2><p>Le but était de modifier un fichier sur GitHub et de voir le serveur suivre. C&rsquo;est le rôle d&rsquo;un « workflow » : une liste d&rsquo;étapes que GitHub exécute sur un ordinateur qu&rsquo;il prête quelques minutes.</p><p>Celui-ci a l&rsquo;air correct. Il va dans le dossier, vérifie les fichiers, planifie, puis applique. En le relisant aujourd&rsquo;hui, je vois cinq obstacles, et chacun cache le suivant. Cochez-les un par un :</p><div class=try-at id=try-deployfix></div><div class="demo mini" data-lab=deployfix hidden><p class=demo-ask>Réparez ce déploiement. Une réparation à la fois, qu’est-ce qui bloque ensuite ?</p><div class="demo-controls df-fixes"><label class=demo-check><input type=checkbox data-in=folder> Rester dans le bon dossier</label>
+<label class=demo-check><input type=checkbox data-in=key> Fournir la clé SSH</label>
+<label class=demo-check><input type=checkbox data-in=names> Donner aux variables le nom attendu</label>
+<label class=demo-check><input type=checkbox data-in=reach> Lancer le travail à partir de la maison</label>
+<label class=demo-check><input type=checkbox data-in=address> Se connecter à la vraie adresse de la machine</label></div><ol class=df-steps data-steps></ol><p class=demo-say data-out role=status></p><p class=demo-note>Rien n’est déployé. Les résultats suivent le fonctionnement de GitHub Actions et de Terraform appliqué aux fichiers du dépôt ; je n’ai pas relancé ce déploiement.</p></div><p>Le premier est celui à retenir. Chaque étape ouvre une nouvelle fenêtre, donc un <code>cd</code> fait dans une étape est oublié par la suivante :</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-yaml data-lang=yaml><span style=display:flex><span><span style=color:#75715e># Ce que contient le dépôt : init s&#39;exécute à la racine</span>
+</span></span><span style=display:flex><span>- <span style=color:#f92672>name</span>: <span style=color:#ae81ff>Go to the Terraform directory</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>run</span>: <span style=color:#ae81ff>cd terraform/proxmox/clone</span>
+</span></span><span style=display:flex><span>- <span style=color:#f92672>name</span>: <span style=color:#ae81ff>Terraform Init</span>
+</span></span><span style=display:flex><span>  <span style=color:#f92672>run</span>: <span style=color:#ae81ff>terraform init</span>
+</span></span><span style=display:flex><span>
+</span></span><span style=display:flex><span><span style=color:#75715e># Ce qu&#39;il lui faut : chaque étape commence dans le dossier</span>
+</span></span><span style=display:flex><span><span style=color:#f92672>defaults</span>:
+</span></span><span style=display:flex><span>  <span style=color:#f92672>run</span>:
+</span></span><span style=display:flex><span>    <span style=color:#f92672>working-directory</span>: <span style=color:#ae81ff>terraform/proxmox/clone</span>
+</span></span></code></pre></div><p><code>terraform init</code> et <code>terraform validate</code> réussissent dans un dossier vide. On obtient deux crochets verts pour un travail qui n&rsquo;a rien regardé.</p><p>Ce workflow applique aussi chaque changement sans attendre personne. Pour une machine à laquelle on tient, je garderais le plan automatique et je demanderais un clic avant la dernière étape.</p><h2 id=xcp>La même idée avec XCP-ng</h2><p>XCP-ng vient avec une commande appelée <code>xe</code>. Le <a href=https://github.com/DashCTRL/xcp-ng-infra/blob/75735004eadbd24d321c1da6b6cadd3be945363f/create_vm.sh>script</a> s&rsquo;en sert pour tout faire d&rsquo;un coup :</p><figure class=seq style=--n:3 data-seq><figcaption>Ce que demande create_vm.sh</figcaption><div class=seq-actors aria-hidden=true><span>Script</span><span>Internet</span><span>XCP-ng</span></div><ol class=seq-steps><li class=right style=--at:1;--span:2><span class=seq-who>Script vers Internet</span>
+<span class=seq-text>Télécharge trois installateurs d&rsquo;Ubuntu</span></li><li class=right style=--at:1;--span:3><span class=seq-who>Script vers XCP-ng</span>
+<span class=seq-text>Déclare leur dossier comme bibliothèque de disques</span></li><li class=right style=--at:1;--span:3><span class=seq-who>Script vers XCP-ng</span>
+<span class=seq-text>Copie un modèle dans une nouvelle machine</span></li><li class=right style=--at:1;--span:3><span class=seq-who>Script vers XCP-ng</span>
+<span class=seq-text>Met un installateur dans son lecteur</span></li><li class=right style=--at:1;--span:3><span class=seq-who>Script vers XCP-ng</span>
+<span class=seq-text>Ajoute une carte réseau, de la mémoire et un disque de 15 Go</span></li><li class=right style=--at:1;--span:3><span class=seq-who>Script vers XCP-ng</span>
+<span class=seq-text>La démarre</span></li><li class="left reply" style=--at:1;--span:3><span class=seq-who>XCP-ng vers Script</span>
+<span class=seq-text>L&rsquo;installateur vous attend</span></li></ol></figure><p>Un script dit quoi faire, et Terraform dit ce qui doit exister. La différence se voit la deuxième fois : Terraform trouve la machine et ne fait rien, alors que ce script en crée une autre avec le même nom et le même numéro de carte réseau. Deux machines qui ont le même numéro sur un réseau ne peuvent pas bien fonctionner toutes les deux.</p><p>Il réserve une surprise plus discrète. Le script met « le dernier installateur de la liste » dans le lecteur, mais Bash garde ce genre de liste sans ordre précis. On peut tomber sur Ubuntu 16.04, 18.04 ou 20.04.</p><h2 id=tracker>Savoir d&rsquo;où viennent les visites</h2><p><code>caddy-tracker</code> devait se loger dans le serveur web. À chaque visite, il aurait cherché le pays de l&rsquo;adresse dans un fichier du serveur, chronométré la réponse et écrit une ligne dans le journal. Aucun service extérieur n&rsquo;aurait vu les visites.</p><p>Il est resté à l&rsquo;état de brouillon : le chemin du fichier des pays est un exemple à remplacer et il lui manque des morceaux, donc il ne peut pas être compilé tel quel. Sa fonction principale garde quand même une bonne leçon :</p><div class=walk data-walk><div class=walk-code tabindex=0 role=region aria-label="pkg/tracker.go, lignes 56 à 67"><p class=walk-file><a href=https://github.com/DashCTRL/caddy-tracker/blob/5546d1334d6f69f3749a89aa080e92852b9eea86/pkg/tracker.go#L56-L67>pkg/tracker.go</a></p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-go data-lang=go><span style=display:flex><span>	<span style=color:#a6e22e>startTime</span> <span style=color:#f92672>:=</span> <span style=color:#a6e22e>time</span>.<span style=color:#a6e22e>Now</span>()
+</span></span><span style=display:flex><span>	<span style=color:#a6e22e>rec</span> <span style=color:#f92672>:=</span> <span style=color:#a6e22e>httptest</span>.<span style=color:#a6e22e>NewRecorder</span>()
+</span></span><span style=display:flex><span>	<span style=color:#a6e22e>err</span> = <span style=color:#a6e22e>next</span>.<span style=color:#a6e22e>ServeHTTP</span>(<span style=color:#a6e22e>rec</span>, <span style=color:#a6e22e>r</span>)
+</span></span><span style=display:flex><span>	<span style=color:#66d9ef>if</span> <span style=color:#a6e22e>err</span> <span style=color:#f92672>!=</span> <span style=color:#66d9ef>nil</span> {
+</span></span><span style=display:flex><span>		<span style=color:#66d9ef>return</span> <span style=color:#a6e22e>err</span>
+</span></span><span style=display:flex><span>	}
+</span></span><span style=display:flex><span>	<span style=color:#a6e22e>duration</span> <span style=color:#f92672>:=</span> <span style=color:#a6e22e>time</span>.<span style=color:#a6e22e>Since</span>(<span style=color:#a6e22e>startTime</span>)
+</span></span><span style=display:flex><span>	<span style=color:#a6e22e>remoteIp</span>, <span style=color:#a6e22e>_</span>, <span style=color:#a6e22e>_</span> <span style=color:#f92672>:=</span> <span style=color:#a6e22e>net</span>.<span style=color:#a6e22e>SplitHostPort</span>(<span style=color:#a6e22e>r</span>.<span style=color:#a6e22e>RemoteAddr</span>)
+</span></span><span style=display:flex><span>	<span style=color:#a6e22e>addr</span> <span style=color:#f92672>:=</span> <span style=color:#a6e22e>net</span>.<span style=color:#a6e22e>ParseIP</span>(<span style=color:#a6e22e>remoteIp</span>)
+</span></span><span style=display:flex><span>	<span style=color:#66d9ef>if</span> <span style=color:#a6e22e>addr</span> <span style=color:#f92672>==</span> <span style=color:#66d9ef>nil</span> {
+</span></span><span style=display:flex><span>		<span style=color:#66d9ef>return</span> <span style=color:#a6e22e>next</span>.<span style=color:#a6e22e>ServeHTTP</span>(<span style=color:#a6e22e>w</span>, <span style=color:#a6e22e>r</span>)
+</span></span><span style=display:flex><span>	}</span></span></code></pre></div></div><ol class=walk-notes><li data-from=2 data-to=3><button type=button>Lignes 2 à 3</button> Le site répond à un enregistreur, un faux visiteur qui garde toute la réponse en mémoire.</li><li data-from=7 data-to=7><button type=button>Ligne 7</button> On sait ainsi combien de temps elle a pris.</li><li data-from=9 data-to=11><button type=button>Lignes 9 à 11</button> Si l&rsquo;adresse est illisible, le code redemande la page au site, pour le vrai visiteur cette fois. Elle vient d&rsquo;être produite deux fois.</li></ol></div><p>Pour une page qu&rsquo;on lit seulement, deux fois est un petit gaspillage. Pour un formulaire qui envoie une commande, ce sont deux commandes. La réponse enregistrée était déjà là, et l&rsquo;envoyer aurait suffi.</p><p>Le brouillon écrit aussi dans le journal l&rsquo;en-tête de connexion et l&rsquo;adresse complète de chaque page. Je laisserais les deux de côté, car ils peuvent contenir des mots de passe et des liens privés.</p><h2 id=run>Pour essayer la partie Proxmox</h2><p>Il faut un serveur Proxmox, un modèle nommé <code>ubuntu-cloud</code> et Terraform sur votre ordinateur. Les valeurs vont dans des variables dont le nom commence par <code>TF_VAR_</code> :</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>git clone https://github.com/DashCTRL/proxmox-infra.git
+</span></span><span style=display:flex><span>cd proxmox-infra/terraform/proxmox/clone
+</span></span><span style=display:flex><span>export TF_VAR_pm_api_url<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;https://votre-serveur:8006/api2/json&#34;</span>
+</span></span><span style=display:flex><span>export TF_VAR_pm_user<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;terraform@pam&#34;</span>
+</span></span><span style=display:flex><span>export TF_VAR_pm_tls_insecure<span style=color:#f92672>=</span>true
+</span></span><span style=display:flex><span>export TF_VAR_domain<span style=color:#f92672>=</span><span style=color:#e6db74>&#34;exemple.home&#34;</span>
+</span></span><span style=display:flex><span>read -rs TF_VAR_pm_password <span style=color:#f92672>&amp;&amp;</span> export TF_VAR_pm_password
+</span></span><span style=display:flex><span>terraform init
+</span></span><span style=display:flex><span>terraform plan
+</span></span></code></pre></div><p><code>plan</code> ne change rien. Il montre ce qui serait créé. J&rsquo;ai écrit ces commandes à partir des fichiers et je ne les ai pas relancées pour cette page. Avant <code>apply</code>, retirez le bloc <code>provisioner</code> à la fin de <code>clone.tf</code>, qui essaie de se connecter à une adresse qui n&rsquo;en est pas une.</p><h2 id=access>Ce qu&rsquo;il peut toucher</h2><div class=post-table-scroll><table><thead><tr><th>Accès</th><th>Pour</th><th>À savoir</th></tr></thead><tbody><tr><td data-label=Accès>Un compte Proxmox</td><td data-label=Pour>Créer et effacer des machines</td><td data-label="À savoir">Prenez un compte fait pour cela, jamais le principal</td></tr><tr><td data-label=Accès>Une clé SSH</td><td data-label=Pour>Se connecter aux nouvelles machines</td><td data-label="À savoir">Seule la moitié publique y est copiée</td></tr><tr><td data-label=Accès>Les secrets GitHub</td><td data-label=Pour>Le workflow</td><td data-label="À savoir">GitHub les cache dans ses journaux. Les fichiers Terraform écrivent aussi leur propre journal détaillé, que je désactiverais</td></tr><tr><td data-label=Accès>Le port 8006</td><td data-label=Pour>La page de contrôle de Proxmox</td><td data-label="À savoir">À garder à l&rsquo;intérieur de la maison</td></tr></tbody></table></div><h2 id=la-suite>La suite</h2><p>Deux idées sont restées : décrire la machine plutôt que les clics, et faire ses essais sur quelque chose qu&rsquo;on peut perdre. L&rsquo;<a href=https://antoineboucher.info/CV/blog/fr/projects/notes/infrastructure/>infrastructure de ce site</a> repose sur les deux, et l&rsquo;article <a href=https://antoineboucher.info/CV/blog/fr/posts/infrastructure-as-code-guide/>Comment fonctionne l&rsquo;infrastructure de mon site</a> contient une version qui tourne sur votre ordinateur en quelques minutes. La <a href=https://antoineboucher.info/CV/blog/fr/posts/home-networking-evolution/#map>carte de mon réseau maison</a> montre où vivent ce genre de machines.</p></div><section class=onward id=onward aria-labelledby=onward-title><h2 id=onward-title>Continuer la visite</h2><ul><li><span class=onward-pic aria-hidden=true><svg viewBox="0 0 64 64"><path d="M12 30h40v11H12zm0 15h40v11H12z"/><path d="M44 35.5h3m-3 15h3m-29-15h12m-12 15h12"/><path class="a" d="M32 26V9"/><path class="a" d="M24.5 16 32 8.5l7.5 7.5"/></svg></span><h3><a href=/CV/blog/fr/projects/notes/infrastructure/>Infrastructure du site</a></h3><p>Des fichiers Terraform, Ansible et Caddy qui créent, configurent et testent le serveur devant mes sites, avec une seule commande.</p><span class=onward-kind>Projet, avec une démo</span></li><li><img class=onward-pic src=/CV/blog/posts/home-networking-evolution/images/homelab-shelf-labelled_hu_5b948c4d1a942302.webp width=640 height=400 alt loading=lazy decoding=async><h3><a href=/CV/blog/fr/posts/home-networking-evolution/>Le homelab qui a fini par avoir besoin de son tableau de bord</a></h3><p>Un serveur rack sur une tablette de placard, des services Docker dans un seul fichier compose, puis un tableau de bord écrit en Rust et Vue.</p><span class=onward-kind>Article, 10 min</span></li><li><img class=onward-pic src=/CV/blog/posts/infrastructure-as-code-guide/images/cover_hu_1a390b3fc4937240.webp width=640 height=400 alt loading=lazy decoding=async><h3><a href=/CV/blog/fr/posts/infrastructure-as-code-guide/>Comment fonctionne l’infrastructure de mon site</a></h3><p>Le trajet d’une visite, les trois outils qui créent le serveur, ce que GitHub automatise, et une petite version à lancer chez vous.</p><span class=onward-kind>Article, 8 min</span></li></ul></section><link rel=stylesheet href=/CV/blog/onward.min.b72b80a2d9e68f82a604a6030b11eb33c413ea350eab83a653dc3ec820e24283.css integrity="sha256-tyuAotnmj4KmBKYDCxHrM8QT6jUOq4OmU9w+yCDiQoM="><section class=proj-section aria-labelledby=read-more><h2 id=read-more class=sr-only>Pour aller plus loin</h2><ul class=proj-links><li><a href=/CV/blog/fr/projects/notes/dashctrl/index.md type=text/markdown>Cette page en Markdown</a></li></ul><p class=proj-quiet>Mis à jour le <time datetime=2026-12-29>29 décembre 2026</time></p></section><script type=module>
+  const frPage = document.documentElement.lang.startsWith('fr');
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const block = button.closest('.terminal')?.querySelector('pre, code');
+      const text = block?.innerText || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = frPage ? 'Copié' : 'Copied';
+        setTimeout(() => { button.textContent = frPage ? 'Copier' : 'Copy'; }, 1600);
+      } catch {
+        button.textContent = frPage ? 'Sélectionnez' : 'Select text';
+      }
+    });
+  });
+  document.querySelectorAll('[data-terminal]').forEach((term) => {
+    const panel = term.querySelector('[data-terminal-panel]');
+    const closed = term.querySelector('[data-terminal-closed]');
+    const toggle = term.querySelector('[data-terminal-toggle]');
+    const closeBtn = term.querySelector('[data-terminal-close]');
+    const expandBtn = term.querySelector('[data-terminal-expand]');
+    const restore = term.querySelector('[data-terminal-restore]');
+    const setCollapsed = (collapsed) => {
+      term.classList.toggle('is-collapsed', collapsed);
+      if (panel) panel.hidden = collapsed;
+      if (toggle) toggle.setAttribute('aria-expanded', String(!collapsed));
+    };
+    const setClosed = (isClosed) => {
+      term.classList.toggle('is-closed', isClosed);
+      if (panel) panel.hidden = isClosed || term.classList.contains('is-collapsed');
+      if (closed) closed.hidden = !isClosed;
+      if (toggle) toggle.disabled = isClosed;
+      if (expandBtn) expandBtn.disabled = isClosed;
+    };
+    closeBtn?.addEventListener('click', () => setClosed(true));
+    restore?.addEventListener('click', () => { setClosed(false); setCollapsed(false); });
+    toggle?.addEventListener('click', () => setCollapsed(!term.classList.contains('is-collapsed')));
+    expandBtn?.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement === term) await document.exitFullscreen();
+        else await term.requestFullscreen();
+      } catch { term.classList.toggle('is-expanded'); }
+    });
+  });
+  const shell = document.querySelector('[data-repo-shell]');
+  const pageNavigation = shell?.querySelector('.repo-sidenav-disclosure');
+  if (pageNavigation) {
+    const compact = matchMedia('(max-width: 1099px)');
+    
+    
+    const adaptNavigation = () => { pageNavigation.open = !compact.matches; pageNavigation.dataset.navAdapted = 'true'; };
+    adaptNavigation();
+    compact.addEventListener('change', adaptNavigation);
+    pageNavigation.addEventListener('click', event => {
+      if (compact.matches && event.target.closest('a')) pageNavigation.open = false;
+    });
+  }
+  if (shell) {
+    const installTabs = shell.querySelectorAll('[data-install-tabs] [data-tab]');
+    if (installTabs.length) {
+      const showInstall = (name) => {
+        installTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.tab === name)));
+        shell.querySelectorAll('[data-tab-panel]').forEach((panel) => {
+          panel.hidden = panel.dataset.tabPanel !== name;
+        });
+      };
+      showInstall('native');
+      installTabs.forEach((tab) => tab.addEventListener('click', () => showInstall(tab.dataset.tab)));
+    }
+    const archTabs = shell.querySelectorAll('[data-arch-tabs] [data-arch]');
+    if (archTabs.length) {
+      const showArch = (name) => {
+        archTabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.arch === name)));
+        const titles = {
+          context: frPage ? 'Contexte système' : 'System context',
+          deployment: frPage ? 'Déploiement' : 'Deployment',
+        };
+        const title = shell.querySelector('[data-arch-title]');
+        if (title) title.textContent = titles[name] || titles.context;
+        shell.querySelectorAll('[data-arch-panel]').forEach((panel) => {
+          panel.hidden = panel.dataset.archPanel !== name;
+        });
+      };
+      showArch('context');
+      archTabs.forEach((tab) => tab.addEventListener('click', () => showArch(tab.dataset.arch)));
+    }
+    const workflow = shell.querySelector('[data-workflow]');
+    if (workflow) {
+      const raw = workflow.querySelector('[data-workflow-steps]')?.textContent || '[]';
+      let steps = [];
+      try {
+        steps = JSON.parse(raw);
+        if (typeof steps === 'string') steps = JSON.parse(steps);
+        if (!Array.isArray(steps)) steps = [];
+      } catch { steps = []; }
+      const langIndex = frPage ? 1 : 0;
+      let pos = 0;
+      const number = workflow.querySelector('[data-step-number]');
+      const title = workflow.querySelector('[data-step-title]');
+      const body = workflow.querySelector('[data-step-body]');
+      const dots = workflow.querySelector('[data-step-dots]');
+      const prev = workflow.querySelector('[data-step-prev]');
+      const next = workflow.querySelector('[data-step-next]');
+      const reset = workflow.querySelector('[data-step-reset]');
+      const paint = () => {
+        if (!steps.length) return;
+        const step = steps[pos];
+        number.textContent = (frPage ? 'ÉTAPE ' : 'STEP ') + (pos + 1) + (frPage ? ' SUR ' : ' OF ') + steps.length;
+        title.textContent = (step.title && step.title[langIndex]) || step.title?.[0] || '';
+        body.textContent = (step.body && step.body[langIndex]) || step.body?.[0] || '';
+        prev.disabled = pos === 0;
+        next.disabled = pos === steps.length - 1;
+        dots.innerHTML = steps.map((_, index) => `<span class="dot${index <= pos ? ' on' : ''}"></span>`).join('');
+      };
+      prev?.addEventListener('click', () => { if (pos > 0) { pos -= 1; paint(); } });
+      next?.addEventListener('click', () => { if (pos < steps.length - 1) { pos += 1; paint(); } });
+      reset?.addEventListener('click', () => { pos = 0; paint(); });
+      paint();
+    }
+    const navLinks = [...shell.querySelectorAll('.repo-sidenav a')];
+    const sections = navLinks
+      .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+      .filter(Boolean);
+    if (navLinks.length && sections.length && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        const current = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!current) return;
+        navLinks.forEach((link) => link.classList.toggle('active', decodeURIComponent(link.hash) === `#${current.target.id}`));
+      }, { rootMargin: '-80px 0px -55% 0px', threshold: [0, 0.15, 0.5] });
+      sections.forEach((section) => observer.observe(section));
+    }
+  }
+  for (const pre of document.querySelectorAll('.repo-note pre:not(.repo-mermaid-source), .repo-auto-docs pre:not(.repo-mermaid-source), .journal-article pre, .proj .highlight pre')) {
+    if (pre.dataset.copyReady || pre.querySelector('code.language-mermaid') || pre.closest('.terminal')) continue;
+    pre.dataset.copyReady = '1';
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'repo-copy';
+    control.textContent = frPage ? 'Copier' : 'Copy';
+    control.addEventListener('click', async () => {
+      const text = pre.querySelector('code')?.innerText || pre.innerText;
+      try {
+        await navigator.clipboard.writeText(text);
+        control.textContent = frPage ? 'Copié' : 'Copied';
+      } catch {
+        control.textContent = frPage ? 'Sélectionnez le texte' : 'Select the text';
+      }
+    });
+    
+    (pre.closest('.proj .highlight') || pre).append(control);
+  }
+  const blocks = [...document.querySelectorAll('pre > code.language-mermaid')].map(block => {
+    const original = block.parentElement;
+    const sourceDisclosure = document.createElement('details');
+    sourceDisclosure.className = 'article-diagram-loading';
+    const summary = document.createElement('summary');
+    summary.textContent = frPage ? 'Chargement du diagramme · Voir la source' : 'Loading diagram · View source';
+    original.replaceWith(sourceDisclosure);
+    sourceDisclosure.append(summary, original);
+    return {
+      source: block.textContent,
+      original: sourceDisclosure,
+      lazyHost: original.closest('[data-mermaid-lazy]'),
+      imageFallback: original.closest('[data-mermaid-fallback]')?.querySelector('[data-mermaid-image-fallback]') || null,
+      figure: null,
+      container: null,
+      zoom: null,
+      painted: false,
+    };
+  });
+  
+  function makeInteractive(block, figure, downloadName) {
+    figure.className = 'post-diagram';
+    figure.tabIndex = 0;
+    figure.setAttribute('aria-label', document.documentElement.lang.startsWith('fr') ? 'Diagramme du projet' : 'Project diagram');
+    const fr = document.documentElement.lang.startsWith('fr');
+    const container = document.createElement('div');
+    container.className = 'diagram-interactive';
+    const toolbar = document.createElement('div');
+    toolbar.className = 'diagram-tools';
+    toolbar.setAttribute('role', 'group');
+    toolbar.setAttribute('aria-label', fr ? 'Commandes du diagramme' : 'Diagram controls');
+    const status = document.createElement('output');
+    status.setAttribute('aria-live', 'polite');
+    const svgElement = figure.querySelector('svg');
+    const natural = svgElement?.viewBox?.baseVal?.width || 800;
+    function resize(width, minimum = Math.min(160, natural)) {
+      block.zoom = Math.max(minimum, Math.min(Math.max(12000, natural), width));
+      svgElement.style.width = block.zoom + 'px';
+      svgElement.style.minWidth = '0';
+      svgElement.style.maxWidth = 'none';
+      svgElement.style.maxHeight = 'none';
+      status.textContent = Math.round(block.zoom / natural * 100) + '%';
+    }
+    function fit() {
+      const style = getComputedStyle(figure);
+      const available = figure.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      if (available <= 0) return;
+      resize(Math.min(natural, available), 1);
+      figure.scrollLeft = 0;
+      figure.scrollTop = 0;
+    }
+    function button(label, action, handler) {
+      const control = document.createElement('button');
+      control.type = 'button';
+      control.textContent = label;
+      control.dataset.diagramAction = action;
+      control.addEventListener('click', handler);
+      toolbar.append(control);
+      return control;
+    }
+    button(fr ? 'Réduire' : 'Zoom out', 'out', () => resize((block.zoom || natural) / 1.25));
+    button(fr ? 'Agrandir' : 'Zoom in', 'in', () => resize((block.zoom || natural) * 1.25));
+    button(fr ? 'Ajuster' : 'Fit', 'fit', fit);
+    button(fr ? '100 %' : '100%', 'actual', () => resize(natural));
+    button(fr ? 'Plein écran' : 'Fullscreen', 'full', async () => {
+      try {
+        if (document.fullscreenElement === container) await document.exitFullscreen();
+        else await container.requestFullscreen();
+      } catch {
+        status.textContent = fr ? 'Plein écran indisponible' : 'Fullscreen unavailable';
+      }
+    });
+    button(fr ? 'Exporter SVG' : 'Export SVG', 'export', () => {
+      const copy = svgElement.cloneNode(true);
+      copy.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      copy.setAttribute('width', String(natural));
+      copy.removeAttribute('style');
+      const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(copy)], { type: 'image/svg+xml' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = downloadName;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    toolbar.append(status);
+    container.append(toolbar, figure);
+    let drag = null;
+    let suppressClick = false;
+    figure.addEventListener('pointerdown', event => {
+      suppressClick = false;
+      if (!event.isPrimary) { stopPan(); return; }
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+          !event.target.closest('svg') || event.target.closest('a, button, input, select, textarea, [role="button"], [contenteditable]')) return;
+      drag = { id: event.pointerId, x: event.clientX, y: event.clientY, left: figure.scrollLeft, top: figure.scrollTop, active: false };
+    });
+    figure.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!drag.active) {
+        if (Math.hypot(dx, dy) < 6) return;
+        
+        if (event.pointerType === 'touch' && Math.abs(dy) >= Math.abs(dx)) { stopPan(); return; }
+        if (figure.scrollWidth <= figure.clientWidth &&
+            (event.pointerType === 'touch' || figure.scrollHeight <= figure.clientHeight)) { stopPan(); return; }
+        drag.active = true;
+        figure.setPointerCapture(event.pointerId);
+        figure.classList.add('is-panning');
+        figure.focus({ preventScroll: true });
+      }
+      event.preventDefault();
+      figure.scrollLeft = drag.left - dx;
+      if (event.pointerType !== 'touch') figure.scrollTop = drag.top - dy;
+    });
+    function stopPan(event) {
+      if (!drag || (event && event.pointerId !== drag.id)) return;
+      const previous = drag;
+      drag = null;
+      suppressClick = previous.active && (!event || event.type === 'pointerup');
+      figure.classList.remove('is-panning');
+      if (figure.hasPointerCapture(previous.id)) figure.releasePointerCapture(previous.id);
+    }
+    figure.addEventListener('pointerup', stopPan);
+    figure.addEventListener('pointercancel', stopPan);
+    figure.addEventListener('lostpointercapture', event => {
+      
+      
+      if (event.target === figure) stopPan(event);
+    });
+    figure.addEventListener('pointerleave', event => { if (!drag?.active) stopPan(event); });
+    figure.addEventListener('click', event => {
+      if (!suppressClick || event.detail === 0) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+    figure.addEventListener('keydown', event => {
+      if (event.target !== figure || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (event.key === '+' || event.key === '=') resize((block.zoom || natural) * 1.25);
+      else if (event.key === '-' || event.key === '_') resize((block.zoom || natural) / 1.25);
+      else if (event.key === '0') resize(natural);
+      else if (event.key === 'f' || event.key === 'F') fit();
+      else if (event.key.startsWith('Arrow')) {
+        const delta = 80;
+        if (event.key === 'ArrowLeft') figure.scrollLeft -= delta;
+        if (event.key === 'ArrowRight') figure.scrollLeft += delta;
+        if (event.key === 'ArrowUp') figure.scrollTop -= delta;
+        if (event.key === 'ArrowDown') figure.scrollTop += delta;
+      }
+      else return;
+      event.preventDefault();
+    });
+    const focusedAction = block.container?.contains(document.activeElement) ? document.activeElement.dataset.diagramAction : null;
+    (block.container || block.original).replaceWith(container);
+    block.container = container;
+    block.figure = figure;
+    block.painted = true;
+    if (block.imageFallback) block.imageFallback.hidden = true;
+    
+    requestAnimationFrame(() => fit());
+    if (focusedAction) toolbar.querySelector(`[data-diagram-action="${focusedAction}"]`)?.focus({ preventScroll: true });
+  }
+  
+  
+  const nearViewport = new WeakSet();
+  const proximity = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    let due = false;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      nearViewport.add(entry.target);
+      proximity.unobserve(entry.target);
+      due = true;
+    }
+    if (due) void paintDiagrams();
+  }, { rootMargin: '150% 0px' }) : null;
+  function blockReady(block) {
+    if (block.lazyHost && block.lazyHost.open !== true) return false;
+    if (!proximity) return true;
+    
+    if (block.container) return true;
+    if (nearViewport.has(block.original)) return true;
+    proximity.observe(block.original);
+    return false;
+  }
+  
+  
+  const umlBlocks = [...document.querySelectorAll('[data-uml-svg]')].map(host => ({
+    original: host, src: host.dataset.umlSvg, name: host.dataset.umlName || 'uml.svg',
+    lazyHost: host.closest('details'), container: null, zoom: null, painted: false, loading: false,
+  }));
+  let umlCount = 0;
+  async function paintUml() {
+    for (const block of umlBlocks) {
+      if (block.painted || block.loading || (block.lazyHost && !block.lazyHost.open)) continue;
+      block.loading = true;
+      try {
+        const response = await fetch(block.src);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const parsed = new DOMParser().parseFromString(await response.text(), 'image/svg+xml');
+        const svg = parsed.documentElement;
+        if (svg.nodeName !== 'svg') throw new Error('Not an SVG document');
+        svg.querySelectorAll('script, foreignObject').forEach(node => node.remove());
+        const prefix = `uml${++umlCount}-`;
+        for (const element of [svg, ...svg.querySelectorAll('*')]) {
+          for (const attribute of [...element.attributes]) {
+            if (/^on/i.test(attribute.name)) element.removeAttribute(attribute.name);
+            else if (attribute.name === 'id') element.id = prefix + attribute.value;
+            else if (/href$/i.test(attribute.name) && attribute.value.startsWith('#')) element.setAttribute(attribute.name, '#' + prefix + attribute.value.slice(1));
+            else if (attribute.value.includes('url(#')) element.setAttribute(attribute.name, attribute.value.replaceAll('url(#', `url(#${prefix}`));
+          }
+        }
+        
+        const natural = svg.viewBox?.baseVal?.width || parseFloat(svg.getAttribute('width')) || 800;
+        for (const name of ['style', 'width', 'height']) svg.removeAttribute(name);
+        svg.style.width = '100%';
+        
+        svg.style.setProperty('max-width', natural + 'px', 'important');
+        svg.style.height = 'auto';
+        const figure = document.createElement('figure');
+        figure.append(document.importNode(svg, true));
+        makeInteractive(block, figure, block.name);
+        figure.classList.add('uml-diagram');
+      } catch (error) {
+        console.warn('UML image remains available:', error);
+      } finally {
+        block.loading = false;
+      }
+    }
+  }
+  umlBlocks.forEach(block => block.lazyHost?.addEventListener('toggle', () => { if (block.lazyHost.open) void paintUml(); }));
+  void paintUml();
+  let paintDiagrams = async () => {};
+  try {
+    let mermaidMod = null;
+    let rendering = false;
+    let pending = false;
+    let revision = 0;
+    async function ensureMermaid() {
+      if (mermaidMod) return mermaidMod;
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11.12.0/dist/mermaid.esm.min.mjs');
+      mermaidMod = mermaid;
+      return mermaid;
+    }
+    paintDiagrams = async function paintDiagramsNow() {
+      const due = blocks.filter(blockReady);
+      if (!due.length) return;
+      pending = true;
+      if (rendering) return;
+      rendering = true;
+      try {
+        const mermaid = await ensureMermaid();
+        while (pending) {
+          pending = false;
+          const dark = document.documentElement.classList.contains('dark');
+          mermaid.initialize({
+            startOnLoad: false,
+            securityLevel: 'strict',
+            theme: 'base',
+            htmlLabels: false,
+            themeVariables: {
+              darkMode: dark,
+              fontFamily: 'system-ui, Segoe UI, sans-serif',
+              fontSize: '14px',
+              primaryColor: dark ? '#172637' : '#e9f3f4',
+              primaryTextColor: dark ? '#edf4fb' : '#192a3c',
+              primaryBorderColor: dark ? '#6fdbd0' : '#006a62',
+              lineColor: dark ? '#b5c4d2' : '#4e6070',
+              secondaryColor: dark ? '#111c2a' : '#f0f5fa',
+              tertiaryColor: dark ? '#1b3040' : '#eef5f8',
+              background: dark ? '#111c2a' : '#ffffff',
+              clusterBkg: dark ? '#0f1a26' : '#f4f8fb',
+              clusterBorder: dark ? '#3a4d63' : '#b0c2d3',
+              edgeLabelBackground: dark ? '#111c2a' : '#ffffff',
+              textColor: dark ? '#edf4fb' : '#192a3c',
+            },
+          });
+          revision += 1;
+          for (const [index, block] of blocks.entries()) {
+            if (!blockReady(block)) continue;
+            try {
+              const { svg } = await mermaid.render(`post-diagram-${revision}-${index}`, block.source);
+              const figure = document.createElement('figure');
+              figure.innerHTML = svg;
+              makeInteractive(block, figure, `diagram-${index + 1}.svg`);
+            } catch (error) { console.warn('Diagram source remains available:', error); }
+          }
+        }
+      } catch (error) {
+        document.querySelectorAll('.article-diagram-loading > summary').forEach(summary => {
+          summary.parentElement.classList.add('is-unavailable');
+          summary.textContent = frPage ? 'Diagramme indisponible · Voir la source' : 'Diagram unavailable · View source';
+        });
+        console.warn('Diagram renderer unavailable:', error);
+      } finally { rendering = false; }
+    };
+    document.querySelectorAll('[data-mermaid-lazy]').forEach((host) => {
+      host.addEventListener('toggle', () => { if (host.open) void paintDiagrams(); });
+    });
+    await paintDiagrams();
+    let dark = document.documentElement.classList.contains('dark');
+    new MutationObserver(() => {
+      const next = document.documentElement.classList.contains('dark');
+      if (next !== dark) {
+        dark = next;
+        for (const block of blocks) block.painted = false;
+        void paintDiagrams();
+      }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  } catch (error) { console.warn('Diagram renderer unavailable; showing source.', error); }
+</script><link rel=stylesheet href=/CV/blog/labs/kit.min.d92fab5e7b349ba8dd72683afc49bc27414bc5750a195abe563d10166cc804c0.css integrity="sha256-2S+rXns0m6jdcmg6/Em8J0FLxXUKGVq+Vj0QFmzIBMA="><script defer src=/CV/blog/labs/kit.min.f39d599637840e68dd507a1b436b3239698f63b71696a30b530db7ae0d602eaf.js integrity="sha256-851ZljeEDmjdUHobQ2syOWmPY7cWlqMLUw23rg1gLq8="></script><link rel=stylesheet href=/CV/blog/labs/deployfix.min.a38f4993c365100f10624e4305cc545da647780394fd03a1393f39141eb6e337.css integrity="sha256-o49Jk8NlEA8QYk5DBcxUXaZHeAOU/QOhOT85FB624zc="><script defer src=/CV/blog/labs/deployfix.min.ac2425d621cb0488de8ce0f2e4bc28293df604b4c9924ed70e51cd1c2d3e2f5e.js integrity="sha256-rCQl1iHLBIjejODy5LwoKT32BLTJkk7XDlHNHC0+L14="></script><script defer src=/CV/blog/project.min.fce9b21083fa1e25365b5a0d872372b28f82eace325dbe4de1f59e7f345564a5.js integrity="sha256-/OmyEIP6HiU2W1oNhyNyso+C6s4yXb5N4fWefzRVZKU="></script></article></main><footer class=site-footer aria-label="Pied de page"><div class=site-footer-grid><div class=site-footer-brand><a class=site-footer-name href=https://antoineboucher.info/CV/blog/fr/>Antoine Boucher</a><p>Ingénieur logiciel : simulation et infographie, full stack et DevOps. Projets, recherche et notes d’ingénierie.</p><p class=site-footer-copy>&copy; 2026 Antoine Boucher · Montréal</p></div><nav class=site-footer-col aria-label=Sections><p class=site-footer-label>Explorer</p><a href=/CV/blog/fr/posts/>Articles</a>
+<a href=/CV/blog/fr/projects/>Projets</a>
+<a href=/CV/blog/fr/tags/conference/>Conférences</a>
+<a href=/CV/blog/fr/recipes/>Recettes</a>
+<a href=/CV/blog/fr/search/>Recherche</a>
+<a href=https://antoineboucher.info/CV/index-fr.html>CV</a></nav><nav class=site-footer-col aria-label=Profils><p class=site-footer-label>Profils</p><a href=https://github.com/antoinebou12 rel="me noopener" target=_blank>GitHub</a><a href=https://linkedin.com/in/antoineboucher12 rel="me noopener" target=_blank>LinkedIn</a>
+<a href=https://antoineboucher.info/CV/blog/index.xml rel=alternate type=application/rss+xml>RSS</a>
+<a href=https://cal.com/antoine-boucher-dev/30min rel=noopener target=_blank>Prendre rendez-vous</a></nav><nav class=site-footer-col aria-label="Pour les agents"><p class=site-footer-label>Lecture brute</p><a href=https://antoineboucher.info/CV/blog/fr/projects/notes/dashctrl/index.md type=text/markdown>Cette page en Markdown</a>
+<a href=/CV/blog/llms.txt>llms.txt</a>
+<a href=/CV/blog/sitemap.xml>Sitemap</a></nav></div></footer></body></html>

@@ -1,7 +1,7 @@
 ---
 title: "ComfyUI-UML : dessiner des diagrammes dans ComfyUI"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-25
+lastmod: 2026-12-29
 description: "Des nœuds ComfyUI qui changent du Mermaid, du PlantUML et d'autres textes en images dans un flux, avec un modèle de langage optionnel pour les écrire."
 translationKey: repository-note-comfyui-uml
 repository_note: "ComfyUI-UML"
@@ -33,7 +33,7 @@ Ces cinq nœuds en ajoutent une. Vous tapez `graph LR; A --> B`, ou vous le dema
 
 UML Render connaît 28 types de diagrammes Kroki, et pour chacun les formats possibles : PNG, SVG, JPEG, PDF, texte ou base64. Un champ `diagram_options` transmet au moteur des réglages comme le thème ou l'échelle.
 
-Il faut savoir une chose : ComfyUI affiche des images faites de pixels. Une sortie PDF ou texte donne bien le fichier, mais la prise d'image reçoit une copie PNG quand le type en offre une. Un SVG n'est converti en image que si le paquet `cairosvg` est installé ; sinon la prise reçoit un minuscule carré noir.
+ComfyUI montre des images faites de pixels, donc le format choisi change ce que reçoit le nœud suivant. [Prenez le PNG](#formats), sauf si seul le fichier vous intéresse.
 
 ## Un diagramme à partir d'une phrase
 
@@ -56,6 +56,44 @@ UML Render --> Vous: Image, fichier enregistré et lien
 Les nœuds sont dans `nodes/`, et `kroki_client.py` fait le dessin. Une seconde partie roule dans le navigateur : une page de visionneuse avec zoom, bouton d'enregistrement et copie du lien. ComfyUI reçoit aussi trois petites routes : enregistrer un diagramme, lister les modèles Ollama, et aller chercher une image sur kroki.io seulement, pour que le navigateur ne soit pas bloqué par les règles entre origines.
 
 {{< diagram "backend" "Le moteur local est une préférence : ce qu'il ne sait pas dessiner part quand même chez Kroki." >}}
+
+## Quel format choisir {#formats}
+
+J'ai exécuté le nœud UML Render avec chaque format, hors de ComfyUI mais avec la vraie bibliothèque PyTorch qu'il utilise. Le fichier sur le disque est bon chaque fois. L'image passée au nœud suivant ne l'est pas toujours :
+
+{{< diagram "formats" "Ce qui sort de la prise image, pour chaque format." >}}
+
+Le cas du SVG réserve une surprise. Sans le paquet `cairosvg`, qui convertit le SVG en pixels, on obtient un point noir. Installer le paquet devrait régler cela, et c'est alors que le nœud s'arrête. La faute tient en un mot :
+
+{{< walk lang="python" file="nodes/uml_diagram.py" url="https://github.com/antoinebou12/ComfyUI-UML/blob/1f1411580e0db67efd7a4ad669e42ba8677f546a/nodes/uml_diagram.py#L237-L238" >}}
+if output_format == "svg" and data.lstrip().startswith((b"<?xml", b"<svg")):
+    return _svg_bytes_to_tensor(data) or _placeholder_tensor()
+===
+1 | La réponse de Kroki est bien un SVG.
+2 | « L'image, ou sinon l'image de remplacement. » Pour évaluer `or`, Python demande si l'image est vraie ou fausse. Une image, ce sont des milliers de nombres, et PyTorch refuse de répondre : « Boolean value of Tensor with more than one value is ambiguous ».
+{{< /walk >}}
+
+Sans `cairosvg`, la fonction ne renvoie rien, `or` fonctionne et personne ne voit le problème. Il apparaît seulement quand la conversion réussit. Poser la question exacte suffit à réparer :
+
+```python
+picture = _svg_bytes_to_tensor(data)
+return picture if picture is not None else _placeholder_tensor()
+```
+
+Le dépôt contient encore la première version au moment d'écrire ces lignes. Le PNG n'est pas touché.
+
+## Quels exemples fonctionnent tels quels {#examples}
+
+UML Render contient un exemple pour chaque type de diagramme. J'ai envoyé chacun à kroki.io dans chaque format offert par le nœud, 71 combinaisons en tout, en décembre 2026. 60 sont revenues sous forme de diagramme. Les 11 autres viennent de quatre types :
+
+| Type | Ce qui échoue | Pourquoi |
+| --- | --- | --- |
+| Structurizr | Les 5 formats | Kroki n'arrive pas à lire l'exemple |
+| TikZ | Les 4 formats | Il manque à l'exemple le `\begin{document}` qu'exige LaTeX |
+| D2 | PNG | Kroki dessine le D2 en SVG seulement, mais le nœud propose le PNG |
+| DBML | SVG | L'exemple renvoie à une colonne qui n'existe pas |
+
+Les 24 autres types ont fonctionné dans tous les formats. Pour ces quatre-là, partez de votre propre texte plutôt que de l'exemple, et choisissez le SVG pour D2.
 
 ## Nettoyer ce que répond un modèle
 
@@ -120,7 +158,7 @@ comfy node install comfyui-uml
 
 Ou copiez le dépôt dans `ComfyUI/custom_nodes/` et lancez `pip install -r requirements.txt`. Ces commandes viennent du README ; je ne les ai pas lancées pour cette page. Redémarrez ComfyUI, ajoutez **UML Render** de la catégorie UML et exécutez. Cinq flux d'exemple sont dans `workflows/`.
 
-Pour dessiner du Mermaid sans internet, installez Node.js, lancez `npm ci` dans `web/js` et choisissez le moteur `local`. Graphviz fonctionne en local si le paquet Python `graphviz` est installé.
+Pour dessiner du Mermaid sans internet, installez Node.js, lancez `npm ci` dans `web/js` et choisissez le moteur `local`. Graphviz fonctionne en local si le paquet Python `graphviz` est installé. Si l'outil local manque, le nœud ne dit rien et envoie votre texte à Kroki. Pour un diagramme privé, réglez aussi `kroki_url` sur votre propre serveur.
 
 ## Les accès nécessaires et les précautions
 

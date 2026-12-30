@@ -1,0 +1,20 @@
+start
+:The assistant asks
+to start a print;
+if (Can this app show you a question?) then (yes)
+  :You read
+  "Print penguin.goo on Saturn?";
+  if (Your answer) then (yes)
+    :ChitUI sends the order;
+    stop
+  else (no, or closed)
+    :Nothing is done
+    and the assistant is told
+    not to try again;
+    stop
+  endif
+else (no)
+  :Refused. Start it yourself
+  on the page;
+  stop
+endif

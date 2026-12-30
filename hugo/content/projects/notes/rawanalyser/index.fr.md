@@ -1,7 +1,7 @@
 ---
 title: "RawAnalyser : vérifier la santé d'images brutes de capteur"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-25
+lastmod: 2026-12-29
 description: "Des scripts Python 2 qui vérifient sur des captures brutes les noirs et blancs écrêtés, la réponse des gris et l'assombrissement des coins."
 translationKey: repository-note-rawanalyser
 repository_note: "RawAnalyser"
@@ -24,6 +24,17 @@ Chaque pixel est sous un minuscule filtre rouge, vert ou bleu, disposés en carr
 ![Trois vues du même endroit : un damier de pixels gris, les mêmes pixels teintés de rouge, de vert et de bleu, puis les couleurs de la mire](images/bayer-to-colour.webp "48 pixels sur 36 d'une mire de couleurs du dépôt, là où quatre carrés se rejoignent. À gauche, ce que le capteur enregistre. Au centre, le filtre posé sur chaque pixel. À droite, une couleur tirée de chaque groupe de quatre.")
 
 À gauche, le carré rose du haut ressemble à une nappe à carreaux : ses pixels rouges sont clairs et ses bleus, foncés. Ce motif, c'est la couleur.
+
+Suivez un pixel pendant tout le trajet. Choisissez-le sur l'image, puis passez d'une étape à l'autre.
+
+{{< try "bayer" >}}
+
+Deux choses surprennent presque tout le monde :
+
+- **Une caméra devine la plus grande partie de la couleur.** Un capteur de 1928 sur 1088 garde 2,1 millions de nombres, et l'image finie en demande 6,3 millions : un rouge, un vert et un bleu par pixel. Les deux autres tiers viennent des voisins. Des rayures fines peuvent tromper ce calcul, et c'est pourquoi une chemise rayée montre parfois de fausses couleurs en photo.
+- **Le blanc est une décision.** Le carré blanc de cette mire renvoie 392 en rouge, 555 en vert et 230 en bleu, parce que la lampe était chaude et que le filtre vert laisse passer plus de lumière. Il faut dire à la caméra que ce mélange veut dire blanc.
+
+RawAnalyser fait les deux premières étapes, les nombres et le tri. Il n'a pas besoin d'une belle image, parce que ses questions portent sur les nombres. Voici le tri dans son code :
 
 {{< walk lang="python" file="RawAnalyser.py" url="https://github.com/antoinebou12/RawAnalyser/blob/ff745802fe293ebba44bf54389509dbb95d0fe5f/RawAnalyser.py#L127-L145" >}}
 for i in range(0, 1928, 2):

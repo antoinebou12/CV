@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/projects/notes/batchbacktesting/index.md
 - Publié: 2026-10-24
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-29
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 - Dépôt: https://github.com/AlgoETS/BatchBacktesting
@@ -132,6 +132,54 @@ Lire le code apprend plus que les fichiers de résultats.
 - `RSI` construit trois RSI sur 14, 30 et 70 jours. Il compare ces courbes, et non le RSI aux niveaux 30 et 70.
 - `StandardDeviation` et `EBSW` comparent le prix à un nombre d’une tout autre échelle : un croisement a peu de chances de se produire.
 - `BollingerBands` n’utilise que la bande basse.
+
+## Vingt-trois règles, 502 titres, de vrais résultats {#all-rules}
+
+Le dépôt garde les résultats de chaque passage : rien ici n'est inventé. Choisissez une règle et voyez où 502 entreprises américaines ont fini après cinq ans. Prenez ensuite un titre et suivez-le d'une règle à l'autre.
+
+Les règles forment deux familles, et l'écart entre elles est brutal.
+
+| Famille | Règles | Transactions sur le titre du milieu | Son résultat |
+| --- | ---: | ---: | --- |
+| Attend un signal | 12 | de 0 à 331 | entre −62 % et +7 % |
+| Décide chaque jour | 11 | de 1 219 à 1 256 | entre −97 % et −90 % |
+| Achète une fois et attend | | 1 | +40 % |
+
+### Tuées par des frais de 0,2 % {#fees}
+
+Onze idées différentes, sur le volume, l'élan ou la forme des chandelles, perdent toutes les neuf dixièmes de l'argent. Elles ne peuvent pas toutes avoir également tort. Ce qu'elles partagent, ce sont les quatre dernières lignes. Voici l’ADX ; les dix autres comparent aujourd’hui à hier, et non à 25 :
+
+[src/strategies.py](https://github.com/AlgoETS/BatchBacktesting/blob/6aae4af0733c248ae4c4dec1b25affa942f8037d/src/strategies.py#L190-L200)
+
+```python
+class ADX(Strategy):
+    def init(self):
+        close = self.data.Close
+        self.adx = self.I(taPanda.adx, self.data.High.s, self.data.Low.s, close.s)
+
+    def next(self):
+        price = self.data.Close
+        if self.adx[-1] > 25:
+            self.buy()
+        elif self.adx[-1] < 25:
+            self.sell()
+```
+
+- Lignes 1-4 : L'ADX est un vrai indicateur : il dit la force d'une tendance, de 0 à 100.
+- Lignes 8-9 : Au-dessus de 25, acheter. La règle le vérifie chaque jour, même quand elle possède déjà le titre.
+- Lignes 10-11 : Au-dessous de 25, vendre à découvert. Il n'y a pas de « ne rien faire », sauf à 25 exactement.
+
+Le passage permet une seule position à la fois : chaque nouvel ordre ferme celui de la veille. La règle vend ses actions et les rachète, tous les jours, et paie 0,2 % chaque fois. Payé une fois, ce n'est rien. Payé 1 230 fois, il reste 0,998 multiplié par lui-même 1 230 fois : 8,5 % de l'argent. Les frais à eux seuls prennent 91,5 %, et les résultats montrent −93 %.
+
+Ces onze fichiers ne disent donc presque rien de l'ADX ou de l'élan. Ils mesurent les frais. Vérifier d'abord si une position est ouverte serait un changement d'une ligne, et une autre expérience.
+
+### Deux règles qui ne jouent jamais {#idle}
+
+`EBSW` est tout en haut du classement avec une médiane de 0 %. Elle n'a ouvert aucune position sur 501 titres sur 502. `StandardDeviation` a fait de même sur 488. Les deux comparent un prix en dollars à un nombre sur une autre échelle, et les deux lignes ne se croisent pas. Triez par résultat médian, et les gagnantes sont des règles restées à la maison.
+
+### Même en choisissant la gagnante après coup {#hindsight}
+
+Supposons que vous puissiez voir l'avenir et choisir, pour chaque titre, la meilleure des 23 règles. Le titre du milieu gagnerait 51 %, contre 40 % sans rien faire. Et sur 218 titres sur 502, aucune des 23 règles ne bat la patience. Avec une clairvoyance parfaite, le prix est de 11 points.
 
 ## Comparer les résultats
 

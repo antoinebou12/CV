@@ -83,7 +83,6 @@ KINDS = {
         "ChitUI",
         "kroki-playground",
         "DasherControl",
-        "Maestro",
         "SpringBootFilesUploader",
         "novatorem",
         "AuthLaravel",
@@ -98,7 +97,6 @@ KINDS = {
         "FlashGames",
         "GreenScreenVideotoAlphaPNGs",
         "retroarch-web-games",
-        "LLM2SVG",
     ],
 }
 LABELS = {

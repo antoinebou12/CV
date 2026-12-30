@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/truemapdata-height-maps/index.md
 - Publié: 2026-10-24
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-29
 - Tags: Python, Métrologie, Infographie, Open Source
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -41,6 +41,10 @@ L'habitude la plus utile que j'ai prise dans ce projet est de regarder d'abord l
 Un des fichiers d'exemple le montre mieux que moi. `Euro coin.tmd` contient 416 016 points. Si on demande leur moyenne à NumPy, il répond environ moins 2,9 milliards de millimètres. La pièce va bien. À 120 436 endroits, soit 29 % de la grille, le fichier inscrit -10 000 000 000, bien plus bas que tout ce que l'instrument peut atteindre, ce qui se lit comme sa façon de dire *je n'ai rien vu ici*.
 
 Une fois ces points mis de côté, les hauteurs vont de -0,10 à 0,16 mm, comme on s'y attend pour une pièce de monnaie. Le lecteur donne les nombres tels quels : c'est à vous de faire cette vérification.
+
+![Six reliefs gris : une pièce de 50 centimes d'euro sur fond bleu, un grand 5 rayé, un dix cents américain avec son flambeau, une pyramide carrée enfoncée dans le métal, un cratère rond au bord éclaboussé et une surface plate coupée par une ligne droite](https://antoineboucher.info/CV/blog/posts/truemapdata-height-maps/images/real-scans.webp "Six fichiers d'exemple du dépôt, dessinés à partir de leurs seules hauteurs. Le bleu autour de la première pièce marque les points sans mesure.")
+
+Ces images donnent aussi de quoi vérifier. Le creux carré a été enfoncé dans le métal par un diamant dont une norme fixe la forme : il doit être 7 fois plus large que profond. Le fichier donne 6,6, ce qui est bon signe pour la mesure et pour le lecteur. La [page du projet](https://antoineboucher.info/CV/blog/fr/projects/notes/truemapdata/#real-scans) parcourt les six.
 
 ![Courbe de hauteur sur 10 millimètres : un creux léger vers 3 mm et un sommet vers 6 mm](https://antoineboucher.info/CV/blog/posts/truemapdata-height-maps/images/height-profile.webp "Une ligne de la surface d'exemple. L'axe horizontal est en millimètres parce que le fichier connaît sa propre échelle.")
 

@@ -6,7 +6,7 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/batchbacktesting-engine/index.md
 - Published: 2024-05-30
-- Updated: 2026-12-24
+- Updated: 2026-12-29
 - Tags: Python, Trading, Backtesting, Crypto, Stocks
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -84,6 +84,18 @@ Side by side, the three runs read like this:
 | EMA on S&P 500 stocks | 502 | −17% | 99 |
 | MACD on S&P 500 stocks | 503 | −20% | 93 |
 | EMA on crypto pairs | 21 | +47% | 15 |
+
+## Then I looked at the other rules {#other-rules}
+
+The MACD cross is one rule out of twenty-three, and the repository keeps the results of all of them. I expected a ranking. I found two groups with nothing in between.
+
+Twelve rules wait for a signal. On the middle stock they end between −62% and +7%, while buying and holding gives +40%. The other eleven lose more than 90% of the money, whatever their idea was.
+
+Eleven ideas cannot all fail in the same way, so I opened the code. Ten of them say "higher than yesterday, buy; lower, sell", and the eleventh compares with a fixed level. None checks whether it already owns the stock. It changes its mind, or simply repeats itself, every day for five years. That makes about 1,230 trades, each with a fee of 0.2%. The fee alone takes 91.5% of the money.
+
+The batch had not measured eleven strategies. It had measured the same fee eleven times.
+
+The top of the ranking has a trap too. One rule finishes with a median of exactly 0%, better than twenty others. It never bought anything on 501 stocks out of 502. The [project page](https://antoineboucher.info/CV/blog/projects/notes/batchbacktesting/#all-rules) goes through the code.
 
 ## How I read a batch now
 

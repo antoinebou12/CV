@@ -1,0 +1,14 @@
+{{- $fr := eq .Lang "fr" -}}
+<div class="demo mini" data-lab="deployfix" hidden>
+  <p class="demo-ask">{{ if $fr }}Réparez ce déploiement. Une réparation à la fois, qu’est-ce qui bloque ensuite ?{{ else }}Repair this deployment. One fix at a time, what blocks next?{{ end }}</p>
+  <div class="demo-controls df-fixes">
+    <label class="demo-check"><input type="checkbox" data-in="folder"> {{ if $fr }}Rester dans le bon dossier{{ else }}Stay in the right folder{{ end }}</label>
+    <label class="demo-check"><input type="checkbox" data-in="key"> {{ if $fr }}Fournir la clé SSH{{ else }}Provide the SSH key{{ end }}</label>
+    <label class="demo-check"><input type="checkbox" data-in="names"> {{ if $fr }}Donner aux variables le nom attendu{{ else }}Give the variables the expected names{{ end }}</label>
+    <label class="demo-check"><input type="checkbox" data-in="reach"> {{ if $fr }}Lancer le travail à partir de la maison{{ else }}Run the job from inside the house{{ end }}</label>
+    <label class="demo-check"><input type="checkbox" data-in="address"> {{ if $fr }}Se connecter à la vraie adresse de la machine{{ else }}Connect to the machine’s real address{{ end }}</label>
+  </div>
+  <ol class="df-steps" data-steps></ol>
+  <p class="demo-say" data-out role="status"></p>
+  <p class="demo-note">{{ if $fr }}Rien n’est déployé. Les résultats suivent le fonctionnement de GitHub Actions et de Terraform appliqué aux fichiers du dépôt ; je n’ai pas relancé ce déploiement.{{ else }}Nothing is deployed. The results follow how GitHub Actions and Terraform work, applied to the files in the repository; I did not run this deployment again.{{ end }}</p>
+</div>

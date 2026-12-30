@@ -138,8 +138,6 @@ repositories:
   "jsonresume-theme-kendall": [application]
   "kroki-playground": [application, data-analytics]
   "linkshare": [application]
-  "LLM2SVG": [data-analytics, graphics-3d]
-  "Maestro": [platform-devops]
   "marketwatch": [data-analytics, application]
   "MediaBoxDockerCompose": [platform-devops]
   "nova-backtest": [data-analytics]

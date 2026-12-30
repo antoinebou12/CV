@@ -35,26 +35,26 @@
     },
     {
       "speaker": "A",
-      "text": "Let me split the credit. ChitUI is Jan Grewe's project, and this repository is a fork. The main branch is the original code, unchanged. On a separate branch, Antoine rebuilt it around user accounts, with pause, resume, stop and a queue of files. He has proposed it to the original project."
+      "text": "Let me split the credit. ChitUI is Jan Grewe's project, and this repository is a fork. The main branch is the original code, unchanged. On a separate branch, Antoine added accounts, a queue, and Studio, which finds a 3D model, prepares it and turns it into the layers a printer can read. He has proposed it to the original project."
     },
     {
       "speaker": "B",
-      "text": "A queue sounds handy. Print all night?"
+      "text": "So I could go from an idea to a print without leaving the page?"
     },
     {
       "speaker": "A",
-      "text": "Careful there. With resin, a person has to remove the part and check the tank between two jobs. Antoine says he wouldn't queue anything without standing next to the machine."
+      "text": "Yes, with one stop. Sending the file and starting the print are separate. If an AI assistant wants to start one, the question goes to you: is the plate empty, and is there enough resin? No answer, no print."
     },
     {
       "speaker": "B",
-      "text": "Fair. How finished is his branch?"
+      "text": "Good. Now, twelve little pawns must take all week."
     },
     {
       "speaker": "A",
-      "text": "It was one weekend of fast work, and he hasn't tested it with a printer for the page, so expect rough edges. And keep it on your home network, off the open internet."
+      "text": "Exactly as long as one pawn. The screen lights the whole plate at once, so only the height costs time. That's ChitUI's estimate. Antoine ran the project's tests with a pretend printer, not a real one, for this page. And keep it on your home network, off the open internet."
     }
   ],
-  "audio_hash": "1bc1da7e8a94bf57",
-  "duration_seconds": 90,
-  "source_hash": "d2b062e139700d49"
+  "audio_hash": "62998b650339b551",
+  "duration_seconds": 106,
+  "source_hash": "7fb105f3c88893f9"
 }

@@ -1,7 +1,7 @@
 ---
 title: "LegosTracker : suivre le prix des ensembles LEGO dans le temps"
 date: 2026-11-05T12:00:00-05:00
-lastmod: 2026-12-25
+lastmod: 2026-12-29
 description: "Un collecteur, un export de catalogue et des carnets qui suivent le prix des ensembles LEGO au fil des ans, pour collectionneurs et curieux."
 translationKey: repository-note-legostracker
 repository_note: "LegosTracker"
@@ -17,7 +17,41 @@ LegosTracker est un projet de données d'[AlgoÉTS](https://github.com/AlgoETS),
 
 {{< usecases >}}
 
-![Tables de la base LEGO : ensembles, inventaires, pièces, couleurs, figurines et thèmes, reliées entre elles](images/schema.webp "Comment les tables de Rebrickable s'emboîtent.")
+## Le catalogue, table par table {#catalog}
+
+Le catalogue est une vraie base de données : 12 tables et plus d'un million de lignes. Neuf d'entre elles répondent à presque toutes les questions.
+
+{{< diagram "catalog" "Les neuf tables principales, avec leur nombre de lignes. Un trait qui finit en fourche veut dire plusieurs lignes de ce côté." >}}
+
+Un ensemble ne donne pas directement ses briques. Il a un **inventaire**, et l'inventaire a une ligne par sorte de pièce et par couleur. Ce détour existe parce que LEGO change parfois le contenu de la boîte : 1 057 ensembles ont plus d'un inventaire.
+
+### Une question, suivie de table en table
+
+De quelles couleurs est fait le Galaxy Explorer, le vaisseau bleu de 1979 ? On part de `sets`, on passe par `inventories` pour arriver à `inventory_parts`, puis on cherche les noms dans `colors` :
+
+```sql
+SELECT c.name, SUM(p.quantity) AS pieces
+FROM sets s
+JOIN inventories i     ON i.set_num = s.set_num AND i.version = '1'
+JOIN inventory_parts p ON p.inventory_id = i.id AND p.is_spare = 'f'
+JOIN colors c          ON c.id = p.color_id
+WHERE s.set_num = '497-1'
+GROUP BY c.name
+ORDER BY pieces DESC;
+```
+
+J'ai posé la même question pour la version de 2022, l'ensemble 10497 :
+
+| | 1979, ensemble 497 | 2022, ensemble 10497 |
+| --- | ---: | ---: |
+| Couleur la plus présente | Gris clair, 136 | Gris bleuté clair, 515 |
+| Deuxième | Bleu, 134 | Bleu, 285 |
+| Troisième | Rouge transparent, 17 | Blanc, 124 |
+| Pièces libres | 322 | 1 234 |
+| Astronautes | 4, de 5 pièces chacun | 4, de 5 pièces chacun |
+| Total | **342** | **1 254** |
+
+Les totaux sont bien ceux que le catalogue donne pour les deux ensembles, 342 et 1 254. Ils ne tombent juste que si l'on ajoute les figurines, rangées dans une autre table. Oubliez-les, et tout ensemble avec des personnages paraît incomplet.
 
 ## Suivre un prix : un petit exemple
 
@@ -55,11 +89,25 @@ Collecteur -> Fichiers CSV: Ajoute les détails de l'ensemble
 Fichiers CSV --> Vous: Des données pour les carnets
 {{< /sequence >}}
 
+Le chemin normal est court. Le chemin complet a trois autres sorties, et deux d'entre elles surprennent :
+
+{{< diagram "scraper" "Ce que fait le script pour chaque numéro. Un seul lien manquant met fin à tout le passage." >}}
+
+- Une recherche **sans lien** arrête tout. Les ensembles déjà lus sont enregistrés, et les suivants ne sont jamais essayés.
+- Un lien vers **un autre ensemble** est ignoré sans message : un fichier absent peut donc venir d'un mauvais numéro.
+- Seules certaines pages ont le **second bloc** de prix. Sur les neuf ensembles du dépôt, un seul l'a.
+
 ## Comment c'est construit
 
 {{< diagram "architecture" "Les prix viennent d'un site, le catalogue d'un téléchargement. Les deux ne se rejoignent que dans les carnets." >}}
 
 `brickeconomy.ipynb` contient le même collecteur que le script, avec les commandes d'installation.
+
+Une classe fait le travail, et quatre petites décrivent ce qu'elle rapporte :
+
+{{< diagram "classes" "Les cinq classes de brickeconomy.py." >}}
+
+`HistoryEntry` et `NewEntry` deviennent des lignes dans les fichiers de prix. `LegoSet` devient une ligne de `lego_sets.csv`, avec ses panneaux rangés à l'intérieur en listes de noms et de valeurs. Grâce à ces listes, une nouvelle ligne sur le site ne demande aucun nouveau code. En échange, chaque prix de ces panneaux reste un texte tant qu'un carnet ne l'a pas nettoyé.
 
 ## Lire les données derrière un graphique
 

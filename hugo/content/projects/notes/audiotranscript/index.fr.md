@@ -1,7 +1,7 @@
 ---
 title: "AudioTranscript : découper un enregistrement et le mettre en texte"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
+lastmod: 2026-12-29
 description: "Une petite commande Python qui découpe un fichier WAV aux silences et envoie chaque morceau à un service vocal, pour comprendre la transcription."
 translationKey: repository-note-audiotranscript
 repository_note: "AudioTranscript"
@@ -42,7 +42,7 @@ Quand une coupure tombe mal, voici donc quoi régler :
 
 ## Ce qui marche, et ce qui ne marche pas
 
-| Élément | État, d'après la lecture du code |
+| Élément | État, d'après la lecture et l'essai du code |
 | --- | --- |
 | Lire un WAV et couper aux silences | Fait avec `pydub` |
 | Enregistrer les morceaux dans `audio-chunks/` | Fait ; les fichiers restent là ensuite |
@@ -51,7 +51,53 @@ Quand une coupure tombe mal, voici donc quoi régler :
 | `--path` du README | Le fichier est un argument simple : `python main.py fichier.wav` |
 | `ai.py` | Une démo Whisper séparée sur un son d'exemple, non reliée à la commande |
 
-Il y a une lacune plus sérieuse. Dans le source actuel de la bibliothèque SpeechRecognition, `recognize_amazon` démarre une tâche puis lève `TranscriptionNotReady` pour dire « redemandez plus tard ». Le programme n'attrape que `UnknownValueError` : je m'attends à ce qu'il s'arrête au premier morceau. Je ne l'ai pas lancé, et la version de la bibliothèque n'est pas fixée.
+Il y a une lacune plus sérieuse. Dans la bibliothèque SpeechRecognition, `recognize_amazon` démarre une tâche puis lève `TranscriptionNotReady` pour dire « redemandez plus tard ». Le programme n'attrape que `UnknownValueError` : il s'arrête donc au premier morceau. La section suivante le montre.
+
+## Ce qui s'est passé quand je l'ai lancé {#run}
+
+Je lui ai donné un vrai enregistrement : un épisode de balado de ce site, en anglais, long de 111 secondes, avec deux voix. D'abord la découpe, avec différents réglages :
+
+| Réglage | Morceaux | Le plus court | Le plus long |
+| --- | --- | --- | --- |
+| Par défaut : `-m 500 -s -14` | 39 | 0,9 s | 6,6 s |
+| `-m 300` | 54 | 0,9 s | 4,3 s |
+| `-m 900` | 15 | 1,7 s | 14,6 s |
+| `-s -10` | 46 | 0,9 s | 6,6 s |
+| `-s -30` | 19 | 1,3 s | 12,7 s |
+
+La promesse sur le volume tient : avec le même fichier 20 dB plus faible, j'obtiens les mêmes 39 morceaux. Deux autres changements passent moins bien :
+
+- **Un bruit constant.** Avec un souffle à −34 dBFS sous les voix, 36 morceaux. Avec un souffle un peu plus fort, à −30, un seul morceau : le fichier entier. Le bruit avait dépassé le seuil, et plus aucune pause ne comptait. `-s -10` a redonné 42 morceaux.
+- **Un long silence à la fin.** Une minute de vide après les voix baisse la moyenne du fichier, donc le seuil. Les mêmes paroles donnent alors 36 morceaux au lieu de 39.
+
+Ensuite, l'envoi. Un remplaçant répondait à la place d'Amazon : rien n'a été envoyé, et il n'a fallu aucun compte. La bibliothèque, elle, était la vraie, en version 3.19.
+
+{{< sequence title="Ce que le programme fait vraiment du premier morceau" >}}
+actors: main.py | SpeechRecognition | Stockage | Transcribe
+main.py -> SpeechRecognition: Morceau 1
+SpeechRecognition -> Stockage: L'envoie
+SpeechRecognition -> Stockage: Le rend lisible par tous
+SpeechRecognition -> Transcribe: Démarre une tâche, en `en-US`
+SpeechRecognition --> main.py: `TranscriptionNotReady`
+main.py -> main.py: S'arrête, avec 38 morceaux en attente
+{{< /sequence >}}
+
+La bibliothèque supprime l'envoi au moment où elle remet le texte fini. Le programme ne revient jamais chercher ce texte : rien ne supprime donc le fichier. Sur un vrai compte qui accepte les fichiers publics, le début de votre enregistrement resterait là, ouvert à quiconque a son adresse.
+
+### Ce que demande une réparation
+
+```python
+job, sound = f"piece-{i}", audio_listened
+while True:
+    try:
+        text, confidence = r.recognize_amazon(sound, job_name=job, **aws)
+        break
+    except sr.exceptions.TranscriptionNotReady:
+        sound = None       # la tâche tourne : demander seulement son résultat
+        time.sleep(10)
+```
+
+Trois choses changent : chaque morceau reçoit son propre nom de tâche, le programme redemande sans renvoyer le son, et il sépare la paire qui revient, le texte et sa confiance. Avec le remplaçant, les dix morceaux d'un extrait de 20 secondes sont tous revenus, et chaque envoi a été supprimé. Je ne l'ai pas essayé sur un vrai compte.
 
 ## Ce qui devrait se passer
 
@@ -122,7 +168,7 @@ with console.status("[bold green]Transcribing...") as status:
 
 ## Le lancer
 
-Ces étapes suivent le dépôt ; je ne les ai pas lancées.
+Les trois premières lignes suivent le dépôt. J'ai lancé la dernière sur mon propre fichier, avec le remplaçant décrit plus haut : elle découpe, envoie le premier morceau et s'arrête.
 
 ```bash
 git clone https://github.com/antoinebou12/AudioTranscript.git
@@ -147,7 +193,7 @@ N'envoyez pas l'enregistrement d'autres personnes sans leur accord.
 
 ## Limites et leçons
 
-La bibliothèque envoie aussi `en-US` comme langue : la valeur par défaut `es-co` de la commande n'a donc aucun effet. L'appel à une bibliothèque fait partie de votre programme : la lire montre l'envoi, la demande d'accès public et la réponse « pas prêt » que le petit script ne mentionne pas. Une reconnaissance sur votre propre machine, comme `ai.py` commence à l'essayer, garderait l'audio privé.
+La bibliothèque envoie toujours `en-US` comme langue : la valeur par défaut `es-co` de la commande n'a donc aucun effet. L'appel à une bibliothèque fait partie de votre programme : la lire montre l'envoi, la demande d'accès public et la réponse « pas prêt » que le petit script ne mentionne pas. Une reconnaissance sur votre propre machine, comme `ai.py` commence à l'essayer, garderait l'audio privé.
 
 ## Où regarder dans le code
 

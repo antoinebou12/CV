@@ -283,6 +283,20 @@
       "publisher": "docs.aws.amazon.com"
     },
     {
+      "title": "prend en général de 60 à 120 secondes",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.aws.amazon.com"
+    },
+    {
+      "title": "garde déjà les fichiers dans au moins trois zones",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.aws.amazon.com"
+    },
+    {
       "title": "badge",
       "url": "https://www.credly.com/badges/b57717b2-640e-459b-be04-6de7062b1564",
       "author": "",
@@ -336,6 +350,20 @@
     {
       "title": "up to three times a day",
       "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.aws.amazon.com"
+    },
+    {
+      "title": "typically takes 60 to 120 seconds",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.Failover.html",
+      "author": "",
+      "type": "Web page",
+      "publisher": "docs.aws.amazon.com"
+    },
+    {
+      "title": "keeps files in at least three zones",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DataDurability.html",
       "author": "",
       "type": "Web page",
       "publisher": "docs.aws.amazon.com"

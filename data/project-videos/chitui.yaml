@@ -10,7 +10,7 @@ en:
     - "Every click in your browser goes to a small Python server on your network."
     - "The server translates it for the printer, then sends the printer's answers back to the page."
   uses:
-    - { label: Send a file, say: "Upload a sliced model and watch the percentage climb." }
+    - { label: Prepare a model, say: "Studio opens a 3D model, adds supports and cuts it into layers the printer can read." }
     - { label: Start a print, say: "Pick the file in the printer's own list and start the job from your chair." }
     - { label: Check and tidy up, say: "See what the printer is doing, and delete old files when the list gets long." }
   close: "It's a fork of someone else's project, for printers that speak Chitubox's network protocol. Washing the resin off is still done by hand."
@@ -24,7 +24,7 @@ fr:
     - "Chaque clic dans le navigateur se rend à un petit serveur en Python, sur votre réseau."
     - "Le serveur le traduit pour l'imprimante, puis renvoie ses réponses à la page."
   uses:
-    - { label: Envoyer un fichier, say: "Téléversez un modèle déjà tranché et regardez le pourcentage monter." }
+    - { label: Préparer un modèle, say: "Studio ouvre un modèle 3D, ajoute des supports et le découpe en couches que l'imprimante peut lire." }
     - { label: Lancer une impression, say: "Choisissez le fichier dans la liste de l'imprimante et lancez l'impression depuis votre chaise." }
     - { label: Surveiller et ranger, say: "Voyez où en est l'imprimante, et effacez les vieux fichiers quand la liste s'allonge." }
   close: "C'est une version dérivée du projet de quelqu'un d'autre, pour les imprimantes qui parlent le protocole réseau de Chitubox. Le lavage, lui, se fait encore à la main."

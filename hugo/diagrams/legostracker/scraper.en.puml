@@ -1,0 +1,26 @@
+start
+:Read set_list.txt;
+:Open a Chromium window;
+while (Another set number?) is (yes)
+  :Search the number on BrickEconomy;
+  if (Does the first row have a link?) then (no)
+    :Stop everything with an error;
+    end
+  else (yes)
+  endif
+  if (Same set number in the link?) then (yes)
+    :Open the page of the set;
+    :Find the script that holds data.addRows;
+    :Write NUMBER_history.csv;
+    if (Is there a second block?) then (yes)
+      :Write NUMBER_new.csv;
+    else (no)
+    endif
+    :Read the five panels and the facts;
+    :Add them to lego_sets.csv;
+  else (no)
+    :Skip this set in silence;
+  endif
+endwhile (no)
+:Close the browser;
+stop
