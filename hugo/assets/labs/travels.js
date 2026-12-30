@@ -13,7 +13,7 @@ import earcut from './vendor/earcut.js';
   const mapBox = $('.trip-map'), stage = $('.trip-stage'), canvas = $('.trip-stage canvas'), layer = $('.trip-pins'), side = $('.trip-side');
   const trips = $$('.trip').map((el, i) => ({ el, i, id: el.id, link: el.querySelector('h2 a'), year: el.querySelector('.trip-year')?.textContent ?? '', find: plain(el.querySelector('.trip-title').textContent), stops: [] }));
   const stops = trips.flatMap(t => (t.stops = [...t.el.querySelectorAll('[data-stop]')].map(el => ({
-    el, trip: t, id: el.id, link: el.querySelector('h3 a'), name: el.querySelector('h3').textContent.trim(), lat: +el.dataset.lat, lon: +el.dataset.lon,
+    el, trip: t, id: el.id, link: el.querySelector('h3 a'), name: el.querySelector('h3').textContent.trim(), lat: +el.dataset.lat, lon: +el.dataset.lon, land: el.dataset.land,
     find: plain(el.dataset.find), shots: el.querySelectorAll('.trip-photos img').length, thumb: el.querySelector('.trip-thumb')?.getAttribute('src'), ok: true,
   }))));
   stops.forEach((s, i) => { s.i = i; });
@@ -189,7 +189,9 @@ import earcut from './vendor/earcut.js';
     let ground = null, borders = null;
     async function world() {
       const w = await (await fetch(mapBox.dataset.world)).json();
-      const visited = new Set(mapBox.dataset.countries.split(' '));
+      // A country can own land far away: French Guiana is part of France, but a trip to France did not go there. NEAR is about 5000 km.
+      const NEAR = .765, been = new Map(); for (const s of stops) been.set(s.land, [...(been.get(s.land) ?? []), xyz(s.lat, s.lon)]);
+      const visited = (id, pts) => (been.get(id) ?? []).some(s => pts.some(([x, y]) => Math.hypot(...xyz(y, x).map((v, i) => v - s[i])) < NEAR));
       const arcs = w.arcs.map(a => { let x = 0, y = 0; return a.map(([dx, dy]) => [(x += dx) * w.scale[0] + w.move[0], (y += dy) * w.scale[1] + w.move[1]]); });
       const ring = r => {
         const out = []; for (const a of r) { const pts = a < 0 ? [...arcs[~a]].reverse() : arcs[a]; out.push(...(out.length ? pts.slice(1) : pts)); } out.pop();
@@ -205,9 +207,8 @@ import earcut from './vendor/earcut.js';
       const verts = [], tops = [], cliffs = [], lines = [], uses = new Map();
       let slice = performance.now();
       for (const c of w.countries) {
-        const seen = visited.has(c.id) ? 1 : 0, height = seen ? HIGH : LOW;
         for (const poly of c.p) {
-          const pts = [], holes = [], rings = poly.map(ring);
+          const pts = [], holes = [], rings = poly.map(ring), seen = visited(c.id, rings[0]) ? 1 : 0, height = seen ? HIGH : LOW;
           poly.flat().forEach(a => { const k = a < 0 ? ~a : a, u = uses.get(k) ?? { n: 0, height: 0 }; u.n++; u.height = Math.max(u.height, height); uses.set(k, u); });
           rings.forEach((r, i) => { if (i) holes.push(pts.length); pts.push(...r); });
           let tris = earcut(pts.flat(), holes); const base = verts.length / 5;
