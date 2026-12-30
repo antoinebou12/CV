@@ -1,0 +1,96 @@
+{{- /*
+  Travels: every trip in order, with photos, next to a globe that follows the reading position.
+  Data: data/travels.yaml. Photos: assets/travels/<place id>/. How to add a trip: docs/development/travels.md.
+*/ -}}
+{{ define "main" }}
+{{- $fr := eq .Lang "fr" -}}{{- $i := cond $fr 1 0 -}}
+{{- $data := hugo.Data.travels -}}
+{{- $seen := newScratch -}}{{- $ids := slice -}}{{- $names := slice -}}
+{{- range $data.trips }}{{ range .stops }}
+  {{- $ids = $ids | append .country -}}
+  {{- if not (index $data.countries .country) }}{{ errorf "travels.yaml: country %q of %q has no name" .country .id }}{{ end -}}
+{{- end }}{{ end -}}
+{{- $ids = $ids | uniq -}}
+{{- range $ids }}{{ $names = $names | append (dict "id" . "name" (index (index $data.countries .) $i)) }}{{ end -}}
+{{- $css := resources.Get "labs/travels.css" | minify | fingerprint -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+<article class="catalog travels not-prose" data-travels data-home-lat="{{ $data.home.lat }}" data-home-lon="{{ $data.home.lon }}">
+  <header class="trip-head">
+    <h1>{{ .Title }}</h1>
+    <p class="catalog-lead">{{ .Description }}</p>
+    <form class="trip-find" hidden>
+      <label>{{ if $fr }}Trouver un lieu{{ else }}Find a place{{ end }}<input type="search" autocomplete="off"></label>
+      <label>{{ if $fr }}Pays{{ else }}Country{{ end }}
+        <select><option value="">{{ if $fr }}Tous{{ else }}All{{ end }}</option>{{ range sort $names "name" }}<option value="{{ .id }}">{{ .name }}</option>{{ end }}</select>
+      </label>
+    </form>
+    <p class="trip-status" role="status"
+      data-none="{{ if $fr }}Aucun lieu ne correspond.{{ else }}No place matches.{{ end }}"
+      data-one="{{ if $fr }}1 lieu{{ else }}1 place{{ end }}"
+      data-many="{{ if $fr }}% lieux{{ else }}% places{{ end }}"></p>
+  </header>
+
+  <div class="trip-map" data-world="{{ "labs/travels/world.json" | relURL }}" data-countries="{{ delimit (append $data.home.country $ids | uniq) " " }}" hidden>
+    <div class="trip-stage" tabindex="0" role="group" aria-label="{{ if $fr }}Globe des voyages. Les flèches le font tourner, plus et moins changent le zoom.{{ else }}Globe of the trips. Arrow keys turn it, plus and minus zoom.{{ end }}">
+      <canvas aria-hidden="true"></canvas>
+      <ul class="trip-pins"></ul>
+    </div>
+    <div class="trip-tools">
+      <button type="button" data-step="-1">{{ if $fr }}Précédent{{ else }}Previous{{ end }}</button>
+      <button type="button" data-step="1">{{ if $fr }}Suivant{{ else }}Next{{ end }}</button>
+      <button type="button" data-whole>{{ if $fr }}Tout voir{{ else }}Show all{{ end }}</button>
+      <button type="button" class="trip-zoom" data-zoom="0.6" aria-label="{{ if $fr }}Zoom avant{{ else }}Zoom in{{ end }}">+</button>
+      <button type="button" class="trip-zoom" data-zoom="1.6" aria-label="{{ if $fr }}Zoom arrière{{ else }}Zoom out{{ end }}">−</button>
+    </div>
+  </div>
+
+  <div class="trip-list">
+    {{- range $t, $trip := $data.trips }}
+    <section class="trip" aria-labelledby="trip-{{ $t }}">
+      <h2 id="trip-{{ $t }}">{{ index $trip.title $i }}{{ with $trip.year }} <span>{{ . }}</span>{{ end }}</h2>
+      {{- range $trip.stops }}
+      {{- $stop := . -}}{{- $name := index .name $i -}}{{- $country := index (index $data.countries .country) $i -}}
+      {{- if $seen.Get .id }}{{ errorf "travels.yaml: place id %q is used twice" .id }}{{ end }}{{ $seen.Set .id true }}
+      {{- $photos := slice -}}
+      {{- range $k, $entry := .photos -}}
+        {{- $file := printf "travels/%s/%s" $stop.id $entry.file -}}
+        {{- with resources.Get $file }}{{ $photos = $photos | append (dict "image" . "alt" $entry.alt) }}{{ else }}{{ errorf "travels.yaml: photo assets/%s is missing" $file }}{{ end -}}
+      {{- end -}}
+      {{- $thumb := "" }}{{ with index $photos 0 }}{{ $thumb = (.image.Fill "112x112 webp q80").RelPermalink }}{{ end }}
+      <article class="trip-stop" id="{{ .id }}" data-stop data-trip="{{ $t }}" data-lat="{{ .lat }}" data-lon="{{ .lon }}" data-country="{{ .country }}" data-thumb="{{ $thumb }}" data-find="{{ delimit (slice $name $country ($trip.year | default "") (index $trip.title $i) (index .text $i)) " " }}">
+        <h3>{{ $name }}</h3>
+        <p class="trip-where">{{ $country }}</p>
+        <p>{{ index .text $i }}</p>
+        {{- with $photos }}
+        <div class="trip-photos">
+          {{- range $n, $p := . }}
+          {{- /* The file itself is the large size: travel_photos.py has already limited and compressed it. */ -}}
+          {{- $large := .image -}}{{- $small := $large.Fit "720x720 webp q78" -}}{{- $mid := $small -}}
+          {{- /* The first photo fills the column, and so does the second when there are only two: they need a larger size. */ -}}
+          {{- $wide := or (eq $n 0) (eq (len $photos) 2) -}}
+          {{- if $wide }}{{ $mid = $large.Fit "1100x1100 webp q80" }}{{ end -}}
+          <a href="{{ $large.RelPermalink }}" data-w="{{ $large.Width }}" data-h="{{ $large.Height }}" data-caption="{{ $name }}, {{ $country }}{{ with $trip.year }}, {{ . }}{{ end }}" style="--r:{{ div (float $large.Width) $large.Height | printf "%.3f" | safeCSS }}">
+            <img src="{{ $mid.RelPermalink }}" {{ if $wide }}srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $mid.RelPermalink }} {{ $mid.Width }}w" sizes="(min-width: 1000px) 44vw, 100vw"{{ end }} width="{{ $mid.Width }}" height="{{ $mid.Height }}" alt="{{ index .alt $i }}" loading="lazy" decoding="async">
+          </a>
+          {{- end }}
+        </div>
+        {{- end }}
+      </article>
+      {{- end }}
+    </section>
+    {{- end }}
+  </div>
+
+  <dialog class="trip-viewer" aria-label="{{ if $fr }}Photo agrandie{{ else }}Enlarged photo{{ end }}">
+    <figure><img alt=""><figcaption></figcaption></figure>
+    <form method="dialog">
+      <button type="button" data-go="-1">{{ if $fr }}Précédente{{ else }}Previous{{ end }}</button>
+      <span data-count></span>
+      <button type="button" data-go="1">{{ if $fr }}Suivante{{ else }}Next{{ end }}</button>
+      <button>{{ if $fr }}Fermer{{ else }}Close{{ end }}</button>
+    </form>
+  </dialog>
+</article>
+{{- $js := resources.Get "labs/travels.js" | js.Build (dict "minify" true "target" "es2022" "format" "iife") | fingerprint }}
+<script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+{{ end }}

@@ -10,7 +10,7 @@
 | `resume.md`, `resume-fr.md` | `data/cv-page.yaml` (through `data/resume.*.json`) | `python scripts/build/render_resume_md.py --all` |
 | Text for answer engines, agent home page | `data/aeo.yaml` | `build_cv_page.py` and `python scripts/build/build_agent_home.py` |
 | Colours, type, spacing | `design/tokens.json` | `python scripts/build/sync_design_tokens.py` |
-| Blog | `hugo/` ([navigation](./hugo-navigation.md), [project pages](./repository-articles.md), [demos and shaders](./blog-embeds.md), [audio](./podcasts.md)) | `cd hugo && hugo server` |
+| Blog | `hugo/` ([navigation](./hugo-navigation.md), [travels](./travels.md), [project pages](./repository-articles.md), [demos and shaders](./blog-embeds.md), [audio](./podcasts.md)) | `cd hugo && hugo server` |
 | Project diagrams | `hugo/diagrams/<slug>/<name>.<lang>.puml` | `python scripts/build/project_diagrams.py` |
 | Project stars, dates, contributors | GitHub | `python scripts/build/project_facts.py` |
 | Project films | `data/project-videos/<slug>.yaml` | `python scripts/build/generate_project_videos.py` |

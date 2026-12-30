@@ -1,0 +1,771 @@
+# Trips shown on the travels page, from the first to the latest. How to add one: docs/development/travels.md
+# Pairs are [English, French]. Privacy: the year only, coordinates with one decimal, no people in photos.
+# Photos: hugo/assets/travels/<id>/, prepared with scripts/build/travel_photos.py
+
+home: { name: Montréal, country: "124", lat: 45.5, lon: -73.6 }
+
+# ISO 3166 numeric codes, as in world.json
+countries:
+  "056": [Belgium, Belgique]
+  "124": [Canada, Canada]
+  "188": [Costa Rica, Costa Rica]
+  "192": [Cuba, Cuba]
+  "203": [Czechia, Tchéquie]
+  "250": [France, France]
+  "348": [Hungary, Hongrie]
+  "352": [Iceland, Islande]
+  "380": [Italy, Italie]
+  "484": [Mexico, Mexique]
+  "504": [Morocco, Maroc]
+  "528": [Netherlands, Pays-Bas]
+  "578": [Norway, Norvège]
+  "620": [Portugal, Portugal]
+  "724": [Spain, Espagne]
+  "826": [United Kingdom, Royaume-Uni]
+  "840": [United States, États-Unis]
+
+trips:
+  - year: 2014
+    title: ["France, Spain, Morocco and Portugal", "France, Espagne, Maroc et Portugal"]
+    stops:
+      - id: bayeux
+        name: [Bayeux, Bayeux]
+        country: "250"
+        lat: 49.3
+        lon: -0.7
+        text:
+          - "A small Norman town around its cathedral, and the home of the Bayeux Tapestry."
+          - "Une petite ville normande autour de sa cathédrale, où l’on voit la tapisserie de Bayeux."
+        photos: []
+      - id: chenonceau
+        name: [Chenonceau, Chenonceau]
+        country: "250"
+        lat: 47.3
+        lon: 1.1
+        text:
+          - "The château in the Loire Valley that crosses the river Cher on its arches."
+          - "Le château de la Loire qui traverse le Cher sur ses arches."
+        photos: []
+      - id: sarlat
+        name: [Sarlat and the Dordogne, Sarlat et la Dordogne]
+        country: "250"
+        lat: 44.9
+        lon: 1.2
+        text:
+          - "Yellow stone villages and castles on the cliffs above the Dordogne river."
+          - "Des villages de pierre jaune et des châteaux sur les falaises, au-dessus de la Dordogne."
+        photos:
+          - { file: 01.webp, alt: ["A field of sunflowers in bloom, with a stone church behind it", "Un champ de tournesols en fleur, avec une église de pierre derrière"] }
+          - { file: 02.webp, alt: ["The round stone walls and square tower of a castle in the Dordogne", "Les murs ronds et la tour carrée d’un château de la Dordogne"] }
+          - { file: 03.webp, alt: ["Fields and farms in the Dordogne valley, seen from the top of a castle wall", "Des champs et des fermes dans la vallée de la Dordogne, vus du haut d’un mur de château"] }
+          - { file: 04.webp, alt: ["The steep tiled roofs of a village at the foot of a castle", "Les toits de tuiles pentus d’un village au pied d’un château"] }
+      - id: albi
+        name: [Albi, Albi]
+        country: "250"
+        lat: 43.9
+        lon: 2.1
+        text:
+          - "A red brick city on the Tarn, with the formal gardens of the bishops’ palace beside the river."
+          - "Une ville de brique rouge au bord du Tarn, avec les jardins du palais des évêques au-dessus de la rivière."
+        photos:
+          - { file: 01.webp, alt: ["Clipped hedges and red and yellow flower beds below the brick walls of the bishops’ palace", "Des haies taillées et des massifs rouges et jaunes sous les murs de brique du palais des évêques"] }
+      - id: carcassonne
+        name: [Carcassonne, Carcassonne]
+        country: "250"
+        lat: 43.2
+        lon: 2.4
+        text:
+          - "The walled city on its hill, with two rings of ramparts and their towers."
+          - "La cité fortifiée sur sa colline, avec ses deux rangées de remparts et leurs tours."
+        photos:
+          - { file: 01.webp, alt: ["The castle of Carcassonne, with its pointed towers, above a green slope", "Le château de Carcassonne et ses tours pointues, au-dessus d’une pente verte"] }
+      - id: pont-du-gard
+        name: [Pont du Gard, Pont du Gard]
+        country: "250"
+        lat: 43.9
+        lon: 4.5
+        text:
+          - "A Roman aqueduct on three rows of arches, almost 50 metres above the Gardon."
+          - "Un aqueduc romain sur trois rangées d’arches, à près de 50 mètres au-dessus du Gardon."
+        photos:
+          - { file: 01.webp, alt: ["The arches of the Pont du Gard between wooded hills", "Les arches du pont du Gard entre des collines boisées"] }
+      - id: avignon
+        name: [Avignon, Avignon]
+        country: "250"
+        lat: 44.0
+        lon: 4.8
+        text:
+          - "The Palace of the Popes, and the bridge that stops halfway across the Rhône."
+          - "Le palais des Papes et le pont qui s’arrête au milieu du Rhône."
+        photos:
+          - { file: 01.webp, alt: ["The Palace of the Popes and the cathedral, with its golden statue, on a wide square", "Le palais des Papes et la cathédrale, avec sa statue dorée, sur une grande place"] }
+          - { file: 02.webp, alt: ["The bridge of Avignon over the Rhône, seen from a stony bank", "Le pont d’Avignon sur le Rhône, vu d’une rive de pierres"] }
+      - id: arles
+        name: [Arles, Arles]
+        country: "250"
+        lat: 43.7
+        lon: 4.6
+        text:
+          - "Narrow stone lanes and old churches around the Roman amphitheatre."
+          - "Des ruelles de pierre et de vieilles églises autour des arènes romaines."
+        photos:
+          - { file: 01.webp, alt: ["A narrow lane with stone steps between old houses", "Une ruelle avec des marches de pierre entre de vieilles maisons"] }
+          - { file: 02.webp, alt: ["A stone church with a small bell tower under a grey sky", "Une église de pierre avec un petit clocher sous un ciel gris"] }
+          - { file: 03.webp, alt: ["A red geranium flower in front of a cobbled lane", "Une fleur de géranium rouge devant une ruelle pavée"] }
+      - id: cadiz
+        name: [Cádiz, Cadix]
+        country: "724"
+        lat: 36.5
+        lon: -6.3
+        text:
+          - "An old port on a narrow strip of land in the Atlantic, with a yellow-domed cathedral facing the sea."
+          - "Un vieux port sur une étroite bande de terre dans l’Atlantique, avec une cathédrale à coupole jaune face à la mer."
+        photos:
+          - { file: 01.webp, alt: ["The cathedral of Cádiz, with its yellow dome and white towers", "La cathédrale de Cadix, avec sa coupole jaune et ses tours blanches"] }
+          - { file: 02.webp, alt: ["Palm trees and a church tower beside the cathedral", "Des palmiers et un clocher à côté de la cathédrale"] }
+      - id: rabat
+        name: [Rabat, Rabat]
+        country: "504"
+        lat: 34.0
+        lon: -6.8
+        text:
+          - "The Hassan Tower, a minaret left unfinished in the 12th century, with the Mausoleum of Mohammed V beside it, and the ruins of Chellah."
+          - "La tour Hassan, un minaret resté inachevé au XIIe siècle, avec le mausolée de Mohammed V juste à côté, et les ruines du Chellah."
+        photos:
+          - { file: 01.webp, alt: ["The Hassan Tower, a square minaret of red stone, on a wide esplanade", "La tour Hassan, un minaret carré de pierre rouge, sur une grande esplanade"] }
+          - { file: 02.webp, alt: ["White steps up to the Mausoleum of Mohammed V and its five arches", "Les marches blanches du mausolée de Mohammed V et ses cinq arches"] }
+          - { file: 03.webp, alt: ["The carved dome of the mausoleum, with small stained-glass windows", "La coupole sculptée du mausolée, avec de petits vitraux"] }
+      - id: casablanca
+        name: [Casablanca, Casablanca]
+        country: "504"
+        lat: 33.6
+        lon: -7.6
+        text:
+          - "The Hassan II Mosque, built partly over the ocean, with a minaret about 200 metres high."
+          - "La mosquée Hassan II, construite en partie au-dessus de l’océan, avec un minaret d’environ 200 mètres."
+        photos:
+          - { file: 01.webp, alt: ["The Hassan II Mosque and its tall minaret with green tiles", "La mosquée Hassan II et son haut minaret aux carreaux verts"] }
+          - { file: 02.webp, alt: ["The minaret of the Hassan II Mosque, framed by a carved arch", "Le minaret de la mosquée Hassan II, encadré par une arche sculptée"] }
+      - id: lisbon
+        name: [Lisbon, Lisbonne]
+        country: "620"
+        lat: 38.7
+        lon: -9.1
+        text:
+          - "The wave-patterned paving of Rossio Square, the arch of Rua Augusta and the Belém Tower on the Tagus."
+          - "Les pavés en vagues de la place du Rossio, l’arc de la Rua Augusta et la tour de Belém au bord du Tage."
+        photos:
+          - { file: 01.webp, alt: ["The arch of Rua Augusta and its clock, seen from below", "L’arc de la Rua Augusta et son horloge, vus d’en bas"] }
+          - { file: 02.webp, alt: ["The column of Rossio Square in front of the national theatre", "La colonne de la place du Rossio devant le théâtre national"] }
+      - id: valencia
+        name: [Valencia, Valence]
+        country: "724"
+        lat: 39.5
+        lon: -0.4
+        text:
+          - "The white shells of the City of Arts and Sciences, and a long park in the old bed of the Turia river."
+          - "Les coques blanches de la Cité des arts et des sciences, et un long parc dans l’ancien lit du Turia."
+        photos: []
+
+  - year: 2014
+    title: [Cuba, Cuba]
+    stops:
+      - id: havana
+        name: [Havana and the north coast, La Havane et la côte nord]
+        country: "192"
+        lat: 23.1
+        lon: -82.4
+        text:
+          - "Revolution Square and the José Martí Memorial, the streets of the old town, then the coast road and its beaches."
+          - "La place de la Révolution et le mémorial José Martí, les rues de la vieille ville, puis la route de la côte et ses plages."
+        photos:
+          - { file: 01.webp, alt: ["The José Martí Memorial, a grey tower on Revolution Square", "Le mémorial José Martí, une tour grise sur la place de la Révolution"] }
+          - { file: 02.webp, alt: ["The Bacunayagua bridge, high above a green valley", "Le pont de Bacunayagua, haut au-dessus d’une vallée verte"] }
+          - { file: 03.webp, alt: ["Waves breaking on black rocks, with turquoise water behind", "Des vagues qui se brisent sur des rochers noirs, devant une eau turquoise"] }
+          - { file: 04.webp, alt: ["A white sand beach with straw parasols and calm water", "Une plage de sable blanc avec des parasols de paille et une eau calme"] }
+
+  - year: 2015
+    title: [Cuba, Cuba]
+    stops:
+      # Country-level point: the photos hold no location.
+      - id: cuba-2015
+        name: [Cuban coast, Côte cubaine]
+        country: "192"
+        lat: 22.0
+        lon: -79.5
+        text:
+          - "A week by the sea in winter: white sand, palms and shallow water."
+          - "Une semaine à la mer en hiver : sable blanc, palmiers et eau peu profonde."
+        photos:
+          - { file: 01.webp, alt: ["A palm tree on a grassy dune by the sea", "Un palmier sur une dune herbeuse au bord de la mer"] }
+
+  - year: 2015
+    title: [Mexico, Mexique]
+    stops:
+      # Country-level point: the photos hold no location.
+      - id: mexico
+        name: [Mexican coast, Côte mexicaine]
+        country: "484"
+        lat: 23.6
+        lon: -102.6
+        text:
+          - "A rocky shore with tide pools, palms and big skies."
+          - "Une côte rocheuse avec des bassins de marée, des palmiers et de grands ciels."
+        photos:
+          - { file: 01.webp, alt: ["A rocky shore covered in red seaweed under a cloudy sky", "Une côte rocheuse couverte d’algues rouges sous un ciel nuageux"] }
+          - { file: 02.webp, alt: ["Tide pools between the rocks, with a red flag on a pole", "Des bassins de marée entre les rochers, avec un drapeau rouge sur un mât"] }
+          - { file: 03.webp, alt: ["Tall palm trees against a grey sky", "De grands palmiers devant un ciel gris"] }
+
+  - year: 2018
+    title: [Florida, Floride]
+    stops:
+      - id: kennedy-space-center
+        name: [Kennedy Space Center, Centre spatial Kennedy]
+        country: "840"
+        lat: 28.5
+        lon: -80.7
+        text:
+          - "Rockets at full size on Merritt Island, with the orange tank and boosters of the Space Shuttle at the door."
+          - "Des fusées grandeur nature sur Merritt Island, avec le réservoir orange et les propulseurs de la navette à l’entrée."
+        photos:
+          - { file: 01.webp, alt: ["Rockets standing side by side against a deep blue sky", "Des fusées debout côte à côte devant un ciel bleu profond"] }
+          - { file: 02.webp, alt: ["The orange tank and white boosters of the Space Shuttle, seen from below", "Le réservoir orange et les propulseurs blancs de la navette spatiale, vus d’en bas"] }
+          - { file: 03.webp, alt: ["An Apollo capsule, scorched by its return, with the hatch open", "Une capsule Apollo, brûlée par son retour, l’écoutille ouverte"] }
+          - { file: 04.webp, alt: ["A silver rocket pointing at the clouds", "Une fusée argentée pointée vers les nuages"] }
+      - id: wakodahatchee
+        name: [Wakodahatchee Wetlands, Marais de Wakodahatchee]
+        country: "840"
+        lat: 26.5
+        lon: -80.1
+        text:
+          - "A boardwalk over the marsh, with egrets and herons a few metres away."
+          - "Une promenade en bois au-dessus du marais, avec des aigrettes et des hérons à quelques mètres."
+        photos:
+          - { file: 01.webp, alt: ["A great egret walking through tall marsh plants", "Une grande aigrette qui marche dans les hautes plantes du marais"] }
+          - { file: 02.webp, alt: ["Small islands of trees in a blue pond", "De petites îles d’arbres dans un étang bleu"] }
+          - { file: 03.webp, alt: ["A white egret standing on the rail of the boardwalk", "Une aigrette blanche debout sur la rampe de la promenade en bois"] }
+
+  - year: 2019
+    title: [New York, New York]
+    stops:
+      - id: new-york
+        name: [New York, New York]
+        country: "840"
+        lat: 40.7
+        lon: -74.0
+        text:
+          - "The Brooklyn Bridge, the 9/11 Memorial, Central Park and the Metropolitan Museum, and the skyline from Liberty State Park."
+          - "Le pont de Brooklyn, le mémorial du 11-Septembre, Central Park et le Metropolitan Museum, et la ville vue de Liberty State Park."
+        photos:
+          - { file: 01.webp, alt: ["The Brooklyn Bridge and the towers of Lower Manhattan across the East River", "Le pont de Brooklyn et les tours du sud de Manhattan, de l’autre côté de l’East River"] }
+          - { file: 02.webp, alt: ["The Manhattan Bridge, seen from the riverside below", "Le pont de Manhattan, vu de la rive"] }
+          - { file: 03.webp, alt: ["Skyscrapers behind the trees of Central Park, against the sun", "Des gratte-ciel derrière les arbres de Central Park, à contre-jour"] }
+          - { file: 04.webp, alt: ["The front of St. Patrick’s Cathedral and its two spires", "La façade de la cathédrale Saint-Patrick et ses deux flèches"] }
+
+  - year: 2019
+    title: [Costa Rica, Costa Rica]
+    stops:
+      - id: la-fortuna
+        name: [La Fortuna, La Fortuna]
+        country: "188"
+        lat: 10.5
+        lon: -84.6
+        text:
+          - "Rainforest at the foot of the Arenal volcano."
+          - "La forêt tropicale au pied du volcan Arenal."
+        photos:
+          - { file: 01.webp, alt: ["White cows in a meadow, with low clouds over the forest", "Des vaches blanches dans un pré, avec des nuages bas sur la forêt"] }
+      - id: la-paz
+        name: [La Paz Waterfall Gardens, Jardins des cascades de La Paz]
+        country: "188"
+        lat: 10.2
+        lon: -84.2
+        text:
+          - "Trails between waterfalls in the cloud forest."
+          - "Des sentiers d’une cascade à l’autre dans la forêt de nuages."
+        photos: []
+      # Point on the central Pacific coast: the photos hold no location.
+      - id: costa-rica-pacific
+        name: [Pacific coast, Côte du Pacifique]
+        country: "188"
+        lat: 9.5
+        lon: -84.3
+        text:
+          - "A beach between two green headlands, forest down to the sand, and red sunsets."
+          - "Une plage entre deux caps verts, la forêt jusqu’au sable et des couchers de soleil rouges."
+        photos:
+          - { file: 01.webp, alt: ["A red sunset over the Pacific, with palm trees in silhouette", "Un coucher de soleil rouge sur le Pacifique, avec des palmiers en silhouette"] }
+          - { file: 02.webp, alt: ["A sandy bay closed by a wooded headland", "Une baie de sable fermée par une pointe boisée"] }
+          - { file: 03.webp, alt: ["Green mountains under a long band of cloud", "Des montagnes vertes sous une longue bande de nuages"] }
+          - { file: 04.webp, alt: ["The tall roots of a tropical tree near the shore", "Les hautes racines d’un arbre tropical près du rivage"] }
+
+  - year: 2021
+    title: [Around Lake Ontario, Autour du lac Ontario]
+    stops:
+      - id: kingston
+        name: [Kingston, Kingston]
+        country: "124"
+        lat: 44.2
+        lon: -76.5
+        text:
+          - "Limestone buildings where the lake becomes the St. Lawrence."
+          - "Des bâtiments de calcaire là où le lac devient le Saint-Laurent."
+        photos:
+          - { file: 01.webp, alt: ["Blue water and a rocky shore in Kingston", "L’eau bleue et une rive de rochers à Kingston"] }
+      - id: sandbanks
+        name: [Sandbanks, Sandbanks]
+        country: "124"
+        lat: 43.9
+        lon: -77.3
+        text:
+          - "Camping near the dunes of Prince Edward County."
+          - "Du camping près des dunes du comté de Prince Edward."
+        photos: []
+      - id: toronto
+        name: [Toronto, Toronto]
+        country: "124"
+        lat: 43.7
+        lon: -79.4
+        text:
+          - "Glass towers, the CN Tower and the waterfront."
+          - "Les tours de verre, la tour CN et le bord du lac."
+        photos:
+          - { file: 01.webp, alt: ["The skyline of Toronto and the CN Tower at night, seen across the water", "Toronto et la tour CN la nuit, vues de l’autre côté de l’eau"] }
+      - id: burlington
+        name: [Burlington, Burlington]
+        country: "124"
+        lat: 43.3
+        lon: -79.8
+        text:
+          - "The pier and the shore at the western end of the lake."
+          - "La jetée et la rive, au bout ouest du lac."
+        photos:
+          - { file: 01.webp, alt: ["Two Canada geese on rocks in the lake, with the towers of Burlington behind", "Deux bernaches du Canada sur des rochers dans le lac, devant les tours de Burlington"] }
+          - { file: 02.webp, alt: ["A shallow creek between round stones and trees", "Un ruisseau peu profond entre des pierres rondes et des arbres"] }
+
+  - year: 2021
+    title: [Cuba, Cuba]
+    stops:
+      # Country-level point: the photos hold no location.
+      - id: cuba-2021
+        name: [Cuban coast, Côte cubaine]
+        country: "192"
+        lat: 22.0
+        lon: -79.5
+        text:
+          - "Back to the beach at the end of the year, for the sunsets."
+          - "Retour à la plage en fin d’année, pour les couchers de soleil."
+        photos: []
+
+  - year: 2022
+    title: [Miami, Miami]
+    stops:
+      - id: miami
+        name: [Miami, Miami]
+        country: "840"
+        lat: 25.8
+        lon: -80.2
+        text:
+          - "The painted walls of Wynwood and the 1920s architecture of Coral Gables."
+          - "Les murs peints de Wynwood et l’architecture des années 1920 de Coral Gables."
+        photos:
+          - { file: 01.webp, alt: ["The roofs of Coral Gables under golden clouds at sunset", "Les toits de Coral Gables sous des nuages dorés au coucher du soleil"] }
+
+  - year: 2023
+    title: [Mauricie, Mauricie]
+    stops:
+      - id: shawinigan
+        name: [Shawinigan, Shawinigan]
+        country: "124"
+        lat: 46.5
+        lon: -72.7
+        text:
+          - "The falls of the Saint-Maurice river and the power stations built around them."
+          - "Les chutes du Saint-Maurice et les centrales construites autour."
+        photos:
+          - { file: 01.webp, alt: ["A waterfall on dark rock, with evening light on the hill behind", "Une chute sur la roche sombre, avec la lumière du soir sur la colline derrière"] }
+
+  - year: 2023
+    title: [Gaspé Peninsula, Gaspésie]
+    stops:
+      - id: rimouski
+        name: [Rimouski, Rimouski]
+        country: "124"
+        lat: 48.5
+        lon: -68.5
+        text:
+          - "The Pointe-au-Père lighthouse, where the river starts to look like the sea."
+          - "Le phare de Pointe-au-Père, là où le fleuve commence à ressembler à la mer."
+        photos:
+          - { file: 01.webp, alt: ["The white and red Pointe-au-Père lighthouse behind yellow flowers", "Le phare blanc et rouge de Pointe-au-Père derrière des fleurs jaunes"] }
+          - { file: 02.webp, alt: ["A long black submarine moored along the rocks", "Un long sous-marin noir amarré le long des rochers"] }
+      - id: perce
+        name: [Percé, Percé]
+        country: "124"
+        lat: 48.5
+        lon: -64.2
+        text:
+          - "Percé Rock, a limestone wall in the sea with an arch through it, seen from the cliffs."
+          - "Le rocher Percé, un mur de calcaire dans la mer avec son arche, vu des falaises."
+        photos:
+          - { file: 01.webp, alt: ["Percé Rock in the sun, seen from the hill above the village", "Le rocher Percé au soleil, vu de la montagne au-dessus du village"] }
+          - { file: 02.webp, alt: ["Percé Rock across dark blue water, with a small boat passing", "Le rocher Percé derrière une eau bleu foncé, avec un petit bateau qui passe"] }
+
+  - year: 2024
+    title: [Boston, Boston]
+    stops:
+      - id: boston
+        name: [Boston and Cambridge, Boston et Cambridge]
+        country: "840"
+        lat: 42.4
+        lon: -71.1
+        text:
+          - "The Christian Science Plaza, the Back Bay Fens, the Charlestown Navy Yard, and the university buildings across the Charles River."
+          - "La place de la Christian Science, les Back Bay Fens, le chantier naval de Charlestown et les bâtiments universitaires de l’autre côté de la Charles."
+        photos:
+          - { file: 01.webp, alt: ["The towers of Boston behind the Charles River, with small sailboats", "Les tours de Boston derrière la rivière Charles, avec de petits voiliers"] }
+          - { file: 02.webp, alt: ["Trees and clouds reflected in still water in the Back Bay Fens", "Des arbres et des nuages reflétés dans l’eau calme des Back Bay Fens"] }
+          - { file: 03.webp, alt: ["A round fountain with statues and red flowers in a rose garden", "Une fontaine ronde avec des statues et des fleurs rouges dans une roseraie"] }
+
+  - year: 2025
+    title: [From the North Sea to Iceland, De la mer du Nord à l’Islande]
+    stops:
+      - id: southampton
+        name: [Southampton, Southampton]
+        country: "826"
+        lat: 50.9
+        lon: -1.4
+        text:
+          - "The medieval walls and gates of the port city."
+          - "Les murs et les portes du Moyen Âge de la ville portuaire."
+        photos: []
+      - id: bruges
+        name: [Bruges, Bruges]
+        country: "056"
+        lat: 51.2
+        lon: 3.2
+        text:
+          - "Canals, stepped brick gables and the belfry over the market square."
+          - "Des canaux, des pignons de brique à gradins et le beffroi au-dessus de la grand-place."
+        photos:
+          - { file: 01.webp, alt: ["A canal in Bruges between old brick houses, with the belfry behind", "Un canal de Bruges entre de vieilles maisons de brique, avec le beffroi derrière"] }
+          - { file: 02.webp, alt: ["Brick houses with stepped gables, and pink flowers on the right", "Des maisons de brique à pignons en gradins, avec des fleurs roses à droite"] }
+          - { file: 03.webp, alt: ["The red roofs of Bruges and the brick tower of the Church of Our Lady", "Les toits rouges de Bruges et la tour de brique de l’église Notre-Dame"] }
+      - id: amsterdam
+        name: [Amsterdam, Amsterdam]
+        country: "528"
+        lat: 52.4
+        lon: 4.9
+        text:
+          - "Narrow houses along the canals, and the Van Gogh Museum."
+          - "Des maisons étroites le long des canaux, et le musée Van Gogh."
+        photos:
+          - { file: 01.webp, alt: ["A wide canal lined with trees and moored boats", "Un large canal bordé d’arbres et de bateaux amarrés"] }
+          - { file: 02.webp, alt: ["The brick gables and spire of the Oude Kerk, the oldest church in Amsterdam", "Les pignons de brique et la flèche de l’Oude Kerk, la plus vieille église d’Amsterdam"] }
+          - { file: 03.webp, alt: ["The arch of a brick bridge, seen from the water", "L’arche d’un pont de brique, vue depuis l’eau"] }
+          - { file: 04.webp, alt: ["Houseboats on both sides of a canal, under big white clouds", "Des péniches des deux côtés d’un canal, sous de gros nuages blancs"] }
+      - id: bergen
+        name: [Bergen, Bergen]
+        country: "578"
+        lat: 60.4
+        lon: 5.3
+        text:
+          - "The wooden houses of the old harbour, and the forest on Mount Fløyen above the city."
+          - "Les maisons de bois du vieux port, et la forêt du mont Fløyen au-dessus de la ville."
+        photos:
+          - { file: 01.webp, alt: ["Bergen and its harbour, seen from Mount Fløyen", "Bergen et son port, vus du mont Fløyen"] }
+          - { file: 02.webp, alt: ["Red, blue, white, yellow and green wooden houses side by side", "Des maisons de bois rouge, bleue, blanche, jaune et verte côte à côte"] }
+          - { file: 03.webp, alt: ["A cobbled street with white wooden houses and an old street lamp", "Une rue pavée avec des maisons de bois blanches et un vieux lampadaire"] }
+          - { file: 04.webp, alt: ["Tree roots and bright green moss on the floor of a pine forest", "Des racines et de la mousse vert vif sur le sol d’une forêt de conifères"] }
+      - id: geiranger
+        name: [Geirangerfjord, Geirangerfjord]
+        country: "578"
+        lat: 62.1
+        lon: 7.2
+        text:
+          - "A deep fjord seen from the mountain road, up to a lake above the tree line."
+          - "Un fjord profond vu de la route de montagne, jusqu’à un lac au-dessus de la limite des arbres."
+        photos:
+          - { file: 01.webp, alt: ["The Geirangerfjord between steep green walls, with thin waterfalls", "Le Geirangerfjord entre des parois vertes et raides, avec de fines cascades"] }
+          - { file: 02.webp, alt: ["A cruise ship, very small, at the bottom of the fjord", "Un paquebot, tout petit, au fond du fjord"] }
+          - { file: 03.webp, alt: ["Purple bellflowers beside a fast stream", "Des campanules violettes au bord d’un torrent"] }
+      - id: alesund
+        name: [Ålesund, Ålesund]
+        country: "578"
+        lat: 62.5
+        lon: 6.2
+        text:
+          - "Art nouveau streets on several islands, rebuilt after the fire of 1904."
+          - "Des rues Art nouveau sur plusieurs îles, reconstruites après l’incendie de 1904."
+        photos:
+          - { file: 01.webp, alt: ["Dark islands and a silver sea near Ålesund, under heavy clouds", "Des îles sombres et une mer argentée près d’Ålesund, sous de gros nuages"] }
+      - id: akureyri
+        name: [Akureyri and Goðafoss, Akureyri et Goðafoss]
+        country: "352"
+        lat: 65.7
+        lon: -17.8
+        text:
+          - "The wide horseshoe of the Goðafoss waterfall, and the hot baths at Mývatn."
+          - "Le grand fer à cheval de la cascade Goðafoss, et les bains chauds de Mývatn."
+        photos:
+          - { file: 01.webp, alt: ["The Goðafoss waterfall with a rainbow in its spray", "La cascade Goðafoss, avec un arc-en-ciel dans les embruns"] }
+      - id: isafjordur
+        name: [Ísafjörður, Ísafjörður]
+        country: "352"
+        lat: 66.1
+        lon: -23.1
+        text:
+          - "A fishing town on a spit of land between the flat-topped mountains of the Westfjords."
+          - "Un port de pêche sur une langue de terre, entre les montagnes à sommet plat des fjords de l’Ouest."
+        photos:
+          - { file: 01.webp, alt: ["The houses of Ísafjörður on a strip of land in the fjord, below a flat mountain", "Les maisons d’Ísafjörður sur une langue de terre dans le fjord, sous une montagne plate"] }
+          - { file: 02.webp, alt: ["Tall purple fireweed at the edge of a small wood", "De hauts épilobes violets au bord d’un petit bois"] }
+      - id: reykjavik
+        name: [Reykjavík, Reykjavík]
+        country: "352"
+        lat: 64.1
+        lon: -21.9
+        text:
+          - "Hallgrímskirkja, coloured houses and the bay."
+          - "Hallgrímskirkja, les maisons de couleur et la baie."
+        photos:
+          - { file: 01.webp, alt: ["The concrete tower of Hallgrímskirkja, with columns like basalt", "La tour de béton de Hallgrímskirkja, avec ses colonnes comme du basalte"] }
+          - { file: 02.webp, alt: ["A low green island in the bay, with mountains in the clouds behind", "Une île verte et basse dans la baie, devant des montagnes dans les nuages"] }
+          - { file: 03.webp, alt: ["Boulders and a dark rock in the sea at sunset", "De gros rochers et un îlot sombre dans la mer au coucher du soleil"] }
+      - id: skalholt
+        name: [Skálholt, Skálholt]
+        country: "352"
+        lat: 64.1
+        lon: -20.5
+        text:
+          - "A white church alone in the fields, on the site of Iceland’s first bishopric."
+          - "Une église blanche seule dans les champs, à l’endroit du premier évêché d’Islande."
+        photos:
+          - { file: 01.webp, alt: ["A low building covered in turf, with a small wooden door", "Un bâtiment bas couvert de tourbe, avec une petite porte de bois"] }
+          - { file: 02.webp, alt: ["A yellow flower in the grass, with the turf house and the church behind", "Une fleur jaune dans l’herbe, devant la maison de tourbe et l’église"] }
+      - id: seljalandsfoss
+        name: [Seljalandsfoss, Seljalandsfoss]
+        country: "352"
+        lat: 63.6
+        lon: -20.0
+        text:
+          - "A waterfall with a path behind it, and a glacier black with ash farther along the south coast."
+          - "Une cascade dont le sentier passe derrière l’eau, et plus loin sur la côte sud, un glacier noir de cendre."
+        photos:
+          - { file: 01.webp, alt: ["The tall, thin Seljalandsfoss waterfall under a cloudy sky", "La cascade Seljalandsfoss, haute et mince, sous un ciel nuageux"] }
+          - { file: 02.webp, alt: ["A glacier streaked with black ash at the edge of a grey lake", "Un glacier rayé de cendre noire au bord d’un lac gris"] }
+          - { file: 03.webp, alt: ["A black rock covered in grass, alone in a green field", "Un rocher noir couvert d’herbe, seul dans un champ vert"] }
+      - id: vik
+        name: [Vík í Mýrdal, Vík í Mýrdal]
+        country: "352"
+        lat: 63.4
+        lon: -19.0
+        text:
+          - "Black sand and green cliffs at the southern tip of the island."
+          - "Du sable noir et des falaises vertes à la pointe sud de l’île."
+        photos:
+          - { file: 01.webp, alt: ["A churchyard with white crosses below green hills", "Un cimetière aux croix blanches au pied de collines vertes"] }
+      - id: arnarstapi
+        name: [Arnarstapi, Arnarstapi]
+        country: "352"
+        lat: 64.8
+        lon: -23.6
+        text:
+          - "Basalt cliffs and sea arches at the foot of Snæfellsjökull."
+          - "Des falaises de basalte et des arches dans la mer, au pied du Snæfellsjökull."
+        photos:
+          - { file: 01.webp, alt: ["A natural arch in black basalt, with the sea behind", "Une arche naturelle dans le basalte noir, avec la mer derrière"] }
+          - { file: 02.webp, alt: ["A mossy headland of basalt columns above the waves", "Une pointe couverte de mousse, en colonnes de basalte, au-dessus des vagues"] }
+
+  - year: 2025
+    title: [Toronto, Toronto]
+    stops:
+      - id: toronto-2025
+        name: [Toronto, Toronto]
+        country: "124"
+        lat: 43.7
+        lon: -79.4
+        text:
+          - "Back in the city for GraphQuon, the Canadian computer graphics workshop."
+          - "Retour en ville pour GraphQuon, l’atelier canadien d’infographie."
+        photos:
+          - { file: 01.webp, alt: ["The white box with black squares of the OCAD University building, high on coloured legs, at night", "La boîte blanche à carrés noirs de l’Université de l’ÉADO, perchée sur des piliers de couleur, la nuit"] }
+          - { file: 02.webp, alt: ["The lit signs of downtown Toronto at night", "Les enseignes lumineuses du centre-ville de Toronto la nuit"] }
+
+  - year: 2026
+    title: [Lanaudière, Lanaudière]
+    stops:
+      - id: mandeville
+        name: [Mandeville, Mandeville]
+        country: "124"
+        lat: 46.4
+        lon: -73.4
+        text:
+          - "Two waterfall walks in the woods north of Montréal: the Calvaire falls, and Monte-à-Peine farther south."
+          - "Deux randonnées vers des chutes dans les bois au nord de Montréal : les chutes du Calvaire, et Monte-à-Peine plus au sud."
+        photos:
+          - { file: 01.webp, alt: ["Clear water running over a flat rock, with rapids behind", "De l’eau claire qui coule sur une roche plate, devant des rapides"] }
+          - { file: 02.webp, alt: ["White rapids behind the red buds of a maple", "Des rapides blancs derrière les bourgeons rouges d’un érable"] }
+
+  - year: 2026
+    title: [From Budapest to Milan, De Budapest à Milan]
+    stops:
+      - id: budapest
+        name: [Budapest, Budapest]
+        country: "348"
+        lat: 47.5
+        lon: 19.0
+        text:
+          - "The Parliament on the Danube, the bridges, and Buda on its hill."
+          - "Le Parlement au bord du Danube, les ponts, et Buda sur sa colline."
+        photos:
+          - { file: 01.webp, alt: ["The Danube and the Hungarian Parliament, seen from the Buda hill", "Le Danube et le Parlement hongrois, vus de la colline de Buda"] }
+          - { file: 02.webp, alt: ["The Parliament and its red dome, with a horse statue in front", "Le Parlement et sa coupole rouge, derrière une statue équestre"] }
+          - { file: 03.webp, alt: ["The white tower and coloured roof tiles of Matthias Church", "La tour blanche et les tuiles de couleur de l’église Matthias"] }
+          - { file: 04.webp, alt: ["Vajdahunyad Castle reflected in a green lake", "Le château de Vajdahunyad reflété dans un lac vert"] }
+      - id: prague
+        name: [Prague, Prague]
+        country: "203"
+        lat: 50.1
+        lon: 14.4
+        text:
+          - "Charles Bridge, the castle over the Vltava and a skyline of towers."
+          - "Le pont Charles, le château au-dessus de la Vltava et une ville de tours."
+        photos:
+          - { file: 01.webp, alt: ["The red roofs of Prague, seen from the castle", "Les toits rouges de Prague, vus du château"] }
+          - { file: 02.webp, alt: ["The National Theatre in evening light, beside the Vltava", "Le Théâtre national dans la lumière du soir, au bord de la Vltava"] }
+          - { file: 03.webp, alt: ["The dark Gothic front and clock tower of St. Vitus Cathedral", "La façade gothique et sombre de la cathédrale Saint-Guy, avec sa tour de l’horloge"] }
+          - { file: 04.webp, alt: ["A bright stained-glass window in St. Vitus Cathedral", "Un vitrail aux couleurs vives dans la cathédrale Saint-Guy"] }
+      - id: kutna-hora
+        name: [Kutná Hora, Kutná Hora]
+        country: "203"
+        lat: 49.9
+        lon: 15.3
+        text:
+          - "A silver-mining town whose wealth paid for the Church of Saint Barbara."
+          - "Une ville minière dont l’argent a payé l’église Sainte-Barbe."
+        photos:
+          - { file: 01.webp, alt: ["The buttresses and pinnacles of the Church of Saint Barbara", "Les arcs-boutants et les pinacles de l’église Sainte-Barbe"] }
+          - { file: 02.webp, alt: ["The church and the long white college above the gardens of Kutná Hora", "L’église et le long collège blanc au-dessus des jardins de Kutná Hora"] }
+          - { file: 03.webp, alt: ["Light through the high windows inside the church", "La lumière des hautes fenêtres à l’intérieur de l’église"] }
+      - id: cortina
+        name: [Cortina d’Ampezzo, Cortina d’Ampezzo]
+        country: "380"
+        lat: 46.5
+        lon: 12.1
+        text:
+          - "Villages in the Dolomites, under pale walls of rock."
+          - "Des villages des Dolomites, sous des parois de roche claire."
+        photos:
+          - { file: 01.webp, alt: ["A pale rock peak above dark forest and a meadow", "Un sommet de roche claire au-dessus d’une forêt sombre et d’un pré"] }
+          - { file: 02.webp, alt: ["A mountain lit by the evening sun, beside an old building with balconies", "Une montagne éclairée par le soleil du soir, à côté d’un vieux bâtiment à balcons"] }
+      - id: passo-pordoi
+        name: [Passo Pordoi, Passo Pordoi]
+        country: "380"
+        lat: 46.5
+        lon: 11.8
+        text:
+          - "A mountain pass at 2,239 metres, reached by hairpin bends."
+          - "Un col à 2239 mètres, au bout d’une route en lacets."
+        photos:
+          - { file: 01.webp, alt: ["A cable car on its way up to the cliffs above the pass", "Un téléphérique qui monte vers les falaises au-dessus du col"] }
+      - id: ortisei
+        name: [Ortisei, Ortisei]
+        country: "380"
+        lat: 46.6
+        lon: 11.7
+        text:
+          - "The main town of Val Gardena, known for its wood carvers."
+          - "La ville principale du Val Gardena, connue pour ses sculpteurs sur bois."
+        photos:
+          - { file: 01.webp, alt: ["Ortisei in its green valley, seen through wild plants", "Ortisei dans sa vallée verte, vue à travers les plantes sauvages"] }
+          - { file: 02.webp, alt: ["A white church with red trim and an onion-shaped bell tower", "Une église blanche aux bords rouges, avec un clocher à bulbe"] }
+      - id: alpe-di-siusi
+        name: [Alpe di Siusi, Alpe di Siusi]
+        country: "380"
+        lat: 46.5
+        lon: 11.6
+        text:
+          - "A high meadow with wooden huts, facing the peaks of Sassolungo."
+          - "Un haut pâturage avec ses cabanes de bois, face aux sommets du Sassolungo."
+        photos:
+          - { file: 01.webp, alt: ["A gravel path through a meadow in flower, towards wooden huts", "Un sentier de gravier dans un pré en fleurs, vers des cabanes de bois"] }
+          - { file: 02.webp, alt: ["The Sciliar mountain in the last sun, above the pines", "Le massif du Sciliar au dernier soleil, au-dessus des pins"] }
+          - { file: 03.webp, alt: ["Yellow wild flowers in the grass of the high meadow", "Des fleurs sauvages jaunes dans l’herbe du haut pâturage"] }
+      - id: bolzano
+        name: [Bolzano, Bolzano]
+        country: "380"
+        lat: 46.5
+        lon: 11.4
+        text:
+          - "Arcades and vineyards, where Italian and German share the street signs."
+          - "Des arcades et des vignes, là où l’italien et l’allemand partagent les panneaux."
+        photos:
+          - { file: 01.webp, alt: ["The cathedral of Bolzano, with its patterned roof and stone spire", "La cathédrale de Bolzano, avec son toit à motifs et sa flèche de pierre"] }
+      - id: toblino
+        name: [Lake Toblino, Lac de Toblino]
+        country: "380"
+        lat: 46.1
+        lon: 11.0
+        text:
+          - "A small castle on a peninsula, with mountains on both sides of the lake."
+          - "Un petit château sur une presqu’île, avec des montagnes des deux côtés du lac."
+        photos:
+          - { file: 01.webp, alt: ["The morning sun on Lake Toblino, from a terrace above the water", "Le soleil du matin sur le lac de Toblino, depuis une terrasse au-dessus de l’eau"] }
+          - { file: 02.webp, alt: ["The round tower of the castle, in pale stone", "La tour ronde du château, en pierre claire"] }
+      - id: lake-garda
+        name: [Lake Garda, Lac de Garde]
+        country: "380"
+        lat: 45.8
+        lon: 10.8
+        text:
+          - "The Varone waterfall inside its gorge, then the lemon terraces of Limone on the western shore."
+          - "La cascade de Varone au fond de sa gorge, puis les terrasses à citrons de Limone sur la rive ouest."
+        photos:
+          - { file: 01.webp, alt: ["Sailboats in a small harbour, with mountains around the lake", "Des voiliers dans un petit port, avec les montagnes autour du lac"] }
+          - { file: 02.webp, alt: ["Coloured houses with green shutters below grey cliffs in Limone", "Des maisons de couleur aux volets verts sous des falaises grises, à Limone"] }
+          - { file: 03.webp, alt: ["The Varone waterfall inside its cave, in blue light", "La cascade de Varone dans sa grotte, sous une lumière bleue"] }
+          - { file: 04.webp, alt: ["Red, white and pink flower beds in the garden of the waterfall", "Des massifs rouges, blancs et roses dans le jardin de la cascade"] }
+      - id: bergamo
+        name: [Bergamo, Bergame]
+        country: "380"
+        lat: 45.7
+        lon: 9.7
+        text:
+          - "The upper town behind its Venetian walls."
+          - "La ville haute derrière ses remparts vénitiens."
+        photos:
+          - { file: 01.webp, alt: ["The coloured marble front and dome of the Colleoni Chapel", "La façade de marbre coloré et la coupole de la chapelle Colleoni"] }
+          - { file: 02.webp, alt: ["The stone bell tower and its clock, over the old town hall", "Le campanile de pierre et son horloge, au-dessus de l’ancien palais communal"] }
+          - { file: 03.webp, alt: ["Gilded and painted ceilings inside the basilica", "Des plafonds peints et dorés à l’intérieur de la basilique"] }
+      - id: milan
+        name: [Milan, Milan]
+        country: "380"
+        lat: 45.5
+        lon: 9.2
+        text:
+          - "The marble spires of the cathedral and the glass roof of the Galleria next to it."
+          - "Les flèches de marbre de la cathédrale et la verrière de la Galleria, juste à côté."
+        photos:
+          - { file: 01.webp, alt: ["The glass dome of the Galleria Vittorio Emanuele II", "La coupole de verre de la Galleria Vittorio Emanuele II"] }
+          - { file: 02.webp, alt: ["The white marble spires of Milan Cathedral", "Les flèches de marbre blanc de la cathédrale de Milan"] }
+          - { file: 03.webp, alt: ["A spire with a statue on top, seen from the roof of the cathedral", "Une flèche surmontée d’une statue, vue du toit de la cathédrale"] }
+          - { file: 04.webp, alt: ["A long library room with old books up to the vaulted ceiling", "Une longue salle de bibliothèque, avec de vieux livres jusqu’à la voûte"] }
+
+  # Home: no year, no route. Only a few main places.
+  - title: [Home, Chez moi]
+    stops:
+      - id: montreal
+        name: [Montréal, Montréal]
+        country: "124"
+        lat: 45.5
+        lon: -73.6
+        text:
+          - "The skyline from Mount Royal, the old town and its port, Saint Joseph’s Oratory and the Lachine Canal."
+          - "La ville vue du mont Royal, le Vieux-Montréal et son port, l’oratoire Saint-Joseph et le canal de Lachine."
+        photos:
+          - { file: 01.webp, alt: ["The towers of downtown Montréal at dusk, seen from Mount Royal", "Les tours du centre-ville de Montréal au crépuscule, vues du mont Royal"] }
+          - { file: 02.webp, alt: ["Bonsecours Market and its silver dome in the old town", "Le marché Bonsecours et son dôme argenté dans le Vieux-Montréal"] }
+          - { file: 03.webp, alt: ["Saint Joseph’s Oratory on its hill, in evening light", "L’oratoire Saint-Joseph sur sa colline, dans la lumière du soir"] }
+          - { file: 04.webp, alt: ["A red brick warehouse along the Lachine Canal at sunset", "Un entrepôt de brique rouge au bord du canal de Lachine, au coucher du soleil"] }
+          - { file: 05.webp, alt: ["The Five Roses flour mill, with its silos, behind the canal", "La minoterie Five Roses et ses silos, derrière le canal"] }
