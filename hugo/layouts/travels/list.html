@@ -1,84 +1,86 @@
 {{- /*
-  Travels: every trip in order, with photos, next to a globe that follows the reading position.
+  Travels: a 3D map with a panel beside it that goes from the trips to their places and to the photos of one place.
+  The panel is one list. Without JavaScript the same list is simply shown whole, with no map.
   Data: data/travels.yaml. Photos: assets/travels/<place id>/. How to add a trip: docs/development/travels.md.
 */ -}}
 {{ define "main" }}
 {{- $fr := eq .Lang "fr" -}}{{- $i := cond $fr 1 0 -}}
 {{- $data := hugo.Data.travels -}}
-{{- $seen := newScratch -}}{{- $ids := slice -}}{{- $names := slice -}}
+{{- $seen := newScratch -}}{{- $ids := slice $data.home.country -}}
 {{- range $data.trips }}{{ range .stops }}
   {{- $ids = $ids | append .country -}}
   {{- if not (index $data.countries .country) }}{{ errorf "travels.yaml: country %q of %q has no name" .country .id }}{{ end -}}
 {{- end }}{{ end -}}
-{{- $ids = $ids | uniq -}}
-{{- range $ids }}{{ $names = $names | append (dict "id" . "name" (index (index $data.countries .) $i)) }}{{ end -}}
 {{- $css := resources.Get "labs/travels.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-<article class="catalog travels not-prose" data-travels data-home-lat="{{ $data.home.lat }}" data-home-lon="{{ $data.home.lon }}">
+<article class="catalog travels not-prose" data-travels data-view="trips" data-home-lat="{{ $data.home.lat }}" data-home-lon="{{ $data.home.lon }}">
   <header class="trip-head">
     <h1>{{ .Title }}</h1>
     <p class="catalog-lead">{{ .Description }}</p>
-    <form class="trip-find" hidden>
-      <label>{{ if $fr }}Trouver un lieu{{ else }}Find a place{{ end }}<input type="search" autocomplete="off"></label>
-      <label>{{ if $fr }}Pays{{ else }}Country{{ end }}
-        <select><option value="">{{ if $fr }}Tous{{ else }}All{{ end }}</option>{{ range sort $names "name" }}<option value="{{ .id }}">{{ .name }}</option>{{ end }}</select>
-      </label>
+  </header>
+
+  <div class="trip-map" data-world="{{ "labs/travels/world.json" | relURL }}" data-countries="{{ delimit ($ids | uniq) " " }}">
+    <div class="trip-stage" tabindex="0" role="group" aria-label="{{ if $fr }}Carte 3D des voyages. Les flèches la font tourner, plus et moins changent le zoom. Les lieux sont dans la liste.{{ else }}3D map of the trips. Arrow keys turn it, plus and minus zoom. The places are in the list.{{ end }}">
+      <canvas aria-hidden="true"></canvas>
+      <div class="trip-pins" aria-hidden="true"></div>
+    </div>
+    <div class="trip-tools">
+      <button type="button" data-zoom="0.6" aria-label="{{ if $fr }}Zoom avant{{ else }}Zoom in{{ end }}">+</button>
+      <button type="button" data-zoom="1.6" aria-label="{{ if $fr }}Zoom arrière{{ else }}Zoom out{{ end }}">−</button>
+    </div>
+  </div>
+
+  <div class="trip-side">
+    <form class="trip-find">
+      <label>{{ if $fr }}Trouver une ville, un pays ou une année{{ else }}Find a city, a country or a year{{ end }}<input type="search" autocomplete="off" enterkeyhint="go"></label>
     </form>
     <p class="trip-status" role="status"
       data-none="{{ if $fr }}Aucun lieu ne correspond.{{ else }}No place matches.{{ end }}"
       data-one="{{ if $fr }}1 lieu{{ else }}1 place{{ end }}"
       data-many="{{ if $fr }}% lieux{{ else }}% places{{ end }}"></p>
-  </header>
+    <button type="button" class="trip-back">{{ if $fr }}Tous les voyages{{ else }}All trips{{ end }}</button>
 
-  <div class="trip-map" data-world="{{ "labs/travels/world.json" | relURL }}" data-countries="{{ delimit (append $data.home.country $ids | uniq) " " }}" hidden>
-    <div class="trip-stage" tabindex="0" role="group" aria-label="{{ if $fr }}Globe des voyages. Les flèches le font tourner, plus et moins changent le zoom.{{ else }}Globe of the trips. Arrow keys turn it, plus and minus zoom.{{ end }}">
-      <canvas aria-hidden="true"></canvas>
-      <ul class="trip-pins"></ul>
+    <div class="trip-list">
+      {{- range $t, $trip := $data.trips }}
+      {{- $tid := printf "trip-%s" (index $trip.stops 0).id }}
+      <section class="trip" id="{{ $tid }}" aria-labelledby="{{ $tid }}-title">
+        <h2 id="{{ $tid }}-title"><a href="#{{ $tid }}"><span class="trip-title">{{ index $trip.title $i }}</span>{{ with $trip.year }} <span class="trip-year">{{ . }}</span>{{ end }}</a></h2>
+        {{- range $trip.stops }}
+        {{- $stop := . -}}{{- $name := index .name $i -}}{{- $country := index (index $data.countries .country) $i -}}
+        {{- if $seen.Get .id }}{{ errorf "travels.yaml: place id %q is used twice" .id }}{{ end }}{{ $seen.Set .id true }}
+        {{- $photos := slice -}}
+        {{- range $k, $entry := .photos -}}
+          {{- $file := printf "travels/%s/%s" $stop.id $entry.file -}}
+          {{- with resources.Get $file }}{{ $photos = $photos | append (dict "image" . "alt" $entry.alt) }}{{ else }}{{ errorf "travels.yaml: photo assets/%s is missing" $file }}{{ end -}}
+        {{- end }}
+        <article class="trip-stop" id="{{ .id }}" data-stop data-lat="{{ .lat }}" data-lon="{{ .lon }}" data-find="{{ delimit (slice $name $country ($trip.year | default "") (index .text $i)) " " }}">
+          {{- with index $photos 0 }}
+          <img class="trip-thumb" src="{{ (.image.Fill "144x144 webp q80").RelPermalink }}" width="144" height="144" alt="" loading="lazy" decoding="async">
+          {{- end }}
+          <h3><a href="#{{ .id }}">{{ $name }}</a></h3>
+          <p class="trip-where">{{ $country }}{{ with $trip.year }}<span>, {{ . }}</span>{{ end }}</p>
+          <p class="trip-text">{{ index .text $i }}</p>
+          {{- with $photos }}
+          <div class="trip-photos">
+            {{- range $n, $p := . }}
+            {{- /* The file itself is the large size: travel_photos.py has already limited and compressed it. */ -}}
+            {{- $large := .image -}}{{- $small := $large.Fit "480x480 webp q78" -}}{{- $mid := $large.Fit "960x960 webp q80" }}
+            <a href="{{ $large.RelPermalink }}" data-w="{{ $large.Width }}" data-h="{{ $large.Height }}" data-caption="{{ $name }}, {{ $country }}{{ with $trip.year }}, {{ . }}{{ end }}">
+              <img src="{{ $mid.RelPermalink }}" srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $mid.RelPermalink }} {{ $mid.Width }}w" sizes="{{ if $n }}(min-width: 1000px) 13rem, 50vw{{ else }}(min-width: 1000px) 26rem, 100vw{{ end }}" width="{{ $mid.Width }}" height="{{ $mid.Height }}" alt="{{ index .alt $i }}" loading="lazy" decoding="async">
+            </a>
+            {{- end }}
+          </div>
+          {{- end }}
+        </article>
+        {{- end }}
+      </section>
+      {{- end }}
     </div>
-    <div class="trip-tools">
+
+    <div class="trip-steps">
       <button type="button" data-step="-1">{{ if $fr }}Précédent{{ else }}Previous{{ end }}</button>
       <button type="button" data-step="1">{{ if $fr }}Suivant{{ else }}Next{{ end }}</button>
-      <button type="button" data-whole>{{ if $fr }}Tout voir{{ else }}Show all{{ end }}</button>
-      <button type="button" class="trip-zoom" data-zoom="0.6" aria-label="{{ if $fr }}Zoom avant{{ else }}Zoom in{{ end }}">+</button>
-      <button type="button" class="trip-zoom" data-zoom="1.6" aria-label="{{ if $fr }}Zoom arrière{{ else }}Zoom out{{ end }}">−</button>
     </div>
-  </div>
-
-  <div class="trip-list">
-    {{- range $t, $trip := $data.trips }}
-    <section class="trip" aria-labelledby="trip-{{ $t }}">
-      <h2 id="trip-{{ $t }}">{{ index $trip.title $i }}{{ with $trip.year }} <span>{{ . }}</span>{{ end }}</h2>
-      {{- range $trip.stops }}
-      {{- $stop := . -}}{{- $name := index .name $i -}}{{- $country := index (index $data.countries .country) $i -}}
-      {{- if $seen.Get .id }}{{ errorf "travels.yaml: place id %q is used twice" .id }}{{ end }}{{ $seen.Set .id true }}
-      {{- $photos := slice -}}
-      {{- range $k, $entry := .photos -}}
-        {{- $file := printf "travels/%s/%s" $stop.id $entry.file -}}
-        {{- with resources.Get $file }}{{ $photos = $photos | append (dict "image" . "alt" $entry.alt) }}{{ else }}{{ errorf "travels.yaml: photo assets/%s is missing" $file }}{{ end -}}
-      {{- end -}}
-      {{- $thumb := "" }}{{ with index $photos 0 }}{{ $thumb = (.image.Fill "112x112 webp q80").RelPermalink }}{{ end }}
-      <article class="trip-stop" id="{{ .id }}" data-stop data-trip="{{ $t }}" data-lat="{{ .lat }}" data-lon="{{ .lon }}" data-country="{{ .country }}" data-thumb="{{ $thumb }}" data-find="{{ delimit (slice $name $country ($trip.year | default "") (index $trip.title $i) (index .text $i)) " " }}">
-        <h3>{{ $name }}</h3>
-        <p class="trip-where">{{ $country }}</p>
-        <p>{{ index .text $i }}</p>
-        {{- with $photos }}
-        <div class="trip-photos">
-          {{- range $n, $p := . }}
-          {{- /* The file itself is the large size: travel_photos.py has already limited and compressed it. */ -}}
-          {{- $large := .image -}}{{- $small := $large.Fit "720x720 webp q78" -}}{{- $mid := $small -}}
-          {{- /* The first photo fills the column, and so does the second when there are only two: they need a larger size. */ -}}
-          {{- $wide := or (eq $n 0) (eq (len $photos) 2) -}}
-          {{- if $wide }}{{ $mid = $large.Fit "1100x1100 webp q80" }}{{ end -}}
-          <a href="{{ $large.RelPermalink }}" data-w="{{ $large.Width }}" data-h="{{ $large.Height }}" data-caption="{{ $name }}, {{ $country }}{{ with $trip.year }}, {{ . }}{{ end }}" style="--r:{{ div (float $large.Width) $large.Height | printf "%.3f" | safeCSS }}">
-            <img src="{{ $mid.RelPermalink }}" {{ if $wide }}srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $mid.RelPermalink }} {{ $mid.Width }}w" sizes="(min-width: 1000px) 44vw, 100vw"{{ end }} width="{{ $mid.Width }}" height="{{ $mid.Height }}" alt="{{ index .alt $i }}" loading="lazy" decoding="async">
-          </a>
-          {{- end }}
-        </div>
-        {{- end }}
-      </article>
-      {{- end }}
-    </section>
-    {{- end }}
   </div>
 
   <dialog class="trip-viewer" aria-label="{{ if $fr }}Photo agrandie{{ else }}Enlarged photo{{ end }}">

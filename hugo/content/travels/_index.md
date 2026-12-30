@@ -1,6 +1,6 @@
 ---
 title: Travels
-description: "The places I have travelled to, in order, with my own photos of the landscapes, streets and buildings, on a globe you can turn."
+description: "The cities and landscapes I have seen on my travels, year by year, with my own photos, on a 3D map you can turn and zoom."
 translationKey: travels
 outputs: ["HTML", "Context"]
 ---

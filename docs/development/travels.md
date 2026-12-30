@@ -1,6 +1,6 @@
 # Travels page
 
-`/blog/travels/` (`/blog/fr/travels/`): every trip in order, with photos, beside a 3D globe that follows the reading position.
+`/blog/travels/` (`/blog/fr/travels/`): a 3D map of every trip, with a panel that goes from the trips to their places and to the photos of one place.
 
 ## Files
 
@@ -9,7 +9,7 @@
 | Trips, places, texts, alt texts (EN and FR) | [`hugo/data/travels.yaml`](../../hugo/data/travels.yaml) |
 | Photos, one folder per place | `hugo/assets/travels/<place id>/` |
 | Page | [`hugo/layouts/travels/list.html`](../../hugo/layouts/travels/list.html) |
-| Globe, search, photo viewer | [`hugo/assets/labs/travels.js`](../../hugo/assets/labs/travels.js), `travels.css` |
+| Map, panel, search, photo viewer | [`hugo/assets/labs/travels.js`](../../hugo/assets/labs/travels.js), `travels.css` |
 | Country borders | `hugo/static/labs/travels/world.json`, made by [`travel_world.mjs`](../../scripts/build/travel_world.mjs) |
 | Markdown view for agents | [`hugo/layouts/travels/list.context.md`](../../hugo/layouts/travels/list.context.md) |
 | Browser test | [`tools/ux-audit/e2e/travels.spec.ts`](../../tools/ux-audit/e2e/travels.spec.ts) |
@@ -32,7 +32,7 @@
 
 The line of each trip leaves from `home`, goes through the places in order and comes back. The last entry, home itself, has no year and no line.
 
-When a photo holds no location and the town is unknown, use a point for the country or the coast, and say so in a comment.
+When a photo holds no location and the town is unknown, leave the place out.
 
 The page is tested in both languages, on desktop and phone:
 
@@ -52,8 +52,14 @@ The page says where a trip went, never where someone is or lives.
 
 `--check` fails on metadata left in a file, coordinates that are too exact, a missing translation or alt text, and photos that are not on the page.
 
-## Globe
+## Panel
 
-Drawn with WebGL 2, without a 3D library. It draws only when something moves, and the borders load when the map comes into view. Without JavaScript or WebGL the page is the list of trips with its photos. With reduced motion the globe jumps to a place instead of turning.
+The panel is the list of trips written by `list.html`. `data-view` on the page says which part of it shows: `trips`, `trip`, `place` or `find` (search results). Opening a trip or a place changes the address, so a link such as `/blog/travels/#reykjavik` opens it, and the Back button works. Without JavaScript the same list shows whole, with every photo.
 
-The borders are [Natural Earth](https://www.naturalearthdata.com/) 1:50m (public domain) through `world-atlas`. `hugo/assets/labs/vendor/earcut.js` cuts them in triangles (ISC licence, in the file).
+## Map
+
+Drawn with WebGL 2, without a 3D library. Countries have a height, and the ones on the list stand taller. It draws only when something moves. Without WebGL the panel works alone. With reduced motion the map jumps to a place instead of flying there.
+
+The wheel zooms. When the whole globe shows, the next turn of the wheel scrolls the page.
+
+The borders are [Natural Earth](https://www.naturalearthdata.com/) 1:50m (public domain) through `world-atlas`. `hugo/assets/labs/vendor/earcut.js` cuts them in triangles (ISC licence, in the file). A shape that crosses the 180° line, such as Russia, has its longitudes made continuous first. Otherwise it is filled around the whole globe.

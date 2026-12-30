@@ -1,6 +1,6 @@
 ---
 title: Voyages
-description: "Les endroits où j’ai voyagé, dans l’ordre, avec mes photos de paysages, de rues et de bâtiments, sur un globe à faire tourner."
+description: "Les villes et les paysages que j’ai vus en voyage, année après année, avec mes photos, sur une carte 3D à faire tourner et à agrandir."
 translationKey: travels
 outputs: ["HTML", "Context"]
 ---

@@ -15,7 +15,6 @@ countries:
   "348": [Hungary, Hongrie]
   "352": [Iceland, Islande]
   "380": [Italy, Italie]
-  "484": [Mexico, Mexique]
   "504": [Morocco, Maroc]
   "528": [Netherlands, Pays-Bas]
   "578": [Norway, Norvège]
@@ -184,38 +183,6 @@ trips:
           - { file: 03.webp, alt: ["Waves breaking on black rocks, with turquoise water behind", "Des vagues qui se brisent sur des rochers noirs, devant une eau turquoise"] }
           - { file: 04.webp, alt: ["A white sand beach with straw parasols and calm water", "Une plage de sable blanc avec des parasols de paille et une eau calme"] }
 
-  - year: 2015
-    title: [Cuba, Cuba]
-    stops:
-      # Country-level point: the photos hold no location.
-      - id: cuba-2015
-        name: [Cuban coast, Côte cubaine]
-        country: "192"
-        lat: 22.0
-        lon: -79.5
-        text:
-          - "A week by the sea in winter: white sand, palms and shallow water."
-          - "Une semaine à la mer en hiver : sable blanc, palmiers et eau peu profonde."
-        photos:
-          - { file: 01.webp, alt: ["A palm tree on a grassy dune by the sea", "Un palmier sur une dune herbeuse au bord de la mer"] }
-
-  - year: 2015
-    title: [Mexico, Mexique]
-    stops:
-      # Country-level point: the photos hold no location.
-      - id: mexico
-        name: [Mexican coast, Côte mexicaine]
-        country: "484"
-        lat: 23.6
-        lon: -102.6
-        text:
-          - "A rocky shore with tide pools, palms and big skies."
-          - "Une côte rocheuse avec des bassins de marée, des palmiers et de grands ciels."
-        photos:
-          - { file: 01.webp, alt: ["A rocky shore covered in red seaweed under a cloudy sky", "Une côte rocheuse couverte d’algues rouges sous un ciel nuageux"] }
-          - { file: 02.webp, alt: ["Tide pools between the rocks, with a red flag on a pole", "Des bassins de marée entre les rochers, avec un drapeau rouge sur un mât"] }
-          - { file: 03.webp, alt: ["Tall palm trees against a grey sky", "De grands palmiers devant un ciel gris"] }
-
   - year: 2018
     title: [Florida, Floride]
     stops:
@@ -284,20 +251,6 @@ trips:
           - "Trails between waterfalls in the cloud forest."
           - "Des sentiers d’une cascade à l’autre dans la forêt de nuages."
         photos: []
-      # Point on the central Pacific coast: the photos hold no location.
-      - id: costa-rica-pacific
-        name: [Pacific coast, Côte du Pacifique]
-        country: "188"
-        lat: 9.5
-        lon: -84.3
-        text:
-          - "A beach between two green headlands, forest down to the sand, and red sunsets."
-          - "Une plage entre deux caps verts, la forêt jusqu’au sable et des couchers de soleil rouges."
-        photos:
-          - { file: 01.webp, alt: ["A red sunset over the Pacific, with palm trees in silhouette", "Un coucher de soleil rouge sur le Pacifique, avec des palmiers en silhouette"] }
-          - { file: 02.webp, alt: ["A sandy bay closed by a wooded headland", "Une baie de sable fermée par une pointe boisée"] }
-          - { file: 03.webp, alt: ["Green mountains under a long band of cloud", "Des montagnes vertes sous une longue bande de nuages"] }
-          - { file: 04.webp, alt: ["The tall roots of a tropical tree near the shore", "Les hautes racines d’un arbre tropical près du rivage"] }
 
   - year: 2021
     title: [Around Lake Ontario, Autour du lac Ontario]
@@ -342,20 +295,6 @@ trips:
         photos:
           - { file: 01.webp, alt: ["Two Canada geese on rocks in the lake, with the towers of Burlington behind", "Deux bernaches du Canada sur des rochers dans le lac, devant les tours de Burlington"] }
           - { file: 02.webp, alt: ["A shallow creek between round stones and trees", "Un ruisseau peu profond entre des pierres rondes et des arbres"] }
-
-  - year: 2021
-    title: [Cuba, Cuba]
-    stops:
-      # Country-level point: the photos hold no location.
-      - id: cuba-2021
-        name: [Cuban coast, Côte cubaine]
-        country: "192"
-        lat: 22.0
-        lon: -79.5
-        text:
-          - "Back to the beach at the end of the year, for the sunsets."
-          - "Retour à la plage en fin d’année, pour les couchers de soleil."
-        photos: []
 
   - year: 2022
     title: [Miami, Miami]
