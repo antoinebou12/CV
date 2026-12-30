@@ -6,7 +6,7 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/posts/dimension-rust-math-rendering/index.md
 - Publié: 2026-10-23
-- Mis à jour: 2026-12-24
+- Mis à jour: 2026-12-30
 - Tags: Rust, Graphics, Linear Algebra, Wgpu
 - Auteur: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
@@ -40,7 +40,7 @@ La boucle s'arrête aussi après un nombre de tours fixé. Si la cible est hors 
 
 Ces bras exécutent le vrai code Rust, converti en JavaScript. Éloignez la balle, puis changez la façon de chercher.
 
-Le module `physics` suit la même idée avec des particules, des corps rigides et des corps mous, tous traités par un seul solveur à base de positions appelé XPBD.
+Le module `physics` suit la même idée avec des particules, des corps rigides et des corps mous. Il a commencé avec un seul solveur à base de positions, appelé XPBD. D'autres l'ont rejoint depuis, pour qu'on puisse les comparer sur une même scène.
 
 *À base de positions* veut dire que le solveur laisse d'abord les choses bouger, puis répare le résultat. Supposons que deux particules soient reliées par une tige de longueur 1 et que, une fois la gravité passée, elles se trouvent à 1,2 l'une de l'autre. L'erreur est de 0,2 : le solveur les rapproche donc de 0,2 au total. La plus légère bouge davantage. Si elle pèse 1 et l'autre 3, elle parcourt 0,15 et sa partenaire 0,05.
 
@@ -61,6 +61,12 @@ Plongements | https://antoinebou12.github.io/Dimension/mathlib/recommendation/ |
 La [démo de physique](https://antoinebou12.github.io/Dimension/physics/), où l'on peut laisser tomber des sphères, des boîtes et un bloc de gelée, s'ouvre mieux dans son propre onglet.
 
 Séparer le code de plateforme de la scène et des calculs rend tout cela possible. La même scène s'ouvre dans une fenêtre native ou un canevas web, et seule une mince couche fait la différence.
+
+## Des démos séparées à un seul studio
+
+Chacune de ces pages montre une idée. En décembre 2026, elles ont trouvé un lieu commun : [Dimension Studio](https://antoinebou12.github.io/Dimension/editor/), un éditeur où des boîtes, de l'eau, des formes molles et un bras robotisé partagent une même scène. On ajoute des objets, on change leur frottement ou le solveur, on appuie sur Play, et on envoie le résultat à quelqu'un sous forme de lien.
+
+La [page du projet](https://antoineboucher.info/CV/blog/fr/projects/notes/dimension/#dimension-studio) explique son fonctionnement, avec une petite rampe à incliner et six scènes qui s'ouvrent dans le Studio.
 
 ## La suite
 

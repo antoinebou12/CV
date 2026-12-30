@@ -117,7 +117,7 @@ Each entry links the HTML page and its Markdown view (append `index.md` to the U
 - [donneesqc-mcp: ask Québec's open data questions](https://antoineboucher.info/CV/blog/projects/notes/donneesqc-mcp/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/donneesqc-mcp/index.md) · 2026-10-23
   An MCP server that lets an AI agent search, query and map Québec and Montréal open data, with a Montréal neighbourhood dashboard.
 - [Dimension: a graphics and physics workspace in Rust](https://antoineboucher.info/CV/blog/projects/notes/dimension/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/dimension/index.md) · 2026-10-23
-  A Rust workspace for learning graphics from the matrix up: linear algebra, rendering, kinematics and physics you can run in a browser.
+  Build a physics scene in Dimension Studio, or open one of 200 live demos. Everything runs on math, collision and physics code I wrote in Rust.
 - [DasherControl: a home lab dashboard in Rust and Vue](https://antoineboucher.info/CV/blog/projects/notes/dashercontrol/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/dashercontrol/index.md) · 2026-10-23
   A self-hosted dashboard where you arrange web apps, shortcuts and a small Docker panel on a grid, for people who run a few services at home.
 - [D2COpenAIPlugin: diagram links for ChatGPT](https://antoineboucher.info/CV/blog/projects/notes/d2copenaiplugin/) — [Markdown](https://antoineboucher.info/CV/blog/projects/notes/d2copenaiplugin/index.md) · 2026-10-23

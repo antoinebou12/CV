@@ -33,7 +33,7 @@ Generated: 2026-12-30
 - [CV](https://antoineboucher.info/CV/blog/projects/notes/cv/index.md): Source of antoineboucher.info/CV: bilingual HTML CV, LaTeX PDFs, JSON résumé and a Hugo blog with project pages.
 - [D2COpenAIPlugin](https://antoineboucher.info/CV/blog/projects/notes/d2copenaiplugin/index.md): FastAPI ChatGPT-plugin backend that turns PlantUML, Mermaid, D2 or Kroki source into diagram links.
 - [DasherControl](https://antoineboucher.info/CV/blog/projects/notes/dashercontrol/index.md): Rust (Rocket) and Vue dashboard for a home lab: grid workspaces of applets plus basic Docker container control.
-- [Dimension](https://antoineboucher.info/CV/blog/projects/notes/dimension/index.md): A Rust workspace around mathlib: linear algebra, wgpu rendering, parsers, physics and geometry, with WASM demos.
+- [Dimension](https://antoineboucher.info/CV/blog/projects/notes/dimension/index.md): A studio for physics scenes and over 200 live demos, all built on one Rust math library.
 - [donneesqc-mcp](https://antoineboucher.info/CV/blog/projects/notes/donneesqc-mcp/index.md): An MCP server that lets AI agents search, query in SQL and map Québec and Montréal open data in conversation.
 - [ESP32-7SEG](https://antoineboucher.info/CV/blog/projects/notes/esp32-7seg/index.md): ESP32 firmware and an Android app that drive an I2C 7-segment display as a countdown or stopwatch over Wi-Fi.
 - [FlashGames](https://antoineboucher.info/CV/blog/projects/notes/flashgames/index.md): A browser page that replays three Flash games from 2010 through the Ruffle emulator, with no plugin needed.
