@@ -117,7 +117,24 @@ function news() {
   return out + dot(975, 450, 34, C.panel, { stroke: C.soft, 'stroke-width': 4 }) + path('M961 450h28', { stroke: C.soft });
 }
 
+/* What LOG 121 opens, from data/ets_courses.yaml. Orange: courses he later taught. */
+function courses() {
+  const w = 132, h = 58, X = [186, 360, 536, 712, 886];
+  const at = { 'GTI 100': [0, 286], 'LOG 121': [1, 286], 'GTI 311': [2, 52], 'LOG 320': [2, 130], 'GTI 350': [2, 208], 'GTI 525': [2, 286], 'GTI 619': [2, 364], 'GTI 411': [2, 442], 'GTI 320': [2, 520], 'GTI 660': [3, 91], 'GTI 611': [3, 169], 'GTI 778': [4, 169] };
+  const links = [['GTI 100', 'LOG 121'], ...['GTI 311', 'LOG 320', 'GTI 350', 'GTI 525', 'GTI 619', 'GTI 411', 'GTI 320'].map(c => ['LOG 121', c]), ['GTI 311', 'GTI 660'], ['LOG 320', 'GTI 660'], ['LOG 320', 'GTI 611'], ['GTI 611', 'GTI 778']];
+  const out = links.map(([a, b]) => {
+    const [x1, y1, x2, y2] = [X[at[a][0]] + w, at[a][1] + h / 2, X[at[b][0]], at[b][1] + h / 2], m = (x1 + x2) / 2;
+    return path(`M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`, { stroke: C.soft, 'stroke-width': 4 });
+  }).join('');
+  return out + Object.entries(at).map(([c, [i, y]]) => {
+    const hub = c === 'LOG 121', warm = c === 'GTI 660' || c === 'GTI 320';
+    return box(X[i], y, w, h, { fill: hub ? C.teal : C.panel, stroke: hub ? C.teal : warm ? C.warm : C.edge, 'stroke-width': 4 })
+      + el('text', { x: X[i] + w / 2, y: y + 38, fill: hub ? C.bg : C.ink, 'text-anchor': 'middle', 'font-family': 'Segoe UI, sans-serif', 'font-weight': 600, 'font-size': 27 }, c);
+  }).join('');
+}
+
 const covers = {
+  'ets-courses-timeline': courses,
   'ainewstracker-financial-news': news,
   'home-wifi-audit-with-claude': wifi,
   'xbox-gta-6-saves-to-pc': saves,
