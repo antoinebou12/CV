@@ -25,7 +25,7 @@ countries:
 
 trips:
   - year: 2014
-    title: ["France, Spain, Morocco and Portugal", "France, Espagne, Maroc et Portugal"]
+    title: ["France, Italy, Spain, Morocco and Portugal", "France, Italie, Espagne, Maroc et Portugal"]
     stops:
       - id: bayeux
         name: [Bayeux, Bayeux]
@@ -35,7 +35,20 @@ trips:
         text:
           - "A small Norman town around its cathedral, and the home of the Bayeux Tapestry."
           - "Une petite ville normande autour de sa cathédrale, où l’on voit la tapisserie de Bayeux."
-        photos: []
+        photos:
+          - { file: 01.webp, alt: ["An old stone watermill and its wheel on a calm river, with a bridge in the distance", "Un vieux moulin de pierre et sa roue au bord d’une rivière calme, avec un pont au loin"] }
+      - id: normandy
+        name: [Normandy coast, Côte de Normandie]
+        country: "250"
+        lat: 49.4
+        lon: -1.0
+        text:
+          - "The cliffs of Pointe du Hoc and the beaches of the 1944 landings."
+          - "Les falaises de la pointe du Hoc et les plages du débarquement de 1944."
+        photos:
+          - { file: 01.webp, alt: ["The rock needle of Pointe du Hoc above a shore of stones and green seaweed at low tide", "L’aiguille de la pointe du Hoc au-dessus d’une grève de pierres et d’algues vertes, à marée basse"] }
+          - { file: 02.webp, alt: ["Grassy cliffs and a tall rock over a grey sea, with gulls in the mist", "Des falaises herbeuses et un grand rocher devant une mer grise, avec des goélands dans la brume"] }
+          - { file: 03.webp, alt: ["Red poppies in tall green grass", "Des coquelicots rouges dans de hautes herbes vertes"] }
       - id: chenonceau
         name: [Chenonceau, Chenonceau]
         country: "250"
@@ -44,7 +57,30 @@ trips:
         text:
           - "The château in the Loire Valley that crosses the river Cher on its arches."
           - "Le château de la Loire qui traverse le Cher sur ses arches."
-        photos: []
+        photos:
+          - { file: 01.webp, alt: ["The white towers and long gallery of the château de Chenonceau under a blue sky", "Les tours blanches et la longue galerie du château de Chenonceau sous un ciel bleu"] }
+          - { file: 02.webp, alt: ["Two arches of the château’s gallery over the river Cher", "Deux arches de la galerie du château au-dessus du Cher"] }
+      - id: amboise
+        name: [Amboise, Amboise]
+        country: "250"
+        lat: 47.4
+        lon: 1.0
+        text:
+          - "A royal château on the walls above the Loire."
+          - "Un château royal sur ses remparts, au-dessus de la Loire."
+        photos:
+          - { file: 01.webp, alt: ["The château d’Amboise lit by the evening sun under dark clouds", "Le château d’Amboise éclairé par le soleil du soir sous des nuages sombres"] }
+      - id: azay-le-rideau
+        name: [Azay-le-Rideau, Azay-le-Rideau]
+        country: "250"
+        lat: 47.3
+        lon: 0.5
+        text:
+          - "A small Renaissance château on an island in the river Indre."
+          - "Un petit château de la Renaissance sur une île de l’Indre."
+        photos:
+          - { file: 01.webp, alt: ["The château d’Azay-le-Rideau and its reflection in still water", "Le château d’Azay-le-Rideau et son reflet dans l’eau immobile"] }
+          - { file: 02.webp, alt: ["The slate roofs and pointed turrets of the château, with trees on both sides", "Les toits d’ardoise et les tourelles pointues du château, entre les arbres"] }
       - id: sarlat
         name: [Sarlat and the Dordogne, Sarlat et la Dordogne]
         country: "250"
@@ -58,6 +94,18 @@ trips:
           - { file: 02.webp, alt: ["The round stone walls and square tower of a castle in the Dordogne", "Les murs ronds et la tour carrée d’un château de la Dordogne"] }
           - { file: 03.webp, alt: ["Fields and farms in the Dordogne valley, seen from the top of a castle wall", "Des champs et des fermes dans la vallée de la Dordogne, vus du haut d’un mur de château"] }
           - { file: 04.webp, alt: ["The steep tiled roofs of a village at the foot of a castle", "Les toits de tuiles pentus d’un village au pied d’un château"] }
+      - id: cordes-sur-ciel
+        name: [Cordes-sur-Ciel, Cordes-sur-Ciel]
+        country: "250"
+        lat: 44.1
+        lon: 2.0
+        text:
+          - "A medieval village on a hilltop, with cobbled streets and fortified gates."
+          - "Un village médiéval au sommet d’une colline, avec ses rues pavées et ses portes fortifiées."
+        photos:
+          - { file: 01.webp, alt: ["A cobbled street with wisteria, red awnings and a black dog", "Une rue pavée avec une glycine, des auvents rouges et un chien noir"] }
+          - { file: 02.webp, alt: ["A stone gateway over a cobbled street, with old houses on the other side", "Une porte de pierre au-dessus d’une rue pavée, avec de vieilles maisons de l’autre côté"] }
+          - { file: 03.webp, alt: ["Green hills seen over a wall covered with lichen", "Des collines vertes vues par-dessus un mur couvert de lichen"] }
       - id: albi
         name: [Albi, Albi]
         country: "250"
@@ -111,6 +159,29 @@ trips:
           - { file: 01.webp, alt: ["A narrow lane with stone steps between old houses", "Une ruelle avec des marches de pierre entre de vieilles maisons"] }
           - { file: 02.webp, alt: ["A stone church with a small bell tower under a grey sky", "Une église de pierre avec un petit clocher sous un ciel gris"] }
           - { file: 03.webp, alt: ["A red geranium flower in front of a cobbled lane", "Une fleur de géranium rouge devant une ruelle pavée"] }
+      - id: la-turbie
+        name: [La Turbie, La Turbie]
+        country: "250"
+        lat: 43.7
+        lon: 7.4
+        text:
+          - "A village high above Monaco, with the monument that Rome built to Augustus."
+          - "Un village perché au-dessus de Monaco, avec le monument que Rome a élevé à Auguste."
+        photos:
+          - { file: 01.webp, alt: ["Monaco and its harbour seen from the hills, with the blue sea behind", "Monaco et son port vus des hauteurs, avec la mer bleue derrière"] }
+          - { file: 02.webp, alt: ["The white columns of the Trophy of Augustus on its high stone base", "Les colonnes blanches du Trophée d’Auguste sur son haut socle de pierre"] }
+      - id: savona
+        name: [Savona, Savone]
+        country: "380"
+        lat: 44.3
+        lon: 8.5
+        text:
+          - "A port in Liguria, with painted houses and a fortress by the sea."
+          - "Un port de Ligurie, avec des façades peintes et une forteresse au bord de la mer."
+        photos:
+          - { file: 01.webp, alt: ["The towers and roofs of Savona below the hills, framed by a brick window of the fortress", "Les tours et les toits de Savone au pied des collines, encadrés par une fenêtre de brique de la forteresse"] }
+          - { file: 02.webp, alt: ["A painted house with green shutters and an iron balcony", "Une maison peinte aux volets verts avec un balcon de fer"] }
+          - { file: 03.webp, alt: ["A cloister with hanging vines around a small lawn", "Un cloître aux vignes tombantes autour d’une petite pelouse"] }
       - id: cadiz
         name: [Cádiz, Cadix]
         country: "724"

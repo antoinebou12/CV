@@ -58,7 +58,7 @@ The panel is the list of trips written by `list.html`. `data-view` on the page s
 
 ## Map
 
-Drawn with WebGL 2, without a 3D library. Countries have a height, and the ones on the list stand taller. It draws only when something moves. Without WebGL the panel works alone. With reduced motion the map jumps to a place instead of flying there.
+Drawn with WebGL 2, without a 3D library. Countries have a height, and the ones on the list stand taller. Only the land within about 5000 km of a place on the list does: a trip to France does not raise French Guiana. It draws only when something moves. Without WebGL the panel works alone. With reduced motion the map jumps to a place instead of flying there.
 
 The wheel zooms. When the whole globe shows, the next turn of the wheel scrolls the page.
 

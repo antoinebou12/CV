@@ -6,9 +6,8 @@
 {{ define "main" }}
 {{- $fr := eq .Lang "fr" -}}{{- $i := cond $fr 1 0 -}}
 {{- $data := hugo.Data.travels -}}
-{{- $seen := newScratch -}}{{- $ids := slice $data.home.country -}}
+{{- $seen := newScratch -}}
 {{- range $data.trips }}{{ range .stops }}
-  {{- $ids = $ids | append .country -}}
   {{- if not (index $data.countries .country) }}{{ errorf "travels.yaml: country %q of %q has no name" .country .id }}{{ end -}}
 {{- end }}{{ end -}}
 {{- $css := resources.Get "labs/travels.css" | minify | fingerprint -}}
@@ -19,7 +18,7 @@
     <p class="catalog-lead">{{ .Description }}</p>
   </header>
 
-  <div class="trip-map" data-world="{{ "labs/travels/world.json" | relURL }}" data-countries="{{ delimit ($ids | uniq) " " }}">
+  <div class="trip-map" data-world="{{ "labs/travels/world.json" | relURL }}">
     <div class="trip-stage" tabindex="0" role="group" aria-label="{{ if $fr }}Carte 3D des voyages. Les flèches la font tourner, plus et moins changent le zoom. Les lieux sont dans la liste.{{ else }}3D map of the trips. Arrow keys turn it, plus and minus zoom. The places are in the list.{{ end }}">
       <canvas aria-hidden="true"></canvas>
       <div class="trip-pins" aria-hidden="true"></div>
@@ -53,7 +52,7 @@
           {{- $file := printf "travels/%s/%s" $stop.id $entry.file -}}
           {{- with resources.Get $file }}{{ $photos = $photos | append (dict "image" . "alt" $entry.alt) }}{{ else }}{{ errorf "travels.yaml: photo assets/%s is missing" $file }}{{ end -}}
         {{- end }}
-        <article class="trip-stop" id="{{ .id }}" data-stop data-lat="{{ .lat }}" data-lon="{{ .lon }}" data-find="{{ delimit (slice $name $country ($trip.year | default "") (index .text $i)) " " }}">
+        <article class="trip-stop" id="{{ .id }}" data-stop data-land="{{ .country }}" data-lat="{{ .lat }}" data-lon="{{ .lon }}" data-find="{{ delimit (slice $name $country ($trip.year | default "") (index .text $i)) " " }}">
           {{- with index $photos 0 }}
           <img class="trip-thumb" src="{{ (.image.Fill "144x144 webp q80").RelPermalink }}" width="144" height="144" alt="" loading="lazy" decoding="async">
           {{- end }}
