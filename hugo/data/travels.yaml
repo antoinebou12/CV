@@ -24,6 +24,30 @@ countries:
   "840": [United States, États-Unis]
 
 trips:
+  - year: 2008
+    title: ["Paris and Rome", "Paris et Rome"]
+    stops:
+      - id: paris
+        name: [Paris, Paris]
+        country: "250"
+        lat: 48.9
+        lon: 2.3
+        text:
+          - "The Eiffel Tower, from the banks of the Seine and from right under it."
+          - "La tour Eiffel, vue des quais de la Seine et de juste en dessous."
+        photos:
+          - { file: 01.webp, alt: ["The Eiffel Tower against a blue sky with white clouds, and a tour boat on the Seine", "La tour Eiffel devant un ciel bleu et des nuages blancs, avec un bateau de promenade sur la Seine"] }
+      - id: rome
+        name: [Rome, Rome]
+        country: "380"
+        lat: 41.9
+        lon: 12.5
+        text:
+          - "The Arch of Constantine beside the Colosseum, and the Mouth of Truth, the stone face said to bite the hand of liars."
+          - "L’arc de Constantin près du Colisée, et la Bouche de la Vérité, ce visage de pierre qui mordrait la main des menteurs."
+        photos:
+          - { file: 01.webp, alt: ["The Mouth of Truth, a worn stone face with hollow eyes and an open mouth", "La Bouche de la Vérité, un visage de pierre usé aux yeux creux et à la bouche ouverte"] }
+          - { file: 02.webp, alt: ["The Arch of Constantine in front of umbrella pines", "L’arc de Constantin devant des pins parasols"] }
   - year: 2014
     title: ["France, Italy, Spain, Morocco and Portugal", "France, Italie, Espagne, Maroc et Portugal"]
     stops:
@@ -254,6 +278,35 @@ trips:
           - { file: 03.webp, alt: ["Waves breaking on black rocks, with turquoise water behind", "Des vagues qui se brisent sur des rochers noirs, devant une eau turquoise"] }
           - { file: 04.webp, alt: ["A white sand beach with straw parasols and calm water", "Une plage de sable blanc avec des parasols de paille et une eau calme"] }
 
+  - year: 2015
+    title: ["Ski slopes near Québec City", "Pistes de ski près de Québec"]
+    stops:
+      - id: mont-sainte-anne
+        name: [Mont-Sainte-Anne, Mont-Sainte-Anne]
+        country: "124"
+        lat: 47.1
+        lon: -70.9
+        text:
+          - "Skiing at Mont-Sainte-Anne and Le Massif, in the hills along the St. Lawrence."
+          - "Du ski au Mont-Sainte-Anne et au Massif, dans les montagnes qui longent le Saint-Laurent."
+        photos:
+          - { file: 01.webp, alt: ["A groomed ski slope at the top of a hill, with dark forested mountains behind", "Une piste de ski damée en haut d’une montagne, devant des sommets boisés et sombres"] }
+
+  - year: 2018
+    title: ["Saint-Donat", "Saint-Donat"]
+    stops:
+      - id: saint-donat
+        name: [Saint-Donat, Saint-Donat]
+        country: "124"
+        lat: 46.3
+        lon: -74.2
+        text:
+          - "Walking across a frozen lake, between the hills of Lanaudière."
+          - "Une marche sur un lac gelé, entre les montagnes de Lanaudière."
+        photos:
+          - { file: 01.webp, alt: ["A line of footprints in the snow, crossing a frozen lake towards the hills", "Une ligne de pas dans la neige, qui traverse un lac gelé vers les montagnes"] }
+          - { file: 02.webp, alt: ["A long wooded mountain above the white surface of the lake", "Une longue montagne boisée au-dessus du lac tout blanc"] }
+
   - year: 2018
     title: [Florida, Floride]
     stops:
@@ -323,6 +376,42 @@ trips:
           - "Des sentiers d’une cascade à l’autre dans la forêt de nuages."
         photos: []
 
+  - year: 2020
+    title: ["Short trips around Montréal", "Escapades autour de Montréal"]
+    stops:
+      - id: piedmont
+        name: [Piedmont, Piedmont]
+        country: "124"
+        lat: 45.9
+        lon: -74.1
+        text:
+          - "Skiing in the Laurentians, with the valley below."
+          - "Du ski dans les Laurentides, avec la vallée en contrebas."
+        photos:
+          - { file: 01.webp, alt: ["A valley of snowy hills and bare trees, seen from the top of a ski slope", "Une vallée de collines enneigées et d’arbres nus, vue du haut d’une piste de ski"] }
+      - id: rawdon
+        name: [Rawdon, Rawdon]
+        country: "124"
+        lat: 46.0
+        lon: -73.7
+        text:
+          - "A cabin in the maple woods of Lanaudière."
+          - "Un chalet dans les érablières de Lanaudière."
+        photos:
+          - { file: 01.webp, alt: ["A bright green forest of young maples, with a fallen trunk across the slope", "Une forêt de jeunes érables d’un vert vif, avec un tronc tombé en travers de la pente"] }
+      - id: mont-saint-hilaire
+        name: [Mont-Saint-Hilaire, Mont-Saint-Hilaire]
+        country: "124"
+        lat: 45.6
+        lon: -73.2
+        text:
+          - "A hill that stands alone in the plain, with a lake in the middle and the Richelieu river at its foot."
+          - "Une montagne seule dans la plaine, avec un lac au milieu et la rivière Richelieu à ses pieds."
+        photos:
+          - { file: 01.webp, alt: ["Rays of sun through dark clouds, above the plain and the wooded summit", "Des rayons de soleil à travers des nuages sombres, au-dessus de la plaine et du sommet boisé"] }
+          - { file: 02.webp, alt: ["Lac Hertel, with reeds along the shore and green hills around it", "Le lac Hertel, avec des roseaux sur la rive et des collines vertes autour"] }
+          - { file: 03.webp, alt: ["The Richelieu river crossing the plain, seen from the top through the leaves", "La rivière Richelieu qui traverse la plaine, vue du sommet à travers les feuilles"] }
+
   - year: 2021
     title: [Around Lake Ontario, Autour du lac Ontario]
     stops:
@@ -344,7 +433,9 @@ trips:
         text:
           - "Camping near the dunes of Prince Edward County."
           - "Du camping près des dunes du comté de Prince Edward."
-        photos: []
+        photos:
+          - { file: 01.webp, alt: ["A red sun setting on Lake Ontario, with small waves on the sand", "Un soleil rouge qui se couche sur le lac Ontario, avec de petites vagues sur le sable"] }
+          - { file: 02.webp, alt: ["A sandy path climbing between grassy dunes under a pink sky", "Un sentier de sable qui monte entre des dunes herbeuses, sous un ciel rose"] }
       - id: toronto
         name: [Toronto, Toronto]
         country: "124"
@@ -368,6 +459,20 @@ trips:
           - { file: 02.webp, alt: ["A shallow creek between round stones and trees", "Un ruisseau peu profond entre des pierres rondes et des arbres"] }
 
   - year: 2022
+    title: ["Laurentians", "Laurentides"]
+    stops:
+      - id: sainte-adele
+        name: [Sainte-Adèle, Sainte-Adèle]
+        country: "124"
+        lat: 46.0
+        lon: -74.1
+        text:
+          - "A walk in the woods, along a river full of rapids."
+          - "Une marche dans les bois, le long d’une rivière pleine de rapides."
+        photos:
+          - { file: 01.webp, alt: ["Brown and white rapids running between green trees", "Des rapides bruns et blancs entre des arbres verts"] }
+
+  - year: 2022
     title: [Miami, Miami]
     stops:
       - id: miami
@@ -382,7 +487,29 @@ trips:
           - { file: 01.webp, alt: ["The roofs of Coral Gables under golden clouds at sunset", "Les toits de Coral Gables sous des nuages dorés au coucher du soleil"] }
 
   - year: 2023
-    title: [Mauricie, Mauricie]
+    title: ["Ottawa and Gatineau", "Ottawa et Gatineau"]
+    stops:
+      - id: ottawa
+        name: [Ottawa, Ottawa]
+        country: "124"
+        lat: 45.4
+        lon: -75.7
+        text:
+          - "The capital and its museums."
+          - "La capitale et ses musées."
+        photos: []
+      - id: gatineau
+        name: [Gatineau, Gatineau]
+        country: "124"
+        lat: 45.5
+        lon: -75.7
+        text:
+          - "The Québec side of the Ottawa River, across from the capital."
+          - "La rive québécoise de la rivière des Outaouais, en face de la capitale."
+        photos: []
+
+  - year: 2023
+    title: ["Mauricie and Côte-de-Beaupré", "Mauricie et Côte-de-Beaupré"]
     stops:
       - id: shawinigan
         name: [Shawinigan, Shawinigan]
@@ -394,6 +521,29 @@ trips:
           - "Les chutes du Saint-Maurice et les centrales construites autour."
         photos:
           - { file: 01.webp, alt: ["A waterfall on dark rock, with evening light on the hill behind", "Une chute sur la roche sombre, avec la lumière du soir sur la colline derrière"] }
+      - id: chateau-richer
+        name: [Château-Richer, Château-Richer]
+        country: "124"
+        lat: 47.0
+        lon: -71.0
+        text:
+          - "A village of stone houses on the avenue Royale, the old road along the St. Lawrence."
+          - "Un village de maisons de pierre sur l’avenue Royale, la vieille route qui longe le Saint-Laurent."
+        photos: []
+
+  - year: 2023
+    title: ["Eastern Townships", "Cantons-de-l’Est"]
+    stops:
+      - id: sherbrooke
+        name: [Sherbrooke, Sherbrooke]
+        country: "124"
+        lat: 45.4
+        lon: -71.9
+        text:
+          - "The shore of Lac des Nations, in the middle of the city."
+          - "Le bord du lac des Nations, au milieu de la ville."
+        photos:
+          - { file: 01.webp, alt: ["A duck on the grass beside Lac des Nations, with the city on the other shore", "Un canard dans l’herbe au bord du lac des Nations, avec la ville sur l’autre rive"] }
 
   - year: 2023
     title: [Gaspé Peninsula, Gaspésie]
@@ -409,6 +559,16 @@ trips:
         photos:
           - { file: 01.webp, alt: ["The white and red Pointe-au-Père lighthouse behind yellow flowers", "Le phare blanc et rouge de Pointe-au-Père derrière des fleurs jaunes"] }
           - { file: 02.webp, alt: ["A long black submarine moored along the rocks", "Un long sous-marin noir amarré le long des rochers"] }
+      - id: anse-a-valleau
+        name: [L’Anse-à-Valleau, L’Anse-à-Valleau]
+        country: "124"
+        lat: 49.1
+        lon: -64.6
+        text:
+          - "The coast road at the tip of the peninsula goes through forest, hills and small lakes."
+          - "La route de la côte, au bout de la péninsule, traverse la forêt, les collines et de petits lacs."
+        photos:
+          - { file: 01.webp, alt: ["A wooded hill reflected in a dark lake, with a spruce in front", "Une colline boisée qui se reflète dans un lac sombre, avec une épinette devant"] }
       - id: perce
         name: [Percé, Percé]
         country: "124"
@@ -420,6 +580,7 @@ trips:
         photos:
           - { file: 01.webp, alt: ["Percé Rock in the sun, seen from the hill above the village", "Le rocher Percé au soleil, vu de la montagne au-dessus du village"] }
           - { file: 02.webp, alt: ["Percé Rock across dark blue water, with a small boat passing", "Le rocher Percé derrière une eau bleu foncé, avec un petit bateau qui passe"] }
+          - { file: 03.webp, alt: ["A red cliff above the forest, under pink evening clouds", "Une falaise rouge au-dessus de la forêt, sous des nuages roses du soir"] }
 
   - year: 2024
     title: [Boston, Boston]
@@ -616,6 +777,15 @@ trips:
         photos:
           - { file: 01.webp, alt: ["Clear water running over a flat rock, with rapids behind", "De l’eau claire qui coule sur une roche plate, devant des rapides"] }
           - { file: 02.webp, alt: ["White rapids behind the red buds of a maple", "Des rapides blancs derrière les bourgeons rouges d’un érable"] }
+      - id: berthierville
+        name: [Berthierville, Berthierville]
+        country: "124"
+        lat: 46.1
+        lon: -73.2
+        text:
+          - "A stop by the St. Lawrence and its islands."
+          - "Un arrêt au bord du Saint-Laurent et de ses îles."
+        photos: []
 
   - year: 2026
     title: [From Budapest to Milan, De Budapest à Milan]
@@ -761,6 +931,20 @@ trips:
           - { file: 02.webp, alt: ["The white marble spires of Milan Cathedral", "Les flèches de marbre blanc de la cathédrale de Milan"] }
           - { file: 03.webp, alt: ["A spire with a statue on top, seen from the roof of the cathedral", "Une flèche surmontée d’une statue, vue du toit de la cathédrale"] }
           - { file: 04.webp, alt: ["A long library room with old books up to the vaulted ceiling", "Une longue salle de bibliothèque, avec de vieux livres jusqu’à la voûte"] }
+
+  - year: 2026
+    title: ["Chambly", "Chambly"]
+    stops:
+      - id: chambly
+        name: [Chambly, Chambly]
+        country: "124"
+        lat: 45.4
+        lon: -73.3
+        text:
+          - "The stone fort of Chambly, beside the rapids where the Richelieu river widens into a basin."
+          - "Le fort de pierre de Chambly, près des rapides où le Richelieu s’élargit en bassin."
+        photos:
+          - { file: 01.webp, alt: ["The rapids of the Richelieu opening into a wide blue basin, under scattered clouds", "Les rapides du Richelieu qui s’ouvrent sur un grand bassin bleu, sous des nuages épars"] }
 
   # Home: no year, no route. Only a few main places.
   - title: [Home, Chez moi]
