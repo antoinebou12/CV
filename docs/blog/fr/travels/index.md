@@ -56,8 +56,9 @@
 
 ## Costa Rica (2019)
 
-- La Fortuna, Costa Rica : La forêt tropicale au pied du volcan Arenal.
 - Jardins des cascades de La Paz, Costa Rica : Des sentiers d’une cascade à l’autre dans la forêt de nuages.
+- La Fortuna et l’Arenal, Costa Rica : La forêt tropicale, des cascades et un lac au pied du volcan Arenal.
+- Monteverde, Costa Rica : La forêt de nuages dans les montagnes, avec un arc-en-ciel en fin de journée.
 
 ## Escapades autour de Montréal (2020)
 

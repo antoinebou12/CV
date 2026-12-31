@@ -23,7 +23,7 @@
    python scripts/build/travel_photos.py add lisbon ~/photos/IMG_1.jpg ~/photos/IMG_2.heic
    ```
 
-2. Add the trip to `travels.yaml`, after the earlier ones. A new country also needs a line in `countries` (ISO numeric code, English name, French name).
+2. Add the trip to `travels.yaml`, after the earlier ones. A new country also needs a line in `countries` (ISO numeric code, English name, French name). The first photo of the trip is its picture in the list; `cover: lisbon/02.webp` picks another one.
 3. Run the check. CI runs it too.
 
    ```bash
@@ -54,7 +54,7 @@ The page says where a trip went, never where someone is or lives.
 
 ## Panel
 
-The panel is the list of trips written by `list.html`. `data-view` on the page says which part of it shows: `trips`, `trip`, `place` or `find` (search results). Opening a trip or a place changes the address, so a link such as `/blog/travels/#reykjavik` opens it, and the Back button works. Without JavaScript the same list shows whole, with every photo.
+The panel is the list of trips written by `list.html`. `data-view` on the page says which part of it shows: `trips` (a picture for each trip), `trip` (its places with their photos), `place` or `find` (search results). Opening a trip or a place changes the address, so a link such as `/blog/travels/#reykjavik` opens it, and the Back button works. Without JavaScript the same list shows whole, with every photo.
 
 ## Map
 
