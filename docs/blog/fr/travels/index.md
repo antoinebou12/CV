@@ -6,6 +6,11 @@
 - Langue: fr
 - Traduction (en): https://antoineboucher.info/CV/blog/travels/index.md
 
+## Paris et Rome (2008)
+
+- Paris, France : La tour Eiffel, vue des quais de la Seine et de juste en dessous.
+- Rome, Italie : L’arc de Constantin près du Colisée, et la Bouche de la Vérité, ce visage de pierre qui mordrait la main des menteurs.
+
 ## France, Italie, Espagne, Maroc et Portugal (2014)
 
 - Bayeux, France : Une petite ville normande autour de sa cathédrale, où l’on voit la tapisserie de Bayeux.
@@ -32,6 +37,14 @@
 
 - La Havane et la côte nord, Cuba : La place de la Révolution et le mémorial José Martí, les rues de la vieille ville, puis la route de la côte et ses plages.
 
+## Pistes de ski près de Québec (2015)
+
+- Mont-Sainte-Anne, Canada : Du ski au Mont-Sainte-Anne et au Massif, dans les montagnes qui longent le Saint-Laurent.
+
+## Saint-Donat (2018)
+
+- Saint-Donat, Canada : Une marche sur un lac gelé, entre les montagnes de Lanaudière.
+
 ## Floride (2018)
 
 - Centre spatial Kennedy, États-Unis : Des fusées grandeur nature sur Merritt Island, avec le réservoir orange et les propulseurs de la navette à l’entrée.
@@ -46,6 +59,12 @@
 - La Fortuna, Costa Rica : La forêt tropicale au pied du volcan Arenal.
 - Jardins des cascades de La Paz, Costa Rica : Des sentiers d’une cascade à l’autre dans la forêt de nuages.
 
+## Escapades autour de Montréal (2020)
+
+- Piedmont, Canada : Du ski dans les Laurentides, avec la vallée en contrebas.
+- Rawdon, Canada : Un chalet dans les érablières de Lanaudière.
+- Mont-Saint-Hilaire, Canada : Une montagne seule dans la plaine, avec un lac au milieu et la rivière Richelieu à ses pieds.
+
 ## Autour du lac Ontario (2021)
 
 - Kingston, Canada : Des bâtiments de calcaire là où le lac devient le Saint-Laurent.
@@ -53,17 +72,32 @@
 - Toronto, Canada : Les tours de verre, la tour CN et le bord du lac.
 - Burlington, Canada : La jetée et la rive, au bout ouest du lac.
 
+## Laurentides (2022)
+
+- Sainte-Adèle, Canada : Une marche dans les bois, le long d’une rivière pleine de rapides.
+
 ## Miami (2022)
 
 - Miami, États-Unis : Les murs peints de Wynwood et l’architecture des années 1920 de Coral Gables.
 
-## Mauricie (2023)
+## Ottawa et Gatineau (2023)
+
+- Ottawa, Canada : La capitale et ses musées.
+- Gatineau, Canada : La rive québécoise de la rivière des Outaouais, en face de la capitale.
+
+## Mauricie et Côte-de-Beaupré (2023)
 
 - Shawinigan, Canada : Les chutes du Saint-Maurice et les centrales construites autour.
+- Château-Richer, Canada : Un village de maisons de pierre sur l’avenue Royale, la vieille route qui longe le Saint-Laurent.
+
+## Cantons-de-l’Est (2023)
+
+- Sherbrooke, Canada : Le bord du lac des Nations, au milieu de la ville.
 
 ## Gaspésie (2023)
 
 - Rimouski, Canada : Le phare de Pointe-au-Père, là où le fleuve commence à ressembler à la mer.
+- L’Anse-à-Valleau, Canada : La route de la côte, au bout de la péninsule, traverse la forêt, les collines et de petits lacs.
 - Percé, Canada : Le rocher Percé, un mur de calcaire dans la mer avec son arche, vu des falaises.
 
 ## Boston (2024)
@@ -93,6 +127,7 @@
 ## Lanaudière (2026)
 
 - Mandeville, Canada : Deux randonnées vers des chutes dans les bois au nord de Montréal : les chutes du Calvaire, et Monte-à-Peine plus au sud.
+- Berthierville, Canada : Un arrêt au bord du Saint-Laurent et de ses îles.
 
 ## De Budapest à Milan (2026)
 
@@ -108,6 +143,10 @@
 - Lac de Garde, Italie : La cascade de Varone au fond de sa gorge, puis les terrasses à citrons de Limone sur la rive ouest.
 - Bergame, Italie : La ville haute derrière ses remparts vénitiens.
 - Milan, Italie : Les flèches de marbre de la cathédrale et la verrière de la Galleria, juste à côté.
+
+## Chambly (2026)
+
+- Chambly, Canada : Le fort de pierre de Chambly, près des rapides où le Richelieu s’élargit en bassin.
 
 ## Chez moi
 
