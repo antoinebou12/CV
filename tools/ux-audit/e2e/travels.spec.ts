@@ -41,11 +41,13 @@ for (const lang of LANGS) test.describe(`travels ${lang}`, () => {
     await ready(page, lang);
     const stage = page.locator('.trip-stage'), shown = page.locator('[data-stop]:visible'), before = await stage.screenshot();
     await expect(shown).toHaveCount(0);
+    await expect(page.locator('.trip-cover').first()).toBeVisible();
+    await expect.poll(() => page.locator('.trip-cover').first().evaluate(i => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     const trip = page.locator('.trip', { has: page.locator('.trip-stop:nth-of-type(3)') }).first();
     await trip.locator('h2 a').click();
     await view(page, 'trip');
     await expect(shown).toHaveCount(await trip.locator('[data-stop]').count());
-    await expect(page.locator('.trip-photos:visible')).toHaveCount(0);
+    await expect(page.locator('.trip-photos:visible')).toHaveCount(await trip.locator('.trip-photos').count());
 
     const place = trip.locator('[data-stop]', { has: page.locator('.trip-photos') }).first(), name = await place.locator('h3').innerText();
     await place.locator('h3 a').click();
@@ -150,6 +152,22 @@ for (const lang of LANGS) test.describe(`travels ${lang}`, () => {
     await page.keyboard.press('Escape');
     await expect(box).toBeHidden();
     await expect(photos.nth(1)).toBeFocused();
+  });
+
+  test('an open trip shows the photos of all its places', async ({ page }) => {
+    await ready(page, lang);
+    const trip = page.locator('.trip', { has: page.locator('.trip-stop:nth-of-type(3)') }).first();
+    await trip.locator('h2 a').click();
+    await view(page, 'trip');
+    const photos = trip.locator('.trip-photos a:visible'), total = await photos.count();
+    expect(total).toBeGreaterThan(await trip.locator('.trip-photos').first().locator('a').count());
+    const last = photos.nth(total - 1);
+    await last.scrollIntoViewIfNeeded();
+    await last.click(); // the row around it opens the place, a photo opens larger
+    await expect(page.locator('.trip-viewer [data-count]')).toHaveText(`${total} / ${total}`);
+    await page.keyboard.press('Escape');
+    await view(page, 'trip');
+    await expect(last).toBeFocused();
   });
 
   test('without JavaScript the list is complete', async ({ browser, baseURL }) => {

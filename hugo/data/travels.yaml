@@ -50,6 +50,7 @@ trips:
           - { file: 02.webp, alt: ["The Arch of Constantine in front of umbrella pines", "L’arc de Constantin devant des pins parasols"] }
   - year: 2014
     title: ["France, Italy, Spain, Morocco and Portugal", "France, Italie, Espagne, Maroc et Portugal"]
+    cover: chenonceau/01.webp
     stops:
       - id: bayeux
         name: [Bayeux, Bayeux]
@@ -291,6 +292,7 @@ trips:
           - "Du ski au Mont-Sainte-Anne et au Massif, dans les montagnes qui longent le Saint-Laurent."
         photos:
           - { file: 01.webp, alt: ["A groomed ski slope at the top of a hill, with dark forested mountains behind", "Une piste de ski damée en haut d’une montagne, devant des sommets boisés et sombres"] }
+          - { file: 02.webp, alt: ["Snowy fir trees along an empty ski run, under a grey sky", "Des sapins enneigés le long d’une piste de ski vide, sous un ciel gris"] }
 
   - year: 2018
     title: ["Saint-Donat", "Saint-Donat"]
@@ -355,17 +357,8 @@ trips:
 
   - year: 2019
     title: [Costa Rica, Costa Rica]
+    cover: la-fortuna/02.webp
     stops:
-      - id: la-fortuna
-        name: [La Fortuna, La Fortuna]
-        country: "188"
-        lat: 10.5
-        lon: -84.6
-        text:
-          - "Rainforest at the foot of the Arenal volcano."
-          - "La forêt tropicale au pied du volcan Arenal."
-        photos:
-          - { file: 01.webp, alt: ["White cows in a meadow, with low clouds over the forest", "Des vaches blanches dans un pré, avec des nuages bas sur la forêt"] }
       - id: la-paz
         name: [La Paz Waterfall Gardens, Jardins des cascades de La Paz]
         country: "188"
@@ -374,10 +367,44 @@ trips:
         text:
           - "Trails between waterfalls in the cloud forest."
           - "Des sentiers d’une cascade à l’autre dans la forêt de nuages."
-        photos: []
+        photos:
+          - { file: 01.webp, alt: ["A waterfall at the end of a rocky river, in the mist of the forest", "Une cascade au bout d’une rivière pleine de rochers, dans la brume de la forêt"] }
+          - { file: 02.webp, alt: ["A tall waterfall behind an iron bridge, between two walls of forest", "Une haute cascade derrière un pont de fer, entre deux parois de forêt"] }
+          - { file: 03.webp, alt: ["A garden of red and striped plants under tree ferns", "Un jardin de plantes rouges et rayées sous des fougères arborescentes"] }
+          - { file: 04.webp, alt: ["A toucan with a yellow throat on a branch, in the aviary", "Un toucan à la gorge jaune sur une branche, dans la volière"] }
+      - id: la-fortuna
+        name: [La Fortuna and Arenal, La Fortuna et l’Arenal]
+        country: "188"
+        lat: 10.5
+        lon: -84.6
+        text:
+          - "Rainforest, waterfalls and a lake at the foot of the Arenal volcano."
+          - "La forêt tropicale, des cascades et un lac au pied du volcan Arenal."
+        photos:
+          - { file: 02.webp, alt: ["The Arenal volcano, a perfect cone with its top in the clouds, above the forest", "Le volcan Arenal, un cône parfait au sommet dans les nuages, au-dessus de la forêt"] }
+          - { file: 03.webp, alt: ["A narrow waterfall between ferns and large leaves", "Une cascade étroite entre des fougères et de grandes feuilles"] }
+          - { file: 04.webp, alt: ["A small yellow frog on a bright green leaf at night", "Une petite grenouille jaune sur une feuille d’un vert vif, la nuit"] }
+          - { file: 05.webp, alt: ["An eyelash viper coiled on a branch", "Une vipère de Schlegel enroulée sur une branche"] }
+          - { file: 06.webp, alt: ["Lake Arenal behind trees, under heavy clouds", "Le lac Arenal derrière les arbres, sous de gros nuages"] }
+          - { file: 01.webp, alt: ["White cows in a meadow, with low clouds over the forest", "Des vaches blanches dans un pré, avec des nuages bas sur la forêt"] }
+      - id: monteverde
+        name: [Monteverde, Monteverde]
+        country: "188"
+        lat: 10.3
+        lon: -84.8
+        text:
+          - "Cloud forest on the mountains, with a rainbow at the end of the day."
+          - "La forêt de nuages dans les montagnes, avec un arc-en-ciel en fin de journée."
+        photos:
+          - { file: 01.webp, alt: ["Green mountains under a long bank of white clouds and a blue sky", "Des montagnes vertes sous une longue bande de nuages blancs et un ciel bleu"] }
+          - { file: 02.webp, alt: ["A rainbow coming down on the forest, in front of grey clouds", "Un arc-en-ciel qui descend sur la forêt, devant des nuages gris"] }
+          - { file: 03.webp, alt: ["A purple hydrangea, with a pale rainbow behind it", "Un hortensia violet, avec un arc-en-ciel pâle derrière"] }
+          - { file: 04.webp, alt: ["A small waterfall in two steps, falling into a pool in the forest", "Une petite cascade en deux paliers, qui tombe dans un bassin en forêt"] }
+          - { file: 05.webp, alt: ["The sun setting behind misty hills, with grass in front", "Le soleil qui se couche derrière des collines brumeuses, avec de l’herbe devant"] }
 
   - year: 2020
     title: ["Short trips around Montréal", "Escapades autour de Montréal"]
+    cover: mont-saint-hilaire/03.webp
     stops:
       - id: piedmont
         name: [Piedmont, Piedmont]
@@ -414,6 +441,7 @@ trips:
 
   - year: 2021
     title: [Around Lake Ontario, Autour du lac Ontario]
+    cover: sandbanks/01.webp
     stops:
       - id: kingston
         name: [Kingston, Kingston]
@@ -547,6 +575,7 @@ trips:
 
   - year: 2023
     title: [Gaspé Peninsula, Gaspésie]
+    cover: perce/01.webp
     stops:
       - id: rimouski
         name: [Rimouski, Rimouski]

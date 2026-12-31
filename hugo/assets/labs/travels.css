@@ -1,8 +1,8 @@
 /* Travels: a 3D map, and a panel that goes from the trips to their places and to the photos of one place.
    Without JavaScript only the list shows, whole. `.js` is set on <html> before the page is drawn. */
 .travels { --globe-back: oklch(0.398 0.047 248); --globe-sea: #7fb2c0; --globe-land: #e4ecea; --globe-seen: #2f8f83; --globe-line: #a9bcbd; --globe-glow: #d3ecef; --globe-route: #ff8a5c; --mark: #b4482a; max-width: none; }
-html.dark .travels { --globe-back: #0b1420; --globe-sea: #21425a; --globe-land: #5c7283; --globe-seen: #3fa396; --globe-line: #3d5264; --globe-glow: #5f93ad; --globe-route: #ffb48a; --mark: #ffb48a; }
-.trip-map, .trip-find, .trip-status, .trip-back, .trip-steps, .trip-thumb { display: none; }
+html.dark .travels { color-scheme: dark; --globe-back: #0b1420; --globe-sea: #21425a; --globe-land: #5c7283; --globe-seen: #3fa396; --globe-line: #3d5264; --globe-glow: #5f93ad; --globe-route: #ffb48a; --mark: #ffb48a; }
+.trip-map, .trip-find, .trip-status, .trip-back, .trip-steps, .trip-thumb, .trip-cover { display: none; }
 
 /* The list, whole */
 .travels :is(.trip-head, .trip-side) { max-width: 860px; margin-inline: auto; }
@@ -77,23 +77,35 @@ html.dark .travels { --globe-back: #0b1420; --globe-sea: #21425a; --globe-land: 
 .js .travels[data-view="find"] .trip > h2 { display: none; }
 .js .travels .trip h2 a:hover .trip-title, .js .travels .trip-stop h3 a:hover { text-decoration: underline; text-underline-offset: .2em; }
 
-/* trips */
+/* trips: a photo (or the map's dot), the title and the year */
 .js .travels[data-view="trips"] .trip-list { margin-top: 1rem; }
 .js .travels[data-view="trips"] .trip { border-top: 1px solid var(--surface-border); }
 .js .travels[data-view="trips"] .trip h2 { font: 600 1rem/1.35 var(--type-body); letter-spacing: 0; }
-.js .travels[data-view="trips"] .trip h2 a { display: grid; grid-template-columns: 3.25rem 1fr; align-items: center; min-height: 44px; padding: .45rem 0; }
-.js .travels[data-view="trips"] .trip-year { grid-area: 1 / 1; font-variant-numeric: tabular-nums; }
-.js .travels[data-view="trips"] .trip-title { grid-area: 1 / 2; }
+.js .travels[data-view="trips"] .trip h2 a { display: grid; grid-template-columns: 72px 1fr; align-content: center; column-gap: 1rem; min-height: 88px; padding: .5rem 0; }
+.js .travels[data-view="trips"] .trip-cover { display: block; grid-area: 1 / 1 / 3 / 2; width: 72px; height: 72px; margin: 0; object-fit: cover; border-radius: 6px; background: var(--journal-soft); }
+.js .travels[data-view="trips"] .trip h2 a:not(:has(.trip-cover))::before { content: ""; grid-area: 1 / 1 / 3 / 2; place-self: center; width: 12px; height: 12px; border-radius: 50%; background: var(--mark); }
+.js .travels[data-view="trips"] .trip-title { grid-area: 1 / 2; align-self: end; }
+.js .travels[data-view="trips"] .trip-title:last-child { grid-row: 1 / 3; align-self: center; } /* home has no year */
+.js .travels[data-view="trips"] .trip-year { grid-area: 2 / 2; font-size: .9375rem; font-variant-numeric: tabular-nums; }
 
-/* places of one trip, or places found: a thumbnail (or the map's dot), a name and a country */
+/* one trip: its places in order, each with its photos */
+.js .travels[data-view="trip"] .trip-stop:not([hidden]) { position: relative; margin: 0; padding: .9rem 0 1rem; border-top: 1px solid var(--surface-border); }
+.js .travels[data-view="trip"] .trip-stop h3 { font: 600 1.0625rem/1.3 var(--type-body); }
+.js .travels[data-view="trip"] .trip-where { margin: 0; font-size: .9375rem; }
+.js .travels[data-view="trip"] .trip-text { display: none; }
+.js .travels[data-view="trip"] .trip-photos { position: relative; z-index: 1; margin-top: .6rem; } /* above the link that covers the row */
+.js .travels[data-view="trip"] .trip-photos:is(:has(> :nth-child(3):last-child), :has(> :nth-child(5))) { grid-template-columns: repeat(3, 1fr); } /* one, two or four photos stay in two columns */
+.js .travels[data-view="trip"] .trip-photos a { grid-column: auto; }
+
+/* places found: a thumbnail (or the map's dot), a name and a country */
 .js .travels[data-view="trip"] .trip h2 { margin: 1rem 0 .75rem; font-size: 1.75rem; line-height: 1.15; }
-.js .travels:is([data-view="trip"], [data-view="find"]) .trip-stop:not([hidden]) { position: relative; display: grid; grid-template-columns: 72px 1fr; align-content: center; column-gap: 1rem; min-height: 88px; margin: 0; padding: .5rem 0; border-top: 1px solid var(--surface-border); }
-.js .travels:is([data-view="trip"], [data-view="find"]) .trip-thumb { display: block; grid-area: 1 / 1 / 3 / 2; width: 72px; height: 72px; margin: 0; object-fit: cover; border-radius: 6px; background: var(--journal-soft); }
-.js .travels:is([data-view="trip"], [data-view="find"]) .trip-stop:not(:has(.trip-thumb))::before { content: ""; grid-area: 1 / 1 / 3 / 2; place-self: center; width: 12px; height: 12px; border-radius: 50%; background: var(--mark); }
-.js .travels:is([data-view="trip"], [data-view="find"]) .trip-stop h3 { grid-area: 1 / 2; align-self: end; font: 600 1.0625rem/1.3 var(--type-body); }
+.js .travels[data-view="find"] .trip-stop:not([hidden]) { position: relative; display: grid; grid-template-columns: 72px 1fr; align-content: center; column-gap: 1rem; min-height: 88px; margin: 0; padding: .5rem 0; border-top: 1px solid var(--surface-border); }
+.js .travels[data-view="find"] .trip-thumb { display: block; grid-area: 1 / 1 / 3 / 2; width: 72px; height: 72px; margin: 0; object-fit: cover; border-radius: 6px; background: var(--journal-soft); }
+.js .travels[data-view="find"] .trip-stop:not(:has(.trip-thumb))::before { content: ""; grid-area: 1 / 1 / 3 / 2; place-self: center; width: 12px; height: 12px; border-radius: 50%; background: var(--mark); }
+.js .travels[data-view="find"] .trip-stop h3 { grid-area: 1 / 2; align-self: end; font: 600 1.0625rem/1.3 var(--type-body); }
 .js .travels:is([data-view="trip"], [data-view="find"]) .trip-stop h3 a::after { content: ""; position: absolute; inset: 0; } /* the whole row opens the place */
-.js .travels:is([data-view="trip"], [data-view="find"]) .trip-where { grid-area: 2 / 2; align-self: start; margin: 0; font-size: .9375rem; }
-.js .travels:is([data-view="trip"], [data-view="find"]) :is(.trip-text, .trip-photos) { display: none; }
+.js .travels[data-view="find"] .trip-where { grid-area: 2 / 2; align-self: start; margin: 0; font-size: .9375rem; }
+.js .travels[data-view="find"] :is(.trip-text, .trip-photos) { display: none; }
 .js .travels[data-view="find"] .trip-list { margin-top: .5rem; }
 .js .travels[data-view="trip"] .trip-where span, .travels:is([data-view="trip"], [data-view="place"]) .pin:not(.other) small { display: none; } /* the title already gives the year */
 
@@ -103,7 +115,7 @@ html.dark .travels { --globe-back: #0b1420; --globe-sea: #21425a; --globe-land: 
 .js .travels[data-view="place"] .trip:not(:has(.trip-stop + .trip-stop)) h2 { display: none; } /* a trip to one place needs no way back to its list */
 .js .travels[data-view="place"] .trip-stop { margin-top: .9rem; }
 .js .travels[data-view="place"] .trip-stop h3 { font-size: 2rem; line-height: 1.1; }
-.js .travels:is([data-view="trip"], [data-view="place"]) .trip-steps { display: flex; gap: .5rem; position: sticky; bottom: 0; margin-top: 1rem; padding: .75rem 0; background: var(--journal-page); }
+.js .travels:is([data-view="trip"], [data-view="place"]) .trip-steps { display: flex; gap: .5rem; position: sticky; bottom: 0; z-index: 2; margin-top: 1rem; padding: .75rem 0; background: var(--journal-page); }
 .trip-steps button { flex: 1; }
 
 /* Enlarged photo */

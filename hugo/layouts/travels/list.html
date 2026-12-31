@@ -42,8 +42,13 @@
     <div class="trip-list">
       {{- range $t, $trip := $data.trips }}
       {{- $tid := printf "trip-%s" (index $trip.stops 0).id }}
+      {{- /* The picture beside a trip in the list: `cover` in travels.yaml, or its first photo. */ -}}
+      {{- $cover := $trip.cover -}}
+      {{- if not $cover }}{{ range $stop := $trip.stops }}{{ with $stop.photos }}{{ if not $cover }}{{ $cover = printf "%s/%s" $stop.id (index . 0).file }}{{ end }}{{ end }}{{ end }}{{ end }}
       <section class="trip" id="{{ $tid }}" aria-labelledby="{{ $tid }}-title">
-        <h2 id="{{ $tid }}-title"><a href="#{{ $tid }}"><span class="trip-title">{{ index $trip.title $i }}</span>{{ with $trip.year }} <span class="trip-year">{{ . }}</span>{{ end }}</a></h2>
+        <h2 id="{{ $tid }}-title"><a href="#{{ $tid }}">
+          {{- with $cover }}{{ with resources.Get (printf "travels/%s" .) }}<img class="trip-cover" src="{{ (.Fill "144x144 webp q80").RelPermalink }}" width="144" height="144" alt="" loading="lazy" decoding="async">{{ else }}{{ errorf "travels.yaml: cover assets/travels/%s is missing" $cover }}{{ end }}{{ end -}}
+          <span class="trip-title">{{ index $trip.title $i }}</span>{{ with $trip.year }} <span class="trip-year">{{ . }}</span>{{ end }}</a></h2>
         {{- range $trip.stops }}
         {{- $stop := . -}}{{- $name := index .name $i -}}{{- $country := index (index $data.countries .country) $i -}}
         {{- if $seen.Get .id }}{{ errorf "travels.yaml: place id %q is used twice" .id }}{{ end }}{{ $seen.Set .id true }}

@@ -87,7 +87,7 @@ import earcut from './vendor/earcut.js';
     if (now.trip) toPanel();
   }
 
-  // ---- photos open larger, with the previous and next one of the same place a key away
+  // ---- photos open larger, with the previous and next one of the same place, or of the open trip, a key away
   function photos() {
     const box = $('.trip-viewer'), links = $$('.trip-photos a');
     if (!box?.showModal || !links.length) return;
@@ -102,7 +102,7 @@ import earcut from './vendor/earcut.js';
     };
     for (const a of links) a.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault(); all = [...a.parentElement.children]; show(all.indexOf(a)); box.showModal();
+      e.preventDefault(); all = now.view === 'trip' ? [...now.trip.el.querySelectorAll('.trip-photos a')] : [...a.parentElement.children]; show(all.indexOf(a)); box.showModal();
       box.querySelectorAll('[data-go]').forEach(b => { b.hidden = all.length < 2; });
     });
     box.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(at + +b.dataset.go)));
