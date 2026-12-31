@@ -1,0 +1,8 @@
+{{- /* {{< studio-scenes >}}: ready-made scenes of Dimension Studio (hugo/data/dimension_studio.json). ?start=<id> opens one. */ -}}
+{{- $fr := eq .Page.Lang "fr" -}}{{- $i := cond $fr 1 0 -}}{{- $data := hugo.Data.dimension_studio -}}
+{{- .Page.Scratch.Add "labs" (slice "studio") -}}
+<ul class="studio-scenes not-prose">
+{{- range $data.scenes }}
+  <li><a href="{{ $data.url }}?start={{ .id }}" target="_blank" rel="noopener"><img src="{{ printf "labs/dimension-studio/%s.webp" .id | relURL }}" width="720" height="450" alt="" loading="lazy" decoding="async"><span>{{ index .title $i }}</span><span class="sr-only"> ({{ if $fr }}nouvel onglet{{ else }}new tab{{ end }})</span></a><p>{{ index .text $i }}</p></li>
+{{- end }}
+</ul>

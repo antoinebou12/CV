@@ -1,177 +1,158 @@
-# Seven years of courses at ÉTS, and two I came back to teach
+# Software engineering at ÉTS: nine years of courses, internships and teaching
 
-> What I learned in the 49 courses, three co-ops and one thesis of my years at ÉTS, term by term from 2017 to 2026, with a map by subject.
+> How 49 courses, the internships between them and the classes I later taught fit together at ÉTS, with a chart of which course opens which.
 
 - HTML page: https://antoineboucher.info/CV/blog/posts/ets-courses-timeline/
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/posts/ets-courses-timeline/index.md
 - Published: 2026-12-26
-- Updated: 2026-12-26
+- Updated: 2026-12-30
 - Tags: ÉTS, Education, Software Engineering, Computer Graphics
 - Author: Antoine Boucher (https://antoineboucher.info/CV/index-en.html)
 
 
 
-A degree fits on one line of a CV. Behind mine there are 49 courses, three co-ops and a thesis, all at École de technologie supérieure (ÉTS) in Montréal. Listed in order, they show how someone starts with circuits and materials, and finishes with a thesis about scratches in a simulation.
+I studied software engineering at École de technologie supérieure (ÉTS) in Montréal, from my first course in the autumn of 2017 to my master's degree in the autumn of 2026. On paper, the bachelor's and the master's are both in information technology engineering, a program of the school's department of software engineering and IT. Behind them are 49 courses, three co-op internships and a thesis. From 2024 on, I was also there as a teaching assistant.
 
-Pick a subject to see where it sits in those years. Two of the dots are circled: I took the course as a student, then came back as its teaching assistant.
+A list of courses hides the most useful part, which is the order. Eighteen of them had to wait for another course, and two had to wait for an internship. The chart shows all of it, from top to bottom: courses in five columns, internships across the whole width, and what I taught in the last column. Choose any course to see what it asked for and what it opened.
 
-Maths and physics fill the first half. Security and cloud arrive only at the end. The lists below give every course in the term I completed it, with what it teaches and, where I still have the work, what came out of it. The explanations follow the course descriptions that ÉTS publishes, [like this one](https://www.etsmtl.ca/etudes/cours/gti660).
+## How the courses link
 
-## 2017 and 2018: machines first
+ÉTS lists the prerequisites on the page of each course, [like this one](https://www.etsmtl.ca/etudes/cours/gti660). Put together, they show four things.
 
-I came in through the *Cheminement universitaire en technologie*, a year that prepares students for an engineering degree at ÉTS. The first term was mostly physical: materials, circuits, and the controllers that run factory machines. The second one turned to software.
+- **One course opens ten others.** Object-oriented design (LOG 121) leads directly to seven courses, which open three more. It is where writing programs turns into designing them.
+- **The longest chain has five courses.** Programming and networking (GTI 100), object-oriented design (LOG 121), data structures (LOG 320), IP networks (GTI 611), then cloud services (GTI 778). It took me from the autumn of 2018 to the winter of 2023.
+- **Maths and software meet in the image courses.** Digital imaging (GTI 411) and mathematical programming (GTI 320) both ask for object-oriented design and for linear algebra (MAT 472). A picture is a grid of numbers, and somebody has to write the program that changes them.
+- **An internship counts as a prerequisite.** Project management (GTI 510) and DevOps (LOG 680) both ask for the second co-op. They make more sense once you have seen a real team ship something.
 
-### Autumn 2017
+Programs change, so these are the rules of December 2026. In one place they no longer match my path: software analysis and design (LOG 210) now asks for data structures, and I took the two in the opposite order.
 
-- **Science and technology** (TCH 001). A general introduction to science and technology at university.
-- **Graphic communication** (TCH 005). Technical drawing: showing an object clearly enough for somebody else to build it.
-- **Materials** (TCH 006). The main families of materials, and how their properties decide where they are used.
-- **Circuits** (TCH 012). Voltage, current and resistance, and how they behave together in a circuit.
-- **Programmable controllers and sequential logic** (TCH 015). Programming the controllers that run machines, where each step waits for the one before.
-- **Environmental technologies** (TCH 096). Technologies that deal with our effect on the environment.
+## Three stages
 
-### Winter 2018
+**The technology path, 2017 and 2018.** I came in through the *Cheminement universitaire en technologie*, a year that prepares students for an engineering degree at ÉTS. The first term was mostly physical: materials, circuits, and the controllers that run factory machines. The second one turned to software. An introduction to computing and a first calculus course were already behind me, so they are not among the 49.
 
-- **Object-oriented programming** (INF 111). Classes, objects and inheritance, linked lists, collections, and handling errors without crashing.
-- **Computer systems** (TCH 052). What each part inside a computer does, how to troubleshoot it, and how to install Windows, Linux and virtual machines.
-- **Databases** (TCH 054). Organizing data in tables, linking the tables, and asking them questions.
-- **Multidisciplinary project** (TCH 098). Carrying a project through in a team that mixes at least two disciplines.
+**The bachelor's degree, 2018 to 2023.** The word engineering is taken seriously. Next to software design there is electricity, chemistry, and statics and dynamics, the study of forces on things that stay still or move. The three co-ops are in this part, and the specialized courses come at the end.
 
-An introduction to computing and a first calculus course were already behind me, so they do not appear here.
+**The master's degree, 2023 to 2026.** I started in the version that ends with a project. In the autumn of 2024 I moved to the version that ends with a thesis, which leaves fewer courses and much more research. Mine is about [contact that changes how a surface looks and grips](https://antoineboucher.info/CV/blog/posts/thesis-wear-texture-space/). I defended it in August 2026, and the degree was awarded in October. The school also recognized my student involvement for 2024-2025, in scientific and technological activities.
 
-## 2018 to 2020: the tools underneath
+## The internships
 
-The bachelor's degree is in information technology engineering, and the word engineering is taken seriously. Next to software design there is electricity, chemistry, and statics and dynamics, the study of forces on things that stay still or move.
+At ÉTS a co-op takes the place of a term of courses, and a short course on internships (PRE 011) comes before the first one. I did three during the bachelor's degree. Two summers in an imaging lab came before it, and one internship after the thesis.
 
-### Autumn 2018
-
-- **Chemistry and materials** (CHM 131). Atoms and bonds, gases, liquids and solids, and how to balance what goes into a reaction with what comes out.
-- **Programming and networking for IT engineering** (GTI 100). Object-oriented programming with recursion and basic data structures, then how two computers talk through the layers of the Internet.
-- **Introduction to IT engineering** (GTI 210). What technology does inside an organization: transactions, planning, architecture, support, and why some inventions overturn an industry.
-- **Professional development, health and safety** (PRE 011). How co-ops work, how to apply for one, and how to spot and reduce the risks of a workplace.
-
-### Winter 2019
-
-- **Intercultural communication** (COM 115). Working with people from other cultures, running a meeting, and writing the documents a project needs.
-- **Object-oriented design** (LOG 121). Design patterns, the known solutions to problems that keep coming back, with class diagrams and unit tests.
-- **Mathematics for IT engineering** (MAT 415). Waiting lines and random arrivals, which explain a busy network, then the Fourier transform, which splits a signal into frequencies.
-
-### Summer 2019
-
-First co-op, at Wandrian. Payments and a new booking interface for Italian train tickets, with automated tests.
-
-### Autumn 2019
-
-- **Audiovisual signal processing** (GTI 311). How eyes and ears work, and how images, sound and video are sampled and compressed by dropping what we don't notice.
-- **Software analysis and design** (LOG 210). Going from use cases to diagrams to tested code, in short rounds instead of one long plan.<br>What came out of it: a small learning platform in Python, with courses, assignments and quizzes.
-- **Differential equations** (MAT 265). Equations that describe change, solved by hand, with Laplace transforms or step by step with Euler's method.
-
-### Winter 2020
-
-- **Design and evaluation of user interfaces** (GTI 350). Studying who will use a screen and why, sketching it, then testing it with people before building it.<br>What came out of it: a light-cycle game in the style of Tron, playable in the browser with keys or touch.
-- **Statics and dynamics** (ING 150). Forces in balance, centres of mass, dry friction, and predicting motion with Newton's laws and with energy.
-- **Probability and statistics** (MAT 350). Describing data, random variables, and deciding from a sample whether an effect is real or luck.
-
-### Summer 2020
-
-- **Linear algebra and geometry of space** (MAT 472). Vectors, planes and matrices, and the gradient, which points in the direction where a surface climbs fastest.
-- **Professional practice and ethics** (PEP 110). What the law and the code of ethics ask of an engineer, starting with protecting the public.
-- **Electricity and magnetism** (PHY 332). Electric and magnetic fields, circuits, and how a changing magnetic field makes a current.
-
-These courses look far from a computer. Yet statics and dynamics is where friction comes from, and friction is the centre of [my thesis](https://antoineboucher.info/CV/blog/posts/thesis-wear-texture-space/). Linear algebra is how a 3D scene becomes a picture at all.
-
-## 2020 to 2023: work, then specialize
-
-At ÉTS a co-op takes the place of a term of courses. Mine were three different kinds of software: train tickets, supplier inventories, and signing up for an insurance app. [The article about my path](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/) tells what I built there.
+| When | Where | What I worked on |
+|---|---|---|
+| Summers 2017 and 2018 | Algolux, engineering intern | Automated camera tests, and about 12,000 outdoor pictures for computer vision |
+| Summer 2019 | Wandrian, first co-op | Payments and a new booking interface for Italian train tickets, with automated tests. I stayed part-time until January 2020 |
+| Autumn 2020 and winter 2021 | Power Go, second co-op | A program that turns supplier files in four formats into one kind of product |
+| Winter 2022 | Intact, third co-op | A signup in six steps and the login services behind it, in Kotlin |
+| August 2026 to January 2027 | La Caisse, software developer intern | Moving applications to containers on AWS, and mapping the company's technologies |
 
 Each co-op also counts as a short program of its own. ÉTS awarded me three undergraduate microprograms in cooperative education, in March 2020, June 2021 and June 2022.
 
-### Autumn 2020 and winter 2021
+Two jobs fit around the studies without being internships. I was a cloud developer at IONODES in the summer of 2023, between the two degrees, and a research assistant at IMC2, a cybersecurity research institute, from March 2025 to January 2026. [The article about my path](https://antoineboucher.info/CV/blog/posts/software-engineering-journey/) tells what I built in each place.
 
-Second co-op, at Power Go. A parser that turns supplier files in four formats into one kind of product.
+## What I taught
 
-### Summer 2021
+I started as a teaching assistant in the winter of 2024. Since then I have worked in five courses at ÉTS, one of them three times, and in one at Polytechnique Montréal.
 
-- **Digital imaging** (GTI 411). Colour models, contrast, filters, finding edges and repairing a damaged picture, both on the pixels and on its frequencies.
-- **Project management and quality assurance** (GTI 510). Splitting a software project into ordered tasks, and building in the reviews, audits and measures that keep its quality up.
-- **Data structures and algorithms** (LOG 320). Trees, graphs and hash tables, and estimating how a program slows down when its data grows.<br>What came out of it: an anagram finder in Java, tried on longer and longer word lists.
-- **Physics of waves** (PHY 335). Oscillations, sound and light: how waves reflect, bend in a lens, interfere and polarize.
+| When | Course | My part |
+|---|---|---|
+| Winter 2024 | Mobile applications and user experience (TCH 057) | Labs on designing and building a mobile app |
+| Summer 2024, winter 2025, summer 2025 | Integrator project in computing (TCH 099) | Helping teams with architecture, back end and data, and keeping the course's Azure servers running |
+| Summer 2024 | Multimedia databases (GTI 660) | Exercises on SQL, MongoDB, Kafka and PostgreSQL, with their grading rubrics |
+| September 2024 to January 2026 | DevSecOps (LOG 8100), Polytechnique Montréal | The GitLab workspace of about 20 teams, and labs on Docker, Kubernetes and security |
+| Autumn 2025 | Modern distributed databases (IND 500) | Exercises and grading rubrics on databases spread over several machines |
+| Winter 2026 | Mathematical programming (GTI 320) | Labs on fast code for vectors and matrices |
 
-### Autumn 2021
+The first two belong to the same technology path I had come in through in 2017. For the integrator project, I also wrote [a small app that students can take apart](https://antoineboucher.info/CV/blog/projects/notes/tch099/).
 
-- **Introduction to entrepreneurship** (ENT 202). Going from an idea to a business model: who needs it, what it is worth to them, and how it gets paid for.<br>What came out of it: an idea for a business that makes scanned plans searchable, with a small demo.
-- **Project profitability analysis** (GIA 400). Why a dollar today is worth more than a dollar next year, and how to compare investments with that in mind.
-- **Emerging topics in information technology** (GTI 780). Recent technologies, and how to judge whether they are worth adopting. Ours was the Internet of Things.<br>What came out of it: temperature and humidity sensors that send their readings to a web app, through the MQTT messaging protocol.
-- **Environment, technology and society** (TIN 503). Weighing what a project does to people, to the economy and to the environment, and the engineer's part in it.
+Two others I had taken myself: GTI 660 a year and a half before teaching it, and GTI 320 three and a half years before. DevOps followed a similar road between two schools. I took the introduction (LOG 680) in the autumn of 2022, and two years later I was helping in the DevSecOps course at Polytechnique.
 
-### Winter 2022
+The same exercise is a different object from the other side of the desk. A student needs one path to the answer. Whoever helps in the lab needs to recognize the five wrong ones, and to know which question will get somebody moving again.
 
-Third co-op, at Intact. A signup in six steps and the login services behind it, in Kotlin.
+## Every course, by subject
 
-### Summer 2022
+The columns of the chart, one at a time. Each course has the term I completed it, what it teaches and, where I still have the work, what came out of it. The explanations follow the course descriptions that ÉTS publishes.
 
-- **Mathematical programming: patterns and efficient algorithms** (GTI 320). Writing fast code for vectors and matrices, moving a 3D scene to the screen, and solving equations without losing precision.<br>What came out of it: a small matrix library in C++, then a program that lines up two clouds of 3D points.
-- **Information systems in companies** (GTI 515). How a company's systems follow its processes, how to write down what a new one must do, and how to connect it to the others.
-- **Web development technologies** (GTI 525). Building a full web application: the page, the program in the browser, the server and the database.<br>What came out of it: an app about cycling, with bike counters, their statistics and points of interest such as drinking fountains, in React and NestJS.
+### Science and engineering
 
-### Autumn 2022
+Fourteen courses, almost all in the first half. They look far from a computer. Yet statics and dynamics is where friction comes from, and friction is the centre of [my thesis](https://antoineboucher.info/CV/blog/posts/thesis-wear-texture-space/). Linear algebra is how a 3D scene becomes a picture at all.
 
-- **IP networks** (GTI 611). Addresses and routes on the Internet, virtual networks, networks controlled by software, and calls carried over IP.<br>What came out of it: a telephone system with two Asterisk servers, and a simulated network that asks for data by its name instead of its address.
-- **Final-year project in IT engineering** (GTI 795). Bringing the whole degree into one software project, from the need to the documentation and the public presentation.
-- **Introduction to DevOps** (LOG 680). Joining development and operations: automating the build, the tests, the delivery and the configuration, then watching what runs.
+- **Science and technology** (TCH 001), autumn 2017. A general introduction to science and technology at university.
+- **Graphic communication** (TCH 005), autumn 2017. Technical drawing: showing an object clearly enough for somebody else to build it.
+- **Materials** (TCH 006), autumn 2017. The main families of materials, and how their properties decide where they are used.
+- **Circuits** (TCH 012), autumn 2017. Voltage, current and resistance, and how they behave together in a circuit.
+- **Programmable controllers and sequential logic** (TCH 015), autumn 2017. Programming the controllers that run machines, where each step waits for the one before.
+- **Environmental technologies** (TCH 096), autumn 2017. Technologies that deal with our effect on the environment.
+- **Chemistry and materials** (CHM 131), autumn 2018. Atoms and bonds, gases, liquids and solids, and how to balance what goes into a reaction with what comes out.
+- **Mathematics for IT engineering** (MAT 415), winter 2019. Waiting lines and random arrivals, which explain a busy network, then the Fourier transform, which splits a signal into frequencies.
+- **Differential equations** (MAT 265), autumn 2019. Equations that describe change, solved by hand, with Laplace transforms or step by step with Euler's method. Asks for MAT 145.
+- **Statics and dynamics** (ING 150), winter 2020. Forces in balance, centres of mass, dry friction, and predicting motion with Newton's laws and with energy.
+- **Probability and statistics** (MAT 350), winter 2020. Describing data, random variables, and deciding from a sample whether an effect is real or luck. Asks for MAT 145.
+- **Linear algebra and geometry of space** (MAT 472), summer 2020. Vectors, planes and matrices, and the gradient, which points in the direction where a surface climbs fastest. Asks for MAT 145.
+- **Electricity and magnetism** (PHY 332), summer 2020. Electric and magnetic fields, circuits, and how a changing magnetic field makes a current. Asks for ING 150.
+- **Physics of waves** (PHY 335), summer 2021. Oscillations, sound and light: how waves reflect, bend in a lens, interfere and polarize. Asks for ING 150.
 
-### Winter 2023
+### Software
 
-- **Systems security** (GTI 619). Finding what is worth protecting in a system, how it could be attacked, how likely that is, and what to do about it.<br>What came out of it: [AuthLaravel](https://antoineboucher.info/CV/blog/projects/notes/authlaravel/), a lab on logins, roles and sessions.
-- **Multimedia databases** (GTI 660). Choosing a data model for text, images and sound, and searching them by their content instead of by file name.
-- **Cloud infrastructure and services** (GTI 778). What sits behind a cloud service: virtual machines, data centres, networks, and measuring how well they perform.<br>What came out of it: a Python script that sets up a virtual network with three machines through OpenStack's API.
+Seven courses that go from classes and objects to a complete web application. This is the column the others lean on.
 
-The last two terms hold most of what I do for a living: networks, DevOps, security and cloud services, all between September 2022 and April 2023.
+- **Object-oriented programming** (INF 111), winter 2018. Classes, objects and inheritance, linked lists, collections, and handling errors without crashing.
+- **Programming and networking for IT engineering** (GTI 100), autumn 2018. Object-oriented programming with recursion and basic data structures, then how two computers talk through the layers of the Internet.
+- **Object-oriented design** (LOG 121), winter 2019. Design patterns, the known solutions to problems that keep coming back, with class diagrams and unit tests. Asks for GTI 100.
+- **Software analysis and design** (LOG 210), autumn 2019. Going from use cases to diagrams to tested code, in short rounds instead of one long plan.<br>What came out of it: a small learning platform in Python, with courses, assignments and quizzes.
+- **Design and evaluation of user interfaces** (GTI 350), winter 2020. Studying who will use a screen and why, sketching it, then testing it with people before building it. Asks for LOG 121.<br>What came out of it: a light-cycle game in the style of Tron, playable in the browser with keys or touch.
+- **Data structures and algorithms** (LOG 320), summer 2021. Trees, graphs and hash tables, and estimating how a program slows down when its data grows. Asks for LOG 121.<br>What came out of it: an anagram finder in Java, tried on longer and longer word lists.
+- **Web development technologies** (GTI 525), summer 2022. Building a full web application: the page, the program in the browser, the server and the database. Asks for LOG 121 and LOG 210.<br>What came out of it: an app about cycling, with bike counters, their statistics and points of interest such as drinking fountains, in React and NestJS.
 
-## 2023 to 2026: back to graphics
+### Data, networks, cloud and security
 
-I started the master's in the version that ends with a project. In the autumn of 2024 I moved to the version that ends with a thesis, which leaves fewer courses and much more research.
+Eleven courses on what software runs on. The last two terms of the bachelor's degree hold most of what I do for a living: networks, DevOps, security and cloud services, all between September 2022 and April 2023.
 
-### Autumn 2023
+- **Computer systems** (TCH 052), winter 2018. What each part inside a computer does, how to troubleshoot it, and how to install Windows, Linux and virtual machines.
+- **Databases** (TCH 054), winter 2018. Organizing data in tables, linking the tables, and asking them questions.
+- **Emerging topics in information technology** (GTI 780), autumn 2021. Recent technologies, and how to judge whether they are worth adopting. Ours was the Internet of Things.<br>What came out of it: temperature and humidity sensors that send their readings to a web app, through the MQTT messaging protocol.
+- **Information systems in companies** (GTI 515), summer 2022. How a company's systems follow its processes, how to write down what a new one must do, and how to connect it to the others. Asks for GTI 210.
+- **IP networks** (GTI 611), autumn 2022. Addresses and routes on the Internet, virtual networks, networks controlled by software, and calls carried over IP. Asks for LOG 320.<br>What came out of it: a telephone system with two Asterisk servers, and a simulated network that asks for data by its name instead of its address.
+- **Introduction to DevOps** (LOG 680), autumn 2022. Joining development and operations: automating the build, the tests, the delivery and the configuration, then watching what runs. Asks for the second co-op.
+- **Systems security** (GTI 619), winter 2023. Finding what is worth protecting in a system, how it could be attacked, how likely that is, and what to do about it. Asks for LOG 121.<br>What came out of it: [AuthLaravel](https://antoineboucher.info/CV/blog/projects/notes/authlaravel/), a lab on logins, roles and sessions.
+- **Multimedia databases** (GTI 660), winter 2023. Choosing a data model for text, images and sound, and searching them by their content instead of by file name. Asks for LOG 320 and GTI 311.
+- **Cloud infrastructure and services** (GTI 778), winter 2023. What sits behind a cloud service: virtual machines, data centres, networks, and measuring how well they perform. Asks for GTI 611.<br>What came out of it: a Python script that sets up a virtual network with three machines through OpenStack's API.
+- **Distributed systems in health care** (GTS 840), summer 2024. How hospital systems share records and medical images, with standards such as HL7 and DICOM, while keeping them private.
+- **Internet security** (MGR 850), summer 2024. The weak points of the Internet, the attacks that use them, cryptography, and the protections that hold.
 
-- **Academic integrity workshop** (ATE 800). Telling my own ideas apart from other people's, and citing theirs properly.
-- **Special topics: photorealistic rendering** (MTI 882). A topic that changes each time. Mine was making pictures that look like photos, by following light around a scene.<br>What came out of it: [a path tracer](https://antoineboucher.info/CV/blog/projects/ray-tracer/) in C++, extended with a teammate for the final rendering competition.
+### Images, sound and simulation
 
-### Summer 2024
+Only five courses, and they lead straight to the thesis.
 
-- **Distributed systems in health care** (GTS 840). How hospital systems share records and medical images, with standards such as HL7 and DICOM, while keeping them private.
-- **Internet security** (MGR 850). The weak points of the Internet, the attacks that use them, cryptography, and the protections that hold.
-- **Physics of games** (MTI 855). Simulating cloth, solid objects and fluids fast enough for a game, and handling the moment when things touch.<br>What came out of it: a cloth that runs in the browser, rigid bodies with joints, then a fluid computed on the graphics card. Contact became the subject of [my thesis](https://antoineboucher.info/CV/blog/posts/thesis-wear-texture-space/).
+- **Audiovisual signal processing** (GTI 311), autumn 2019. How eyes and ears work, and how images, sound and video are sampled and compressed by dropping what we don't notice. Asks for LOG 121.
+- **Digital imaging** (GTI 411), summer 2021. Colour models, contrast, filters, finding edges and repairing a damaged picture, both on the pixels and on its frequencies. Asks for LOG 121 and MAT 472.
+- **Mathematical programming: patterns and efficient algorithms** (GTI 320), summer 2022. Writing fast code for vectors and matrices, moving a 3D scene to the screen, and solving equations without losing precision. Asks for LOG 121 and MAT 472.<br>What came out of it: a small matrix library in C++, then a program that lines up two clouds of 3D points.
+- **Special topics: photorealistic rendering** (MTI 882), autumn 2023. A topic that changes each time. Mine was making pictures that look like photos, by following light around a scene.<br>What came out of it: [a path tracer](https://antoineboucher.info/CV/blog/projects/ray-tracer/) in C++, extended with a teammate for the final rendering competition.
+- **Physics of games** (MTI 855), summer 2024. Simulating cloth, solid objects and fluids fast enough for a game, and handling the moment when things touch.<br>What came out of it: a cloth that runs in the browser, rigid bodies with joints, then a fluid computed on the graphics card. Contact became the subject of [my thesis](https://antoineboucher.info/CV/blog/posts/thesis-wear-texture-space/).
 
-### Autumn 2024
+### Projects, business and profession
 
-- **Planning a research project in engineering** (MTR 801). Turning a topic into a research question: reading what exists with a critical eye, setting objectives and choosing a method.
+Twelve courses about everything around the code: teams, money, law, writing and research.
 
-### 2025 and 2026
-
-Research and writing for the thesis, on contact that changes how a surface looks and grips. I defended it in August 2026, and the degree was awarded in October.
-
-The school also recognized my student involvement for 2024-2025, in scientific and technological activities.
+- **Multidisciplinary project** (TCH 098), winter 2018. Carrying a project through in a team that mixes at least two disciplines.
+- **Introduction to IT engineering** (GTI 210), autumn 2018. What technology does inside an organization: transactions, planning, architecture, support, and why some inventions overturn an industry.
+- **Professional development, health and safety** (PRE 011), autumn 2018. How co-ops work, how to apply for one, and how to spot and reduce the risks of a workplace.
+- **Intercultural communication** (COM 115), winter 2019. Working with people from other cultures, running a meeting, and writing the documents a project needs.
+- **Professional practice and ethics** (PEP 110), summer 2020. What the law and the code of ethics ask of an engineer, starting with protecting the public.
+- **Project management and quality assurance** (GTI 510), summer 2021. Splitting a software project into ordered tasks, and building in the reviews, audits and measures that keep its quality up. Asks for GTI 210 and the second co-op.
+- **Introduction to entrepreneurship** (ENT 202), autumn 2021. Going from an idea to a business model: who needs it, what it is worth to them, and how it gets paid for.<br>What came out of it: an idea for a business that makes scanned plans searchable, with a small demo.
+- **Project profitability analysis** (GIA 400), autumn 2021. Why a dollar today is worth more than a dollar next year, and how to compare investments with that in mind.
+- **Environment, technology and society** (TIN 503), autumn 2021. Weighing what a project does to people, to the economy and to the environment, and the engineer's part in it.
+- **Final-year project in IT engineering** (GTI 795), autumn 2022. Bringing the whole degree into one software project, from the need to the documentation and the public presentation.
+- **Academic integrity workshop** (ATE 800), autumn 2023. Telling my own ideas apart from other people's, and citing theirs properly.
+- **Planning a research project in engineering** (MTR 801), autumn 2024. Turning a topic into a research question: reading what exists with a critical eye, setting objectives and choosing a method.
 
 ## Two threads
 
-Read from the end, the list has two threads. One goes to images and simulation, the other to the platforms that software runs on.
+Read from the end, the courses have two threads. One goes to images and simulation, the other to the platforms that software runs on. These links are mine and not the school's.
 
 *Diagram: Ten of the courses, in the order I took them. The left thread leads to my thesis, the right one to my jobs.*
 
 The threads meet more often than the diagram admits. A renderer has to be built, tested and shipped like any other program, and [the contact library I contributed to](https://antoineboucher.info/CV/blog/posts/ipc-toolkit-contact-library/) checks every change with an automated pipeline.
-
-## The two I came back to teach
-
-I took *Multimedia databases* (GTI 660) in the winter of 2023. In the summer of 2024 I was its teaching assistant, writing exercises on SQL, MongoDB, Kafka and PostgreSQL. I took the course on mathematical programming (GTI 320) in the summer of 2022, and led its labs in the winter of 2026.
-
-| Course | I took it | I taught it | Between the two |
-|---|---|---|---|
-| Multimedia databases (GTI 660) | Winter 2023 | Summer 2024 | A year and a half |
-| Mathematical programming (GTI 320) | Summer 2022 | Winter 2026 | Three and a half years |
-
-The same exercise is a different object from the other side of the desk. A student needs one path to the answer. Whoever helps in the lab needs to recognize the five wrong ones, and to know which question will get somebody moving again.
-
-DevOps followed a similar road at another school. I took the introduction (LOG 680) in the autumn of 2022, and two years later I was a teaching assistant in the DevSecOps course at Polytechnique Montréal (LOG 8100).
 

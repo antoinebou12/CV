@@ -1,16 +1,55 @@
+{{- /* The chart of data/ets_courses.yaml: one row for each term, one column for each strand. courses.js adds the lines. */ -}}
 {{- $fr := eq .Lang "fr" -}}{{- $n := cond $fr 1 0 -}}{{- $data := hugo.Data.ets_courses -}}
-{{- $list := slice -}}
-{{- range $data.courses -}}
-  {{- $list = $list | append (dict "term" (float .term) "code" .code "subject" (index . "in") "name" (index .name $n) "learn" (index .learn $n) "taught" (float (.taught | default 0))) -}}
+{{- $seasons := cond $fr (slice "Hiver" "Été" "Automne") (slice "Winter" "Summer" "Autumn") -}}
+{{- $when := dict -}}
+{{- range $data.terms -}}
+  {{- $year := int (math.Floor .at) -}}{{- $part := int (math.Round (mul (sub .at $year) 10)) -}}
+  {{- $label := printf "%s %d" (index $seasons (sub $part 1)) $year -}}
+  {{- with .when }}{{ $label = index . $n }}{{ end -}}
+  {{- $when = merge $when (dict (string .at) $label) -}}
 {{- end -}}
-<div class="demo mini" data-lab="courses" data-courses="{{ $list | jsonify }}" hidden>
-  <p class="demo-ask">{{ if $fr }}J’étudiais quoi, et quand ?{{ else }}What was I studying, and when?{{ end }}</p>
-  <div class="demo-row course-pick" role="group" aria-label="{{ if $fr }}Sujets{{ else }}Subjects{{ end }}">
-    {{- range $data.subjects }}<button type="button" data-subject="{{ .id }}" aria-pressed="false">{{ index .name $n }}</button>{{ end -}}
-    <button type="button" data-subject="taught" aria-pressed="false">{{ if $fr }}Ceux que j’ai enseignés{{ else }}The ones I taught{{ end }}</button>
+{{- $info := dict -}}
+{{- range $data.courses | append $data.credit -}}
+  {{- $made := "" }}{{ with .made }}{{ $made = index . $n | replaceRE `\[\[([^|\]]+)\|[^\]]+\]\]` "$1" }}{{ end -}}
+  {{- $info = merge $info (dict .code (dict "code" .code "name" (index .name $n) "when" (index $when (string .term)) "text" (index .learn $n) "made" $made)) -}}
+{{- end -}}
+{{- range $data.work }}{{ $id := .id }}{{ $at := "" }}
+  {{- range $data.terms }}{{ if eq .work $id }}{{ $at = index $when (string .at) }}{{ end }}{{ end -}}
+  {{- $info = merge $info (dict .id (dict "code" "" "name" (index .name $n) "when" $at "text" (index .text $n) "made" "")) -}}
+{{- end -}}
+{{- range $c := $data.taught }}{{ range .terms -}}
+  {{- $text := index $c.did $n }}{{ with $c.school }}{{ $text = printf "%s. %s" . $text }}{{ end -}}
+  {{- $info = merge $info (dict (printf "taught %s %v" $c.code .) (dict "code" $c.code "name" (index $c.name $n) "when" (index $when (string .)) "text" $text "made" "" "taught" true)) -}}
+{{- end }}{{ end -}}
+<div class="demo mini" data-lab="courses" data-info="{{ $info | jsonify }}">
+  <p class="demo-ask">{{ if $fr }}Quel cours ouvre la porte à quel autre ?{{ else }}Which course opens the door to which?{{ end }}</p>
+  <div class="demo-row course-pick" role="group" aria-label="{{ if $fr }}Points de départ{{ else }}Starting points{{ end }}">
+    <button type="button" data-show="LOG 121" data-say="{{ if $fr }}Tout passe par la conception objet : dix cours en dépendent, directement ou par un autre.{{ else }}Everything goes through object-oriented design: ten courses depend on it, directly or through another one.{{ end }}">{{ if $fr }}Le cours qui en ouvre le plus{{ else }}The course that opens the most{{ end }}</button>
+    <button type="button" data-show="GTI 778" data-say="{{ if $fr }}Cinq cours à la file, de l’automne 2018 à l’hiver 2023. Aucun ne pouvait se prendre avant le précédent.{{ else }}Five courses in a row, from autumn 2018 to winter 2023. None of them could be taken before the one above it.{{ end }}">{{ if $fr }}La plus longue chaîne{{ else }}The longest chain{{ end }}</button>
+    <button type="button" data-show="coop2" data-say="{{ if $fr }}Un stage peut être un préalable. La gestion de projets et le DevOps demandent tous les deux d’avoir fait le deuxième.{{ else }}An internship can be a prerequisite. Project management and DevOps both ask for the second one.{{ end }}">{{ if $fr }}Le stage que deux cours attendent{{ else }}The internship two courses wait for{{ end }}</button>
+    <button type="button" data-show="taught GTI 660 2024.2|taught GTI 320 2026.1" data-say="{{ if $fr }}Deux cours suivis comme étudiant, puis donnés comme chargé de travaux pratiques, avec tout ce qu’il fallait avant.{{ else }}Two courses I took as a student and came back to as a teaching assistant, with everything they needed first.{{ end }}">{{ if $fr }}Les deux suivis, puis enseignés{{ else }}The two I took, then taught{{ end }}</button>
   </div>
-  <div class="demo-plot" data-plot></div>
-  <p class="demo-say" data-out role="status"></p>
-  <ul class="course-list" data-list></ul>
-  <p class="demo-note">{{ if $fr }}Un point par cours, à la session où je l’ai terminé. Le classement par sujet est le mien. Les stages et le mémoire n’y sont pas.{{ else }}One dot for each course, in the term I finished it. The sorting by subject is mine. The co-ops and the thesis are left out.{{ end }}</p>
+  <div class="flow">
+    <div class="flow-row flow-head">
+      <span></span>{{ range $data.strands }}<b>{{ index .name $n }}</b>{{ end }}<b class="flow-taught">{{ if $fr }}Enseigné{{ else }}Taught{{ end }}</b>
+    </div>
+    {{- range $t := $data.terms }}{{ $key := string .at }}
+    {{ with .stage }}<p class="flow-stage"><span>{{ index . $n }}</span></p>{{ end }}
+    <div class="flow-row{{ if .work }} flow-work{{ end }}">
+      <span class="flow-when">{{ index $when $key }}</span>
+      {{- if .work }}{{ range where $data.work "id" .work }}
+      <button type="button" class="flow-band{{ if eq .id "thesis" }} plain{{ end }}" data-id="{{ .id }}"{{ with .needs }} data-needs="{{ delimit . "|" }}"{{ end }}><b>{{ index .name $n }}</b> <span>{{ index .short $n }}</span></button>
+      {{- end }}{{ else }}{{ range $strand := $data.strands }}
+      <div>{{ range $data.courses | append $data.credit }}{{ if and (eq (string .term) $key) (eq (index . "in") $strand.id) -}}
+        <button type="button" class="flow-chip{{ if eq .code $data.credit.code }} plain{{ end }}" data-id="{{ .code }}"{{ with .needs }} data-needs="{{ delimit . "|" }}"{{ end }}><b>{{ .code }}</b> <span>{{ index .short $n }}</span></button>
+      {{- end }}{{ end }}</div>{{ end }}
+      <div>{{ range $c := $data.taught }}{{ range .terms }}{{ if eq (string .) $key -}}
+        <button type="button" class="flow-chip taught" data-id="taught {{ $c.code }} {{ $key }}"{{ if $c.again }} data-again="{{ $c.code }}"{{ end }}><b>{{ $c.code }}</b> <span>{{ index $c.short $n }}</span><i>, {{ if $fr }}enseigné{{ else }}taught{{ end }}</i></button>
+      {{- end }}{{ end }}{{ end }}</div>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+  <div class="flow-detail" data-out role="status"></div>
+  <p class="demo-note">{{ if $fr }}Les lignes suivent les préalables que l’ÉTS affiche en décembre 2026, quand j’avais bien suivi le premier cours avant l’autre. En orange, les cours que j’ai enseignés. Le classement en cinq colonnes est le mien.{{ else }}The lines follow the prerequisites ÉTS lists in December 2026, wherever I did take the first course before the other. In orange, the courses I taught. The sorting into five columns is mine.{{ end }}</p>
 </div>

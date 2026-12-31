@@ -39,17 +39,30 @@ for (const lang of LANGS) for (const [name, path] of found)
   });
 
 for (const lang of LANGS)
-  test(`the course map shows every listed course, and no result ${lang}`, async ({ page }) => {
+  test(`the course chart matches the article and follows prerequisites both ways ${lang}`, async ({ page }) => {
     await page.goto(blog(lang, 'posts/ets-courses-timeline/'));
-    const demo = page.locator('[data-lab="courses"]'), dots = demo.locator('circle.fa, circle.dim');
+    const demo = page.locator('[data-lab="courses"]'), node = (id: string) => demo.locator(`[data-id="${id}"]`), out = demo.locator('[data-out]');
     await demo.scrollIntoViewIfNeeded();
-    const listed = (await page.locator('h3 + ul').allInnerTexts()).join('\n').match(/\([A-Z]{3}\s\d{3}\)/g) || [];
-    await expect(dots).toHaveCount(new Set(listed).size);
-    let rows = 0;
-    for (const button of await demo.locator('[data-subject]:not([data-subject="taught"])').all()) { await button.click(); rows += await demo.locator('li').count(); }
-    expect(rows).toBe(await dots.count());
-    const courses = await demo.evaluate(d => JSON.parse((d as HTMLElement).dataset.courses!));
-    for (const course of courses) expect(Object.keys(course).sort()).toEqual(['code', 'learn', 'name', 'subject', 'taught', 'term']);
+    const listed = new Set((await page.locator('.single-post-content > ul > li').allInnerTexts()).filter(t => /20\d\d\./.test(t)).map(t => t.match(/\(([A-Z]{3}\s\d{3})\)/)?.[1]));
+    const drawn = await demo.locator('.flow-chip:not(.taught):not(.plain)').evaluateAll(all => all.map(n => (n as HTMLElement).dataset.id));
+    expect(drawn).toHaveLength(49);
+    expect([...listed].sort()).toEqual([...drawn].sort());
+    // Every prerequisite exists and stands higher in the chart than the course that asks for it.
+    const upside = await demo.evaluate(d => [...d.querySelectorAll<HTMLElement>('[data-needs]')].flatMap(n => n.dataset.needs!.split('|')
+      .filter(id => !(d.querySelector(`[data-id="${id}"]`)!.getBoundingClientRect().bottom < n.getBoundingClientRect().top)).map(id => `${id} > ${n.dataset.id}`)));
+    expect(upside).toEqual([]);
+    await expect(demo.locator('.flow-lines path')).toHaveCount(27);
+    await node('LOG 320').click();
+    await expect(node('LOG 320')).toHaveAttribute('aria-pressed', 'true');
+    await expect(out).toContainText('GTI 611');
+    const near = await demo.locator('.near').evaluateAll(all => all.map(n => (n as HTMLElement).dataset.id).sort());
+    expect(near).toEqual(['GTI 100', 'GTI 611', 'GTI 660', 'GTI 778', 'LOG 121', 'LOG 320', 'taught GTI 660 2024.2']);
+    // The second co-op opens two courses.
+    await demo.locator('[data-show="coop2"]').click();
+    await expect(demo.locator('.near')).toHaveCount(3);
+    await expect(demo.locator('.flow-chip.taught')).toHaveCount(8);
+    const info = await demo.evaluate(d => JSON.parse((d as HTMLElement).dataset.info!));
+    for (const entry of Object.values(info)) expect(Object.keys(entry as object).filter(key => key !== 'taught').sort()).toEqual(['code', 'made', 'name', 'text', 'when']);
   });
 
 // The numbers below were measured by running each project's own code.
@@ -280,5 +293,38 @@ for (const lang of LANGS) {
     await expect(out).toContainText(lang === 'fr' ? '3,38' : '3.38');
     await demo.locator('[data-in="peek"]').check();
     await expect(out).toContainText(lang === 'fr' ? '8,02' : '8.02');
+  });
+}
+
+// Dimension Studio reads ?scene= as base64url JSON and ?start= as the name of a ready-made scene. The hosted Studio is not opened here: only what the page hands over is checked.
+const sceneOf = (href: string) => JSON.parse(Buffer.from(new URL(href).searchParams.get('scene')!, 'base64url').toString('utf8'));
+for (const lang of LANGS) {
+  test(`the ramp says when the block slides and carries its settings to the Studio ${lang}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(blog(lang, 'projects/notes/dimension/'));
+    const demo = page.locator('[data-lab="ramp"]'), out = demo.locator('[data-out]'), open = demo.locator('[data-open]'), drop = demo.locator('[data-drop]');
+    const set = (tilt: number, grip: number) => demo.evaluate((d, v) => { for (const [name, value] of Object.entries(v)) { const i = d.querySelector<HTMLInputElement>(`[data-in="${name}"]`)!; i.value = String(value); i.dispatchEvent(new Event('input', { bubbles: true })); } }, { tilt, grip });
+    await demo.scrollIntoViewIfNeeded();
+    await set(30, 0.3); // 9.81 (sin 30° - 0.3 cos 30°) / 2 = 1.18 m
+    await expect(out).toHaveText(lang === 'fr' ? /0,58.*1,18/ : /0\.58.*1\.18/);
+    const block = demo.locator('.block').locator('..'), before = await block.getAttribute('transform');
+    await drop.click();
+    expect(await block.getAttribute('transform'), 'the block has moved').not.toBe(before);
+    const scene = sceneOf((await open.getAttribute('href'))!), [, ramp, box] = scene.nodes;
+    expect([ramp.rotation_deg[2], box.rotation_deg[2], ramp.physics.friction, box.physics.friction, scene.sim.global_friction]).toEqual([-30, -30, 0.3, 0.3, 1]);
+    await set(16, 0.3); // atan 0.3 = 16.7°
+    await expect(out).toHaveText(lang === 'fr' ? /tient.*16,6/ : /holds.*16\.6/);
+    await expect(drop).toBeDisabled();
+  });
+
+  test(`the six Studio scenes have their own link and a picture ${lang}`, async ({ page }) => {
+    await page.goto(blog(lang, 'projects/notes/dimension/'));
+    const links = page.locator('.studio-scenes a');
+    await expect(links).toHaveCount(6);
+    for (const link of await links.all()) {
+      expect(await link.getAttribute('href')).toMatch(/\/Dimension\/editor\/\?start=[a-z-]+$/);
+      await link.scrollIntoViewIfNeeded();
+      await expect.poll(() => link.locator('img').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBe(720);
+    }
   });
 }

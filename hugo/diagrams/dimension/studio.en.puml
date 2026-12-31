@@ -1,0 +1,12 @@
+left to right direction
+rectangle "Shapes you add" as a
+rectangle "3D and robot files\nglTF, OBJ, STL, USD, URDF" as f
+rectangle "Scene" as s
+rectangle "Physics in Rust\n60 steps per second" as p
+rectangle "Picture on screen\nWebGPU or WebGL 2" as v
+rectangle "Scene file\nor share link" as l
+a --> s
+f --> s
+s --> p
+p --> v
+s --> l

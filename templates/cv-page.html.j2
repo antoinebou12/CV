@@ -120,31 +120,6 @@ if(matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 560px)')
     {%- endfor %}
 </section>
 
-<section id="projects" class="reel on-canvas" style="--n:{{ d.projects | length }}" aria-labelledby="projects-title">
-  <div class="stage">
-    <div class="reel-head"><h2 id="projects-title">{{ t(u.projects) }}</h2>
-      <p class="all"><a href="blog/{{ 'fr/' if fr }}projects/">{{ t(u.all_projects) }}</a></p></div>
-    <ul class="wheel">
-      {%- for p in d.projects %}
-      <li class="project{% if loop.first %} on{% endif %}" style="--i:{{ loop.index0 }}">
-        <div class="card"><img src="{{ p.img }}" width="960" height="600" alt="{{ t(p.alt) }}" loading="lazy" decoding="async"></div>
-        <div class="about">
-          <h3><a href="{{ link(p) }}">{% for w in t(p.name).split('.') %}{% if not loop.first %}.<wbr>{% endif %}{{ w }}{% endfor %}</a></h3>
-          <p class="result"><strong class="value">{{ t(p.big) }}</strong> <span class="unit">{{ t(p.unit) }}</span></p>
-          <p>{{ t(p.text) }}</p>
-          <ul class="chips">{% for c in p.tech %}<li>{{ c }}</li>{% endfor %}</ul>
-        </div>
-      </li>
-      {%- endfor %}
-    </ul>
-    <div class="reel-index" role="group" aria-labelledby="projects-title">
-      {%- for p in d.projects %}
-      <button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ t(p.name) }}</button>
-      {%- endfor %}
-    </div>
-  </div>
-</section>
-
 <div class="sheet">
   <section id="skills" class="block" aria-labelledby="skills-title">
     <h2 id="skills-title">{{ t(u.skills) }}</h2>
@@ -236,13 +211,39 @@ if(matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 560px)')
       {%- endfor %}
     </ul>
   </section>
+</div>
 
+<section id="projects" class="reel on-canvas" style="--n:{{ d.projects | length }}" aria-labelledby="projects-title">
+  <div class="stage">
+    <div class="reel-head"><h2 id="projects-title">{{ t(u.projects) }}</h2>
+      <p class="all"><a href="blog/{{ 'fr/' if fr }}projects/">{{ t(u.all_projects) }}</a></p></div>
+    <ul class="wheel">
+      {%- for p in d.projects %}
+      <li class="project{% if loop.first %} on{% endif %}" style="--i:{{ loop.index0 }}">
+        <div class="card"><img src="{{ p.img }}" width="960" height="600" alt="{{ t(p.alt) }}" loading="lazy" decoding="async"></div>
+        <div class="about">
+          <h3><a href="{{ link(p) }}">{% for w in t(p.name).split('.') %}{% if not loop.first %}.<wbr>{% endif %}{{ w }}{% endfor %}</a></h3>
+          <p class="result"><strong class="value">{{ t(p.big) }}</strong> <span class="unit">{{ t(p.unit) }}</span></p>
+          <p>{{ t(p.text) }}</p>
+          <ul class="chips">{% for c in p.tech %}<li>{{ c }}</li>{% endfor %}</ul>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+    <div class="reel-index" role="group" aria-labelledby="projects-title">
+      {%- for p in d.projects %}
+      <button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ t(p.name) }}</button>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="sheet">
   <section id="recommendation" class="block" aria-labelledby="rec-title">
     <h2 id="rec-title">{{ t(u.recommendation) }}</h2>
     <figure class="quote"><blockquote>{{ t(d.recommendation.quote) }}</blockquote>
       <figcaption><strong>{{ d.recommendation.author }}</strong><br>{{ t(d.recommendation.role) }}</figcaption></figure>
   </section>
-
 </div>
 
 <section id="contact" class="contact on-canvas" aria-labelledby="contact-title">
@@ -252,7 +253,7 @@ if(matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 560px)')
     <p class="interests"><strong>{{ t(u.interests) }}</strong><br>{{ t(d.interests) }}</p>
   </div>
   <ul class="ways">
-    <li><span>{{ t(u.email) }}</span><a href="mailto:{{ d.basics.email }}">{{ d.basics.email }}</a><button class="copy" type="button" hidden data-done="{{ t(u.copied) }}">{{ t(u.copy_address) }}</button></li>
+    <li><span>{{ t(u.email) }}</span><a id="mail" href="mailto:{{ d.basics.email }}">{{ d.basics.email | replace("@", "@<wbr>"|safe) }}</a><button class="copy" id="copy" type="button" aria-labelledby="copy mail" hidden data-done="{{ t(u.copied) }}">{{ t(u.copy_address) }}</button></li>
     <li><span>{{ t(u.call) }}</span><a href="{{ d.basics.booking }}" rel="noopener">{{ t(u.book) }}</a></li>
     <li><span>LinkedIn</span><a href="{{ d.basics.linkedin }}" rel="me noopener">antoineboucher12</a></li>
     <li><span>GitHub</span><a href="{{ d.basics.github }}" rel="me noopener">antoinebou12</a></li>
