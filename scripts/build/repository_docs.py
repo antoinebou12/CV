@@ -50,7 +50,8 @@ _OWNERS = None
 def owner_of(repo):
     global _OWNERS
     if _OWNERS is None:
-        _OWNERS = {n["repo"]: n["owner"] for n in org_notes()}
+        # A note about work in someone else's project has that project's address.
+        _OWNERS = {n["repo"]: n.get("owner") or n["url"].split("/")[3] for n in inventory_notes()}
     return _OWNERS.get(repo, OWNER)
 MAX_BYTES = 4_000_000
 LANGUAGES = {

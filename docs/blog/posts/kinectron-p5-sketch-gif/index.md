@@ -106,7 +106,7 @@ Losing one hand silences all six gestures, because my functions read its positio
 
 ## A skeleton you can replay
 
-Testing gestures alone is tiring: you change a number, walk to the sensor, clap, walk back. So the sketch has a second mode that reads a recorded skeleton from a JSON file and plays it in a loop, one frame at a time, through exactly the same functions. Two buttons stop and restart it, and a third calls p5.js's [`saveGif`](https://p5js.org/reference/p5/saveGif/), which records the canvas for a few seconds and downloads the file. The animation above came out of that button. The [whole sketch](https://github.com/antoinebou12/kinect-experiment/blob/main/gesture/sketch.js) is on GitHub.
+Testing gestures alone is tiring: you change a number, walk to the sensor, clap, walk back. So the sketch has a second mode that reads a recorded skeleton from a JSON file and plays it in a loop, one frame at a time, through exactly the same functions. Two buttons stop and restart it, and a third calls p5.js's [`saveGif`](https://p5js.org/reference/p5/saveGif/), which records the canvas for a few seconds and downloads the file. The animation above came out of that button.
 
 *Diagram: The gesture functions receive the same kind of body in both modes, so what I fix on the recording is fixed for the live sensor too.*
 

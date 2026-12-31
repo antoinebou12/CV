@@ -1,4 +1,4 @@
-// The gesture functions of gesture/sketch.js (antoinebou12/kinect-experiment), run in the same order on a skeleton you can move.
+// The gesture functions of the sketch in the article, run in the same order on a skeleton you can move.
 mini('skeleton', k => {
   const W = 640, H = 480, L = k.L, stage = k.$('[data-stage]'), pick = k.$('[data-in="joint"]'), gone = k.$('[data-in="gone"]'), lost = new Set();
   const NAMES = L('base of the spine|middle of the spine|neck|head|left shoulder|left elbow|left wrist|left hand|right shoulder|right elbow|right wrist|right hand|left hip|left knee|left ankle|left foot|right hip|right knee|right ankle|right foot|top of the spine|left fingertips|left thumb|right fingertips|right thumb',

@@ -4350,7 +4350,7 @@
             "Repository README",
             "README du dépôt"
           ],
-          "url": "https://github.com/antoinebou12/ipc-toolkit#readme"
+          "url": "https://github.com/ipc-sim/ipc-toolkit#readme"
         },
         {
           "label": [
@@ -4381,13 +4381,13 @@
             {
               "title": "Quick Start",
               "text": "C++ (include via CMake; see build instructions):\nPython (install via pip install ipctk):\nFor more details, see the tutorials and API documentation.",
-              "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/README.md#L47",
+              "url": "https://github.com/ipc-sim/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/README.md#L47",
               "file": "README.md"
             },
             {
               "title": "Installation",
               "text": "To install the latest release, you can use pip:\nIf you wish to install the current development code, you can compile the library from scratch. Either clone the repo manually or use git+ with pip:",
-              "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/python/README.md#L12",
+              "url": "https://github.com/ipc-sim/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/python/README.md#L12",
               "file": "python/README.md"
             }
           ]
@@ -4402,13 +4402,13 @@
             {
               "title": "Contributing",
               "text": "This project is open to contributors! Contributions can come in the form of feature requests, bug fixes, documentation, tutorials, and the like. We highly recommend filing an Issue first before submitting a Pull Request.\nSimply fork this repository and make a Pull Request! We would appreciate:\n* Implementation of new features\n* Bug Reports\n* Documentation\n* Testing",
-              "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/README.md#L132",
+              "url": "https://github.com/ipc-sim/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/README.md#L132",
               "file": "README.md"
             },
             {
               "title": "Contributing (CONTRIBUTING.md)",
               "text": "Contributions are welcome, and they are greatly appreciated! Every\nlittle bit helps, and credit will always be given.",
-              "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/docs/CONTRIBUTING.md#L1",
+              "url": "https://github.com/ipc-sim/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/docs/CONTRIBUTING.md#L1",
               "file": "docs/CONTRIBUTING.md"
             }
           ]
@@ -4417,32 +4417,32 @@
       "documents": [
         {
           "path": "README.md",
-          "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/README.md",
+          "url": "https://github.com/ipc-sim/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/README.md",
           "sha": "66dbd94dfdbe5f9bb29088fb7f2441d9096b3be9"
         },
         {
           "path": "python/README.md",
-          "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/python/README.md",
+          "url": "https://github.com/ipc-sim/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/python/README.md",
           "sha": "7d1ed38b467acfc4b020911754d5667e52671712"
         },
         {
           "path": "docs/PYPI_README.md",
-          "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/docs/PYPI_README.md",
+          "url": "https://github.com/ipc-sim/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/docs/PYPI_README.md",
           "sha": "9054c6500a32645c4d4b1c2a539045146cdffb35"
         },
         {
           "path": "docs/CONTRIBUTING.md",
-          "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/docs/CONTRIBUTING.md",
+          "url": "https://github.com/ipc-sim/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/docs/CONTRIBUTING.md",
           "sha": "cbbd2d4af4b268eae55d799816a2b6c44829d1d8"
         },
         {
           "path": "docs/source/developers/contributing.rst",
-          "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/docs/source/developers/contributing.rst",
+          "url": "https://github.com/ipc-sim/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/docs/source/developers/contributing.rst",
           "sha": "e779ad338bae3018aaa6b1d015f7d1bf22bb7ee0"
         },
         {
           "path": "docs/source/tutorials/getting_started.rst",
-          "url": "https://github.com/antoinebou12/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/docs/source/tutorials/getting_started.rst",
+          "url": "https://github.com/ipc-sim/ipc-toolkit/blob/4d9e47e9f5b2afd46be99234d127d12e3c7a74cd/docs/source/tutorials/getting_started.rst",
           "sha": "02702ef62ae2b8b7ba97066c37dc9c9875cc2ab0"
         }
       ],
