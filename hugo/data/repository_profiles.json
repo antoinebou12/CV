@@ -205,7 +205,7 @@
           "No asymptotic complexity claim is published in this fork’s inspected headers; cost depends on mesh size, broad-phase choice and CCD settings used by the caller.",
           "Aucune complexité asymptotique n’est publiée dans les en-têtes inspectés de ce fork ; le coût dépend de la taille du maillage, de la phase large et des réglages CCD choisis par l’appelant."
         ],
-        "source": "https://github.com/antoinebou12/ipc-toolkit/blob/main/src/ipc/ipc.hpp"
+        "source": "https://github.com/ipc-sim/ipc-toolkit/blob/main/src/ipc/ipc.hpp"
       }
     }
   }

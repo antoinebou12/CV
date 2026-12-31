@@ -7,14 +7,16 @@
 {{- $age := slice -}}
 {{- if $y }}{{ $age = $age | append (printf "%d %s" $y (cond $fr (cond (gt $y 1) "ans" "an") (cond (gt $y 1) "years" "year"))) }}{{ end -}}
 {{- if and $m (lt $y 5) }}{{ $age = $age | append (printf "%d %s" $m (cond $fr "mois" (cond (gt $m 1) "months" "month"))) }}{{ end -}}
+{{- $gone := and .fork_of (eq .url (printf "https://github.com/%s" .fork_of)) -}}{{- /* the copy was deleted: the facts are its last ones, the address is the original's */ -}}
 {{- $recent := gt $last.Unix ($now.AddDate 0 -6 0).Unix -}}
 {{- $colours := dict "Python" "#3572A5" "Jupyter Notebook" "#DA5B0B" "C++" "#f34b7d" "C" "#777777" "C#" "#178600" "Rust" "#b7410e" "TypeScript" "#3178c6" "JavaScript" "#c9b200" "HTML" "#e34c26" "CSS" "#663399" "Vue" "#41b883" "Kotlin" "#A97BFF" "Java" "#b07219" "PHP" "#4F5D95" "Ruby" "#701516" "Shell" "#5a9e3a" "PowerShell" "#2a5d9f" "Lua" "#2c2d9e" "Dockerfile" "#384d54" "CMake" "#DA3434" "Jinja" "#a52a22" "Blade" "#f7523f" "GLSL" "#5686a5" "Mermaid" "#ff3670" -}}
 <section class="proj-card" aria-label="{{ if $fr }}Le dépôt en bref{{ else }}The repository at a glance{{ end }}">
   <p class="proj-state{{ if .archived }} is-archived{{ else if $recent }} is-active{{ end }}">
-    {{- if .archived }}{{ if $fr }}Archivé : conservé pour référence, plus de mises à jour.{{ else }}Archived: kept for reference, no more updates.{{ end }}
+    {{- if $gone }}{{ if $fr }}Ma copie, modifiée pour la dernière fois en {{ else }}My copy, last updated in {{ end }}{{ $last | time.Format "January 2006" }}{{ if $fr }}, n’est plus en ligne. Les liens mènent au projet d’origine,{{ else }}, is no longer online. The links go to the original project,{{ end }}
+    {{- else if .archived }}{{ if $fr }}Archivé : conservé pour référence, plus de mises à jour.{{ else }}Archived: kept for reference, no more updates.{{ end }}
     {{- else if $recent }}{{ if $fr }}En développement, dernière mise à jour en {{ else }}In development, last updated in {{ end }}{{ $last | time.Format "January 2006" }}.
     {{- else }}{{ if $fr }}Aucun changement depuis {{ else }}No changes since {{ end }}{{ $last | time.Format "January 2006" }}.{{ end -}}
-    {{- with .fork_of }} {{ if $fr }}Fork de{{ else }}Fork of{{ end }} <a href="https://github.com/{{ . }}">{{ . }}</a>{{ if $fr }}, crédit à ses auteurs{{ else }}, credit to its authors{{ end }}.{{ end -}}
+    {{- with .fork_of }} {{ if not $gone }}{{ if $fr }}Fork de{{ else }}Fork of{{ end }} {{ end }}<a href="https://github.com/{{ . }}">{{ . }}</a>{{ if $fr }}, crédit à ses auteurs{{ else }}, credit to its authors{{ end }}.{{ end -}}
   </p>
   <dl>
     <div><dt>{{ if $fr }}Âge{{ else }}Age{{ end }}</dt><dd>{{ delimit $age (cond $fr " et " " and ") | default (cond $fr "moins d’un mois" "under a month") }}</dd></div>

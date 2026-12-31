@@ -15,7 +15,7 @@ Drop a cloth on a table in a physics program. Nothing in the equations of motion
 
 IPC Toolkit supplies that rule. It is the library form of Incremental Potential Contact (IPC), a method published in 2020. You give it triangle meshes and vertex positions. It tells your solver which parts are close, how hard they should push apart, how much friction resists sliding, and how far a step can go before something crosses.
 
-The library belongs to [ipc-sim](https://github.com/ipc-sim/ipc-toolkit) and its authors, with Zachary Ferguson as maintainer. It is not mine. My copy is a fork I used to prepare changes, and five of my pull requests were merged into the original.
+The library belongs to [ipc-sim](https://github.com/ipc-sim/ipc-toolkit) and its authors, with Zachary Ferguson as maintainer. It is not mine. My copy was a fork I used to prepare changes, and five of my pull requests were merged into the original.
 
 {{< usecases >}}
 

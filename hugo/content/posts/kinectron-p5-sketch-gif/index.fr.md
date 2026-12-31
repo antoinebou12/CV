@@ -115,7 +115,7 @@ Perdre une main fait taire les six gestes, parce que mes fonctions lisent sa pos
 
 ## Un squelette qu'on peut rejouer
 
-Tester des gestes tout seul est fatigant : on change un nombre, on marche jusqu'au capteur, on tape des mains, on revient. Le sketch a donc un deuxième mode, qui lit un squelette enregistré dans un fichier JSON et le joue en boucle, une image à la fois, à travers exactement les mêmes fonctions. Deux boutons l'arrêtent et le relancent, et un troisième appelle [`saveGif`](https://p5js.org/reference/p5/saveGif/) de p5.js, qui enregistre le canevas pendant quelques secondes et télécharge le fichier. L'animation du début sort de ce bouton. Le [sketch au complet](https://github.com/antoinebou12/kinect-experiment/blob/main/gesture/sketch.js) est sur GitHub.
+Tester des gestes tout seul est fatigant : on change un nombre, on marche jusqu'au capteur, on tape des mains, on revient. Le sketch a donc un deuxième mode, qui lit un squelette enregistré dans un fichier JSON et le joue en boucle, une image à la fois, à travers exactement les mêmes fonctions. Deux boutons l'arrêtent et le relancent, et un troisième appelle [`saveGif`](https://p5js.org/reference/p5/saveGif/) de p5.js, qui enregistre le canevas pendant quelques secondes et télécharge le fichier. L'animation du début sort de ce bouton.
 
 {{< diagram "article-sources" "Les fonctions de gestes reçoivent le même genre de corps dans les deux modes. Ce que je corrige sur l'enregistrement est donc corrigé aussi pour le vrai capteur." >}}
 

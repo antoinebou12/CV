@@ -15,6 +15,7 @@ DATA = ROOT / "hugo/data"
 ME = "antoinebou12"
 NEW = ("ReviewHelper", "Spec-Driven-Helper")  # newer than the inventory files
 BRANCH = {"ChitUI": "changes"}  # forks whose page describes a branch other than the default one
+GONE = {"ipc-toolkit"}  # my fork was deleted: its last facts stay, with the address of the original project
 KINDS = {".js": "JavaScript", ".html": "HTML", ".py": "Python", ".css": "CSS"}
 OUTSIDE = re.compile(r"(^|/)(vendor|node_modules|lib)/|\.min\.")  # libraries copied into the repository
 HELPERS = {"claude", "actions-user", "fossabot"}  # automation listed as people
@@ -87,8 +88,10 @@ def main() -> None:
     for file in ("github_inventory.json", "project_org_repositories.json"):
         for repo in json.loads((DATA / file).read_text(encoding="utf-8"))["repositories"]:
             names[repo["name"]] = re.sub(r"^https://github\.com/", "", repo["url"]).strip("/")
+    last = json.loads((DATA / "project_facts.json").read_text(encoding="utf-8"))["repositories"]
+    names = {name: full_name for name, full_name in names.items() if name not in GONE}
     with ThreadPoolExecutor(8) as pool:
-        found = dict(zip(names, pool.map(facts, names.values())))
+        found = dict(zip(names, pool.map(facts, names.values()))) | {name: last[name] for name in GONE}
     out = {"checked": date.today().isoformat(), "repositories": dict(sorted(found.items(), key=lambda kv: kv[0].lower()))}
     (DATA / "project_facts.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(found)} repositories")
