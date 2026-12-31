@@ -117,7 +117,7 @@ Chaque entrée renvoie à la page HTML et à sa vue Markdown (`index.md` ajouté
 - [donneesqc-mcp : interroger les données ouvertes du Québec](https://antoineboucher.info/CV/blog/fr/projects/notes/donneesqc-mcp/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/donneesqc-mcp/index.md) · 2026-10-23
   Un serveur MCP qui laisse un agent IA chercher, interroger et cartographier les données ouvertes du Québec et de Montréal.
 - [Dimension : un espace de travail graphique et physique en Rust](https://antoineboucher.info/CV/blog/fr/projects/notes/dimension/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/dimension/index.md) · 2026-10-23
-  Un projet Rust pour apprendre l'infographie à partir de la matrice : algèbre linéaire, rendu, cinématique et physique à essayer dans le navigateur.
+  Montez une scène dans Dimension Studio ou ouvrez l'une des 200 démos. Tout tourne sur du code de maths, de collisions et de physique écrit en Rust.
 - [DasherControl : un tableau de bord maison en Rust et Vue](https://antoineboucher.info/CV/blog/fr/projects/notes/dashercontrol/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/dashercontrol/index.md) · 2026-10-23
   Un tableau de bord auto-hébergé où l'on dispose applications web, raccourcis et un petit panneau Docker sur une grille, pour un serveur à la maison.
 - [D2COpenAIPlugin : des liens de diagrammes pour ChatGPT](https://antoineboucher.info/CV/blog/fr/projects/notes/d2copenaiplugin/) — [Markdown](https://antoineboucher.info/CV/blog/fr/projects/notes/d2copenaiplugin/index.md) · 2026-10-23

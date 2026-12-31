@@ -1,76 +1,76 @@
 {
-  "title": "De l'autre côté du bureau",
+  "title": "Le cours qui en ouvre dix autres",
   "lines": [
     {
       "speaker": "A",
-      "text": "Hiver 2023. Antoine suit un cours de bases de données multimédias, assis avec les autres étudiants. Été 2024, même cours, même école, et c'est lui qui aide au laboratoire."
+      "text": "Automne 2018. Antoine suit un cours de programmation et de réseautique. Le suivant dans la chaîne, c'est la conception orientée objet. Puis les structures de données, les réseaux, et enfin les services infonuagiques. Il arrive au bout à l'hiver 2023."
     },
     {
       "speaker": "B",
-      "text": "Il a juste traversé la salle."
+      "text": "Quatre ans et demi pour cinq cours? Ça semble long."
     },
     {
       "speaker": "A",
-      "text": "Deux fois, même. Ça saute aux yeux quand on met en ordre tous les cours qu'il a réussis à l'ÉTS, à Montréal. Il y en a quarante-neuf, plus trois stages et un mémoire."
+      "text": "Il en a suivi bien d'autres en chemin. Mais ces cinq-là devaient venir dans cet ordre, parce que chacun ouvre le suivant. C'est de ça que parle son article sur l'ÉTS, une école de génie de Montréal où il a étudié le génie logiciel."
     },
     {
       "speaker": "B",
-      "text": "Quarante-neuf cours sur une page. Rassure-moi, ce n'est pas un bottin?"
+      "text": "Donc, ce n'est pas qu'une liste de cours."
     },
     {
       "speaker": "A",
-      "text": "Imagine plutôt un graphique. Un point par cours, une rangée par sujet, et les années qui avancent vers la droite. Tout à gauche, en 2017, il y a une petite pile : des matériaux, des circuits, les automates qui font tourner les machines d'usine."
+      "text": "Il y en a quarante-neuf, alors une liste serait longue à lire. Il en a plutôt fait un schéma. Le temps descend dans la page, les cours sont en cinq colonnes, et des lignes relient chaque cours à ceux qu'il ouvre."
     },
     {
       "speaker": "B",
-      "text": "On est loin de l'infographie."
+      "text": "Et lequel a le plus de lignes?"
     },
     {
       "speaker": "A",
-      "text": "En apparence. Un peu plus loin arrive un cours de statique et de dynamique. On y étudie les forces sur ce qui bouge ou reste en place, et c'est de là que vient le frottement. Or le frottement est au centre de son mémoire, qui porte sur l'usure des surfaces dans une simulation."
+      "text": "La conception orientée objet. Elle ouvre sept cours directement, et ceux-là en ouvrent trois de plus. C'est là qu'on passe de l'écriture de programmes à leur conception."
     },
     {
       "speaker": "B",
-      "text": "Le cours qui avait l'air d'un détour tenait toute la fin."
+      "text": "Et les larges barres qui traversent tout le schéma?"
     },
     {
       "speaker": "A",
-      "text": "L'algèbre linéaire aussi. Sans elle, une scène en trois dimensions ne devient jamais une image."
+      "text": "Ce sont les stages. Il en a fait trois pendant le baccalauréat : des billets de train, des inventaires de fournisseurs, et l'inscription à une application d'assurance. À l'ÉTS, un stage prend la place d'une session de cours. Et voici ce que j'aime. Deux cours, la gestion de projets et le DevOps, demandent d'avoir fait le deuxième stage."
     },
     {
       "speaker": "B",
-      "text": "Et tous les autres points, ils racontent quoi?"
+      "text": "On ne peut pas suivre le cours avant d'avoir fait le travail."
     },
     {
       "speaker": "A",
-      "text": "On voit deux fils. Le premier part de l'imagerie numérique, passe par le rendu photoréaliste et arrive à la physique des jeux, où il a simulé des tissus et des fluides. Le deuxième part des bases de données et va vers les réseaux, le DevOps, l'infonuagique et la sécurité. Celui-là arrive presque d'un coup, à la fin du baccalauréat."
+      "text": "Voilà. Ça se comprend mieux quand on a déjà vu une vraie équipe livrer quelque chose."
     },
     {
       "speaker": "B",
-      "text": "Il y a aussi des trous, des sessions sans aucun point."
+      "text": "Il reste une colonne, en orange."
     },
     {
       "speaker": "A",
-      "text": "Ce sont surtout les stages. À l'ÉTS, un stage prend la place d'une session de cours. Les siens touchaient aux billets de train, aux inventaires de fournisseurs et à l'inscription à une application d'assurance. Chacun lui a aussi valu un microprogramme en enseignement coopératif."
+      "text": "C'est ce qu'il a enseigné. À partir de 2024, il a été chargé de travaux pratiques dans cinq cours à l'ÉTS et un à Polytechnique Montréal. Des applications mobiles, des bases de données, des projets d'équipe, du DevSecOps. Deux de ces cours, il les avait suivis lui-même."
     },
     {
       "speaker": "B",
-      "text": "Et le deuxième cours qu'il est retourné enseigner?"
+      "text": "Il a donc changé de côté."
     },
     {
       "speaker": "A",
-      "text": "La programmation mathématique. Il l'a suivi à l'été 2022, puis il en a animé les laboratoires à l'hiver 2026. Quand on étudie, il suffit de trouver un chemin vers la réponse. Quand on aide, il faut reconnaître les mauvais, et poser la question qui remet quelqu'un en marche."
+      "text": "Et le même exercice est différent, vu de là. Un étudiant a besoin d'un chemin vers la réponse. La personne qui aide doit reconnaître les mauvais, et trouver la question qui remet quelqu'un en marche."
     },
     {
       "speaker": "B",
-      "text": "C'est presque un autre cours."
+      "text": "Et tout ça mène où?"
     },
     {
       "speaker": "A",
-      "text": "Dans l'article, on choisit un sujet et ses points s'allument. Chaque cours y est aussi, session par session, avec ce qu'on y apprend et ce qui en est sorti."
+      "text": "À un mémoire sur des surfaces qui s'usent dans une simulation, soutenu en août 2026. Dans l'article, on choisit un cours et on voit ce qu'il demandait et ce qu'il a ouvert. Tous les cours y sont aussi, avec ce qu'on y apprend."
     }
   ],
-  "source_hash": "837d91bc7dbd1c40",
-  "audio_hash": "fd3c17e520ca40a5",
-  "duration_seconds": 161
+  "audio_hash": "11260a519d9df16b",
+  "duration_seconds": 157,
+  "source_hash": "8bf349da56ab905b"
 }

@@ -1,8 +1,8 @@
 ---
 title: "Dimension : un espace de travail graphique et physique en Rust"
 date: 2026-10-23T12:00:00-04:00
-lastmod: 2026-12-24
-description: "Un projet Rust pour apprendre l'infographie à partir de la matrice : algèbre linéaire, rendu, cinématique et physique à essayer dans le navigateur."
+lastmod: 2026-12-30
+description: "Montez une scène dans Dimension Studio ou ouvrez l'une des 200 démos. Tout tourne sur du code de maths, de collisions et de physique écrit en Rust."
 translationKey: repository-note-dimension
 repository_note: "Dimension"
 docs: true
@@ -13,13 +13,50 @@ aliases:
 
 ## Pourquoi ce projet
 
-Un programme graphique s'appuie sur du code que peu de gens ouvrent : bibliothèques de matrices, moteurs de rendu, solveurs de physique. Dimension est un endroit pour écrire ces pièces et voir comment elles s'emboîtent. On part de la façon dont une matrice est rangée en mémoire et on arrive à des bras robotisés qui cherchent à toucher une balle.
+Un programme graphique s'appuie sur du code que peu de gens ouvrent : bibliothèques de matrices, moteurs de rendu, solveurs de physique. Dimension est un endroit pour écrire ces pièces et voir comment elles s'emboîtent. On part de la façon dont une matrice est rangée en mémoire et on arrive à un studio où des boîtes, de l'eau et des bras robotisés bougent dans une même scène.
 
 Il convient à un étudiant ou à un développeur Rust qui veut lire tout le chemin des nombres aux pixels, et en changer n'importe quelle étape. C'est un espace d'apprentissage. Des bibliothèques établies font chacun de ces travaux avec plus d'utilisateurs derrière elles.
 
 {{< usecases >}}
 
-## Essayez-le ici
+## Dimension Studio
+
+Dimension a maintenant son propre éditeur, avec un espace 3D et un espace 2D. Vous placez des choses dans une scène, vous appuyez sur Play, et le code de physique du projet les fait bouger. Vous pouvez aussi les couper, les briser ou leur faire suivre un chemin. Il s'ouvre dans un onglet du navigateur, sans compte et sans rien installer.
+
+![Dimension Studio : une colonne de marbre et une vitre qui se brisent sur un sol carrelé, avec la liste des objets et les réglages de physique à droite et une ligne du temps en dessous](images/dimension-studio.webp "Une boule d'acier vient de traverser une vitre et une colonne de marbre. Les marques rouges sur la ligne du temps montrent quand chacune s'est brisée.")
+
+**[Ouvrir Dimension Studio](https://antoinebou12.github.io/Dimension/editor/)** (l'interface est en anglais)
+
+Voici comment on monte une scène :
+
+1. **Ajouter des choses.** Des boîtes, des balles, de l'eau, du tissu, des cordes, des joints ou des lumières. On peut aussi déposer un fichier 3D (glTF, OBJ, STL, USD) ou un robot (URDF).
+2. **Régler leur comportement.** Chaque objet a un poids, un frottement et un rebond, et peut se briser sous un choc assez fort. L'onglet World change la gravité et la méthode qui calcule le mouvement.
+3. **Appuyer sur Play.** Step avance d'un instant et Reset ramène tout au départ. La ligne du temps enregistre le mouvement : on peut revenir à n'importe quel moment et repartir de là.
+4. **La garder.** Enregistrez la scène dans un fichier, copiez un lien qui la contient au complet, ou exportez-la avec son mouvement en glTF ou en USD.
+
+{{< diagram "studio" "Une scène est une seule description. La physique la lit, et le même texte devient le fichier ou le lien." >}}
+
+## Essayez une rampe, puis ouvrez-la dans le Studio
+
+Voici la plus petite expérience utile : un bloc sur une pente. Inclinez-la, changez l'adhérence, et essayez de deviner quand le bloc va lâcher.
+
+{{< try "ramp" >}}
+
+Plus la pente est raide, plus elle tire, et le frottement a une limite. Le bloc lâche quand la tangente de l'inclinaison dépasse l'adhérence. Son poids ne change rien : un bloc plus lourd est tiré plus fort, mais aussi retenu plus fort, dans la même proportion.
+
+La démo ci-dessus utilise la formule vue à l'école. Le Studio calcule la même pente pas à pas, avec les collisions. Sur 121 combinaisons d'inclinaison et d'adhérence, les deux s'accordent chaque fois sur le fait que le bloc glisse ou non, et après une seconde, l'écart ne dépasse jamais 12 cm.
+
+## Six scènes à ouvrir
+
+Chaque image ouvre le vrai Studio avec cette scène prête à jouer. Appuyez sur Play et regardez. Changez ce que vous voulez : vous travaillez sur une copie, rien ne peut se briser.
+
+{{< studio-scenes >}}
+
+Le Studio vient avec 33 scènes comme celles-ci, 22 en 3D et 11 en 2D. Pour envoyer la vôtre à quelqu'un, utilisez Copy link. Toute la scène est dans le lien, rien n'est gardé sur un serveur.
+
+Un assistant IA peut aussi se servir du Studio. Le dépôt contient un petit programme local, `dimension-studio-mcp`, avec 16 outils pour monter une scène, la lancer, mesurer le résultat et renvoyer une image.
+
+## Quatre jouets dans cette page {#essayez-le-ici}
 
 C'est mon code Rust qui tourne dans la page, converti en JavaScript pour ne rien installer. Choisissez une petite démo : bras robotisés, gelées, blocs à casser ou chemin à travers des montagnes.
 
@@ -27,24 +64,40 @@ C'est mon code Rust qui tourne dans la page, converti en JavaScript pour ne rien
 
 Les mouvements, les collisions et le trajet viennent de ma bibliothèque. Le dessin, et un léger amortissement qui calme les gelées, ont été ajoutés pour cette page.
 
+## Une page par algorithme
+
+Le Studio réunit tout. Le [site de démos](https://antoinebou12.github.io/Dimension/) fait l'inverse : plus de 200 pages, une idée chacune, avec quelque chose à déplacer ou à suivre étape par étape. Voici de bons points de départ, en anglais.
+
+{{< demos note="Chacune s'ouvre sur le site de Dimension." >}}
+Terrain de jeu | https://antoinebou12.github.io/Dimension/demos/playground/ | De l'eau, de la gelée et des caisses dans un même monde
+Solveurs rigides | https://antoinebou12.github.io/Dimension/demos/solvers/ | Trois méthodes tiennent la même tour avec une boîte lourde au sommet
+Bras robotisés | https://antoinebou12.github.io/Dimension/demos/ik/ | Plusieurs façons d'atteindre une cible, comparées sur un même bras
+Boîtes en arbre | https://antoinebou12.github.io/Dimension/demos/bvh/ | Comment éviter la plupart des tests de collision
+Couper et joindre | https://antoinebou12.github.io/Dimension/demos/csg/ | Additionner deux formes, ou retirer l'une de l'autre
+{{< /demos >}}
+
 ## Ce que contient le dépôt
 
 Le dépôt est un seul espace de travail Cargo. Chaque dossier est un « crate », le mot de Rust pour un paquet.
 
 | Crate | Rôle |
 | --- | --- |
+| `editor` | Dimension Studio, dans le navigateur |
+| `exchange` | Des scènes entières écrites et lues en glTF, USD, OBJ ou STL |
 | `mathlib` | Matrices denses et creuses, décompositions, solveurs, graphes, bruit, transformations 3D |
+| `algorithms` | De courts classiques sans bibliothèque : tissus, fluides, compression, JPEG, un petit modèle de langue |
 | `collision` | Boîtes, sphères, capsules, rayons, et des arbres qui accélèrent la recherche |
-| `render` | Un arbre de scène dessiné avec wgpu, dans une fenêtre ou un canevas web |
-| `kinematics` | Des bras articulés et plusieurs façons d'amener leur bout sur une cible |
-| `physics` | Particules, corps rigides et mous en dynamique par positions |
+| `physics` | Corps rigides, corps mous et eau, avec trois solveurs pour les rigides et trois pour les mous |
 | `geometry` | Maillages : voxels, tétraèdres, opérations booléennes, remaillage, lissage |
+| `kinematics` | Des bras articulés et six façons d'amener leur bout sur une cible |
+| `render` | Des scènes 3D dessinées avec wgpu, dans une fenêtre ou un canevas web |
 | `parse` | Lecteurs OBJ, glTF, PLY, BVH, JSON et autres formats |
 | `network`, `neural` | Messages serveur (gRPC, HTTP, WebSocket) et plongements de texte ou d'images |
+| `python` | Les mêmes algorithmes, appelés depuis Python |
 
-L'espace de travail compte environ 900 tests. Je ne les ai pas lancés pour cette page : je n'affirme rien sur leur réussite ni sur la vitesse. Le README à la racine ne décrit encore que `mathlib` ; `AGENTS.md` et le dossier `docs` collent mieux au code.
+L'espace de travail compte environ 3 100 tests. Je ne les ai pas lancés pour cette page : je n'affirme rien sur leur réussite ni sur la vitesse.
 
-{{< diagram "architecture" "Les flèches pointent vers ce sur quoi un crate est bâti. Tout repose sur mathlib." >}}
+{{< diagram "architecture" "Les principaux crates. Les flèches pointent vers ce sur quoi un crate est bâti, et mathlib est sous presque tout." >}}
 
 ## Une matrice est une liste avec une règle
 
@@ -151,7 +204,7 @@ Carte graphique --> Vous: La nouvelle image
 == Image suivante
 {{< /sequence >}}
 
-Le dépôt a aussi son propre site de démos, construit à partir des mêmes crates en WebAssembly et publié avec GitHub Pages à chaque envoi sur `main`.
+Le Studio et le [site de démos](https://antoinebou12.github.io/Dimension/) sont construits à partir des mêmes crates en WebAssembly, et publiés avec GitHub Pages à chaque envoi sur `main`.
 
 {{< diagram "build" "Deux sorties pour le même code Rust : le site de démos du dépôt et la démo de cette page." >}}
 
@@ -171,7 +224,7 @@ Le site de démos est alors un dossier de fichiers statiques, servi en général
 
 ## Ce qu'il lui faut
 
-- Un navigateur avec WebAssembly pour les démos du dépôt ; les parties GPU demandent WebGPU.
+- Un navigateur avec WebAssembly pour le Studio et les démos. Le Studio dessine avec WebGPU, ou avec WebGL 2 s'il manque. Quelques démos demandent WebGPU.
 - Une carte graphique pour la fenêtre native de `render`.
 - Le réseau pour télécharger les crates, et les modèles si vous utilisez le téléchargeur du crate `neural`.
 - Aucun compte ni jeton. Le crate `network` n'ouvre des ports que si vous lancez son serveur.

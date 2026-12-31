@@ -1,0 +1,12 @@
+left to right direction
+rectangle "Formes ajoutées" as a
+rectangle "Fichiers 3D et robots\nglTF, OBJ, STL, USD, URDF" as f
+rectangle "Scène" as s
+rectangle "Physique en Rust\n60 pas par seconde" as p
+rectangle "Image à l'écran\nWebGPU ou WebGL 2" as v
+rectangle "Fichier de scène\nou lien de partage" as l
+a --> s
+f --> s
+s --> p
+p --> v
+s --> l

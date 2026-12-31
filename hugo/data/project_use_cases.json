@@ -2729,8 +2729,8 @@
     "Dimension": {
       "repo": "Dimension",
       "summary": [
-        "A Rust workspace around mathlib: linear algebra, wgpu rendering, parsers, physics and geometry, with WASM demos.",
-        "Un espace de travail Rust autour de mathlib : algèbre linéaire, rendu wgpu, analyseurs, physique et géométrie, avec démos WASM."
+        "A studio for physics scenes and over 200 live demos, all built on one Rust math library.",
+        "Un studio de scènes physiques et plus de 200 démos, bâtis sur une même bibliothèque de maths en Rust."
       ],
       "actors": [
         {
@@ -2742,23 +2742,62 @@
           ]
         },
         {
-          "id": "browser",
-          "kind": "system",
+          "id": "visitor",
+          "kind": "person",
           "label": [
-            "Browser (WASM/WebGPU)",
-            "Navigateur WASM/WebGPU"
+            "Curious visitor",
+            "Visiteur curieux"
           ]
         },
         {
-          "id": "gpu",
+          "id": "browser",
           "kind": "system",
           "label": [
-            "GPU via wgpu",
-            "GPU via wgpu"
+            "Web browser",
+            "Navigateur web"
           ]
         }
       ],
       "use_cases": [
+        {
+          "id": "studio",
+          "actors": [
+            "visitor",
+            "browser"
+          ],
+          "label": [
+            "Build a scene in the Studio",
+            "Monter une scène au Studio"
+          ],
+          "detail": [
+            "Dimension Studio places shapes, water, soft bodies and robot arms in a 2D or 3D scene, runs the physics and shares the scene as a file or a link.",
+            "Dimension Studio place des formes, de l’eau, des corps mous et des bras robotisés dans une scène 2D ou 3D, lance la physique et partage la scène par fichier ou par lien."
+          ],
+          "evidence": [
+            "editor/README.md",
+            "docs/studio.md"
+          ]
+        },
+        {
+          "id": "web",
+          "actors": [
+            "visitor",
+            "browser"
+          ],
+          "label": [
+            "Try one algorithm at a time",
+            "Essayer un algorithme à la fois"
+          ],
+          "detail": [
+            "The website has over 200 pages, one idea each, running this Rust code as WebAssembly: collisions, matrices, graphs, robot arms, rendering.",
+            "Le site compte plus de 200 pages, une idée chacune, qui exécutent ce code Rust en WebAssembly : collisions, matrices, graphes, bras robotisés, rendu."
+          ],
+          "evidence": [
+            "README.md",
+            "docs/website.md",
+            "website/index.html"
+          ]
+        },
         {
           "id": "linalg",
           "actors": [
@@ -2779,22 +2818,41 @@
           ]
         },
         {
-          "id": "render",
+          "id": "sim",
           "actors": [
-            "dev",
-            "gpu"
+            "dev"
           ],
           "label": [
-            "Render a 3D scene with wgpu",
-            "Rendre une scène 3D avec wgpu"
+            "Simulate physics, collisions",
+            "Simuler physique et collisions"
           ],
           "detail": [
-            "The render crate draws a mathlib Tree scene through wgpu; cargo run -p render-demo --example render_native opens a window with a cube, gizmo and picking.",
-            "Le crate render dessine une scène mathlib Tree avec wgpu ; cargo run -p render-demo --example render_native ouvre une fenêtre avec un cube, un manipulateur et la sélection."
+            "physics moves rigid bodies, soft bodies and water, with three solvers for rigid bodies and three for soft ones; collision finds what touches.",
+            "physics déplace corps rigides, corps mous et eau, avec trois solveurs pour les corps rigides et trois pour les corps mous ; collision trouve ce qui se touche."
           ],
           "evidence": [
-            "render/README.md",
-            "render/Cargo.toml"
+            "README.md",
+            "docs/physics.md",
+            "docs/collision.md"
+          ]
+        },
+        {
+          "id": "render",
+          "actors": [
+            "dev"
+          ],
+          "label": [
+            "Render a 3D scene",
+            "Dessiner une scène 3D"
+          ],
+          "detail": [
+            "The render crate draws 3D scenes on the graphics card, in a window or in a web page, with shadows, metal, glass and light taken from a photo.",
+            "Le crate render dessine des scènes 3D avec la carte graphique, dans une fenêtre ou une page web, avec ombres, métal, verre et lumière tirée d’une photo."
+          ],
+          "evidence": [
+            "docs/render.md",
+            "render/Cargo.toml",
+            "CHANGELOG.md"
           ]
         },
         {
@@ -2814,87 +2872,47 @@
             "parse/README.md",
             "parse/Cargo.toml"
           ]
-        },
-        {
-          "id": "sim",
-          "actors": [
-            "dev"
-          ],
-          "label": [
-            "Simulate physics, collisions",
-            "Simuler physique et collisions"
-          ],
-          "detail": [
-            "physics implements PBD/XPBD with examples particles_2d, rigid_bodies_3d and softbody_3d; collision adds AABB, OBB, BVH, BSP, ray and frustum queries.",
-            "physics implémente PBD/XPBD avec les exemples particles_2d, rigid_bodies_3d et softbody_3d ; collision ajoute les requêtes AABB, OBB, BVH, BSP, rayon et frustum."
-          ],
-          "evidence": [
-            "physics/Cargo.toml",
-            "physics/examples/rigid_bodies_3d.rs",
-            "collision/src/lib.rs"
-          ]
-        },
-        {
-          "id": "web",
-          "actors": [
-            "dev",
-            "browser"
-          ],
-          "label": [
-            "Publish the WASM demo site",
-            "Publier le site de démos WASM"
-          ],
-          "detail": [
-            "just website-build compiles the mathlib, render, kinematics, physics, geometry and neural demos to WASM into website/; pages.yml deploys it to GitHub Pages.",
-            "just website-build compile en WASM les démos mathlib, render, kinematics, physics, geometry et neural dans website/ ; pages.yml les déploie sur GitHub Pages."
-          ],
-          "evidence": [
-            "docs/website.md",
-            "justfile",
-            ".github/workflows/pages.yml",
-            ".github/website-demos.txt"
-          ]
         }
       ],
       "scenario": {
         "title": [
-          "Trying the demos locally before a push",
-          "Essayer les démos en local avant de pousser"
+          "Will this block slide?",
+          "Ce bloc va-t-il glisser ?"
         ],
         "steps": [
           [
-            "Run cd mathlib && cargo test to check the core library.",
-            "Lancer cd mathlib && cargo test pour vérifier la bibliothèque de base."
+            "Open Dimension Studio in a browser.",
+            "Ouvrir Dimension Studio dans un navigateur."
           ],
           [
-            "Run just run-render to open the native wgpu scene and move the gizmo.",
-            "Lancer just run-render pour ouvrir la scène wgpu native et déplacer le manipulateur."
+            "Add a ramp and a box, and set the tilt.",
+            "Ajouter une rampe et une boîte, puis régler l’inclinaison."
           ],
           [
-            "Run just website-build to compile every demo to WASM into website/.",
-            "Lancer just website-build pour compiler chaque démo en WASM dans website/."
+            "Set the friction of both and press Play.",
+            "Régler le frottement des deux et appuyer sur Play."
           ],
           [
-            "Run just website-serve and open http://localhost:3000/ to browse /mathlib/, /render/ and /physics/.",
-            "Lancer just website-serve et ouvrir http://localhost:3000/ pour parcourir /mathlib/, /render/ et /physics/."
+            "Change one number and press Reset to compare.",
+            "Changer un nombre et appuyer sur Reset pour comparer."
           ],
           [
-            "Push to main; the Pages workflow rebuilds website/ and publishes it.",
-            "Pousser sur main ; le flux Pages reconstruit website/ et le publie."
+            "Copy the share link: it holds the whole scene.",
+            "Copier le lien de partage : il contient toute la scène."
           ]
         ]
       },
       "evidence": [
         "README.md",
         "Cargo.toml",
-        "justfile",
         "docs/website.md",
-        "mathlib/README.md",
-        "render/README.md",
+        "docs/physics.md",
+        "docs/collision.md",
+        "docs/render.md",
+        "editor/README.md",
+        "docs/studio.md",
         "parse/README.md",
-        "physics/Cargo.toml",
-        "collision/Cargo.toml",
-        ".github/workflows/pages.yml"
+        "CHANGELOG.md"
       ]
     },
     "donneesqc-mcp": {

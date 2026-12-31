@@ -1,82 +1,195 @@
-# Courses completed at ÉTS, for the article posts/ets-courses-timeline and its demo. No results of any kind here.
+# Courses, internships and teaching, for the article posts/ets-courses-timeline and its chart. No results of any kind here.
 # learn: from ÉTS's course descriptions (etsmtl.ca/etudes/cours), or from the title alone for TCH 001, 005, 006, 012, 015, 054 and 096.
-# made: what his repositories show. [[text|page]] is a link in the article. term: year and season (1 winter, 2 summer, 3 autumn). taught: the term he taught the same course.
-subjects:
-  - { id: machines, name: ["Materials and machines", "Matériaux et machines"] }
-  - { id: science, name: ["Maths and physics", "Maths et physique"] }
-  - { id: code, name: ["Programming and design", "Programmation et conception"] }
-  - { id: data, name: ["Data, networks and systems", "Données, réseaux et systèmes"] }
-  - { id: ops, name: ["DevOps, cloud and security", "DevOps, infonuagique et sécurité"] }
-  - { id: media, name: ["Images, sound and games", "Images, son et jeux"] }
-  - { id: team, name: ["Projects, business and society", "Projets, affaires et société"] }
+# made: what his repositories show. [[text|page]] is a link in the article. term: year and season (1 winter, 2 summer, 3 autumn).
+# needs: the "Préalable(s)" of each course page, read on 2026-12-30, kept only when he took that course first. LOG 200 is today's LOG 320,
+#   STA 104 and STA 204 are the first and second co-op (coop1, coop2). LOG 210 asks for LOG 200 today, but he took it before, so it is not listed.
+strands:
+  - { id: science, name: ["Science", "Sciences"] }
+  - { id: software, name: ["Software", "Logiciel"] }
+  - { id: systems, name: ["Systems", "Systèmes"] }
+  - { id: images, name: ["Images", "Images"] }
+  - { id: projects, name: ["Projects", "Projets"] }
+# One row of the chart each, in order. stage starts a new part, work is an internship that fills the row.
+terms:
+  - { at: 2017.1, when: ["Before ÉTS", "Avant l'ÉTS"] }
+  - { at: 2017.2, work: algolux1 }
+  - { at: 2017.3, stage: ["University technology path", "Cheminement universitaire en technologie"] }
+  - { at: 2018.1 }
+  - { at: 2018.2, work: algolux2 }
+  - { at: 2018.3, stage: ["Bachelor's degree", "Baccalauréat"] }
+  - { at: 2019.1 }
+  - { at: 2019.2, work: coop1 }
+  - { at: 2019.3 }
+  - { at: 2020.1 }
+  - { at: 2020.2 }
+  - { at: 2020.3, work: coop2, when: ["Autumn 2020, winter 2021", "Automne 2020, hiver 2021"] }
+  - { at: 2021.2 }
+  - { at: 2021.3 }
+  - { at: 2022.1, work: coop3 }
+  - { at: 2022.2 }
+  - { at: 2022.3 }
+  - { at: 2023.1 }
+  - { at: 2023.3, stage: ["Master's degree", "Maîtrise"] }
+  - { at: 2024.1 }
+  - { at: 2024.2 }
+  - { at: 2024.3 }
+  - { at: 2025.1 }
+  - { at: 2025.2 }
+  - { at: 2025.3 }
+  - { at: 2026.1 }
+  - { at: 2026.2, work: thesis }
+  - { at: 2026.3, work: lacaisse }
+work:
+  - id: algolux1
+    name: ["Internship at Algolux", "Stage chez Algolux"]
+    short: ["Automated tests for cameras", "Tests automatisés de caméras"]
+    text: ["A first summer in an imaging lab: scripts and small services that run camera tests without somebody pressing the button.", "Un premier été dans un laboratoire d'imagerie : des scripts et de petits services qui font passer des tests aux caméras sans que personne appuie sur le bouton."]
+  - id: algolux2
+    name: ["Internship at Algolux, second summer", "Stage chez Algolux, deuxième été"]
+    short: ["Outdoor pictures for computer vision", "Des images extérieures pour la vision par ordinateur"]
+    text: ["Back in the imaging lab, between the technology path and the bachelor's degree. The two summers produced a set of about 12,000 outdoor pictures.", "Retour au laboratoire d'imagerie, entre le cheminement technologique et le baccalauréat. Les deux étés ont produit un jeu d'environ 12 000 images extérieures."]
+  - id: coop1
+    needs: [PRE 011]
+    name: ["Co-op internship 1 at Wandrian", "Stage coopératif 1 chez Wandrian"]
+    short: ["Selling Italian train tickets", "Vente de billets de train italiens"]
+    text: ["Payments and a new booking interface for Italian train tickets, with automated browser tests. I stayed part-time until January 2020.", "Les paiements et une nouvelle interface de réservation pour des billets de train italiens, avec des tests automatisés dans le navigateur. J'y suis resté à temps partiel jusqu'en janvier 2020."]
+  - id: coop2
+    name: ["Co-op internship 2 at Power Go", "Stage coopératif 2 chez Power Go"]
+    short: ["One importer for every supplier's files", "Un importateur pour les fichiers de tous les fournisseurs"]
+    text: ["A program that reads supplier files in four formats and turns them into one kind of product. Two terms, from September 2020 to April 2021.", "Un programme qui lit les fichiers des fournisseurs en quatre formats et les ramène à une seule sorte de produit. Deux sessions, de septembre 2020 à avril 2021."]
+  - id: coop3
+    name: ["Co-op internship 3 at Intact", "Stage coopératif 3 chez Intact"]
+    short: ["Signing up and logging in to an insurance app", "Inscription et connexion à une application d'assurance"]
+    text: ["A signup in six steps and the login services behind it, in Kotlin, for an app with more than 10,000 active users.", "Une inscription en six étapes et les services de connexion derrière elle, en Kotlin, pour une application de plus de 10 000 utilisateurs actifs."]
+  - id: thesis
+    name: ["Thesis defended", "Soutenance du mémoire"]
+    short: ["Surfaces that wear in a simulation", "Des surfaces qui s'usent dans une simulation"]
+    text: ["Research and writing took 2025 and half of 2026. I defended the thesis in August 2026.", "La recherche et la rédaction ont pris 2025 et la moitié de 2026. J'ai soutenu le mémoire en août 2026."]
+  - id: lacaisse
+    name: ["Internship at La Caisse", "Stage à La Caisse"]
+    short: ["Moving applications to containers on AWS", "Passage d'applications aux conteneurs sur AWS"]
+    text: ["Software development in Digital and Analytics Solutions, from August 2026 to January 2027.", "Développement logiciel aux Solutions numériques et analytiques, d'août 2026 à janvier 2027."]
+# A teaching assistant's courses. again: he had taken the same course as a student.
+taught:
+  - code: TCH 057
+    terms: [2024.1]
+    name: ["Mobile applications and user experience", "Applications mobiles et expérience usager"]
+    short: ["Mobile apps", "Applications mobiles"]
+    did: ["Labs on designing and building a mobile app.", "Des laboratoires sur la conception et la création d'une application mobile."]
+  - code: TCH 099
+    terms: [2024.2, 2025.1, 2025.2]
+    name: ["Integrator project in computing", "Projet intégrateur en informatique"]
+    short: ["Integrator project", "Projet intégrateur"]
+    did: ["Helping teams with architecture, back end and data, and keeping the course's Azure servers running.", "De l'aide aux équipes sur l'architecture, le back end et les données, et le maintien des serveurs Azure du cours."]
+  - code: GTI 660
+    terms: [2024.2]
+    again: true
+    name: ["Multimedia databases", "Bases de données multimédias"]
+    short: ["Multimedia databases", "Données multimédias"]
+    did: ["Exercises on SQL, MongoDB, Kafka and PostgreSQL, with their grading rubrics.", "Des exercices sur SQL, MongoDB, Kafka et PostgreSQL, avec leurs grilles de correction."]
+  - code: LOG 8100
+    terms: [2024.3]
+    school: Polytechnique Montréal
+    name: ["DevSecOps", "DevSecOps"]
+    short: ["DevSecOps, to January 2026", "DevSecOps, jusqu'en janvier 2026"]
+    did: ["The GitLab workspace of about 20 teams, and labs on Docker, Kubernetes and security, from September 2024 to January 2026.", "L'espace GitLab d'une vingtaine d'équipes, et des laboratoires sur Docker, Kubernetes et la sécurité, de septembre 2024 à janvier 2026."]
+  - code: IND 500
+    terms: [2025.3]
+    name: ["Modern distributed databases", "Bases de données distribuées modernes"]
+    short: ["Distributed databases", "Données distribuées"]
+    did: ["Exercises on databases spread over several machines, with their grading rubrics.", "Des exercices sur les bases de données réparties sur plusieurs machines, avec leurs grilles de correction."]
+  - code: GTI 320
+    terms: [2026.1]
+    again: true
+    name: ["Mathematical programming: patterns and efficient algorithms", "Programmation mathématique : patrons et algorithmes efficaces"]
+    short: ["Mathematical programming", "Programmation mathématique"]
+    did: ["Labs on fast code for vectors and matrices.", "Des laboratoires sur du code rapide pour les vecteurs et les matrices."]
+# Behind him when he arrived, so it is not one of the 49.
+credit:
+  code: MAT 145
+  term: 2017.1
+  in: science
+  name: ["Differential and integral calculus", "Calcul différentiel et intégral"]
+  short: ["Calculus", "Calcul"]
+  learn: ["A first calculus course was already behind me when I arrived. ÉTS asks for one before most of its maths.", "Un premier cours de calcul était déjà derrière moi à mon arrivée. L'ÉTS en demande un avant la plupart de ses cours de maths."]
 courses:
   - code: TCH 001
     term: 2017.3
     in: science
     name: ["Science and technology", "Science et technologie"]
+    short: ["Science and technology", "Science et technologie"]
     learn:
       - "A general introduction to science and technology at university."
       - "Une introduction générale aux sciences et à la technologie, au niveau universitaire."
   - code: TCH 005
     term: 2017.3
-    in: machines
+    in: science
     name: ["Graphic communication", "Communication graphique"]
+    short: ["Technical drawing", "Dessin technique"]
     learn:
       - "Technical drawing: showing an object clearly enough for somebody else to build it."
       - "Le dessin technique : montrer un objet assez clairement pour qu'une autre personne le fabrique."
   - code: TCH 006
     term: 2017.3
-    in: machines
+    in: science
     name: ["Materials", "Matériaux"]
+    short: ["Materials", "Matériaux"]
     learn:
       - "The main families of materials, and how their properties decide where they are used."
       - "Les grandes familles de matériaux, et comment leurs propriétés décident de leur usage."
   - code: TCH 012
     term: 2017.3
-    in: machines
+    in: science
     name: ["Circuits", "Circuits"]
+    short: ["Circuits", "Circuits"]
     learn:
       - "Voltage, current and resistance, and how they behave together in a circuit."
       - "La tension, le courant et la résistance, et leur comportement ensemble dans un circuit."
   - code: TCH 015
     term: 2017.3
-    in: machines
+    in: science
     name: ["Programmable controllers and sequential logic", "Automates programmables et logique séquentielle"]
+    short: ["Controllers", "Automates"]
     learn:
       - "Programming the controllers that run machines, where each step waits for the one before."
       - "La programmation des automates qui font tourner les machines, où chaque étape attend la précédente."
   - code: TCH 096
     term: 2017.3
-    in: machines
+    in: science
     name: ["Environmental technologies", "Technologies environnementales"]
+    short: ["Environment", "Environnement"]
     learn:
       - "Technologies that deal with our effect on the environment."
       - "Les technologies qui s'occupent de nos effets sur l'environnement."
   - code: INF 111
     term: 2018.1
-    in: code
+    in: software
     name: ["Object-oriented programming", "Programmation orientée objet"]
+    short: ["Object-oriented programming", "Programmation objet"]
     learn:
       - "Classes, objects and inheritance, linked lists, collections, and handling errors without crashing."
       - "Les classes, les objets et l'héritage, les listes chaînées, les collections, et la gestion des erreurs sans plantage."
   - code: TCH 052
     term: 2018.1
-    in: data
+    in: systems
     name: ["Computer systems", "Systèmes informatiques"]
+    short: ["Computer systems", "Systèmes informatiques"]
     learn:
       - "What each part inside a computer does, how to troubleshoot it, and how to install Windows, Linux and virtual machines."
       - "Le rôle de chaque pièce d'un ordinateur, le dépannage, et l'installation de Windows, de Linux et de machines virtuelles."
   - code: TCH 054
     term: 2018.1
-    in: data
+    in: systems
     name: ["Databases", "Bases de données"]
+    short: ["Databases", "Bases de données"]
     learn:
       - "Organizing data in tables, linking the tables, and asking them questions."
       - "Organiser des données en tables, relier ces tables et les interroger."
   - code: TCH 098
     term: 2018.1
-    in: team
+    in: projects
     name: ["Multidisciplinary project", "Projet multidisciplinaire"]
+    short: ["Team project", "Projet d'équipe"]
     learn:
       - "Carrying a project through in a team that mixes at least two disciplines."
       - "Mener un projet dans une équipe qui réunit au moins deux disciplines."
@@ -84,41 +197,48 @@ courses:
     term: 2018.3
     in: science
     name: ["Chemistry and materials", "Chimie et matériaux"]
+    short: ["Chemistry", "Chimie"]
     learn:
       - "Atoms and bonds, gases, liquids and solids, and how to balance what goes into a reaction with what comes out."
       - "Les atomes et les liaisons, les gaz, les liquides et les solides, et l'équilibre entre ce qui entre dans une réaction et ce qui en sort."
   - code: GTI 100
     term: 2018.3
-    in: data
+    in: software
     name: ["Programming and networking for IT engineering", "Programmation et réseautique en génie des TI"]
+    short: ["Programming and networking", "Programmation et réseautique"]
     learn:
       - "Object-oriented programming with recursion and basic data structures, then how two computers talk through the layers of the Internet."
       - "La programmation orientée objet avec la récursivité et les structures de données de base, puis la façon dont deux ordinateurs se parlent à travers les couches d'Internet."
   - code: GTI 210
     term: 2018.3
-    in: team
+    in: projects
     name: ["Introduction to IT engineering", "Introduction au génie des TI"]
+    short: ["IT in organizations", "TI en entreprise"]
     learn:
       - "What technology does inside an organization: transactions, planning, architecture, support, and why some inventions overturn an industry."
       - "Ce que la technologie fait dans une organisation : transactions, planification, architecture, soutien, et pourquoi certaines inventions bouleversent une industrie."
   - code: PRE 011
     term: 2018.3
-    in: team
+    in: projects
     name: ["Professional development, health and safety", "Développement professionnel, santé et sécurité"]
+    short: ["Internship preparation", "Préparation aux stages"]
     learn:
       - "How co-ops work, how to apply for one, and how to spot and reduce the risks of a workplace."
       - "Le fonctionnement des stages, la façon de postuler, et comment repérer et réduire les risques d'un milieu de travail."
   - code: COM 115
     term: 2019.1
-    in: team
+    in: projects
     name: ["Intercultural communication", "Communication interculturelle"]
+    short: ["Communication", "Communication"]
     learn:
       - "Working with people from other cultures, running a meeting, and writing the documents a project needs."
       - "Travailler avec des gens d'autres cultures, mener une réunion et rédiger les documents dont un projet a besoin."
   - code: LOG 121
     term: 2019.1
-    in: code
+    in: software
     name: ["Object-oriented design", "Conception orientée objet"]
+    short: ["Object-oriented design", "Conception objet"]
+    needs: [GTI 100]
     learn:
       - "Design patterns, the known solutions to problems that keep coming back, with class diagrams and unit tests."
       - "Les patrons de conception, ces solutions connues à des problèmes qui reviennent, avec des diagrammes de classes et des tests unitaires."
@@ -126,20 +246,24 @@ courses:
     term: 2019.1
     in: science
     name: ["Mathematics for IT engineering", "Mathématiques du génie des TI"]
+    short: ["Queues and signals", "Files et signaux"]
     learn:
       - "Waiting lines and random arrivals, which explain a busy network, then the Fourier transform, which splits a signal into frequencies."
       - "Les files d'attente et les arrivées aléatoires, qui expliquent un réseau occupé, puis la transformée de Fourier, qui sépare un signal en fréquences."
   - code: GTI 311
     term: 2019.3
-    in: media
+    in: images
     name: ["Audiovisual signal processing", "Traitement des signaux audiovisuels"]
+    short: ["Audio and video signals", "Signaux audio et vidéo"]
+    needs: [LOG 121]
     learn:
       - "How eyes and ears work, and how images, sound and video are sampled and compressed by dropping what we don't notice."
       - "Le fonctionnement de l'œil et de l'oreille, et comment on échantillonne et on compresse l'image, le son et la vidéo en retirant ce qu'on ne remarque pas."
   - code: LOG 210
     term: 2019.3
-    in: code
+    in: software
     name: ["Software analysis and design", "Analyse et conception de logiciels"]
+    short: ["Software analysis and design", "Analyse et conception"]
     learn:
       - "Going from use cases to diagrams to tested code, in short rounds instead of one long plan."
       - "Passer des cas d'utilisation aux diagrammes, puis au code testé, par petites étapes au lieu d'un seul long plan."
@@ -150,13 +274,17 @@ courses:
     term: 2019.3
     in: science
     name: ["Differential equations", "Équations différentielles"]
+    short: ["Differential equations", "Équations différentielles"]
+    needs: [MAT 145]
     learn:
       - "Equations that describe change, solved by hand, with Laplace transforms or step by step with Euler's method."
       - "Les équations qui décrivent un changement, résolues à la main, avec la transformée de Laplace ou pas à pas avec la méthode d'Euler."
   - code: GTI 350
     term: 2020.1
-    in: code
+    in: software
     name: ["Design and evaluation of user interfaces", "Conception et évaluation des interfaces utilisateurs"]
+    short: ["User interfaces", "Interfaces utilisateurs"]
+    needs: [LOG 121]
     learn:
       - "Studying who will use a screen and why, sketching it, then testing it with people before building it."
       - "Étudier qui utilisera un écran et pourquoi, l'esquisser, puis l'essayer avec des gens avant de le construire."
@@ -167,6 +295,7 @@ courses:
     term: 2020.1
     in: science
     name: ["Statics and dynamics", "Statique et dynamique"]
+    short: ["Statics and dynamics", "Statique et dynamique"]
     learn:
       - "Forces in balance, centres of mass, dry friction, and predicting motion with Newton's laws and with energy."
       - "L'équilibre des forces, les centres de masse, le frottement sec, et la prévision d'un mouvement avec les lois de Newton et l'énergie."
@@ -174,6 +303,8 @@ courses:
     term: 2020.1
     in: science
     name: ["Probability and statistics", "Probabilités et statistiques"]
+    short: ["Probability and statistics", "Probabilités et statistiques"]
+    needs: [MAT 145]
     learn:
       - "Describing data, random variables, and deciding from a sample whether an effect is real or luck."
       - "Décrire des données, les variables aléatoires, et décider à partir d'un échantillon si un effet est réel ou dû au hasard."
@@ -181,13 +312,16 @@ courses:
     term: 2020.2
     in: science
     name: ["Linear algebra and geometry of space", "Algèbre linéaire et géométrie de l'espace"]
+    short: ["Linear algebra", "Algèbre linéaire"]
+    needs: [MAT 145]
     learn:
       - "Vectors, planes and matrices, and the gradient, which points in the direction where a surface climbs fastest."
       - "Les vecteurs, les plans et les matrices, et le gradient, qui pointe là où une surface monte le plus vite."
   - code: PEP 110
     term: 2020.2
-    in: team
+    in: projects
     name: ["Professional practice and ethics", "Encadrement de la profession et éthique professionnelle"]
+    short: ["Ethics", "Éthique"]
     learn:
       - "What the law and the code of ethics ask of an engineer, starting with protecting the public."
       - "Ce que la loi et le code de déontologie demandent à une personne ingénieure, à commencer par la protection du public."
@@ -195,27 +329,35 @@ courses:
     term: 2020.2
     in: science
     name: ["Electricity and magnetism", "Électricité et magnétisme"]
+    short: ["Electricity and magnetism", "Électricité et magnétisme"]
+    needs: [ING 150]
     learn:
       - "Electric and magnetic fields, circuits, and how a changing magnetic field makes a current."
       - "Les champs électriques et magnétiques, les circuits, et comment un champ magnétique qui change crée un courant."
   - code: GTI 411
     term: 2021.2
-    in: media
+    in: images
     name: ["Digital imaging", "Imagerie numérique"]
+    short: ["Digital imaging", "Imagerie numérique"]
+    needs: [LOG 121, MAT 472]
     learn:
       - "Colour models, contrast, filters, finding edges and repairing a damaged picture, both on the pixels and on its frequencies."
       - "Les modèles de couleur, le contraste, les filtres, la détection de contours et la réparation d'une image abîmée, sur les pixels comme sur ses fréquences."
   - code: GTI 510
     term: 2021.2
-    in: team
+    in: projects
     name: ["Project management and quality assurance", "Gestion de projets et assurance de la qualité"]
+    short: ["Project management", "Gestion de projets"]
+    needs: [GTI 210, coop2]
     learn:
       - "Splitting a software project into ordered tasks, and building in the reviews, audits and measures that keep its quality up."
       - "Découper un projet logiciel en tâches ordonnées, et y prévoir les revues, les audits et les mesures qui en gardent la qualité."
   - code: LOG 320
     term: 2021.2
-    in: code
+    in: software
     name: ["Data structures and algorithms", "Structures de données et algorithmes"]
+    short: ["Data structures and algorithms", "Structures de données"]
+    needs: [LOG 121]
     learn:
       - "Trees, graphs and hash tables, and estimating how a program slows down when its data grows."
       - "Les arbres, les graphes et les tables de hachage, et l'estimation du ralentissement d'un programme quand ses données grossissent."
@@ -226,13 +368,16 @@ courses:
     term: 2021.2
     in: science
     name: ["Physics of waves", "Physique des ondes"]
+    short: ["Physics of waves", "Physique des ondes"]
+    needs: [ING 150]
     learn:
       - "Oscillations, sound and light: how waves reflect, bend in a lens, interfere and polarize."
       - "Les oscillations, le son et la lumière : comment les ondes se réfléchissent, dévient dans une lentille, interfèrent et se polarisent."
   - code: ENT 202
     term: 2021.3
-    in: team
+    in: projects
     name: ["Introduction to entrepreneurship", "Introduction à l'entrepreneuriat"]
+    short: ["Entrepreneurship", "Entrepreneuriat"]
     learn:
       - "Going from an idea to a business model: who needs it, what it is worth to them, and how it gets paid for."
       - "Passer d'une idée à un modèle d'affaires : qui en a besoin, ce que ça vaut pour ces gens et comment c'est financé."
@@ -241,15 +386,17 @@ courses:
       - "Une idée d'entreprise pour rendre des plans numérisés faciles à fouiller, avec une petite démo."
   - code: GIA 400
     term: 2021.3
-    in: team
+    in: projects
     name: ["Project profitability analysis", "Analyse de rentabilité de projets"]
+    short: ["Profitability", "Rentabilité"]
     learn:
       - "Why a dollar today is worth more than a dollar next year, and how to compare investments with that in mind."
       - "Pourquoi un dollar aujourd'hui vaut plus qu'un dollar l'an prochain, et comment comparer des investissements en en tenant compte."
   - code: GTI 780
     term: 2021.3
-    in: data
+    in: systems
     name: ["Emerging topics in information technology", "Sujets émergents en technologies de l'information"]
+    short: ["Internet of Things", "Internet des objets"]
     learn:
       - "Recent technologies, and how to judge whether they are worth adopting. Ours was the Internet of Things."
       - "Des technologies récentes, et comment juger si elles valent la peine d'être adoptées. La nôtre était l'Internet des objets."
@@ -258,16 +405,18 @@ courses:
       - "Des capteurs de température et d'humidité qui envoient leurs mesures à une application web, par le protocole de messagerie MQTT."
   - code: TIN 503
     term: 2021.3
-    in: team
+    in: projects
     name: ["Environment, technology and society", "Environnement, technologie et société"]
+    short: ["Technology and society", "Technologie et société"]
     learn:
       - "Weighing what a project does to people, to the economy and to the environment, and the engineer's part in it."
       - "Peser ce qu'un projet fait aux gens, à l'économie et à l'environnement, et la part de l'ingénieur là-dedans."
   - code: GTI 320
     term: 2022.2
-    in: code
-    taught: 2026.1
+    in: images
     name: ["Mathematical programming: patterns and efficient algorithms", "Programmation mathématique : patrons et algorithmes efficaces"]
+    short: ["Mathematical programming", "Programmation mathématique"]
+    needs: [LOG 121, MAT 472]
     learn:
       - "Writing fast code for vectors and matrices, moving a 3D scene to the screen, and solving equations without losing precision."
       - "Écrire du code rapide pour les vecteurs et les matrices, amener une scène 3D à l'écran et résoudre des équations sans perdre de précision."
@@ -276,15 +425,19 @@ courses:
       - "Une petite bibliothèque de matrices en C++, puis un programme qui aligne deux nuages de points 3D."
   - code: GTI 515
     term: 2022.2
-    in: data
+    in: systems
     name: ["Information systems in companies", "Systèmes d'information dans les entreprises"]
+    short: ["Company systems", "Systèmes d'entreprise"]
+    needs: [GTI 210]
     learn:
       - "How a company's systems follow its processes, how to write down what a new one must do, and how to connect it to the others."
       - "Comment les systèmes d'une entreprise suivent ses processus, comment écrire ce qu'un nouveau doit faire et comment le relier aux autres."
   - code: GTI 525
     term: 2022.2
-    in: code
+    in: software
     name: ["Web development technologies", "Technologies de développement Internet"]
+    short: ["Web development", "Développement web"]
+    needs: [LOG 121, LOG 210]
     learn:
       - "Building a full web application: the page, the program in the browser, the server and the database."
       - "Construire une application web complète : la page, le programme dans le navigateur, le serveur et la base de données."
@@ -293,8 +446,10 @@ courses:
       - "Une application sur le vélo, avec les compteurs de passages, leurs statistiques et des points d'intérêt comme les fontaines, en React et NestJS."
   - code: GTI 611
     term: 2022.3
-    in: data
+    in: systems
     name: ["IP networks", "Réseaux de communication IP"]
+    short: ["IP networks", "Réseaux IP"]
+    needs: [LOG 320]
     learn:
       - "Addresses and routes on the Internet, virtual networks, networks controlled by software, and calls carried over IP."
       - "Les adresses et les routes d'Internet, les réseaux virtuels, les réseaux pilotés par logiciel et les appels transportés sur IP."
@@ -303,22 +458,27 @@ courses:
       - "Un système téléphonique avec deux serveurs Asterisk, et un réseau simulé qui demande les données par leur nom plutôt que par leur adresse."
   - code: GTI 795
     term: 2022.3
-    in: team
+    in: projects
     name: ["Final-year project in IT engineering", "Projet de fin d'études en génie des TI"]
+    short: ["Final-year project", "Projet de fin d'études"]
     learn:
       - "Bringing the whole degree into one software project, from the need to the documentation and the public presentation."
       - "Réunir tout le baccalauréat dans un projet logiciel, du besoin jusqu'à la documentation et à la présentation publique."
   - code: LOG 680
     term: 2022.3
-    in: ops
+    in: systems
     name: ["Introduction to DevOps", "Introduction à l'approche DevOps"]
+    short: ["DevOps", "DevOps"]
+    needs: [coop2]
     learn:
       - "Joining development and operations: automating the build, the tests, the delivery and the configuration, then watching what runs."
       - "Réunir le développement et les opérations : automatiser la construction, les tests, la livraison et la configuration, puis surveiller ce qui tourne."
   - code: GTI 619
     term: 2023.1
-    in: ops
+    in: systems
     name: ["Systems security", "Sécurité des systèmes"]
+    short: ["Systems security", "Sécurité des systèmes"]
+    needs: [LOG 121]
     learn:
       - "Finding what is worth protecting in a system, how it could be attacked, how likely that is, and what to do about it."
       - "Trouver ce qui mérite d'être protégé dans un système, comment on pourrait l'attaquer, à quel point c'est probable et quoi y faire."
@@ -327,16 +487,19 @@ courses:
       - "[[AuthLaravel|/projects/notes/authlaravel/]], un laboratoire sur les connexions, les rôles et les sessions."
   - code: GTI 660
     term: 2023.1
-    in: data
-    taught: 2024.2
+    in: systems
     name: ["Multimedia databases", "Bases de données multimédias"]
+    short: ["Multimedia databases", "Données multimédias"]
+    needs: [LOG 320, GTI 311]
     learn:
       - "Choosing a data model for text, images and sound, and searching them by their content instead of by file name."
       - "Choisir un modèle de données pour du texte, des images et du son, et y chercher par le contenu plutôt que par le nom du fichier."
   - code: GTI 778
     term: 2023.1
-    in: ops
+    in: systems
     name: ["Cloud infrastructure and services", "Infrastructures et services infonuagiques"]
+    short: ["Cloud services", "Services infonuagiques"]
+    needs: [GTI 611]
     learn:
       - "What sits behind a cloud service: virtual machines, data centres, networks, and measuring how well they perform."
       - "Ce qui se cache derrière un service infonuagique : machines virtuelles, centres de données, réseaux, et la mesure de leur performance."
@@ -345,15 +508,17 @@ courses:
       - "Un script Python qui monte un réseau virtuel de trois machines par l'API d'OpenStack."
   - code: ATE 800
     term: 2023.3
-    in: team
+    in: projects
     name: ["Academic integrity workshop", "Atelier sur l'intégrité intellectuelle"]
+    short: ["Academic integrity", "Intégrité"]
     learn:
       - "Telling my own ideas apart from other people's, and citing theirs properly."
       - "Distinguer mes idées de celles des autres, et citer les leurs correctement."
   - code: MTI 882
     term: 2023.3
-    in: media
+    in: images
     name: ["Special topics: photorealistic rendering", "Sujets spéciaux : rendu d'images photoréalistes"]
+    short: ["Photorealistic rendering", "Rendu photoréaliste"]
     learn:
       - "A topic that changes each time. Mine was making pictures that look like photos, by following light around a scene."
       - "Un sujet qui change chaque fois. Le mien était la création d'images qui ressemblent à des photos, en suivant la lumière dans une scène."
@@ -362,22 +527,25 @@ courses:
       - "[[Un moteur de rendu|/projects/ray-tracer/]] en C++, étendu avec un coéquipier pour la compétition finale."
   - code: GTS 840
     term: 2024.2
-    in: data
+    in: systems
     name: ["Distributed systems in health care", "Systèmes répartis dans le domaine de la santé"]
+    short: ["Health care systems", "Systèmes en santé"]
     learn:
       - "How hospital systems share records and medical images, with standards such as HL7 and DICOM, while keeping them private."
       - "Comment les systèmes d'un hôpital partagent des dossiers et des images médicales, avec des normes comme HL7 et DICOM, tout en les gardant confidentiels."
   - code: MGR 850
     term: 2024.2
-    in: ops
+    in: systems
     name: ["Internet security", "Sécurité de l'Internet"]
+    short: ["Internet security", "Sécurité d'Internet"]
     learn:
       - "The weak points of the Internet, the attacks that use them, cryptography, and the protections that hold."
       - "Les points faibles d'Internet, les attaques qui s'en servent, la cryptographie et les protections qui tiennent."
   - code: MTI 855
     term: 2024.2
-    in: media
+    in: images
     name: ["Physics of games", "Physique des jeux"]
+    short: ["Physics of games", "Physique des jeux"]
     learn:
       - "Simulating cloth, solid objects and fluids fast enough for a game, and handling the moment when things touch."
       - "Simuler des tissus, des objets solides et des fluides assez vite pour un jeu, et gérer le moment où les choses se touchent."
@@ -386,8 +554,9 @@ courses:
       - "Un tissu qui tourne dans le navigateur, des corps rigides articulés, puis un fluide calculé sur la carte graphique. Le contact est devenu le sujet de [[mon mémoire|/posts/thesis-wear-texture-space/]]."
   - code: MTR 801
     term: 2024.3
-    in: team
+    in: projects
     name: ["Planning a research project in engineering", "Planification d'un projet de recherche en ingénierie"]
+    short: ["Research planning", "Plan de recherche"]
     learn:
       - "Turning a topic into a research question: reading what exists with a critical eye, setting objectives and choosing a method."
       - "Transformer un sujet en question de recherche : lire l'existant d'un œil critique, fixer des objectifs et choisir une méthode."

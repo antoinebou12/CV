@@ -11,7 +11,7 @@ pictures:
   spec-driven-helper: images/sign-in.webp
   serilog-sinks-sentrysdk: images/projects/serilog-sinks-sentrysdk.webp
   ipc-toolkit: images/projects/ipc-toolkit.webp
-  dimension: images/projects/play-dimension.webp
+  dimension: images/projects/dimension-studio.webp
   truemapdata: images/projects/play-truemapdata.webp
   mistubavideo: images/cube-throw.webp
   wearmachine: images/assembly-iso.png
@@ -71,6 +71,7 @@ pictures:
 
 # Demos inside project pages. `anchor` is the heading above the demo, per language.
 playable:
+  - { slug: dimension, img: images/projects/dimension-studio.webp, anchor: [dimension-studio, dimension-studio], title: ["Build a scene in Dimension Studio", "Montez une scène dans Dimension Studio"], text: ["Tilt a ramp, then open it in a 2D and 3D editor where walls fall and glass breaks.", "Inclinez une rampe, puis ouvrez-la dans un éditeur 2D et 3D où les murs tombent et le verre se brise."] }
   - { slug: dimension, img: images/projects/play-dimension.webp, anchor: [try-it-here, essayez-le-ici], title: ["Robot arms, jellies and a mountain route", "Bras robotisés, gelées et chemin de montagne"], text: ["Four small demos running Dimension's own Rust code.", "Quatre petites démos qui exécutent le code Rust de Dimension."] }
   - { slug: truemapdata, img: images/projects/play-truemapdata.webp, anchor: [turn-a-real-surface-in-your-browser, tournez-une-vraie-surface-dans-votre-navigateur], title: ["Turn a measured coin", "Tournez une pièce mesurée"], text: ["Real scanned surfaces to turn and cut open, with their roughness.", "De vraies surfaces numérisées à tourner et à couper, avec leur rugosité."] }
   - { slug: retroarch-web-games, img: images/projects/play-retroarch.webp, anchor: [play-it-here, jouez-ici], title: ["A Game Boy puzzle in RetroArch", "Un casse-tête Game Boy dans RetroArch"], text: ["The real emulator, running a free game. Works with a keyboard or by touch.", "Le vrai émulateur, avec un jeu libre. Au clavier ou au doigt."] }

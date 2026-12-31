@@ -471,14 +471,14 @@
   "Dimension": {
    "url": "https://github.com/antoinebou12/Dimension",
    "created": "2026-02-02",
-   "pushed": "2026-12-20",
+   "pushed": "2026-12-30",
    "stars": 0,
    "forks": 0,
    "archived": false,
    "fork_of": null,
    "license": "MIT",
-   "commits": 15,
-   "my_commits": 1,
+   "commits": 192,
+   "my_commits": 29,
    "people": 2,
    "others": [
     "Gourganator"
@@ -487,15 +487,19 @@
    "languages": [
     [
      "Rust",
-     64
+     75
     ],
     [
      "JavaScript",
-     32
+     17
+    ],
+    [
+     "TypeScript",
+     4
     ],
     [
      "HTML",
-     3
+     2
     ]
    ]
   },

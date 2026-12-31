@@ -33,7 +33,7 @@ Generated: 2026-12-30
 - [CV](https://antoineboucher.info/CV/blog/projects/notes/cv/index.md): Source of antoineboucher.info/CV: bilingual HTML CV, LaTeX PDFs, JSON résumé and a Hugo blog with project pages.
 - [D2COpenAIPlugin](https://antoineboucher.info/CV/blog/projects/notes/d2copenaiplugin/index.md): FastAPI ChatGPT-plugin backend that turns PlantUML, Mermaid, D2 or Kroki source into diagram links.
 - [DasherControl](https://antoineboucher.info/CV/blog/projects/notes/dashercontrol/index.md): Rust (Rocket) and Vue dashboard for a home lab: grid workspaces of applets plus basic Docker container control.
-- [Dimension](https://antoineboucher.info/CV/blog/projects/notes/dimension/index.md): A Rust workspace around mathlib: linear algebra, wgpu rendering, parsers, physics and geometry, with WASM demos.
+- [Dimension](https://antoineboucher.info/CV/blog/projects/notes/dimension/index.md): A studio for physics scenes and over 200 live demos, all built on one Rust math library.
 - [donneesqc-mcp](https://antoineboucher.info/CV/blog/projects/notes/donneesqc-mcp/index.md): An MCP server that lets AI agents search, query in SQL and map Québec and Montréal open data in conversation.
 - [ESP32-7SEG](https://antoineboucher.info/CV/blog/projects/notes/esp32-7seg/index.md): ESP32 firmware and an Android app that drive an I2C 7-segment display as a countdown or stopwatch over Wi-Fi.
 - [FlashGames](https://antoineboucher.info/CV/blog/projects/notes/flashgames/index.md): A browser page that replays three Flash games from 2010 through the Ruffle emulator, with no plugin needed.
@@ -92,7 +92,7 @@ Generated: 2026-12-30
 
 [All articles](https://antoineboucher.info/CV/blog/posts/) · [Markdown](https://antoineboucher.info/CV/blog/posts/index.md)
 
-- [Seven years of courses at ÉTS, and two I came back to teach](https://antoineboucher.info/CV/blog/posts/ets-courses-timeline/index.md) (2026-12): What I learned in the 49 courses, three co-ops and one thesis of my years at ÉTS, term by term from 2017 to 2026, with a map by subject.
+- [Software engineering at ÉTS: nine years of courses, internships and teaching](https://antoineboucher.info/CV/blog/posts/ets-courses-timeline/index.md) (2026-12): How 49 courses, the internships between them and the classes I later taught fit together at ÉTS, with a chart of which course opens which.
 - [Audit your home Wi-Fi with Claude before you buy a new router](https://antoineboucher.info/CV/blog/posts/home-wifi-audit-with-claude/index.md) (2026-12): What a modem, router and mesh do, how to test speed, delay and noise, a prompt to audit your Wi-Fi with Claude, and what to buy if you must.
 - [How I copied my GTA 6 saves from Xbox to my PC](https://antoineboucher.info/CV/blog/posts/xbox-gta-6-saves-to-pc/index.md) (2026-12): A read-only copy of my GTA 6 saves, from the Xbox cloud to my PC, with no USB stick or console hacking, and how I checked that nothing changed.
 - [The night my LG TV erased its own home screen](https://antoineboucher.info/CV/blog/posts/lg-tv-chromecast-setup/index.md) (2026-12): A rooted LG TV deleted my custom launcher overnight. How I found the timer behind it, made the setup survive a reboot, and tuned a Chromecast too.

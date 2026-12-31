@@ -117,6 +117,22 @@ for (const lang of LANGS) test.describe(`CV ${lang}`, () => {
     await expect(page.locator('#job-algolux .job-body')).toBeVisible();
   });
 
+  test('competences and education come before publications, projects and the recommendation', async ({ page }) => {
+    const order = await page.locator('main section[id]').evaluateAll(all => all.map(s => s.id));
+    expect(order).toEqual(['work', 'skills', 'education', 'certifications', 'events', 'publications', 'projects', 'recommendation', 'contact']);
+  });
+
+  test('the email address in Contact stays on one line', async ({ page }) => {
+    const mail = page.locator('#mail');
+    await expect(mail).toHaveText('antoine@antoineboucher.info');
+    const widths = page.viewportSize()!.width < 640 ? [360, 390, 414] : [700, 861, 1000, 1001, 1024, 1280, 1600];
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 850 });
+      const lines = await mail.evaluate(a => { const r = document.createRange(); r.selectNodeContents(a); return new Set([...r.getClientRects()].map(b => Math.round(b.top))).size; });
+      expect(lines, `${width} px`).toBe(1);
+    }
+  });
+
   test('both degrees have their own timeline', async ({ page }) => {
     const degrees = page.locator('#education .group');
     await expect(degrees).toHaveCount(2);
