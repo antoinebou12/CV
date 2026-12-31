@@ -56,8 +56,9 @@
 
 ## Costa Rica (2019)
 
-- La Fortuna, Costa Rica: Rainforest at the foot of the Arenal volcano.
 - La Paz Waterfall Gardens, Costa Rica: Trails between waterfalls in the cloud forest.
+- La Fortuna and Arenal, Costa Rica: Rainforest, waterfalls and a lake at the foot of the Arenal volcano.
+- Monteverde, Costa Rica: Cloud forest on the mountains, with a rainbow at the end of the day.
 
 ## Short trips around Montréal (2020)
 
