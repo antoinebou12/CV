@@ -6,6 +6,11 @@
 - Language: en
 - Translation (fr): https://antoineboucher.info/CV/blog/fr/travels/index.md
 
+## Paris and Rome (2008)
+
+- Paris, France: The Eiffel Tower, from the banks of the Seine and from right under it.
+- Rome, Italy: The Arch of Constantine beside the Colosseum, and the Mouth of Truth, the stone face said to bite the hand of liars.
+
 ## France, Italy, Spain, Morocco and Portugal (2014)
 
 - Bayeux, France: A small Norman town around its cathedral, and the home of the Bayeux Tapestry.
@@ -32,6 +37,14 @@
 
 - Havana and the north coast, Cuba: Revolution Square and the José Martí Memorial, the streets of the old town, then the coast road and its beaches.
 
+## Ski slopes near Québec City (2015)
+
+- Mont-Sainte-Anne, Canada: Skiing at Mont-Sainte-Anne and Le Massif, in the hills along the St. Lawrence.
+
+## Saint-Donat (2018)
+
+- Saint-Donat, Canada: Walking across a frozen lake, between the hills of Lanaudière.
+
 ## Florida (2018)
 
 - Kennedy Space Center, United States: Rockets at full size on Merritt Island, with the orange tank and boosters of the Space Shuttle at the door.
@@ -46,6 +59,12 @@
 - La Fortuna, Costa Rica: Rainforest at the foot of the Arenal volcano.
 - La Paz Waterfall Gardens, Costa Rica: Trails between waterfalls in the cloud forest.
 
+## Short trips around Montréal (2020)
+
+- Piedmont, Canada: Skiing in the Laurentians, with the valley below.
+- Rawdon, Canada: A cabin in the maple woods of Lanaudière.
+- Mont-Saint-Hilaire, Canada: A hill that stands alone in the plain, with a lake in the middle and the Richelieu river at its foot.
+
 ## Around Lake Ontario (2021)
 
 - Kingston, Canada: Limestone buildings where the lake becomes the St. Lawrence.
@@ -53,17 +72,32 @@
 - Toronto, Canada: Glass towers, the CN Tower and the waterfront.
 - Burlington, Canada: The pier and the shore at the western end of the lake.
 
+## Laurentians (2022)
+
+- Sainte-Adèle, Canada: A walk in the woods, along a river full of rapids.
+
 ## Miami (2022)
 
 - Miami, United States: The painted walls of Wynwood and the 1920s architecture of Coral Gables.
 
-## Mauricie (2023)
+## Ottawa and Gatineau (2023)
+
+- Ottawa, Canada: The capital and its museums.
+- Gatineau, Canada: The Québec side of the Ottawa River, across from the capital.
+
+## Mauricie and Côte-de-Beaupré (2023)
 
 - Shawinigan, Canada: The falls of the Saint-Maurice river and the power stations built around them.
+- Château-Richer, Canada: A village of stone houses on the avenue Royale, the old road along the St. Lawrence.
+
+## Eastern Townships (2023)
+
+- Sherbrooke, Canada: The shore of Lac des Nations, in the middle of the city.
 
 ## Gaspé Peninsula (2023)
 
 - Rimouski, Canada: The Pointe-au-Père lighthouse, where the river starts to look like the sea.
+- L’Anse-à-Valleau, Canada: The coast road at the tip of the peninsula goes through forest, hills and small lakes.
 - Percé, Canada: Percé Rock, a limestone wall in the sea with an arch through it, seen from the cliffs.
 
 ## Boston (2024)
@@ -93,6 +127,7 @@
 ## Lanaudière (2026)
 
 - Mandeville, Canada: Two waterfall walks in the woods north of Montréal: the Calvaire falls, and Monte-à-Peine farther south.
+- Berthierville, Canada: A stop by the St. Lawrence and its islands.
 
 ## From Budapest to Milan (2026)
 
@@ -108,6 +143,10 @@
 - Lake Garda, Italy: The Varone waterfall inside its gorge, then the lemon terraces of Limone on the western shore.
 - Bergamo, Italy: The upper town behind its Venetian walls.
 - Milan, Italy: The marble spires of the cathedral and the glass roof of the Galleria next to it.
+
+## Chambly (2026)
+
+- Chambly, Canada: The stone fort of Chambly, beside the rapids where the Richelieu river widens into a basin.
 
 ## Home
 
