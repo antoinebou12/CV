@@ -1,5 +1,5 @@
 {
-  "title": "From a grid of numbers to a robot arm",
+  "title": "From a grid of numbers to a small world",
   "lines": [
     {
       "speaker": "A",
@@ -59,18 +59,26 @@
     },
     {
       "speaker": "A",
-      "text": "No. The code is written in Rust, and Rust can be compiled to run in a web page. So each demo is a link. There's a cube, a tetrahedron and a cylinder you can select and move, the arms, and a physics scene where you can drop a block of jelly."
+      "text": "No. Rust can be compiled to run in a web page, so each demo is just a link. And since December, they have a place in common: Dimension Studio, an editor where boxes, water, soft shapes and a robot arm share one scene."
     },
     {
       "speaker": "B",
-      "text": "You should have opened with the jelly."
+      "text": "What do I do once I'm in?"
     },
     {
       "speaker": "A",
-      "text": "Noted for next time. What I like is that it's a workshop, a place to build small versions of big things. The demos run right inside the article, and you'll want a recent browser for the 3D ones."
+      "text": "Add objects, change how much they grip, press Play. Then send the result to somebody as a link."
+    },
+    {
+      "speaker": "B",
+      "text": "From storing zeros to running a tiny world. Not bad."
+    },
+    {
+      "speaker": "A",
+      "text": "And all in the same year. What I like is that it's still a workshop, a place to build small versions of big things. The arms run right inside the article, and it shows you the way to the Studio."
     }
   ],
-  "audio_hash": "6c1e47c1f07f6012",
-  "duration_seconds": 127,
-  "source_hash": "b028344f38406673"
+  "audio_hash": "1754bd14b139c9e6",
+  "duration_seconds": 138,
+  "source_hash": "8241b296a02fe177"
 }

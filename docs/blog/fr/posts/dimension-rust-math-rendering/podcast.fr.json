@@ -1,5 +1,5 @@
 {
-  "title": "D'une grille de nombres à un bras articulé",
+  "title": "D'une grille de nombres à un petit monde",
   "lines": [
     {
       "speaker": "A",
@@ -59,18 +59,26 @@
     },
     {
       "speaker": "A",
-      "text": "Rien. Le code est en Rust, et le Rust peut être compilé pour rouler dans une page web. Chaque démo est donc un simple lien. Il y a des objets qu'on sélectionne et qu'on déplace, les bras, et une scène de physique où on laisse tomber un bloc de gelée."
+      "text": "Rien. Le Rust peut être compilé pour rouler dans une page web, alors chaque démo est un simple lien. Et depuis décembre, elles ont un lieu commun : Dimension Studio, un éditeur où des boîtes, de l'eau, des formes molles et un bras robotisé partagent une même scène."
     },
     {
       "speaker": "B",
-      "text": "Tu aurais dû commencer par la gelée."
+      "text": "Une fois dedans, je fais quoi?"
     },
     {
       "speaker": "A",
-      "text": "C'est noté. Ce que j'aime, c'est que ça reste un atelier, un endroit où construire de petites versions de grandes choses. Les démos tournent directement dans l'article. Pour celles en 3D, il faut un navigateur récent."
+      "text": "Tu ajoutes des objets, tu changes leur frottement, tu lances la scène. Puis tu envoies le résultat à quelqu'un avec un lien."
+    },
+    {
+      "speaker": "B",
+      "text": "Partir de zéros rangés en mémoire et finir avec un petit monde qui bouge, c'est quand même beau."
+    },
+    {
+      "speaker": "A",
+      "text": "Et tout ça la même année. Ce que j'aime, c'est que ça reste un atelier, un endroit où construire de petites versions de grandes choses. Les bras tournent directement dans l'article, et il te montre le chemin vers le Studio."
     }
   ],
-  "audio_hash": "e5d9db2ed5dfcd53",
-  "duration_seconds": 149,
-  "source_hash": "26c2bb62487e2ef8"
+  "audio_hash": "a961fa91625fc58a",
+  "duration_seconds": 162,
+  "source_hash": "f93cd8cb8f7013ad"
 }

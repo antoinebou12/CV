@@ -1,64 +1,80 @@
 {
-  "title": "Pull the chain, move the arm",
+  "title": "A marble column, a slope and a studio",
   "lines": [
     {
       "speaker": "A",
-      "text": "Take a chain lying on a table. Grab the last link and pull it toward a ball. What does the rest do?"
+      "text": "A steel ball flies through a pane of glass, then through a marble column. You stop time, go back a moment, and watch each one break."
     },
     {
       "speaker": "B",
-      "text": "It follows. Each link drags the next one."
+      "text": "I'd hate to be the one with the broom."
     },
     {
       "speaker": "A",
-      "text": "Now the first link has moved, but it's supposed to be bolted down. So you pull it back home, and the others follow again. Do that a few times."
+      "text": "Press Reset and it's all whole again. That's one of the ready-made scenes in Dimension Studio, the new editor inside Dimension, Antoine's graphics and physics project, written in Rust."
     },
     {
       "speaker": "B",
-      "text": "And the chain settles, with the tip near the ball?"
+      "text": "So what do I actually do in there?"
     },
     {
       "speaker": "A",
-      "text": "That's how a robot arm can find its pose. The method is called FABRIK, and it's one of the pieces inside Dimension, Antoine's graphics and physics project in Rust."
+      "text": "You add things: boxes, water, cloth, a robot. You decide how heavy each one is, how much it grips, and whether it can break. Then you press Play, and his physics code moves everything."
     },
     {
       "speaker": "B",
-      "text": "Couldn't you just calculate the angles?"
+      "text": "I'd freeze in front of an empty screen."
     },
     {
       "speaker": "A",
-      "text": "Going from angles to the hand is easy. The other way around, there may be many answers, or none. So you search, one small pull at a time."
+      "text": "You don't have to start with one. The Studio comes with thirty-three scenes, some in 3D and some in flat 2D. The project page picks six of them, like a brick wall to knock down, a train to follow, and fruit to slice."
     },
     {
       "speaker": "B",
-      "text": "What else is in the box?"
+      "text": "Fruit. Fine, I'm in. Is there something smaller, though, just to understand what's going on?"
     },
     {
       "speaker": "A",
-      "text": "He starts at the bottom, with how a table of numbers sits in memory. On top of that come collisions, drawing, moving arms, soft bodies that wobble. Every part rests on the same math library."
+      "text": "There is, right on the page. One block on one slope. You tilt it, you change the grip, and you try to guess when the block lets go."
     },
     {
       "speaker": "B",
-      "text": "Why write all that when libraries exist?"
+      "text": "And a heavier block goes sooner, I suppose."
     },
     {
       "speaker": "A",
-      "text": "To learn. It's for a student or a Rust developer who wants to read the whole path, from numbers to pixels, and change any step. The page says plainly that established libraries have more users behind them."
+      "text": "You'd think so, but its weight plays no part. A heavier block is pulled harder, and it's also held harder, by the same factor."
     },
     {
       "speaker": "B",
-      "text": "Do I have to install Rust to see it?"
+      "text": "Huh. Does the Studio agree?"
     },
     {
       "speaker": "A",
-      "text": "No. The project page has small demos that run his code in your browser. There are robot arms, jellies, blocks to break and a route across mountains."
+      "text": "It does. The small demo uses the formula from school, and the Studio works it out step by step. Over a hundred and twenty-one settings, the two agreed every time on whether the block slides. And one button opens your own ramp in the Studio."
     },
     {
       "speaker": "B",
-      "text": "I'm going straight for the jellies."
+      "text": "What's underneath all this?"
+    },
+    {
+      "speaker": "A",
+      "text": "A math library that starts with how a table of numbers sits in memory. Collisions, drawing, robot arms and soft bodies are built on top. It's for anyone who wants to read the whole path, from numbers to pixels, and change a step along the way."
+    },
+    {
+      "speaker": "B",
+      "text": "Do I need to install Rust?"
+    },
+    {
+      "speaker": "A",
+      "text": "Nothing at all. The Studio opens in a browser tab, without an account, and a whole scene fits inside a link you can send. The ramp, the six scenes and the code behind them are on the project page."
+    },
+    {
+      "speaker": "B",
+      "text": "Then I know who's getting a broken window tonight."
     }
   ],
-  "audio_hash": "ed423f887926cced",
-  "duration_seconds": 87,
-  "source_hash": "0b95fafb820b0b9c"
+  "audio_hash": "759c8fa9b266c866",
+  "duration_seconds": 131,
+  "source_hash": "5dafcc57e7891640"
 }

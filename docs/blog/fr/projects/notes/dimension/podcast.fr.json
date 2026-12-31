@@ -1,64 +1,80 @@
 {
-  "title": "Tire sur la chaîne, le bras suit",
+  "title": "Une vitre, une pente et un studio",
   "lines": [
     {
       "speaker": "A",
-      "text": "Mets une chaîne sur la table, prends le dernier maillon et tire-le vers une balle."
+      "text": "Une boule d'acier traverse une vitre, puis une colonne de marbre. Tu arrêtes le temps, tu recules un peu, et tu regardes chacune se briser."
     },
     {
       "speaker": "B",
-      "text": "Le reste suit, un maillon à la fois."
+      "text": "Bonne chance pour le ménage."
     },
     {
       "speaker": "A",
-      "text": "Sauf que le premier devait rester vissé à sa place. Alors tu le ramènes, les autres suivent encore, et tu recommences quelques fois."
+      "text": "Tu remets la scène au départ et tout est réparé. C'est une des scènes toutes prêtes de Dimension Studio, le nouvel éditeur de Dimension, le projet de graphisme et de physique d'Antoine, écrit en Rust."
     },
     {
       "speaker": "B",
-      "text": "Et à la fin, le bout arrive près de la balle ?"
+      "text": "Et concrètement, on y fait quoi ?"
     },
     {
       "speaker": "A",
-      "text": "Oui, et c'est comme ça qu'un bras robotisé peut trouver sa position. La méthode s'appelle FABRIK, et on la trouve dans Dimension, le projet de graphisme et de physique d'Antoine, écrit en Rust."
+      "text": "Tu ajoutes des choses : des boîtes, de l'eau, du tissu, un robot. Tu décides du poids de chacune, de son frottement, et si elle peut casser. Ensuite, tu lances la scène, et son code de physique fait tout bouger."
     },
     {
       "speaker": "B",
-      "text": "On ne peut pas simplement calculer les angles ?"
+      "text": "Devant un écran vide, je ne saurais pas par où commencer."
     },
     {
       "speaker": "A",
-      "text": "Des angles vers la main, c'est facile. Dans l'autre sens, il y a parfois plusieurs réponses, parfois aucune. Alors on cherche par petits coups."
+      "text": "Tu n'es pas obligé. Il y a trente-trois scènes déjà montées, certaines en trois dimensions, d'autres à plat. La page du projet en propose six : un mur de briques à abattre, un train à suivre, des fruits à trancher."
     },
     {
       "speaker": "B",
-      "text": "Il y a juste des bras, là-dedans ?"
+      "text": "Des fruits. Bon, je suis vendu. Mais il n'y aurait pas quelque chose de plus petit, pour comprendre ce qui se passe ?"
     },
     {
       "speaker": "A",
-      "text": "Non, ça part de bien plus bas : comment un tableau de nombres est rangé en mémoire. Par-dessus, il y a les collisions, le dessin, les bras, des corps mous qui gigotent. Tout repose sur la même bibliothèque de maths."
+      "text": "Oui, directement sur la page. Un bloc sur une pente. Tu l'inclines, tu changes l'adhérence, et tu essaies de deviner quand le bloc va lâcher."
     },
     {
       "speaker": "B",
-      "text": "Il existe déjà des outils pour ça, pourtant."
+      "text": "S'il est plus lourd, il part plus vite, non ?"
     },
     {
       "speaker": "A",
-      "text": "Oui, et avec plus de monde derrière. Le but ici, c'est d'apprendre. C'est pour quelqu'un aux études, ou quelqu'un qui programme en Rust, qui veut suivre le chemin au complet, des nombres aux pixels."
+      "text": "On le croirait, mais son poids ne change rien. Il est tiré plus fort, et il est aussi retenu plus fort, dans la même proportion."
     },
     {
       "speaker": "B",
-      "text": "Est-ce qu'on peut voir ça bouger ?"
+      "text": "Tiens donc. Et le Studio arrive à la même réponse ?"
     },
     {
       "speaker": "A",
-      "text": "Directement sur la page du projet, sans rien installer. Des bras, des gelées, des blocs à casser, un chemin dans les montagnes."
+      "text": "Oui. La petite démo prend la formule vue à l'école, et le Studio calcule pas à pas. Sur cent vingt et une combinaisons, les deux sont d'accord chaque fois : le bloc glisse, ou il tient. Et un bouton ouvre ta propre pente dans le Studio."
     },
     {
       "speaker": "B",
-      "text": "Les gelées, c'est pour moi."
+      "text": "Qu'est-ce qu'il y a en dessous de tout ça ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Une bibliothèque de maths, qui part de la façon de ranger un tableau de nombres en mémoire. Les collisions, le dessin, les bras robotisés et les corps mous viennent par-dessus. C'est pour quelqu'un qui veut suivre le chemin au complet, des nombres aux pixels, et en changer une étape."
+    },
+    {
+      "speaker": "B",
+      "text": "Il faut installer Rust ?"
+    },
+    {
+      "speaker": "A",
+      "text": "Rien du tout. Le Studio s'ouvre dans un onglet, sans compte, et une scène entière tient dans un lien. L'interface est en anglais. Pour la pente, les six scènes et le code, tout est sur la page du projet."
+    },
+    {
+      "speaker": "B",
+      "text": "Je sais déjà à qui je vais envoyer une vitre cassée."
     }
   ],
-  "audio_hash": "02756e3b6c16ca46",
-  "duration_seconds": 94,
-  "source_hash": "a5d768fd64468721"
+  "audio_hash": "c979491bcf842b50",
+  "duration_seconds": 150,
+  "source_hash": "cd3e54029c63b521"
 }
